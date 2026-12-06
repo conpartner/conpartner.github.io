@@ -214,6 +214,41 @@
     border-radius: 999px;
     margin-bottom: 10px;
   }
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+  }
+  .grid-5 .card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 18px;
+  }
+  .grid-5 .card.is-free {
+    border-color: rgba(232, 93, 34, 0.45);
+    background: #fffaf7;
+    box-shadow: 0 6px 18px rgba(232, 93, 34, 0.08);
+  }
+  .grid-5 .card h3 { font-size: 16.5px; line-height: 1.42; }
+  .grid-5 .card p { font-size: 13.5px; margin: 0 0 4px; }
+  .step-badge {
+    margin-top: auto;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: var(--navy);
+    background: #eef2f8;
+    border: 1px solid rgba(28, 45, 70, 0.14);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .step-badge.free {
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+  }
   .card h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
   .card p { margin: 0; font-size: 15px; color: var(--muted); }
   .org-box {
@@ -378,29 +413,44 @@
     <h1 data-i18n="hero.h1">혼자 일하는 사장님도<br>4개 본부 20개 팀을 거느릴 수 있습니다</h1>
     <p class="lead" data-i18n="hero.lead">대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다</p>
     <p data-i18n="hero.p">AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.</p>
-    <a class="btn-primary" href="#contact" data-i18n="hero.cta">1단계 조직도 컨설팅 신청하기</a>
+    <a class="btn-primary" href="#contact" data-i18n="hero.cta">1단계 무료 진단 신청하기</a>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2 data-i18n="proc.title">컨설팅 3단계 프로세스</h2>
-      <p data-i18n="proc.sub">처음 한 번만 구조를 잡으면, 그다음부터는 말 한마디로 돌아갑니다.</p>
+      <h2 data-i18n="proc.title">컨설팅 5단계 프로세스 — 무료 진단부터 정기 케어까지</h2>
+      <p data-i18n="proc.sub">1단계 무료 진단으로 시작해, 구축·홍보·정기 케어까지 한 흐름으로 이어집니다.</p>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <span class="step-tag" data-i18n="p1.tag">1단계 · 핵심</span>
-        <h3 data-i18n="p1.title">가상 조직도 &amp; 업무 분장</h3>
-        <p data-i18n="p1.body">비서실·콘텐츠 제작본부·사업·수익화본부·데이터사업본부로 부서를 나누고, 세부 팀별 목표와 할 일을 확정합니다.</p>
+    <div class="grid-5">
+      <div class="card is-free">
+        <span class="step-tag" data-i18n="p1.tag">1단계 · 무료 상담</span>
+        <h3 data-i18n="p1.title">무료 15분 업무 진단</h3>
+        <p data-i18n="p1.body">업종과 반복 업무를 파악한 뒤, 우리 가게에 맞는 맞춤형 가상 조직도 초안을 무료로 제안합니다.</p>
+        <span class="step-badge free" data-i18n="p1.badge">무료</span>
       </div>
       <div class="card">
-        <span class="step-tag" data-i18n="p2.tag">2단계</span>
-        <h3 data-i18n="p2.title">일일~연간 보고 &amp; 루틴</h3>
-        <p data-i18n="p2.body">매일 아침 브리핑, 주간·월간 업무 보고, 고정비·만기일 알림을 자동으로 연결합니다.</p>
+        <span class="step-tag" data-i18n="p2.tag">2단계 · 기본 구축</span>
+        <h3 data-i18n="p2.title">AI 조직도 &amp; 통합 DB 세팅</h3>
+        <p data-i18n="p2.body">부서·팀별 업무 분장을 정하고 구글 시트 통합 DB, 아침 브리핑·고정비 루틴까지 세팅합니다.</p>
+        <span class="step-badge" data-i18n="p2.badge">기본 구축</span>
       </div>
       <div class="card">
-        <span class="step-tag" data-i18n="p3.tag">3단계</span>
-        <h3 data-i18n="p3.title">멀티채널 발행 &amp; 고객 대응</h3>
-        <p data-i18n="p3.body">유튜브 쇼츠·블로그·인스타 릴스·당근마켓 홍보와 고객 Q&amp;A 대응까지 한 흐름으로 묶습니다.</p>
+        <span class="step-tag" data-i18n="p3.tag">3단계 · 확장 구축</span>
+        <h3 data-i18n="p3.title">전용 미니 ERP · 웹사이트 · 카톡 채널 구축</h3>
+        <p data-i18n="p3.body">매출·지출·재고를 관리하는 매장 전용 미니 ERP, 다국어 소개 웹사이트, QR 카드·카톡 채널을 맞춤 제작합니다.</p>
+        <span class="step-badge" data-i18n="p3.badge">확장 구축</span>
+      </div>
+      <div class="card">
+        <span class="step-tag" data-i18n="p4.tag">4단계 · 마케팅 가동</span>
+        <h3 data-i18n="p4.title">멀티채널 홍보 &amp; 고객 자동 응대 가동</h3>
+        <p data-i18n="p4.body">쇼츠·블로그·인스타·당근·카톡 웰컴 메시지를 연결해 실제 고객 문의 유입을 만듭니다.</p>
+        <span class="step-badge" data-i18n="p4.badge">마케팅</span>
+      </div>
+      <div class="card">
+        <span class="step-tag" data-i18n="p5.tag">5단계 · 정기 구독</span>
+        <h3 data-i18n="p5.title">월간 성과 점검 &amp; 업그레이드 케어</h3>
+        <p data-i18n="p5.body">매월 매출·고정비·지원금·신규 홍보를 함께 점검하고 새 기능을 계속 업데이트합니다.</p>
+        <span class="step-badge" data-i18n="p5.badge">정기 케어</span>
       </div>
     </div>
   </section>
@@ -463,15 +513,15 @@
       <div class="faq-a" data-i18n="faq.a1">네! 타자를 치기보다 스마트폰에서 말로 지시하고 확인하는 방식이라, 누구나 자기 업종에 맞게 바로 쓰실 수 있습니다.</div>
     </div>
     <div class="faq-item" onclick="this.classList.toggle('open')">
-      <div class="faq-q"><span data-i18n="faq.q2">1단계 세팅에는 얼마나 걸리나요?</span><span>+</span></div>
-      <div class="faq-a" data-i18n="faq.a2">1:1 맞춤 상담 또는 소규모 워크숍 기준 약 1~2시간이면 우리 가게 조직도와 핵심 루틴 세팅을 마칠 수 있습니다.</div>
+      <div class="faq-q"><span data-i18n="faq.q2">1단계 무료 진단은 얼마나 걸리나요?</span><span>+</span></div>
+      <div class="faq-a" data-i18n="faq.a2">15분이면 충분합니다. 업종과 반복 업무를 듣고 맞춤형 조직도 초안을 그 자리에서 제안해 드리고, 2단계 조직도·통합 DB 세팅은 1:1 기준 1~2시간 안팎입니다.</div>
     </div>
   </section>
 
   <section id="contact">
     <div class="contact-box">
       <h2 style="margin-top:0; color:var(--navy);" data-i18n="cta.title">우리 가게 AI 조직도, 지금 시작해 보세요</h2>
-      <p style="color:var(--muted); max-width:520px; margin:0 auto 20px;" data-i18n="cta.p">1:1 세팅 및 소규모 워크숍 문의를 남겨 주시면 업종에 맞는 조직도 초안을 함께 잡아 드립니다.</p>
+      <p style="color:var(--muted); max-width:520px; margin:0 auto 20px;" data-i18n="cta.p">먼저 무료 15분 진단을 신청해 주시면, 업종에 맞는 조직도 초안과 5단계 로드맵을 함께 잡아 드립니다.</p>
       <p style="font-weight:700; color:var(--navy); margin:0 0 10px;" data-i18n="cta.line">문의처</p>
       <div class="contact-links" data-i18n="cta.contact">
         <span class="cl-item"><span class="cl-label">전화</span><a href="tel:+821033543538">010-3354-3538</a></span>
@@ -507,18 +557,29 @@
       "hero.h1": "혼자 일하는 사장님도<br>4개 본부 20개 팀을 거느릴 수 있습니다",
       "hero.lead": "대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다",
       "hero.p": "AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.",
-      "hero.cta": "1단계 조직도 컨설팅 신청하기",
-      "proc.title": "컨설팅 3단계 프로세스",
-      "proc.sub": "처음 한 번만 구조를 잡으면, 그다음부터는 말 한마디로 돌아갑니다.",
-      "p1.tag": "1단계 · 핵심",
-      "p1.title": "가상 조직도 &amp; 업무 분장",
-      "p1.body": "비서실·콘텐츠 제작본부·사업·수익화본부·데이터사업본부로 부서를 나누고, 세부 팀별 목표와 할 일을 확정합니다.",
-      "p2.tag": "2단계",
-      "p2.title": "일일~연간 보고 &amp; 루틴",
-      "p2.body": "매일 아침 브리핑, 주간·월간 업무 보고, 고정비·만기일 알림을 자동으로 연결합니다.",
-      "p3.tag": "3단계",
-      "p3.title": "멀티채널 발행 &amp; 고객 대응",
-      "p3.body": "유튜브 쇼츠·블로그·인스타 릴스·당근마켓 홍보와 고객 Q&amp;A 대응까지 한 흐름으로 묶습니다.",
+      "hero.cta": "1단계 무료 진단 신청하기",
+      "proc.title": "컨설팅 5단계 프로세스 — 무료 진단부터 정기 케어까지",
+      "proc.sub": "1단계 무료 진단으로 시작해, 구축·홍보·정기 케어까지 한 흐름으로 이어집니다.",
+      "p1.tag": "1단계 · 무료 상담",
+      "p1.title": "무료 15분 업무 진단",
+      "p1.body": "업종과 반복 업무를 파악한 뒤, 우리 가게에 맞는 맞춤형 가상 조직도 초안을 무료로 제안합니다.",
+      "p1.badge": "무료",
+      "p2.tag": "2단계 · 기본 구축",
+      "p2.title": "AI 조직도 &amp; 통합 DB 세팅",
+      "p2.body": "부서·팀별 업무 분장을 정하고 구글 시트 통합 DB, 아침 브리핑·고정비 루틴까지 세팅합니다.",
+      "p2.badge": "기본 구축",
+      "p3.tag": "3단계 · 확장 구축",
+      "p3.title": "전용 미니 ERP · 웹사이트 · 카톡 채널 구축",
+      "p3.body": "매출·지출·재고를 관리하는 매장 전용 미니 ERP, 다국어 소개 웹사이트, QR 카드·카톡 채널을 맞춤 제작합니다.",
+      "p3.badge": "확장 구축",
+      "p4.tag": "4단계 · 마케팅 가동",
+      "p4.title": "멀티채널 홍보 &amp; 고객 자동 응대 가동",
+      "p4.body": "쇼츠·블로그·인스타·당근·카톡 웰컴 메시지를 연결해 실제 고객 문의 유입을 만듭니다.",
+      "p4.badge": "마케팅",
+      "p5.tag": "5단계 · 정기 구독",
+      "p5.title": "월간 성과 점검 &amp; 업그레이드 케어",
+      "p5.body": "매월 매출·고정비·지원금·신규 홍보를 함께 점검하고 새 기능을 계속 업데이트합니다.",
+      "p5.badge": "정기 케어",
       "org.title": "실제 운영 중인 1인 기업 AI 조직도 예시",
       "org.sub": "대표이사 1명 아래 4본부 20팀이 역할을 나누어 움직입니다.",
       "o1.title": "1. 비서실",
@@ -548,10 +609,10 @@
       "faq.title": "자주 묻는 질문",
       "faq.q1": "컴퓨터나 코딩을 전혀 몰라도 가능한가요?",
       "faq.a1": "네! 타자를 치기보다 스마트폰에서 말로 지시하고 확인하는 방식이라, 누구나 자기 업종에 맞게 바로 쓰실 수 있습니다.",
-      "faq.q2": "1단계 세팅에는 얼마나 걸리나요?",
-      "faq.a2": "1:1 맞춤 상담 또는 소규모 워크숍 기준 약 1~2시간이면 우리 가게 조직도와 핵심 루틴 세팅을 마칠 수 있습니다.",
+      "faq.q2": "1단계 무료 진단은 얼마나 걸리나요?",
+      "faq.a2": "15분이면 충분합니다. 업종과 반복 업무를 듣고 맞춤형 조직도 초안을 그 자리에서 제안해 드리고, 2단계 조직도·통합 DB 세팅은 1:1 기준 1~2시간 안팎입니다.",
       "cta.title": "우리 가게 AI 조직도, 지금 시작해 보세요",
-      "cta.p": "1:1 세팅 및 소규모 워크숍 문의를 남겨 주시면 업종에 맞는 조직도 초안을 함께 잡아 드립니다.",
+      "cta.p": "먼저 무료 15분 진단을 신청해 주시면, 업종에 맞는 조직도 초안과 5단계 로드맵을 함께 잡아 드립니다.",
       "cta.line": "문의처",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">전화</span><a href=\"tel:+821033543538\">010-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">이메일</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
       "ch.title": "공식 채널 바로가기",
@@ -569,18 +630,29 @@
       "hero.h1": "Even a one-person business<br>can run 4 divisions and 20 teams",
       "hero.lead": "You think and imagine. Your AI organization handles the execution and the management.",
       "hero.p": "Rather than studying AI in the abstract, we start by building a <strong>virtual org chart</strong> that fits your business, with <strong>clear goals and responsibilities for every team</strong>, so your AI staff is working from day one.",
-      "hero.cta": "Start with the step 1 org-chart consultation",
-      "proc.title": "A three-step consulting process",
-      "proc.sub": "Set the structure once, and from then on it runs on a single instruction.",
-      "p1.tag": "Step 1 · Core",
-      "p1.title": "Virtual org chart &amp; role design",
-      "p1.body": "We split your company into four divisions — executive office, content production, business &amp; monetization, and data services — then define the goals and tasks of each team.",
-      "p2.tag": "Step 2",
-      "p2.title": "Daily-to-annual reporting &amp; routines",
-      "p2.body": "Morning briefings, weekly and monthly business reports, and fixed-cost and due-date alerts are connected automatically.",
-      "p3.tag": "Step 3",
-      "p3.title": "Multi-channel publishing &amp; customer service",
-      "p3.body": "YouTube Shorts, blog posts, Instagram Reels and local marketplace promotion, together with customer Q&amp;A, run as one flow.",
+      "hero.cta": "Book the free step 1 audit",
+      "proc.title": "A five-step consulting process — from a free audit to monthly care",
+      "proc.sub": "It begins with a free 15-minute audit and runs in one flow through build, promotion and monthly care.",
+      "p1.tag": "Step 1 · Free consultation",
+      "p1.title": "Free 15-minute workflow audit",
+      "p1.body": "We look at your industry and repetitive tasks, then propose a tailored draft org chart for your business, free of charge.",
+      "p1.badge": "Free",
+      "p2.tag": "Step 2 · Core build",
+      "p2.title": "AI org chart &amp; integrated database setup",
+      "p2.body": "We define roles by division and team, then set up a Google Sheets database, morning briefings and fixed-cost routines.",
+      "p2.badge": "Core build",
+      "p3.tag": "Step 3 · Expansion build",
+      "p3.title": "Dedicated mini ERP, website &amp; KakaoTalk channel",
+      "p3.body": "A mini ERP for your shop to track sales, expenses and stock, a multilingual introduction website, QR cards and a KakaoTalk channel, built to fit.",
+      "p3.badge": "Expansion",
+      "p4.tag": "Step 4 · Marketing launch",
+      "p4.title": "Multi-channel promotion &amp; automated customer response",
+      "p4.body": "Shorts, blog, Instagram, local marketplace and KakaoTalk welcome messages are connected so real customer inquiries start coming in.",
+      "p4.badge": "Marketing",
+      "p5.tag": "Step 5 · Monthly subscription",
+      "p5.title": "Monthly review &amp; upgrade care",
+      "p5.body": "Every month we review sales, fixed costs, available subsidies and new promotion together, and keep adding new features.",
+      "p5.badge": "Monthly care",
       "org.title": "A real AI org chart from a one-person company",
       "org.sub": "One CEO. Four divisions and twenty teams, each with its own remit.",
       "o1.title": "1. Executive Office",
@@ -610,10 +682,10 @@
       "faq.title": "Frequently asked questions",
       "faq.q1": "Do I need to know computers or coding?",
       "faq.a1": "Not at all. You give instructions by speaking to your phone and review the results, rather than typing code, so anyone can put it to work in their own line of business right away.",
-      "faq.q2": "How long does the step 1 setup take?",
-      "faq.a2": "About one to two hours in a one-on-one session or a small workshop is enough to set up your org chart and core routines.",
+      "faq.q2": "How long does the free step 1 audit take?",
+      "faq.a2": "About 15 minutes. We listen to your industry and repetitive tasks and propose a tailored draft org chart on the spot; the step 2 org chart and database setup takes around one to two hours one-on-one.",
       "cta.title": "Start building your AI org chart today",
-      "cta.p": "Tell us about one-on-one setup or a small workshop, and we will draft an org chart tailored to your industry with you.",
+      "cta.p": "Book the free 15-minute audit and we will draft an org chart and a five-step roadmap tailored to your industry with you.",
       "cta.line": "Contact",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">Phone</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">Email</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
       "ch.title": "Official channels",
@@ -631,18 +703,29 @@
       "hero.h1": "ひとりで働く社長でも<br>4本部・20チームを率いられます",
       "hero.lead": "社長は考え、想像するだけ。実行と管理は AI 組織が担います。",
       "hero.p": "AI を漠然と学ぶのではなく、お店に合った<strong>仮想組織図</strong>と<strong>チームごとの目標・役割分担</strong>から一緒に設計し、すぐに働ける状態にします。",
-      "hero.cta": "ステップ1 組織図コンサルティングを申し込む",
-      "proc.title": "コンサルティングの3ステップ",
-      "proc.sub": "最初に一度だけ仕組みを整えれば、あとは一言で動き続けます。",
-      "p1.tag": "ステップ1・核心",
-      "p1.title": "仮想組織図と役割分担",
-      "p1.body": "秘書室・コンテンツ制作本部・事業・収益化本部・データ事業本部の4本部に分け、各チームの目標と業務を確定します。",
-      "p2.tag": "ステップ2",
-      "p2.title": "日次〜年次の報告とルーティン",
-      "p2.body": "毎朝のブリーフィング、週次・月次の業務報告、固定費や期限のリマインダーを自動でつなぎます。",
-      "p3.tag": "ステップ3",
-      "p3.title": "マルチチャネル発信と顧客対応",
-      "p3.body": "YouTubeショート・ブログ・Instagramリール・地域マーケットの告知から顧客Q&amp;A対応までを一つの流れにまとめます。",
+      "hero.cta": "ステップ1 無料診断を申し込む",
+      "proc.title": "コンサルティングの5ステップ — 無料診断から月次ケアまで",
+      "proc.sub": "ステップ1の無料診断から始まり、構築・宣伝・月次ケアまで一つの流れで進みます。",
+      "p1.tag": "ステップ1・無料相談",
+      "p1.title": "無料15分の業務診断",
+      "p1.body": "業種と繰り返し業務を把握し、お店に合った仮想組織図の草案を無料でご提案します。",
+      "p1.badge": "無料",
+      "p2.tag": "ステップ2・基本構築",
+      "p2.title": "AI組織図＆統合データベース構築",
+      "p2.body": "部署・チームごとの役割分担を決め、Googleスプレッドシートの統合DB、朝のブリーフィング、固定費ルーティンを整えます。",
+      "p2.badge": "基本構築",
+      "p3.tag": "ステップ3・拡張構築",
+      "p3.title": "専用ミニERP・ウェブサイト・カカオチャンネル構築",
+      "p3.body": "売上・支出・在庫を管理する店舗専用ミニERP、多言語紹介サイト、QRカード・カカオトークチャンネルをオーダーメイドで制作します。",
+      "p3.badge": "拡張構築",
+      "p4.tag": "ステップ4・マーケティング稼働",
+      "p4.title": "マルチチャネル宣伝＆顧客自動対応の稼働",
+      "p4.body": "ショート・ブログ・Instagram・地域マーケット・カカオのウェルカムメッセージをつなぎ、実際の問い合わせ流入を動かします。",
+      "p4.badge": "マーケティング",
+      "p5.tag": "ステップ5・月額サブスク",
+      "p5.title": "月次成果点検＆アップグレードケア",
+      "p5.body": "毎月の売上・固定費・補助金・新規宣伝を一緒に点検し、新機能を継続的にアップデートします。",
+      "p5.badge": "定期ケア",
       "org.title": "実際に稼働している1人事業の AI 組織図",
       "org.sub": "代表1名の下で、4本部・20チームが役割を分担して動いています。",
       "o1.title": "1. 秘書室",
@@ -672,10 +755,10 @@
       "faq.title": "よくあるご質問",
       "faq.q1": "パソコンやプログラミングの知識がなくても大丈夫ですか？",
       "faq.a1": "はい。キーボードで入力するのではなく、スマートフォンに話しかけて指示し、結果を確認する方式ですので、どなたでもご自身の業種に合わせてすぐに使い始められます。",
-      "faq.q2": "ステップ1の構築にはどのくらいかかりますか？",
-      "faq.a2": "1対1の個別相談または少人数ワークショップで、約1〜2時間あればお店の組織図と主要なルーティンの構築を終えられます。",
+      "faq.q2": "ステップ1の無料診断はどのくらいかかりますか？",
+      "faq.a2": "15分で足ります。業種と繰り返し業務を伺い、その場で組織図の草案をご提案します。ステップ2の組織図・統合DB構築は1対1で約1〜2時間です。",
       "cta.title": "お店の AI 組織図を、今日から始めましょう",
-      "cta.p": "1対1の構築や少人数ワークショップのご相談をお寄せいただければ、業種に合わせた組織図の草案を一緒につくります。",
+      "cta.p": "まず無料15分診断をお申し込みください。業種に合った組織図の草案と5ステップのロードマップを一緒につくります。",
       "cta.line": "お問い合わせ",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">電話</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">メール</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
       "ch.title": "公式チャンネル",
@@ -693,18 +776,29 @@
       "hero.h1": "一个人经营，<br>也能带领 4 大本部与 20 个团队",
       "hero.lead": "您只需思考和想象，执行与管理交给 AI 组织。",
       "hero.p": "与其泛泛地学 AI，不如先为您的生意搭建一套<strong>虚拟组织架构</strong>，明确<strong>每个团队的目标与分工</strong>，让 AI 团队当天就能开始工作。",
-      "hero.cta": "预约第一步：组织架构咨询",
-      "proc.title": "咨询三步流程",
-      "proc.sub": "结构只需搭建一次，之后一句话就能让它运转。",
-      "p1.tag": "第一步 · 核心",
-      "p1.title": "虚拟组织架构与分工",
-      "p1.body": "将公司划分为秘书室、内容制作本部、业务与变现本部、数据事业本部四大本部，并确定每个团队的目标与任务。",
-      "p2.tag": "第二步",
-      "p2.title": "从每日到年度的报告与例程",
-      "p2.body": "每日晨间简报、每周与每月业务报告、固定支出与到期提醒，全部自动串联。",
-      "p3.tag": "第三步",
-      "p3.title": "多渠道发布与客户响应",
-      "p3.body": "把 YouTube 短视频、博客、Instagram Reels、本地商圈推广以及客户问答处理串成一条流程。",
+      "hero.cta": "预约第一步免费诊断",
+      "proc.title": "咨询五步流程 —— 从免费诊断到定期维护",
+      "proc.sub": "从第一步免费诊断开始，搭建、推广到定期维护一气呵成。",
+      "p1.tag": "第一步 · 免费咨询",
+      "p1.title": "免费 15 分钟业务诊断",
+      "p1.body": "先了解您的行业与重复性工作，再为您的店铺免费提出量身定制的虚拟组织架构草案。",
+      "p1.badge": "免费",
+      "p2.tag": "第二步 · 基础搭建",
+      "p2.title": "AI 组织架构与统一数据库搭建",
+      "p2.body": "确定各部门、团队的分工，并搭建 Google 表格统一数据库、晨间简报与固定支出例程。",
+      "p2.badge": "基础搭建",
+      "p3.tag": "第三步 · 扩展搭建",
+      "p3.title": "专属迷你 ERP、网站与 Kakao 频道搭建",
+      "p3.body": "管理营业额、支出与库存的店铺专属迷你 ERP，多语言介绍网站，以及 QR 卡片与 KakaoTalk 频道，按需量身制作。",
+      "p3.badge": "扩展搭建",
+      "p4.tag": "第四步 · 营销启动",
+      "p4.title": "多渠道推广与客户自动应答启动",
+      "p4.body": "打通短视频、博客、Instagram、本地商圈与 Kakao 欢迎消息，让真实的客户咨询开始进来。",
+      "p4.badge": "营销",
+      "p5.tag": "第五步 · 月度订阅",
+      "p5.title": "每月成效检查与升级维护",
+      "p5.body": "每月一起检查营业额、固定支出、补助金与新推广，并持续更新新功能。",
+      "p5.badge": "定期维护",
       "org.title": "实际运行中的一人企业 AI 组织架构示例",
       "org.sub": "在一位代表董事之下，4 大本部、20 个团队分工协作。",
       "o1.title": "1. 秘书室",
@@ -734,10 +828,10 @@
       "faq.title": "常见问题",
       "faq.q1": "完全不懂电脑或编程也可以吗？",
       "faq.a1": "可以。您不必敲键盘写代码，只要对着手机说话下指令、查看结果即可，任何人都能按自己所在的行业马上用起来。",
-      "faq.q2": "第一步的搭建需要多长时间？",
-      "faq.a2": "通过一对一咨询或小规模工作坊，一般 1～2 小时就能完成贵店的架构图与核心日常流程搭建。",
+      "faq.q2": "第一步免费诊断需要多长时间？",
+      "faq.a2": "15 分钟即可。我们了解您的行业与重复性工作后，当场提出组织架构草案；第二步的组织架构与统一数据库搭建，一对一约需 1～2 小时。",
       "cta.title": "现在就开始搭建您的 AI 组织架构",
-      "cta.p": "留下您对一对一搭建或小规模工作坊的咨询，我们会结合您的行业，与您一起拟出组织架构草案。",
+      "cta.p": "先预约免费 15 分钟诊断，我们会结合您的行业，与您一起拟出组织架构草案与五步路线图。",
       "cta.line": "联系方式",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">电话</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">邮箱</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
       "ch.title": "官方频道",
