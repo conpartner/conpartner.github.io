@@ -1,6 +1,6 @@
-# 피클 AI 컨설팅 — 공식 웹사이트
+# 피클 스튜디오 (Pickle Studio) — 공식 웹사이트
 
-1인 기업·소상공인을 위한 AI 비서 세팅 컨설팅 랜딩페이지입니다. 정적 HTML 한 파일(`index.html`)로 동작하며, 별도 빌드 없이 GitHub Pages로 서비스합니다.
+AI 비서 피클 활용 전문 스튜디오, 피클 스튜디오의 1인 기업·소상공인 AI 조직 컨설팅 랜딩페이지입니다. 정적 HTML 한 파일(`index.html`)로 동작하며, 별도 빌드 없이 GitHub Pages로 서비스합니다.
 
 - 공개 주소: https://conpartner.github.io/
 - 저장소: https://github.com/conpartner/conpartner.github.io (Public, `main` 브랜치가 Pages 소스)
@@ -19,3 +19,4 @@
 - 2026-12-06: `conpartner.github.io` 사용자 사이트로 이전 배포 (이전 주소: `https://conpartner.github.io/pickle-ai-consulting/`)
 - 2026-12-06: 카카오채널 제작팀 신설 · 고객지원팀 카톡 채널 응대 반영 (4개국어, 4본부 19팀)
 - 2026-12-06: 상담 영역에 공식 채널 바로가기 버튼(카카오톡 채널·유튜브) 추가, 조직도 1팀 표기를 공개용 `일정·연락팀`으로 변경 (4개국어)
+- 2026-12-06: 브랜드명 `피클 AI 컨설팅` → **`피클 스튜디오 (Pickle Studio)`** 일괄 리뉴얼 (4개국어 제목·내비·소개·푸터, 'AI 비서 피클 활용 전문 스튜디오' 소개 문구 추가, QR 카드 교체)
