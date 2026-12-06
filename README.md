@@ -6,7 +6,7 @@ AI 비서 피클 활용 전문 스튜디오, 피클 스튜디오의 1인 기업�
 - 저장소: https://github.com/conpartner/conpartner.github.io (Public, `main` 브랜치가 Pages 소스)
 - 언어: 한국어 / English / 日本語 / 中文 (우측 상단 전환 버튼, 선택 언어는 브라우저에 기억됨)
 - 문의: 전화 010-3354-3538 · 이메일 jinhonet@gmail.com
-- 공식 채널: 카카오톡 채널 `pickle-ai` (https://pf.kakao.com/_ZyZxmX) · 유튜브 `@shortcontents` (https://www.youtube.com/@shortcontents)
+- 공식 채널: 카카오톡 채널 `pickle-ai` (https://pf.kakao.com/_ZyZxmX) · 유튜브 `@AI-shortcontents` (https://www.youtube.com/@AI-shortcontents)
   - 상담 영역(문의처) 아래 `공식 채널 바로가기` 버튼 바로 2개로 연결됩니다.
 
 ## 수정 방법
