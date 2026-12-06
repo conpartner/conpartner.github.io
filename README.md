@@ -6,6 +6,8 @@
 - 저장소: https://github.com/conpartner/conpartner.github.io (Public, `main` 브랜치가 Pages 소스)
 - 언어: 한국어 / English / 日本語 / 中文 (우측 상단 전환 버튼, 선택 언어는 브라우저에 기억됨)
 - 문의: 전화 010-3354-3538 · 이메일 jinhonet@gmail.com
+- 공식 채널: 카카오톡 채널 `pickle-ai` (https://pf.kakao.com/_ZyZxmX) · 유튜브 `@shortcontents` (https://www.youtube.com/@shortcontents)
+  - 상담 영역(문의처) 아래 `공식 채널 바로가기` 버튼 바로 2개로 연결됩니다.
 
 ## 수정 방법
 
@@ -15,5 +17,5 @@
 ## 배포 기록
 
 - 2026-12-06: `conpartner.github.io` 사용자 사이트로 이전 배포 (이전 주소: `https://conpartner.github.io/pickle-ai-consulting/`)
-
 - 2026-12-06: 카카오채널 제작팀 신설 · 고객지원팀 카톡 채널 응대 반영 (4개국어, 4본부 19팀)
+- 2026-12-06: 상담 영역에 공식 채널 바로가기 버튼(카카오톡 채널·유튜브) 추가, 조직도 1팀 표기를 공개용 `일정·연락팀`으로 변경 (4개국어)

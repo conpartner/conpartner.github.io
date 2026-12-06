@@ -279,6 +279,52 @@
   .contact-links a:focus-visible {
     border-bottom-color: var(--accent);
   }
+  .channels {
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px dashed rgba(23, 26, 33, 0.14);
+  }
+  .channels .ch-title {
+    margin: 0 0 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .ch-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+  .ch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid rgba(23, 26, 33, 0.16);
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: 11px 20px;
+    border-radius: 999px;
+    box-shadow: 0 1px 2px rgba(23, 26, 33, 0.04);
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+  .ch-btn .ic { font-size: 16px; line-height: 1; }
+  .ch-btn:hover,
+  .ch-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 4px 12px rgba(23, 26, 33, 0.1);
+    transform: translateY(-1px);
+  }
+  .ch-btn:focus-visible {
+    outline: 2px solid rgba(232, 93, 34, 0.35);
+    outline-offset: 2px;
+  }
   footer {
     text-align: center;
     padding: 32px 20px;
@@ -359,7 +405,7 @@
         <div class="org-col">
           <h3 data-i18n="o1.title">1. 비서실</h3>
           <ul>
-            <li data-i18n="o1.a"><strong>임대주택팀</strong>: 공공임대·특별공급 모니터링</li>
+            <li data-i18n="o1.a"><strong>일정·연락팀</strong>: 일정 브리핑 · 예약 · 안부 연락</li>
             <li data-i18n="o1.b"><strong>재무관리팀</strong>: 회사·개인 고정비 점검, 만기 알림</li>
             <li data-i18n="o1.c"><strong>업무보고팀</strong>: 전 조직 취합, 일일~연간 보고</li>
           </ul>
@@ -422,6 +468,13 @@
         <span class="cl-item"><span class="cl-label">전화</span><a href="tel:+821033543538">010-3354-3538</a></span>
         <span class="cl-item"><span class="cl-label">이메일</span><a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></span>
       </div>
+      <div class="channels">
+        <p class="ch-title" data-i18n="ch.title">공식 채널 바로가기</p>
+        <div class="ch-list">
+          <a class="ch-btn" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">💬</span><span data-i18n="ch.kakao">카카오톡 채널 상담</span></a>
+          <a class="ch-btn" href="https://www.youtube.com/@shortcontents" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🎬</span><span data-i18n="ch.youtube">유튜브 @shortcontents</span></a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -459,7 +512,7 @@
       "org.title": "실제 운영 중인 1인 기업 AI 조직도 예시",
       "org.sub": "대표이사 1명 아래 4본부 19팀이 역할을 나누어 움직입니다.",
       "o1.title": "1. 비서실",
-      "o1.a": "<strong>임대주택팀</strong>: 공공임대·특별공급 모니터링",
+      "o1.a": "<strong>일정·연락팀</strong>: 일정 브리핑 · 예약 · 안부 연락",
       "o1.b": "<strong>재무관리팀</strong>: 회사·개인 고정비 점검, 만기 알림",
       "o1.c": "<strong>업무보고팀</strong>: 전 조직 취합, 일일~연간 보고",
       "o2.title": "2. 콘텐츠 제작본부",
@@ -490,6 +543,9 @@
       "cta.p": "1:1 세팅 및 소규모 워크숍 문의를 남겨 주시면 업종에 맞는 조직도 초안을 함께 잡아 드립니다.",
       "cta.line": "문의처",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">전화</span><a href=\"tel:+821033543538\">010-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">이메일</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
+      "ch.title": "공식 채널 바로가기",
+      "ch.kakao": "카카오톡 채널 상담",
+      "ch.youtube": "유튜브 @shortcontents",
       "foot.copy": "© 2026 피클 스튜디오 · 피클 AI 컨설팅 —"
     },
     en: {
@@ -516,7 +572,7 @@
       "org.title": "A real AI org chart from a one-person company",
       "org.sub": "One CEO. Four divisions and nineteen teams, each with its own remit.",
       "o1.title": "1. Executive Office",
-      "o1.a": "<strong>Housing programs team</strong>: public and special-supply housing monitoring",
+      "o1.a": "<strong>Schedule &amp; Contacts team</strong>: Daily briefings, bookings &amp; contacts",
       "o1.b": "<strong>Finance team</strong>: fixed-cost review, due-date alerts",
       "o1.c": "<strong>Reporting team</strong>: company-wide consolidation, daily-to-annual reports",
       "o2.title": "2. Content Production",
@@ -547,6 +603,9 @@
       "cta.p": "Tell us about one-on-one setup or a small workshop, and we will draft an org chart tailored to your industry with you.",
       "cta.line": "Contact",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">Phone</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">Email</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
+      "ch.title": "Official channels",
+      "ch.kakao": "KakaoTalk Channel",
+      "ch.youtube": "YouTube @shortcontents",
       "foot.copy": "© 2026 Pickle Studio · Pickle AI Consulting —"
     },
     ja: {
@@ -573,7 +632,7 @@
       "org.title": "実際に稼働している1人事業の AI 組織図",
       "org.sub": "代表1名の下で、4本部・19チームが役割を分担して動いています。",
       "o1.title": "1. 秘書室",
-      "o1.a": "<strong>賃貸住宅チーム</strong>：公共賃貸・特別供給のモニタリング",
+      "o1.a": "<strong>予定・連絡チーム</strong>：日程案内・予約・連絡代行",
       "o1.b": "<strong>財務管理チーム</strong>：固定費の点検・期限リマインド",
       "o1.c": "<strong>業務報告チーム</strong>：全組織の取りまとめ・日次〜年次報告",
       "o2.title": "2. コンテンツ制作本部",
@@ -604,6 +663,9 @@
       "cta.p": "1対1の構築や少人数ワークショップのご相談をお寄せいただければ、業種に合わせた組織図の草案を一緒につくります。",
       "cta.line": "お問い合わせ",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">電話</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">メール</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
+      "ch.title": "公式チャンネル",
+      "ch.kakao": "カカオトーク相談",
+      "ch.youtube": "YouTube @shortcontents",
       "foot.copy": "© 2026 ピクルスタジオ · ピクル AIコンサルティング —"
     },
     zh: {
@@ -630,7 +692,7 @@
       "org.title": "实际运行中的一人企业 AI 组织架构示例",
       "org.sub": "在一位代表董事之下，4 大本部、19 个团队分工协作。",
       "o1.title": "1. 秘书室",
-      "o1.a": "<strong>租赁住房团队</strong>：公共租赁与特别供应房源监测",
+      "o1.a": "<strong>日程与联络组</strong>：日程简报、预约与代办联络",
       "o1.b": "<strong>财务团队</strong>：固定支出核查、到期提醒",
       "o1.c": "<strong>工作报告团队</strong>：汇总全组织，日报到年度报告",
       "o2.title": "2. 内容制作本部",
@@ -661,6 +723,9 @@
       "cta.p": "留下您对一对一搭建或小规模工作坊的咨询，我们会结合您的行业，与您一起拟出组织架构草案。",
       "cta.line": "联系方式",
       "cta.contact": "<span class=\"cl-item\"><span class=\"cl-label\">电话</span><a href=\"tel:+821033543538\">+82-10-3354-3538</a></span><span class=\"cl-item\"><span class=\"cl-label\">邮箱</span><a href=\"mailto:jinhonet@gmail.com\">jinhonet@gmail.com</a></span>",
+      "ch.title": "官方频道",
+      "ch.kakao": "KakaoTalk 咨询频道",
+      "ch.youtube": "YouTube @shortcontents",
       "foot.copy": "© 2026 Pickle Studio · Pickle AI 咨询 —"
     }
   };
