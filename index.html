@@ -407,6 +407,49 @@
     outline: 2px solid rgba(232, 93, 34, 0.35);
     outline-offset: 2px;
   }
+  .ep-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px;
+  }
+  @media (min-width: 760px) {
+    .ep-card { grid-template-columns: 300px minmax(0, 1fr); gap: 32px; padding: 28px; }
+  }
+  .ep-media {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+  }
+  .ep-media iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .ep-body h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.35; color: var(--navy); }
+  .ep-body p { margin: 0 0 18px; color: var(--muted); font-size: 15.5px; }
+  .ep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .ep-sub-link {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(28, 45, 70, 0.2);
+    padding-bottom: 1px;
+  }
+  .ep-sub-link:hover,
+  .ep-sub-link:focus-visible { border-bottom-color: var(--navy); }
   footer {
     text-align: center;
     padding: 32px 20px;
@@ -454,6 +497,27 @@
     <p class="lead" data-i18n="hero.lead">대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다</p>
     <p data-i18n="hero.p">AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.</p>
     <a class="btn-primary" href="#contact" data-i18n="hero.cta">1단계 무료 진단 신청하기</a>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2 data-i18n="ep.title">최신 에피소드 — 유튜브 쇼츠</h2>
+      <p data-i18n="ep.sub">매일 반복되는 일, 누가 대신해줄까요? 커피챗으로 듣는 피클 AI 비서 이야기</p>
+    </div>
+    <div class="ep-card">
+      <div class="ep-media">
+        <iframe src="https://www.youtube.com/embed/9tXeRFafnpU" title="비서가 있나요? 나만의 비서실 만들기!! | 피클 AI 커피챗 #Shorts" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="ep-body">
+        <span class="step-tag" data-i18n="ep.tag">YouTube Shorts · 2026. 12. 7.</span>
+        <h3 data-i18n="ep.1.title">비서가 있나요? 나만의 비서실 만들기!!</h3>
+        <p data-i18n="ep.1.desc">환한 대낮의 호텔 로비에서 만난 40대 자영업자와 50대 크리에이터의 커피챗. 피클에 말만 하면 반복되는 일을 대신해 주고, 이 영상도 피클에게 얘기해서 만들었습니다.</p>
+        <div class="ep-actions">
+          <a class="btn-primary" href="https://youtube.com/shorts/9tXeRFafnpU" target="_blank" rel="noopener" data-i18n="ep.watch">유튜브에서 보기</a>
+          <a class="ep-sub-link" href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener" data-i18n="ep.channel">채널 구독하기</a>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section>
@@ -600,6 +664,13 @@
       "hero.lead": "대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다",
       "hero.p": "AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.",
       "hero.cta": "1단계 무료 진단 신청하기",
+      "ep.title": "최신 에피소드 — 유튜브 쇼츠",
+      "ep.sub": "매일 반복되는 일, 누가 대신해줄까요? 커피챗으로 듣는 피클 AI 비서 이야기",
+      "ep.tag": "YouTube Shorts · 2026. 12. 7.",
+      "ep.1.title": "비서가 있나요? 나만의 비서실 만들기!!",
+      "ep.1.desc": "환한 대낮의 호텔 로비에서 만난 40대 자영업자와 50대 크리에이터의 커피챗. 피클에 말만 하면 반복되는 일을 대신해 주고, 이 영상도 피클에게 얘기해서 만들었습니다.",
+      "ep.watch": "유튜브에서 보기",
+      "ep.channel": "채널 구독하기",
       "proc.title": "컨설팅 5단계 프로세스 — 무료 진단부터 정기 케어까지",
       "proc.sub": "1단계 무료 진단으로 시작해, 구축·홍보·정기 케어까지 한 흐름으로 이어집니다.",
       "p1.tag": "1단계 · 무료 상담",
@@ -675,6 +746,13 @@
       "hero.lead": "You think and imagine. Your AI organization handles the execution and the management.",
       "hero.p": "Rather than studying AI in the abstract, we start by building a <strong>virtual org chart</strong> that fits your business, with <strong>clear goals and responsibilities for every team</strong>, so your AI staff is working from day one.",
       "hero.cta": "Book the free step 1 audit",
+      "ep.title": "Latest episode — YouTube Shorts",
+      "ep.sub": "Who could take over the work you repeat every day? A coffee chat about the Pickle AI assistant.",
+      "ep.tag": "YouTube Shorts · Dec 7, 2026",
+      "ep.1.title": "Do you have a personal assistant? Building your own assistant office",
+      "ep.1.desc": "A coffee chat in a bright hotel lobby between a shop owner in her forties and a creator in his fifties. Tell Pickle what to do and it takes over the repetitive work — and this video was made by talking to Pickle, too.",
+      "ep.watch": "Watch on YouTube",
+      "ep.channel": "Subscribe on YouTube",
       "proc.title": "A five-step consulting process — from a free audit to monthly care",
       "proc.sub": "It begins with a free 15-minute audit and runs in one flow through build, promotion and monthly care.",
       "p1.tag": "Step 1 · Free consult",
@@ -750,6 +828,13 @@
       "hero.lead": "社長は考え、想像するだけ。実行と管理は AI 組織が担います。",
       "hero.p": "AI を漠然と学ぶのではなく、お店に合った<strong>仮想組織図</strong>と<strong>チームごとの目標・役割分担</strong>から一緒に設計し、すぐに働ける状態にします。",
       "hero.cta": "ステップ1 無料診断を申し込む",
+      "ep.title": "最新エピソード — YouTubeショート",
+      "ep.sub": "毎日くり返す仕事、誰かに任せられたら。コーヒーチャットで聞くPickle AIアシスタントの話。",
+      "ep.tag": "YouTubeショート · 2026年12月7日",
+      "ep.1.title": "秘書はいますか？ 自分だけの秘書室のつくり方",
+      "ep.1.desc": "明るい昼下がりのホテルロビーで出会った40代の自営業者と50代のクリエイターのコーヒーチャット。Pickleに話せばくり返しの仕事を代わりに進めてくれます。この動画もPickleに話してつくりました。",
+      "ep.watch": "YouTubeで見る",
+      "ep.channel": "チャンネル登録する",
       "proc.title": "コンサルティングの5ステップ — 無料診断から月次ケアまで",
       "proc.sub": "ステップ1の無料診断から始まり、構築・宣伝・月次ケアまで一つの流れで進みます。",
       "p1.tag": "ステップ1・無料相談",
@@ -825,6 +910,13 @@
       "hero.lead": "您只需思考和想象，执行与管理交给 AI 组织。",
       "hero.p": "与其泛泛地学 AI，不如先为您的生意搭建一套<strong>虚拟组织架构</strong>，明确<strong>每个团队的目标与分工</strong>，让 AI 团队当天就能开始工作。",
       "hero.cta": "预约第一步免费诊断",
+      "ep.title": "最新一期 — YouTube Shorts",
+      "ep.sub": "每天重复的工作，交给谁来做？在咖啡时光里聊聊 Pickle AI 助理。",
+      "ep.tag": "YouTube Shorts · 2026年12月7日",
+      "ep.1.title": "你有秘书吗？打造属于自己的秘书室",
+      "ep.1.desc": "阳光明媚的酒店大堂里，四十多岁的个体经营者和五十多岁的创作者围坐喝咖啡聊天。把重复的事情告诉 Pickle，它就替您去做。这条视频也是和 Pickle 对话做出来的。",
+      "ep.watch": "在 YouTube 观看",
+      "ep.channel": "订阅频道",
       "proc.title": "咨询五步流程 —— 从免费诊断到定期维护",
       "proc.sub": "从第一步免费诊断开始，搭建、推广到定期维护一气呵成。",
       "p1.tag": "第一步 · 免费咨询",
