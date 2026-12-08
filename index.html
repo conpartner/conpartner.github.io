@@ -407,6 +407,7 @@
     outline: 2px solid rgba(232, 93, 34, 0.35);
     outline-offset: 2px;
   }
+  .ep-list { display: grid; gap: 22px; }
   .ep-card {
     display: grid;
     grid-template-columns: 1fr;
@@ -501,15 +502,30 @@
 
   <section>
     <div class="sec-head">
-      <h2 data-i18n="ep.title">최신 에피소드 — 유튜브 쇼츠</h2>
-      <p data-i18n="ep.sub">매일 반복되는 일, 누가 대신해줄까요? 커피챗으로 듣는 피클 AI 비서 이야기</p>
+      <h2 data-i18n="ep.title">유튜브 쇼츠 — 피클 AI 활용법</h2>
+      <p data-i18n="ep.sub">매일 반복되는 일, 말 한마디로 피클에게 맡기는 법 — 쇼츠로 보는 피클 AI 비서 활용 이야기</p>
+    </div>
+    <div class="ep-list">
+    <div class="ep-card">
+      <div class="ep-media">
+        <iframe src="https://www.youtube.com/embed/J0wnOXnFljg" title="보고용 대시보드(미니앱) 만들기 | 날씨·일정·고정비·채널 반응 한 화면에 #Shorts" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <div class="ep-body">
+        <span class="step-tag" data-i18n="ep.2.tag">YouTube Shorts · EP.02 · 2026. 12. 8.</span>
+        <h3 data-i18n="ep.2.title">보고용 대시보드(미니앱) 만들기</h3>
+        <p data-i18n="ep.2.desc">매일 아침 날씨 앱, 캘린더, SNS 댓글을 따로 챙기던 자영업자의 고민. “보고용 대시보드 만들어줘” 한마디로 결정할 안건부터 날씨·일정·고정비·채널 반응까지 한 화면에 모으고, 버튼 한 번으로 실행까지 연결합니다.</p>
+        <div class="ep-actions">
+          <a class="btn-primary" href="https://youtube.com/shorts/J0wnOXnFljg" target="_blank" rel="noopener" data-i18n="ep.watch">유튜브에서 보기</a>
+          <a class="ep-sub-link" href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener" data-i18n="ep.channel">채널 구독하기</a>
+        </div>
+      </div>
     </div>
     <div class="ep-card">
       <div class="ep-media">
         <iframe src="https://www.youtube.com/embed/9tXeRFafnpU" title="비서가 있나요? 나만의 비서실 만들기!! | 피클 AI 커피챗 #Shorts" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
       <div class="ep-body">
-        <span class="step-tag" data-i18n="ep.tag">YouTube Shorts · 2026. 12. 7.</span>
+        <span class="step-tag" data-i18n="ep.1.tag">YouTube Shorts · EP.01 · 2026. 12. 7.</span>
         <h3 data-i18n="ep.1.title">비서가 있나요? 나만의 비서실 만들기!!</h3>
         <p data-i18n="ep.1.desc">환한 대낮의 호텔 로비에서 만난 40대 자영업자와 50대 크리에이터의 커피챗. 피클에 말만 하면 반복되는 일을 대신해 주고, 이 영상도 피클에게 얘기해서 만들었습니다.</p>
         <div class="ep-actions">
@@ -517,6 +533,7 @@
           <a class="ep-sub-link" href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener" data-i18n="ep.channel">채널 구독하기</a>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -578,7 +595,7 @@
             <li data-i18n="o2.plan"><strong>콘텐츠 기획팀</strong>: 아이디어 포착·기획·제작 배분</li>
             <li data-i18n="o2.a"><strong>유튜브 제작팀</strong>: 쇼츠 대본·썸네일</li>
             <li data-i18n="o2.b"><strong>블로그·밴드 제작팀</strong>: 심층 정보글</li>
-            <li data-i18n="o2.c"><strong>인스타·페북 제작팀</strong>: 릴스·카드뉴스</li>
+            <li data-i18n="o2.c"><strong>인스타 제작팀</strong>: 릴스·카드뉴스</li>
             <li data-i18n="o2.d"><strong>당근·로컬 제작팀</strong>: 동네 맞춤 안내</li>
             <li data-i18n="o2.e"><strong>번역 제작팀</strong>: 10개국어 번역·현지화</li>
             <li data-i18n="o2.f"><strong>카카오채널 제작팀</strong>: 카톡 채널 소식지·카드뉴스·공지</li>
@@ -663,9 +680,12 @@
       "hero.lead": "대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다",
       "hero.p": "AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.",
       "hero.cta": "1단계 무료 진단 신청하기",
-      "ep.title": "최신 에피소드 — 유튜브 쇼츠",
-      "ep.sub": "매일 반복되는 일, 누가 대신해줄까요? 커피챗으로 듣는 피클 AI 비서 이야기",
-      "ep.tag": "YouTube Shorts · 2026. 12. 7.",
+      "ep.title": "유튜브 쇼츠 — 피클 AI 활용법",
+      "ep.sub": "매일 반복되는 일, 말 한마디로 피클에게 맡기는 법 — 쇼츠로 보는 피클 AI 비서 활용 이야기",
+      "ep.2.tag": "YouTube Shorts · EP.02 · 2026. 12. 8.",
+      "ep.2.title": "보고용 대시보드(미니앱) 만들기",
+      "ep.2.desc": "매일 아침 날씨 앱, 캘린더, SNS 댓글을 따로 챙기던 자영업자의 고민. “보고용 대시보드 만들어줘” 한마디로 결정할 안건부터 날씨·일정·고정비·채널 반응까지 한 화면에 모으고, 버튼 한 번으로 실행까지 연결합니다.",
+      "ep.1.tag": "YouTube Shorts · EP.01 · 2026. 12. 7.",
       "ep.1.title": "비서가 있나요? 나만의 비서실 만들기!!",
       "ep.1.desc": "환한 대낮의 호텔 로비에서 만난 40대 자영업자와 50대 크리에이터의 커피챗. 피클에 말만 하면 반복되는 일을 대신해 주고, 이 영상도 피클에게 얘기해서 만들었습니다.",
       "ep.watch": "유튜브에서 보기",
@@ -702,7 +722,7 @@
       "o2.plan": "<strong>콘텐츠 기획팀</strong>: 아이디어 포착·기획·제작 배분",
       "o2.a": "<strong>유튜브 제작팀</strong>: 쇼츠 대본·썸네일",
       "o2.b": "<strong>블로그·밴드 제작팀</strong>: 심층 정보글",
-      "o2.c": "<strong>인스타·페북 제작팀</strong>: 릴스·카드뉴스",
+      "o2.c": "<strong>인스타 제작팀</strong>: 릴스·카드뉴스",
       "o2.d": "<strong>당근·로컬 제작팀</strong>: 동네 맞춤 안내",
       "o2.e": "<strong>번역 제작팀</strong>: 10개국어 번역·현지화",
       "o2.f": "<strong>카카오채널 제작팀</strong>: 카톡 채널 소식지·카드뉴스·공지",
@@ -745,9 +765,12 @@
       "hero.lead": "You think and imagine. Your AI organization handles the execution and the management.",
       "hero.p": "Rather than studying AI in the abstract, we start by building a <strong>virtual org chart</strong> that fits your business, with <strong>clear goals and responsibilities for every team</strong>, so your AI staff is working from day one.",
       "hero.cta": "Book the free step 1 audit",
-      "ep.title": "Latest episode — YouTube Shorts",
-      "ep.sub": "Who could take over the work you repeat every day? A coffee chat about the Pickle AI assistant.",
-      "ep.tag": "YouTube Shorts · Dec 7, 2026",
+      "ep.title": "YouTube Shorts — Pickle AI in practice",
+      "ep.sub": "Hand the work you repeat every day to Pickle in one sentence — short videos on how to use your Pickle AI assistant.",
+      "ep.2.tag": "YouTube Shorts · EP.02 · Dec 8, 2026",
+      "ep.2.title": "Building a reporting dashboard (mini app)",
+      "ep.2.desc": "A shop owner was tired of checking the weather app, the calendar and social comments separately every morning. One sentence — “build me a dashboard” — gathers pending decisions, weather, schedule, fixed costs and channel reactions on a single screen, and one button carries them out.",
+      "ep.1.tag": "YouTube Shorts · EP.01 · Dec 7, 2026",
       "ep.1.title": "Do you have a personal assistant? Building your own assistant office",
       "ep.1.desc": "A coffee chat in a bright hotel lobby between a shop owner in her forties and a creator in his fifties. Tell Pickle what to do and it takes over the repetitive work — and this video was made by talking to Pickle, too.",
       "ep.watch": "Watch on YouTube",
@@ -784,7 +807,7 @@
       "o2.plan": "<strong>Content Planning team</strong>: idea capture, planning and production assignment",
       "o2.a": "<strong>YouTube team</strong>: Shorts scripts and thumbnails",
       "o2.b": "<strong>Blog &amp; community team</strong>: in-depth guides",
-      "o2.c": "<strong>Instagram &amp; Facebook team</strong>: Reels and card news",
+      "o2.c": "<strong>Instagram team</strong>: Reels and card news",
       "o2.d": "<strong>Local marketplace team</strong>: neighborhood-focused posts",
       "o2.e": "<strong>Translation team</strong>: 10-language translation and localization",
       "o2.f": "<strong>Kakao Channel team</strong>: channel newsletters, card news and notices",
@@ -827,9 +850,12 @@
       "hero.lead": "社長は考え、想像するだけ。実行と管理は AI 組織が担います。",
       "hero.p": "AI を漠然と学ぶのではなく、お店に合った<strong>仮想組織図</strong>と<strong>チームごとの目標・役割分担</strong>から一緒に設計し、すぐに働ける状態にします。",
       "hero.cta": "ステップ1 無料診断を申し込む",
-      "ep.title": "最新エピソード — YouTubeショート",
-      "ep.sub": "毎日くり返す仕事、誰かに任せられたら。コーヒーチャットで聞くPickle AIアシスタントの話。",
-      "ep.tag": "YouTubeショート · 2026年12月7日",
+      "ep.title": "YouTubeショート — Pickle AI活用術",
+      "ep.sub": "毎日くり返す仕事は、ひと言でPickleに任せる。ショートで見るPickle AIアシスタントの活用術。",
+      "ep.2.tag": "YouTubeショート · EP.02 · 2026年12月8日",
+      "ep.2.title": "報告用ダッシュボード（ミニアプリ）のつくり方",
+      "ep.2.desc": "毎朝、天気アプリ・カレンダー・SNSのコメントを別々に確認していた自営業者の悩み。「報告用ダッシュボードを作って」のひと言で、決めるべき案件から天気・予定・固定費・チャンネル反応までを一画面にまとめ、ボタン一つで実行までつながります。",
+      "ep.1.tag": "YouTubeショート · EP.01 · 2026年12月7日",
       "ep.1.title": "秘書はいますか？ 自分だけの秘書室のつくり方",
       "ep.1.desc": "明るい昼下がりのホテルロビーで出会った40代の自営業者と50代のクリエイターのコーヒーチャット。Pickleに話せばくり返しの仕事を代わりに進めてくれます。この動画もPickleに話してつくりました。",
       "ep.watch": "YouTubeで見る",
@@ -866,7 +892,7 @@
       "o2.plan": "<strong>コンテンツ企画チーム</strong>：アイデアの拾い上げ・企画・制作の割り振り",
       "o2.a": "<strong>YouTube制作チーム</strong>：ショートの台本・サムネイル",
       "o2.b": "<strong>ブログ・コミュニティチーム</strong>：詳しい解説記事",
-      "o2.c": "<strong>Instagram・Facebookチーム</strong>：リール・カードニュース",
+      "o2.c": "<strong>Instagramチーム</strong>：リール・カードニュース",
       "o2.d": "<strong>地域マーケットチーム</strong>：地域に寄り添う案内",
       "o2.e": "<strong>翻訳チーム</strong>：10言語の翻訳・ローカライズ",
       "o2.f": "<strong>カカオチャンネル制作チーム</strong>：チャンネル便り・カードニュース・お知らせ",
@@ -909,9 +935,12 @@
       "hero.lead": "您只需思考和想象，执行与管理交给 AI 组织。",
       "hero.p": "与其泛泛地学 AI，不如先为您的生意搭建一套<strong>虚拟组织架构</strong>，明确<strong>每个团队的目标与分工</strong>，让 AI 团队当天就能开始工作。",
       "hero.cta": "预约第一步免费诊断",
-      "ep.title": "最新一期 — YouTube Shorts",
-      "ep.sub": "每天重复的工作，交给谁来做？在咖啡时光里聊聊 Pickle AI 助理。",
-      "ep.tag": "YouTube Shorts · 2026年12月7日",
+      "ep.title": "YouTube Shorts — Pickle AI 实用技巧",
+      "ep.sub": "每天重复的事情，一句话交给 Pickle。用短视频看懂 Pickle AI 助理的用法。",
+      "ep.2.tag": "YouTube Shorts · EP.02 · 2026年12月8日",
+      "ep.2.title": "打造汇报用仪表盘（迷你应用）",
+      "ep.2.desc": "每天早上分别查看天气、日历和社交评论的个体经营者。一句“做一个汇报用仪表盘”，就把待决事项、天气、日程、固定费用和频道反应汇总到一屏，点一下按钮即可执行。",
+      "ep.1.tag": "YouTube Shorts · EP.01 · 2026年12月7日",
       "ep.1.title": "你有秘书吗？打造属于自己的秘书室",
       "ep.1.desc": "阳光明媚的酒店大堂里，四十多岁的个体经营者和五十多岁的创作者围坐喝咖啡聊天。把重复的事情告诉 Pickle，它就替您去做。这条视频也是和 Pickle 对话做出来的。",
       "ep.watch": "在 YouTube 观看",
@@ -948,7 +977,7 @@
       "o2.plan": "<strong>内容策划团队</strong>：捕捉灵感、策划与制作派发",
       "o2.a": "<strong>YouTube 团队</strong>：短视频脚本与封面",
       "o2.b": "<strong>博客与社群团队</strong>：深度指南文章",
-      "o2.c": "<strong>Instagram 与 Facebook 团队</strong>：Reels 与卡片新闻",
+      "o2.c": "<strong>Instagram 团队</strong>：Reels 与卡片新闻",
       "o2.d": "<strong>本地商圈团队</strong>：贴近社区的推广文案",
       "o2.e": "<strong>翻译团队</strong>：10 种语言的翻译与本地化",
       "o2.f": "<strong>Kakao频道制作组</strong>：频道资讯、卡片新闻与公告",
