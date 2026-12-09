@@ -459,6 +459,145 @@
     font-size: 13px;
     border-top: 1px solid var(--line);
   }
+  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-free {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+    border-radius: 999px;
+  }
+  .nav-free:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-ghost {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 2px;
+  }
+  .btn-ghost:hover { color: var(--accent); }
+
+  /* ---- free checklist + free diagnosis form ---- */
+  .free-sec { margin-top: 34px; }
+  .free-grid {
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 18px;
+  }
+  @media (max-width: 820px) { .free-grid { grid-template-columns: 1fr; } }
+  .lm-box {
+    background: var(--navy);
+    border-radius: 18px;
+    padding: 26px 24px 22px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .lm-pill {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .lm-box h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.35;
+    color: #fff;
+  }
+  .lm-lead { margin: 0 0 14px; font-size: 14px; color: rgba(255,255,255,0.82); line-height: 1.6; }
+  .lm-list { margin: 0 0 18px; padding: 0; list-style: none; font-size: 13.5px; color: rgba(255,255,255,0.9); }
+  .lm-list li { position: relative; padding-left: 16px; margin-bottom: 5px; }
+  .lm-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .dl-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 13px;
+    text-decoration: none;
+  }
+  .dl-btn:hover { background: #ffe9df; }
+  .dl-btn .ic { font-size: 14px; }
+  .lm-note { margin: auto 0 0; font-size: 11.5px; color: rgba(255,255,255,0.62); line-height: 1.5; }
+
+  .lm-form {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 24px 22px 20px;
+  }
+  .lm-form h3 { margin: 0 0 6px; font-size: 19px; color: var(--navy); }
+  .lm-form .fsub { margin: 0 0 16px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .fld { display: block; margin-bottom: 12px; }
+  .fld > span.lbl { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+  .fld > span.lbl em { font-style: normal; font-weight: 500; color: var(--muted); }
+  .fld input[type="text"],
+  .fld select {
+    width: 100%;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .fld input[type="text"]:focus, .fld select:focus { outline: 2px solid rgba(232,93,34,0.35); border-color: var(--accent); }
+  .fld-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .fld-row { grid-template-columns: 1fr; } }
+  .chk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+  @media (max-width: 520px) { .chk-grid { grid-template-columns: 1fr; } }
+  .chk { display: flex; align-items: flex-start; gap: 7px; font-size: 13px; color: var(--ink); line-height: 1.4; padding: 3px 0; }
+  .chk input { margin-top: 3px; accent-color: var(--accent); }
+  .utm-chip {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #f3f0ea;
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin: 2px 0 12px;
+  }
+  .utm-chip b { color: var(--accent); }
+  .fm-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .fm-btn {
+    appearance: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 11px 15px;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .fm-btn.primary { background: var(--accent); color: #fff; }
+  .fm-btn.primary:hover { background: #cf4f1a; }
+  .fm-btn.ghost { background: #fff; color: var(--navy); border-color: var(--line); }
+  .fm-btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .fm-status { min-height: 18px; margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: #1f7a4d; }
+  .fm-privacy { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .fm-privacy a { color: var(--navy); }
+
   @media (max-width: 600px) {
     .topbar-inner { padding: 7px 12px; }
     .lang-switch { width: 100%; gap: 5px; }
@@ -486,7 +625,10 @@
 <header>
   <div class="nav">
     <a class="brand" href="#" data-i18n="nav.brand">피클 <span>스튜디오</span></a>
-    <a class="nav-cta" href="#contact" data-i18n="nav.cta">상담 문의</a>
+    <span class="nav-links">
+      <a class="nav-free" href="#free" data-i18n="nav.free">무료 체크리스트</a>
+      <a class="nav-cta" href="#contact" data-i18n="nav.cta">상담 문의</a>
+    </span>
   </div>
 </header>
 
@@ -499,6 +641,71 @@
     <p class="lead" data-i18n="hero.lead">대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다</p>
     <p data-i18n="hero.p">AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.</p>
     <a class="btn-primary" href="#contact" data-i18n="hero.cta">1단계 무료 진단 신청하기</a>
+    <a class="btn-ghost" href="#free" data-i18n="hero.free">무료 체크리스트 받기 →</a>
+  </section>
+
+  <section id="free" class="free-sec">
+    <div class="free-grid">
+      <div class="lm-box">
+        <span class="lm-pill" data-lm="pill">무료 자료</span>
+        <h2 data-lm="title">AI 비서 아침 5분 루틴 체크리스트</h2>
+        <p class="lm-lead" data-lm="lead">아침마다 앱 다섯 개를 오가며 하루를 시작하고 있다면, 이 한 장으로 정리해 보세요. 앱 5개를 1개 화면으로 줄이는 7단계를 A4 한 장에 담았습니다.</p>
+        <ul class="lm-list">
+          <li data-lm="point1">① 아침에 여는 앱 모두 적기 → ② 네 칸 정하기 → ③ 문장 하나로 시키기</li>
+          <li data-lm="point2">첫 주 실행표(월~일)와 메모칸 포함, 그대로 인쇄해 쓰실 수 있습니다</li>
+          <li data-lm="point3">한국어·영어·일본어·중국어 4종</li>
+        </ul>
+        <div class="dl-row">
+          <a class="dl-btn" href="assets/pickle-ai-checklist-ko.pdf" download><span class="ic">📄</span><span data-lm="dl.ko">한국어 PDF</span></a>
+          <a class="dl-btn" href="assets/pickle-ai-checklist-en.pdf" download><span class="ic">📄</span><span data-lm="dl.en">English</span></a>
+          <a class="dl-btn" href="assets/pickle-ai-checklist-ja.pdf" download><span class="ic">📄</span><span data-lm="dl.ja">日本語</span></a>
+          <a class="dl-btn" href="assets/pickle-ai-checklist-zh.pdf" download><span class="ic">📄</span><span data-lm="dl.zh">中文</span></a>
+        </div>
+        <p class="lm-note" data-lm="dlnote">A4 1장 · 바로 인쇄 가능 · 전화번호 없이 웹사이트·이메일·카카오톡 채널로만 안내합니다</p>
+      </div>
+
+      <form class="lm-form" id="lead-form" novalidate>
+        <h3 data-lm="form.title">15분 무료 진단 신청</h3>
+        <p class="fsub" data-lm="form.sub">아래 내용을 채우고 <b>카톡 1:1</b> 또는 <b>이메일</b> 버튼을 누르면, 입력한 내용이 그대로 담긴 메시지가 열립니다. 보내기만 하면 접수됩니다.</p>
+
+        <div class="fld-row">
+          <label class="fld">
+            <span class="lbl" data-lm="form.name">이름 <em>(선택)</em></span>
+            <input type="text" id="lf-name" autocomplete="name" data-lm-ph="form.name.ph" placeholder="예: 김사장">
+          </label>
+          <label class="fld">
+            <span class="lbl" data-lm="form.industry">업종</span>
+            <select id="lf-industry"></select>
+          </label>
+        </div>
+
+        <div class="fld">
+          <span class="lbl" data-lm="form.concern">지금 가장 큰 고민 <em>(복수 선택 가능)</em></span>
+          <div class="chk-grid" id="lf-concerns"></div>
+        </div>
+
+        <div class="fld-row">
+          <label class="fld">
+            <span class="lbl" data-lm="form.contact">연락처 <em>(카톡 ID 또는 이메일·선택)</em></span>
+            <input type="text" id="lf-contact" autocomplete="email" data-lm-ph="form.contact.ph" placeholder="예: jinhonet@gmail.com">
+          </label>
+          <label class="fld">
+            <span class="lbl" data-lm="form.time">통화 가능 시간 <em>(선택)</em></span>
+            <input type="text" id="lf-time" data-lm-ph="form.time.ph" placeholder="예: 평일 오후">
+          </label>
+        </div>
+
+        <div class="utm-chip" id="lf-utm" hidden></div>
+
+        <div class="fm-actions">
+          <button type="button" class="fm-btn primary" id="lf-kakao" data-lm="form.kakao">카톡 1:1로 보내기</button>
+          <button type="button" class="fm-btn primary" id="lf-mail" data-lm="form.mail">이메일로 보내기</button>
+          <button type="button" class="fm-btn ghost" id="lf-copy" data-lm="form.copy">내용 복사</button>
+        </div>
+        <p class="fm-status" id="lf-status" role="status" aria-live="polite"></p>
+        <p class="fm-privacy" data-lm="form.privacy">입력한 내용은 문의 응대에만 사용하며, 이 페이지는 서버에 아무것도 저장하지 않습니다. 체크리스트는 위 버튼으로 바로 내려받을 수 있습니다.</p>
+      </form>
+    </div>
   </section>
 
   <section>
@@ -678,11 +885,13 @@
       "nav.brand": "피클 <span>스튜디오</span>",
       "brand.line": "AI 비서 피클 활용 전문 스튜디오",
       "nav.cta": "상담 문의",
+      "nav.free": "무료 체크리스트",
       "hero.pill": "1인 기업 · 소상공인 맞춤형 AI 비서 세팅",
       "hero.h1": "혼자 일하는 사장님도<br>4개 본부 20개 팀을 거느릴 수 있습니다",
       "hero.lead": "대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다",
       "hero.p": "AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.",
       "hero.cta": "1단계 무료 진단 신청하기",
+      "hero.free": "무료 체크리스트 받기 →",
       "ep.title": "유튜브 쇼츠 — 피클 AI 활용법",
       "ep.sub": "매일 반복되는 일, 말 한마디로 피클에게 맡기는 법 — 쇼츠로 보는 피클 AI 비서 활용 이야기",
       "ep.2.tag": "YouTube Shorts · EP.02 · 2026. 12. 8.",
@@ -764,11 +973,13 @@
       "nav.brand": "Pickle <span>Studio</span>",
       "brand.line": "A studio specializing in putting the Pickle AI assistant to work",
       "nav.cta": "Get in touch",
+      "nav.free": "Free checklist",
       "hero.pill": "AI assistant setup for solopreneurs and small businesses",
       "hero.h1": "Even a one-person business<br>can run 4 divisions and 20 teams",
       "hero.lead": "You think and imagine. Your AI organization handles the execution and the management.",
       "hero.p": "Rather than studying AI in the abstract, we start by building a <strong>virtual org chart</strong> that fits your business, with <strong>clear goals and responsibilities for every team</strong>, so your AI staff is working from day one.",
       "hero.cta": "Book the free step 1 audit",
+      "hero.free": "Get the free checklist →",
       "ep.title": "YouTube Shorts — Pickle AI in practice",
       "ep.sub": "Hand the work you repeat every day to Pickle in one sentence — short videos on how to use your Pickle AI assistant.",
       "ep.2.tag": "YouTube Shorts · EP.02 · Dec 8, 2026",
@@ -850,11 +1061,13 @@
       "nav.brand": "ピクル<span>スタジオ</span>",
       "brand.line": "AI アシスタント「ピクル」活用専門スタジオ",
       "nav.cta": "お問い合わせ",
+      "nav.free": "無料チェックリスト",
       "hero.pill": "個人事業主・中小事業者向け AI アシスタント構築",
       "hero.h1": "ひとりで働く社長でも<br>4本部・20チームを率いられます",
       "hero.lead": "社長は考え、想像するだけ。実行と管理は AI 組織が担います。",
       "hero.p": "AI を漠然と学ぶのではなく、お店に合った<strong>仮想組織図</strong>と<strong>チームごとの目標・役割分担</strong>から一緒に設計し、すぐに働ける状態にします。",
       "hero.cta": "ステップ1 無料診断を申し込む",
+      "hero.free": "無料チェックリストを受け取る →",
       "ep.title": "YouTubeショート — Pickle AI活用術",
       "ep.sub": "毎日くり返す仕事は、ひと言でPickleに任せる。ショートで見るPickle AIアシスタントの活用術。",
       "ep.2.tag": "YouTubeショート · EP.02 · 2026年12月8日",
@@ -936,11 +1149,13 @@
       "nav.brand": "Pickle <span>Studio</span>",
       "brand.line": "专注运用 AI 助理 Pickle 的专业工作室",
       "nav.cta": "预约咨询",
+      "nav.free": "免费清单",
       "hero.pill": "为个人企业与小微企业量身定制的 AI 助理搭建",
       "hero.h1": "一个人经营，<br>也能带领 4 大本部与 20 个团队",
       "hero.lead": "您只需思考和想象，执行与管理交给 AI 组织。",
       "hero.p": "与其泛泛地学 AI，不如先为您的生意搭建一套<strong>虚拟组织架构</strong>，明确<strong>每个团队的目标与分工</strong>，让 AI 团队当天就能开始工作。",
       "hero.cta": "预约第一步免费诊断",
+      "hero.free": "领取免费清单 →",
       "ep.title": "YouTube Shorts — Pickle AI 实用技巧",
       "ep.sub": "每天重复的事情，一句话交给 Pickle。用短视频看懂 Pickle AI 助理的用法。",
       "ep.2.tag": "YouTube Shorts · EP.02 · 2026年12月8日",
@@ -1099,6 +1314,340 @@
   var initial = normalize(fromUrl()) || fromStorage() || DEFAULT_LANG;
   apply(initial);
   save(initial);
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  var KAKAO_CHAT = "https://pf.kakao.com/_ZyZxmX/chat";
+  var KAKAO_CHANNEL = "https://pf.kakao.com/_ZyZxmX";
+  var MAIL = "jinhonet@gmail.com";
+  var UTM_KEY = "pickle-utm";
+
+  var L = {
+    ko: {
+      pill: "무료 자료",
+      title: "AI 비서 아침 5분 루틴 체크리스트",
+      lead: "아침마다 앱 다섯 개를 오가며 하루를 시작하고 있다면, 이 한 장으로 정리해 보세요. 앱 5개를 1개 화면으로 줄이는 7단계를 A4 한 장에 담았습니다.",
+      point1: "① 아침에 여는 앱 모두 적기 → ② 네 칸 정하기 → ③ 문장 하나로 시키기",
+      point2: "첫 주 실행표(월~일)와 메모칸 포함, 그대로 인쇄해 쓰실 수 있습니다",
+      point3: "한국어·영어·일본어·중국어 4종",
+      dlnote: "A4 1장 · 바로 인쇄 가능 · 전화번호 없이 웹사이트·이메일·카카오톡 채널로만 안내합니다",
+      f_title: "15분 무료 진단 신청",
+      f_sub: "아래 내용을 채우고 <b>카톡 1:1</b> 또는 <b>이메일</b> 버튼을 누르면, 입력한 내용이 그대로 담긴 메시지가 열립니다. 보내기만 하면 접수됩니다.",
+      name: "이름", nameOpt: "(선택)", namePh: "예: 김사장",
+      industry: "업종",
+      concern: "지금 가장 큰 고민", concernOpt: "(복수 선택 가능)",
+      contact: "연락처", contactOpt: "(카톡 ID 또는 이메일·선택)", contactPh: "예: jinhonet@gmail.com",
+      time: "통화 가능 시간", timeOpt: "(선택)", timePh: "예: 평일 오후",
+      kakao: "카톡 1:1로 보내기", mail: "이메일로 보내기", copy: "내용 복사",
+      privacy: "입력한 내용은 문의 응대에만 사용하며, 이 페이지는 서버에 아무것도 저장하지 않습니다. 체크리스트는 위 버튼으로 바로 내려받을 수 있습니다.",
+      industries: ["음식점·카페", "미용·뷰티", "소매·반찬·편의점", "온라인 쇼핑몰", "학원·교육", "병원·약국", "부동산·서비스", "1인 창작·프리랜서", "기타"],
+      concerns: ["아침 업무가 많다", "문의 응대가 밀린다", "홍보할 시간이 없다", "직원 없이 팀처럼 일하고 싶다"],
+      other: "직접 선택 안 함",
+      m_title: "[피클 스튜디오] 15분 무료 진단 신청",
+      m_name: "이름", m_ind: "업종", m_concern: "고민", m_contact: "연락처", m_time: "통화 가능 시간", m_utm: "유입 경로", m_check: "체크리스트",
+      m_check_val: "웹사이트에서 내려받음", m_none: "-", m_direct: "직접 방문",
+      s_copied: "복사했어요. 카톡 1:1 창에 붙여넣어 보내 주세요.",
+      s_kakao: "카톡 1:1 창을 열었습니다. 붙여넣기(Ctrl+V) 후 보내 주세요.",
+      s_mail: "메일 작성 창을 열었습니다. 보내기만 누르면 접수됩니다.",
+      s_copyfail: "복사가 안 되면 카톡 창에서 직접 입력해 주세요.",
+      utm_prefix: "유입 경로",
+      utm_direct: "직접 방문",
+      mobile_kakao: "카톡 앱에서 열립니다"
+    },
+    en: {
+      pill: "Free resource",
+      title: "The 5-Minute AI Assistant Morning Routine",
+      lead: "If your morning is a tour of five different apps, start here. One A4 page with the seven steps that take you from five apps to a single screen.",
+      point1: "1. List every app   2. Choose four boxes   3. Ask in one sentence",
+      point2: "Includes a first-week plan (Mon–Sun) and space to write",
+      point3: "Available in Korean, English, Japanese and Chinese",
+      dlnote: "One A4 page · print-ready · no phone number, only website, email and KakaoTalk channel",
+      f_title: "Free 15-minute workflow review",
+      f_sub: "Fill in the fields and press <b>KakaoTalk 1:1</b> or <b>Email</b>. A message with your answers opens ready to send — just send it.",
+      name: "Name", nameOpt: "(optional)", namePh: "e.g. Sam",
+      industry: "Business",
+      concern: "Biggest headache right now", concernOpt: "(choose any)",
+      contact: "Contact", contactOpt: "(KakaoTalk ID or email · optional)", contactPh: "e.g. you@example.com",
+      time: "Best time to talk", timeOpt: "(optional)", timePh: "e.g. weekday afternoons",
+      kakao: "Send via KakaoTalk", mail: "Send by email", copy: "Copy message",
+      privacy: "Your answers are used only to reply to your inquiry. This page stores nothing on a server. The checklist downloads straight from the buttons above.",
+      industries: ["Restaurant / Café", "Beauty / Salon", "Retail / Grocery", "Online shop", "Education", "Clinic / Pharmacy", "Real estate / Services", "Creator / Freelancer", "Other"],
+      concerns: ["Mornings are hectic", "Inquiries pile up", "No time for marketing", "Want a team without hiring"],
+      other: "Prefer not to say",
+      m_title: "[Pickle Studio] Free 15-minute workflow review",
+      m_name: "Name", m_ind: "Business", m_concern: "Concern", m_contact: "Contact", m_time: "Best time", m_utm: "Source", m_check: "Checklist",
+      m_check_val: "downloaded from the website", m_none: "-", m_direct: "direct visit",
+      s_copied: "Copied. Paste it into the KakaoTalk chat and send.",
+      s_kakao: "KakaoTalk 1:1 opened. Paste (Ctrl+V) and send.",
+      s_mail: "Your mail app opened with the message. Press send.",
+      s_copyfail: "Copy failed — please type your request in the chat.",
+      utm_prefix: "Source",
+      utm_direct: "direct visit",
+      mobile_kakao: "opens in the KakaoTalk app"
+    },
+    ja: {
+      pill: "無料資料",
+      title: "AI秘書 朝5分ルーティン チェックリスト",
+      lead: "毎朝5つのアプリを行き来していませんか。5つを1画面に減らす7ステップをA4一枚にまとめました。",
+      point1: "① 開くアプリを書き出す → ② 4つの枠を決める → ③ 一文で頼む",
+      point2: "最初の1週間の予定表（月〜日）とメモ欄付き。そのまま印刷して使えます",
+      point3: "韓国語・英語・日本語・中国語の4種類",
+      dlnote: "A4一枚 · 印刷可能 · 電話番号は載せず、サイト・メール・カカオチャンネルのみ",
+      f_title: "無料15分の業務診断",
+      f_sub: "内容を入力し<b>カカオ1対1</b>または<b>メール</b>ボタンを押すと、入力内容入りのメッセージが開きます。送信すれば受付完了です。",
+      name: "お名前", nameOpt: "（任意）", namePh: "例：田中",
+      industry: "業種",
+      concern: "いま一番の課題", concernOpt: "（複数可）",
+      contact: "連絡先", contactOpt: "（カカオIDまたはメール・任意）", contactPh: "例：you@example.com",
+      time: "通話可能な時間", timeOpt: "（任意）", timePh: "例：平日午後",
+      kakao: "カカオ1対1で送る", mail: "メールで送る", copy: "内容をコピー",
+      privacy: "入力内容はお問い合わせ対応にのみ使用します。このページはサーバーに何も保存しません。チェックリストは上のボタンからすぐにダウンロードできます。",
+      industries: ["飲食・カフェ", "美容・サロン", "小売・惣菜・コンビニ", "ネットショップ", "学習塾・教育", "医院・薬局", "不動産・サービス", "個人クリエイター", "その他"],
+      concerns: ["朝の業務が多い", "問い合わせ対応が滞る", "宣伝する時間がない", "雇わずにチームのように動きたい"],
+      other: "選択しない",
+      m_title: "[ピクルスタジオ] 無料15分の業務診断",
+      m_name: "お名前", m_ind: "業種", m_concern: "課題", m_contact: "連絡先", m_time: "通話可能な時間", m_utm: "流入元", m_check: "チェックリスト",
+      m_check_val: "サイトからダウンロード済み", m_none: "-", m_direct: "直接アクセス",
+      s_copied: "コピーしました。カカオの1対1チャットに貼り付けて送信してください。",
+      s_kakao: "カカオ1対1を開きました。貼り付け（Ctrl+V）して送信してください。",
+      s_mail: "メール作成画面を開きました。送信すれば受付完了です。",
+      s_copyfail: "コピーできない場合はチャットに直接ご入力ください。",
+      utm_prefix: "流入元",
+      utm_direct: "直接アクセス",
+      mobile_kakao: "カカオアプリで開きます"
+    },
+    zh: {
+      pill: "免费资料",
+      title: "AI 助理晨间 5 分钟流程清单",
+      lead: "如果每天早上要在五个应用之间来回切换，就用这一页开始。把五个应用收进一个屏幕的七个步骤，全在一张 A4 上。",
+      point1: "① 写下打开的应用 → ② 定下四个格子 → ③ 用一句话交给它",
+      point2: "含第一周计划表（周一至周日）与备忘栏，可直接打印",
+      point3: "韩语、英语、日语、中文四种版本",
+      dlnote: "A4 一张 · 可打印 · 不写电话号码，只留网站、邮箱与 KakaoTalk 频道",
+      f_title: "免费 15 分钟业务诊断",
+      f_sub: "填写后按<b>KakaoTalk 一对一</b>或<b>邮件</b>按钮，会打开已含填写内容的留言，直接发送即可。",
+      name: "姓名", nameOpt: "（可选）", namePh: "例：王老板",
+      industry: "行业",
+      concern: "目前最大的困扰", concernOpt: "（可多选）",
+      contact: "联系方式", contactOpt: "（KakaoTalk ID 或邮箱 · 可选）", contactPh: "例：you@example.com",
+      time: "方便通话的时间", timeOpt: "（可选）", timePh: "例：工作日下午",
+      kakao: "用 KakaoTalk 发送", mail: "用邮件发送", copy: "复制内容",
+      privacy: "填写内容仅用于回复咨询。本页不在服务器上保存任何信息。清单可直接用上方按钮下载。",
+      industries: ["餐饮·咖啡", "美容·美发", "零售·生鲜·便利店", "网店", "教育培训", "诊所·药房", "房产·服务", "个人创作者", "其他"],
+      concerns: ["早上事务太多", "咨询回复积压", "没时间做推广", "想不雇人也有团队"],
+      other: "暂不选择",
+      m_title: "[Pickle Studio] 免费 15 分钟业务诊断",
+      m_name: "姓名", m_ind: "行业", m_concern: "困扰", m_contact: "联系方式", m_time: "方便时间", m_utm: "来源", m_check: "清单",
+      m_check_val: "已从网站下载", m_none: "-", m_direct: "直接访问",
+      s_copied: "已复制。请粘贴到 KakaoTalk 一对一聊天并发送。",
+      s_kakao: "已打开 KakaoTalk 一对一。粘贴（Ctrl+V）后发送即可。",
+      s_mail: "已打开邮件编辑窗口，按发送即可。",
+      s_copyfail: "无法复制时，请在聊天中直接填写。",
+      utm_prefix: "来源",
+      utm_direct: "直接访问",
+      mobile_kakao: "将在 Kakao 应用中打开"
+    }
+  };
+
+  var SUPPORTED = ["ko", "en", "ja", "zh"];
+  var current = "ko";
+  var $ = function (sel) { return document.querySelector(sel); };
+  var industrySel = $("#lf-industry");
+  var concernBox = $("#lf-concerns");
+  var statusEl = $("#lf-status");
+
+  function detectLang() {
+    var lang = document.documentElement.getAttribute("lang") || "ko";
+    lang = lang.slice(0, 2).toLowerCase();
+    if (SUPPORTED.indexOf(lang) === -1) lang = "ko";
+    try {
+      var saved = window.localStorage.getItem("pickle-lang");
+      if (saved && SUPPORTED.indexOf(saved) !== -1) lang = saved;
+    } catch (e) {}
+    return lang;
+  }
+
+  function readUtm() {
+    var out = {};
+    try {
+      var q = new URLSearchParams(window.location.search);
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+        var v = q.get(k);
+        if (v) out[k] = v;
+      });
+      if (out.utm_source) {
+        window.localStorage.setItem(UTM_KEY, JSON.stringify({ utm: out, at: Date.now() }));
+        return out;
+      }
+      var saved = window.localStorage.getItem(UTM_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && parsed.utm) return parsed.utm;
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  var utm = readUtm();
+
+  function utmText(t) {
+    var parts = [];
+    if (utm.utm_source) parts.push(utm.utm_source);
+    if (utm.utm_medium) parts.push(utm.utm_medium);
+    if (utm.utm_campaign) parts.push(utm.utm_campaign);
+    if (utm.utm_content) parts.push(utm.utm_content);
+    return parts.length ? parts.join(" / ") : t.utm_direct;
+  }
+
+  function renderUtm(t) {
+    var chip = $("#lf-utm");
+    if (!chip) return;
+    chip.innerHTML = t.utm_prefix + ": <b>" + utmText(t) + "</b>";
+    chip.hidden = false;
+  }
+
+  function fillSelect(t) {
+    if (!industrySel) return;
+    var prev = industrySel.value;
+    industrySel.innerHTML = "";
+    t.industries.forEach(function (name, i) {
+      var o = document.createElement("option");
+      o.value = name;
+      o.textContent = name;
+      industrySel.appendChild(o);
+    });
+    if (prev) {
+      for (var i = 0; i < industrySel.options.length; i++) {
+        if (industrySel.options[i].value === prev) { industrySel.selectedIndex = i; break; }
+      }
+    }
+  }
+
+  function fillConcerns(t) {
+    if (!concernBox) return;
+    var checked = [];
+    concernBox.querySelectorAll("input:checked").forEach(function (el) { checked.push(el.value); });
+    concernBox.innerHTML = "";
+    t.concerns.forEach(function (name) {
+      var label = document.createElement("label");
+      label.className = "chk";
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.value = name;
+      if (checked.indexOf(name) !== -1) box.checked = true;
+      var span = document.createElement("span");
+      span.textContent = name;
+      label.appendChild(box);
+      label.appendChild(span);
+      concernBox.appendChild(label);
+    });
+  }
+
+  function applyUi(lang) {
+    current = L[lang] ? lang : "ko";
+    var t = L[current];
+    document.querySelectorAll("[data-lm]").forEach(function (el) {
+      var key = el.getAttribute("data-lm");
+      if (key === "form.sub") { el.innerHTML = t.f_sub; return; }
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll("[data-lm-ph]").forEach(function (el) {
+      var key = el.getAttribute("data-lm-ph");
+      if (t[key]) el.setAttribute("placeholder", t[key]);
+    });
+    var nameLbl = document.querySelector('[data-lm="form.name"]');
+    if (nameLbl) nameLbl.innerHTML = t.name + ' <em>' + t.nameOpt + "</em>";
+    var conLbl = document.querySelector('[data-lm="form.concern"]');
+    if (conLbl) conLbl.innerHTML = t.concern + ' <em>' + t.concernOpt + "</em>";
+    var conLbl2 = document.querySelector('[data-lm="form.contact"]');
+    if (conLbl2) conLbl2.innerHTML = t.contact + ' <em>' + t.contactOpt + "</em>";
+    var timeLbl = document.querySelector('[data-lm="form.time"]');
+    if (timeLbl) timeLbl.innerHTML = t.time + ' <em>' + t.timeOpt + "</em>";
+    fillSelect(t);
+    fillConcerns(t);
+    renderUtm(t);
+    if (statusEl && !statusEl.dataset.lock) statusEl.textContent = "";
+  }
+
+  function compose() {
+    var t = L[current];
+    var name = ($("#lf-name") || {}).value || "";
+    var contact = ($("#lf-contact") || {}).value || "";
+    var time = ($("#lf-time") || {}).value || "";
+    var industry = industrySel ? industrySel.value : "";
+    var concerns = [];
+    concernBox.querySelectorAll("input:checked").forEach(function (el) { concerns.push(el.value); });
+    var v = function (x) { return x && x.trim() ? x.trim() : t.m_none; };
+    return [
+      t.m_title,
+      "· " + t.m_name + ": " + v(name),
+      "· " + t.m_ind + ": " + (industry || t.m_none),
+      "· " + t.m_concern + ": " + (concerns.length ? concerns.join(", ") : t.m_none),
+      "· " + t.m_contact + ": " + v(contact),
+      "· " + t.m_time + ": " + v(time),
+      "· " + t.m_utm + ": " + utmText(t),
+      "· " + t.m_check + ": " + t.m_check_val
+    ].join("\n");
+  }
+
+  function flash(msg) {
+    if (!statusEl) return;
+    statusEl.dataset.lock = "1";
+    statusEl.textContent = msg;
+    window.setTimeout(function () { delete statusEl.dataset.lock; }, 6000);
+  }
+
+  function copyText(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { legacy(); });
+    } else { legacy(); }
+    function legacy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "readonly");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+  }
+
+  var t0 = detectLang();
+  applyUi(t0);
+
+  document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      window.setTimeout(function () { applyUi(btn.getAttribute("data-lang-btn")); }, 0);
+    });
+  });
+
+  document.addEventListener("click", function (ev) {
+    var id = ev.target && ev.target.id;
+    if (id === "lf-copy") {
+      copyText(compose(), function (ok) { flash(ok ? L[current].s_copied : L[current].s_copyfail); });
+    } else if (id === "lf-mail") {
+      var t = L[current];
+      var subject = t.m_title;
+      var url = "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(compose());
+      window.location.href = url;
+      flash(t.s_mail);
+    } else if (id === "lf-kakao") {
+      var t2 = L[current];
+      copyText(compose(), function (ok) {
+        flash(ok ? t2.s_kakao : t2.s_copyfail);
+        window.open(KAKAO_CHAT, "_blank", "noopener");
+      });
+    }
+  });
 })();
 </script>
 </body>
