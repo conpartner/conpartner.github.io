@@ -536,7 +536,9 @@
   }
   .dl-btn:hover { background: #ffe9df; }
   .dl-btn .ic { font-size: 14px; }
-  .lm-note { margin: auto 0 0; font-size: 11.5px; color: rgba(255,255,255,0.62); line-height: 1.5; }
+  .lm-foot { margin: auto 0 0; display: flex; align-items: flex-end; gap: 12px; padding-top: 16px; }
+  .lm-qr { display: block; border-radius: 8px; background: #fff; padding: 4px; }
+  .lm-note { margin: 0; font-size: 11.5px; color: rgba(255,255,255,0.62); line-height: 1.5; }
 
   .lm-form {
     background: var(--surface);
@@ -661,7 +663,10 @@
           <a class="dl-btn" href="assets/pickle-ai-checklist-ja.pdf" download><span class="ic">📄</span><span data-lm="dl.ja">日本語</span></a>
           <a class="dl-btn" href="assets/pickle-ai-checklist-zh.pdf" download><span class="ic">📄</span><span data-lm="dl.zh">中文</span></a>
         </div>
-        <p class="lm-note" data-lm="dlnote">A4 1장 · 바로 인쇄 가능 · 전화번호 없이 웹사이트·이메일·카카오톡 채널로만 안내합니다</p>
+        <div class="lm-foot">
+          <img class="lm-qr" src="assets/checklist-qr.png" alt="QR — 무료 체크리스트" width="78" height="78" loading="lazy">
+          <p class="lm-note" data-lm="dlnote">A4 1장 · 바로 인쇄 가능 · 전화번호 없이 웹사이트·이메일·카카오톡 채널로만 안내합니다</p>
+        </div>
       </div>
 
       <form class="lm-form" id="lead-form" novalidate>
