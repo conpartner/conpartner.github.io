@@ -1547,16 +1547,30 @@
     });
   }
 
+  var LM_MAP = {
+    "form.title": "f_title",
+    "form.kakao": "kakao",
+    "form.mail": "mail",
+    "form.copy": "copy",
+    "form.privacy": "privacy",
+    "form.name.ph": "namePh",
+    "form.contact.ph": "contactPh",
+    "form.time.ph": "timePh",
+    "form.industry": "industry"
+  };
+
   function applyUi(lang) {
     current = L[lang] ? lang : "ko";
     var t = L[current];
     document.querySelectorAll("[data-lm]").forEach(function (el) {
-      var key = el.getAttribute("data-lm");
+      var raw = el.getAttribute("data-lm");
+      var key = LM_MAP[raw] || raw;
       if (key === "form.sub") { el.innerHTML = t.f_sub; return; }
       if (t[key] !== undefined) el.textContent = t[key];
     });
     document.querySelectorAll("[data-lm-ph]").forEach(function (el) {
-      var key = el.getAttribute("data-lm-ph");
+      var raw = el.getAttribute("data-lm-ph");
+      var key = LM_MAP[raw] || raw;
       if (t[key]) el.setAttribute("placeholder", t[key]);
     });
     var nameLbl = document.querySelector('[data-lm="form.name"]');
