@@ -319,12 +319,11 @@
     });
     lines.push("");
     lines.push("유입경로(UTM): " + (utmText || "(직접 방문)"));
-    lines.push("신청 페이지: " + PAGE + (window.location.search || ""));
+    lines.push("신청 페이지: " + PAGE);
     lines.push("신청 시각: " + stamp());
     lines.push("");
     lines.push("성함과 연락받으실 이메일(또는 카카오톡 ID)을 이 메일 아래에 적어 주세요.");
-    lines.push("");
-    lines.push("보내주신 내용은 무료 진단과 상담 응대에만 사용합니다.");
+    lines.push("보내주신 내용은 상담 응대에만 사용합니다.");
     return "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
   }
 
