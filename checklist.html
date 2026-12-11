@@ -49,6 +49,7 @@
   .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: -0.2px; white-space: nowrap; }
   .brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
   .brand span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .nav-home { font-size: 13px; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px; white-space: nowrap; background: #fff; }
   .nav-home:hover { border-color: var(--accent-line); color: var(--accent); }
 
@@ -104,6 +105,11 @@
   @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
   .thanks .big { margin: 0 0 6px; font-size: clamp(19px, 4.9vw, 23px); font-weight: 900; color: var(--green); letter-spacing: -0.5px; line-height: 1.4; }
   .thanks .small { margin: 0; font-size: 13.5px; color: #2f6a53; font-weight: 650; }
+  .next { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 9px; }
+  .next a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 750; text-decoration: none; text-align: center; }
+  .next a:hover { border-color: var(--accent-line); color: var(--accent); }
+  .next a.is-go { background: var(--green-soft); border-color: #b9e0cd; color: #1c6b4c; }
+  .next a.is-go:hover { border-color: var(--green); color: var(--green); }
 
   .foot { margin: 30px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; display: flex; align-items: center; gap: 16px; }
   .foot .qr { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 12px; border: 1px solid var(--line); }
@@ -143,7 +149,10 @@
 <header>
   <div class="nav">
     <a class="brand" href="index.html"><img src="assets/pickle-studio-icon.png" alt="피클 스튜디오 공식 아이콘" width="30" height="30">피클&nbsp;<span>스튜디오</span></a>
-    <a class="nav-home" href="index.html#free">홈으로</a>
+    <div class="nav-links">
+      <a class="nav-home" id="toSurvey" href="diagnosis.html">15분 진단</a>
+      <a class="nav-home" href="index.html#free">홈으로</a>
+    </div>
   </div>
 </header>
 
@@ -224,6 +233,11 @@
 
   </form>
 
+  <div class="next">
+    <a class="is-go" id="nextSurvey" href="diagnosis.html">1단계 무료 15분 진단 설문 이어서 하기 →</a>
+    <a href="index.html#free">무료 자료 · 5단계 안내 보기 →</a>
+  </div>
+
   <section class="foot">
     <img class="qr" src="assets/diagnosis-qr.png" alt="QR — AI비서 무료 진단 체크리스트" width="84" height="84">
     <div class="fmain">
@@ -232,6 +246,7 @@
       <p class="fnote">QR을 찍으면 이 체크리스트가 그대로 열립니다. 상담은 이메일·카카오톡 채널·유튜브로만 받습니다.</p>
       <div class="flinks">
         <a href="index.html">홈페이지</a>
+        <a href="diagnosis.html">1단계 무료 15분 진단 설문</a>
         <a href="index.html#free">무료 체크리스트 · 15분 진단</a>
         <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
         <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브</a>
@@ -294,6 +309,17 @@
     utmChip.textContent = "유입경로 " + utmText;
     utmChip.classList.add("on");
   }
+
+  // 15분 진단 설문으로 넘어갈 때도 지금 유입경로를 그대로 넘깁니다.
+  try {
+    var qs = window.location.search;
+    if (qs) {
+      var s1 = document.getElementById("nextSurvey");
+      if (s1) s1.href = "diagnosis.html" + qs;
+      var s2 = document.getElementById("toSurvey");
+      if (s2) s2.href = "diagnosis.html" + qs;
+    }
+  } catch (e) {}
 
   function answers() {
     var out = {};

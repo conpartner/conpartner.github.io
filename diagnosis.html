@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1단계 무료 15분 진단 설문 | 피클 스튜디오</title>
+<meta name="description" content="다섯 가지만 있다·없다로 답해 주세요. 반복·어려운·귀찮은·복잡한·여러가지 일 가운데 하나라도 있다면 1단계 무료 15분 진단으로 함께 풀어 봅니다. 피클 스튜디오." />
+<meta name="keywords" content="1단계 무료 15분 진단, AI비서 무료 진단, AI비서 설문, 피클 스튜디오, Pickle Studio, AI 컨설팅, 1인기업, 소상공인" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="icon" type="image/png" sizes="1024x1024" href="assets/pickle-studio-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<meta property="og:title" content="1단계 무료 15분 진단 설문 | 피클 스튜디오" />
+<meta property="og:description" content="다섯 문항, 있다 또는 없다. 하나라도 있다면 함께 노력하도록 해요!" />
+<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-icon.png" />
+<style>
+  :root {
+    --bg: #fdf9f2;
+    --bg2: #fff6ea;
+    --surface: #ffffff;
+    --ink: #171a21;
+    --muted: #5a6270;
+    --accent: #e85d22;
+    --accent-soft: #fff1e7;
+    --accent-line: #f6c3a7;
+    --navy: #1c2d46;
+    --green: #157a54;
+    --green-soft: #eaf6f0;
+    --yes: #157a54;
+    --yes-soft: #eaf6f0;
+    --no: #6b7280;
+    --no-soft: #f2f1ed;
+    --line: rgba(23,26,33,0.09);
+    --shadow: 0 12px 30px -22px rgba(28,45,70,0.55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background:
+      radial-gradient(1200px 520px at 50% -260px, #ffe7d3 0%, rgba(255,231,211,0) 70%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg) 60%, var(--bg2) 100%);
+    color: var(--ink);
+    line-height: 1.65;
+    word-break: keep-all;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px 56px; }
+
+  header { background: rgba(255,255,255,0.92); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 20; }
+  .nav { max-width: 720px; margin: 0 auto; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 15px; letter-spacing: -0.2px; white-space: nowrap; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; display: block; }
+  .brand span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .nav-home { font-size: 12.5px; font-weight: 700; color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; white-space: nowrap; background: #fff; }
+  .nav-home:hover { border-color: var(--accent-line); color: var(--accent); }
+
+  .hero { padding: 34px 4px 8px; text-align: center; }
+  .slogan { margin: 0 0 14px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+  .pill { display: inline-block; background: #fff; border: 1px solid var(--accent-line); color: var(--accent); font-size: 12.5px; font-weight: 800; padding: 5px 13px; border-radius: 999px; }
+  h1 { margin: 15px 0 12px; font-size: clamp(25px, 6.6vw, 35px); line-height: 1.28; letter-spacing: -0.8px; }
+  h1 b { color: var(--accent); }
+  .guide { margin: 0 auto; max-width: 480px; color: var(--muted); font-size: 15.5px; }
+  .guide b { color: var(--navy); }
+
+  .progress { margin: 20px auto 6px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--navy); }
+  .dots { display: inline-flex; gap: 6px; }
+  .dots i { width: 9px; height: 9px; border-radius: 999px; background: #e6ddcf; display: block; transition: background .18s ease, transform .18s ease; }
+  .dots i.on { background: var(--accent); transform: scale(1.12); }
+
+  form { margin: 14px 0 0; }
+  .q { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 19px 18px 17px; margin: 14px 0 0; box-shadow: var(--shadow); }
+  .q.needs { border-color: var(--accent-line); background: #fffdfb; }
+  .q-head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; min-width: 0; }
+  .num { flex: 0 0 auto; width: 27px; height: 27px; border-radius: 9px; background: var(--navy); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; letter-spacing: 0.02em; }
+  .q-title { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; min-width: 0; }
+  .tag { flex: 0 0 auto; margin-left: auto; font-size: 11px; font-weight: 800; color: #8a4a20; background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .q-desc { margin: 0 0 13px; padding-left: 37px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  .opts { display: flex; flex-wrap: wrap; gap: 9px; }
+  .opt { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 1 0; min-width: 0; border: 1.5px solid #e8e2d8; background: #fdfbf8; border-radius: 13px; padding: 12px 13px; cursor: pointer; font-size: 15px; font-weight: 750; color: #2c3341; transition: border-color .15s ease, background .15s ease, box-shadow .15s ease; }
+  .opt:hover { border-color: var(--accent-line); background: #fffaf5; }
+  .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .opt .tick { flex: 0 0 auto; width: 18px; height: 18px; border-radius: 999px; border: 1.6px solid #cfc7ba; background: #fff; display: grid; place-items: center; transition: border-color .15s ease, background .15s ease; }
+  .opt .tick::after { content: ""; width: 8px; height: 8px; border-radius: 999px; background: #fff; transform: scale(0); transition: transform .15s ease; }
+  .opt span.lbl { min-width: 0; white-space: nowrap; }
+  .opt input:checked ~ .tick { border-color: var(--navy); background: var(--navy); }
+  .opt input:checked ~ .tick::after { transform: scale(1); }
+  .opt:has(input:checked) { border-color: var(--navy); background: #f2f5fa; box-shadow: 0 6px 16px -14px rgba(28,45,70,0.9); }
+  .opt.yes:has(input:checked) { border-color: var(--yes); background: var(--yes-soft); }
+  .opt.yes:has(input:checked) .tick { border-color: var(--yes); background: var(--yes); }
+  .opt.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+  .opt.no:has(input:checked) .tick { border-color: var(--no); background: var(--no); }
+  .opt input:focus-visible ~ .tick { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  .tally { margin: 16px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .tally .lbl { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .tally .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tally .chip { font-size: 12.5px; font-weight: 800; border-radius: 999px; padding: 4px 11px; background: #f2f1ed; color: #4b5563; border: 1px solid var(--line); }
+  .tally .chip.y { background: var(--yes-soft); color: var(--yes); border-color: #b9e0cd; }
+  .tally .note { font-size: 12.5px; color: var(--muted); font-weight: 650; }
+
+  .highlight { margin: 20px 0 0; border-radius: 22px; padding: 2px; background: linear-gradient(150deg, #f2712f 0%, #e85d22 45%, #1c2d46 100%); box-shadow: 0 20px 44px -32px rgba(232,93,34,0.95); }
+  .highlight .inner { background: linear-gradient(170deg, #fffdfb 0%, #fff4e9 100%); border-radius: 20px; padding: 23px 19px 21px; text-align: center; }
+  .highlight .kicker { margin: 0 0 10px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .highlight .line1 { margin: 0 0 8px; font-size: clamp(19px, 5vw, 24px); font-weight: 900; letter-spacing: -0.6px; line-height: 1.4; color: var(--navy); }
+  .highlight .line2 { margin: 0; font-size: clamp(17px, 4.5vw, 21px); font-weight: 900; letter-spacing: -0.4px; color: var(--accent); }
+  .highlight .sep { display: block; width: 44px; height: 3px; border-radius: 999px; background: var(--accent-line); margin: 0 auto 12px; }
+
+  .cta { margin: 16px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px 18px 20px; box-shadow: var(--shadow); }
+  .cta h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.4px; }
+  .cta p.sub { margin: 0 0 15px; color: var(--muted); font-size: 14px; }
+  .mail-btn { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 56px; padding: 15px 18px; border: 0; border-radius: 15px; background: linear-gradient(180deg, #f2712f 0%, #e85d22 100%); color: #fff; font: inherit; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; text-decoration: none; cursor: pointer; box-shadow: 0 14px 26px -16px rgba(232,93,34,0.95); transition: transform .12s ease, box-shadow .12s ease; text-align: center; }
+  .mail-btn:hover { transform: translateY(-1px); box-shadow: 0 18px 30px -16px rgba(232,93,34,0.95); }
+  .mail-btn:active { transform: translateY(0); }
+  .mail-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .mailaddr { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
+  .mailaddr b { color: var(--navy); font-weight: 700; }
+  .cta-note { margin: 12px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .utm-chip { margin: 12px auto 0; display: none; width: fit-content; max-width: 100%; background: #fff; border: 1px dashed var(--accent-line); color: #9a4a20; border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+  .utm-chip.on { display: block; }
+  .chk-chip { margin: 10px auto 0; display: none; width: fit-content; max-width: 100%; background: var(--yes-soft); border: 1px solid #b9e0cd; color: #1c6b4c; border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+  .chk-chip.on { display: block; }
+
+  .notice { margin: 14px 0 0; border-radius: 14px; padding: 13px 15px; font-size: 13.8px; font-weight: 700; display: none; }
+  .notice.on { display: block; }
+  .notice.warn { background: #fff8e8; border: 1px solid #f0d9a2; color: #8a5a10; }
+  .notice.warn a { color: #8a5a10; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .thanks { margin: 16px 0 0; display: none; background: var(--green-soft); border: 1.5px solid #b9e0cd; border-radius: 18px; padding: 20px 17px; text-align: center; }
+  .thanks.on { display: block; animation: pop .45s cubic-bezier(.2,.9,.25,1.2) both; }
+  @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+  .thanks .big { margin: 0 0 6px; font-size: clamp(19px, 4.9vw, 23px); font-weight: 900; color: var(--green); letter-spacing: -0.5px; line-height: 1.4; }
+  .thanks .small { margin: 0; font-size: 13.5px; color: #2f6a53; font-weight: 650; }
+
+  .cross { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 9px; }
+  .cross a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 750; text-decoration: none; text-align: center; }
+  .cross a:hover { border-color: var(--accent-line); color: var(--accent); }
+
+  .foot { margin: 30px 0 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px 18px; display: flex; align-items: center; gap: 16px; }
+  .foot .qr { flex: 0 0 auto; width: 84px; height: 84px; border-radius: 12px; border: 1px solid var(--line); }
+  .foot .fmain { min-width: 0; }
+  .foot .fname { margin: 0; font-size: 15px; font-weight: 800; }
+  .foot .fslogan { margin: 1px 0 7px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); font-weight: 800; }
+  .foot .fnote { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .foot .flinks { margin: 9px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .foot .flinks a { font-size: 12px; font-weight: 700; color: var(--navy); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px; background: #fdfbf8; }
+  .foot .flinks a:hover { border-color: var(--accent-line); color: var(--accent); }
+  .copyright { margin: 16px 0 0; text-align: center; font-size: 11.5px; color: #8a8f99; }
+
+  @media (max-width: 430px) {
+    .wrap { padding: 0 12px 48px; }
+    .nav { padding: 10px 12px; }
+    .brand { font-size: 14px; }
+    .brand img { width: 27px; height: 27px; }
+    .nav-home { padding: 5px 9px; font-size: 11.5px; }
+    .hero { padding-top: 26px; }
+    .q { border-radius: 17px; padding: 16px 14px 14px; }
+    .q-title { font-size: 16px; }
+    .tag { font-size: 10.5px; padding: 2px 8px; }
+    .q-desc { padding-left: 0; font-size: 13px; }
+    .opts { gap: 8px; }
+    .opt { flex: 1 1 0; padding: 11px 8px; font-size: 14.5px; border-radius: 12px; }
+    .opt .tick { width: 17px; height: 17px; }
+    .highlight .inner { padding: 19px 14px 18px; border-radius: 18px; }
+    .cta { padding: 18px 14px 17px; border-radius: 19px; }
+    .mail-btn { font-size: 16px; min-height: 54px; }
+    .cross a { flex: 1 1 100%; font-size: 13.5px; }
+    .foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .foot .qr { width: 76px; height: 76px; }
+  }
+  @media (max-width: 360px) {
+    .nav-links .nav-home:first-child { display: none; }
+    .q-head { flex-wrap: wrap; }
+    .tag { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/pickle-studio-icon.png" alt="피클 스튜디오 공식 아이콘" width="30" height="30">피클&nbsp;<span>스튜디오</span></a>
+    <div class="nav-links">
+      <a class="nav-home" href="checklist.html">체크리스트</a>
+      <a class="nav-home" href="index.html#free">홈으로</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="slogan">Think and imagine.</p>
+    <span class="pill">1단계 무료 진단 · 다섯 문항 · 1분</span>
+    <h1>1단계 <b>무료 15분 진단</b><br>다섯 문항 설문</h1>
+    <p class="guide">요즘 하시는 일 가운데 <b>있다</b> 또는 <b>없다</b>로만 골라 주세요.<br>고르신 그대로 진단 신청 메일이 열립니다.</p>
+    <div class="progress">
+      <span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span id="progressText">다섯 개 중 0개 선택</span>
+    </div>
+  </section>
+
+  <form id="survey" novalidate>
+
+    <section class="q" data-q="repeat" id="q-repeat">
+      <div class="q-head"><span class="num">01</span><h2 class="q-title">반복적인 일</h2><span class="tag">생산성 증대</span></div>
+      <p class="q-desc">매번 반복되는 일들을 줄여 줍니다.(생산성 증대)</p>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="repeat" value="있다"><span class="tick" aria-hidden="true"></span><span class="lbl">있다</span></label>
+        <label class="opt no"><input type="radio" name="repeat" value="없다"><span class="tick" aria-hidden="true"></span><span class="lbl">없다</span></label>
+      </div>
+    </section>
+
+    <section class="q" data-q="hard" id="q-hard">
+      <div class="q-head"><span class="num">02</span><h2 class="q-title">어려운 일</h2><span class="tag">역량 강화</span></div>
+      <p class="q-desc">힘들고 어려운 일을 대신 해줍니다.(역량 강화)</p>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="hard" value="있다"><span class="tick" aria-hidden="true"></span><span class="lbl">있다</span></label>
+        <label class="opt no"><input type="radio" name="hard" value="없다"><span class="tick" aria-hidden="true"></span><span class="lbl">없다</span></label>
+      </div>
+    </section>
+
+    <section class="q" data-q="chore" id="q-chore">
+      <div class="q-head"><span class="num">03</span><h2 class="q-title">귀찮은 일</h2><span class="tag">업무 대행</span></div>
+      <p class="q-desc">귀찮아서 하기 싫은 일을 대신 시키세요.(업무 대행)</p>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="chore" value="있다"><span class="tick" aria-hidden="true"></span><span class="lbl">있다</span></label>
+        <label class="opt no"><input type="radio" name="chore" value="없다"><span class="tick" aria-hidden="true"></span><span class="lbl">없다</span></label>
+      </div>
+    </section>
+
+    <section class="q" data-q="complex" id="q-complex">
+      <div class="q-head"><span class="num">04</span><h2 class="q-title">복잡한 일</h2><span class="tag">문제 해결</span></div>
+      <p class="q-desc">복잡한 일을 협의하며 해결 해보세요.(문제 해결)</p>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="complex" value="있다"><span class="tick" aria-hidden="true"></span><span class="lbl">있다</span></label>
+        <label class="opt no"><input type="radio" name="complex" value="없다"><span class="tick" aria-hidden="true"></span><span class="lbl">없다</span></label>
+      </div>
+    </section>
+
+    <section class="q" data-q="multi" id="q-multi">
+      <div class="q-head"><span class="num">05</span><h2 class="q-title">여러가지 일</h2><span class="tag">멀티태스킹</span></div>
+      <p class="q-desc">동시에 많은 일을 수행 해줍니다.(멀티태스킹)</p>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="multi" value="있다"><span class="tick" aria-hidden="true"></span><span class="lbl">있다</span></label>
+        <label class="opt no"><input type="radio" name="multi" value="없다"><span class="tick" aria-hidden="true"></span><span class="lbl">없다</span></label>
+      </div>
+    </section>
+
+    <div class="tally" id="tally">
+      <span class="lbl">지금까지</span>
+      <span class="chips">
+        <span class="chip y" id="chipYes">있다 0</span>
+        <span class="chip" id="chipNo">없다 0</span>
+      </span>
+      <span class="note" id="tallyNote">다섯 문항 모두 골라 주세요.</span>
+    </div>
+
+    <section class="highlight" aria-label="안내">
+      <div class="inner">
+        <p class="kicker">One is enough</p>
+        <p class="line1">위 다섯가지에 해당하는 경우가 하나라도 있다면 함께 노력하도록 해요!</p>
+        <span class="sep" aria-hidden="true"></span>
+        <p class="line2">함께 생각하고 상상하면 돼요!</p>
+      </div>
+    </section>
+
+    <section class="cta" id="cta">
+      <h2>고르신 그대로 무료 15분 진단 신청</h2>
+      <p class="sub">아래 버튼을 누르면 다섯 문항 응답·해당 개수·유입경로가 메일 제목과 본문에 그대로 담겨 열립니다. 보내기만 하면 접수됩니다.</p>
+      <a class="mail-btn" id="mailBtn" href="mailto:jinhonet@gmail.com">이메일로 무료 15분 진단 신청하기</a>
+      <p class="mailaddr">상담 이메일 <b>jinhonet@gmail.com</b></p>
+      <p class="utm-chip" id="utmChip"></p>
+      <p class="chk-chip" id="chkChip"></p>
+      <p class="notice warn" id="missing" role="status"></p>
+      <div class="thanks" id="thanks" role="status" aria-live="polite">
+        <p class="big">조속하게 응답하도록 하겠습니다. 함께 성공해요!</p>
+        <p class="small">메일 앱이 열리면 그대로 보내 주세요. 보내주신 순서대로 정성껏 답장드립니다.</p>
+      </div>
+      <p class="cta-note">메일 아래에 성함과 연락받으실 이메일(또는 카카오톡 ID)을 적어 주시면 더 빠르게 안내드립니다. 보내주신 내용은 상담 응대에만 사용합니다.</p>
+    </section>
+
+    <div class="cross">
+      <a href="checklist.html" id="toChecklist">무료 진단 체크리스트 함께 보기 →</a>
+      <a href="index.html#free">무료 자료 · 5단계 안내 보기 →</a>
+    </div>
+  </form>
+
+  <section class="foot">
+    <img class="qr" src="assets/diagnosis-survey-qr.png" alt="QR — 1단계 무료 15분 진단 설문" width="84" height="84">
+    <div class="fmain">
+      <p class="fslogan">Think and imagine.</p>
+      <p class="fname">피클 스튜디오 (Pickle Studio)</p>
+      <p class="fnote">QR을 찍으면 이 무료 15분 진단 설문이 그대로 열립니다. 상담은 이메일·카카오톡 채널·유튜브로만 받습니다.</p>
+      <div class="flinks">
+        <a href="index.html">홈페이지</a>
+        <a href="checklist.html">무료 체크리스트</a>
+        <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
+        <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="copyright">© 2026 피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
+</main>
+
+<script>
+(function () {
+  var FIELDS = [
+    { key: "repeat",  label: "반복적인 일" },
+    { key: "hard",    label: "어려운 일" },
+    { key: "chore",   label: "귀찮은 일" },
+    { key: "complex", label: "복잡한 일" },
+    { key: "multi",   label: "여러가지 일" }
+  ];
+  var TO = "jinhonet@gmail.com";
+  var PAGE = "https://conpartner.github.io/diagnosis.html";
+
+  var form = document.getElementById("survey");
+  var mailBtn = document.getElementById("mailBtn");
+  var thanks = document.getElementById("thanks");
+  var missing = document.getElementById("missing");
+  var utmChip = document.getElementById("utmChip");
+  var chkChip = document.getElementById("chkChip");
+  var progressText = document.getElementById("progressText");
+  var dots = document.getElementById("dots").getElementsByTagName("i");
+  var chipYes = document.getElementById("chipYes");
+  var chipNo = document.getElementById("chipNo");
+  var tallyNote = document.getElementById("tallyNote");
+
+  // 유입경로(UTM) — 페이지에 붙어 온 값, 없으면 이전 방문에서 저장한 값.
+  function readUtm() {
+    var params = new URLSearchParams(window.location.search);
+    var utm = {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = params.get(k);
+      if (v) utm[k] = v;
+    });
+    if (!Object.keys(utm).length) {
+      try {
+        var saved = sessionStorage.getItem("pickle_utm");
+        if (saved) utm = JSON.parse(saved);
+      } catch (e) {}
+    } else {
+      try { sessionStorage.setItem("pickle_utm", JSON.stringify(utm)); } catch (e) {}
+    }
+    if (!utm.utm_source && document.referrer) {
+      try {
+        var host = new URL(document.referrer).hostname.replace(/^www\./, "");
+        if (host && host !== "conpartner.github.io") utm.utm_source = host;
+      } catch (e) {}
+    }
+    return utm;
+  }
+
+  var UTM = readUtm();
+  var utmText = Object.keys(UTM).map(function (k) { return k + "=" + UTM[k]; }).join(" · ");
+  if (utmText) {
+    utmChip.textContent = "유입경로 " + utmText;
+    utmChip.classList.add("on");
+  }
+
+  // 체크리스트(checklist.html)에서 넘어온 경우 그 결과를 함께 담습니다.
+  var CHK = null;
+  try {
+    var raw = sessionStorage.getItem("pickle_diag");
+    if (raw) {
+      var o = JSON.parse(raw);
+      var names = { job: "직업", biz: "사업자", exp: "AI비서 경험", price: "AI비서 가격", money: "돈을 벌고 싶다" };
+      var picked = Object.keys(names).filter(function (k) { return o && o[k]; });
+      if (picked.length) {
+        CHK = { labels: names, data: o, keys: picked };
+        chkChip.textContent = "체크리스트 결과 함께 담김 · " + picked.map(function (k) { return names[k] + "=" + o[k]; }).join(" / ");
+        chkChip.classList.add("on");
+      }
+    }
+  } catch (e) { CHK = null; }
+
+  // 체크리스트 링크에도 지금 유입경로를 그대로 넘깁니다.
+  try {
+    var toChk = document.getElementById("toChecklist");
+    if (toChk && window.location.search) toChk.href = "checklist.html" + window.location.search;
+  } catch (e) {}
+
+  function answers() {
+    var out = {};
+    FIELDS.forEach(function (f) {
+      var el = form.querySelector('input[name="' + f.key + '"]:checked');
+      out[f.key] = el ? el.value : "";
+    });
+    return out;
+  }
+
+  function yesCount(a) {
+    var n = 0;
+    FIELDS.forEach(function (f) { if (a[f.key] === "있다") n++; });
+    return n;
+  }
+
+  function stamp() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes()) + " (KST)";
+  }
+
+  function buildMailto(onlyFilled) {
+    var a = answers();
+    var n = 0, answered = 0;
+    FIELDS.forEach(function (f) {
+      if (a[f.key]) answered++;
+      if (a[f.key] === "있다") n++;
+    });
+    var subject = "[무료 15분 진단] 반복/어려운/귀찮은/복잡한/여러가지 응답 요약" + (UTM.utm_source ? " · " + UTM.utm_source : "");
+    var lines = [];
+    lines.push("안녕하세요. 1단계 무료 15분 진단 설문으로 상담을 신청합니다.");
+    lines.push("");
+    FIELDS.forEach(function (f) {
+      lines.push(f.label + ": " + (a[f.key] || "(선택 안 함)"));
+    });
+    lines.push("");
+    lines.push("해당 개수: " + n + "개 (있다 기준, 응답 " + answered + "/5)");
+    lines.push("유입경로(UTM): " + (utmText || "(직접 방문)"));
+    if (CHK) {
+      lines.push("체크리스트 결과: " + CHK.keys.map(function (k) { return CHK.labels[k] + "=" + CHK.data[k]; }).join(" / "));
+    }
+    lines.push("신청 페이지: " + PAGE);
+    lines.push("신청 시각: " + stamp());
+    lines.push("");
+    lines.push("성함과 연락받으실 이메일(또는 카카오톡 ID)을 이 메일 아래에 적어 주세요.");
+    lines.push("보내주신 내용은 상담 응대에만 사용합니다.");
+    return "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+
+  function refresh() {
+    var a = answers();
+    var answered = 0, yes = 0, no = 0;
+    FIELDS.forEach(function (f, i) {
+      var v = a[f.key];
+      var on = !!v;
+      if (on) answered++;
+      if (v === "있다") yes++;
+      if (v === "없다") no++;
+      if (dots[i]) dots[i].className = on ? "on" : "";
+      var q = document.getElementById("q-" + f.key);
+      if (q) q.classList.toggle("needs", !on && form.dataset.tried === "1");
+    });
+    progressText.textContent = "다섯 개 중 " + answered + "개 선택";
+    chipYes.textContent = "있다 " + yes;
+    chipNo.textContent = "없다 " + no;
+    if (answered < FIELDS.length) {
+      tallyNote.textContent = (FIELDS.length - answered) + "문항 남았습니다.";
+    } else if (yes > 0) {
+      tallyNote.textContent = "있다 " + yes + "개 — 함께 풀어 보면 됩니다.";
+    } else {
+      tallyNote.textContent = "지금은 없다고 답하셨어요. 그래도 함께 보면 좋습니다.";
+    }
+    mailBtn.setAttribute("href", buildMailto());
+    return { answered: answered, yes: yes };
+  }
+
+  var savedSel = {};
+  try { savedSel = JSON.parse(sessionStorage.getItem("pickle_survey") || "{}"); } catch (e) {}
+
+  form.addEventListener("change", function (ev) {
+    if (ev.target && ev.target.name) {
+      try {
+        var s = {};
+        var a = answers();
+        FIELDS.forEach(function (f) { if (a[f.key]) s[f.key] = a[f.key]; });
+        sessionStorage.setItem("pickle_survey", JSON.stringify(s));
+      } catch (e) {}
+      missing.classList.remove("on");
+    }
+    refresh();
+  });
+
+  mailBtn.addEventListener("click", function (ev) {
+    form.dataset.tried = "1";
+    var r = refresh();
+    if (r.answered < FIELDS.length) {
+      ev.preventDefault();
+      var a = answers();
+      var left = FIELDS.filter(function (f) { return !a[f.key]; }).map(function (f) { return f.label; });
+      missing.innerHTML = left.length + "개 항목만 더 고르면 맞춤 진단이 가능합니다 (" + left.join(", ") + "). " +
+        "고르지 않은 채로 보내시려면 <a href=\"" + buildMailto(true) + "\">선택한 내용만으로 보내기</a>를 눌러 주세요.";
+      missing.classList.add("on");
+      var firstKey = FIELDS.filter(function (f) { return !a[f.key]; })[0].key;
+      var first = document.getElementById("q-" + firstKey);
+      if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    missing.classList.remove("on");
+    thanks.classList.add("on");
+    if (window.innerWidth < 760) {
+      setTimeout(function () { thanks.scrollIntoView({ behavior: "smooth", block: "center" }); }, 60);
+    }
+  });
+
+  // 이전 선택 복원
+  FIELDS.forEach(function (f) {
+    if (savedSel[f.key]) {
+      var val = savedSel[f.key];
+      var el = form.querySelector('input[name="' + f.key + '"][value="' + val + '"]');
+      if (el) el.checked = true;
+    }
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

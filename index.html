@@ -532,6 +532,15 @@
     padding: 11px 18px;
     white-space: nowrap;
   }
+  .diag-card.is-survey {
+    margin-top: -6px;
+    background: linear-gradient(120deg, #eef7f3 0%, #ffffff 55%, #eaf1f8 100%);
+    border-color: #b9e0cd;
+    box-shadow: 0 16px 36px -30px rgba(21,122,84,0.75);
+  }
+  .diag-card.is-survey:hover { border-color: var(--green); box-shadow: 0 20px 40px -28px rgba(21,122,84,0.85); }
+  .diag-card.is-survey .diag-ic { background: var(--green); }
+  .diag-card.is-survey .diag-go { background: var(--green); }
   @media (max-width: 620px) {
     .diag-card { display: grid; grid-template-columns: 46px 1fr; gap: 10px 12px; align-items: center; padding: 17px 16px; }
     .diag-ic { grid-column: 1; grid-row: 1; }
@@ -697,7 +706,7 @@
     <h1 data-i18n="hero.h1">혼자 일하는 사장님도<br>4개 본부 20개 팀을 거느릴 수 있습니다</h1>
     <p class="lead" data-i18n="hero.lead">대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다</p>
     <p data-i18n="hero.p">AI를 막연하게 배우는 대신, 우리 가게에 맞는 <strong>가상 조직도</strong>와 <strong>팀별 목표·업무 분장</strong>부터 함께 세팅해 바로 일하게 만듭니다.</p>
-    <a class="btn-primary" href="#contact" data-i18n="hero.cta">1단계 무료 진단 신청하기</a>
+    <a class="btn-primary" id="hero-cta" href="diagnosis.html" data-i18n="hero.cta">1단계 무료 진단 신청하기</a>
     <a class="btn-ghost" href="#free" data-i18n="hero.free">무료 체크리스트 받기 →</a>
   </section>
 
@@ -710,6 +719,14 @@
           <span data-i18n="diag.desc">해당하는 항목을 하나씩 골라 주세요. 다섯 문항이면 1분, 고르신 내용 그대로 상담 신청 메일이 열립니다.</span>
         </span>
         <span class="diag-go" data-i18n="diag.go">체크리스트 열기 →</span>
+      </a>
+      <a class="diag-card is-survey" id="survey-entry" href="diagnosis.html">
+        <span class="diag-ic" aria-hidden="true">✓</span>
+        <span class="diag-txt">
+          <b data-i18n="diag2.title">1단계 무료 15분 진단 설문</b>
+          <span data-i18n="diag2.desc">다섯 문항에 있다·없다로만 답하면 끝. 하나라도 있다면 함께 풀어 봅니다. 고르신 그대로 진단 신청 메일이 열립니다.</span>
+        </span>
+        <span class="diag-go" data-i18n="diag2.go">설문 시작하기 →</span>
       </a>
       <div class="lm-box">
         <span class="lm-pill" data-lm="pill">무료 자료</span>
@@ -1002,6 +1019,9 @@
       "diag.title": "AI비서 무료 진단 체크리스트",
       "diag.desc": "해당하는 항목을 하나씩 골라 주세요. 다섯 문항이면 1분, 고르신 내용 그대로 상담 신청 메일이 열립니다.",
       "diag.go": "체크리스트 열기 →",
+      "diag2.title": "1단계 무료 15분 진단 설문",
+      "diag2.desc": "다섯 문항에 있다·없다로만 답하면 끝. 하나라도 있다면 함께 풀어 봅니다. 고르신 그대로 진단 신청 메일이 열립니다.",
+      "diag2.go": "설문 시작하기 →",
       "hero.pill": "1인 기업 · 소상공인 맞춤형 AI 비서 세팅",
       "hero.h1": "혼자 일하는 사장님도<br>4개 본부 20개 팀을 거느릴 수 있습니다",
       "hero.lead": "대표님은 생각하고 상상만 하세요 — 실행과 관리는 AI 조직이 움직입니다",
@@ -1102,6 +1122,9 @@
       "diag.title": "Free AI assistant diagnosis checklist",
       "diag.desc": "Choose one answer for each item. Five questions take a minute, and a consultation email opens with your answers already filled in.",
       "diag.go": "Open the checklist →",
+      "diag2.title": "Step 1 free 15-minute diagnosis survey",
+      "diag2.desc": "Five questions, answered with yes or no. If even one applies, we work on it together — the request email opens with your answers already filled in.",
+      "diag2.go": "Start the survey →",
       "hero.pill": "AI assistant setup for solopreneurs and small businesses",
       "hero.h1": "Even a one-person business<br>can run 4 divisions and 20 teams",
       "hero.lead": "You think and imagine. Your AI organization handles the execution and the management.",
@@ -1202,6 +1225,9 @@
       "diag.title": "AI秘書 無料診断チェックリスト",
       "diag.desc": "当てはまる項目を一つずつ選んでください。5問で1分、選んだ内容がそのまま入った相談メールが開きます。",
       "diag.go": "チェックリストを開く →",
+      "diag2.title": "ステップ1 無料15分診断アンケート",
+      "diag2.desc": "5問に「ある・ない」で答えるだけ。一つでも当てはまれば一緒に取り組みます。選んだ内容がそのまま入った相談メールが開きます。",
+      "diag2.go": "アンケートを始める →",
       "hero.pill": "個人事業主・中小事業者向け AI アシスタント構築",
       "hero.h1": "ひとりで働く社長でも<br>4本部・20チームを率いられます",
       "hero.lead": "社長は考え、想像するだけ。実行と管理は AI 組織が担います。",
@@ -1302,6 +1328,9 @@
       "diag.title": "AI助理免费诊断清单",
       "diag.desc": "请每项各选一个。五道题只需一分钟，所选内容会直接填入咨询邮件。",
       "diag.go": "打开清单 →",
+      "diag2.title": "第一步 免费15分钟诊断问卷",
+      "diag2.desc": "五道题只需回答「有」或「没有」。只要有一项符合，就一起想办法。所选内容会直接填入诊断申请邮件。",
+      "diag2.go": "开始问卷 →",
       "hero.pill": "为个人企业与小微企业量身定制的 AI 助理搭建",
       "hero.h1": "一个人经营，<br>也能带领 4 大本部与 20 个团队",
       "hero.lead": "您只需思考和想象，执行与管理交给 AI 组织。",
@@ -1824,10 +1853,14 @@
     }
   });
 
-  // 무료 진단 체크리스트로도 utm 을 그대로 넘깁니다.
+  // 무료 진단 체크리스트·15분 진단 설문으로도 utm 을 그대로 넘깁니다.
   try {
     var diagEntry = document.getElementById("diag-entry");
     if (diagEntry && window.location.search) diagEntry.href = "checklist.html" + window.location.search;
+    var surveyEntry = document.getElementById("survey-entry");
+    if (surveyEntry && window.location.search) surveyEntry.href = "diagnosis.html" + window.location.search;
+    var heroCta = document.getElementById("hero-cta");
+    if (heroCta && window.location.search) heroCta.href = "diagnosis.html" + window.location.search;
   } catch (e) {}
 
   // SNS 프로필·소식 링크처럼 utm 만 붙어 들어온 방문자는
