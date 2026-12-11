@@ -314,7 +314,7 @@
     var a = answers();
     var picked = FIELDS.filter(function (f) { return a[f.key]; });
     var head = picked.length ? picked.map(function (f) { return a[f.key]; }).join(" / ") : "체크리스트";
-    var subject = "[AI비서 무료 진단] " + head;
+    var subject = "[AI비서 무료 진단] " + head + (UTM.utm_source ? " · " + UTM.utm_source : "");
     var lines = [];
     lines.push("안녕하세요. AI비서 무료 진단 체크리스트로 상담을 신청합니다.");
     lines.push("");
