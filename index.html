@@ -1729,6 +1729,17 @@
       });
     }
   });
+
+  // SNS 프로필·소식 링크처럼 utm 만 붙어 들어온 방문자는
+  // 무료 체크리스트·15분 무료 진단 섹션으로 바로 이동합니다(해시가 있으면 그대로).
+  try {
+    if (!window.location.hash && utm.utm_source) {
+      window.setTimeout(function () {
+        var free = document.getElementById("free");
+        if (free) free.scrollIntoView();
+      }, 80);
+    }
+  } catch (e) {}
 })();
 </script>
 </body>
