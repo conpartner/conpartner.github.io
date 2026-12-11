@@ -492,6 +492,53 @@
 
   /* ---- free checklist + free diagnosis form ---- */
   .free-sec { margin-top: 34px; }
+  .diag-card {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    background: linear-gradient(120deg, #fff7ef 0%, #ffffff 55%, #fff2e6 100%);
+    border: 1.5px solid #f3c6ab;
+    border-radius: 18px;
+    padding: 20px 22px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 16px 36px -30px rgba(232,93,34,0.9);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+  }
+  .diag-card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 20px 40px -28px rgba(232,93,34,0.95); }
+  .diag-ic {
+    flex: 0 0 auto;
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+  }
+  .diag-txt { min-width: 0; flex: 1 1 auto; }
+  .diag-txt b { display: block; font-size: 17px; letter-spacing: -0.3px; }
+  .diag-txt span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .diag-go {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 11px 18px;
+    white-space: nowrap;
+  }
+  @media (max-width: 620px) {
+    .diag-card { display: grid; grid-template-columns: 46px 1fr; gap: 10px 12px; align-items: center; padding: 17px 16px; }
+    .diag-ic { grid-column: 1; grid-row: 1; }
+    .diag-txt { grid-column: 2; grid-row: 1; }
+    .diag-txt b { font-size: 16px; }
+    .diag-go { grid-column: 1 / -1; grid-row: 2; width: 100%; text-align: center; padding: 12px 14px; }
+  }
   .free-grid {
     display: grid;
     grid-template-columns: 0.95fr 1.05fr;
@@ -656,6 +703,14 @@
 
   <section id="free" class="free-sec">
     <div class="free-grid">
+      <a class="diag-card" id="diag-entry" href="checklist.html">
+        <span class="diag-ic" aria-hidden="true">📋</span>
+        <span class="diag-txt">
+          <b>AI비서 무료 진단 체크리스트</b>
+          <span>해당하는 항목을 하나씩 골라 주세요. 다섯 문항이면 1분, 고르신 내용 그대로 상담 신청 메일이 열립니다.</span>
+        </span>
+        <span class="diag-go">체크리스트 열기 →</span>
+      </a>
       <div class="lm-box">
         <span class="lm-pill" data-lm="pill">무료 자료</span>
         <h2 data-lm="title">AI 비서 아침 5분 루틴 체크리스트</h2>
@@ -1756,6 +1811,12 @@
       });
     }
   });
+
+  // 무료 진단 체크리스트로도 utm 을 그대로 넘깁니다.
+  try {
+    var diagEntry = document.getElementById("diag-entry");
+    if (diagEntry && window.location.search) diagEntry.href = "checklist.html" + window.location.search;
+  } catch (e) {}
 
   // SNS 프로필·소식 링크처럼 utm 만 붙어 들어온 방문자는
   // 무료 체크리스트·15분 무료 진단 섹션으로 바로 이동합니다(해시가 있으면 그대로).
