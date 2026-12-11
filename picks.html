@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>소상공인 추천 장비·꿀템 | 매장과 1인 기업에 실제로 쓰이는 도구 — 피클 스튜디오</title>
+<meta name="description" content="매장 계산대, 1인 사무실, 외국인 응대, 생활 자리에서 반복되는 손을 줄여 주는 장비와 꿀템을 네 갈래로 정리했습니다. 무엇을 어떤 기준으로 고르면 되는지, 어느 피클 에피소드에서 다뤘는지 함께 안내합니다. 제휴 링크는 준비 중이며, 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다." />
+<meta name="keywords" content="소상공인 추천 장비, 매장 장비, QR 리뷰 스탠드, 라벨프린터, 핀마이크, 번역 이어폰, 1인기업 업무도구, 생활 꿀템, 피클스튜디오, 쉐어링크, 제휴 링크, 대가성 표시" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="canonical" href="https://conpartner.github.io/picks.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
+<meta property="og:title" content="소상공인 추천 장비·꿀템 | 매장과 1인 기업에 실제로 쓰이는 도구" />
+<meta property="og:description" content="계산대의 반복되는 손, 좁은 책상, 외국인 손님 응대, 매일 쓰는 생활 자리. 네 갈래로 나눠 고르는 기준과 연계 에피소드를 함께 정리했습니다." />
+<meta property="og:url" content="https://conpartner.github.io/picks.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png" />
+<link rel="icon" type="image/png" sizes="1024x1024" href="assets/pickle-studio-icon.png" />
+<link rel="stylesheet" href="guide.css" />
+<style>
+  /* picks.html 전용 스타일 — guide.css 위에 얹습니다 */
+  html { scroll-behavior: smooth; }
+  .topbar-inner .navset { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .topbar-inner .navset a { border: 0; }
+  .disc {
+    background: #fff7ef;
+    border: 2px solid #f3c6ab;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    line-height: 1.78;
+    color: var(--body);
+  }
+  .disc + .disc { margin-top: -10px; }
+  .disc p { margin: 0 0 10px; }
+  .disc p:last-child { margin-bottom: 0; }
+  .disc .dlabel {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: #a83f10;
+    background: #ffe2cf;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .disc strong { color: #a83f10; }
+  .disc.ai { background: #f3f7fb; border-color: #c3d5e8; }
+  .disc.ai .dlabel { color: #1c2d46; background: #dde8f4; }
+  .disc.ai strong { color: var(--navy); }
+  .pick-note {
+    background: #f6f8fc;
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+  .pick-note b { color: var(--navy); }
+  .cat { margin: 8px 0 0; }
+  .cat-lead { font-size: 16px; margin: 0 0 16px; color: var(--body); }
+  .epref {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px 12px 12px 4px;
+    padding: 12px 16px;
+    margin: 0 0 20px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .epref .k {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-right: 8px;
+  }
+  .epref a { color: var(--navy); border-bottom: 1px solid rgba(28,45,70,0.25); font-weight: 700; }
+  .epref a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .picks {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 700px) {
+    .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  }
+  .pick {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 14px;
+    min-width: 0;
+  }
+  .pick-cat {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .pick h3 { margin: 0 0 8px; font-size: 17.5px; line-height: 1.4; }
+  .pick .why { margin: 0 0 10px; font-size: 14.5px; line-height: 1.72; color: var(--body); }
+  .pick .how {
+    margin: 0 0 12px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    background: #fbfaf7;
+    border: 1px dashed var(--line-strong);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .pick .how b { display: block; margin-bottom: 2px; font-size: 11.5px; letter-spacing: 0.06em; color: var(--navy); }
+  .pick .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: auto 0 10px; }
+  .soon {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f3f0ea;
+    border: 1px dashed rgba(90,98,112,0.45);
+    border-radius: 999px;
+    padding: 7px 13px;
+    line-height: 1.4;
+  }
+  .pick-ep {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    border-bottom: 1px solid rgba(28,45,70,0.25);
+  }
+  .pick-ep:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .pick-ad {
+    margin: 0;
+    padding-top: 9px;
+    border-top: 1px dashed var(--line);
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: #8a909b;
+  }
+  .criteria { margin: 0 0 6px; padding-left: 1.2em; font-size: 15.5px; }
+  .criteria li { margin-bottom: 8px; }
+  .criteria b { color: var(--navy); }
+  .picks-foot { padding: 30px 20px 44px; }
+  .picks-foot .pf-brand { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .picks-foot .pf-brand img { width: 118px; height: auto; display: block; }
+  .picks-foot .pf-slogan { font-family: "Noto Serif KR", Georgia, "Times New Roman", serif; letter-spacing: 0.2em; font-size: 12.5px; color: var(--navy); }
+  .picks-foot .pf-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; margin: 16px 0 0; font-size: 13px; font-weight: 700; }
+  .picks-foot .pf-links a { color: var(--navy); border-bottom: 1px solid rgba(28,45,70,0.25); }
+  .picks-foot .pf-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .picks-foot .pf-qr { margin: 18px 0 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .picks-foot .pf-qr img { width: 112px; height: auto; background: #fff; padding: 5px; border-radius: 8px; border: 1px solid var(--line); }
+  .picks-foot .pf-qr span { font-size: 11.5px; color: var(--muted); }
+  .picks-foot .pf-copy { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
+  @media (max-width: 480px) {
+    .disc { padding: 15px 14px; font-size: 14px; }
+    .epref { font-size: 13.5px; }
+    .pick { padding: 16px 15px 12px; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "소상공인 추천 장비·꿀템",
+  "description": "매장 계산대, 1인 사무실, 외국인 응대, 생활 자리에서 반복되는 손을 줄여 주는 장비와 꿀템을 네 갈래로 정리한 피클 스튜디오 추천 페이지.",
+  "url": "https://conpartner.github.io/picks.html",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-11",
+  "dateModified": "2026-12-11",
+  "isPartOf": { "@type": "WebSite", "name": "피클 스튜디오 (Pickle Studio)", "url": "https://conpartner.github.io/" },
+  "publisher": {
+    "@type": "Organization",
+    "name": "피클 스튜디오 (Pickle Studio)",
+    "logo": { "@type": "ImageObject", "url": "https://conpartner.github.io/assets/pickle-studio-logo.png" }
+  },
+  "mainEntity": {
+    "@type": "ItemList",
+    "name": "소상공인 추천 장비·꿀템 네 갈래",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "매장 QR·결제·운영 장비" },
+      { "@type": "ListItem", "position": 2, "name": "재택·1인 기업 업무 도구" },
+      { "@type": "ListItem", "position": 3, "name": "외국인 응대·통역·촬영 장비" },
+      { "@type": "ListItem", "position": 4, "name": "생활·건강·소상공인 꿀템" }
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><img src="assets/pickle-studio-mark.png" alt="" width="30" height="30" style="width:30px;height:30px;padding:3px;background:#fff8f0;border-radius:9px;display:block;object-fit:contain;" />피클 <span>스튜디오</span></a>
+    <span class="navset">
+      <a href="diagnosis.html">무료 진단</a>
+      <a href="ep5.html">에피소드 해설</a>
+      <a href="./">홈으로</a>
+    </span>
+  </div>
+</div>
+
+<div class="wrap">
+<article>
+
+  <div class="disc">
+    <span class="dlabel">광고·대가성 안내</span>
+    <p>이 페이지는 <strong>토스쇼핑 쉐어링크, 쿠팡 파트너스, G마켓 큐레이터, 네이버 쇼핑커넥트</strong> 등 제휴 활동의 일환으로 운영됩니다. 페이지에 놓인 상품 링크를 통해 구매가 발생하면 피클 스튜디오는 해당 플랫폼으로부터 일정 수수료를 지급받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.</p>
+    <p>어떤 상품을 어떤 순서로 놓을지는 <strong>매장에서 반복되는 불편을 기준으로 피클 스튜디오가 직접 정했습니다</strong>. 수수료가 높다는 이유로 순서를 바꾸지 않습니다.</p>
+    <p>현재 제휴 링크는 발급 전이라 각 카드의 버튼이 <strong>제휴 링크 준비 중(1단계 연결 후 오픈)</strong>으로 표시되어 있습니다. 링크가 열리면 이 안내와 카드별 문구를 함께 유지합니다.</p>
+  </div>
+
+  <div class="disc ai">
+    <span class="dlabel">AI 가상인물 안내</span>
+    <p>피클 스튜디오의 영상과 이미지 콘텐츠에는 <strong>AI로 생성한 가상인물</strong>이 등장합니다. 2026년 6월 1일 시행된 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따라, 가상인물이 상품을 소개하는 회차에는 영상 화면의 인물 가까운 위치와 설명란, 상세 해설 글 첫 부분에 가상인물임을 표시합니다.</p>
+    <p>가상인물이 실제로 써 본 것처럼 꾸미지 않습니다. 이 페이지의 상품 설명은 <strong>직접 사용한 후기가 아니라, 매장에서 확인한 불편과 공개된 제품 사양을 기준으로 정리한 내용</strong>입니다.</p>
+  </div>
+
+  <header class="ep-head" style="border-bottom:0;padding-bottom:6px;margin-bottom:0;">
+    <span class="ep-tag">추천 장비·꿀템 · 피클 스튜디오</span>
+    <h1>소상공인 추천 장비·꿀템<br />하루의 손을 줄여 주는 네 갈래</h1>
+    <p class="lead">물건을 많이 아는 것보다, <strong>어디에 놓으면 하루에 몇 번 손이 덜 가는지</strong>가 중요합니다. 계산대, 좁은 책상, 외국인 손님 앞, 그리고 매장과 집 사이의 생활 자리에서 반복되는 일을 기계와 종이 쪽으로 넘기는 도구만 골랐습니다.</p>
+    <ul class="meta">
+      <li>기준일 <b>2026. 12. 11.</b></li>
+      <li>수록 <b>17개 아이템 · 4개 카테고리</b></li>
+      <li>링크 상태 <b>제휴 링크 준비 중</b></li>
+      <li>가격 <b>판매처에서 확인</b></li>
+    </ul>
+  </header>
+
+  <div class="pick-note">
+    <p><b>이 페이지를 읽는 방법.</b> 각 카드에는 ① 어떤 상황에서 쓰는지, ② 살 때 무엇을 확인하면 되는지, ③ 어느 피클 에피소드에서 다뤘는지가 함께 적혀 있습니다. 가격, 재고, 배송은 판매처 사정에 따라 달라지므로 이 페이지에 숫자로 적지 않았습니다. 구매 전 판매처 화면에서 확인해 주세요.</p>
+    <p style="margin-bottom:0;"><b>링크가 아직 없는 이유.</b> 제휴 프로그램 가입과 링크 발급이 1단계 작업으로 남아 있습니다. 그전까지는 각 카드의 <b>해설 보기</b>를 눌러 해당 회차의 상세 글을 먼저 보실 수 있습니다. 빈 링크나 엉뚱한 주소로 보내지 않으려고 버튼을 잠가 두었습니다.</p>
+  </div>
+
+  <div class="summary" style="margin-top:22px;">
+    <h2 style="margin:0 0 10px;">고르는 기준 네 가지</h2>
+    <ol class="criteria">
+      <li><b>하루 반복 횟수가 많은 일인가.</b> 한 달에 한 번 쓰는 물건보다 하루에 다섯 번 손이 가는 자리를 먼저 봅니다.</li>
+      <li><b>직원이 바뀌어도 설명 없이 쓸 수 있는가.</b> 알바생이 하루 만에 그만두는 매장에서 매뉴얼이 필요한 장비는 결국 서랍으로 갑니다.</li>
+      <li><b>소모품과 대체품이 흔한가.</b> 전용 용지, 전용 케이블만 쓰는 제품은 단종되면 같이 버려야 합니다.</li>
+      <li><b>콘텐츠에서 이미 다룬 상황과 이어지는가.</b> 영상에서 보여 드린 사용 장면과 실제로 사는 물건이 다르면 설명이 거짓이 됩니다.</li>
+    </ol>
+  </div>
+
+  <nav class="toc" aria-label="목차">
+    <p>네 갈래</p>
+    <ol>
+      <li><a href="#store">매장 QR·결제·운영 장비</a></li>
+      <li><a href="#desk">재택·1인 기업 업무 도구</a></li>
+      <li><a href="#guest">외국인 응대·통역·촬영 장비</a></li>
+      <li><a href="#living">생활·건강·소상공인 꿀템</a></li>
+    </ol>
+  </nav>
+
+  <section class="cat" id="store">
+    <h2><span class="num">01</span>매장 QR·결제·운영 장비</h2>
+    <p class="cat-lead">매장에서 하루에 가장 많이 반복되는 손은 계산대에서 일어납니다. 영수증을 끊고, 가격표를 새로 붙이고, 손님께 리뷰를 부탁하고, 예약을 받아 적는 일은 하나하나 짧지만 하루로 모으면 한 시간이 넘게 사라집니다. 이 갈래는 그 네 가지를 기계와 종이 쪽으로 넘기는 도구만 모았습니다. 기준은 화려한 기능이 아니라 소모품이 흔하고, 직원이 바뀌어도 설명 없이 쓸 수 있으며, 전원이 꺼져도 매출이 멈추지 않는 것입니다.</p>
+    <p class="cat-lead">무인 주문이나 QR 리뷰를 처음 들이는 매장이라면 한 번에 다 바꾸지 마세요. 리뷰 스탠드처럼 되돌리기 쉬운 것부터 두 주 간격으로 하나씩 늘리는 편이 안전합니다. 기기는 매장 조명과 손님 동선을 먼저 보고 자리를 정한 뒤 사야, 사 놓고 서랍에 넣어 두는 일이 줄어듭니다. 계산대 폭이 좁은 매장은 세로로 세우는 제품을, 테이블이 넓은 매장은 눕혀 두는 제품을 고르면 같은 값으로 더 편하게 씁니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a> · <a href="ep5.html">EP.05 예약·알림까지 말로 끝내기</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">매장 장비</span>
+        <h3>QR 리뷰 아크릴 스탠드</h3>
+        <p class="why">계산이 끝난 자리에서 손님이 바로 QR을 찍게 만드는 물건입니다. 말로 부탁하는 것보다 눈에 보이게 두는 쪽이 실제 응답이 높습니다. 문구를 인쇄해 끼우는 방식이면 이벤트가 바뀔 때 판만 갈면 됩니다.</p>
+        <p class="how"><b>살 때 확인</b>받침 무게로 잘 넘어지지 않는지, A6에서 A7 크기인지, 문구를 앞뒤로 교체할 수 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">매장 장비</span>
+        <h3>미니 블루투스 라벨프린터</h3>
+        <p class="why">가격표, 유통기한, 포장 라벨을 휴대폰에서 바로 찍습니다. 손글씨로 쓰던 가격표를 없애면 손님이 잘못 읽는 일도 줄어듭니다. 감열 방식인지 열전사 방식인지에 따라 잉크 없이 오래 가는 정도가 달라집니다.</p>
+        <p class="how"><b>살 때 확인</b>라벨 폭 12에서 25mm 지원 여부, 배터리 지속 시간, 앱에서 한글이 깨지지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">매장 장비</span>
+        <h3>QR·NFC 주문 스탠드</h3>
+        <p class="why">테이블에 두고 손님이 직접 주문, 리뷰, 쿠폰을 여는 방식입니다. 태블릿을 함께 세울 수 있는 각도 조절형이면 주문 화면과 종이 메뉴를 한 자리에서 쓸 수 있습니다.</p>
+        <p class="how"><b>살 때 확인</b>회전 각도와 잠금 나사, 충전 케이블이 지나갈 홀, 테이블 두께에 맞는 클램프.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">매장 장비</span>
+        <h3>감열 영수증 프린터</h3>
+        <p class="why">주문서와 영수증을 종이로 남겨야 하는 매장용입니다. 포장 주문이 많은 곳은 80mm, 간단한 확인용은 58mm면 충분합니다. 용지 한 롤이 얼마나 가는지도 함께 보세요.</p>
+        <p class="how"><b>살 때 확인</b>용지 폭, 자동 절단 여부, USB와 블루투스 중 무엇으로 연결하는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="desk">
+    <h2><span class="num">02</span>재택·1인 기업 업무 도구</h2>
+    <p class="cat-lead">1인 기업의 책상은 넓지 않습니다. 노트북 한 대 옆에 휴대폰을 세우고, 그 옆에서 통화하고, 다시 화면을 보며 자료를 정리하는 동안 목과 손목이 먼저 지칩니다. 이 갈래는 좁은 책상에서 화면 하나를 더 만들고, 손을 쓰지 않고 통화하며, 조명 때문에 화상회의 표정이 어두워지지 않게 하는 도구를 모았습니다.</p>
+    <p class="cat-lead">고르는 기준은 세 가지입니다. 케이블이 하나로 줄어드는가, 접었을 때 서랍에 들어가는가, 다른 기기로 바꿔도 그대로 쓸 수 있는가. 거치대와 조명은 비싼 것보다 높이와 각도가 맞는 것이 오래 쓰입니다. 사기 전에 책상 깊이를 자로 재고, 화면 중심이 눈높이에 오는지 먼저 확인해 보세요. 장비를 하나 늘릴 때 선이 하나 줄어드는 조합을 고르면 책상이 실제로 넓어지고, 그만큼 아침에 준비하는 시간이 짧아집니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep1.html">EP.01 나만의 비서실 만들기</a> · <a href="ep2.html">EP.02 보고용 대시보드</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">업무 도구</span>
+        <h3>스마트폰 암 거치대</h3>
+        <p class="why">책상 모서리에 물려 휴대폰을 눈높이로 올립니다. 통화하면서 동시에 화면을 봐야 하는 1인 사업자에게 가장 먼저 권하는 물건입니다. 고개를 숙이는 시간이 줄어 목이 편해집니다.</p>
+        <p class="how"><b>살 때 확인</b>책상 두께 5cm까지 물리는지, 관절이 무게를 버티는지, 케이블을 고정할 클립이 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">업무 도구</span>
+        <h3>링 조명 10~12인치</h3>
+        <p class="why">화상회의와 쇼츠 촬영의 얼굴 조명입니다. 창문을 등지고 앉는 책상이라면 조명 하나로 화면 인상이 크게 달라집니다. 상대가 보는 얼굴은 생각보다 어둡습니다.</p>
+        <p class="how"><b>살 때 확인</b>색온도 조절 범위(3200~5600K), 밝기 단계, 삼각대와 휴대폰 홀더가 함께 오는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">업무 도구</span>
+        <h3>USB-C 허브 6~8포트</h3>
+        <p class="why">노트북에 선 하나만 꽂아 모니터, 충전, 저장장치를 동시에 씁니다. 자리를 옮길 때마다 케이블을 하나씩 빼던 일이 사라집니다. 발열이 적은 알루미늄 바디가 오래 갑니다.</p>
+        <p class="how"><b>살 때 확인</b>전원 공급(PD) 60W 이상, HDMI 출력 해상도, 허브 자체가 뜨거워지지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">업무 도구</span>
+        <h3>화상회의 스피커폰</h3>
+        <p class="why">여럿이 한 자리에 모여 통화할 때 목소리를 한 곳에서 잡아 줍니다. 혼자 쓰는 사무실이라면 휴대폰 스피커로 충분하니, 상담 전화와 외부 미팅이 잦을 때만 고려하세요.</p>
+        <p class="how"><b>살 때 확인</b>에코 캔슬링 표기, 통화 시간, USB 또는 블루투스 연결 방식.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">업무 도구</span>
+        <h3>소형 문서 스캐너</h3>
+        <p class="why">계약서, 영수증, 세금계산서를 사진 대신 곧게 스캔해 보관합니다. 연말 정산이나 지원금 신청 때 종이 더미를 뒤지는 시간이 줄어듭니다.</p>
+        <p class="how"><b>살 때 확인</b>한 번에 몇 장까지 넣을 수 있는지, 양면 스캔 여부, 글자를 인식하는 기능이 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="guest">
+    <h2><span class="num">03</span>외국인 응대·통역·촬영 장비</h2>
+    <p class="cat-lead">외국인 손님이 처음 오는 매장에서 먼저 막히는 것은 말이 아니라 순서입니다. 어디 있는지 묻고, 가격을 알려 주고, 결제 수단을 확인하는 세 마디가 오가지 않으면 손님은 그냥 나가 버립니다. 통역 앱은 이미 손안에 있지만, 카운터에서 두 사람이 한 화면을 사이에 두고 말하려면 소리와 각도가 문제가 됩니다.</p>
+    <p class="cat-lead">이 갈래는 그 한 화면을 손님 쪽으로 돌려 세우고, 주변 소음 속에서도 목소리가 들어가게 만드는 장비를 모았습니다. 메뉴판은 종이를 새로 인쇄하지 않고 판만 갈아 끼우는 방식이 유지비가 적습니다. 응대 문장은 짧을수록 좋고, 같은 문장을 세 번 반복해도 손님이 기다리지 않게 미리 준비해 두는 편이 낫습니다. 이 과정을 영상으로 남기실 때는 화면 가까운 곳에 대가성 문구와 가상인물 표기를 함께 넣어 주세요.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep4.html">EP.04 외국인 손님, 카운터에서 바로 통역</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">응대 장비</span>
+        <h3>번역 이어폰</h3>
+        <p class="why">손님과 한쪽씩 나눠 끼고 문장 단위로 주고받는 방식입니다. 동시통역이 아니라 순차통역이라는 점을 먼저 알고 사야 기대가 어긋나지 않습니다. 카운터 소음 속에서는 이어폰 쪽이 유리합니다.</p>
+        <p class="how"><b>살 때 확인</b>인터넷 없이도 통역되는지, 사용 시간 6시간 이상인지, 이어팁이 여러 크기로 오는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">촬영 장비</span>
+        <h3>무선 핀마이크</h3>
+        <p class="why">카운터 응대를 촬영하거나 매장 소개 영상을 만들 때 목소리만 깨끗하게 잡습니다. 기능이 많은 제품보다 바람막이와 수신기 구성이 실제로 더 중요합니다.</p>
+        <p class="how"><b>살 때 확인</b>수신기와 케이스가 포함되는지, 충전 케이스로 몇 번 더 쓰는지, 휴대폰과 카메라 양쪽에 꽂을 수 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">응대 장비</span>
+        <h3>다국어 메뉴판 아크릴</h3>
+        <p class="why">한글, 영어, 일본어, 중국어를 한 장에 담고 판만 갈아 끼우는 방식입니다. 메뉴가 바뀔 때마다 인쇄를 다시 하지 않아도 됩니다. 카운터 위에 세워 두면 말을 꺼내기 전에 절반이 해결됩니다.</p>
+        <p class="how"><b>살 때 확인</b>A4와 A3 중 매장에 맞는 크기, 양면 삽입이 되는지, 세워 두는 각도가 흔들리지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">촬영 장비</span>
+        <h3>카운터용 미니 삼각대</h3>
+        <p class="why">통역 화면을 손님 쪽으로 돌려 세울 때 씁니다. 자유롭게 휘어지는 목 부분이 있는 형태가 각도 잡기에 편합니다. 손님이 화면을 읽는 동안 양손은 자유로워집니다.</p>
+        <p class="how"><b>살 때 확인</b>휘어지는 목의 길이와 고정력, 카운터 두께에 맞는 클램프, 휴대폰 무게를 버티는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="living">
+    <h2><span class="num">04</span>생활·건강·소상공인 꿀템</h2>
+    <p class="cat-lead">매장과 집이 같은 건물인 경우가 많아, 생활 도구와 일하는 도구의 경계가 흐려집니다. 계산대 뒤 작은 청소기 하나가 영수증 부스러기를 치우고, 손목을 받쳐 주는 패드 하나가 오후의 통증을 줄입니다. 이 갈래는 값이 크지 않으면서 매일 손이 가는 자리에 놓이는 물건을 모았습니다.</p>
+    <p class="cat-lead">고르는 기준은 소모품 교체가 쉬운가, 물을 비우거나 먼지를 털어 내는 일이 번거롭지 않은가, 같은 값이면 소리가 작은가입니다. 특히 청소기와 제습기는 소음이 손님 응대를 방해하므로 저소음 표기를 확인하고, 가능하면 영업 전후로 쓰는 시간을 정해 두는 편이 좋습니다. 작은 물건은 한 번에 여러 개 사기보다 한 달에 하나씩, 실제로 불편을 느낀 자리에만 들이는 것이 오래 갑니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep2.html">EP.02 보고용 대시보드</a> · <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a>
+      <span style="display:inline-block;">생활 꿀템 회차는 제작 준비 중입니다.</span>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">생활 꿀템</span>
+        <h3>무선 미니 청소기</h3>
+        <p class="why">계산대 밑 부스러기와 서랍 틈 먼지를 영업 전 2분에 정리합니다. 진공 흡입력이 세다고 좋은 것이 아니라, 매장에서는 소리가 작은 쪽이 오래 씁니다.</p>
+        <p class="how"><b>살 때 확인</b>소음 수치가 표기되어 있는지, 필터를 물로 씻을 수 있는지, 한 번 충전으로 며칠 가는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">생활 꿀템</span>
+        <h3>손목 받침·허리 쿠션</h3>
+        <p class="why">오후까지 같은 자세로 앉아 있는 1인 사장님께 필요한 물건입니다. 키보드 손목 받침과 허리 쿠션은 값이 작은데 효과는 바로 나타납니다. 책상에 놓아도 부피가 크지 않습니다.</p>
+        <p class="how"><b>살 때 확인</b>젤인지 메모리폼인지, 커버를 빨 수 있는지, 높이가 2cm를 넘지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">생활 꿀템</span>
+        <h3>소형 제습기·가습기</h3>
+        <p class="why">여름철 계산대 습기와 겨울철 건조함은 매장 안에서 생각보다 크게 느껴집니다. 매장과 집을 오가는 공간에는 큰 제품보다 물통이 작은 것이 맞습니다.</p>
+        <p class="how"><b>살 때 확인</b>물통 용량 1~2L, 물이 차면 스스로 멈추는지, 소음이 손님 대화를 방해하지 않는지.</p>
+        <div class="acts">
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">생활 꿀템</span>
+        <h3>밀폐 용기·계량 스푼 세트</h3>
+        <p class="why">재료를 미리 소분해 두면 주문이 몰릴 때 손이 빨라집니다. 입구가 넓은 용기는 씻기 쉽고, 같은 크기로 맞춰 두면 쌓아 두는 자리도 일정해집니다.</p>
+        <p class="how"><b>살 때 확인</b>식기세척기를 쓸 수 있는지, 뚜껑 패킹이 따로 파는지, 용량이 눈금으로 표시되는지.</p>
+        <div class="acts">
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="note" style="margin-top:34px;">
+    <span class="note-title">가격과 재고에 대해</span>
+    <p>이 페이지에는 가격을 숫자로 적지 않았습니다. 같은 상품도 판매처, 행사, 배송 조건에 따라 값이 달라지고, 지난달에 확인한 숫자를 그대로 두면 오히려 잘못된 안내가 되기 때문입니다. 카드에 적힌 확인 항목을 들고 판매처에서 비교해 보시고, 판매가 끝났거나 단종된 상품을 발견하시면 알려 주세요. 다음 정리 때 카드를 바꾸겠습니다.</p>
+  </div>
+
+  <div class="note">
+    <span class="note-title">제휴 링크가 열린 뒤에 달라지는 것</span>
+    <p>1단계에서 토스쇼핑 쉐어링크, 쿠팡 파트너스, G마켓 큐레이터, 네이버 쇼핑커넥트 가입과 링크 발급이 끝나면, 각 카드의 버튼이 실제 상품 페이지로 바뀝니다. 그때도 페이지 상단의 광고 안내와 카드 하단의 짧은 문구는 그대로 둡니다. 어떤 링크가 실제로 눌렸는지는 링크마다 다른 태그(예: ps-web-pk-st-2612)로 구분해 기록합니다.</p>
+  </div>
+
+  <section class="cta">
+    <div>
+      <h2>우리 매장에 무엇부터 들일지 같이 정해 봅니다</h2>
+      <p>15분 무료 진단에서 지금 반복되는 일을 먼저 확인하고, 그 자리에 필요한 도구 한두 개만 골라 드립니다. 물건을 많이 사는 것이 목표가 아닙니다.</p>
+      <div class="links">
+        <a class="primary" href="diagnosis.html">15분 무료 진단 신청</a>
+        <a href="checklist.html">무료 체크리스트</a>
+        <a href="./">피클 스튜디오 홈</a>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="qr.png" alt="피클 스튜디오 웹사이트로 이동하는 QR 코드" width="148" height="189" loading="lazy" />
+      <span>스마트폰 카메라로 스캔</span>
+    </div>
+  </section>
+
+  <p class="slogan-line">THINK AND IMAGINE.</p>
+</article>
+</div>
+
+<footer class="site-foot picks-foot">
+  <div class="pf-brand">
+    <img src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="118" height="115" loading="lazy" />
+    <span class="pf-slogan">Think and imagine.</span>
+  </div>
+  <div class="pf-links">
+    <a href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
+    <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브 @AI-shortcontents</a>
+    <a href="./">conpartner.github.io</a>
+  </div>
+  <div class="pf-qr">
+    <img src="qr.png" alt="피클 스튜디오 웹사이트 QR 코드" width="112" height="143" loading="lazy" />
+    <span>스마트폰 카메라로 스캔</span>
+  </div>
+  <p class="pf-copy">© 2026 피클 스튜디오 (Pickle Studio) · 이 페이지의 상품 링크는 제휴 활동의 일환으로, 구매 시 일정 수수료를 지급받습니다. 수록 내용은 2026년 12월 11일 기준이며 이후 달라질 수 있습니다.</p>
+  <span class="tags">#피클스튜디오 #피클AI #AI비서 #ThinkAndImagine #1인기업 #소상공인AI #매장장비 #업무도구 #생활꿀템 #AI활용법 #업무자동화</span>
+</footer>
+</body>
+</html>
