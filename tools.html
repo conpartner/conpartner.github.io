@@ -3089,11 +3089,17 @@ html[data-mode="web"] .home{padding-top:26px}
       return out;
     }
 
+    function hasContent(){
+      if(state.topic.trim() || state.title.trim() || state.sub.trim() || state.bg.trim()) return true;
+      return lineIds().some(function(o){ return String(o.text || "").trim(); });
+    }
+
     function paintPreview(){
       var pre = $("#shPre");
       if(pre){
-        var t = planText();
-        pre.textContent = t || "아직 적은 내용이 없습니다. 왼쪽에서 주제와 대사를 채우면 여기에 기획안이 정리됩니다.";
+        pre.textContent = hasContent()
+          ? planText()
+          : "아직 적은 내용이 없습니다. 왼쪽에서 주제와 대사를 채우면 여기에 기획안이 정리됩니다.";
       }
       var note = $("#shPreNote");
       if(note) note.textContent = "자동 저장됨";
