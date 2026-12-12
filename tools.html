@@ -802,6 +802,22 @@ html[data-mode="web"] .app-only{display:none !important}
 .presetrow button span{display:block;font-size:.66rem;color:var(--muted);line-height:1.4}
 .dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
 
+
+/* 검색·날짜 입력도 같은 다크 인풋 톤으로 */
+.search-box input[type=search],.field input[type=date]{
+  width:100%;min-width:0;font-family:inherit;font-size:.94rem;line-height:1.55;
+  color:var(--ink);background:var(--card2);border:1px solid var(--line2);
+  border-radius:12px;padding:11px 13px;appearance:none;-webkit-appearance:none;
+}
+.search-box input[type=search]{padding-right:38px}
+.search-box input[type=search]:focus,.field input[type=date]:focus{
+  border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft);
+}
+.search-box input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search-box input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
+.field input[type=date]{min-height:44px}
+.field input[type=date]::-webkit-date-and-time-value{text-align:left}
+
 /* 홈 링크 줄 */
 .home-links{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
 .home-links a,.home-links button{
