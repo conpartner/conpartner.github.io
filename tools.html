@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="ko" data-mode="web">
+<html lang="ko" data-mode="web" data-view="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>소상공인 전용 도구함 | 배너·메뉴판 시안, 마진 계산, 지원금 16선 — 피클 스튜디오</title>
 <meta name="description" content="로그인 없이 바로 쓰는 소상공인 도구함. 가게 이름과 문구만 넣으면 가로 현수막·세로 배너·매장 메뉴판 시안이 만들어지고, 판매가와 원가로 마진·손익분기점을 계산하며, 소상공인·중장년 지원금 16선을 대상·분야·지역으로 찾아볼 수 있습니다. 모두 무료이며 입력한 값은 브라우저에만 남습니다.">
 <meta name="keywords" content="소상공인 도구함, 배너 만들기, 현수막 시안, 메뉴판 디자인, 마진 계산기, 손익분기 계산, 소상공인 지원금, 중장년 지원금, 자영업 계산기, 피클스튜디오, 무료 디자인 도구">
@@ -77,64 +77,53 @@
   ]
 }
 </script>
-<meta name="theme-color" content="#1C2D46">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
-/* 소상공인 전용 도구함 — 공용 스타일 (미니앱 + 웹) */
+/* 소상공인 전용 도구함 — iOS 폴더 스타일 (미니앱 + 웹 공용) */
 :root{
-  --paper:#F7F6F3;
-  --card:#FFFFFF;
-  --ink:#37352F;
-  --body:#4E4B45;
-  --muted:#7C7870;
-  --line:#E7E4DD;
-  --line2:#D8D4CB;
-  --soft:#F1EFEA;
-  --accent:#C2551C;
-  --accent-2:#9C3F12;
-  --accent-soft:#FAEDE4;
-  --accent-line:#EBC9B4;
-  --ok:#1C7C54;
-  --ok-soft:#E8F4ED;
-  --warn:#B3261E;
-  --warn-soft:#FBEAE8;
-  --brand-navy:#1C2D46;
-  --radius:16px;
+  --bg:#000000;
+  --paper:#000000;
+  --card:#1C1C1E;
+  --card2:#2C2C2E;
+  --ink:#FFFFFF;
+  --body:#D9D9DE;
+  --muted:#9E9EA4;
+  --line:rgba(255,255,255,.10);
+  --line2:rgba(255,255,255,.20);
+  --soft:#232326;
+  --accent:#FF9F0A;
+  --accent-2:#FFC25C;
+  --accent-soft:rgba(255,159,10,.15);
+  --accent-line:rgba(255,159,10,.45);
+  --ok:#3BE06A;
+  --ok-soft:rgba(59,224,106,.13);
+  --warn:#FF6B61;
+  --warn-soft:rgba(255,69,58,.14);
+  --brand-navy:#121A28;
+  --radius:22px;
   --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif;
   --display:"Do Hyeon","Black Han Sans","Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){
-  html[data-mode="app"]{
-    --paper:#191918;
-    --card:#222221;
-    --ink:#EDEBE5;
-    --body:#D3D0C8;
-    --muted:#9B978E;
-    --line:#33322F;
-    --line2:#42413D;
-    --soft:#2A2927;
-    --accent:#E8834B;
-    --accent-2:#F0A176;
-    --accent-soft:#33241B;
-    --accent-line:#54382A;
-    --ok:#6FC79B;
-    --ok-soft:#1E332A;
-    --warn:#F0918A;
-    --warn-soft:#3A2220;
-    color-scheme:dark;
-  }
+  --grad-orange:linear-gradient(158deg,#FFB340 0%,#FF6A3D 58%,#F03B2E 100%);
+  --grad-green:linear-gradient(158deg,#4CE07A 0%,#17B457 55%,#0B7F3F 100%);
+  --grad-blue:linear-gradient(158deg,#5AC8FA 0%,#2E86FF 55%,#1846D8 100%);
+  --grad-purple:linear-gradient(158deg,#D08CFF 0%,#A44BFF 55%,#6B21C9 100%);
+  --grad-teal:linear-gradient(158deg,#5FE3D8 0%,#17C0C8 55%,#0A7E8F 100%);
+  --grad-pink:linear-gradient(158deg,#FF9AB0 0%,#FF4D7E 55%,#C9216B 100%);
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none !important}
 html{
   font-size:17px;
   -webkit-text-size-adjust:100%;
-  scroll-behavior:smooth;
+  background:var(--bg);
+  scrollbar-color:#3A3A3E #000;
 }
-html[data-mode="app"]{ background:var(--paper); }
 body{
   margin:0;
-  background:var(--paper);
+  background:var(--bg);
   color:var(--body);
   font-family:var(--font);
   font-size:1rem;
@@ -142,92 +131,163 @@ body{
   word-break:keep-all;
   -webkit-font-smoothing:antialiased;
 }
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
-a:hover{border-bottom-color:var(--accent)}
+a{color:var(--accent-2);text-decoration:none;border-bottom:1px solid var(--accent-line)}
 button{font-family:inherit}
 h1,h2,h3,h4,p{margin:0}
 strong{color:var(--ink)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 
-/* ── 머리 ───────────────────────────────────── */
-.tk-wrap{max-width:1060px;margin:0 auto;padding:0 18px}
-.tk-top{padding:calc(20px + env(safe-area-inset-top)) 0 4px}
-.brandrow{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.logo{
-  flex:0 0 auto;width:50px;height:50px;border-radius:14px;
-  background:var(--card);border:1px solid var(--line);
-  display:grid;place-items:center;font-size:26px;line-height:1;
-  box-shadow:0 1px 0 rgba(0,0,0,.03);
+/* ── 홈: iOS 앱 폴더 ─────────────────────────── */
+.home{
+  min-height:100vh;min-height:100dvh;
+  padding:calc(30px + env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom));
+  background:radial-gradient(130% 70% at 50% -12%,#141418 0%,#000 58%),#000;
 }
-.brandtxt{min-width:0;flex:1 1 210px}
-.kicker{
-  font-size:.7rem;font-weight:800;letter-spacing:.13em;
-  color:var(--accent);margin:0 0 3px;text-transform:uppercase;
-}
-.tk-title{
-  font-family:var(--display);font-weight:400;
-  font-size:1.55rem;line-height:1.22;letter-spacing:-.01em;
-  color:var(--ink);margin:0;
+.home-in{max-width:720px;margin:0 auto;padding:0 18px}
+.home-fsrow{display:flex;justify-content:flex-end;margin:0 0 10px}
+.home-title{
+  margin:0;
+  font-family:var(--font);font-weight:800;font-size:1.78rem;line-height:1.2;
+  letter-spacing:-.035em;color:#FFFFFF;text-wrap:balance;
 }
 .fs{
-  margin-left:auto;display:flex;align-items:center;gap:2px;
-  background:var(--card);border:1px solid var(--line);
-  border-radius:999px;padding:3px;flex:0 0 auto;
+  margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:1px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;padding:3px;
 }
 .fs button{
-  border:0;background:transparent;color:var(--ink);
-  border-radius:999px;padding:6px 9px;font-size:.76rem;font-weight:800;
+  border:0;background:transparent;color:#FFFFFF;
+  border-radius:999px;padding:6px 9px;font-size:.73rem;font-weight:800;
   cursor:pointer;white-space:nowrap;line-height:1.3;
 }
-.fs button:hover{background:var(--soft)}
-.fs button:disabled{opacity:.3;cursor:default}
-.fs button:disabled:hover{background:transparent}
-.fs button span{font-weight:600;color:var(--muted);font-size:.72rem}
+.fs button span{display:none}
+.fs button:active{background:rgba(255,255,255,.16)}
+.fs button:disabled{opacity:.32;cursor:default}
 .fs-val{
   min-width:2.9em;text-align:center;font-family:var(--mono);
-  font-size:.68rem;font-weight:700;color:var(--muted);
+  font-size:.65rem;font-weight:700;color:var(--muted);
 }
-.lede{
-  margin:14px 0 0;max-width:62ch;
-  font-size:.95rem;line-height:1.72;color:var(--body);
+.home-sub{
+  margin:13px 0 0;max-width:46ch;
+  font-size:.86rem;line-height:1.62;color:var(--muted);
 }
-.lede b{color:var(--ink)}
-.chips{
-  display:flex;gap:7px;margin:16px 0 0;padding:2px 0 6px;
-  flex-wrap:wrap;min-width:0;
-}
-.chips a{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
-  background:var(--card);border:1px solid var(--line);border-radius:999px;
-  padding:7px 13px;font-size:.8rem;font-weight:700;color:var(--body);
-}
-.chips a:hover{border-color:var(--line2);color:var(--ink)}
-.chips a i{font-style:normal;font-family:var(--mono);font-size:.68rem;color:var(--accent);font-weight:700}
-.privacy-note{
-  margin:12px 0 0;display:flex;gap:8px;align-items:flex-start;
-  background:var(--soft);border:1px solid var(--line);border-radius:12px;
-  padding:10px 12px;font-size:.79rem;line-height:1.62;color:var(--muted);
-  max-width:760px;
-}
-.privacy-note b{color:var(--body);font-weight:700}
-.privacy-note .ic{font-size:.95rem;line-height:1.4}
+.home-sub b{color:var(--body);font-weight:700}
 
-/* ── 도구 칸 ─────────────────────────────────── */
-.tk-main{padding:10px 0 0}
-.tool{margin:0 0 42px;scroll-margin-top:14px}
-.tool-head{display:flex;gap:11px;align-items:flex-start;margin:0 0 14px}
-.no{
-  flex:0 0 auto;width:36px;height:36px;border-radius:10px;
-  background:var(--accent-soft);border:1px solid var(--accent-line);
-  color:var(--accent-2);font-family:var(--mono);font-size:.82rem;font-weight:700;
-  display:grid;place-items:center;margin-top:2px;
+.folder{
+  margin:26px 0 0;
+  padding:22px 14px 18px;
+  border-radius:34px;
+  background:linear-gradient(180deg,#1B1B1F 0%,#121214 100%);
+  border:1px solid rgba(255,255,255,.15);
+  box-shadow:0 24px 52px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.07);
 }
+.appgrid{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px 4px;
+}
+.appgrid li{min-width:0;display:flex}
+.appitem{
+  flex:1 1 auto;min-width:0;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:none;border:0;padding:2px;margin:0;
+  color:#fff;cursor:pointer;text-align:center;
+  font-family:inherit;-webkit-tap-highlight-color:transparent;
+  border-bottom:0;
+}
+.appitem:hover .appicon,.appitem:focus-visible .appicon{transform:translateY(-2px)}
+.appitem:active .appicon{transform:scale(.93)}
+.appicon{
+  width:72px;height:72px;max-width:100%;flex:0 0 auto;
+  border-radius:22%;display:grid;place-items:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 9px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.30);
+  transition:transform .12s ease;
+}
+.appicon::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 48%);
+}
+.appicon svg{width:56%;height:56%;display:block;position:relative;z-index:1}
+.appname{
+  font-size:.755rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;
+  color:#F2F2F7;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+}
+.ic-a{background:var(--grad-orange)}
+.ic-b{background:var(--grad-green)}
+.ic-c{background:var(--grad-blue)}
+.ic-d{background:var(--grad-purple)}
+.ic-e{background:var(--grad-teal)}
+.ic-f{background:var(--grad-pink)}
+
+.home-note{
+  margin:18px 0 0;display:flex;gap:9px;align-items:flex-start;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;
+  padding:12px 14px;font-size:.77rem;line-height:1.62;color:var(--muted);
+}
+.home-note b{color:var(--body);font-weight:700}
+.home-note .ic{font-size:.95rem;line-height:1.4}
+
+.home-foot{
+  margin:32px 0 0;padding:26px 0 0;
+  border-top:1px solid var(--line);text-align:center;
+}
+.home-foot .slogan{
+  font-family:var(--display);font-size:1.02rem;letter-spacing:.16em;
+  color:#fff;margin:0 0 8px;
+}
+.home-foot .who{font-size:.79rem;color:var(--muted);margin:0 0 12px}
+.home-foot .links{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;font-size:.78rem;font-weight:700}
+.home-foot .links a{color:var(--accent-2);border-bottom:1px solid var(--accent-line)}
+.home-foot .links .mailtext{color:var(--body);word-break:break-all}
+.home-foot .fine{margin:14px auto 0;max-width:60ch;font-size:.71rem;line-height:1.68;color:var(--muted)}
+.home-foot .date{margin:10px 0 0;font-family:var(--mono);font-size:.67rem;color:var(--muted)}
+
+/* ── 도구 화면 ───────────────────────────────── */
+.screen{
+  min-height:100vh;min-height:100dvh;
+  padding:0 0 calc(34px + env(safe-area-inset-bottom));
+  background:radial-gradient(120% 46% at 50% 0%,#15151A 0%,#000 62%),#000;
+}
+.toolbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:10px;
+  padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
+  background:rgba(0,0,0,.80);
+  backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.backbtn{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.09);
+  border-radius:999px;padding:8px 14px 8px 11px;
+  color:var(--accent);font-size:.85rem;font-weight:800;
+  cursor:pointer;line-height:1.3;
+}
+.backbtn:active{background:rgba(255,255,255,.16)}
+.backbtn svg{width:13px;height:13px;display:block}
+.tb-title{
+  margin-left:auto;font-size:.74rem;font-weight:700;color:var(--muted);
+  letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.screen-in{max-width:1060px;margin:0 auto;padding:0 18px}
+
+.tool-head{display:flex;gap:13px;align-items:flex-start;padding:18px 0 16px}
+.tool-badge{
+  flex:0 0 auto;width:50px;height:50px;border-radius:15px;
+  display:grid;place-items:center;position:relative;overflow:hidden;
+  box-shadow:0 7px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28);
+  margin-top:2px;
+}
+.tool-badge svg{width:56%;height:56%;display:block}
 .tool-head .ht{min-width:0}
 .tool-head h2{
-  font-size:1.17rem;line-height:1.35;letter-spacing:-.015em;
-  color:var(--ink);font-weight:800;
+  font-size:1.18rem;line-height:1.34;letter-spacing:-.02em;
+  color:#fff;font-weight:800;
 }
-.tool-head p{margin:5px 0 0;font-size:.88rem;line-height:1.66;color:var(--muted);max-width:66ch}
+.tool-head p{margin:6px 0 0;font-size:.85rem;line-height:1.64;color:var(--muted);max-width:66ch}
 .tool-head p b{color:var(--body)}
 
 .panel{
@@ -238,59 +298,64 @@ strong{color:var(--ink)}
 .field:last-child{margin-bottom:0}
 .flabel{
   display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;
-  font-size:.82rem;font-weight:700;color:var(--ink);margin:0 0 6px;
+  font-size:.81rem;font-weight:700;color:var(--ink);margin:0 0 7px;
 }
-.flabel em{font-style:normal;font-weight:600;color:var(--muted);font-size:.73rem}
+.flabel em{font-style:normal;font-weight:600;color:var(--muted);font-size:.72rem}
 input[type=text],input[type=number],textarea,select{
   width:100%;min-width:0;font-family:inherit;font-size:.94rem;line-height:1.55;
-  color:var(--ink);background:var(--paper);
-  border:1px solid var(--line2);border-radius:10px;padding:10px 12px;
+  color:var(--ink);background:var(--card2);
+  border:1px solid var(--line2);border-radius:12px;padding:11px 13px;
   appearance:none;-webkit-appearance:none;
 }
-textarea{min-height:86px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#A9A59C}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{min-height:88px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#84848A}
 select{
   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
   background-position:calc(100% - 18px) calc(50% + 1px),calc(100% - 13px) calc(50% + 1px);
   background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px;
 }
 .seg{
-  display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);
-  border-radius:12px;padding:4px;flex-wrap:wrap;
+  display:flex;gap:4px;background:#131315;border:1px solid var(--line);
+  border-radius:14px;padding:4px;flex-wrap:wrap;
 }
 .segbtn{
-  flex:1 1 30%;border:0;background:transparent;border-radius:9px;
-  padding:9px 6px;font-size:.85rem;font-weight:700;color:var(--muted);
+  flex:1 1 30%;border:0;background:transparent;border-radius:11px;
+  padding:10px 6px;font-size:.85rem;font-weight:700;color:var(--muted);
   cursor:pointer;white-space:nowrap;line-height:1.3;
 }
 .segbtn[aria-pressed="true"]{
-  background:var(--card);color:var(--ink);
-  box-shadow:0 1px 3px rgba(20,16,10,.12);
+  background:var(--grad-orange);color:#1B1206;font-weight:800;
+  box-shadow:0 4px 12px rgba(255,122,45,.32);
 }
 .themes{display:flex;gap:8px;flex-wrap:wrap}
 .theme{
-  flex:1 1 56px;min-width:56px;border:1px solid var(--line2);background:var(--card);
-  border-radius:11px;padding:7px 5px 6px;cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;gap:4px;
+  flex:1 1 56px;min-width:56px;border:1px solid var(--line2);background:var(--card2);
+  border-radius:13px;padding:8px 5px 7px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
 }
-.theme .dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.14);box-shadow:inset 0 0 0 3px rgba(255,255,255,.25)}
-.theme .nm{font-size:.68rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.theme .dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 0 3px rgba(0,0,0,.10)}
+.theme .nm{font-size:.67rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .theme[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .theme[aria-pressed="true"] .nm{color:var(--accent-2)}
 
 .btn,.btn-primary,.btn-ghost{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border-radius:11px;padding:11px 16px;font-size:.9rem;font-weight:800;
-  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  border-radius:13px;padding:12px 16px;font-size:.9rem;font-weight:800;
+  border:1px solid var(--line2);background:var(--card2);color:#fff;
   cursor:pointer;line-height:1.35;text-align:center;
+  border-bottom:1px solid var(--line2);
 }
-.btn:hover{background:var(--soft)}
-.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+.btn:hover{background:#35353A}
+.btn-primary{
+  background:var(--grad-orange);border-color:transparent;color:#1B1206;
+  box-shadow:0 8px 20px rgba(255,122,45,.30);border-bottom:1px solid transparent;
+}
+.btn-primary:hover{filter:brightness(1.05)}
 .btn-ghost{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-2)}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin:11px 0 0}
 .btns .btn,.btns .btn-primary{flex:1 1 auto}
-.hint{margin:8px 0 0;font-size:.76rem;line-height:1.6;color:var(--muted)}
+.hint{margin:8px 0 0;font-size:.75rem;line-height:1.6;color:var(--muted)}
 .hint b{color:var(--body);font-weight:700}
 #bmSaveMsg:empty{display:none}
 #bmSaveMsg{color:var(--ok);font-weight:700}
@@ -301,27 +366,29 @@ select{
 .preview{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-width:0}
 .pv-head{
   display:flex;justify-content:space-between;align-items:baseline;gap:8px;
-  font-size:.74rem;font-weight:800;color:var(--muted);letter-spacing:.03em;margin:0 0 8px;
+  font-size:.73rem;font-weight:800;color:var(--muted);letter-spacing:.03em;margin:0 0 8px;
 }
-.pv-head #pvSize{font-family:var(--mono);font-size:.68rem;font-weight:600;white-space:nowrap}
+.pv-head #pvSize{font-family:var(--mono);font-size:.67rem;font-weight:600;white-space:nowrap}
 .canvasbox{
   background:
-    radial-gradient(circle at 1px 1px,rgba(120,113,100,.16) 1px,transparent 0) 0 0/12px 12px,
-    var(--soft);
-  border:1px solid var(--line);border-radius:11px;padding:10px;
+    radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 0) 0 0/12px 12px,
+    #0D0D0F;
+  border:1px solid var(--line);border-radius:14px;padding:10px;
   display:flex;align-items:center;justify-content:center;min-height:120px;
 }
 #bmCanvas{
   display:block;width:auto;height:auto;
   max-width:100%;max-height:min(52vh,540px);
-  border-radius:5px;box-shadow:0 3px 14px rgba(30,24,16,.16);
+  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.6);
 }
 @media (min-width:840px){
   .maker{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px}
-  .preview{position:sticky;top:14px}
+  .preview{position:sticky;top:76px}
 }
 @media (max-width:839px){
-  .preview{order:-1;position:sticky;top:env(safe-area-inset-top);z-index:6;box-shadow:0 6px 18px rgba(30,24,16,.09)}
+  .preview{order:-1;position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:6;
+    background:rgba(28,28,30,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 26px rgba(0,0,0,.55)}
   .canvasbox{padding:7px;min-height:0}
   #bmCanvas{max-height:30vh}
   .preview .hint{display:none}
@@ -332,201 +399,148 @@ select{
 .grantbox{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
 .gstats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .gstat{
-  flex:1 1 120px;min-width:0;background:var(--soft);border:1px solid var(--line);
-  border-radius:12px;padding:11px 13px;
+  flex:1 1 120px;min-width:0;background:var(--card2);border:1px solid var(--line);
+  border-radius:15px;padding:12px 14px;
 }
-.gstat b{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:1.5rem;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
-.gstat b small{font-family:var(--font);font-size:.8rem;font-weight:700;color:var(--muted);margin-left:2px}
-.gstat span{display:block;margin:3px 0 0;font-size:.75rem;font-weight:700;color:var(--muted);line-height:1.45}
+.gstat b{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:1.5rem;line-height:1.1;color:#fff;letter-spacing:-.02em}
+.gstat b small{font-family:var(--font);font-size:.79rem;font-weight:700;color:var(--muted);margin-left:2px}
+.gstat span{display:block;margin:4px 0 0;font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.45}
 .catrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .cat{
   display:inline-flex;align-items:baseline;gap:5px;
-  background:var(--paper);border:1px solid var(--line);border-radius:999px;
-  padding:6px 11px;font-size:.78rem;font-weight:700;color:var(--body);
+  background:#202024;border:1px solid var(--line);border-radius:999px;
+  padding:6px 11px;font-size:.77rem;font-weight:700;color:var(--body);
 }
-.cat b{font-family:var(--mono);font-size:.8rem;color:var(--accent-2)}
+.cat b{font-family:var(--mono);font-size:.79rem;color:var(--accent-2)}
 .glist-plain{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
 .glist-plain li{
   display:flex;gap:10px;align-items:flex-start;justify-content:space-between;
-  background:var(--paper);border:1px solid var(--line);border-radius:11px;
-  padding:10px 12px;min-width:0;
+  background:var(--card2);border:1px solid var(--line);border-radius:13px;
+  padding:11px 12px;min-width:0;
 }
-.glist-plain .gt{min-width:0;font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.45}
-.glist-plain .gt small{display:block;font-weight:600;color:var(--muted);font-size:.73rem;margin-top:2px}
+.glist-plain .gt{min-width:0;font-size:.85rem;font-weight:700;color:var(--ink);line-height:1.45}
+.glist-plain .gt small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;margin-top:2px}
 .dday{
-  flex:0 0 auto;font-family:var(--mono);font-size:.72rem;font-weight:700;
+  flex:0 0 auto;font-family:var(--mono);font-size:.71rem;font-weight:700;
   background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-2);
   border-radius:999px;padding:3px 8px;white-space:nowrap;
 }
-.dday.soon{background:var(--warn-soft);border-color:#EFC7C2;color:var(--warn)}
-.dday.any{background:var(--soft);border-color:var(--line);color:var(--muted)}
+.dday.soon{background:var(--warn-soft);border-color:rgba(255,107,97,.5);color:#FF9A92}
+.dday.any{background:#26262A;border-color:var(--line);color:var(--muted)}
 .deepnote{
-  margin:12px 0 0;font-size:.8rem;line-height:1.65;color:var(--muted);
-  background:var(--paper);border:1px dashed var(--line2);border-radius:11px;padding:11px 12px;
+  margin:12px 0 0;font-size:.79rem;line-height:1.66;color:var(--muted);
+  background:#161618;border:1px dashed var(--line2);border-radius:13px;padding:12px;
 }
 .deepnote b{color:var(--ink)}
 
-/* 웹 지원금 탐색기 */
+/* 지원금 탐색기 (웹) */
 .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 12px}
 .filters label{min-width:0;display:block}
 .filters label:nth-child(3){grid-column:1/-1}
 @media (min-width:640px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.filters label:nth-child(3){grid-column:auto}}
-.filter-lbl{display:block;font-size:.75rem;font-weight:800;color:var(--muted);margin:0 0 4px}
+.filter-lbl{display:block;font-size:.74rem;font-weight:800;color:var(--muted);margin:0 0 5px}
 .searchrow{display:flex;gap:8px;margin:0 0 14px;min-width:0}
 .searchrow input{flex:1 1 auto}
 .searchrow .btn{flex:0 0 auto;white-space:nowrap}
-.gcount{font-size:.82rem;font-weight:700;color:var(--muted);margin:0 0 10px}
+.gcount{font-size:.81rem;font-weight:700;color:var(--muted);margin:0 0 10px}
 .gcount b{color:var(--accent-2);font-family:var(--mono)}
 .gcards{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
 @media (min-width:780px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gcard{
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
+  background:var(--card2);border:1px solid var(--line);border-radius:17px;
   padding:14px;min-width:0;display:flex;flex-direction:column;
 }
-.gcard .gtop{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 7px;align-items:center}
-.gcard h3{font-size:.96rem;line-height:1.45;font-weight:800;color:var(--ink);margin:0 0 6px}
-.gcard .sum{font-size:.84rem;line-height:1.62;color:var(--body);margin:0 0 9px}
+.gcard .gtop{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
+.gcard h3{font-size:.95rem;line-height:1.45;font-weight:800;color:#fff;margin:0 0 6px}
+.gcard .sum{font-size:.83rem;line-height:1.6;color:var(--body);margin:0 0 9px}
 .gcard .benefit{
-  font-size:.8rem;line-height:1.6;color:var(--ink);
-  background:var(--paper);border-left:3px solid var(--accent);border-radius:4px 8px 8px 4px;
-  padding:8px 10px;margin:0 0 9px;
+  font-size:.79rem;line-height:1.6;color:var(--ink);
+  background:rgba(255,159,10,.08);border-left:3px solid var(--accent);border-radius:4px 10px 10px 4px;
+  padding:9px 11px;margin:0 0 9px;
 }
-.gcard details{margin:auto 0 0;border-top:1px dashed var(--line);padding-top:8px}
+.gcard details{margin:auto 0 0;border-top:1px dashed var(--line2);padding-top:9px}
 .gcard summary{
-  cursor:pointer;list-style:none;font-size:.78rem;font-weight:800;color:var(--accent-2);
+  cursor:pointer;list-style:none;font-size:.77rem;font-weight:800;color:var(--accent-2);
   display:flex;align-items:center;justify-content:space-between;gap:6px;
 }
 .gcard summary::-webkit-details-marker{display:none}
 .gcard summary::after{content:"+";font-size:1rem;line-height:1;color:var(--accent)}
 .gcard details[open] summary::after{content:"−"}
-.gcard .dbody{font-size:.78rem;line-height:1.65;color:var(--muted);padding:8px 0 0}
+.gcard .dbody{font-size:.77rem;line-height:1.65;color:var(--muted);padding:9px 0 0}
 .gcard .dbody p{margin:0 0 6px}
 .gcard .dbody a{font-weight:800;border-bottom:1px solid var(--accent-line);word-break:break-all}
 .gcard .dbody b{color:var(--body)}
-.gcard .benefit strong{display:inline-block;font-size:.7rem;letter-spacing:.04em;color:var(--accent-2);margin-bottom:2px}
+.gcard .benefit strong{display:inline-block;font-size:.69rem;letter-spacing:.04em;color:var(--accent-2);margin-bottom:2px}
 .tag{
-  display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.02em;
-  border-radius:999px;padding:3px 8px;background:var(--soft);color:var(--body);
+  display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.02em;
+  border-radius:999px;padding:3px 8px;background:#313136;color:var(--body);
   border:1px solid var(--line);white-space:nowrap;
 }
 .tag.f{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
-.tag.soon{background:var(--warn-soft);border-color:#EFC7C2;color:var(--warn)}
-.gempty{font-size:.88rem;color:var(--muted);padding:16px;text-align:center;background:var(--paper);border:1px dashed var(--line2);border-radius:12px}
+.tag.soon{background:var(--warn-soft);border-color:rgba(255,107,97,.5);color:#FF9A92}
+.gempty{font-size:.87rem;color:var(--muted);padding:16px;text-align:center;background:#161618;border:1px dashed var(--line2);border-radius:14px}
 
 /* ── 03 계산기 ───────────────────────────────── */
 .calc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 @media (min-width:840px){.calc{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px}}
-.calc-peek{display:none;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
-  border-radius:12px;padding:9px 12px;font-size:.76rem;font-weight:700;color:var(--muted);min-width:0}
-.calc-peek b{font-family:var(--mono);font-size:.98rem;font-weight:700;color:var(--ok);letter-spacing:-.02em;white-space:nowrap}
+.calc-peek{
+  display:none;align-items:center;gap:8px;background:rgba(28,28,30,.96);
+  border:1px solid var(--line);border-radius:14px;padding:10px 13px;
+  font-size:.75rem;font-weight:700;color:var(--muted);min-width:0;
+}
+.calc-peek b{font-family:var(--mono);font-size:.97rem;font-weight:700;color:var(--ok);letter-spacing:-.02em;white-space:nowrap}
 .calc-peek b.loss{color:var(--warn)}
 .calc-peek .sep{width:1px;height:18px;background:var(--line2);flex:0 0 auto}
 @media (max-width:839px){
-  .calc-peek{display:flex;position:sticky;top:env(safe-area-inset-top);z-index:6;box-shadow:0 5px 16px rgba(30,24,16,.08)}
+  .calc-peek{display:flex;width:100%;position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:6;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 8px 22px rgba(0,0,0,.5)}
   .calc{display:flex;flex-direction:column}
   .maker{display:flex;flex-direction:column}
 }
 .results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
 .result{
-  background:var(--card);border:1px solid var(--line);border-radius:13px;
-  padding:12px 13px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:17px;
+  padding:13px 14px;min-width:0;
 }
-.result span{display:block;font-size:.73rem;font-weight:800;color:var(--muted);margin:0 0 3px}
+.result span{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:0 0 4px}
 .result b{
-  display:block;font-family:var(--mono);font-size:1.28rem;line-height:1.2;
-  letter-spacing:-.02em;color:var(--ink);word-break:break-all;
+  display:block;font-family:var(--mono);font-size:1.26rem;line-height:1.2;
+  letter-spacing:-.02em;color:#fff;word-break:break-all;
 }
-.result b small{font-family:var(--font);font-size:.72rem;font-weight:700;color:var(--muted);margin-left:2px}
-.result.main{grid-column:1/-1;background:var(--ok-soft);border-color:#BFDECC}
-.result.main span{color:#22684A}
-.result.main b{font-size:1.75rem;color:var(--ok)}
-.result.main.loss{background:var(--warn-soft);border-color:#EFC7C2}
-.result.main.loss span{color:var(--warn)}
+.result b small{font-family:var(--font);font-size:.71rem;font-weight:700;color:var(--muted);margin-left:2px}
+.result.main{grid-column:1/-1;background:var(--ok-soft);border-color:rgba(59,224,106,.42)}
+.result.main span{color:#7EE59B}
+.result.main b{font-size:1.72rem;color:var(--ok)}
+.result.main.loss{background:var(--warn-soft);border-color:rgba(255,107,97,.45)}
+.result.main.loss span{color:#FF9A92}
 .result.main.loss b{color:var(--warn)}
 .calc-line{
-  margin:10px 0 0;font-size:.86rem;line-height:1.72;color:var(--body);
-  background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;
+  margin:10px 0 0;font-size:.85rem;line-height:1.72;color:var(--body);
+  background:#161618;border:1px solid var(--line);border-radius:17px;padding:14px;
 }
-.calc-line b{color:var(--ink)}
-.calc-note{margin:8px 0 0;font-size:.76rem;line-height:1.65;color:var(--muted)}
+.calc-line b{color:#fff}
+.calc-note{margin:9px 0 0;font-size:.75rem;line-height:1.65;color:var(--muted)}
 .calc-note b{color:var(--body)}
 
-/* ── 04 도구 링크 ─────────────────────────────── */
-.linkcards{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
-@media (min-width:720px){.linkcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.linkcard{
-  display:flex;gap:12px;align-items:flex-start;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:15px;color:var(--body);border-bottom:1px solid var(--line);min-width:0;
+/* ── 피클 스튜디오 안내 ───────────────────────── */
+.studio-hero{
+  background:linear-gradient(180deg,#1E1E22 0%,#141416 100%);
+  border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:20px;margin:4px 0 0;
+  box-shadow:0 18px 42px rgba(0,0,0,.5);
 }
-.linkcard:hover{border-color:var(--line2);text-decoration:none}
-.linkcard .ic{font-size:1.5rem;line-height:1.2;flex:0 0 auto}
-.linkcard .lt{min-width:0}
-.linkcard h3{font-size:.96rem;font-weight:800;color:var(--ink);margin:0 0 4px;line-height:1.4}
-.linkcard p{font-size:.82rem;line-height:1.62;color:var(--muted);margin:0 0 6px}
-.linkcard .go{font-size:.8rem;font-weight:800;color:var(--accent-2)}
-.linkcard .go span{font-family:var(--mono)}
-
-/* ── 꼬리 ───────────────────────────────────── */
-.tk-foot{
-  border-top:1px solid var(--line);margin:20px 0 0;
-  padding:26px 0 calc(34px + env(safe-area-inset-bottom));
-  text-align:center;
+.studio-hero .badge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;box-shadow:0 9px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3)}
+.studio-hero .badge svg{width:56%;height:56%}
+.studio-hero h3{margin:14px 0 6px;font-size:1.12rem;font-weight:800;color:#fff;line-height:1.35}
+.studio-hero p{margin:0;font-size:.86rem;line-height:1.68;color:var(--body)}
+.studio-list{display:grid;gap:9px;margin:16px 0 0;padding:0;list-style:none}
+.studio-list li{
+  display:flex;gap:10px;align-items:flex-start;background:var(--card2);
+  border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+  font-size:.84rem;line-height:1.6;color:var(--body);
 }
-.tk-foot .slogan{
-  font-family:var(--display);font-size:1.02rem;letter-spacing:.16em;
-  color:var(--ink);margin:0 0 8px;
-}
-.tk-foot .who{font-size:.8rem;color:var(--muted);margin:0 0 12px}
-.tk-foot .links{display:flex;gap:6px 16px;justify-content:center;flex-wrap:wrap;font-size:.79rem;font-weight:700}
-.tk-foot .links a{border-bottom:1px solid var(--accent-line)}
-.tk-foot .links .mailtext{color:var(--body);word-break:break-all}
-.tk-foot .fine{margin:14px auto 0;max-width:60ch;font-size:.72rem;line-height:1.65;color:var(--muted)}
-.tk-foot .date{margin:10px 0 0;font-family:var(--mono);font-size:.68rem;color:var(--muted)}
-
-/* ── 웹 전용 껍데기 ───────────────────────────── */
-html[data-mode="web"]{ background:var(--paper); }
-.site-top{background:var(--brand-navy)}
-.site-top .in{
-  max-width:1060px;margin:0 auto;padding:9px 18px;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-}
-.site-top a{border:0;color:rgba(255,255,255,.88);font-size:13px;font-weight:700}
-.site-top a:hover{color:#fff}
-.site-top .brand{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px}
-.site-top .brand img{width:26px;height:26px;border-radius:7px;background:#fff8f0;padding:2px;object-fit:contain;display:block}
-.site-top .brand span{color:#ff9a6c}
-.site-top .navset{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.site-cta{
-  margin:30px 0 0;background:var(--brand-navy);color:rgba(255,255,255,.92);
-  border-radius:18px;padding:24px 22px;
-  display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:18px;align-items:center;
-}
-@media (max-width:600px){.site-cta{grid-template-columns:minmax(0,1fr);padding:20px 18px}}
-.site-cta h2{color:#fff;font-size:1.1rem;font-weight:800;margin:0 0 6px;line-height:1.4}
-.site-cta p{font-size:.84rem;line-height:1.65;color:rgba(255,255,255,.82);margin:0 0 12px}
-.site-cta .links{display:flex;gap:8px;flex-wrap:wrap}
-.site-cta .links a{
-  border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 13px;
-  font-size:.8rem;font-weight:800;color:#fff;background:transparent;
-}
-.site-cta .links a.primary{background:var(--accent);border-color:var(--accent)}
-.site-cta .links a:hover{background:rgba(255,255,255,.12)}
-.site-cta .links a.primary:hover{background:#D96A2E}
-.site-cta .qr{text-align:center}
-.site-cta .qr img{width:128px;height:auto;display:block;border-radius:8px}
-.site-cta .qr span{display:block;margin-top:5px;font-size:.68rem;color:rgba(255,255,255,.7)}
-.web-foot{padding:30px 18px 44px;text-align:center;border-top:1px solid var(--line);margin-top:26px}
-.web-foot .fbrand{display:flex;flex-direction:column;align-items:center;gap:7px}
-.web-foot .fbrand img{width:104px;height:auto;display:block}
-.web-foot .fslogan{font-family:var(--display);letter-spacing:.18em;font-size:.86rem;color:var(--ink)}
-.web-foot .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px 0 0;font-size:.8rem;font-weight:700}
-.web-foot .flinks a{border-bottom:1px solid var(--accent-line)}
-.web-foot .fqr{margin:16px 0 0;display:flex;flex-direction:column;align-items:center;gap:4px}
-.web-foot .fqr img{width:96px;height:auto;background:#fff;padding:4px;border-radius:7px;border:1px solid var(--line)}
-.web-foot .fqr span{font-size:.68rem;color:var(--muted)}
-.web-foot .fcopy{margin:14px auto 0;max-width:70ch;font-size:.72rem;line-height:1.65;color:var(--muted)}
-.web-foot .tags{display:block;margin:8px 0 0;font-size:.68rem;color:var(--muted);word-break:keep-all}
+.studio-list b{display:block;color:#fff;font-weight:800;margin-bottom:2px;font-size:.88rem}
+.studio-list .em{font-size:1rem;line-height:1.4;flex:0 0 auto}
 
 /* ── 인쇄 ───────────────────────────────────── */
 .print-area{display:none}
@@ -538,18 +552,86 @@ html[data-mode="web"]{ background:var(--paper); }
   @page{margin:10mm}
 }
 
+/* ── 웹 전용 껍데기 ───────────────────────────── */
+html[data-mode="web"]{ background:var(--paper); }
+.site-top{background:var(--brand-navy)}
+.site-top .in{
+  max-width:1060px;margin:0 auto;padding:9px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.site-top a{border:0;color:rgba(255,255,255,.86);font-size:13px;font-weight:700}
+.site-top a:hover{color:#fff}
+.site-top .brand{display:flex;align-items:center;gap:8px;color:#fff;font-size:14px}
+.site-top .brand img{width:26px;height:26px;border-radius:7px;background:#fff;padding:2px;object-fit:contain;display:block}
+.site-top .brand span{color:#ff9a6c}
+.site-top .navset{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+html[data-mode="web"][data-view="home"] .site-top{background:#000;border-bottom:1px solid rgba(255,255,255,.10)}
+@media (max-width:560px){
+  .site-top .in{padding:8px 16px;gap:8px}
+  .site-top .brand{font-size:13px}
+  .site-top .navset{gap:12px;font-size:12px}
+}
+
+.site-cta{
+  margin:28px 0 0;background:linear-gradient(180deg,#1A2231 0%,#121A28 100%);
+  color:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.12);
+  border-radius:24px;padding:24px 22px;
+  display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:18px;align-items:center;
+}
+@media (max-width:600px){.site-cta{grid-template-columns:minmax(0,1fr);padding:20px 18px}}
+.site-cta h2{color:#fff;font-size:1.1rem;font-weight:800;margin:0 0 6px;line-height:1.4}
+.site-cta p{font-size:.83rem;line-height:1.65;color:rgba(255,255,255,.80);margin:0 0 12px}
+.site-cta .links{display:flex;gap:8px;flex-wrap:wrap}
+.site-cta .links a{
+  border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:8px 14px;
+  font-size:.79rem;font-weight:800;color:#fff;background:transparent;
+}
+.site-cta .links a.primary{background:var(--grad-orange);border-color:transparent;color:#1B1206}
+.site-cta .links a:hover{background:rgba(255,255,255,.12)}
+.site-cta .links a.primary:hover{background:var(--grad-orange);filter:brightness(1.05)}
+.site-cta .qr{text-align:center}
+.site-cta .qr img{width:128px;height:auto;display:block;border-radius:10px;background:#fff;padding:5px}
+.site-cta .qr span{display:block;margin-top:5px;font-size:.67rem;color:rgba(255,255,255,.66)}
+
+.web-foot{padding:30px 0 10px;text-align:center;border-top:1px solid var(--line);margin-top:30px}
+.web-foot .fbrand{display:flex;flex-direction:column;align-items:center;gap:10px}
+.web-foot .fbrand .logotile{
+  width:92px;height:92px;border-radius:24px;background:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.web-foot .fbrand .logotile img{width:78px;height:auto;display:block}
+.web-foot .fslogan{font-family:var(--display);letter-spacing:.18em;font-size:.86rem;color:#fff}
+.web-foot .flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin:14px 0 0;font-size:.79rem;font-weight:700}
+.web-foot .flinks a{color:var(--accent-2);border-bottom:1px solid var(--accent-line)}
+.web-foot .fqr{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:5px}
+.web-foot .fqr img{width:92px;height:auto;background:#fff;padding:5px;border-radius:10px;border:1px solid var(--line)}
+.web-foot .fqr span{font-size:.67rem;color:var(--muted)}
+.web-foot .fcopy{margin:16px auto 0;max-width:70ch;font-size:.71rem;line-height:1.7;color:var(--muted)}
+.web-foot .tags{display:block;margin:10px 0 0;font-size:.67rem;color:var(--muted);word-break:keep-all}
+
 html[data-mode="app"] .web-only{display:none !important}
 html[data-mode="web"] .app-only{display:none !important}
 
+/* 웹 전용 보정 */
+html[data-mode="web"] .home{padding-top:26px}
+
 /* 아주 좁은 화면 보정 */
 @media (max-width:360px){
-  .tk-wrap{padding:0 14px}
+  .screen-in,.home-in{padding:0 14px}
   .fs button span{display:none}
   .tool-head h2{font-size:1.08rem}
+  .appicon{width:60px;height:60px}
+  .appname{font-size:.71rem}
   .result b{font-size:1.16rem}
   .result.main b{font-size:1.5rem}
 }
-
+@media (max-width:400px){
+  .appgrid{gap:18px 2px}
+}
+@media (min-width:640px){
+  .appicon{width:84px;height:84px}
+  .appname{font-size:.8rem}
+}
 </style>
 </head>
 <body>
@@ -564,262 +646,367 @@ html[data-mode="web"] .app-only{display:none !important}
     </span>
   </div>
 </div>
-<div class="tk-wrap">
-<header class="tk-top">
-  <div class="brandrow">
-    <span class="logo" aria-hidden="true">🧰</span>
-    <div class="brandtxt">
-      <p class="kicker">피클 스튜디오 · 사장님 도구함</p>
-      <h1 class="tk-title">소상공인 전용 도구함</h1>
-    </div>
-    <div class="fs" role="group" aria-label="글씨 크기 조절">
-      <button type="button" data-fs="-1" aria-label="글씨 작게">가− <span>작게</span></button>
-      <span class="fs-val" id="fsVal">100%</span>
-      <button type="button" data-fs="1" aria-label="글씨 크게">가+ <span>크게</span></button>
-    </div>
-  </div>
-  <p class="lede">외주 없이, 로그인 없이, 링크만 열면 바로 쓰는 사장님 도구 네 가지입니다. <b>가게 이름과 숫자만 넣으면</b> 시안과 계산 결과가 그 자리에서 나옵니다.</p>
-  <nav class="chips" aria-label="도구 바로가기">
-    <a href="#t1"><i>01</i> 시안 메이커</a>
-    <a href="#t2"><i>02</i> 지원금 16선</a>
-    <a href="#t3"><i>03</i> 마진 계산기</a>
-    <a href="#t4"><i>04</i> 장비·진단</a>
-  </nav>
-  <p class="privacy-note"><span class="ic" aria-hidden="true">🔒</span><span><b>입력한 값은 이 기기 안에서만 계산됩니다.</b> 서버로 보내지 않고, 저장도 이 브라우저에만 남습니다. 가게 이름과 가격, 원가를 그대로 넣어도 괜찮습니다.</span></p>
-</header>
-<main class="tk-main">
-<section class="tool" id="t1">
-  <div class="tool-head">
-    <span class="no">01</span>
-    <div class="ht">
-      <h2>배너·메뉴판·현수막 3분 시안 메이커</h2>
-      <p>종류를 고르고 가게 이름과 문구만 넣으면 <b>인쇄소에 그대로 보낼 수 있는 시안</b>이 만들어집니다. 마음에 드는 안을 PNG로 저장해 인쇄하거나, 그 파일을 인쇄소에 전달하세요.</p>
-    </div>
-  </div>
 
-  <div class="maker">
-    <div class="editor">
-      <div class="panel">
-        <div class="field">
-          <span class="flabel">시안 종류</span>
-          <div class="seg" role="group" aria-label="시안 종류">
-            <button type="button" class="segbtn" data-type="banner" aria-pressed="true">가로 현수막</button>
-            <button type="button" class="segbtn" data-type="xban" aria-pressed="false">세로 배너</button>
-            <button type="button" class="segbtn" data-type="menu" aria-pressed="false">매장 메뉴판</button>
+<div class="home" id="home">
+  <div class="home-in">
+    <div class="home-fsrow">
+      <div class="fs" role="group" aria-label="글씨 크기 조절">
+        <button type="button" data-fs="-1" aria-label="글씨 작게">가− <span>작게</span></button>
+        <span class="fs-val" id="fsVal">100%</span>
+        <button type="button" data-fs="1" aria-label="글씨 크게">가+ <span>크게</span></button>
+      </div>
+    </div>
+    <h1 class="home-title">소상공인 전용 도구함</h1>
+    <p class="home-sub">가게 이름과 숫자만 넣으면 <b>시안·계산·지원금</b>이 그 자리에서 나옵니다. 설치도 로그인도 없습니다.</p>
+
+    <div class="folder" aria-label="도구 폴더">
+      <ul class="appgrid">
+        <li>
+          <button type="button" class="appitem" data-open="t1">
+            <span class="appicon ic-a">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="3.9" width="18" height="12.6" rx="2.6" fill="#fff"/>
+                <rect x="5.6" y="6.4" width="7.4" height="2.2" rx="1.1" fill="#000" opacity=".26"/>
+                <rect x="5.6" y="10.1" width="11.4" height="1.9" rx=".95" fill="#000" opacity=".16"/>
+                <rect x="5.6" y="13.1" width="6.2" height="1.9" rx=".95" fill="#000" opacity=".16"/>
+                <path d="M7.2 20.1h9.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="appname">시안 메이커</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="appitem" data-open="t2">
+            <span class="appicon ic-b">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" fill="#fff"/>
+                <text x="12" y="16.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B7F3F" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif">₩</text>
+              </svg>
+            </span>
+            <span class="appname">지원금 16선</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="appitem" data-open="t3">
+            <span class="appicon ic-c">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="4.4" y="2.6" width="15.2" height="18.8" rx="3.2" fill="#fff"/>
+                <rect x="7.2" y="5.6" width="9.6" height="3.4" rx="1.2" fill="#000" opacity=".22"/>
+                <circle cx="8.6" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+                <circle cx="12" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+                <circle cx="15.4" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+                <circle cx="8.6" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+                <circle cx="12" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+                <circle cx="15.4" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+              </svg>
+            </span>
+            <span class="appname">마진 계산기</span>
+          </button>
+        </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/picks.html">
+            <span class="appicon ic-d">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6.2 8.2h11.6l-.95 11.1a2.2 2.2 0 0 1-2.2 2H9.35a2.2 2.2 0 0 1-2.2-2L6.2 8.2z" fill="#fff"/>
+                <path d="M9.1 8.2a2.9 2.9 0 0 1 5.8 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M12 12.2l.85 1.9 2 .25-1.48 1.4.38 2.02L12 16.8l-1.75.97.38-2.02-1.48-1.4 2-.25L12 12.2z" fill="#8A2BE2" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="appname">추천 장비</span>
+          </a>
+        </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/diagnosis.html?utm_source=toolkit">
+            <span class="appicon ic-e">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="8.9" stroke="#fff" stroke-width="2.2" fill="none"/>
+                <path d="M12 6.8V12l3.7 2.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="appname">무료 진단</span>
+          </a>
+        </li>
+        <li>
+          <a class="appitem" href="index.html">
+            <span class="appicon ic-f">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 2.6l2.35 6.9 6.9 2.35-6.9 2.35L12 21.1l-2.35-6.9-6.9-2.35 6.9-2.35L12 2.6z" fill="#fff"/>
+                <path d="M18.9 3.1l.72 2.1 2.1.72-2.1.72-.72 2.1-.72-2.1-2.1-.72 2.1-.72.72-2.1z" fill="#fff" opacity=".55"/>
+              </svg>
+            </span>
+            <span class="appname">피클 스튜디오</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <p class="home-note"><span class="ic" aria-hidden="true">🔒</span><span><b>입력한 값은 이 기기 안에서만 계산됩니다.</b> 서버로 보내지 않고, 저장도 이 브라우저에만 남습니다. 가게 이름과 가격, 원가를 그대로 넣어도 괜찮습니다.</span></p>
+
+    <section class="site-cta">
+      <div>
+        <h2>우리 가게에 무엇부터 들일지 같이 정해 봅니다</h2>
+        <p>15분 무료 진단에서 지금 반복되는 일을 먼저 확인하고, 그 자리에 필요한 도구 한두 개만 골라 드립니다. 물건을 많이 사는 것이 목표가 아닙니다.</p>
+        <div class="links">
+          <a class="primary" href="diagnosis.html?utm_source=toolkit">15분 무료 진단 신청</a>
+          <a href="picks.html">추천 장비 보기</a>
+          <a href="checklist.html">무료 체크리스트</a>
+        </div>
+      </div>
+      <div class="qr">
+        <img src="qr.png" alt="피클 스튜디오 웹사이트로 이동하는 QR 코드" width="128" height="163" loading="lazy">
+        <span>스마트폰 카메라로 스캔</span>
+      </div>
+    </section>
+
+    <footer class="web-foot">
+      <div class="fbrand">
+        <span class="logotile"><img src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="78" height="76" loading="lazy"></span>
+        <span class="fslogan">Think and imagine.</span>
+      </div>
+      <div class="flinks">
+        <a href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
+        <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
+        <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브 @AI-shortcontents</a>
+        <a href="./">conpartner.github.io</a>
+      </div>
+      <p class="fcopy">도구함의 시안과 계산 결과는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을 확인해 주세요. 지원금 목록은 2026년 12월 12일 기준이며 이후 달라질 수 있습니다. 입력한 값은 서버로 보내지 않고 브라우저에만 남습니다.</p>
+      <span class="tags">#피클스튜디오 #피클AI #소상공인AI #배너디자인 #메뉴판 #현수막 #마진계산 #지원금 #AI활용법 #ThinkAndImagine</span>
+    </footer>
+  </div>
+</div>
+
+<section class="screen" id="t1" data-screen="t1" hidden>
+  <div class="toolbar">
+    <button type="button" class="backbtn" data-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      도구함
+    </button>
+    <span class="tb-title">시안 메이커</span>
+  </div>
+  <div class="screen-in">
+    <div class="tool-head">
+      <span class="tool-badge ic-a" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect x="3" y="3.9" width="18" height="12.6" rx="2.6" fill="#fff"/>
+          <rect x="5.6" y="6.4" width="7.4" height="2.2" rx="1.1" fill="#000" opacity=".26"/>
+          <rect x="5.6" y="10.1" width="11.4" height="1.9" rx=".95" fill="#000" opacity=".16"/>
+          <rect x="5.6" y="13.1" width="6.2" height="1.9" rx=".95" fill="#000" opacity=".16"/>
+          <path d="M7.2 20.1h9.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="ht">
+        <h2>배너·메뉴판·현수막 3분 시안 메이커</h2>
+        <p>종류를 고르고 가게 이름과 문구만 넣으면 <b>인쇄소에 그대로 보낼 수 있는 시안</b>이 만들어집니다. 마음에 드는 안을 PNG로 저장해 인쇄하거나, 그 파일을 인쇄소에 전달하세요.</p>
+      </div>
+    </div>
+
+    <div class="maker">
+      <div class="editor">
+        <div class="panel">
+          <div class="field">
+            <span class="flabel">시안 종류</span>
+            <div class="seg" role="group" aria-label="시안 종류">
+              <button type="button" class="segbtn" data-type="banner" aria-pressed="true">가로 현수막</button>
+              <button type="button" class="segbtn" data-type="xban" aria-pressed="false">세로 배너</button>
+              <button type="button" class="segbtn" data-type="menu" aria-pressed="false">매장 메뉴판</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span class="flabel">가게 이름</span>
+            <input type="text" id="bmShop" value="정담 손칼국수" maxlength="24" placeholder="예: 정담 손칼국수">
+          </label>
+
+          <label class="field">
+            <span class="flabel">대표 문구 <em>가장 크게 들어갑니다</em></span>
+            <input type="text" id="bmHead" value="겨울 김치수제비" maxlength="40" placeholder="예: 겨울 김치수제비">
+          </label>
+
+          <label class="field">
+            <span class="flabel">보조 문구 <em>비워 두어도 됩니다</em></span>
+            <input type="text" id="bmSub" value="국물까지 남기지 않는 맛" maxlength="60" placeholder="예: 매일 아침 직접 담그는 김치">
+          </label>
+
+          <label class="field">
+            <span class="flabel" id="bmPriceLabel">가격·혜택 문구 <em>한 줄에 하나씩, 최대 3줄</em></span>
+            <textarea id="bmPrice" rows="3" maxlength="180" placeholder="김치수제비 9,000원&#10;점심 세트 11,000원">김치수제비 9,000원
+점심 세트 11,000원</textarea>
+          </label>
+
+          <div class="field">
+            <span class="flabel">컬러 테마</span>
+            <div class="themes" id="bmThemes"></div>
           </div>
         </div>
+      </div>
 
-        <label class="field">
-          <span class="flabel">가게 이름</span>
-          <input type="text" id="bmShop" value="정담 손칼국수" maxlength="24" placeholder="예: 정담 손칼국수">
-        </label>
-
-        <label class="field">
-          <span class="flabel">대표 문구 <em>가장 크게 들어갑니다</em></span>
-          <input type="text" id="bmHead" value="겨울 김치수제비" maxlength="40" placeholder="예: 겨울 김치수제비">
-        </label>
-
-        <label class="field">
-          <span class="flabel">보조 문구 <em>비워 두어도 됩니다</em></span>
-          <input type="text" id="bmSub" value="국물까지 남기지 않는 맛" maxlength="60" placeholder="예: 매일 아침 직접 담그는 김치">
-        </label>
-
-        <label class="field">
-          <span class="flabel" id="bmPriceLabel">가격·혜택 문구 <em>한 줄에 하나씩, 최대 3줄</em></span>
-          <textarea id="bmPrice" rows="3" maxlength="180" placeholder="김치수제비 9,000원&#10;점심 세트 11,000원">김치수제비 9,000원
-점심 세트 11,000원</textarea>
-        </label>
-
-        <div class="field">
-          <span class="flabel">컬러 테마</span>
-          <div class="themes" id="bmThemes"></div>
+      <aside class="preview" aria-label="시안 미리보기">
+        <div class="pv-head"><span>미리보기</span><span id="pvSize">2000 × 600 px</span></div>
+        <div class="canvasbox">
+          <canvas id="bmCanvas" width="2000" height="600" aria-label="만든 시안 미리보기"></canvas>
         </div>
-      </div>
-    </div>
-
-    <aside class="preview" aria-label="시안 미리보기">
-      <div class="pv-head"><span>미리보기</span><span id="pvSize">2000 × 600 px</span></div>
-      <div class="canvasbox">
-        <canvas id="bmCanvas" width="2000" height="600" aria-label="만든 시안 미리보기"></canvas>
-      </div>
-      <div class="btns">
-        <button type="button" class="btn-primary" id="bmSave">PNG로 저장</button>
-        <button type="button" class="btn web-only" id="bmPrint">인쇄하기</button>
-      </div>
-      <p class="hint web-only">저장한 PNG는 인쇄소에 그대로 보내면 됩니다. 인쇄는 A4 한 장에 맞춰 나오니, 현수막 실제 크기는 인쇄소에 한 번 더 확인하세요.</p>
-      <p class="hint app-only">저장을 누르면 공유 창이 열립니다. 사진 앱에 저장한 뒤 인쇄하거나 인쇄소에 보내세요.</p>
-      <p class="hint" id="bmSaveMsg" role="status" aria-live="polite"></p>
-    </aside>
-  </div>
-</section>
-<section class="tool" id="t2">
-  <div class="tool-head">
-    <span class="no">02</span>
-    <div class="ht">
-      <h2>소상공인·중장년 지원금 16선</h2>
-      <p>지금 공고가 열려 있는 지원사업 16건을 한 화면에 모았습니다. <b>대상·분야·지역</b>으로 좁히고, 마감이 가까운 것부터 확인하세요.</p>
-    </div>
-  </div>
-
-  <div class="grantbox">
-    <div class="filters">
-      <label>
-        <span class="filter-lbl">대상</span>
-        <select id="gTarget">
-          <option value="all">전체</option>
-          <option value="smb">소상공인·자영업</option>
-          <option value="solo">1인기업·창업</option>
-          <option value="senior">중장년</option>
-        </select>
-      </label>
-      <label>
-        <span class="filter-lbl">분야</span>
-        <select id="gField">
-          <option value="all">전체</option>
-          <option value="finance">자금·융자</option>
-          <option value="voucher">보조금</option>
-          <option value="market">판로·마케팅</option>
-          <option value="edu">교육·컨설팅</option>
-        </select>
-      </label>
-      <label>
-        <span class="filter-lbl">지역</span>
-        <select id="gRegion">
-          <option value="all">지역 전체</option>
-        </select>
-      </label>
-    </div>
-    <div class="searchrow">
-      <input type="text" id="gQ" placeholder="예: 서울, 온라인, 고용장려금" aria-label="지원사업 검색">
-      <button type="button" class="btn" id="gReset">초기화</button>
-    </div>
-    <p class="gcount" id="gCount">조건에 맞는 지원사업 <b>16</b>건 / 전체 16건</p>
-    <div class="gcards" id="gCards"></div>
-    <p class="deepnote">목록은 2026년 12월 12일에 확인한 공고를 옮긴 것입니다. 마감일, 지원 금액, 신청 자격은 공고 원문에서 다시 확인해 주세요. 피클 앱을 쓰신다면 <b>소상공인·중장년 지원금 매칭</b> 미니앱에서 나이와 업종까지 넣어 더 좁힐 수 있습니다.</p>
-  </div>
-</section>
-<section class="tool" id="t3">
-  <div class="tool-head">
-    <span class="no">03</span>
-    <div class="ht">
-      <h2>간편 마진·손익분기 계산기</h2>
-      <p>판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>한 건에 얼마가 남는지</b>와 <b>한 달에 몇 건을 팔아야 본전인지</b>가 바로 나옵니다. 가격을 바꿔 가며 몇 번이든 다시 계산해 보세요.</p>
-    </div>
-  </div>
-
-  <div class="calc">
-    <div class="calc-peek" aria-hidden="true">
-      <span>건당 순이익</span><b id="peekProfit">-</b>
-      <span class="sep"></span>
-      <span>마진</span><b id="peekMargin">-</b>
-    </div>
-    <div class="panel">
-      <label class="field">
-        <span class="flabel">판매가 <em>원</em></span>
-        <input type="text" inputmode="numeric" id="cPrice" value="9,000">
-      </label>
-      <label class="field">
-        <span class="flabel">원가 <em>재료·매입가, 원</em></span>
-        <input type="text" inputmode="numeric" id="cCost" value="3,500">
-      </label>
-      <label class="field">
-        <span class="flabel">카드 수수료 <em>%</em></span>
-        <input type="text" inputmode="decimal" id="cCard" value="1.5">
-      </label>
-      <label class="field">
-        <span class="flabel">배달·플랫폼 수수료 <em>%</em></span>
-        <input type="text" inputmode="decimal" id="cDeliv" value="12">
-      </label>
-      <label class="field">
-        <span class="flabel">포장·부자재 <em>한 건당, 원</em></span>
-        <input type="text" inputmode="numeric" id="cPack" value="300">
-      </label>
-      <label class="field">
-        <span class="flabel">월 고정비 <em>임대료·인건비·공과금, 원</em></span>
-        <input type="text" inputmode="numeric" id="cFixed" value="1,800,000">
-      </label>
-      <p class="calc-note">부가세와 소득세, 4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.</p>
-    </div>
-
-    <div>
-      <div class="results">
-        <div class="result main" id="rProfitBox">
-          <span id="rProfitLabel">건당 순이익</span>
-          <b id="rProfit">0</b>
+        <div class="btns">
+          <button type="button" class="btn-primary" id="bmSave">PNG로 저장</button>
+          <button type="button" class="btn web-only" id="bmPrint">인쇄하기</button>
         </div>
-        <div class="result"><span>마진율</span><b id="rMargin">0</b></div>
-        <div class="result"><span>건당 수수료·부자재</span><b id="rFee">0</b></div>
-        <div class="result"><span>월 손익분기</span><b id="rBep">0</b></div>
-        <div class="result"><span>하루 필요 판매</span><b id="rDay">0</b></div>
-      </div>
-      <p class="calc-line" id="calcLine">판매가를 넣으면 계산이 시작됩니다.</p>
-      <p class="calc-note">하루 필요 판매는 한 달 30일 영업 기준입니다. 실제 영업일이 26일이라면 그 수로 나눠 보세요.</p>
+        <p class="hint web-only">저장한 PNG는 인쇄소에 그대로 보내면 됩니다. 인쇄는 A4 한 장에 맞춰 나오니, 현수막 실제 크기는 인쇄소에 한 번 더 확인하세요.</p>
+        <p class="hint app-only">저장을 누르면 공유 창이 열립니다. 사진 앱에 저장한 뒤 인쇄하거나 인쇄소에 보내세요.</p>
+        <p class="hint" id="bmSaveMsg" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
-<section class="tool" id="t4">
-  <div class="tool-head">
-    <span class="no">04</span>
-    <div class="ht">
-      <h2>매장 장비와 무료 15분 진단</h2>
-      <p>도구로 해결되는 일과 사람이 봐야 하는 일을 나눠 두었습니다. 장비는 목록에서 고르시고, <b>우리 가게에 무엇부터 들일지</b>는 15분 진단에서 함께 정리하세요.</p>
-    </div>
-  </div>
 
-  <div class="linkcards">
-    <a class="linkcard" href="picks.html">
-      <span class="ic" aria-hidden="true">🧾</span>
-      <div class="lt">
-        <h3>매장 추천 장비·QR 도구</h3>
-        <p>QR 리뷰 스탠드, 라벨프린터, 핀마이크처럼 계산대의 손을 줄이는 장비 17개를 네 갈래로 정리했습니다.</p>
-        <span class="go">추천 장비 보기 <span>→</span></span>
-      </div>
-    </a>
-    <a class="linkcard" href="diagnosis.html?utm_source=toolkit">
-      <span class="ic" aria-hidden="true">🕒</span>
-      <div class="lt">
-        <h3>무료 15분 진단</h3>
-        <p>다섯 문항에 답하면 우리 가게에서 반복되는 일과 먼저 손댈 자리를 함께 정리해 드립니다.</p>
-        <span class="go">진단 신청하기 <span>→</span></span>
-      </div>
-    </a>
+<section class="screen" id="t2" data-screen="t2" hidden>
+  <div class="toolbar">
+    <button type="button" class="backbtn" data-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      도구함
+    </button>
+    <span class="tb-title">지원금 16선</span>
   </div>
-</section>
-<section class="site-cta">
-  <div>
-    <h2>우리 가게에 무엇부터 들일지 같이 정해 봅니다</h2>
-    <p>15분 무료 진단에서 지금 반복되는 일을 먼저 확인하고, 그 자리에 필요한 도구 한두 개만 골라 드립니다. 물건을 많이 사는 것이 목표가 아닙니다.</p>
-    <div class="links">
-      <a class="primary" href="diagnosis.html?utm_source=toolkit">15분 무료 진단 신청</a>
-      <a href="picks.html">추천 장비 보기</a>
-      <a href="checklist.html">무료 체크리스트</a>
+  <div class="screen-in">
+    <div class="tool-head">
+      <span class="tool-badge ic-b" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="#fff"/>
+          <text x="12" y="16.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B7F3F" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif">₩</text>
+        </svg>
+      </span>
+      <div class="ht">
+        <h2>소상공인·중장년 지원금 16선</h2>
+        <p>지금 공고가 열려 있는 지원사업 16건을 한 화면에 모았습니다. <b>대상·분야·지역</b>으로 좁히고, 마감이 가까운 것부터 확인하세요.</p>
+      </div>
+    </div>
+
+    <div class="grantbox">
+      <div class="filters">
+        <label>
+          <span class="filter-lbl">대상</span>
+          <select id="gTarget">
+            <option value="all">전체</option>
+            <option value="smb">소상공인·자영업</option>
+            <option value="solo">1인기업·창업</option>
+            <option value="senior">중장년</option>
+          </select>
+        </label>
+        <label>
+          <span class="filter-lbl">분야</span>
+          <select id="gField">
+            <option value="all">전체</option>
+            <option value="finance">자금·융자</option>
+            <option value="voucher">보조금</option>
+            <option value="market">판로·마케팅</option>
+            <option value="edu">교육·컨설팅</option>
+          </select>
+        </label>
+        <label>
+          <span class="filter-lbl">지역</span>
+          <select id="gRegion">
+            <option value="all">지역 전체</option>
+          </select>
+        </label>
+      </div>
+      <div class="searchrow">
+        <input type="text" id="gQ" placeholder="예: 서울, 온라인, 고용장려금" aria-label="지원사업 검색">
+        <button type="button" class="btn" id="gReset">초기화</button>
+      </div>
+      <p class="gcount" id="gCount">조건에 맞는 지원사업 <b>16</b>건 / 전체 16건</p>
+      <div class="gcards" id="gCards"></div>
+      <p class="deepnote">목록은 2026년 12월 12일에 확인한 공고를 옮긴 것입니다. 마감일, 지원 금액, 신청 자격은 공고 원문에서 다시 확인해 주세요. 피클 앱을 쓰신다면 <b>소상공인·중장년 지원금 매칭</b> 미니앱에서 나이와 업종까지 넣어 더 좁힐 수 있습니다.</p>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
     </div>
   </div>
-  <div class="qr">
-    <img src="qr.png" alt="피클 스튜디오 웹사이트로 이동하는 QR 코드" width="128" height="163" loading="lazy">
-    <span>스마트폰 카메라로 스캔</span>
+</section>
+
+<section class="screen" id="t3" data-screen="t3" hidden>
+  <div class="toolbar">
+    <button type="button" class="backbtn" data-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      도구함
+    </button>
+    <span class="tb-title">마진 계산기</span>
+  </div>
+  <div class="screen-in">
+    <div class="tool-head">
+      <span class="tool-badge ic-c" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect x="4.4" y="2.6" width="15.2" height="18.8" rx="3.2" fill="#fff"/>
+          <rect x="7.2" y="5.6" width="9.6" height="3.4" rx="1.2" fill="#000" opacity=".22"/>
+          <circle cx="8.6" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+          <circle cx="12" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+          <circle cx="15.4" cy="12.6" r="1.15" fill="#000" opacity=".24"/>
+          <circle cx="8.6" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+          <circle cx="12" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+          <circle cx="15.4" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
+        </svg>
+      </span>
+      <div class="ht">
+        <h2>간편 마진·손익분기 계산기</h2>
+        <p>판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>한 건에 얼마가 남는지</b>와 <b>한 달에 몇 건을 팔아야 본전인지</b>가 바로 나옵니다. 가격을 바꿔 가며 몇 번이든 다시 계산해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="calc">
+      <div class="calc-peek" aria-hidden="true">
+        <span>건당 순이익</span><b id="peekProfit">-</b>
+        <span class="sep"></span>
+        <span>마진</span><b id="peekMargin">-</b>
+      </div>
+      <div class="panel">
+        <label class="field">
+          <span class="flabel">판매가 <em>원</em></span>
+          <input type="text" inputmode="numeric" id="cPrice" value="9,000">
+        </label>
+        <label class="field">
+          <span class="flabel">원가 <em>재료·매입가, 원</em></span>
+          <input type="text" inputmode="numeric" id="cCost" value="3,500">
+        </label>
+        <label class="field">
+          <span class="flabel">카드 수수료 <em>%</em></span>
+          <input type="text" inputmode="decimal" id="cCard" value="1.5">
+        </label>
+        <label class="field">
+          <span class="flabel">배달·플랫폼 수수료 <em>%</em></span>
+          <input type="text" inputmode="decimal" id="cDeliv" value="12">
+        </label>
+        <label class="field">
+          <span class="flabel">포장·부자재 <em>한 건당, 원</em></span>
+          <input type="text" inputmode="numeric" id="cPack" value="300">
+        </label>
+        <label class="field">
+          <span class="flabel">월 고정비 <em>임대료·인건비·공과금, 원</em></span>
+          <input type="text" inputmode="numeric" id="cFixed" value="1,800,000">
+        </label>
+        <p class="calc-note">부가세와 소득세, 4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.</p>
+      </div>
+
+      <div>
+        <div class="results">
+          <div class="result main" id="rProfitBox">
+            <span id="rProfitLabel">건당 순이익</span>
+            <b id="rProfit">0</b>
+          </div>
+          <div class="result"><span>마진율</span><b id="rMargin">0</b></div>
+          <div class="result"><span>건당 수수료·부자재</span><b id="rFee">0</b></div>
+          <div class="result"><span>월 손익분기</span><b id="rBep">0</b></div>
+          <div class="result"><span>하루 필요 판매</span><b id="rDay">0</b></div>
+        </div>
+        <p class="calc-line" id="calcLine">판매가를 넣으면 계산이 시작됩니다.</p>
+        <p class="calc-note">하루 필요 판매는 한 달 30일 영업 기준입니다. 실제 영업일이 26일이라면 그 수로 나눠 보세요.</p>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:16px">
+      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+    </div>
   </div>
 </section>
-</main>
-<footer class="web-foot">
-  <div class="fbrand">
-    <img src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="104" height="101" loading="lazy">
-    <span class="fslogan">Think and imagine.</span>
-  </div>
-  <div class="flinks">
-    <a href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
-    <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
-    <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브 @AI-shortcontents</a>
-    <a href="./">conpartner.github.io</a>
-  </div>
-  <div class="fqr">
-    <img src="qr.png" alt="피클 스튜디오 웹사이트 QR 코드" width="96" height="122" loading="lazy">
-    <span>스마트폰 카메라로 스캔</span>
-  </div>
-  <p class="fcopy">도구함의 시안과 계산 결과는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을 확인해 주세요. 지원금 목록은 2026년 12월 12일 기준이며 이후 달라질 수 있습니다. 입력한 값은 서버로 보내지 않고 브라우저에만 남습니다.</p>
-  <span class="tags">#피클스튜디오 #피클AI #소상공인AI #배너디자인 #메뉴판 #현수막 #마진계산 #지원금 #AI활용법 #ThinkAndImagine</span>
-</footer>
-</div>
+
 <div class="print-area" id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
 <script>
 /* 소상공인 전용 도구함 — 공용 동작 (미니앱 + 웹) */
@@ -892,6 +1079,54 @@ html[data-mode="web"] .app-only{display:none !important}
       var n = Math.min(FS.length - 1, Math.max(0, fsIndex + d));
       if(n !== fsIndex){ fsIndex = n; applyFS(); store.set("fs", String(n)); }
     });
+  });
+
+  /* ── 화면 전환 (폴더 홈 ↔ 도구) ─────────────── */
+  function screenIds(){
+    return $$("[data-screen]").map(function(s){ return s.getAttribute("data-screen"); });
+  }
+  function showScreen(id, opts){
+    opts = opts || {};
+    var home = $("#home");
+    if(home) home.hidden = !!id;
+    $$("[data-screen]").forEach(function(s){
+      s.hidden = s.getAttribute("data-screen") !== id;
+    });
+    document.documentElement.setAttribute("data-view", id ? "tool" : "home");
+    if(!opts.keepScroll){
+      try{ window.scrollTo({ top:0, left:0, behavior:"auto" }); }
+      catch(e){ window.scrollTo(0,0); }
+    }
+    if(id && id === "t1" && !opts.keepScroll) render();
+  }
+  function openScreen(id){
+    if(!document.querySelector('[data-screen="' + id + '"]')) return;
+    showScreen(id);
+    if(MODE === "web" && window.history && history.pushState){
+      try{ history.pushState({ tk:id }, "", "#" + id); }catch(e){}
+    }
+  }
+  function backToFolder(){
+    if(MODE === "web" && window.history && history.state && history.state.tk){
+      history.back();
+      return;
+    }
+    showScreen(null);
+    if(MODE === "web" && window.history && history.replaceState){
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+    }
+  }
+  $$("[data-open]").forEach(function(el){
+    el.addEventListener("click", function(){
+      openScreen(el.getAttribute("data-open"));
+    });
+  });
+  $$("[data-back]").forEach(function(el){
+    el.addEventListener("click", backToFolder);
+  });
+  window.addEventListener("popstate", function(){
+    var h = (location.hash || "").replace("#", "");
+    showScreen(screenIds().indexOf(h) >= 0 ? h : null);
   });
 
   /* ── 색과 종류 ─────────────────────────────── */
@@ -1628,6 +1863,10 @@ html[data-mode="web"] .app-only{display:none !important}
     initCalc();
     renderGrantTeaser();
     renderGrantWeb();
+
+    var h = (location.hash || "").replace("#", "");
+    if(h && screenIds().indexOf(h) >= 0) showScreen(h);
+    else showScreen(null, { keepScroll:true });
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
