@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-mode="web" data-view="home">
+<html lang="ko" dir="ltr" data-mode="web" data-view="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -60,24 +60,24 @@
 
 /* 소상공인 전용 도구함 — iOS 폴더 스타일 (미니앱 + 웹 공용) */
 :root{
-  --bg:#000000;
-  --paper:#000000;
-  --card:#1C1C1E;
-  --card2:#2C2C2E;
-  --ink:#FFFFFF;
-  --body:#D9D9DE;
-  --muted:#9E9EA4;
-  --line:rgba(255,255,255,.10);
-  --line2:rgba(255,255,255,.20);
-  --soft:#232326;
-  --accent:#FF9F0A;
-  --accent-2:#FFC25C;
-  --accent-soft:rgba(255,159,10,.15);
-  --accent-line:rgba(255,159,10,.45);
-  --ok:#3BE06A;
-  --ok-soft:rgba(59,224,106,.13);
-  --warn:#FF6B61;
-  --warn-soft:rgba(255,69,58,.14);
+  --bg:#FFFFFF;
+  --paper:#F8FAFC;
+  --card:#FFFFFF;
+  --card2:#F1F5F9;
+  --ink:#0F172A;
+  --body:#334155;
+  --muted:#64748B;
+  --line:rgba(15,23,42,.10);
+  --line2:rgba(15,23,42,.20);
+  --soft:#F1F5F9;
+  --accent:#EA580C;
+  --accent-2:#C2410C;
+  --accent-soft:#FFF2E8;
+  --accent-line:rgba(234,88,12,.45);
+  --ok:#16A34A;
+  --ok-soft:#ECFDF5;
+  --warn:#DC2626;
+  --warn-soft:#FEF2F2;
   --brand-navy:#121A28;
   --radius:22px;
   --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif;
@@ -89,7 +89,7 @@
   --grad-purple:linear-gradient(158deg,#D08CFF 0%,#A44BFF 55%,#6B21C9 100%);
   --grad-teal:linear-gradient(158deg,#5FE3D8 0%,#17C0C8 55%,#0A7E8F 100%);
   --grad-pink:linear-gradient(158deg,#FF9AB0 0%,#FF4D7E 55%,#C9216B 100%);
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 [hidden]{display:none !important}
@@ -97,7 +97,7 @@ html{
   font-size:17px;
   -webkit-text-size-adjust:100%;
   background:var(--bg);
-  scrollbar-color:#3A3A3E #000;
+  scrollbar-color:#CBD5E1 #FFFFFF;
 }
 body{
   margin:0;
@@ -119,14 +119,14 @@ strong{color:var(--ink)}
 .home{
   min-height:100vh;min-height:100dvh;
   padding:calc(30px + env(safe-area-inset-top)) 0 calc(34px + env(safe-area-inset-bottom));
-  background:radial-gradient(130% 70% at 50% -12%,#141418 0%,#000 58%),#000;
+  background:radial-gradient(130% 70% at 50% -12%,#FFFFFF 0%,#F8FAFC 58%),#FFFFFF;
 }
 .home-in{max-width:720px;margin:0 auto;padding:0 18px}
 .home-fsrow{display:flex;justify-content:flex-end;margin:0 0 10px}
 .home-title{
   margin:0;
   font-family:var(--font);font-weight:800;font-size:1.78rem;line-height:1.2;
-  letter-spacing:-.035em;color:#FFFFFF;text-wrap:balance;
+  letter-spacing:-.035em;color:var(--ink);text-wrap:balance;
 }
 .fs{
   margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:1px;
@@ -134,7 +134,7 @@ strong{color:var(--ink)}
   border-radius:999px;padding:3px;
 }
 .fs button{
-  border:0;background:transparent;color:#FFFFFF;
+  border:0;background:transparent;color:var(--ink);
   border-radius:999px;padding:6px 9px;font-size:.73rem;font-weight:800;
   cursor:pointer;white-space:nowrap;line-height:1.3;
 }
@@ -155,9 +155,9 @@ strong{color:var(--ink)}
   margin:26px 0 0;
   padding:22px 14px 18px;
   border-radius:34px;
-  background:linear-gradient(180deg,#1B1B1F 0%,#121214 100%);
-  border:1px solid rgba(255,255,255,.15);
-  box-shadow:0 24px 52px rgba(0,0,0,.62), inset 0 1px 0 rgba(255,255,255,.07);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);
+  border:1px solid var(--line);
+  box-shadow:0 18px 40px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.9);
 }
 .appgrid{
   list-style:none;margin:0;padding:0;
@@ -169,7 +169,7 @@ strong{color:var(--ink)}
   flex:1 1 auto;min-width:0;
   display:flex;flex-direction:column;align-items:center;gap:8px;
   background:none;border:0;padding:2px;margin:0;
-  color:#fff;cursor:pointer;text-align:center;
+  color:var(--ink);cursor:pointer;text-align:center;
   font-family:inherit;-webkit-tap-highlight-color:transparent;
   border-bottom:0;
 }
@@ -179,7 +179,7 @@ strong{color:var(--ink)}
   width:72px;height:72px;max-width:100%;flex:0 0 auto;
   border-radius:22%;display:grid;place-items:center;
   position:relative;overflow:hidden;
-  box-shadow:0 9px 20px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.30);
+  box-shadow:0 8px 18px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.35);
   transition:transform .12s ease;
 }
 .appicon::after{
@@ -189,8 +189,7 @@ strong{color:var(--ink)}
 .appicon svg{width:56%;height:56%;display:block;position:relative;z-index:1}
 .appname{
   font-size:.755rem;font-weight:600;line-height:1.25;letter-spacing:-.01em;
-  color:#F2F2F7;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  text-shadow:0 1px 2px rgba(0,0,0,.5);
+  color:var(--ink);max-width:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center;word-break:keep-all}
 }
 .ic-a{background:var(--grad-orange)}
 .ic-b{background:var(--grad-green)}
@@ -198,11 +197,10 @@ strong{color:var(--ink)}
 .ic-d{background:var(--grad-purple)}
 .ic-e{background:var(--grad-teal)}
 .ic-f{background:var(--grad-pink)}
-.ic-g{background:linear-gradient(158deg,#FFD08A 0%,#F0873F 55%,#B8402F 100%)}
 
 .home-note{
   margin:18px 0 0;display:flex;gap:9px;align-items:flex-start;
-  background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;
   padding:12px 14px;font-size:.77rem;line-height:1.62;color:var(--muted);
 }
 .home-note b{color:var(--body);font-weight:700}
@@ -214,7 +212,7 @@ strong{color:var(--ink)}
 }
 .home-foot .slogan{
   font-family:var(--display);font-size:1.02rem;letter-spacing:.16em;
-  color:#fff;margin:0 0 8px;
+  color:var(--ink);margin:0 0 8px;
 }
 .home-foot .who{font-size:.79rem;color:var(--muted);margin:0 0 12px}
 .home-foot .links{display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;font-size:.78rem;font-weight:700}
@@ -227,25 +225,25 @@ strong{color:var(--ink)}
 .screen{
   min-height:100vh;min-height:100dvh;
   padding:0 0 calc(34px + env(safe-area-inset-bottom));
-  background:radial-gradient(120% 46% at 50% 0%,#15151A 0%,#000 62%),#000;
+  background:radial-gradient(120% 46% at 50% 0%,#FFFFFF 0%,#F8FAFC 62%),#FFFFFF;
 }
 .toolbar{
-  position:sticky;top:0;z-index:20;
+  position:sticky;top:calc(58px + env(safe-area-inset-top));z-index:30;
   display:flex;align-items:center;gap:10px;
   padding:calc(10px + env(safe-area-inset-top)) 14px 10px;
-  background:rgba(0,0,0,.80);
+  background:rgba(255,255,255,.90);
   backdrop-filter:blur(20px) saturate(150%);
   -webkit-backdrop-filter:blur(20px) saturate(150%);
-  border-bottom:1px solid rgba(255,255,255,.08);
+  border-bottom:1px solid var(--line);
 }
 .backbtn{
   display:inline-flex;align-items:center;gap:5px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.09);
+  border:1px solid var(--line);background:var(--card2);
   border-radius:999px;padding:8px 14px 8px 11px;
   color:var(--accent);font-size:.85rem;font-weight:800;
   cursor:pointer;line-height:1.3;
 }
-.backbtn:active{background:rgba(255,255,255,.16)}
+.backbtn:active{background:var(--soft)}
 .backbtn svg{width:13px;height:13px;display:block}
 .tb-title{
   margin-left:auto;font-size:.74rem;font-weight:700;color:var(--muted);
@@ -257,14 +255,14 @@ strong{color:var(--ink)}
 .tool-badge{
   flex:0 0 auto;width:50px;height:50px;border-radius:15px;
   display:grid;place-items:center;position:relative;overflow:hidden;
-  box-shadow:0 7px 16px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.28);
+  box-shadow:0 6px 14px rgba(15,23,42,.16), inset 0 1px 0 rgba(255,255,255,.35);
   margin-top:2px;
 }
 .tool-badge svg{width:56%;height:56%;display:block}
 .tool-head .ht{min-width:0}
 .tool-head h2{
   font-size:1.18rem;line-height:1.34;letter-spacing:-.02em;
-  color:#fff;font-weight:800;
+  color:var(--ink);font-weight:800;
 }
 .tool-head p{margin:6px 0 0;font-size:.85rem;line-height:1.64;color:var(--muted);max-width:66ch}
 .tool-head p b{color:var(--body)}
@@ -288,14 +286,14 @@ input[type=text],input[type=number],textarea,select{
 }
 input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
 textarea{min-height:88px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#84848A}
+input::placeholder,textarea::placeholder{color:#94A3B8}
 select{
   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
   background-position:calc(100% - 18px) calc(50% + 1px),calc(100% - 13px) calc(50% + 1px);
   background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:34px;
 }
 .seg{
-  display:flex;gap:4px;background:#131315;border:1px solid var(--line);
+  display:flex;gap:4px;background:var(--soft);border:1px solid var(--line);
   border-radius:14px;padding:4px;flex-wrap:wrap;
 }
 .segbtn{
@@ -313,7 +311,7 @@ select{
   border-radius:13px;padding:8px 5px 7px;cursor:pointer;
   display:flex;flex-direction:column;align-items:center;gap:5px;
 }
-.theme .dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 0 0 3px rgba(0,0,0,.10)}
+.theme .dot{width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
 .theme .nm{font-size:.67rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .theme[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
 .theme[aria-pressed="true"] .nm{color:var(--accent-2)}
@@ -321,11 +319,11 @@ select{
 .btn,.btn-primary,.btn-ghost{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border-radius:13px;padding:12px 16px;font-size:.9rem;font-weight:800;
-  border:1px solid var(--line2);background:var(--card2);color:#fff;
+  border:1px solid var(--line2);background:var(--card2);color:var(--ink);
   cursor:pointer;line-height:1.35;text-align:center;
   border-bottom:1px solid var(--line2);
 }
-.btn:hover{background:#35353A}
+.btn:hover{background:var(--soft)}
 .btn-primary{
   background:var(--grad-orange);border-color:transparent;color:#1B1206;
   box-shadow:0 8px 20px rgba(255,122,45,.30);border-bottom:1px solid transparent;
@@ -350,24 +348,24 @@ select{
 .pv-head #pvSize{font-family:var(--mono);font-size:.67rem;font-weight:600;white-space:nowrap}
 .canvasbox{
   background:
-    radial-gradient(circle at 1px 1px,rgba(255,255,255,.10) 1px,transparent 0) 0 0/12px 12px,
-    #0D0D0F;
+    radial-gradient(circle at 1px 1px,rgba(15,23,42,.08) 1px,transparent 0) 0 0/12px 12px,
+    #FFFFFF;
   border:1px solid var(--line);border-radius:14px;padding:10px;
   display:flex;align-items:center;justify-content:center;min-height:120px;
 }
 #bmCanvas{
   display:block;width:auto;height:auto;
   max-width:100%;max-height:min(52vh,540px);
-  border-radius:6px;box-shadow:0 6px 22px rgba(0,0,0,.6);
+  border-radius:6px;box-shadow:0 6px 22px rgba(15,23,42,.18);
 }
 @media (min-width:840px){
   .maker{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px}
   .preview{position:sticky;top:76px}
 }
 @media (max-width:839px){
-  .preview{order:-1;position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:6;
-    background:rgba(28,28,30,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 10px 26px rgba(0,0,0,.55)}
+  .preview{order:-1;position:sticky;top:calc(env(safe-area-inset-top) + 116px);z-index:6;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 10px 26px rgba(15,23,42,.12)}
   .canvasbox{padding:7px;min-height:0}
   #bmCanvas{max-height:30vh}
   .preview .hint{display:none}
@@ -381,13 +379,13 @@ select{
   flex:1 1 120px;min-width:0;background:var(--card2);border:1px solid var(--line);
   border-radius:15px;padding:12px 14px;
 }
-.gstat b{display:flex;align-items:baseline;gap:4px;font-family:var(--mono);font-size:1.7rem;line-height:1.1;color:#fff;letter-spacing:-.02em;font-weight:700}
+.gstat b{display:flex;align-items:baseline;gap:4px;font-family:var(--mono);font-size:1.7rem;line-height:1.1;color:var(--ink);letter-spacing:-.02em;font-weight:700}
 .gstat b small{font-family:var(--font);font-size:.79rem;font-weight:700;color:var(--muted);margin-left:2px}
 .gstat span{display:block;margin:4px 0 0;font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.45}
 .catrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
 .cat{
   display:inline-flex;align-items:baseline;gap:5px;
-  background:#202024;border:1px solid var(--line);border-radius:999px;
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;
   padding:6px 11px;font-size:.77rem;font-weight:700;color:var(--body);
 }
 .cat b{font-family:var(--mono);font-size:.79rem;color:var(--accent-2)}
@@ -404,11 +402,11 @@ select{
   background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent-2);
   border-radius:999px;padding:3px 8px;white-space:nowrap;
 }
-.dday.soon{background:var(--warn-soft);border-color:rgba(255,107,97,.5);color:#FF9A92}
-.dday.any{background:#26262A;border-color:var(--line);color:var(--muted)}
+.dday.soon{background:var(--warn-soft);border-color:rgba(220,38,38,.4);color:var(--warn)}
+.dday.any{background:var(--soft);border-color:var(--line);color:var(--muted)}
 .deepnote{
   margin:12px 0 0;font-size:.79rem;line-height:1.66;color:var(--muted);
-  background:#161618;border:1px dashed var(--line2);border-radius:13px;padding:12px;
+  background:var(--paper);border:1px dashed var(--line2);border-radius:13px;padding:12px;
 }
 .deepnote b{color:var(--ink)}
 
@@ -430,7 +428,7 @@ select{
   padding:14px;min-width:0;display:flex;flex-direction:column;
 }
 .gcard .gtop{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px;align-items:center}
-.gcard h3{font-size:.95rem;line-height:1.45;font-weight:800;color:#fff;margin:0 0 6px}
+.gcard h3{font-size:.95rem;line-height:1.45;font-weight:800;color:var(--ink);margin:0 0 6px}
 .gcard .sum{font-size:.83rem;line-height:1.6;color:var(--body);margin:0 0 9px}
 .gcard .benefit{
   font-size:.79rem;line-height:1.6;color:var(--ink);
@@ -452,18 +450,18 @@ select{
 .gcard .benefit strong{display:inline-block;font-size:.69rem;letter-spacing:.04em;color:var(--accent-2);margin-bottom:2px}
 .tag{
   display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.02em;
-  border-radius:999px;padding:3px 8px;background:#313136;color:var(--body);
+  border-radius:999px;padding:3px 8px;background:var(--soft);color:var(--body);
   border:1px solid var(--line);white-space:nowrap;
 }
 .tag.f{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-2)}
-.tag.soon{background:var(--warn-soft);border-color:rgba(255,107,97,.5);color:#FF9A92}
-.gempty{font-size:.87rem;color:var(--muted);padding:16px;text-align:center;background:#161618;border:1px dashed var(--line2);border-radius:14px}
+.tag.soon{background:var(--warn-soft);border-color:rgba(220,38,38,.4);color:var(--warn)}
+.gempty{font-size:.87rem;color:var(--muted);padding:16px;text-align:center;background:var(--paper);border:1px dashed var(--line2);border-radius:14px}
 
 /* ── 03 계산기 ───────────────────────────────── */
 .calc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 @media (min-width:840px){.calc{grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:18px}}
 .calc-peek{
-  display:none;align-items:center;gap:8px;background:rgba(28,28,30,.96);
+  display:none;align-items:center;gap:8px;background:rgba(255,255,255,.97);
   border:1px solid var(--line);border-radius:14px;padding:10px 13px;
   font-size:.75rem;font-weight:700;color:var(--muted);min-width:0;
 }
@@ -471,9 +469,9 @@ select{
 .calc-peek b.loss{color:var(--warn)}
 .calc-peek .sep{width:1px;height:18px;background:var(--line2);flex:0 0 auto}
 @media (max-width:839px){
-  .calc-peek{display:flex;width:100%;position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:6;
+  .calc-peek{display:flex;width:100%;position:sticky;top:calc(env(safe-area-inset-top) + 116px);z-index:6;
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 8px 22px rgba(0,0,0,.5)}
+    box-shadow:0 8px 22px rgba(15,23,42,.12)}
   .calc{display:flex;flex-direction:column}
   .maker{display:flex;flex-direction:column}
 }
@@ -485,32 +483,32 @@ select{
 .result span{display:block;font-size:.72rem;font-weight:800;color:var(--muted);margin:0 0 4px}
 .result b{
   display:block;font-family:var(--mono);font-size:1.26rem;line-height:1.2;
-  letter-spacing:-.02em;color:#fff;word-break:break-all;
+  letter-spacing:-.02em;color:var(--ink);word-break:break-all;
 }
 .result b small{font-family:var(--font);font-size:.71rem;font-weight:700;color:var(--muted);margin-left:2px}
-.result.main{grid-column:1/-1;background:var(--ok-soft);border-color:rgba(59,224,106,.42)}
-.result.main span{color:#7EE59B}
+.result.main{grid-column:1/-1;background:var(--ok-soft);border-color:rgba(22,163,74,.35)}
+.result.main span{color:#15803D}
 .result.main b{font-size:1.72rem;color:var(--ok)}
-.result.main.loss{background:var(--warn-soft);border-color:rgba(255,107,97,.45)}
-.result.main.loss span{color:#FF9A92}
+.result.main.loss{background:var(--warn-soft);border-color:rgba(220,38,38,.35)}
+.result.main.loss span{color:var(--warn)}
 .result.main.loss b{color:var(--warn)}
 .calc-line{
   margin:10px 0 0;font-size:.85rem;line-height:1.72;color:var(--body);
-  background:#161618;border:1px solid var(--line);border-radius:17px;padding:14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:14px;
 }
-.calc-line b{color:#fff}
+.calc-line b{color:var(--ink)}
 .calc-note{margin:9px 0 0;font-size:.75rem;line-height:1.65;color:var(--muted)}
 .calc-note b{color:var(--body)}
 
 /* ── 피클 스튜디오 안내 ───────────────────────── */
 .studio-hero{
-  background:linear-gradient(180deg,#1E1E22 0%,#141416 100%);
-  border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:20px;margin:4px 0 0;
-  box-shadow:0 18px 42px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);
+  border:1px solid var(--line);border-radius:26px;padding:20px;margin:4px 0 0;
+  box-shadow:0 14px 34px rgba(15,23,42,.08);
 }
-.studio-hero .badge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;box-shadow:0 9px 20px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.3)}
+.studio-hero .badge{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(15,23,42,.18), inset 0 1px 0 rgba(255,255,255,.35)}
 .studio-hero .badge svg{width:56%;height:56%}
-.studio-hero h3{margin:14px 0 6px;font-size:1.12rem;font-weight:800;color:#fff;line-height:1.35}
+.studio-hero h3{margin:14px 0 6px;font-size:1.12rem;font-weight:800;color:var(--ink);line-height:1.35}
 .studio-hero p{margin:0;font-size:.86rem;line-height:1.68;color:var(--body)}
 .studio-hero .hint{margin-top:12px}
 .studio-hero .btns .btn-primary{width:100%}
@@ -520,7 +518,7 @@ select{
   border:1px solid var(--line);border-radius:14px;padding:12px 13px;
   font-size:.84rem;line-height:1.6;color:var(--body);
 }
-.studio-list b{display:block;color:#fff;font-weight:800;margin-bottom:2px;font-size:.88rem}
+.studio-list b{display:block;color:var(--ink);font-weight:800;margin-bottom:2px;font-size:.88rem}
 .studio-list .em{font-size:1rem;line-height:1.4;flex:0 0 auto}
 
 /* ── 인쇄 ───────────────────────────────────── */
@@ -613,7 +611,7 @@ html[data-mode="web"] .app-only{display:none !important}
   border-radius:999px;padding:7px 12px;font-size:.79rem;font-weight:700;cursor:pointer;
   white-space:nowrap;line-height:1.25;font-family:inherit;-webkit-tap-highlight-color:transparent;
 }
-.chip:active{background:#35353A}
+.chip:active{background:var(--soft)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:#1B1206;font-weight:800}
 .chip.ghost-chip{background:transparent}
 .hscroll{
@@ -639,7 +637,7 @@ html[data-mode="web"] .app-only{display:none !important}
 }
 .fold > summary{
   cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;
-  padding:14px 15px;font-size:.92rem;font-weight:800;color:#fff;line-height:1.4;
+  padding:14px 15px;font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.4;
   min-width:0;
 }
 .fold > summary::-webkit-details-marker{display:none}
@@ -660,12 +658,12 @@ html[data-mode="web"] .app-only{display:none !important}
 .fold-b > *:first-child{margin-top:14px}
 .fold-b .hint:last-child{margin-bottom:0}
 .subfold{
-  background:#131315;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;
   margin:0 0 10px;padding:11px 13px;min-width:0;
 }
 .subfold > summary{cursor:pointer;list-style:none;font-size:.83rem;font-weight:800;color:var(--body)}
 .subfold > summary::-webkit-details-marker{display:none}
-.subfold[open] > summary{color:#fff;margin-bottom:9px}
+.subfold[open] > summary{color:var(--ink);margin-bottom:9px}
 
 /* ── 지원금·정부혜택 ─────────────────────────── */
 .fund{display:grid;gap:12px;min-width:0}
@@ -673,16 +671,16 @@ html[data-mode="web"] .app-only{display:none !important}
 .funktop .st{
   background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:11px 12px;min-width:0;
 }
-.funktop .st b{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:1.32rem;line-height:1.1;color:#fff;font-weight:700;letter-spacing:-.02em}
+.funktop .st b{display:flex;align-items:baseline;gap:3px;font-family:var(--mono);font-size:1.32rem;line-height:1.1;color:var(--ink);font-weight:700;letter-spacing:-.02em}
 .funktop .st b small{font-family:var(--font);font-size:.72rem;font-weight:700;color:var(--muted);margin-left:2px}
 .funktop .st span{display:block;margin-top:4px;font-size:.7rem;font-weight:700;color:var(--muted);line-height:1.4}
-.funktop .st.soon b{color:#FFB08C}
-.funktop .st.soon b small{color:#C08B74}
+.funktop .st.soon b{color:var(--accent)}
+.funktop .st.soon b small{color:var(--muted)}
 .search-box{position:relative;display:flex;align-items:center;margin:0 0 12px}
 .search-box input{padding-right:38px}
 .search-box .clr{
   position:absolute;right:9px;top:50%;transform:translateY(-50%);
-  border:0;background:#3A3A3F;color:#EDEDF0;width:24px;height:24px;border-radius:50%;
+  border:0;background:var(--soft);color:var(--ink);width:24px;height:24px;border-radius:50%;
   font-size:.8rem;line-height:1;cursor:pointer;display:none;
 }
 .search-box .clr.on{display:block}
@@ -695,7 +693,7 @@ html[data-mode="web"] .app-only{display:none !important}
   border-radius:999px;padding:6px 11px;font-size:.74rem;font-weight:800;cursor:pointer;
   white-space:nowrap;font-family:inherit;line-height:1.2;
 }
-.tinybtn:active{background:#35353A}
+.tinybtn:active{background:var(--card2)}
 .gcard .today{
   display:inline-block;font-size:.66rem;font-weight:800;color:var(--muted);
   letter-spacing:.02em;margin:0 0 6px;
@@ -706,7 +704,7 @@ html[data-mode="web"] .app-only{display:none !important}
 .erpsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
 .erpsum .cell{background:var(--card2);border:1px solid var(--line);border-radius:15px;padding:11px 12px;min-width:0}
 .erpsum span{display:block;font-size:.7rem;font-weight:800;color:var(--muted);line-height:1.3}
-.erpsum b{display:block;margin-top:3px;font-family:var(--mono);font-size:1.06rem;font-weight:700;color:#fff;letter-spacing:-.02em;word-break:break-all}
+.erpsum b{display:block;margin-top:3px;font-family:var(--mono);font-size:1.06rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;word-break:break-all}
 .erpsum b small{font-family:var(--font);font-size:.68rem;color:var(--muted);font-weight:700;margin-left:1px}
 .erpsum .net{background:var(--ok-soft);border-color:rgba(59,224,106,.38)}
 .erpsum .net b{color:var(--ok)}
@@ -714,10 +712,10 @@ html[data-mode="web"] .app-only{display:none !important}
 .erpsum .net.loss b{color:var(--warn)}
 .monthbar{
   display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  background:#161618;border:1px solid var(--line);border-radius:14px;padding:11px 13px;
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
   font-size:.78rem;color:var(--muted);font-weight:700;min-width:0;
 }
-.monthbar b{font-family:var(--mono);color:#fff;font-size:.95rem;letter-spacing:-.02em}
+.monthbar b{font-family:var(--mono);color:var(--ink);font-size:.95rem;letter-spacing:-.02em}
 .monthbar b.ok{color:var(--ok)}
 .monthbar b.loss{color:var(--warn)}
 .bars{display:flex;align-items:flex-end;gap:5px;height:78px;margin:6px 0 0;min-width:0}
@@ -726,22 +724,22 @@ html[data-mode="web"] .app-only{display:none !important}
   display:block;width:100%;max-width:34px;border-radius:5px 5px 3px 3px;min-height:3px;
   background:linear-gradient(180deg,#FFC25C 0%,#FF7A2D 100%);
 }
-.bars .bar.empty i{background:#313136}
+.bars .bar.empty i{background:var(--line2)}
 .bars .bar span{font-size:.61rem;font-weight:700;color:var(--muted);font-family:var(--mono);white-space:nowrap}
 .rec{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);min-width:0}
 .rec:last-child{border-bottom:0}
 .rec .rkind{
   flex:0 0 auto;font-size:.66rem;font-weight:800;border-radius:6px;padding:3px 6px;margin-top:2px;
-  background:#313136;color:var(--body);letter-spacing:.02em;
+  background:var(--soft);color:var(--body);letter-spacing:.02em;
 }
-.rec .rkind.in{background:var(--ok-soft);color:#7EE59B}
-.rec .rkind.out{background:var(--warn-soft);color:#FF9A92}
+.rec .rkind.in{background:var(--ok-soft);color:#15803D}
+.rec .rkind.out{background:var(--warn-soft);color:var(--warn)}
 .rec .rbody{flex:1 1 auto;min-width:0}
 .rec .rlabel{font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-word}
 .rec .rmeta{font-size:.71rem;color:var(--muted);margin-top:2px;font-family:var(--mono)}
-.rec .rval{flex:0 0 auto;font-family:var(--mono);font-size:.9rem;font-weight:700;color:#fff;white-space:nowrap}
+.rec .rval{flex:0 0 auto;font-family:var(--mono);font-size:.9rem;font-weight:700;color:var(--ink);white-space:nowrap}
 .rec .rdel{
-  flex:0 0 auto;border:0;background:transparent;color:#7A7A80;font-size:.74rem;
+  flex:0 0 auto;border:0;background:transparent;color:var(--muted);font-size:.74rem;
   font-weight:700;cursor:pointer;padding:4px 2px;font-family:inherit;
 }
 .rec .rdel.on{color:var(--warn)}
@@ -751,14 +749,14 @@ html[data-mode="web"] .app-only{display:none !important}
 .inv-item:last-child{border-bottom:0}
 .inv-item .iname{flex:1 1 auto;min-width:0;font-size:.86rem;font-weight:700;color:var(--ink);line-height:1.4}
 .inv-item .iname small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;font-family:var(--mono)}
-.inv-item .iqty{flex:0 0 auto;font-family:var(--mono);font-size:.88rem;font-weight:700;color:#fff;white-space:nowrap}
-.inv-item.low .iqty{color:#FF9A92}
+.inv-item .iqty{flex:0 0 auto;font-family:var(--mono);font-size:.88rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.inv-item.low .iqty{color:var(--warn)}
 .step{display:flex;gap:4px;flex:0 0 auto}
 .step button{
   width:28px;height:28px;border-radius:9px;border:1px solid var(--line2);background:var(--card2);
-  color:#fff;font-size:.86rem;font-weight:800;line-height:1;cursor:pointer;padding:0;
+  color:var(--ink);font-size:.86rem;font-weight:800;line-height:1;cursor:pointer;padding:0;
 }
-.step button:active{background:#3A3A3F}
+.step button:active{background:var(--soft)}
 
 /* ── 쇼츠 제작 스튜디오(도구함 판) ────────────── */
 .plan{display:grid;gap:12px;min-width:0}
@@ -772,18 +770,18 @@ html[data-mode="web"] .app-only{display:none !important}
   padding:10px 11px;cursor:pointer;color:var(--body);font-family:inherit;min-width:0;
 }
 .tagset button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(255,159,10,.12)}
-.tagset button b{display:block;font-size:.82rem;color:#fff;font-weight:800;margin-bottom:3px}
+.tagset button b{display:block;font-size:.82rem;color:var(--ink);font-weight:800;margin-bottom:3px}
 .tagset button span{display:block;font-size:.68rem;color:var(--muted);line-height:1.45;word-break:break-word}
 .scriptline{display:grid;grid-template-columns:74px minmax(0,1fr) 28px;gap:7px;align-items:start;margin:0 0 8px}
 .scriptline select{padding:9px 8px;font-size:.8rem;font-weight:700}
 .scriptline textarea{min-height:52px;font-size:.86rem}
 .scriptline .del{
-  border:1px solid var(--line2);background:var(--card2);color:#9E9EA4;border-radius:9px;
+  border:1px solid var(--line2);background:var(--card2);color:var(--muted);border-radius:9px;
   height:36px;cursor:pointer;font-size:.9rem;line-height:1;padding:0;
 }
 .planpre{
-  white-space:pre-wrap;word-break:break-word;background:#0D0D0F;border:1px solid var(--line);
-  border-radius:14px;padding:13px 14px;font-size:.8rem;line-height:1.72;color:#DCDCE2;
+  white-space:pre-wrap;word-break:break-word;background:#FFFFFF;border:1px solid var(--line);
+  border-radius:14px;padding:13px 14px;font-size:.8rem;line-height:1.72;color:var(--body);
   font-family:var(--mono);margin:0;max-height:44vh;overflow:auto;
 }
 .tag-preview{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;min-width:0}
@@ -799,7 +797,7 @@ html[data-mode="web"] .app-only{display:none !important}
   text-align:left;cursor:pointer;color:var(--body);font-family:inherit;min-width:0;
 }
 .presetrow button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
-.presetrow button b{display:block;font-size:.79rem;font-weight:800;color:#fff;margin-bottom:2px}
+.presetrow button b{display:block;font-size:.79rem;font-weight:800;color:var(--ink);margin-bottom:2px}
 .presetrow button span{display:block;font-size:.66rem;color:var(--muted);line-height:1.4}
 .dual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;min-width:0}
 
@@ -822,12 +820,12 @@ html[data-mode="web"] .app-only{display:none !important}
 /* 홈 링크 줄 */
 .home-links{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
 .home-links a,.home-links button{
-  display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.16);
-  background:rgba(255,255,255,.07);border-radius:999px;padding:8px 14px;
-  color:#EDEDF0;font-size:.78rem;font-weight:800;border-bottom:1px solid rgba(255,255,255,.16);
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:8px 14px;
+  color:var(--ink);font-size:.78rem;font-weight:800;border-bottom:1px solid var(--line);
   cursor:pointer;font-family:inherit;line-height:1.25;
 }
-.home-links a:active,.home-links button:active{background:rgba(255,255,255,.14)}
+.home-links a:active,.home-links button:active{background:var(--soft)}
 .home-links .em{font-size:.85rem}
 
 @media (max-width:380px){
@@ -842,40 +840,94 @@ html[data-mode="web"] .app-only{display:none !important}
   .plan .plancol{display:grid;gap:12px;min-width:0}
 }
 
-
-@media (max-width:560px){
-  .site-top .in{padding:8px 16px;gap:8px}
-  .site-top .brand{font-size:13px}
-  .site-top .navset{gap:12px;font-size:12px}
+/* ── 표준 상단 3칸 ── */
+.topbar{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .brand{display:inline-flex;align-items:center;gap:6px;justify-self:start;min-width:0;
+  font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.1em;color:var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(234,88,12,.24);border-radius:999px;
+  padding:4px 10px 4px 8px;white-space:nowrap}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > *{min-width:0;width:100%;height:42px;max-height:42px}
+@media (min-width:560px){
+  .topbar{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+  .ctrls{justify-self:end;max-width:430px}
 }
-html[data-mode="web"] .home{padding-top:26px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;display:flex;align-items:center;
+  justify-content:center;padding:0 6px;font-size:min(.72rem,3.25vw);font-weight:800;color:var(--body);
+  cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05);line-height:1.1;white-space:nowrap;overflow:hidden;
+  font-family:inherit}
+.pill > .ell{text-align:center}
+.pill:active{background:var(--soft)}
+.fsgrp{display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:0 2px;box-shadow:0 1px 2px rgba(15,23,42,.05);overflow:hidden}
+.fsb{flex:0 0 auto;border:0;background:transparent;height:36px;padding:0 3px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:min(.76rem,3.7vw);font-weight:800;color:var(--ink);
+  cursor:pointer;line-height:1;white-space:nowrap;font-family:inherit}
+.fsb i{font-style:normal;font-size:min(.62rem,3.2vw);padding-left:1px}
+.fsb:active{background:var(--soft);border-radius:999px}
+.fsb:disabled{opacity:.32;cursor:default}
+.fsv{flex:0 0 auto;min-width:1.6em;direction:ltr;text-align:center;font-family:var(--mono);
+  font-size:min(.6rem,3vw);font-weight:700;color:var(--muted)}
+.langsel{appearance:none;-webkit-appearance:none;-moz-appearance:none;min-width:0;width:100%;
+  border:1px solid var(--line);border-radius:999px;background-color:var(--card);
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center;background-size:9px 9px;
+  padding:0 17px 0 8px;font-size:min(.62rem,3.1vw);font-weight:800;color:var(--body);line-height:1.1;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);cursor:pointer;text-overflow:ellipsis;white-space:nowrap;font-family:inherit}
+html[dir="rtl"] .langsel{background-position:left 6px center;padding:0 8px 0 17px}
+html:lang(ja) body,html:lang(zh) body,html:lang(zh-TW) body{word-break:normal}
+html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title{word-break:normal}
+.p,.p *,p,span,li,td,th{overflow-wrap:anywhere}
+/* 상하 이동 */
+.jump{position:fixed;z-index:70;right:6px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.jbtn{width:40px;height:38px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:.54rem;font-weight:800;
+  letter-spacing:.02em;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 6px 16px rgba(15,23,42,.14);cursor:pointer;padding:0;font-family:inherit}
+.jbtn svg{width:13px;height:13px;display:block}
+.jbtn:active{transform:scale(.93)}
+.jbtn[disabled]{opacity:.28;cursor:default}
 </style>
 </head>
 <body>
 
-<div class="site-top">
-  <div class="in">
-    <a class="brand" href="./"><img src="assets/pickle-studio-mark.png" alt="" width="26" height="26" loading="lazy">피클 <span>스튜디오</span></a>
-    <span class="navset">
-      <a href="diagnosis.html">무료 진단</a>
-      <a href="picks.html">추천 장비</a>
-      <a href="ep5.html">에피소드 해설</a>
-      <a href="./">홈으로</a>
-    </span>
+<div class="topbar" id="topbar">
+  <span class="brand">🧰 PICKLE STUDIO</span>
+  <div class="ctrls">
+    <button class="pill" id="homeBtn" type="button" data-back aria-label="도구함"><span class="ell" data-i18n="toolbox">도구함</span></button>
+    <div class="fsgrp" role="group" aria-label="글씨 크기">
+      <button class="fsb" type="button" data-fs="-1" aria-label="가−">가<i>−</i></button>
+      <span class="fsv" id="fsVal">17</span>
+      <button class="fsb" type="button" data-fs="1" aria-label="가+">가<i>+</i></button>
+    </div>
+    <select class="langsel" id="langSel" aria-label="언어">
+      <option value="ko">한국어</option>
+      <option value="en">English (영어)</option>
+      <option value="ja">日本語 (일본어)</option>
+      <option value="zh">中文(简体) (중국어 간체)</option>
+      <option value="zh-TW">中文(繁體) (중국어 번체)</option>
+      <option value="es">Español (스페인어)</option>
+      <option value="fr">Français (프랑스어)</option>
+      <option value="de">Deutsch (독일어)</option>
+      <option value="vi">Tiếng Việt (베트남어)</option>
+      <option value="th">ไทย (태국어)</option>
+      <option value="id">Bahasa Indonesia (인도네시아어)</option>
+      <option value="pt">Português (포르투갈어)</option>
+      <option value="it">Italiano (이탈리아어)</option>
+      <option value="ru">Русский (러시아어)</option>
+      <option value="ar">العربية (아랍어)</option>
+      <option value="hi">हिन्दी (힌디어)</option>
+      <option value="mn">Монгол (몽골어)</option>
+    </select>
   </div>
 </div>
 
 <div class="home" id="home">
   <div class="home-in">
-    <div class="home-fsrow">
-      <div class="fs" role="group" aria-label="글씨 크기 조절">
-        <button type="button" data-fs="-1" aria-label="글씨 작게">가− <span>작게</span></button>
-        <span class="fs-val" id="fsVal">100%</span>
-        <button type="button" data-fs="1" aria-label="글씨 크게">가+ <span>크게</span></button>
-      </div>
-    </div>
-    <h1 class="home-title">소상공인 전용 도구함</h1>
-    <p class="home-sub">가게 이름과 숫자만 넣으면 <b>시안·장부·지원금</b>이 그 자리에서 나옵니다. 설치도 로그인도 없이, 필요한 도구만 골라 쓰세요.</p>
+    <h1 class="home-title" data-i18n="appName">소상공인 전용 도구함</h1>
+    <p class="home-sub" data-i18n="homeSub">가게 이름과 숫자만 넣으면 <b>시안·장부·지원금</b>이 그 자리에서 나옵니다. 설치도 로그인도 없이, 필요한 도구만 골라 쓰세요.</p>
 
     <div class="folder" aria-label="도구 폴더">
       <ul class="appgrid">
@@ -890,7 +942,7 @@ html[data-mode="web"] .home{padding-top:26px}
                 <path d="M7.2 20.1h9.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="appname">3분 시안 메이커</span>
+            <span class="appname" data-i18n="app1">3분 시안 메이커</span>
           </button>
         </li>
         <li>
@@ -901,7 +953,7 @@ html[data-mode="web"] .home{padding-top:26px}
                 <text x="12" y="16.6" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0B7F3F" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif">₩</text>
               </svg>
             </span>
-            <span class="appname">지원금·정부혜택</span>
+            <span class="appname" data-i18n="app2">지원금·정부혜택</span>
           </button>
         </li>
         <li>
@@ -912,20 +964,8 @@ html[data-mode="web"] .home{padding-top:26px}
                 <path d="M8.7 7.3h6.6M8.7 10.7h6.6M8.7 14.1h3.9" stroke="#000" stroke-opacity=".26" stroke-width="1.8" stroke-linecap="round"/>
               </svg>
             </span>
-            <span class="appname">미니 ERP</span>
+            <span class="appname" data-i18n="app3">미니 ERP</span>
           </button>
-        </li>
-        <li>
-          <a class="appitem" href="expense-diary.html">
-            <span class="appicon ic-g">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M6 2.6h12v18.8l-2-1.35-2 1.35-2-1.35-2 1.35-2-1.35-2 1.35V2.6z" fill="#fff"/>
-                <path d="M8.7 6.5h6.6M8.7 9.8h6.6M8.7 13.1h3.6" stroke="#000" stroke-opacity=".26" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M14.4 16.6h2.9M15.85 15.15v2.9" stroke="#B8402F" stroke-width="1.9" stroke-linecap="round"/>
-              </svg>
-            </span>
-            <span class="appname">지출일기</span>
-          </a>
         </li>
         <li>
           <button type="button" class="appitem" data-open="t3">
@@ -941,7 +981,7 @@ html[data-mode="web"] .home{padding-top:26px}
                 <circle cx="15.4" cy="16.4" r="1.15" fill="#000" opacity=".24"/>
               </svg>
             </span>
-            <span class="appname">마진 계산기</span>
+            <span class="appname" data-i18n="app4">마진 계산기</span>
           </button>
         </li>
         <li>
@@ -953,7 +993,7 @@ html[data-mode="web"] .home{padding-top:26px}
                 <path d="M18.6 3.1l.62 1.82 1.82.62-1.82.62-.62 1.82-.62-1.82-1.82-.62 1.82-.62.62-1.82z" fill="#fff" opacity=".7"/>
               </svg>
             </span>
-            <span class="appname">쇼츠 스튜디오</span>
+            <span class="appname" data-i18n="app5">쇼츠 스튜디오</span>
           </button>
         </li>
         <li>
@@ -964,49 +1004,32 @@ html[data-mode="web"] .home{padding-top:26px}
                 <path d="M12 6.8V12l3.7 2.4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </span>
-            <span class="appname">무료 진단</span>
+            <span class="appname" data-i18n="app6">무료 진단</span>
           </a>
         </li>
       </ul>
     </div>
 
     <div class="home-links">
-      <a href="https://conpartner.github.io/picks.html"><span class="em" aria-hidden="true">🛍️</span>추천 장비</a>
-      <a href="index.html"><span class="em" aria-hidden="true">✨</span>피클 스튜디오</a>
+      <a href="https://conpartner.github.io/picks.html"><span class="em" aria-hidden="true">🛍️</span><span data-i18n="linkPicks">추천 장비</span></a>
+      <button type="button" data-open="studio"><span class="em" aria-hidden="true">✨</span><span data-i18n="linkStudio">피클 스튜디오</span></button>
     </div>
 
-    <p class="home-note"><span class="ic" aria-hidden="true">🔒</span><span><b>입력한 값은 이 기기 브라우저에만 남습니다.</b> 서버로 보내지 않습니다. 가게 이름, 매출·지출, 원가를 그대로 넣어도 괜찮습니다.</span></p>
+    <p class="home-note"><span class="ic" aria-hidden="true">🔒</span><span><b data-i18n="noteB">입력한 값은 이 기기 브라우저에만 남습니다.</b> <span data-i18n="noteT">서버로 보내지 않습니다. 가게 이름, 매출·지출, 원가를 그대로 넣어도 괜찮습니다.</span></span></p>
 
-<section class="site-cta">
-      <div>
-        <h2>우리 가게에 무엇부터 들일지 같이 정해 봅니다</h2>
-        <p>15분 무료 진단에서 지금 반복되는 일을 먼저 확인하고, 그 자리에 필요한 도구 한두 개만 골라 드립니다. 물건을 많이 사는 것이 목표가 아닙니다.</p>
-        <div class="links">
-          <a class="primary" href="diagnosis.html?utm_source=toolkit">15분 무료 진단 신청</a>
-          <a href="picks.html">추천 장비 보기</a>
-          <a href="checklist.html">무료 체크리스트</a>
-        </div>
+    <footer class="home-foot">
+      <p class="slogan">Think and imagine.</p>
+      <p class="who" data-i18n="who">피클 스튜디오 · 혼자 일하는 사장님의 도구를 만듭니다</p>
+      <div class="links">
+        <span class="mailtext"><span data-i18n="emailLabel">이메일</span> jinhonet@gmail.com</span>
+        <a href="https://pf.kakao.com/_ZyZxmX" data-i18n="kakao">카카오톡 채널</a>
+        <a href="https://www.youtube.com/@AI-shortcontents" data-i18n="youtube">유튜브</a>
+        <a href="https://conpartner.github.io/" data-i18n="website">웹사이트</a>
       </div>
-      <div class="qr">
-        <img src="qr.png" alt="피클 스튜디오 웹사이트로 이동하는 QR 코드" width="128" height="163" loading="lazy">
-        <span>스마트폰 카메라로 스캔</span>
-      </div>
-    </section>
-
-    <footer class="web-foot">
-      <div class="fbrand">
-        <span class="logotile"><img src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="78" height="76" loading="lazy"></span>
-        <span class="fslogan">Think and imagine.</span>
-      </div>
-      <div class="flinks">
-        <a href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
-        <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
-        <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브 @AI-shortcontents</a>
-        <a href="./">conpartner.github.io</a>
-      </div>
-      <p class="fcopy">도구함의 시안과 계산 결과는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을 확인해 주세요. 지원금 목록은 2026년 12월 12일 기준이며 이후 달라질 수 있습니다. 입력한 값은 서버로 보내지 않고 브라우저에만 남습니다.</p>
-      <span class="tags">#피클스튜디오 #피클AI #소상공인AI #배너디자인 #메뉴판 #현수막 #마진계산 #지원금 #AI활용법 #ThinkAndImagine</span>
+      <p class="fine" data-i18n="fine">시안·계산·장부·지원금 정보는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을, 지원금은 신청 전 공고 원문을 확인해 주세요. 이 도구함은 제도나 요금이 바뀌면 피클 스튜디오가 고쳐 둡니다.</p>
+      <p class="date" data-i18n="updated">2026. 12. 12. 개편</p>
     </footer>
+
   </div>
 </div>
 
@@ -1014,9 +1037,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">시안 메이커</span>
+    <span class="tb-title" data-i18n="app1">시안 메이커</span>
   </div>
   <div class="screen-in">
     <div class="tool-head">
@@ -1030,8 +1053,8 @@ html[data-mode="web"] .home{padding-top:26px}
         </svg>
       </span>
       <div class="ht">
-        <h2>배너·메뉴판·현수막 3분 시안 메이커</h2>
-        <p>종류를 고르고 가게 이름과 문구만 넣으면 <b>인쇄소에 그대로 보낼 수 있는 시안</b>이 만들어집니다. 마음에 드는 안을 PNG로 저장해 인쇄하거나, 그 파일을 인쇄소에 전달하세요.</p>
+        <h2 data-i18n="h1">배너·메뉴판·현수막 3분 시안 메이커</h2>
+        <p data-i18n-html="p1">종류를 고르고 가게 이름과 문구만 넣으면 <b>인쇄소에 그대로 보낼 수 있는 시안</b>이 만들어집니다. 마음에 드는 안을 PNG로 저장해 인쇄하거나, 그 파일을 인쇄소에 전달하세요.</p>
       </div>
     </div>
 
@@ -1085,12 +1108,12 @@ html[data-mode="web"] .home{padding-top:26px}
           <button type="button" class="btn web-only" id="bmPrint">인쇄하기</button>
         </div>
         <p class="hint web-only">저장한 PNG는 인쇄소에 그대로 보내면 됩니다. 인쇄는 A4 한 장에 맞춰 나오니, 현수막 실제 크기는 인쇄소에 한 번 더 확인하세요.</p>
-        <p class="hint app-only">저장을 누르면 공유 창이 열립니다. 사진 앱에 저장한 뒤 인쇄하거나 인쇄소에 보내세요.</p>
+        
         <p class="hint" id="bmSaveMsg" role="status" aria-live="polite"></p>
       </aside>
     </div>
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1099,9 +1122,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">지원금·정부혜택</span>
+    <span class="tb-title" data-i18n="app2">지원금·정부혜택</span>
   </div>
   <div class="screen-in">
     <div class="tool-head">
@@ -1112,8 +1135,8 @@ html[data-mode="web"] .home{padding-top:26px}
         </svg>
       </span>
       <div class="ht">
-        <h2>지원금·정부혜택 찾기</h2>
-        <p>소상공인·1인기업·중장년이 지금 신청할 수 있는 공고와, 누구나 쓸 수 있는 정부 혜택을 한곳에 모았습니다. <b>대상·분야·지역</b>으로 좁히고, 카드는 눌러서 펼쳐 보세요.</p>
+        <h2 data-i18n="h2">지원금·정부혜택 찾기</h2>
+        <p data-i18n-html="p2">소상공인·1인기업·중장년이 지금 신청할 수 있는 공고와, 누구나 쓸 수 있는 정부 혜택을 한곳에 모았습니다. <b>대상·분야·지역</b>으로 좁히고, 카드는 눌러서 펼쳐 보세요.</p>
       </div>
     </div>
 
@@ -1180,7 +1203,7 @@ html[data-mode="web"] .home{padding-top:26px}
     </div>
 
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1188,9 +1211,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">소상공인 미니 ERP</span>
+    <span class="tb-title" data-i18n="app3">소상공인 미니 ERP</span>
   </div>
   <div class="screen-in">
     <div class="tool-head">
@@ -1201,8 +1224,8 @@ html[data-mode="web"] .home{padding-top:26px}
         </svg>
       </span>
       <div class="ht">
-        <h2>오늘 장부, 세 칸이면 끝</h2>
-        <p>매출과 지출을 <b>금액·내용만</b> 넣어 기록하면 오늘 순이익과 이번 달 손익이 바로 보입니다. 재고와 단골 메모는 접어 두었습니다. 한 건의 가격과 원가 계산은 <b>마진 계산기</b>가 맡습니다.</p>
+        <h2 data-i18n="h3">오늘 장부, 세 칸이면 끝</h2>
+        <p data-i18n-html="p3">매출과 지출을 <b>금액·내용만</b> 넣어 기록하면 오늘 순이익과 이번 달 손익이 바로 보입니다. 재고와 단골 메모는 접어 두었습니다. 한 건의 가격과 원가 계산은 <b>마진 계산기</b>가 맡습니다.</p>
       </div>
     </div>
 
@@ -1252,7 +1275,7 @@ html[data-mode="web"] .home{padding-top:26px}
         </div>
       </details>
 
-      <details class="fold" open>
+      <details class="fold">
         <summary>장부 기록 <span class="fsum">오늘과 최근 기록을 최신순으로</span></summary>
         <div class="fold-b">
           <div id="erpList"></div>
@@ -1330,7 +1353,7 @@ html[data-mode="web"] .home{padding-top:26px}
     </div>
 
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1338,9 +1361,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">마진 계산기</span>
+    <span class="tb-title" data-i18n="app4">마진 계산기</span>
   </div>
   <div class="screen-in">
     <div class="tool-head">
@@ -1357,8 +1380,8 @@ html[data-mode="web"] .home{padding-top:26px}
         </svg>
       </span>
       <div class="ht">
-        <h2>간편 마진·손익분기 계산기</h2>
-        <p>판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>한 건에 얼마가 남는지</b>와 <b>한 달에 몇 건을 팔아야 본전인지</b>가 바로 나옵니다. 가격을 바꿔 가며 몇 번이든 다시 계산해 보세요.</p>
+        <h2 data-i18n="h4">간편 마진·손익분기 계산기</h2>
+        <p data-i18n-html="p4">판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>한 건에 얼마가 남는지</b>와 <b>한 달에 몇 건을 팔아야 본전인지</b>가 바로 나옵니다. 가격을 바꿔 가며 몇 번이든 다시 계산해 보세요.</p>
       </div>
     </div>
 
@@ -1412,7 +1435,7 @@ html[data-mode="web"] .home{padding-top:26px}
       </div>
     </div>
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1421,9 +1444,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">쇼츠 제작 스튜디오</span>
+    <span class="tb-title" data-i18n="app5">쇼츠 제작 스튜디오</span>
   </div>
   <div class="screen-in">
     <div class="tool-head">
@@ -1435,14 +1458,14 @@ html[data-mode="web"] .home{padding-top:26px}
         </svg>
       </span>
       <div class="ht">
-        <h2>쇼츠 기획안 한 장</h2>
-        <p>주제와 대사만 정리하면 <b>가게 홍보 쇼츠 한 편</b>이 됩니다. 앱에서는 맨 아래 <b>제작 요청</b>을 누르면 적어 둔 기획안 그대로 영상 제작이 시작되고, 웹에서는 기획안을 복사하거나 파일로 내려받아 전달하시면 됩니다.</p>
+        <h2 data-i18n="h5">쇼츠 기획안 한 장</h2>
+        <p data-i18n-html="p5">주제와 대사만 정리하면 <b>가게 홍보 쇼츠 한 편</b>이 됩니다. 앱에서는 맨 아래 <b>제작 요청</b>을 누르면 적어 둔 기획안 그대로 영상 제작이 시작되고, 웹에서는 기획안을 복사하거나 파일로 내려받아 전달하시면 됩니다.</p>
       </div>
     </div>
 
     <div class="plan">
       <div class="plancol">
-        <details class="fold" open>
+        <details class="fold">
           <summary>01 주제·제목 <span class="fnum" id="shCount">0</span></summary>
           <div class="fold-b">
             <label class="field">
@@ -1460,7 +1483,7 @@ html[data-mode="web"] .home{padding-top:26px}
           </div>
         </details>
 
-        <details class="fold" open>
+        <details class="fold">
           <summary>02 대화형 대본 <span class="fnum" id="shLineCount">0</span></summary>
           <div class="fold-b">
             <div id="shLines"></div>
@@ -1583,7 +1606,7 @@ html[data-mode="web"] .home{padding-top:26px}
     </div>
 
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1591,9 +1614,9 @@ html[data-mode="web"] .home{padding-top:26px}
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      도구함
+      <span data-i18n="toolbox">도구함</span>
     </button>
-    <span class="tb-title">피클 스튜디오</span>
+    <span class="tb-title" data-i18n="app6">피클 스튜디오</span>
   </div>
   <div class="screen-in">
     <div class="studio-hero">
@@ -1616,7 +1639,7 @@ html[data-mode="web"] .home{padding-top:26px}
       <p class="hint">버튼이 열리지 않으면 피클 앱의 탭 목록에서 <b>피클 스튜디오</b>를 눌러 주세요. 웹에서는 <a href="https://conpartner.github.io/">conpartner.github.io</a>에서 볼 수 있습니다.</p>
     </div>
     <div class="btns" style="margin-top:16px">
-      <button type="button" class="btn" data-back>← 도구함으로 돌아가기</button>
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
     </div>
   </div>
 </section>
@@ -1674,8 +1697,8 @@ html[data-mode="web"] .home{padding-top:26px}
   };
 
   /* ── 글씨 크기 ─────────────────────────────── */
-  var FS = [15,16,17,18,20,22];
-  var fsIndex = 2;
+  var FS = [16,17,18,20,22,24];
+  var fsIndex = 1;
   (function initFS(){
     var saved = parseInt(store.get("fs"), 10);
     if(isFinite(saved) && saved >= 0 && saved < FS.length) fsIndex = saved;
@@ -1684,7 +1707,7 @@ html[data-mode="web"] .home{padding-top:26px}
   function applyFS(){
     document.documentElement.style.fontSize = FS[fsIndex] + "px";
     var v = $("#fsVal");
-    if(v) v.textContent = (Math.round(FS[fsIndex] / 17 * 20) * 5) + "%";
+    if(v) v.textContent = String(FS[fsIndex]);
     var minus = $('[data-fs="-1"]'), plus = $('[data-fs="1"]');
     if(minus) minus.disabled = fsIndex === 0;
     if(plus) plus.disabled = fsIndex === FS.length - 1;
@@ -2526,7 +2549,7 @@ html[data-mode="web"] .home{padding-top:26px}
       '<h3>' + esc(g.title) + '</h3>' +
       '<p class="sum">' + esc(g.summary) + '</p>' +
       '<p class="benefit"><strong>지원 내용</strong><br>' + esc(g.benefit) + '</p>' +
-      '<details class="fold" style="margin:9px 0 0;background:#1F1F22">' +
+      '<details class="fold" style="margin:9px 0 0;background:var(--paper)">' +
         '<summary style="padding:10px 12px;font-size:.78rem">대상·기간·원문 보기</summary>' +
         '<div class="fold-b" style="padding:0 12px 12px">' +
           '<p class="dbody" style="font-size:.78rem;line-height:1.65;color:var(--muted)"><b>대상</b> ' + esc(g.targetDesc) + '</p>' +
@@ -3401,6 +3424,642 @@ html[data-mode="web"] .home{padding-top:26px}
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+<div class="jump" id="jump" role="group" aria-label="화면 상하 이동">
+  <button class="jbtn" id="jumpTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>Top</span></button>
+  <button class="jbtn" id="jumpBottom" type="button" aria-label="맨 아래로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg><span>Bottom</span></button>
+</div>
+<script>
+var I18N = {
+ko:{
+ appName:"소상공인 전용 도구함",
+ homeSub:"가게 이름과 숫자만 넣으면 시안·장부·지원금이 그 자리에서 나옵니다. 설치도 로그인도 없이, 필요한 도구만 골라 쓰세요.",
+ app1:"3분 시안 메이커",
+ app2:"지원금·정부혜택",
+ app3:"미니 ERP",
+ app4:"마진 계산기",
+ app5:"쇼츠 스튜디오",
+ app6:"무료 진단",
+ linkPicks:"추천 장비",
+ linkStudio:"피클 스튜디오",
+ noteB:"입력한 값은 이 기기 브라우저에만 남습니다.",
+ noteT:"서버로 보내지 않습니다. 가게 이름, 매출·지출, 원가를 그대로 넣어도 괜찮습니다.",
+ who:"피클 스튜디오 · 혼자 일하는 사장님의 도구를 만듭니다",
+ emailLabel:"이메일",
+ kakao:"카카오톡 채널",
+ youtube:"유튜브",
+ website:"웹사이트",
+ fine:"시안·계산·장부·지원금 정보는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을, 지원금은 신청 전 공고 원문을 확인해 주세요. 이 도구함은 제도나 요금이 바뀌면 피클 스튜디오가 고쳐 둡니다.",
+ updated:"2026. 12. 12. 개편",
+ toolbox:"도구함",
+ backHome:"← 도구함으로 돌아가기",
+ h1:"배너·메뉴판·현수막 3분 시안 메이커",
+ p1:"종류를 고르고 가게 이름과 문구만 넣으면 <b>인쇄소에 그대로 보낼 수 있는 시안</b>이 만들어집니다. 마음에 드는 안을 PNG로 저장해 인쇄하거나, 그 파일을 인쇄소에 전달하세요.",
+ h2:"지원금·정부혜택 찾기",
+ p2:"소상공인·1인기업·중장년이 지금 신청할 수 있는 공고와, 누구나 쓸 수 있는 정부 혜택을 한곳에 모았습니다. <b>대상·분야·지역</b>으로 좁히고, 카드는 눌러서 펼쳐 보세요.",
+ h3:"오늘 장부, 세 칸이면 끝",
+ p3:"매출과 지출을 <b>금액·내용만</b> 넣어 기록하면 오늘 순이익과 이번 달 손익이 바로 보입니다. 재고와 단골 메모는 접어 두었습니다. 한 건의 가격과 원가 계산은 <b>마진 계산기</b>가 맡습니다.",
+ h4:"간편 마진·손익분기 계산기",
+ p4:"판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>한 건에 얼마가 남는지</b>와 <b>한 달에 몇 건을 팔아야 본전인지</b>가 바로 나옵니다. 가격을 바꿔 가며 몇 번이든 다시 계산해 보세요.",
+ h5:"쇼츠 기획안 한 장",
+ p5:"주제와 대사만 정리하면 <b>가게 홍보 쇼츠 한 편</b>이 됩니다. 앱에서는 맨 아래 <b>제작 요청</b>을 누르면 적어 둔 기획안 그대로 영상 제작이 시작되고, 웹에서는 기획안을 복사하거나 파일로 내려받아 전달하시면 됩니다.",
+ h6:"피클 스튜디오",
+ p6:"혼자 일하는 사장님의 반복 업무를 줄이는 도구와 콘텐츠를 만듭니다. 앱 안의 <b>피클 스튜디오</b> 화면에서 소개와 연락처를 한 번에 볼 수 있습니다."
+},
+"en":{
+ appName:"Small-business toolkit",
+ homeSub:"Put in your shop name and numbers and designs, ledgers and subsidy matches come out on the spot. No install, no sign-in — just pick the tool you need.",
+ app1:"3-minute design maker",
+ app2:"Subsidies and benefits",
+ app3:"Mini ERP",
+ app4:"Margin calculator",
+ app5:"Shorts studio",
+ app6:"Free check",
+ linkPicks:"Recommended gear",
+ linkStudio:"Pickle Studio",
+ noteB:"What you type stays in this device’s browser only.",
+ noteT:"Nothing is sent to a server. Shop name, sales, costs and margins can go in as they are.",
+ who:"Pickle Studio · we build tools for owners who work alone",
+ emailLabel:"E-mail",
+ kakao:"KakaoTalk channel",
+ youtube:"YouTube",
+ website:"Website",
+ fine:"Designs, calculations, ledgers and subsidy information are for reference. Before printing, check the print shop’s trim and resolution; before applying for a subsidy, check the original notice. Pickle Studio updates this toolkit when rules or rates change.",
+ updated:"Updated 12 Dec 2026",
+ toolbox:"Toolkit",
+ backHome:"← Back to the toolkit",
+ h1:"Banner, menu and signboard designs in 3 minutes",
+ p1:"Pick a type, add the shop name and wording, and you get <b>a design you can send straight to a print shop</b>. Save the version you like as PNG and print it, or pass the file on.",
+ h2:"Find subsidies and government benefits",
+ p2:"Notices open now to small businesses, solo founders and people in their 50s and 60s, plus government benefits anyone can use, all in one place. Narrow by <b>who, field and region</b>, and tap a card to open it.",
+ h3:"Today’s books in three boxes",
+ p3:"Record sales and spending with <b>just amount and note</b>, and today’s net profit and this month’s result appear at once. Stock and regular-customer notes are folded away. The <b>margin calculator</b> handles per-item price and cost.",
+ h4:"Simple margin and break-even calculator",
+ p4:"Enter the selling price, cost, card and delivery fees and monthly fixed costs to see <b>how much one sale leaves</b> and <b>how many sales a month break even</b>. Change the price and calculate as often as you like.",
+ h5:"A one-page shorts plan",
+ p5:"Sort out a topic and lines and you have <b>one promo short for your shop</b>. In the app, tap <b>Request production</b> at the bottom and video making starts exactly from your plan; on the web, copy the plan or download it as a file to pass on.",
+ h6:"Pickle Studio",
+ p6:"We make tools and content that cut the repetitive work of owners who work alone. In the app, the <b>Pickle Studio</b> screen shows the introduction and contacts at once."
+},
+"ja":{
+ appName:"小規模事業者向け道具箱",
+ homeSub:"店名と数字を入れるだけで、デザイン・帳簿・補助金がその場で出ます。インストールもログインもなく、必要な道具だけ選んで使えます。",
+ app1:"3分デザインメーカー",
+ app2:"補助金・政府支援",
+ app3:"ミニERP",
+ app4:"粗利計算機",
+ app5:"ショートスタジオ",
+ app6:"無料診断",
+ linkPicks:"おすすめ道具",
+ linkStudio:"ピクルスタジオ",
+ noteB:"入力した値はこの端末のブラウザにだけ残ります。",
+ noteT:"サーバーには送りません。店名、売上・支出、原価をそのまま入れて大丈夫です。",
+ who:"ピクルスタジオ · 一人で働く店主の道具をつくります",
+ emailLabel:"メール",
+ kakao:"カカオトークチャンネル",
+ youtube:"YouTube",
+ website:"ウェブサイト",
+ fine:"デザイン・計算・帳簿・補助金の情報は参考用です。印刷前に印刷所の断裁・解像度基準を、補助金は申請前に公募要領の原文をご確認ください。制度や料金が変わればピクルスタジオが直します。",
+ updated:"2026.12.12. 改編",
+ toolbox:"道具箱",
+ backHome:"← 道具箱に戻る",
+ h1:"バナー・メニュー・看板の3分デザイン",
+ p1:"種類を選び、店名と文言を入れるだけで<b>印刷所にそのまま送れるデザイン</b>ができます。気に入った案をPNGで保存して印刷するか、印刷所に渡してください。",
+ h2:"補助金・政府支援を探す",
+ p2:"小規模事業者・一人企業・中高年が今申し込める公募と、誰でも使える政府支援を一か所に集めました。<b>対象・分野・地域</b>で絞り、カードを押して開いてください。",
+ h3:"今日の帳簿は三つの欄で完了",
+ p3:"売上と支出を<b>金額・内容だけ</b>で記録すれば、今日の純利益と今月の損益がすぐ見えます。在庫と常連メモは畳んであります。1件の価格と原価計算は<b>粗利計算機</b>が担当します。",
+ h4:"かんたん粗利・損益分岐計算機",
+ p4:"販売価格と原価、カード・配達手数料、月の固定費を入れると<b>1件でいくら残るか</b>と<b>月に何件売れば元が取れるか</b>がすぐ出ます。価格を変えて何度でも計算し直してください。",
+ h5:"ショート企画書一枚",
+ p5:"テーマとセリフをまとめるだけで<b>店のPRショート1本</b>になります。アプリでは一番下の<b>制作リクエスト</b>を押すと企画書どおりに制作が始まり、ウェブでは企画書をコピーするかファイルで保存して渡せます。",
+ h6:"ピクルスタジオ",
+ p6:"一人で働く店主の繰り返し業務を減らす道具とコンテンツをつくります。アプリ内の<b>ピクルスタジオ</b>画面で紹介と連絡先を一度に確認できます。"
+},
+"zh":{
+ appName:"小微商户专用工具箱",
+ homeSub:"只要输入店名和数字，样稿、账簿与补助信息当场生成。无需安装、无需登录，按需选用。",
+ app1:"3 分钟样稿制作",
+ app2:"补助金与政府福利",
+ app3:"迷你 ERP",
+ app4:"毛利计算器",
+ app5:"短视频工作室",
+ app6:"免费诊断",
+ linkPicks:"推荐装备",
+ linkStudio:"Pickle 工作室",
+ noteB:"输入的内容只留在本设备浏览器。",
+ noteT:"不会发送到服务器。店名、营收支出与成本可原样输入。",
+ who:"Pickle 工作室 · 为独自经营的店主打造工具",
+ emailLabel:"邮箱",
+ kakao:"KakaoTalk 频道",
+ youtube:"YouTube",
+ website:"网站",
+ fine:"样稿、计算、账簿与补助信息仅供参考。打印前请确认印刷厂的裁切与分辨率标准，补助请于申请前核对公告原文。制度或费率变更时，Pickle 工作室会更新本工具箱。",
+ updated:"2026.12.12 改版",
+ toolbox:"工具箱",
+ backHome:"← 返回工具箱",
+ h1:"横幅、菜单与招牌 3 分钟样稿",
+ p1:"选择类型，填入店名与文字，即可生成<b>可直接交给印刷厂的样稿</b>。把满意的方案存成 PNG 打印，或把文件交给印刷厂。",
+ h2:"查找补助金与政府福利",
+ p2:"汇集小微商户、一人企业与中老年现在可申请的公告，以及人人可用的政府福利。<b>按对象、领域、地区</b>筛选，点卡片展开查看。",
+ h3:"今天记账三格就够",
+ p3:"销售与支出只需填<b>金额与内容</b>，今日净利与本月损益立刻可见。库存与常客备忘已收起。单件价格与成本计算交给<b>毛利计算器</b>。",
+ h4:"简易毛利与盈亏平衡计算器",
+ p4:"填入售价、成本、刷卡与配送手续费、月固定费用，即可得出<b>单件剩多少</b>与<b>每月卖多少才回本</b>。可反复改价重算。",
+ h5:"一页短视频企划案",
+ p5:"整理好主题与台词，就能得到<b>一条店铺宣传短视频</b>。在应用里点击最下方的<b>请求制作</b>，就按企划案开始制作；网页上可复制企划案或下载文件转交。",
+ h6:"Pickle 工作室",
+ p6:"我们制作减少独自经营者重复工作的工具与内容。可在应用内 <b>Pickle 工作室</b> 页面一次看到介绍与联系方式。"
+},
+"zh-TW":{
+ appName:"小微商家專用工具箱",
+ homeSub:"只要輸入店名和數字，樣稿、帳簿與補助資訊當場產生。無需安裝、無需登入，按需選用。",
+ app1:"3 分鐘樣稿製作",
+ app2:"補助金與政府福利",
+ app3:"迷你 ERP",
+ app4:"毛利計算器",
+ app5:"短影音工作室",
+ app6:"免費診斷",
+ linkPicks:"推薦裝備",
+ linkStudio:"Pickle 工作室",
+ noteB:"輸入的內容只留在本裝置瀏覽器。",
+ noteT:"不會傳送到伺服器。店名、營收支出與成本可原樣輸入。",
+ who:"Pickle 工作室 · 為獨自經營的店主打造工具",
+ emailLabel:"電子郵件",
+ kakao:"KakaoTalk 頻道",
+ youtube:"YouTube",
+ website:"網站",
+ fine:"樣稿、計算、帳簿與補助資訊僅供參考。列印前請確認印刷廠的裁切與解析度標準，補助請於申請前核對公告原文。制度或費率變更時，Pickle 工作室會更新本工具箱。",
+ updated:"2026.12.12 改版",
+ toolbox:"工具箱",
+ backHome:"← 返回工具箱",
+ h1:"橫幅、菜單與招牌 3 分鐘樣稿",
+ p1:"選擇類型，填入店名與文字，即可產生<b>可直接交給印刷廠的樣稿</b>。把滿意的方案存成 PNG 列印，或把檔案交給印刷廠。",
+ h2:"查找補助金與政府福利",
+ p2:"彙集小微商家、一人企業與中老年現在可申請的公告，以及人人可用的政府福利。<b>按對象、領域、地區</b>篩選，點卡片展開查看。",
+ h3:"今天記帳三格就夠",
+ p3:"銷售與支出只需填<b>金額與內容</b>，今日淨利與本月損益立刻可見。庫存與常客備忘已收起。單件價格與成本計算交給<b>毛利計算器</b>。",
+ h4:"簡易毛利與損益平衡計算器",
+ p4:"填入售價、成本、刷卡與外送手續費、月固定費用，即可得出<b>單件剩多少</b>與<b>每月賣多少才回本</b>。可反覆改價重算。",
+ h5:"一頁短影音企劃",
+ p5:"整理好主題與台詞，就能得到<b>一支店鋪宣傳短影音</b>。在應用裡點最下方的<b>請求製作</b>，就按企劃案開始製作；網頁上可複製企劃案或下載檔案轉交。",
+ h6:"Pickle 工作室",
+ p6:"我們製作減少獨自經營者重複工作的工具與內容。可在應用內 <b>Pickle 工作室</b> 頁面一次看到介紹與聯絡方式。"
+},
+"es":{
+ appName:"Caja de herramientas para pequeños negocios",
+ homeSub:"Con solo el nombre y los números de tu negocio salen al momento diseños, libros y ayudas. Sin instalar ni registrarte: elige la herramienta que necesites.",
+ app1:"Creador de diseños en 3 minutos",
+ app2:"Subvenciones y ayudas",
+ app3:"Mini ERP",
+ app4:"Calculadora de margen",
+ app5:"Estudio de shorts",
+ app6:"Diagnóstico gratis",
+ linkPicks:"Equipo recomendado",
+ linkStudio:"Pickle Studio",
+ noteB:"Lo que escribes queda solo en el navegador de este dispositivo.",
+ noteT:"No se envía a ningún servidor. Puedes poner nombre, ventas, gastos y costes tal cual.",
+ who:"Pickle Studio · creamos herramientas para quien trabaja solo",
+ emailLabel:"Correo",
+ kakao:"Canal de KakaoTalk",
+ youtube:"YouTube",
+ website:"Web",
+ fine:"Los diseños, cálculos, libros e información de ayudas son orientativos. Antes de imprimir, confirma el recorte y la resolución del taller; antes de solicitar una ayuda, lee la convocatoria original. Pickle Studio actualiza esta caja cuando cambian las normas o las tarifas.",
+ updated:"Actualizado el 12 dic 2026",
+ toolbox:"Herramientas",
+ backHome:"← Volver a las herramientas",
+ h1:"Diseños de banner, carta y cartel en 3 minutos",
+ p1:"Elige el tipo, pon el nombre y el texto y obtienes <b>un diseño listo para la imprenta</b>. Guarda el que te guste en PNG e imprime, o pasa el archivo.",
+ h2:"Buscar subvenciones y ayudas",
+ p2:"Reunimos convocatorias abiertas para pequeños negocios, autónomos y mayores de 50, y ayudas para cualquiera. Filtra por <b>destinatario, campo y zona</b> y toca una tarjeta para abrirla.",
+ h3:"El libro de hoy en tres casillas",
+ p3:"Registra ventas y gastos con <b>solo importe y concepto</b> y verás al instante el beneficio neto de hoy y el del mes. Stock y notas de clientes quedan plegados. La <b>calculadora de margen</b> se encarga de precio y coste por unidad.",
+ h4:"Calculadora simple de margen y punto de equilibrio",
+ p4:"Pon precio, coste, comisiones de tarjeta y reparto y costes fijos mensuales y verás <b>cuánto deja cada venta</b> y <b>cuántas al mes cubren los gastos</b>. Cambia el precio y recalcula las veces que quieras.",
+ h5:"Un plan de short en una página",
+ p5:"Ordena tema y diálogos y tienes <b>un short de promoción</b>. En la app, toca <b>Solicitar producción</b> abajo y la producción empieza con tu plan; en la web, copia el plan o descárgalo para enviarlo.",
+ h6:"Pickle Studio",
+ p6:"Creamos herramientas y contenidos que reducen el trabajo repetitivo de quien trabaja solo. En la app, la pantalla <b>Pickle Studio</b> reúne presentación y contactos."
+},
+"fr":{
+ appName:"Boîte à outils du petit commerce",
+ homeSub:"Avec le nom et les chiffres de votre commerce, visuels, comptes et aides apparaissent aussitôt. Sans installation ni compte : choisissez l’outil utile.",
+ app1:"Visuels en 3 minutes",
+ app2:"Aides et subventions",
+ app3:"Mini-ERP",
+ app4:"Calcul de marge",
+ app5:"Studio shorts",
+ app6:"Diagnostic gratuit",
+ linkPicks:"Matériel conseillé",
+ linkStudio:"Pickle Studio",
+ noteB:"Ce que vous saisissez reste dans le navigateur de cet appareil.",
+ noteT:"Rien n’est envoyé à un serveur. Nom, ventes, dépenses et coûts peuvent être saisis tels quels.",
+ who:"Pickle Studio · nous créons des outils pour ceux qui travaillent seuls",
+ emailLabel:"E-mail",
+ kakao:"Canal KakaoTalk",
+ youtube:"YouTube",
+ website:"Site web",
+ fine:"Les visuels, calculs, comptes et aides sont indicatifs. Avant impression, vérifiez le format et la résolution de l’imprimeur ; avant une demande d’aide, lisez l’avis original. Pickle Studio met à jour cette boîte quand les règles changent.",
+ updated:"Mis à jour le 12 déc. 2026",
+ toolbox:"Outils",
+ backHome:"← Retour aux outils",
+ h1:"Bannières, menus et enseignes en 3 minutes",
+ p1:"Choisissez le type, mettez le nom et le texte : vous obtenez <b>un visuel prêt pour l’imprimeur</b>. Enregistrez la version choisie en PNG et imprimez, ou transmettez le fichier.",
+ h2:"Trouver aides et subventions",
+ p2:"Nous réunissons les appels ouverts aux petits commerces, indépendants et seniors, et les aides accessibles à tous. Filtrez par <b>public, domaine et région</b> et touchez une carte pour l’ouvrir.",
+ h3:"Les comptes du jour en trois cases",
+ p3:"Enregistrez ventes et dépenses avec <b>montant et libellé</b> : le bénéfice net du jour et le résultat du mois apparaissent aussitôt. Stock et notes clients sont repliés. Le <b>calcul de marge</b> gère prix et coût unitaires.",
+ h4:"Calcul simple de marge et de seuil de rentabilité",
+ p4:"Indiquez prix, coût, commissions carte et livraison, charges fixes mensuelles : vous voyez <b>ce qui reste par vente</b> et <b>combien de ventes par mois couvrent les frais</b>. Changez le prix et recalculez autant que besoin.",
+ h5:"Un plan de short sur une page",
+ p5:"Résumez sujet et répliques et vous avez <b>un short de promotion</b>. Dans l’app, touchez <b>Demander la production</b> en bas : la production démarre selon votre plan ; sur le web, copiez ou téléchargez le plan pour le transmettre.",
+ h6:"Pickle Studio",
+ p6:"Nous créons des outils et contenus qui réduisent le travail répétitif de ceux qui travaillent seuls. Dans l’app, l’écran <b>Pickle Studio</b> réunit présentation et contacts."
+},
+"de":{
+ appName:"Werkzeugkasten für kleine Betriebe",
+ homeSub:"Mit Ladenname und Zahlen entstehen Vorlagen, Bücher und Förderungen sofort. Ohne Installation, ohne Login – nur das nötige Werkzeug wählen.",
+ app1:"3-Minuten-Vorlagen",
+ app2:"Förderungen und Leistungen",
+ app3:"Mini-ERP",
+ app4:"Margenrechner",
+ app5:"Shorts-Studio",
+ app6:"Kostenlose Diagnose",
+ linkPicks:"Empfohlenes Zubehör",
+ linkStudio:"Pickle Studio",
+ noteB:"Ihre Eingaben bleiben nur im Browser dieses Geräts.",
+ noteT:"Nichts wird an einen Server gesendet. Ladenname, Umsatz, Ausgaben und Kosten können so hinein.",
+ who:"Pickle Studio · wir bauen Werkzeuge für Einzelkämpfer",
+ emailLabel:"E-Mail",
+ kakao:"KakaoTalk-Kanal",
+ youtube:"YouTube",
+ website:"Website",
+ fine:"Vorlagen, Berechnungen, Bücher und Förderinfos sind Hinweise. Prüfen Sie vor dem Druck Beschnitt und Auflösung der Druckerei, vor einer Förderantrag die Originalausschreibung. Pickle Studio aktualisiert den Kasten bei Regel- oder Preisänderungen.",
+ updated:"Aktualisiert am 12.12.2026",
+ toolbox:"Werkzeuge",
+ backHome:"← Zurück zum Werkzeugkasten",
+ h1:"Banner-, Karten- und Schildervorlagen in 3 Minuten",
+ p1:"Art wählen, Ladenname und Text eingeben – fertig ist <b>eine Vorlage für die Druckerei</b>. Das passende Motiv als PNG speichern und drucken oder weitergeben.",
+ h2:"Förderungen und Leistungen finden",
+ p2:"Ausschreibungen für kleine Betriebe, Einzelgründer und Ältere sowie Leistungen für alle an einem Ort. Nach <b>Zielgruppe, Bereich und Region</b> filtern, Karte antippen zum Öffnen.",
+ h3:"Die heutigen Bücher in drei Feldern",
+ p3:"Umsatz und Ausgaben mit <b>nur Betrag und Notiz</b> erfassen – Tagesgewinn und Monatsergebnis erscheinen sofort. Bestand und Stammkunden-Notizen sind eingeklappt. Preis und Kosten je Stück übernimmt der <b>Margenrechner</b>.",
+ h4:"Einfacher Margen- und Break-even-Rechner",
+ p4:"Preis, Kosten, Karten- und Liefergebühren sowie Fixkosten eingeben – Sie sehen <b>was pro Verkauf bleibt</b> und <b>wie viele Verkäufe im Monat die Kosten decken</b>. Preis ändern und beliebig oft neu rechnen.",
+ h5:"Ein Short-Konzept auf einer Seite",
+ p5:"Thema und Text festhalten – schon haben Sie <b>einen Werbe-Short</b>. In der App startet <b>Produktion anfragen</b> unten die Umsetzung genau nach Plan; im Web Plan kopieren oder als Datei weitergeben.",
+ h6:"Pickle Studio",
+ p6:"Wir bauen Werkzeuge und Inhalte, die wiederkehrende Arbeit von Einzelkämpfern reduzieren. Im App-Bildschirm <b>Pickle Studio</b> stehen Vorstellung und Kontakte zusammen."
+},
+"vi":{
+ appName:"Hộp công cụ cho hộ kinh doanh",
+ homeSub:"Chỉ cần tên quán và con số, bản thử, sổ sách và thông tin hỗ trợ hiện ra ngay. Không cài đặt, không đăng nhập, chọn công cụ cần dùng.",
+ app1:"Tạo mẫu trong 3 phút",
+ app2:"Trợ cấp và ưu đãi",
+ app3:"Mini ERP",
+ app4:"Máy tính lợi nhuận",
+ app5:"Studio shorts",
+ app6:"Chẩn đoán miễn phí",
+ linkPicks:"Thiết bị đề xuất",
+ linkStudio:"Pickle Studio",
+ noteB:"Dữ liệu bạn nhập chỉ lưu trong trình duyệt thiết bị này.",
+ noteT:"Không gửi lên máy chủ. Cứ nhập tên quán, doanh thu, chi phí, giá vốn như thật.",
+ who:"Pickle Studio · tạo công cụ cho người làm một mình",
+ emailLabel:"Email",
+ kakao:"Kênh KakaoTalk",
+ youtube:"YouTube",
+ website:"Website",
+ fine:"Bản thử, phép tính, sổ sách và thông tin hỗ trợ chỉ để tham khảo. Trước khi in, hãy kiểm tra quy cách cắt và độ phân giải của nhà in; trước khi xin hỗ trợ, đọc thông báo gốc. Pickle Studio cập nhật hộp công cụ khi chính sách hay giá thay đổi.",
+ updated:"Cập nhật 12/12/2026",
+ toolbox:"Hộp công cụ",
+ backHome:"← Về hộp công cụ",
+ h1:"Banner, thực đơn và biển hiệu trong 3 phút",
+ p1:"Chọn loại, nhập tên quán và câu chữ là có <b>bản thử gửi thẳng nhà in</b>. Lưu bản ưng ý thành PNG để in hoặc gửi tệp cho nhà in.",
+ h2:"Tìm trợ cấp và ưu đãi",
+ p2:"Tập hợp thông báo đang mở cho hộ kinh doanh, doanh nghiệp một người, người trung niên và ưu đãi cho mọi người. Lọc theo <b>đối tượng, lĩnh vực, khu vực</b>, chạm thẻ để mở.",
+ h3:"Sổ hôm nay chỉ ba ô",
+ p3:"Ghi doanh thu, chi phí chỉ với <b>số tiền và nội dung</b>, lợi nhuận hôm nay và tháng này hiện ngay. Tồn kho và ghi chú khách quen đã thu gọn. Máy tính <b>lợi nhuận</b> lo giá và giá vốn từng món.",
+ h4:"Máy tính lợi nhuận và điểm hòa vốn",
+ p4:"Nhập giá bán, giá vốn, phí thẻ, phí giao hàng và chi phí cố định tháng để biết <b>mỗi đơn còn bao nhiêu</b> và <b>mỗi tháng phải bán bao nhiêu mới hòa vốn</b>. Đổi giá và tính lại tùy ý.",
+ h5:"Kế hoạch short một trang",
+ p5:"Sắp xếp chủ đề và lời thoại là có <b>một short quảng bá</b>. Trong app, nhấn <b>Yêu cầu sản xuất</b> ở cuối để bắt đầu làm theo kế hoạch; trên web, sao chép hoặc tải tệp kế hoạch để gửi.",
+ h6:"Pickle Studio",
+ p6:"Chúng tôi tạo công cụ và nội dung giúp giảm việc lặp lại cho người làm một mình. Trong app, màn hình <b>Pickle Studio</b> gom giới thiệu và liên hệ một chỗ."
+},
+"th":{
+ appName:"กล่องเครื่องมือสำหรับธุรกิจขนาดเล็ก",
+ homeSub:"ใส่ชื่อร้านกับตัวเลข ก็ได้แบบร่าง บัญชี และข้อมูลทุนทันที ไม่ต้องติดตั้ง ไม่ต้องล็อกอิน เลือกใช้เฉพาะเครื่องมือที่ต้องการ",
+ app1:"สร้างแบบร่างใน 3 นาที",
+ app2:"เงินสนับสนุนและสิทธิประโยชน์",
+ app3:"มินิ ERP",
+ app4:"เครื่องคิดกำไร",
+ app5:"สตูดิโอวิดีโอสั้น",
+ app6:"วินิจฉัยฟรี",
+ linkPicks:"อุปกรณ์แนะนำ",
+ linkStudio:"Pickle Studio",
+ noteB:"ข้อมูลที่กรอกอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น",
+ noteT:"ไม่ส่งไปเซิร์ฟเวอร์ ใส่ชื่อร้าน ยอดขาย รายจ่าย ต้นทุนได้ตามจริง",
+ who:"Pickle Studio · เราสร้างเครื่องมือให้เจ้าของที่ทำงานคนเดียว",
+ emailLabel:"อีเมล",
+ kakao:"ช่อง KakaoTalk",
+ youtube:"YouTube",
+ website:"เว็บไซต์",
+ fine:"แบบร่าง การคำนวณ บัญชี และข้อมูลทุนใช้เพื่ออ้างอิง ก่อนพิมพ์ตรวจขนาดตัดและความละเอียดของโรงพิมพ์ ก่อนขอทุนอ่านประกาศต้นฉบับ Pickle Studio อัปเดตกล่องนี้เมื่อกฎหรือราคาเปลี่ยน",
+ updated:"อัปเดต 12 ธ.ค. 2026",
+ toolbox:"กล่องเครื่องมือ",
+ backHome:"← กลับไปกล่องเครื่องมือ",
+ h1:"ป้าย เมนู และป้ายร้านใน 3 นาที",
+ p1:"เลือกชนิด ใส่ชื่อร้านและข้อความ จะได้<b>แบบที่ส่งโรงพิมพ์ได้ทันที</b> บันทึกแบบที่ชอบเป็น PNG แล้วพิมพ์ หรือส่งไฟล์ให้โรงพิมพ์",
+ h2:"ค้นหาเงินสนับสนุนและสิทธิประโยชน์",
+ p2:"รวมประกาศที่ธุรกิจเล็ก คนทำธุรกิจคนเดียว และวัยกลางคนสมัครได้ตอนนี้ กับสิทธิประโยชน์ที่ทุกคนใช้ได้ กรองตาม<b>กลุ่มเป้าหมาย สาขา พื้นที่</b> แตะการ์ดเพื่อเปิด",
+ h3:"บัญชีวันนี้แค่สามช่อง",
+ p3:"บันทึกยอดขายและรายจ่ายด้วย<b>จำนวนเงินและรายละเอียด</b> กำไรสุทธิวันนี้และผลเดือนนี้เห็นทันที สต็อกและบันทึกลูกค้าประจำพับไว้ <b>เครื่องคิดกำไร</b>ดูแลราคาและต้นทุนต่อชิ้น",
+ h4:"เครื่องคิดกำไรและจุดคุ้มทุน",
+ p4:"ใส่ราคาขาย ต้นทุน ค่าธรรมเนียมบัตรและส่งอาหาร ค่าใช้จ่ายคงที่รายเดือน จะเห็น<b>เหลือต่อชิ้นเท่าไร</b>และ<b>ต้องขายเดือนละกี่ชิ้นจึงคุ้มทุน</b> เปลี่ยนราคาคำนวณใหม่ได้ไม่จำกัด",
+ h5:"แผนวิดีโอสั้นหนึ่งหน้า",
+ p5:"จัดหัวข้อและบทพูดก็ได้<b>วิดีโอสั้นโปรโมตร้านหนึ่งชิ้น</b> ในแอปกด<b>ขอให้ผลิต</b>ด้านล่าง จะเริ่มผลิตตามแผน บนเว็บคัดลอกหรือดาวน์โหลดไฟล์แผนเพื่อส่งต่อ",
+ h6:"Pickle Studio",
+ p6:"เราสร้างเครื่องมือและเนื้อหาที่ลดงานซ้ำของเจ้าของที่ทำงานคนเดียว ในแอป หน้า <b>Pickle Studio</b> รวมข้อมูลแนะนำและช่องทางติดต่อไว้ที่เดียว"
+},
+"id":{
+ appName:"Kotak alat usaha kecil",
+ homeSub:"Cukup nama toko dan angka, rancangan, pembukuan, dan info bantuan langsung muncul. Tanpa instalasi dan login, pakai alat yang perlu saja.",
+ app1:"Pembuat rancangan 3 menit",
+ app2:"Subsidi dan bantuan",
+ app3:"Mini ERP",
+ app4:"Kalkulator margin",
+ app5:"Studio short",
+ app6:"Diagnosis gratis",
+ linkPicks:"Perlengkapan rekomendasi",
+ linkStudio:"Pickle Studio",
+ noteB:"Yang Anda isi hanya tersimpan di browser perangkat ini.",
+ noteT:"Tidak dikirim ke server. Nama toko, penjualan, pengeluaran, dan modal boleh apa adanya.",
+ who:"Pickle Studio · kami membuat alat untuk pemilik yang bekerja sendiri",
+ emailLabel:"Email",
+ kakao:"Kanal KakaoTalk",
+ youtube:"YouTube",
+ website:"Situs web",
+ fine:"Rancangan, perhitungan, pembukuan, dan info subsidi hanya acuan. Sebelum cetak, cek pemotongan dan resolusi percetakan; sebelum mengajukan subsidi, baca pengumuman aslinya. Pickle Studio memperbarui kotak ini saat aturan atau tarif berubah.",
+ updated:"Diperbarui 12 Des 2026",
+ toolbox:"Kotak alat",
+ backHome:"← Kembali ke kotak alat",
+ h1:"Rancangan banner, menu, dan papan nama dalam 3 menit",
+ p1:"Pilih jenis, isi nama toko dan teks, jadilah <b>rancangan siap kirim ke percetakan</b>. Simpan versi favorit sebagai PNG lalu cetak, atau kirim filenya.",
+ h2:"Cari subsidi dan bantuan",
+ p2:"Kumpulan pengumuman untuk usaha kecil, usaha perorangan, dan usia lanjut, serta bantuan untuk semua. Saring menurut <b>sasaran, bidang, wilayah</b>, ketuk kartu untuk membuka.",
+ h3:"Buku hari ini cukup tiga kolom",
+ p3:"Catat penjualan dan pengeluaran dengan <b>jumlah dan keterangan saja</b>, laba bersih hari ini dan hasil bulan ini langsung terlihat. Stok dan catatan pelanggan setia dilipat. <b>Kalkulator margin</b> mengurus harga dan modal per item.",
+ h4:"Kalkulator margin dan titik impas",
+ p4:"Masukkan harga jual, modal, biaya kartu dan antar, serta biaya tetap bulanan untuk melihat <b>sisa per item</b> dan <b>berapa item sebulan baru balik modal</b>. Ubah harga dan hitung ulang sesuka hati.",
+ h5:"Rencana short satu halaman",
+ p5:"Susun topik dan dialog, jadilah <b>satu short promosi toko</b>. Di app, ketuk <b>Minta produksi</b> di bawah dan produksi mulai sesuai rencana; di web, salin atau unduh rencananya untuk dikirim.",
+ h6:"Pickle Studio",
+ p6:"Kami membuat alat dan konten yang mengurangi pekerjaan berulang pemilik yang bekerja sendiri. Di app, layar <b>Pickle Studio</b> menampilkan perkenalan dan kontak sekaligus."
+},
+"pt":{
+ appName:"Caixa de ferramentas para pequenos negócios",
+ homeSub:"Basta o nome e os números da loja para sair na hora modelo, livro-caixa e apoios. Sem instalar nem entrar: escolha a ferramenta que precisa.",
+ app1:"Modelo em 3 minutos",
+ app2:"Subsídios e benefícios",
+ app3:"Mini ERP",
+ app4:"Calculadora de margem",
+ app5:"Estúdio de shorts",
+ app6:"Diagnóstico grátis",
+ linkPicks:"Equipamento recomendado",
+ linkStudio:"Pickle Studio",
+ noteB:"O que você digita fica só no navegador deste aparelho.",
+ noteT:"Nada vai para servidor. Pode pôr nome, vendas, despesas e custos como estão.",
+ who:"Pickle Studio · criamos ferramentas para quem trabalha sozinho",
+ emailLabel:"E-mail",
+ kakao:"Canal do KakaoTalk",
+ youtube:"YouTube",
+ website:"Site",
+ fine:"Modelos, cálculos, livros e informações de apoios são referenciais. Antes de imprimir, confira corte e resolução da gráfica; antes de pedir apoio, leia o edital original. O Pickle Studio atualiza esta caixa quando regras ou tarifas mudam.",
+ updated:"Atualizado em 12 dez 2026",
+ toolbox:"Ferramentas",
+ backHome:"← Voltar às ferramentas",
+ h1:"Banner, cardápio e placa em 3 minutos",
+ p1:"Escolha o tipo, ponha o nome e o texto e sai <b>um modelo pronto para a gráfica</b>. Salve o que gostar em PNG e imprima, ou envie o arquivo.",
+ h2:"Buscar subsídios e benefícios",
+ p2:"Reunimos editais abertos a pequenos negócios, autônomos e pessoas 50+, e benefícios para todos. Filtre por <b>público, área e região</b> e toque no cartão para abrir.",
+ h3:"O livro de hoje em três campos",
+ p3:"Registre vendas e despesas com <b>apenas valor e descrição</b> e veja na hora o lucro líquido de hoje e o resultado do mês. Estoque e notas de clientes ficam recolhidos. A <b>calculadora de margem</b> cuida de preço e custo por item.",
+ h4:"Calculadora simples de margem e ponto de equilíbrio",
+ p4:"Informe preço, custo, taxas de cartão e entrega e custos fixos mensais para ver <b>quanto sobra por venda</b> e <b>quantas por mês cobrem os gastos</b>. Mude o preço e recalcule quantas vezes quiser.",
+ h5:"Um plano de short em uma página",
+ p5:"Organize tema e falas e você tem <b>um short de divulgação</b>. No app, toque em <b>Pedir produção</b> no fim e a produção começa conforme o plano; na web, copie ou baixe o plano para enviar.",
+ h6:"Pickle Studio",
+ p6:"Criamos ferramentas e conteúdos que reduzem o trabalho repetitivo de quem trabalha sozinho. No app, a tela <b>Pickle Studio</b> reúne apresentação e contatos."
+},
+"it":{
+ appName:"Cassetta degli attrezzi per piccole attività",
+ homeSub:"Con il nome e i numeri del negozio escono subito bozze, registri e contributi. Senza installazione né accesso: scegli lo strumento che serve.",
+ app1:"Bozze in 3 minuti",
+ app2:"Contributi e agevolazioni",
+ app3:"Mini ERP",
+ app4:"Calcolatore margine",
+ app5:"Studio short",
+ app6:"Diagnosi gratuita",
+ linkPicks:"Attrezzatura consigliata",
+ linkStudio:"Pickle Studio",
+ noteB:"Ciò che inserisci resta solo nel browser di questo dispositivo.",
+ noteT:"Niente va a un server. Nome, vendite, spese e costi possono essere inseriti così come sono.",
+ who:"Pickle Studio · creiamo strumenti per chi lavora da solo",
+ emailLabel:"E-mail",
+ kakao:"Canale KakaoTalk",
+ youtube:"YouTube",
+ website:"Sito",
+ fine:"Bozze, calcoli, registri e informazioni sui contributi sono indicativi. Prima di stampare verifica taglio e risoluzione della tipografia; prima di chiedere un contributo leggi il bando originale. Pickle Studio aggiorna questa cassetta quando cambiano norme o tariffe.",
+ updated:"Aggiornato il 12 dic 2026",
+ toolbox:"Strumenti",
+ backHome:"← Torna agli strumenti",
+ h1:"Banner, menu e insegne in 3 minuti",
+ p1:"Scegli il tipo, inserisci nome e testo e ottieni <b>una bozza pronta per la tipografia</b>. Salva la versione che preferisci in PNG e stampa, o invia il file.",
+ h2:"Trova contributi e agevolazioni",
+ p2:"Raccogliamo bandi aperti a piccole attività, imprenditori singoli e over 50, e agevolazioni per tutti. Filtra per <b>destinatari, settore e zona</b> e tocca una scheda per aprirla.",
+ h3:"Il registro di oggi in tre caselle",
+ p3:"Registra vendite e spese con <b>solo importo e voce</b> e vedi subito l’utile netto di oggi e il risultato del mese. Scorte e note clienti sono chiuse. Il <b>calcolatore margine</b> gestisce prezzo e costo per pezzo.",
+ h4:"Calcolatore semplice di margine e break-even",
+ p4:"Inserisci prezzo, costo, commissioni carta e consegna e costi fissi mensili per vedere <b>quanto resta per vendita</b> e <b>quante al mese coprono le spese</b>. Cambia il prezzo e ricalcola quanto vuoi.",
+ h5:"Un piano short in una pagina",
+ p5:"Metti a punto tema e battute e hai <b>un breve promozionale</b>. Nell’app tocca <b>Richiedi produzione</b> in fondo e la produzione parte dal tuo piano; sul web copia o scarica il piano per inoltrarlo.",
+ h6:"Pickle Studio",
+ p6:"Creiamo strumenti e contenuti che riducono il lavoro ripetitivo di chi lavora da solo. Nell’app la schermata <b>Pickle Studio</b> riunisce presentazione e contatti."
+},
+"ru":{
+ appName:"Инструменты для малого бизнеса",
+ homeSub:"Введите название и цифры — макеты, книги и субсидии появятся сразу. Без установки и входа: берите нужный инструмент.",
+ app1:"Макеты за 3 минуты",
+ app2:"Субсидии и льготы",
+ app3:"Мини-ERP",
+ app4:"Калькулятор маржи",
+ app5:"Студия шортсов",
+ app6:"Бесплатная диагностика",
+ linkPicks:"Рекомендую принадлежности",
+ linkStudio:"Pickle Studio",
+ noteB:"Введённые данные остаются только в браузере этого устройства.",
+ noteT:"Ничего не уходит на сервер. Название, продажи, расходы и себестоимость можно вводить как есть.",
+ who:"Pickle Studio · делаем инструменты для тех, кто работает один",
+ emailLabel:"Почта",
+ kakao:"Канал KakaoTalk",
+ youtube:"YouTube",
+ website:"Сайт",
+ fine:"Макеты, расчёты, книги и информация о субсидиях носят справочный характер. Перед печатью уточните обрезку и разрешение в типографии, перед заявкой на субсидию прочитайте оригинал объявления. Pickle Studio обновляет набор при изменении правил и тарифов.",
+ updated:"Обновлено 12.12.2026",
+ toolbox:"Инструменты",
+ backHome:"← Назад к инструментам",
+ h1:"Баннеры, меню и вывески за 3 минуты",
+ p1:"Выберите тип, впишите название и текст — получите <b>макет, готовый для типографии</b>. Сохраните понравившийся вариант в PNG и распечатайте или передайте файл.",
+ h2:"Найти субсидии и льготы",
+ p2:"Собрали открытые конкурсы для малого бизнеса, самозанятых и людей 50+, а также льготы для всех. Фильтруйте по <b>кому, сфере и региону</b>, нажмите карточку, чтобы открыть.",
+ h3:"Книга дня — три поля",
+ p3:"Записывайте продажи и расходы, указав <b>только сумму и описание</b>: чистая прибыль за день и результат месяца появятся сразу. Склад и заметки о клиентах свёрнуты. Цену и себестоимость штуки считает <b>калькулятор маржи</b>.",
+ h4:"Простой калькулятор маржи и точки безубыточности",
+ p4:"Укажите цену, себестоимость, комиссии за карту и доставку, постоянные расходы месяца — увидите, <b>сколько остаётся с продажи</b> и <b>сколько продаж в месяц окупают расходы</b>. Меняйте цену и пересчитывайте сколько угодно.",
+ h5:"План шортса на одной странице",
+ p5:"Соберите тему и реплики — получите <b>один рекламный шортс</b>. В приложении нажмите <b>Запросить производство</b> внизу, и съёмка начнётся по плану; в вебе скопируйте или скачайте план, чтобы передать.",
+ h6:"Pickle Studio",
+ p6:"Делаем инструменты и контент, снижающие рутину тех, кто работает один. В приложении экран <b>Pickle Studio</b> показывает описание и контакты сразу."
+},
+"ar":{
+ appName:"صندوق أدوات الأعمال الصغيرة",
+ homeSub:"أدخل اسم متجرك والأرقام لتحصل فورًا على التصاميم والدفاتر ومعلومات الدعم. دون تثبيت أو تسجيل: اختر الأداة التي تحتاجها.",
+ app1:"تصميم في 3 دقائق",
+ app2:"الدعم والمزايا الحكومية",
+ app3:"ERP مصغّر",
+ app4:"حاسبة الهامش",
+ app5:"استوديو الفيديوهات القصيرة",
+ app6:"تشخيص مجاني",
+ linkPicks:"أدوات موصى بها",
+ linkStudio:"بيكل ستوديو",
+ noteB:"ما تكتبه يبقى في متصفح هذا الجهاز فقط.",
+ noteT:"لا يُرسل شيء إلى خادم. يمكنك إدخال الاسم والمبيعات والمصروفات والتكلفة كما هي.",
+ who:"بيكل ستوديو · نصنع أدوات لمن يعملون وحدهم",
+ emailLabel:"البريد",
+ kakao:"قناة كاكاو توك",
+ youtube:"يوتيوب",
+ website:"الموقع",
+ fine:"التصاميم والحسابات والدفاتر ومعلومات الدعم للاسترشاد. تحقق قبل الطباعة من القص والدقة لدى المطبعة، وقبل طلب الدعم اقرأ الإعلان الأصلي. يحدّث بيكل ستوديو هذا الصندوق عند تغيّر الأنظمة أو الأسعار.",
+ updated:"حُدّث في 12 ديسمبر 2026",
+ toolbox:"الأدوات",
+ backHome:"← العودة إلى الأدوات",
+ h1:"لافتات وقوائم ولوحات في 3 دقائق",
+ p1:"اختر النوع وأدخل اسم المتجر والنص لتحصل على <b>تصميم جاهز للمطبعة</b>. احفظ النسخة التي تعجبك بصيغة PNG واطبعها أو أرسل الملف.",
+ h2:"ابحث عن الدعم والمزايا",
+ p2:"جمعنا الإعلانات المتاحة للأعمال الصغيرة والأفراد ومن هم في الخمسينيات، والمزايا للجميع. صفِّ حسب <b>الجهة والمجال والمنطقة</b> واضغط البطاقة لفتحها.",
+ h3:"دفتر اليوم في ثلاثة حقول",
+ p3:"سجّل المبيعات والمصروفات بـ<b>المبلغ والوصف فقط</b> ليظهر صافي ربح اليوم ونتيجة الشهر فورًا. المخزون وملاحظات العملاء مطوية. <b>حاسبة الهامش</b> تتولى السعر والتكلفة للقطعة.",
+ h4:"حاسبة مبسطة للهامش ونقطة التعادل",
+ p4:"أدخل سعر البيع والتكلفة وعمولة البطاقة والتوصيل والتكاليف الثابتة الشهرية لترى <b>كم يتبقى من البيعة</b> و<b>كم بيعة شهريًا تغطي التكاليف</b>. غيّر السعر وأعد الحساب كما تشاء.",
+ h5:"خطة فيديو قصير في صفحة",
+ p5:"رتّب الموضوع والحوار لتحصل على <b>فيديو قصير دعائي</b>. في التطبيق اضغط <b>طلب الإنتاج</b> بالأسفل ليبدأ الإنتاج وفق خطتك؛ وعلى الويب انسخ الخطة أو نزّلها لإرسالها.",
+ h6:"بيكل ستوديو",
+ p6:"نصنع أدوات ومحتوى يقلّل العمل المتكرر لمن يعملون وحدهم. في التطبيق تجمع شاشة <b>بيكل ستوديو</b> التعريف وبيانات التواصل."
+},
+"hi":{
+ appName:"छोटे कारोबार का टूलबॉक्स",
+ homeSub:"दुकान का नाम और आँकड़े डालते ही डिज़ाइन, बहीखाता और सहायता वहीं मिल जाती है। न इंस्टॉल, न लॉगिन — जो चाहिए वही टूल चुनें।",
+ app1:"3 मिनट में डिज़ाइन",
+ app2:"सब्सिडी और सरकारी लाभ",
+ app3:"मिनी ERP",
+ app4:"मार्जिन कैलकुलेटर",
+ app5:"शॉर्ट स्टूडियो",
+ app6:"मुफ़्त जाँच",
+ linkPicks:"सुझाया सामान",
+ linkStudio:"पिकल स्टूडियो",
+ noteB:"आप जो भरते हैं वह इसी डिवाइस के ब्राउज़र में रहता है।",
+ noteT:"कुछ भी सर्वर पर नहीं जाता। दुकान का नाम, बिक्री, खर्च, लागत जैसी है वैसी डालें।",
+ who:"पिकल स्टूडियो · अकेले काम करने वाले मालिकों के लिए टूल बनाते हैं",
+ emailLabel:"ईमेल",
+ kakao:"काकाओटॉक चैनल",
+ youtube:"YouTube",
+ website:"वेबसाइट",
+ fine:"डिज़ाइन, गणना, बहीखाता और सहायता जानकारी केवल संदर्भ के लिए है। छपाई से पहले प्रेस के कट और रिज़ॉल्यूशन की जाँच करें, सहायता के लिए आवेदन से पहले मूल अधिसूचना पढ़ें। नियम या दर बदलने पर पिकल स्टूडियो इसे अपडेट करता है।",
+ updated:"12 दिसंबर 2026 को अपडेट",
+ toolbox:"टूलबॉक्स",
+ backHome:"← टूलबॉक्स पर लौटें",
+ h1:"बैनर, मेन्यू और साइनबोर्ड के डिज़ाइन 3 मिनट में",
+ p1:"प्रकार चुनें, दुकान का नाम और पाठ डालें, और <b>प्रेस को सीधे भेजने योग्य डिज़ाइन</b> तैयार। पसंदीदा विकल्प PNG में सहेजकर छापें या फ़ाइल प्रेस को दें।",
+ h2:"सब्सिडी और सरकारी लाभ खोजें",
+ p2:"छोटे कारोबार, अकेले उद्यमियों और 50+ के लिए खुली अधिसूचनाएँ और सबके लिए सरकारी लाभ एक जगह। <b>किसके लिए, क्षेत्र, इलाक़ा</b> से छाँटें, कार्ड दबाकर खोलें।",
+ h3:"आज का बहीखाता तीन खानों में",
+ p3:"बिक्री और खर्च <b>केवल रकम और विवरण</b> से दर्ज करें, आज का शुद्ध लाभ और महीने का नतीजा तुरंत दिखेगा। स्टॉक और पुराने ग्राहक के नोट बंद हैं। प्रति वस्तु कीमत और लागत <b>मार्जिन कैलकुलेटर</b> देखता है।",
+ h4:"सरल मार्जिन और ब्रेक-ईवन कैलकुलेटर",
+ p4:"बिक्री मूल्य, लागत, कार्ड और डिलीवरी शुल्क, मासिक तय खर्च डालें और देखें <b>प्रति बिक्री कितना बचता है</b> और <b>महीने में कितनी बिक्री से लागत निकलती है</b>। कीमत बदलकर जितनी बार चाहें दोबारा गणना करें।",
+ h5:"एक पेज का शॉर्ट प्लान",
+ p5:"विषय और संवाद तय करें और <b>दुकान का एक प्रोमो शॉर्ट</b> तैयार। ऐप में नीचे <b>निर्माण का अनुरोध</b> दबाएँ तो योजना के अनुसार बनना शुरू होगा; वेब पर योजना कॉपी करें या फ़ाइल में डाउनलोड कर भेजें।",
+ h6:"पिकल स्टूडियो",
+ p6:"हम अकेले काम करने वालों का दोहराव कम करने वाले टूल और कंटेंट बनाते हैं। ऐप में <b>पिकल स्टूडियो</b> स्क्रीन पर परिचय और संपर्क एक साथ दिखते हैं।"
+},
+"mn":{
+ appName:"Жижиг бизнесийн хэрэгслийн хайрцаг",
+ homeSub:"Дэлгүүрийн нэр, тоо оруулахад загвар, дэвтэр, тэтгэмжийн мэдээлэл тэр дороо гарна. Суулгах, нэвтрэх шаардлагагүй, хэрэгтэй хэрэгслээ сонгоно уу.",
+ app1:"3 минутын загвар",
+ app2:"Тэтгэмж, улсын дэмжлэг",
+ app3:"Мини ERP",
+ app4:"Ашгийн тооцоолуур",
+ app5:"Шорт студио",
+ app6:"Үнэгүй оношилгоо",
+ linkPicks:"Санал болгосон хэрэгсэл",
+ linkStudio:"Пикл Студио",
+ noteB:"Оруулсан утга зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ.",
+ noteT:"Сервер рүү илгээхгүй. Дэлгүүрийн нэр, борлуулалт, зардал, өртгийг байгаагаар нь оруулж болно.",
+ who:"Пикл Студио · ганцаараа ажилладаг эздэд зориулсан хэрэгсэл бүтээдэг",
+ emailLabel:"Имэйл",
+ kakao:"КакаоТок суваг",
+ youtube:"YouTube",
+ website:"Вэбсайт",
+ fine:"Загвар, тооцоо, дэвтэр, тэтгэмжийн мэдээлэл нь зөвхөн лавлагаа. Хэвлэхийн өмнө хэвлэх үйлдвэрийн засах хэмжээ, нягтыг шалгаж, тэтгэмж хүсэхийн өмнө зарлалын эх хувийг уншина уу. Дүрэм, үнэ өөрчлөгдвөл Пикл Студио шинэчилнэ.",
+ updated:"2026.12.12-нд шинэчилсэн",
+ toolbox:"Хэрэгсэл",
+ backHome:"← Хэрэгсэл рүү буцах",
+ h1:"Баннер, цэс, самбарын загвар 3 минутад",
+ p1:"Төрөл сонгож, дэлгүүрийн нэр, текстээ оруулахад <b>хэвлэх үйлдвэрт шууд илгээх загвар</b> бэлэн болно. Дуртай хувилбараа PNG-ээр хадгалаад хэвлүүлэх эсвэл файлыг хэвлэх үйлдвэрт өгнө үү.",
+ h2:"Тэтгэмж, улсын дэмжлэг хайх",
+ p2:"Жижиг бизнес, ганц эрхлэгч, дөчөөс дээш насныханд нээлттэй зарлал, хүн бүрт хүрэх улсын дэмжлэгийг нэг дор цуглуулсан. <b>Хэнд, чиглэл, бүс</b>-ээр шүүж, карт дээр дарж дэлгэнэ үү.",
+ h3:"Өнөөдрийн дэвтэр гурван нүдээр",
+ p3:"Борлуулалт, зардлыг <b>зөвхөн дүн, тайлбар</b>-аар бүртгэхэд өнөөдрийн цэвэр ашиг, сарын үр дүн шууд харагдана. Нөөц, байнгын үйлчлүүлэгчийн тэмдэглэл эвхэгдсэн. Нэгж үнэ, өртгийг <b>ашгийн тооцоолуур</b> хариуцна.",
+ h4:"Энгийн ашиг, алдагдалгүй цэгийн тооцоолуур",
+ p4:"Борлуулалтын үнэ, өртөг, карт, хүргэлтийн шимтгэл, сарын тогтмол зардлыг оруулахад <b>нэг борлуулалтаас хэд үлдэх</b>, <b>сард хэдэн ширхэг зарж алдагдалгүй болох</b>ыг шууд харуулна. Үнээ өөрчилж хэдэн ч удаа дахин тооцоолно уу.",
+ h5:"Нэг хуудас шорт төлөвлөгөө",
+ p5:"Сэдэв, яриагаа цэгцлэхэд <b>дэлгүүрийн сурталчилгааны нэг шорт</b> бэлэн. Апп дээр доорх <b>Үйлдвэрлэл хүсэх</b>-ийг дарвал төлөвлөгөөгөөр нь эхэлнэ; вэб дээр төлөвлөгөөг хуулж эсвэл файлаар татаж илгээнэ.",
+ h6:"Пикл Студио",
+ p6:"Ганцаараа ажилладаг эздийн давтагдах ажлыг багасгах хэрэгсэл, контент бүтээдэг. Апп доторх <b>Пикл Студио</b> дэлгэцээр танилцуулга, холбоо барих мэдээллийг нэг дор үзнэ."
+}
+};
+
+(function(){
+  var LS='tk.lang';
+  function t(k){ var d=I18N[lang]||I18N.ko; return (d&&d[k]!=null)?d[k]:(I18N.ko[k]||''); }
+  var lang='ko';
+  function applyLang(next, save){
+    if(I18N[next]) lang=next;
+    document.documentElement.lang=lang;
+    document.documentElement.dir=(lang==='ar')?'rtl':'ltr';
+    var nodes=document.querySelectorAll('[data-i18n]');
+    for(var i=0;i<nodes.length;i++){ var k=nodes[i].getAttribute('data-i18n'); if(k) nodes[i].textContent=t(k); }
+    var htmls=document.querySelectorAll('[data-i18n-html]');
+    for(var j=0;j<htmls.length;j++){ var h=htmls[j].getAttribute('data-i18n-html'); if(h) htmls[j].innerHTML=t(h); }
+    var sel=document.getElementById('langSel');
+    if(sel && sel.value!==lang) sel.value=lang;
+    if(save){ try{ localStorage.setItem(LS,lang); }catch(e){} }
+  }
+  var sel=document.getElementById('langSel');
+  if(sel) sel.addEventListener('change', function(){ applyLang(this.value, true); });
+  var saved=null; try{ saved=localStorage.getItem(LS); }catch(e){}
+  applyLang(saved||'ko', false);
+
+  var jt=document.getElementById('jumpTop'), jb=document.getElementById('jumpBottom');
+  function sync(){
+    var d=document.documentElement, max=d.scrollHeight-window.innerHeight, y=window.scrollY||0;
+    if(jt) jt.disabled = y<=2; if(jb) jb.disabled = y>=max-2;
+  }
+  if(jt) jt.addEventListener('click',function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+  if(jb) jb.addEventListener('click',function(){ window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'}); });
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  setTimeout(sync,300);
 })();
 </script>
 </body>
