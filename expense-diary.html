@@ -474,6 +474,18 @@ textarea.inp{resize:vertical;min-height:62px}
 .kpi .k-v.biz{color:var(--biz)}
 .kpi .k-v.per{color:var(--per)}
 .kpi .k-v.stamp{color:var(--stamp)}
+
+/* 엑셀(CSV) 내보내기 */
+.exportrow{margin:11px 0 0;display:flex;align-items:center;gap:9px 12px;flex-wrap:wrap}
+.exbtn{
+  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;
+  border:1px solid var(--line-2);background:var(--card);color:var(--ink);
+  border-radius:12px;padding:8px 13px;font-size:.82rem;font-weight:800;cursor:pointer;
+  box-shadow:0 1px 2px rgba(15,23,42,.05);
+}
+.exbtn:active{transform:translateY(1px);background:var(--soft)}
+.exbtn .ex-ic{font-size:.96rem;line-height:1;font-style:normal}
+.exportrow .ex-note{flex:1 1 170px;min-width:0;font-size:.7rem;color:var(--muted);line-height:1.45}
 .tabs{margin:13px 0 0}
 .subhead{margin:15px 0 6px;display:flex;align-items:baseline;gap:8px}
 .subhead h3{font-size:.84rem;font-weight:800;color:var(--ink)}
@@ -551,6 +563,24 @@ textarea.inp{resize:vertical;min-height:62px}
 .flinks a{border-bottom:0;color:var(--body);font-weight:700}
 .flinks a:active{color:var(--accent)}
 .fnote{font-size:.7rem;color:var(--muted);line-height:1.55}
+
+/* ── 홈 화면에 앱처럼 추가하기 안내 ───────────────────── */
+.homescreen{
+  margin:22px 0 0;border:1px dashed var(--line-2);border-radius:16px;background:var(--card);
+}
+.hs-head{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;
+  border:0;background:transparent;border-radius:16px;padding:11px 13px;cursor:pointer;
+}
+.hs-head:active{background:var(--soft)}
+.hs-head .hs-ic{flex:0 0 auto;font-size:1.02rem;line-height:1}
+.hs-head .hs-t{flex:1 1 auto;min-width:0;font-size:.8rem;font-weight:800;color:var(--ink);line-height:1.35}
+.hs-head .chev{flex:0 0 auto;width:13px;height:13px;color:var(--muted);transition:transform .16s ease}
+.homescreen.open .hs-head .chev{transform:rotate(180deg)}
+.hs-body{border-top:1px dashed var(--line);padding:10px 13px 12px}
+.hs-steps{display:grid;gap:7px;margin:0}
+.hs-steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:baseline;font-size:.76rem;line-height:1.5;color:var(--body)}
+.hs-steps b{font-size:.68rem;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 8px;white-space:nowrap}
 
 /* 토스트 */
 .toast{
@@ -942,6 +972,13 @@ textarea.inp{resize:vertical;min-height:62px}
               <div class="kpi"><span class="k-l" data-i18n="kCount">건수</span><span class="k-v mono" id="kCount">0</span></div>
             </div>
 
+            <div class="exportrow">
+              <button class="exbtn" id="csvBtn" type="button" aria-describedby="csvHint">
+                <i class="ex-ic" aria-hidden="true">📥</i><span data-i18n="csvBtn">엑셀(CSV) 내보내기</span>
+              </button>
+              <span class="ex-note" id="csvHint" data-i18n="csvHint">위에서 고른 기간과 조건 그대로, 엑셀에서 바로 열리는 파일로 내려받습니다.</span>
+            </div>
+
             <div class="seg tabs" id="segTab" role="tablist" aria-label="통계 구분">
               <button type="button" data-tab="period" aria-pressed="true" data-i18n="tabPeriod">기간별 품목 현황</button>
               <button type="button" data-tab="cycle" aria-pressed="false" data-i18n="tabCycle">주기별 현황</button>
@@ -982,6 +1019,20 @@ textarea.inp{resize:vertical;min-height:62px}
       </div>
     </section>
   </div>
+
+  <section class="homescreen" id="homeTip" hidden aria-label="스마트폰 홈 화면 추가 안내">
+    <button class="hs-head" id="hsToggle" type="button" aria-expanded="false" aria-controls="hsBody">
+      <span class="hs-ic" aria-hidden="true">📲</span>
+      <span class="hs-t" data-i18n="homeTipBtn">스마트폰 홈 화면에 앱처럼 추가하기</span>
+      <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hs-body" id="hsBody" hidden>
+      <ol class="hs-steps">
+        <li><b>iPhone</b><span data-i18n="homeTipIphone">Safari 하단 공유 버튼 → ‘홈 화면에 추가’</span></li>
+        <li><b>Android</b><span data-i18n="homeTipAndroid">Chrome 오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’</span></li>
+      </ol>
+    </div>
+  </section>
 
   <section class="monetize" aria-label="피클 스튜디오">
     <a class="mcard" href="https://conpartner.github.io/picks.html" target="_blank" rel="noopener">
@@ -2035,6 +2086,190 @@ hi:{
 }
 };
 
+/* ── 추가 문구 (CSV 내보내기 · 홈 화면 추가 안내) ───────── */
+var I18N_EXTRA = {
+ko:{
+ csvBtn:'엑셀(CSV) 내보내기',
+ csvDate:'날짜',
+ csvHint:'위에서 고른 기간과 조건 그대로, 엑셀에서 바로 열리는 파일로 내려받습니다.',
+ csvDone:'CSV 파일을 저장했습니다 ({n}건)',
+ csvEmpty:'내보낼 지출이 없습니다',
+ csvFail:'CSV 파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요',
+ homeTipBtn:'스마트폰 홈 화면에 앱처럼 추가하기',
+ homeTipIphone:'Safari 하단의 공유 버튼 → ‘홈 화면에 추가’',
+ homeTipAndroid:'Chrome 오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’'
+},
+en:{
+ csvBtn:'Export to Excel (CSV)',
+ csvDate:'Date',
+ csvHint:'Download the expenses of the period and filters chosen above as a file that opens straight in Excel.',
+ csvDone:'CSV file saved ({n} entries)',
+ csvEmpty:'No expenses to export',
+ csvFail:'Could not create the CSV file. Please try again in a moment',
+ homeTipBtn:'Add to your phone home screen like an app',
+ homeTipIphone:'Safari: tap the Share button at the bottom → Add to Home Screen',
+ homeTipAndroid:'Chrome: tap the ⋮ menu at the top right → Add to Home screen'
+},
+ja:{
+ csvBtn:'エクセル(CSV)書き出し',
+ csvDate:'日付',
+ csvHint:'上で選んだ期間と条件の支出を、エクセルですぐ開けるファイルで保存します。',
+ csvDone:'CSVファイルを保存しました（{n}件）',
+ csvEmpty:'書き出す支出がありません',
+ csvFail:'CSVファイルを作成できませんでした。しばらくしてからもう一度お試しください',
+ homeTipBtn:'スマホのホーム画面にアプリのように追加する',
+ homeTipIphone:'Safari 下部の共有ボタン →「ホーム画面に追加」',
+ homeTipAndroid:'Chrome 右上の ⋮ メニュー →「ホーム画面に追加」'
+},
+zh:{
+ csvBtn:'导出 Excel（CSV）',
+ csvDate:'日期',
+ csvHint:'将上面所选期间和条件的支出保存为可直接用 Excel 打开的文件。',
+ csvDone:'已保存 CSV 文件（{n} 条）',
+ csvEmpty:'没有可导出的支出',
+ csvFail:'未能生成 CSV 文件，请稍后重试',
+ homeTipBtn:'把网页像应用一样添加到手机主屏幕',
+ homeTipIphone:'Safari 底部分享按钮 →“添加到主屏幕”',
+ homeTipAndroid:'Chrome 右上角 ⋮ 菜单 →“添加到主屏幕”'
+},
+'zh-TW':{
+ csvBtn:'匯出 Excel（CSV）',
+ csvDate:'日期',
+ csvHint:'將上方所選期間與條件的支出存成可直接用 Excel 開啟的檔案。',
+ csvDone:'已儲存 CSV 檔（{n} 筆）',
+ csvEmpty:'沒有可匯出的支出',
+ csvFail:'無法建立 CSV 檔，請稍後再試',
+ homeTipBtn:'把網頁像 App 一樣加到手機主畫面',
+ homeTipIphone:'Safari 底部分享按鈕 →「加入主畫面」',
+ homeTipAndroid:'Chrome 右上角 ⋮ 選單 →「加到主畫面」'
+},
+es:{
+ csvBtn:'Exportar a Excel (CSV)',
+ csvDate:'Fecha',
+ csvHint:'Descarga los gastos del periodo y los filtros elegidos arriba en un archivo que se abre directamente en Excel.',
+ csvDone:'Archivo CSV guardado ({n} registros)',
+ csvEmpty:'No hay gastos para exportar',
+ csvFail:'No se pudo crear el archivo CSV. Inténtalo de nuevo en un momento',
+ homeTipBtn:'Añadir a la pantalla de inicio del móvil como una app',
+ homeTipIphone:'Safari: botón Compartir abajo → Añadir a pantalla de inicio',
+ homeTipAndroid:'Chrome: menú ⋮ arriba a la derecha → Añadir a pantalla de inicio'
+},
+fr:{
+ csvBtn:'Exporter vers Excel (CSV)',
+ csvDate:'Date',
+ csvHint:'Téléchargez les dépenses de la période et des filtres choisis ci-dessus dans un fichier qui s’ouvre directement dans Excel.',
+ csvDone:'Fichier CSV enregistré ({n} écritures)',
+ csvEmpty:'Aucune dépense à exporter',
+ csvFail:'Impossible de créer le fichier CSV. Réessayez dans un instant',
+ homeTipBtn:'Ajouter à l’écran d’accueil du téléphone comme une app',
+ homeTipIphone:'Safari : bouton Partager en bas → Sur l’écran d’accueil',
+ homeTipAndroid:'Chrome : menu ⋮ en haut à droite → Ajouter à l’écran d’accueil'
+},
+de:{
+ csvBtn:'Nach Excel exportieren (CSV)',
+ csvDate:'Datum',
+ csvHint:'Lädt die Ausgaben des oben gewählten Zeitraums und Filters als Datei herunter, die sich direkt in Excel öffnet.',
+ csvDone:'CSV-Datei gespeichert ({n} Einträge)',
+ csvEmpty:'Keine Ausgaben zum Exportieren',
+ csvFail:'Die CSV-Datei konnte nicht erstellt werden. Bitte gleich noch einmal versuchen',
+ homeTipBtn:'Wie eine App zum Startbildschirm des Handys hinzufügen',
+ homeTipIphone:'Safari: Teilen-Symbol unten → Zum Home-Bildschirm',
+ homeTipAndroid:'Chrome: Menü ⋮ oben rechts → Zum Startbildschirm hinzufügen'
+},
+vi:{
+ csvBtn:'Xuất Excel (CSV)',
+ csvDate:'Ngày',
+ csvHint:'Tải các khoản chi trong kỳ và bộ lọc đã chọn ở trên thành tệp mở trực tiếp bằng Excel.',
+ csvDone:'Đã lưu tệp CSV ({n} mục)',
+ csvEmpty:'Không có khoản chi để xuất',
+ csvFail:'Không tạo được tệp CSV. Vui lòng thử lại sau giây lát',
+ homeTipBtn:'Thêm vào màn hình chính của điện thoại như một ứng dụng',
+ homeTipIphone:'Safari: nút Chia sẻ ở dưới → Thêm vào màn hình chính',
+ homeTipAndroid:'Chrome: menu ⋮ ở trên bên phải → Thêm vào màn hình chính'
+},
+th:{
+ csvBtn:'ส่งออก Excel (CSV)',
+ csvDate:'วันที่',
+ csvHint:'ดาวน์โหลดรายจ่ายในช่วงเวลาและตัวกรองที่เลือกด้านบนเป็นไฟล์ที่เปิดใน Excel ได้ทันที',
+ csvDone:'บันทึกไฟล์ CSV แล้ว ({n} รายการ)',
+ csvEmpty:'ไม่มีรายจ่ายให้ส่งออก',
+ csvFail:'สร้างไฟล์ CSV ไม่สำเร็จ กรุณาลองอีกครั้งในอีกสักครู่',
+ homeTipBtn:'เพิ่มลงหน้าจอโฮมของมือถือให้ใช้เหมือนแอป',
+ homeTipIphone:'Safari: ปุ่มแชร์ด้านล่าง → เพิ่มไปที่หน้าจอโฮม',
+ homeTipAndroid:'Chrome: เมนู ⋮ มุมขวาบน → เพิ่มไปที่หน้าจอโฮม'
+},
+id:{
+ csvBtn:'Ekspor ke Excel (CSV)',
+ csvDate:'Tanggal',
+ csvHint:'Unduh pengeluaran pada periode dan filter yang dipilih di atas sebagai file yang langsung terbuka di Excel.',
+ csvDone:'File CSV disimpan ({n} catatan)',
+ csvEmpty:'Tidak ada pengeluaran untuk diekspor',
+ csvFail:'Gagal membuat file CSV. Coba lagi sebentar lagi',
+ homeTipBtn:'Tambahkan ke layar utama ponsel seperti aplikasi',
+ homeTipIphone:'Safari: tombol Bagikan di bawah → Tambahkan ke Layar Utama',
+ homeTipAndroid:'Chrome: menu ⋮ kanan atas → Tambahkan ke layar utama'
+},
+pt:{
+ csvBtn:'Exportar para Excel (CSV)',
+ csvDate:'Data',
+ csvHint:'Baixe as despesas do período e filtros escolhidos acima num arquivo que abre direto no Excel.',
+ csvDone:'Arquivo CSV salvo ({n} registros)',
+ csvEmpty:'Nenhuma despesa para exportar',
+ csvFail:'Não foi possível criar o arquivo CSV. Tente de novo em instantes',
+ homeTipBtn:'Adicionar à tela inicial do celular como um app',
+ homeTipIphone:'Safari: botão Compartilhar embaixo → Adicionar à Tela de Início',
+ homeTipAndroid:'Chrome: menu ⋮ no canto superior direito → Adicionar à tela inicial'
+},
+it:{
+ csvBtn:'Esporta in Excel (CSV)',
+ csvDate:'Data',
+ csvHint:'Scarica le spese del periodo e dei filtri scelti sopra in un file che si apre subito in Excel.',
+ csvDone:'File CSV salvato ({n} voci)',
+ csvEmpty:'Nessuna spesa da esportare',
+ csvFail:'Impossibile creare il file CSV. Riprova tra poco',
+ homeTipBtn:'Aggiungi alla schermata Home del telefono come un’app',
+ homeTipIphone:'Safari: pulsante Condividi in basso → Aggiungi alla schermata Home',
+ homeTipAndroid:'Chrome: menu ⋮ in alto a destra → Aggiungi alla schermata Home'
+},
+ru:{
+ csvBtn:'Экспорт в Excel (CSV)',
+ csvDate:'Дата',
+ csvHint:'Скачивает расходы за выбранный выше период и с выбранными фильтрами в файл, который сразу открывается в Excel.',
+ csvDone:'Файл CSV сохранён (записей: {n})',
+ csvEmpty:'Нет расходов для экспорта',
+ csvFail:'Не удалось создать файл CSV. Попробуйте ещё раз чуть позже',
+ homeTipBtn:'Добавить на главный экран телефона как приложение',
+ homeTipIphone:'Safari: кнопка «Поделиться» внизу → «На экран «Домой»»',
+ homeTipAndroid:'Chrome: меню ⋮ справа вверху → «Добавить на главный экран»'
+},
+ar:{
+ csvBtn:'تصدير إلى Excel (CSV)',
+ csvDate:'التاريخ',
+ csvHint:'نزّل مصروفات الفترة والتصفية المختارة أعلاه في ملف يفتح مباشرة في Excel.',
+ csvDone:'تم حفظ ملف CSV ({n} سجلًا)',
+ csvEmpty:'لا توجد مصروفات للتصدير',
+ csvFail:'تعذّر إنشاء ملف CSV. حاول مرة أخرى بعد قليل',
+ homeTipBtn:'أضف إلى الشاشة الرئيسية للهاتف كتطبيق',
+ homeTipIphone:'Safari: زر المشاركة في الأسفل → إضافة إلى الشاشة الرئيسية',
+ homeTipAndroid:'Chrome: قائمة ⋮ أعلى اليمين → إضافة إلى الشاشة الرئيسية'
+},
+hi:{
+ csvBtn:'Excel (CSV) में निर्यात करें',
+ csvDate:'तारीख',
+ csvHint:'ऊपर चुनी गई अवधि और फ़िल्टर के खर्चों को ऐसी फ़ाइल में डाउनलोड करें जो सीधे Excel में खुलती है।',
+ csvDone:'CSV फ़ाइल सहेजी गई ({n} प्रविष्टियाँ)',
+ csvEmpty:'निर्यात करने के लिए कोई खर्च नहीं',
+ csvFail:'CSV फ़ाइल नहीं बन सकी। कृपया थोड़ी देर बाद फिर कोशिश करें',
+ homeTipBtn:'फ़ोन की होम स्क्रीन पर ऐप की तरह जोड़ें',
+ homeTipIphone:'Safari: नीचे शेयर बटन → होम स्क्रीन में जोड़ें',
+ homeTipAndroid:'Chrome: ऊपर दाएँ ⋮ मेन्यू → होम स्क्रीन में जोड़ें'
+}
+};
+Object.keys(I18N_EXTRA).forEach(function(l){
+  if(!I18N[l]) return;
+  Object.keys(I18N_EXTRA[l]).forEach(function(k){ I18N[l][k] = I18N_EXTRA[l][k]; });
+});
+
 /* ── 상태 ────────────────────────────────────────────────── */
 var lang = 'ko', fs = 17;
 var records = [];
@@ -2822,6 +3057,49 @@ function renderSortChips(){
   }
 }
 
+/* ── 엑셀(CSV) 내보내기 ──────────────────────────────────── */
+function csvCell(v){
+  var s = String(v == null ? '' : v);
+  if(s.indexOf('"') >= 0 || s.indexOf(',') >= 0 || s.indexOf('\n') >= 0 || s.indexOf('\r') >= 0){
+    s = '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+function csvNum(v){
+  var n = Number(v); if(!isFinite(n)) n = 0;
+  return String(Math.round(n * 100) / 100);
+}
+function exportCsv(){
+  var rows = rangeRows();
+  if(!rows.length){ toast(t('csvEmpty')); return; }
+  var head = [t('csvDate'), t('fItemShort'), t('dPrice'), t('dCur'), t('dQty'),
+    t('dTotal') + '(' + t('won') + ')', t('dCycle'), t('dPurpose'), t('dUse'), t('dMerchant'), t('dMemo')];
+  var lines = [head.map(csvCell).join(',')];
+  rows.forEach(function(r){
+    var cyc = (r.cMode === 'regular' && r.cPeriod)
+      ? t('regFmt', { p: t('p' + r.cPeriod.charAt(0).toUpperCase() + r.cPeriod.slice(1)) })
+      : t('cycleIrr');
+    lines.push([
+      r.date || '', r.item || '', csvNum(r.price), r.cur || 'KRW', csvNum(r.qty),
+      csvNum(r.total), cyc, r.purpose || '',
+      (r.use === 'business' ? t('useBusiness') : t('usePersonal')),
+      r.merchant || '', r.memo || ''
+    ].map(csvCell).join(','));
+  });
+  var csv = '\uFEFF' + lines.join('\r\n') + '\r\n';
+  var name = t('appName').replace(/[\\\/:*?"<>|]/g, '') + '_' + todayISO() + '.csv';
+  try{
+    var blob = new Blob([csv], { type:'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+  }catch(e){ toast(t('csvFail')); return; }
+  toast(t('csvDone', { n: rows.length }));
+}
+
 /* ── 전체 렌더 ───────────────────────────────────────────── */
 function renderAll(){
   updateToday();
@@ -3261,6 +3539,15 @@ function bind(){
       renderStats();
     });
   });
+  // 엑셀(CSV) 내보내기
+  $('csvBtn').addEventListener('click', exportCsv);
+  // 스마트폰 홈 화면 추가 안내 (접이식)
+  $('hsToggle').addEventListener('click', function(){
+    var open = $('hsBody').hidden;
+    $('hsBody').hidden = !open;
+    $('hsToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+    $('homeTip').classList.toggle('open', open);
+  });
   // 목록
   entryList.addEventListener('click', function(e){
     var b = e.target.closest('[data-act]');
@@ -3302,6 +3589,9 @@ function init(){
   records = loadRecords();
   fDate.value = todayISO();
   fQty.value = '1';
+
+  // 홈 화면 추가 안내는 웹 버전에서만 보여 준다
+  if(IS_WEB) $('homeTip').hidden = false;
 
   var now = new Date();
   fStart.value = now.getFullYear() + '-' + pad2(now.getMonth() + 1) + '-01';
