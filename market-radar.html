@@ -449,6 +449,36 @@ html[dir="rtl"] .runmeta .dot{order:0}
 }
 .minipill b{font-family:var(--mono);font-weight:700;color:var(--ink);direction:ltr;unicode-bidi:isolate}
 
+/* ── 지역 데이터 · 전국 개·폐업 생존율 (2026-12-13 추가) ───── */
+.surrow{
+  margin:10px 0 0;padding:9px 11px;display:grid;gap:2px;min-width:0;
+  border:1px solid rgba(16,185,129,.3);border-radius:13px;
+  background:linear-gradient(180deg,#F0FDF9 0,#ECFDF5 100%);
+}
+.surrow .sr-t{font-size:.68rem;font-weight:800;color:var(--mint-ink);letter-spacing:.02em;line-height:1.35}
+.surrow .sr-v{font-size:.78rem;font-weight:700;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.surrow .sr-u{font-size:.68rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.surgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 0;min-width:0}
+.surcell{border:1px solid var(--line);border-radius:11px;background:#fff;padding:7px 9px;min-width:0}
+.surcell .sk{display:block;font-size:.64rem;font-weight:800;color:var(--muted);line-height:1.3}
+.surcell .sv{display:block;margin:2px 0 0;font-family:var(--mono);font-size:.96rem;font-weight:700;color:var(--ink);line-height:1.2;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.surcell .sv i{font-style:normal;font-family:var(--font);font-size:.62rem;font-weight:700;color:var(--muted);margin-left:2px}
+.surcell .sv.pos b{color:#047857}
+.surcell .sv.neg b{color:#B91C1C}
+.surcell .ss{display:block;margin:2px 0 0;font-size:.62rem;color:var(--muted);line-height:1.3}
+.surunit{margin:8px 0 0}
+.sursrc{margin:8px 0 0;display:grid;gap:4px;min-width:0}
+.srcline{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;font-size:.7rem;line-height:1.45}
+.srcline .srk{font-weight:800;color:var(--ink);white-space:nowrap}
+.srcline .srv{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.s365{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  margin:9px 0 0;padding:9px 10px;border:1px solid rgba(37,99,235,.32);border-radius:11px;
+  background:var(--blue-soft);color:#1D4ED8;font-size:.76rem;font-weight:800;line-height:1.3;
+}
+.s365:active{opacity:.72}
+.s365 svg{width:13px;height:13px;flex:0 0 auto}
+
 /* ── 경쟁력 진단 ───────────────────────────────────────── */
 .scoretop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;margin:10px 0 0}
 .scorering{position:relative;width:104px;height:104px;flex:0 0 auto}
@@ -860,6 +890,12 @@ html:lang(ar) .tile .tv,html[dir="rtl"] .tile .tv{text-align:right}
           <span class="minipill" id="pillAge">주력 <b>30대</b></span>
         </div>
 
+        <div class="surrow">
+          <span class="sr-t" data-i18n="surMiniT">지역 데이터 · 전국 개·폐업 생존율</span>
+          <span class="sr-v" id="surRowVal">개업 42 · 폐업 33 · 순증 +9 · 3년 생존율 61%</span>
+          <span class="sr-u" id="surRowUnit">기준 단위: 반경 500m</span>
+        </div>
+
         <div class="bgrp">
           <div class="bgrp-h" data-i18n="wdHead">요일</div>
           <div class="brow"><span class="bn" data-i18n="wdWeek">평일</span><span class="btrack"><i id="barWd1" style="width:72%"></i></span><span class="bv" id="valWd1">72%</span></div>
@@ -890,6 +926,34 @@ html:lang(ar) .tile .tv,html[dir="rtl"] .tile .tv{text-align:right}
             <p data-i18n="srcBody">표시된 매출은 카드 결제 기반 추정치이며 실제 매출과 다를 수 있습니다. 기준 분기는 화면에 표시된 분기입니다.</p>
             <p data-i18n="srcNext">2단계에서 상가정보(15012005)·서울 추정매출(15147229)·주민등록인구(15108072)·체류외국인(15149911)을 실시간 연동할 예정입니다.</p>
             <p data-i18n="srcOutside">서울 외 지역은 업종 표본을 축소해 추정하므로 참고용으로만 봐 주세요.</p>
+          </div></div></div>
+        </div>
+
+        <div class="subtg tg" data-sub="surv">
+          <button class="tg-head" type="button" aria-expanded="false" aria-controls="sub-surv">
+            <span class="tg-t" data-i18n="surT">지역 데이터 출처 &amp; 전국 개·폐업 생존율</span>
+            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="tg-body" id="sub-surv"><div class="tg-in"><div class="tg-pad">
+            <p data-i18n="surIntro">전국 어디서든 주소·동 이름만으로 개업·폐업·생존율을 예시 데이터로 계산합니다. 반경 안 동종 점포가 20곳 미만이면 행정동·시군구 기준으로 넓혀 보여 줍니다.</p>
+            <div class="surgrid">
+              <div class="surcell"><span class="sk" data-i18n="surOpen">개업 수</span><span class="sv"><b id="surOpenV">42</b><i data-i18n="uStore">곳</i></span><span class="ss" data-i18n="surOpenSub">최근 12개월 신규</span></div>
+              <div class="surcell"><span class="sk" data-i18n="surClose">폐업 수</span><span class="sv"><b id="surCloseV">33</b><i data-i18n="uStore">곳</i></span><span class="ss" data-i18n="surCloseSub">최근 12개월 폐업</span></div>
+              <div class="surcell"><span class="sk" data-i18n="surNet">순증</span><span class="sv pos"><b id="surNetV">+9</b><i data-i18n="uStore">곳</i></span><span class="ss" data-i18n="surNetSub">개업 − 폐업</span></div>
+              <div class="surcell"><span class="sk" data-i18n="surRate">3년 생존율</span><span class="sv"><b id="surRateV">61</b><i>%</i></span><span class="ss" data-i18n="surRateSub">인허가 3년 경과 후 영업</span></div>
+              <div class="surcell"><span class="sk" data-i18n="surMed">영업기간 중위값</span><span class="sv"><b id="surMedV">4년 2개월</b></span><span class="ss" data-i18n="surMedSub">개업부터 폐업까지</span></div>
+            </div>
+            <p class="surunit" id="surUnitLine">기준 단위: 반경 500m</p>
+            <div class="sursrc">
+              <div class="srcline"><span class="srk" data-i18n="surReg">지역 데이터</span><span class="srv" id="surSrcReg">—</span></div>
+            </div>
+            <p data-i18n="srcOC">개·폐업 · 행안부 15154916 + 식약처 15107371</p>
+            <a class="s365" id="s365Link" href="https://bigdata.sbiz.or.kr/#/hotplace/gis" target="_blank" rel="noopener">
+              <span data-i18n="s365Btn">소상공인365 행정동 분석 열기</span>
+              <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4.6 3H9v4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <p id="s365NoteP" data-i18n="s365Note">소상공인365에서 행정동 단위 매출·유동인구를 확인할 수 있습니다. 원천 수치는 재가공하지 않고 새 창으로 연결합니다.</p>
+            <p data-i18n="surNote">표시한 개·폐업·생존율은 예시/시뮬레이션 값이며, 2단계에서 실제 공공데이터 배치 집계로 바뀝니다.</p>
           </div></div></div>
         </div>
       </div></div></div>
@@ -1125,6 +1189,39 @@ ko:{
  srcBody:"표시된 매출은 카드 결제 기반 추정치이며 실제 매출과 다를 수 있습니다. 기준 분기는 화면에 표시된 분기입니다.",
  srcNext:"2단계에서 상가정보(15012005)·서울 추정매출(15147229)·주민등록인구(15108072)·체류외국인(15149911)을 실시간 연동할 예정입니다.",
  srcOutside:"서울 외 지역은 업종 표본을 축소해 추정하므로 참고용으로만 봐 주세요.",
+ surMiniT:"지역 데이터 · 전국 개·폐업 생존율",
+ surT:"지역 데이터 출처 & 전국 개·폐업 생존율",
+ surIntro:"전국 어디서든 주소·동 이름만으로 개업·폐업·생존율을 예시 데이터로 계산합니다. 반경 안 동종 점포가 20곳 미만이면 행정동·시군구 기준으로 넓혀 보여 줍니다.",
+ surOpen:"개업 수",
+ surClose:"폐업 수",
+ surNet:"순증",
+ surRate:"3년 생존율",
+ surMed:"영업기간 중위값",
+ uStore:"곳",
+ surOpenSub:"최근 12개월 신규",
+ surCloseSub:"최근 12개월 폐업",
+ surNetSub:"개업 − 폐업",
+ surRateSub:"인허가 3년 경과 후 영업",
+ surMedSub:"개업부터 폐업까지",
+ surUnit:"기준 단위",
+ unitRad:"반경 {r}",
+ unitDong:"행정동 {d}",
+ unitSgg:"시군구 {d}",
+ surReg:"지역 데이터",
+ srcSeoul:"서울 추정매출 15147229 · 분기 기준",
+ srcGgn:"경기 카드매출 15151650·15151648 · {q} 기준",
+ srcBus:"부산 일평균 카드 15164434 · 행정동 기준",
+ srcEtc:"소상공인365 행정동 연계",
+ srcOC:"개·폐업 · 행안부 15154916 + 식약처 15107371",
+ s365Btn:"소상공인365 행정동 분석 열기",
+ s365Note:"소상공인365에서 행정동 단위 매출·유동인구를 확인할 수 있습니다. 원천 수치는 재가공하지 않고 새 창으로 연결합니다.",
+ surNote:"표시한 개·폐업·생존율은 예시/시뮬레이션 값이며, 2단계에서 실제 공공데이터 배치 집계로 바뀝니다.",
+ surMedVal:"{y}년 {m}개월",
+ rgSeoul:"서울",
+ rgGgn:"경기도",
+ rgBus:"부산",
+ rgMetro:"광역시",
+ rgEtc:"그 외 전국",
  t2Head:"우리 가게 경쟁력 진단",
  t2Intro:"상권 데이터와 입력한 조건, 자가 체크 4문항을 교차해 100점 만점으로 진단합니다.",
  totalLab:"종합 점수",
@@ -1221,6 +1318,39 @@ en:{
  srcBody:"Sales figures are estimates based on card payments and may differ from actual sales. The quarter shown is the reference quarter.",
  srcNext:"Phase 2 will connect real-time public APIs: commercial district info (15012005), Seoul estimated sales (15147229), resident population (15108072) and foreign residents (15149911).",
  srcOutside:"Outside Seoul, industry samples are scaled down, so treat the figures as a rough guide.",
+ surMiniT:"Regional data · nationwide opening and closure survival",
+ surT:"Regional data sources & nationwide opening and closure survival",
+ surIntro:"For any address or district in the country, opening, closure and survival figures are calculated from sample data. When fewer than 20 same-industry shops fall inside the radius, the basis widens to the district or city level.",
+ surOpen:"Openings",
+ surClose:"Closures",
+ surNet:"Net change",
+ surRate:"3-year survival",
+ surMed:"Median time open",
+ uStore:"shops",
+ surOpenSub:"New in the last 12 months",
+ surCloseSub:"Closed in the last 12 months",
+ surNetSub:"Openings − closures",
+ surRateSub:"Still open 3 years after licence",
+ surMedSub:"Licence to closure",
+ surUnit:"Basis",
+ unitRad:"Radius {r}",
+ unitDong:"District {d}",
+ unitSgg:"City {d}",
+ surReg:"Regional data",
+ srcSeoul:"Seoul estimated sales 15147229 · quarterly",
+ srcGgn:"Gyeonggi card sales 15151650·15151648 · as of {q}",
+ srcBus:"Busan daily average card 15164434 · district",
+ srcEtc:"Small Business 365 district link",
+ srcOC:"Openings and closures · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Open Small Business 365 district analysis",
+ s365Note:"Check district-level sales and foot traffic in Small Business 365. Source figures are not reprocessed; the button opens a new window.",
+ surNote:"Opening, closure and survival figures shown are sample/simulated values; step two replaces them with real public-data batch aggregates.",
+ surMedVal:"{y} yr {m} mo",
+ rgSeoul:"Seoul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Metropolitan cities",
+ rgEtc:"Rest of country",
  t2Head:"My store competitiveness",
  t2Intro:"Trade-area data, your inputs and four self-checks are combined into a score out of 100.",
  totalLab:"Total score",
@@ -1317,6 +1447,39 @@ ja:{
  srcBody:"売上はカード決済に基づく推定値で、実際の売上と異なる場合があります。基準四半期は画面に表示された四半期です。",
  srcNext:"第2段階で商業施設情報(15012005)・ソウル推定売上(15147229)・住民登録人口(15108072)・在留外国人(15149911)をリアルタイム連携する予定です。",
  srcOutside:"ソウル以外は業種サンプルを縮小して推定するため、参考程度にご覧ください。",
+ surMiniT:"地域データ・全国の開業・廃業生存率",
+ surT:"地域データの出典と全国の開業・廃業生存率",
+ surIntro:"全国どこでも住所や町名だけで開業・廃業・生存率をサンプルデータで算出します。半径内の同業店舗が20店未満なら行政区・市郡区単位に広げて表示します。",
+ surOpen:"開業数",
+ surClose:"廃業数",
+ surNet:"純増",
+ surRate:"3年生存率",
+ surMed:"営業期間の中央値",
+ uStore:"店",
+ surOpenSub:"直近12か月の新規",
+ surCloseSub:"直近12か月の廃業",
+ surNetSub:"開業 − 廃業",
+ surRateSub:"許可から3年後も営業",
+ surMedSub:"開業から廃業まで",
+ surUnit:"基準単位",
+ unitRad:"半径 {r}",
+ unitDong:"行政区 {d}",
+ unitSgg:"市郡区 {d}",
+ surReg:"地域データ",
+ srcSeoul:"ソウル推定売上 15147229・四半期",
+ srcGgn:"京畿カード売上 15151650·15151648・{q} 基準",
+ srcBus:"釜山日平均カード 15164434・行政区",
+ srcEtc:"中小事業者365 行政区連携",
+ srcOC:"開業・廃業・行政安全部 15154916 + 食品医薬品安全処 15107371",
+ s365Btn:"中小事業者365 行政区分析を開く",
+ s365Note:"中小事業者365で行政区単位の売上・流動人口を確認できます。原本数値は再加工せず新しい窓で開きます。",
+ surNote:"表示する開業・廃業・生存率はサンプル/シミュレーション値で、第2段階で実際の公共データ集計に置き換わります。",
+ surMedVal:"{y}年{m}か月",
+ rgSeoul:"ソウル",
+ rgGgn:"京畿道",
+ rgBus:"釜山",
+ rgMetro:"広域市",
+ rgEtc:"その他の全国",
  t2Head:"当店の競争力診断",
  t2Intro:"商圏データ・入力条件・セルフチェック4問を掛け合わせ、100点満点で診断します。",
  totalLab:"総合点",
@@ -1413,6 +1576,39 @@ zh:{
  srcBody:"显示的销售额为基于银行卡支付的估算值,可能与实际销售不同。基准季度为画面所示季度。",
  srcNext:"第二阶段将实时接入商铺信息(15012005)、首尔估算销售(15147229)、居民登记人口(15108072)与居留外国人(15149911)。",
  srcOutside:"首尔以外地区按行业样本缩小估算,仅供参考。",
+ surMiniT:"地区数据·全国开业与停业生存率",
+ surT:"地区数据来源与全国开业·停业生存率",
+ surIntro:"全国任何地址或洞名都可用示例数据计算开业、停业与生存率。半径内同行业店铺少于20家时，扩大到行政洞或市郡区口径显示。",
+ surOpen:"开业数",
+ surClose:"停业数",
+ surNet:"净增",
+ surRate:"3年生存率",
+ surMed:"营业期中位数",
+ uStore:"家",
+ surOpenSub:"最近12个月新开",
+ surCloseSub:"最近12个月停业",
+ surNetSub:"开业 − 停业",
+ surRateSub:"许可3年后仍在营业",
+ surMedSub:"从开业到停业",
+ surUnit:"统计口径",
+ unitRad:"半径 {r}",
+ unitDong:"行政洞 {d}",
+ unitSgg:"市郡区 {d}",
+ surReg:"地区数据",
+ srcSeoul:"首尔推算销售额 15147229·季度",
+ srcGgn:"京畿卡销售 15151650·15151648·{q}基准",
+ srcBus:"釜山日均卡 15164434·行政洞",
+ srcEtc:"小微企业365行政洞联动",
+ srcOC:"开业·停业·行政安全部 15154916 + 食品药品安全处 15107371",
+ s365Btn:"打开小微企业365行政洞分析",
+ s365Note:"可在小微企业365查看行政洞单位的销售额与流动人口。原始数值不再加工，按钮在新窗口打开。",
+ surNote:"显示的开业、停业、生存率为示例/模拟值，第二阶段将替换为实际公共数据批量统计。",
+ surMedVal:"{y}年{m}个月",
+ rgSeoul:"首尔",
+ rgGgn:"京畿道",
+ rgBus:"釜山",
+ rgMetro:"广域市",
+ rgEtc:"其他全国",
  t2Head:"我的门店竞争力诊断",
  t2Intro:"将商圈数据、输入条件与4项自检交叉,给出满分100的诊断。",
  totalLab:"综合得分",
@@ -1509,6 +1705,39 @@ zh:{
  srcBody:"顯示的銷售額為以信用卡支付為基礎的估算值，可能與實際銷售不同。基準季度為畫面所示季度。",
  srcNext:"第二階段將即時串接商家資訊(15012005)、首爾估算銷售(15147229)、居民登記人口(15108072)與居留外國人(15149911)。",
  srcOutside:"首爾以外地區以縮小的業種樣本估算，僅供參考。",
+ surMiniT:"地區資料 · 全國開業與停業存活率",
+ surT:"地區資料來源與全國開業·停業存活率",
+ surIntro:"全國任何地址或洞名都可用範例資料計算開業、停業與存活率。半徑內同業店家少於20家時，擴大到行政洞或市郡區基準顯示。",
+ surOpen:"開業數",
+ surClose:"停業數",
+ surNet:"淨增",
+ surRate:"3年存活率",
+ surMed:"營業期間中位數",
+ uStore:"家",
+ surOpenSub:"近12個月新開",
+ surCloseSub:"近12個月停業",
+ surNetSub:"開業 − 停業",
+ surRateSub:"許可3年後仍營業",
+ surMedSub:"從開業到停業",
+ surUnit:"基準單位",
+ unitRad:"半徑 {r}",
+ unitDong:"行政洞 {d}",
+ unitSgg:"市郡區 {d}",
+ surReg:"地區資料",
+ srcSeoul:"首爾推估銷售額 15147229·季度",
+ srcGgn:"京畿刷卡銷售 15151650·15151648·{q} 基準",
+ srcBus:"釜山日均刷卡 15164434·行政洞",
+ srcEtc:"小微企業365行政洞連結",
+ srcOC:"開業·停業·行政安全部 15154916 + 食品醫藥品安全處 15107371",
+ s365Btn:"開啟小微企業365行政洞分析",
+ s365Note:"可在小微企業365查看行政洞單位的銷售額與流動人口。原始數值不再加工，按鈕會另開新視窗。",
+ surNote:"顯示的開業、停業、存活率為範例/模擬值，第二階段將換成實際公共資料批次統計。",
+ surMedVal:"{y}年{m}個月",
+ rgSeoul:"首爾",
+ rgGgn:"京畿道",
+ rgBus:"釜山",
+ rgMetro:"廣域市",
+ rgEtc:"其他全國",
  t2Head:"我的店面競爭力診斷",
  t2Intro:"將商圈資料、輸入條件與4項自檢交叉，給出滿分100的診斷。",
  totalLab:"總分",
@@ -1605,6 +1834,39 @@ zh:{
  srcBody:"Las ventas son estimaciones basadas en pagos con tarjeta y pueden diferir de las reales. El trimestre mostrado es el de referencia.",
  srcNext:"La fase 2 conectará en tiempo real las APIs de información comercial (15012005), ventas estimadas de Seúl (15147229), población residente (15108072) y residentes extranjeros (15149911).",
  srcOutside:"Fuera de Seúl la muestra por sector es reducida; úsalo solo como referencia.",
+ surMiniT:"Datos regionales · supervivencia de aperturas y cierres",
+ surT:"Fuentes de datos regionales y supervivencia de aperturas y cierres",
+ surIntro:"Para cualquier dirección o barrio del país, las aperturas, cierres y la supervivencia se calculan con datos de ejemplo. Si en el radio hay menos de 20 locales del mismo sector, la base se amplía al distrito o al municipio.",
+ surOpen:"Aperturas",
+ surClose:"Cierres",
+ surNet:"Saldo neto",
+ surRate:"Supervivencia a 3 años",
+ surMed:"Mediana de tiempo abierto",
+ uStore:"locales",
+ surOpenSub:"Nuevas en 12 meses",
+ surCloseSub:"Cerradas en 12 meses",
+ surNetSub:"Aperturas − cierres",
+ surRateSub:"Sigue abierto 3 años después",
+ surMedSub:"De la licencia al cierre",
+ surUnit:"Base",
+ unitRad:"Radio {r}",
+ unitDong:"Distrito {d}",
+ unitSgg:"Municipio {d}",
+ surReg:"Datos regionales",
+ srcSeoul:"Ventas estimadas de Seúl 15147229 · trimestral",
+ srcGgn:"Ventas con tarjeta de Gyeonggi 15151650·15151648 · a {q}",
+ srcBus:"Tarjeta diaria media de Busan 15164434 · distrito",
+ srcEtc:"Enlace a distritos de Small Business 365",
+ srcOC:"Aperturas y cierres · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Abrir análisis por distrito en Small Business 365",
+ s365Note:"Consulta ventas y afluencia por distrito en Small Business 365. Las cifras originales no se reprocesan; el botón abre otra ventana.",
+ surNote:"Las cifras de aperturas, cierres y supervivencia son datos de ejemplo/simulación; la fase dos las sustituye por agregados reales de datos públicos.",
+ surMedVal:"{y} a {m} m",
+ rgSeoul:"Seúl",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busán",
+ rgMetro:"Ciudades metropolitanas",
+ rgEtc:"Resto del país",
  t2Head:"Competitividad de mi negocio",
  t2Intro:"Combinamos datos de la zona, tus condiciones y cuatro autochequeos en una nota sobre 100.",
  totalLab:"Nota total",
@@ -1701,6 +1963,39 @@ fr:{
  srcBody:"Les ventes sont des estimations fondées sur les paiements par carte et peuvent différer du réel. Le trimestre affiché est la référence.",
  srcNext:"La phase 2 connectera en temps réel les API commerces (15012005), ventes estimées de Séoul (15147229), population résidente (15108072) et résidents étrangers (15149911).",
  srcOutside:"Hors de Séoul, l’échantillon par secteur est réduit : à consulter comme repère.",
+ surMiniT:"Données régionales · survie des ouvertures et fermetures",
+ surT:"Sources de données régionales et survie des ouvertures et fermetures",
+ surIntro:"Pour toute adresse ou tout quartier du pays, les ouvertures, fermetures et la survie sont calculées à partir de données d’exemple. Si le rayon compte moins de 20 commerces du même secteur, la base s’élargit au quartier administratif ou à la ville.",
+ surOpen:"Ouvertures",
+ surClose:"Fermetures",
+ surNet:"Solde net",
+ surRate:"Survie à 3 ans",
+ surMed:"Durée médiane d’activité",
+ uStore:"commerces",
+ surOpenSub:"Nouvelles sur 12 mois",
+ surCloseSub:"Fermées sur 12 mois",
+ surNetSub:"Ouvertures − fermetures",
+ surRateSub:"Encore ouvert 3 ans après",
+ surMedSub:"De la licence à la fermeture",
+ surUnit:"Base",
+ unitRad:"Rayon {r}",
+ unitDong:"Quartier {d}",
+ unitSgg:"Ville {d}",
+ surReg:"Données régionales",
+ srcSeoul:"Ventes estimées de Séoul 15147229 · trimestriel",
+ srcGgn:"Ventes carte du Gyeonggi 15151650·15151648 · au {q}",
+ srcBus:"Carte moyenne journalière de Busan 15164434 · quartier",
+ srcEtc:"Lien quartiers Small Business 365",
+ srcOC:"Ouvertures et fermetures · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Ouvrir l’analyse par quartier sur Small Business 365",
+ s365Note:"Consultez ventes et flux par quartier sur Small Business 365. Les chiffres sources ne sont pas retraités ; le bouton ouvre une nouvelle fenêtre.",
+ surNote:"Les chiffres d’ouvertures, fermetures et survie sont des données d’exemple/simulation ; l’étape deux les remplace par de vrais agrégats publics.",
+ surMedVal:"{y} an {m} mois",
+ rgSeoul:"Séoul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Villes métropolitaines",
+ rgEtc:"Reste du pays",
  t2Head:"Compétitivité de mon commerce",
  t2Intro:"Données du quartier, vos conditions et quatre auto-évaluations donnent une note sur 100.",
  totalLab:"Note totale",
@@ -1797,6 +2092,39 @@ de:{
  srcBody:"Umsätze sind kartenbasierte Schätzungen und können vom tatsächlichen Wert abweichen. Das angezeigte Quartal ist der Bezug.",
  srcNext:"In Stufe 2 werden Gewerbedaten (15012005), geschätzter Umsatz Seoul (15147229), Einwohnerregister (15108072) und ausländische Einwohner (15149911) live angebunden.",
  srcOutside:"Außerhalb Seouls ist die Branchenstichprobe kleiner – nur als Orientierung.",
+ surMiniT:"Regionsdaten · Überleben von Eröffnungen und Schließungen",
+ surT:"Regionsdatenquellen und landesweite Eröffnungs- und Schließungsquote",
+ surIntro:"Für jede Adresse oder jeden Stadtteil im Land werden Eröffnungen, Schließungen und Überlebensraten aus Beispieldaten berechnet. Liegen im Radius weniger als 20 Betriebe derselben Branche, wird die Basis auf Stadtteil- oder Stadtebene erweitert.",
+ surOpen:"Eröffnungen",
+ surClose:"Schließungen",
+ surNet:"Nettozuwachs",
+ surRate:"3-Jahres-Überlebensrate",
+ surMed:"Median der Betriebsdauer",
+ uStore:"Betriebe",
+ surOpenSub:"Neu in den letzten 12 Monaten",
+ surCloseSub:"Geschlossen in 12 Monaten",
+ surNetSub:"Eröffnungen − Schließungen",
+ surRateSub:"3 Jahre nach Zulassung noch offen",
+ surMedSub:"Von Zulassung bis Schließung",
+ surUnit:"Basis",
+ unitRad:"Radius {r}",
+ unitDong:"Stadtteil {d}",
+ unitSgg:"Stadt {d}",
+ surReg:"Regionsdaten",
+ srcSeoul:"Geschätzte Umsätze Seoul 15147229 · vierteljährlich",
+ srcGgn:"Kartenumsätze Gyeonggi 15151650·15151648 · Stand {q}",
+ srcBus:"Täglicher Kartenumsatz Busan 15164434 · Stadtteil",
+ srcEtc:"Stadtteil-Link Small Business 365",
+ srcOC:"Eröffnungen und Schließungen · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Stadtteilanalyse in Small Business 365 öffnen",
+ s365Note:"Umsatz und Laufkundschaft je Stadtteil in Small Business 365 prüfen. Rohwerte werden nicht neu aufbereitet; die Schaltfläche öffnet ein neues Fenster.",
+ surNote:"Eröffnungen, Schließungen und Überlebensraten sind Beispiel-/Simulationswerte; Schritt zwei ersetzt sie durch echte amtliche Aggregatdaten.",
+ surMedVal:"{y} J. {m} Mon.",
+ rgSeoul:"Seoul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Großstädte",
+ rgEtc:"Übriges Land",
  t2Head:"Wettbewerbsfähigkeit meines Ladens",
  t2Intro:"Gebietsdaten, Ihre Angaben und vier Selbstchecks ergeben eine Note von 100.",
  totalLab:"Gesamtnote",
@@ -1893,6 +2221,39 @@ vi:{
  srcBody:"Doanh thu là ước tính dựa trên thanh toán thẻ, có thể khác thực tế. Quý hiển thị là quý tham chiếu.",
  srcNext:"Giai đoạn 2 sẽ kết nối thời gian thực dữ liệu cửa hàng (15012005), doanh thu ước tính Seoul (15147229), dân số đăng ký (15108072) và người nước ngoài (15149911).",
  srcOutside:"Ngoài Seoul, mẫu ngành được thu nhỏ nên chỉ nên tham khảo.",
+ surMiniT:"Dữ liệu vùng · tỷ lệ sống sót mở và đóng cửa toàn quốc",
+ surT:"Nguồn dữ liệu vùng và tỷ lệ sống sót mở·đóng cửa toàn quốc",
+ surIntro:"Với mọi địa chỉ hoặc tên phường trên toàn quốc, số mở, số đóng và tỷ lệ sống sót được tính từ dữ liệu mẫu. Nếu trong bán kính có dưới 20 cửa hàng cùng ngành, cơ sở sẽ mở rộng sang cấp phường hoặc quận.",
+ surOpen:"Số mở",
+ surClose:"Số đóng",
+ surNet:"Tăng ròng",
+ surRate:"Sống sót 3 năm",
+ surMed:"Trung vị thời gian hoạt động",
+ uStore:"cửa hàng",
+ surOpenSub:"Mới trong 12 tháng",
+ surCloseSub:"Đóng trong 12 tháng",
+ surNetSub:"Mở − đóng",
+ surRateSub:"Vẫn mở sau 3 năm",
+ surMedSub:"Từ giấy phép đến đóng cửa",
+ surUnit:"Cơ sở",
+ unitRad:"Bán kính {r}",
+ unitDong:"Phường {d}",
+ unitSgg:"Quận {d}",
+ surReg:"Dữ liệu vùng",
+ srcSeoul:"Doanh thu ước tính Seoul 15147229 · quý",
+ srcGgn:"Doanh thu thẻ Gyeonggi 15151650·15151648 · tính đến {q}",
+ srcBus:"Thẻ bình quân ngày Busan 15164434 · phường",
+ srcEtc:"Liên kết phường Small Business 365",
+ srcOC:"Mở và đóng cửa · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Mở phân tích phường trên Small Business 365",
+ s365Note:"Xem doanh thu và lưu lượng theo phường trên Small Business 365. Số liệu gốc không được xử lý lại; nút mở cửa sổ mới.",
+ surNote:"Số mở, đóng và tỷ lệ sống sót là dữ liệu mẫu/mô phỏng; giai đoạn hai sẽ thay bằng tổng hợp dữ liệu công thực tế.",
+ surMedVal:"{y} năm {m} tháng",
+ rgSeoul:"Seoul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Thành phố trực thuộc",
+ rgEtc:"Phần còn lại",
  t2Head:"Năng lực cạnh tranh cửa hàng",
  t2Intro:"Kết hợp dữ liệu khu vực, điều kiện của bạn và 4 mục tự kiểm tra thành điểm trên 100.",
  totalLab:"Điểm tổng",
@@ -1989,6 +2350,39 @@ th:{
  srcBody:"ยอดขายเป็นการประเมินจากการชำระด้วยบัตร อาจต่างจากยอดจริง ไตรมาสที่แสดงคือไตรมาสอ้างอิง",
  srcNext:"ระยะที่ 2 จะเชื่อมข้อมูลร้านค้า (15012005) ยอดขายประเมินโซล (15147229) ทะเบียนราษฎร (15108072) และชาวต่างชาติ (15149911) แบบเรียลไทม์",
  srcOutside:"นอกโซลตัวอย่างอุตสาหกรรมถูกย่อลง ใช้เป็นแนวทางเท่านั้น",
+ surMiniT:"ข้อมูลพื้นที่ · อัตราการเปิดและปิดกิจการทั่วประเทศ",
+ surT:"แหล่งข้อมูลพื้นที่และอัตราการเปิด·ปิดกิจการทั่วประเทศ",
+ surIntro:"กรอกที่อยู่หรือชื่อแขวงที่ใดก็ได้ทั่วประเทศ ระบบคำนวณจำนวนเปิด ปิด และอัตราการอยู่รอดจากข้อมูลตัวอย่าง หากในรัศมีมีร้านประเภทเดียวกันน้อยกว่า 20 ร้าน จะขยายเกณฑ์เป็นระดับแขวงหรือเขต",
+ surOpen:"จำนวนเปิด",
+ surClose:"จำนวนปิด",
+ surNet:"เพิ่มสุทธิ",
+ surRate:"อยู่รอด 3 ปี",
+ surMed:"ค่ามัธยฐานระยะเปิดกิจการ",
+ uStore:"ร้าน",
+ surOpenSub:"เปิดใหม่ 12 เดือนล่าสุด",
+ surCloseSub:"ปิดใน 12 เดือนล่าสุด",
+ surNetSub:"เปิด − ปิด",
+ surRateSub:"ยังเปิดหลังผ่าน 3 ปี",
+ surMedSub:"จากใบอนุญาตถึงปิดกิจการ",
+ surUnit:"เกณฑ์",
+ unitRad:"รัศมี {r}",
+ unitDong:"แขวง {d}",
+ unitSgg:"เขต {d}",
+ surReg:"ข้อมูลพื้นที่",
+ srcSeoul:"ยอดขายประมาณการโซล 15147229 · รายไตรมาส",
+ srcGgn:"ยอดบัตรคยองกี 15151650·15151648 · ณ {q}",
+ srcBus:"บัตรเฉลี่ยรายวันปูซาน 15164434 · แขวง",
+ srcEtc:"ลิงก์แขวง Small Business 365",
+ srcOC:"เปิดและปิดกิจการ · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"เปิดการวิเคราะห์แขวงใน Small Business 365",
+ s365Note:"ดูยอดขายและจำนวนคนเดินในระดับแขวงได้ที่ Small Business 365 ตัวเลขต้นทางไม่ถูกนำมาปรับใหม่ ปุ่มจะเปิดหน้าต่างใหม่",
+ surNote:"ตัวเลขเปิด ปิด และอัตราการอยู่รอดเป็นข้อมูลตัวอย่าง/จำลอง ระยะที่สองจะเปลี่ยนเป็นข้อมูลสาธารณะจริง",
+ surMedVal:"{y} ปี {m} เดือน",
+ rgSeoul:"โซล",
+ rgGgn:"คยองกี",
+ rgBus:"ปูซาน",
+ rgMetro:"มหานคร",
+ rgEtc:"พื้นที่อื่น",
  t2Head:"ศักยภาพการแข่งขันของร้าน",
  t2Intro:"รวมข้อมูลย่าน เงื่อนไขที่คุณใส่ และแบบตรวจ 4 ข้อ เป็นคะแนนเต็ม 100",
  totalLab:"คะแนนรวม",
@@ -2085,6 +2479,39 @@ th:{
  srcBody:"Omzet adalah perkiraan berbasis pembayaran kartu dan bisa berbeda dari kenyataan. Kuartal yang tampil adalah acuan.",
  srcNext:"Tahap 2 akan menghubungkan real-time data usaha (15012005), perkiraan omzet Seoul (15147229), penduduk (15108072), dan warga asing (15149911).",
  srcOutside:"Di luar Seoul sampel industri diperkecil, jadi hanya sebagai acuan.",
+ surMiniT:"Data wilayah · tingkat bertahan buka dan tutup nasional",
+ surT:"Sumber data wilayah dan tingkat bertahan buka·tutup nasional",
+ surIntro:"Untuk alamat atau nama dong mana pun di seluruh negeri, jumlah buka, tutup, dan tingkat bertahan dihitung dari data contoh. Jika di radius ada kurang dari 20 toko sejenis, dasar diperluas ke tingkat dong atau kota.",
+ surOpen:"Jumlah buka",
+ surClose:"Jumlah tutup",
+ surNet:"Pertumbuhan bersih",
+ surRate:"Bertahan 3 tahun",
+ surMed:"Median lama usaha",
+ uStore:"toko",
+ surOpenSub:"Baru 12 bulan terakhir",
+ surCloseSub:"Tutup 12 bulan terakhir",
+ surNetSub:"Buka − tutup",
+ surRateSub:"Masih buka 3 tahun kemudian",
+ surMedSub:"Dari izin sampai tutup",
+ surUnit:"Dasar",
+ unitRad:"Radius {r}",
+ unitDong:"Dong {d}",
+ unitSgg:"Kota {d}",
+ surReg:"Data wilayah",
+ srcSeoul:"Estimasi penjualan Seoul 15147229 · kuartalan",
+ srcGgn:"Penjualan kartu Gyeonggi 15151650·15151648 · per {q}",
+ srcBus:"Kartu harian rata-rata Busan 15164434 · dong",
+ srcEtc:"Tautan dong Small Business 365",
+ srcOC:"Buka dan tutup · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Buka analisis dong di Small Business 365",
+ s365Note:"Lihat penjualan dan lalu lintas per dong di Small Business 365. Angka sumber tidak diolah ulang; tombol membuka jendela baru.",
+ surNote:"Angka buka, tutup, dan tingkat bertahan adalah data contoh/simulasi; tahap dua menggantinya dengan agregat data publik nyata.",
+ surMedVal:"{y} thn {m} bln",
+ rgSeoul:"Seoul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Kota metropolitan",
+ rgEtc:"Wilayah lain",
  t2Head:"Daya saing toko saya",
  t2Intro:"Data kawasan, kondisi Anda, dan empat cek mandiri digabung menjadi skor 100.",
  totalLab:"Skor total",
@@ -2181,6 +2608,39 @@ pt:{
  srcBody:"O faturamento é estimativa baseada em cartões e pode diferir do real. O trimestre exibido é a referência.",
  srcNext:"A fase 2 vai conectar em tempo real comércio (15012005), vendas estimadas de Seul (15147229), população (15108072) e estrangeiros (15149911).",
  srcOutside:"Fora de Seul a amostra por ramo é reduzida; use apenas como referência.",
+ surMiniT:"Dados regionais · sobrevivência de abertura e fechamento",
+ surT:"Fontes de dados regionais e sobrevivência de abertura e fechamento",
+ surIntro:"Para qualquer endereço ou bairro do país, aberturas, fechamentos e sobrevivência são calculados com dados de exemplo. Se houver menos de 20 lojas do mesmo setor no raio, a base passa para o bairro administrativo ou o município.",
+ surOpen:"Aberturas",
+ surClose:"Fechamentos",
+ surNet:"Saldo líquido",
+ surRate:"Sobrevivência em 3 anos",
+ surMed:"Mediana de tempo aberto",
+ uStore:"lojas",
+ surOpenSub:"Novas em 12 meses",
+ surCloseSub:"Fechadas em 12 meses",
+ surNetSub:"Aberturas − fechamentos",
+ surRateSub:"Aberta 3 anos depois",
+ surMedSub:"Da licença ao fechamento",
+ surUnit:"Base",
+ unitRad:"Raio {r}",
+ unitDong:"Bairro {d}",
+ unitSgg:"Município {d}",
+ surReg:"Dados regionais",
+ srcSeoul:"Vendas estimadas de Seul 15147229 · trimestral",
+ srcGgn:"Vendas no cartão de Gyeonggi 15151650·15151648 · em {q}",
+ srcBus:"Cartão médio diário de Busan 15164434 · bairro",
+ srcEtc:"Link de bairro Small Business 365",
+ srcOC:"Aberturas e fechamentos · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Abrir análise por bairro no Small Business 365",
+ s365Note:"Veja vendas e fluxo por bairro no Small Business 365. Os números originais não são reprocessados; o botão abre outra janela.",
+ surNote:"Os números de abertura, fechamento e sobrevivência são dados de exemplo/simulação; a fase dois os substitui por agregados reais de dados públicos.",
+ surMedVal:"{y} ano {m} mês",
+ rgSeoul:"Seul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Cidades metropolitanas",
+ rgEtc:"Resto do país",
  t2Head:"Competitividade da minha loja",
  t2Intro:"Dados da área, suas condições e quatro autoverificações resultam em nota de 100.",
  totalLab:"Nota total",
@@ -2277,6 +2737,39 @@ it:{
  srcBody:"Il fatturato è una stima basata sui pagamenti con carta e può differire dal reale. Il trimestre mostrato è il riferimento.",
  srcNext:"La fase 2 collegherà in tempo reale attività (15012005), vendite stimate di Seul (15147229), popolazione (15108072) e stranieri residenti (15149911).",
  srcOutside:"Fuori da Seul il campione per settore è ridotto: usalo solo come riferimento.",
+ surMiniT:"Dati regionali · sopravvivenza di aperture e chiusure",
+ surT:"Fonti dei dati regionali e sopravvivenza di aperture e chiusure",
+ surIntro:"Per qualsiasi indirizzo o quartiere del Paese, aperture, chiusure e sopravvivenza sono calcolate con dati di esempio. Se nel raggio ci sono meno di 20 negozi dello stesso settore, la base si allarga al quartiere amministrativo o al comune.",
+ surOpen:"Aperture",
+ surClose:"Chiusure",
+ surNet:"Saldo netto",
+ surRate:"Sopravvivenza a 3 anni",
+ surMed:"Mediana di attività",
+ uStore:"negozi",
+ surOpenSub:"Nuove negli ultimi 12 mesi",
+ surCloseSub:"Chiuse negli ultimi 12 mesi",
+ surNetSub:"Aperture − chiusure",
+ surRateSub:"Ancora aperta dopo 3 anni",
+ surMedSub:"Dalla licenza alla chiusura",
+ surUnit:"Base",
+ unitRad:"Raggio {r}",
+ unitDong:"Quartiere {d}",
+ unitSgg:"Comune {d}",
+ surReg:"Dati regionali",
+ srcSeoul:"Vendite stimate di Seul 15147229 · trimestrale",
+ srcGgn:"Vendite con carta Gyeonggi 15151650·15151648 · al {q}",
+ srcBus:"Carta media giornaliera Busan 15164434 · quartiere",
+ srcEtc:"Link quartieri Small Business 365",
+ srcOC:"Aperture e chiusure · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Apri l’analisi per quartiere su Small Business 365",
+ s365Note:"Vedi vendite e flussi per quartiere su Small Business 365. I numeri originali non vengono rielaborati; il pulsante apre una nuova finestra.",
+ surNote:"I numeri di aperture, chiusure e sopravvivenza sono dati di esempio/simulazione; la fase due li sostituisce con aggregati reali di dati pubblici.",
+ surMedVal:"{y} anni {m} mesi",
+ rgSeoul:"Seul",
+ rgGgn:"Gyeonggi",
+ rgBus:"Busan",
+ rgMetro:"Città metropolitane",
+ rgEtc:"Resto del Paese",
  t2Head:"Competitività del mio negozio",
  t2Intro:"Dati dell’area, tue condizioni e quattro autoverifiche danno un punteggio su 100.",
  totalLab:"Punteggio totale",
@@ -2373,6 +2866,39 @@ ru:{
  srcBody:"Выручка — оценка по карточным платежам и может отличаться от фактической. Показанный квартал — базовый.",
  srcNext:"На 2-м этапе подключим данные о магазинах (15012005), оценку выручки Сеула (15147229), население (15108072) и иностранцев (15149911) в реальном времени.",
  srcOutside:"Вне Сеула выборка по сферам уменьшена — только для ориентира.",
+ surMiniT:"Данные регионов · выживаемость открытий и закрытий",
+ surT:"Источники региональных данных и выживаемость открытий·закрытий по стране",
+ surIntro:"Для любого адреса или района страны число открытий, закрытий и выживаемость считаются по примерным данным. Если в радиусе меньше 20 заведений той же отрасли, база расширяется до административного района или города.",
+ surOpen:"Открытия",
+ surClose:"Закрытия",
+ surNet:"Чистый прирост",
+ surRate:"Выживаемость 3 года",
+ surMed:"Медиана срока работы",
+ uStore:"мест",
+ surOpenSub:"Новые за 12 месяцев",
+ surCloseSub:"Закрыты за 12 месяцев",
+ surNetSub:"Открытия − закрытия",
+ surRateSub:"Работает через 3 года",
+ surMedSub:"От лицензии до закрытия",
+ surUnit:"База",
+ unitRad:"Радиус {r}",
+ unitDong:"Район {d}",
+ unitSgg:"Город {d}",
+ surReg:"Данные региона",
+ srcSeoul:"Оценка продаж Сеула 15147229 · квартал",
+ srcGgn:"Карточные продажи Кёнги 15151650·15151648 · на {q}",
+ srcBus:"Средний дневной чек Пусана 15164434 · район",
+ srcEtc:"Районная ссылка Small Business 365",
+ srcOC:"Открытия и закрытия · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Открыть районный анализ в Small Business 365",
+ s365Note:"Продажи и поток людей по районам смотрите в Small Business 365. Исходные цифры не перерабатываются; кнопка открывает новое окно.",
+ surNote:"Показанные открытия, закрытия и выживаемость — примерные/смоделированные данные; на втором этапе их заменят реальные сводки открытых данных.",
+ surMedVal:"{y} г. {m} мес.",
+ rgSeoul:"Сеул",
+ rgGgn:"Кёнгидо",
+ rgBus:"Пусан",
+ rgMetro:"Города-метрополии",
+ rgEtc:"Остальная страна",
  t2Head:"Конкурентоспособность магазина",
  t2Intro:"Данные района, ваши условия и четыре самопроверки дают балл из 100.",
  totalLab:"Общий балл",
@@ -2469,6 +2995,39 @@ ar:{
  srcBody:"الإيراد تقديري مبني على الدفع بالبطاقة وقد يختلف عن الفعلي. الربع المعروض هو ربع المرجع.",
  srcNext:"في المرحلة الثانية سيتم الربط الحيّ ببيانات المتاجر (15012005) وإيراد سيول التقديري (15147229) والسكان المقيمين (15108072) والأجانب (15149911).",
  srcOutside:"خارج سيول تُصغَّر عينة النشاط، فاستخدمها للاستئناس فقط.",
+ surMiniT:"بيانات المناطق · نسبة بقاء الافتتاحات والإغلاقات",
+ surT:"مصادر بيانات المناطق ونسبة بقاء الافتتاحات والإغلاقات على مستوى البلاد",
+ surIntro:"لأي عنوان أو حي في البلاد تُحسب أعداد الافتتاح والإغلاق ونسبة البقاء من بيانات تجريبية. وإذا كان داخل النطاق أقل من 20 متجرًا من النشاط نفسه، يتوسع الأساس إلى مستوى الحي الإداري أو المدينة.",
+ surOpen:"عدد الافتتاحات",
+ surClose:"عدد الإغلاقات",
+ surNet:"صافي التغير",
+ surRate:"بقاء 3 سنوات",
+ surMed:"وسيط مدة العمل",
+ uStore:"متجرًا",
+ surOpenSub:"جديد خلال 12 شهرًا",
+ surCloseSub:"إغلاق خلال 12 شهرًا",
+ surNetSub:"افتتاح − إغلاق",
+ surRateSub:"ما زال يعمل بعد 3 سنوات",
+ surMedSub:"من الترخيص إلى الإغلاق",
+ surUnit:"الأساس",
+ unitRad:"نطاق {r}",
+ unitDong:"حي {d}",
+ unitSgg:"مدينة {d}",
+ surReg:"بيانات المنطقة",
+ srcSeoul:"مبيعات سيول التقديرية 15147229 · ربع سنوي",
+ srcGgn:"مبيعات بطاقات غيونغي 15151650·15151648 · حتى {q}",
+ srcBus:"متوسط البطاقة اليومي بوسان 15164434 · حي",
+ srcEtc:"رابط الحي Small Business 365",
+ srcOC:"الافتتاح والإغلاق · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"فتح تحليل الحي في Small Business 365",
+ s365Note:"اطّلع على المبيعات وحركة الناس على مستوى الحي في Small Business 365. لا تُعاد معالجة الأرقام الأصلية؛ الزر يفتح نافذة جديدة.",
+ surNote:"أرقام الافتتاح والإغلاق والبقاء بيانات تجريبية/محاكاة، وستُستبدل في المرحلة الثانية بتجميعات حقيقية من البيانات العامة.",
+ surMedVal:"{y} سنة {m} شهر",
+ rgSeoul:"سيول",
+ rgGgn:"غيونغي",
+ rgBus:"بوسان",
+ rgMetro:"مدن كبرى",
+ rgEtc:"بقية البلاد",
  t2Head:"تنافسية متجري",
  t2Intro:"بيانات الحي وشروطك وأربعة فحوص ذاتية تُجمع في درجة من 100.",
  totalLab:"الدرجة الكلية",
@@ -2565,6 +3124,39 @@ hi:{
  srcBody:"बिक्री कार्ड भुगतान आधारित अनुमान है और वास्तविक से भिन्न हो सकती है। दिखाया तिमाही संदर्भ है।",
  srcNext:"चरण 2 में दुकान सूचना (15012005), सियोल अनुमानित बिक्री (15147229), निवासी जनसंख्या (15108072) और विदेशी निवासी (15149911) रीयल-टाइम जुड़ेंगे।",
  srcOutside:"सियोल के बाहर व्यवसाय नमूना छोटा है, केवल संदर्भ के लिए देखें।",
+ surMiniT:"क्षेत्रीय डेटा · देशभर में खुलने-बंद होने की बचाव दर",
+ surT:"क्षेत्रीय डेटा स्रोत और देशभर की खुलने·बंद होने की बचाव दर",
+ surIntro:"देश में किसी भी पते या डोंग नाम से खुलने, बंद होने और बचाव दर की गणना नमूना डेटा से होती है। यदि दायरे में एक ही कारोबार के 20 से कम दुकानें हों तो आधार प्रशासनिक डोंग या शहर स्तर तक बढ़ाया जाता है।",
+ surOpen:"खुले",
+ surClose:"बंद",
+ surNet:"शुद्ध वृद्धि",
+ surRate:"3 वर्ष बचाव दर",
+ surMed:"कारोबार अवधि की माध्यिका",
+ uStore:"दुकानें",
+ surOpenSub:"पिछले 12 महीनों में नई",
+ surCloseSub:"पिछले 12 महीनों में बंद",
+ surNetSub:"खुले − बंद",
+ surRateSub:"3 वर्ष बाद भी चालू",
+ surMedSub:"लाइसेंस से बंद होने तक",
+ surUnit:"आधार",
+ unitRad:"दायरा {r}",
+ unitDong:"डोंग {d}",
+ unitSgg:"शहर {d}",
+ surReg:"क्षेत्रीय डेटा",
+ srcSeoul:"सियोल अनुमानित बिक्री 15147229 · तिमाही",
+ srcGgn:"ग्योंगगी कार्ड बिक्री 15151650·15151648 · {q} तक",
+ srcBus:"बुसान दैनिक औसत कार्ड 15164434 · डोंग",
+ srcEtc:"डोंग लिंक Small Business 365",
+ srcOC:"खुलना और बंद होना · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Small Business 365 में डोंग विश्लेषण खोलें",
+ s365Note:"Small Business 365 में डोंग स्तर की बिक्री और भीड़ देखें। मूल आंकड़े दोबारा संसाधित नहीं होते; बटन नई विंडो खोलता है।",
+ surNote:"दिखाई गई खुलने, बंद होने और बचाव दर नमूना/सिमुलेशन डेटा हैं; दूसरे चरण में इन्हें वास्तविक सार्वजनिक डेटा संग्रह से बदला जाएगा।",
+ surMedVal:"{y} वर्ष {m} माह",
+ rgSeoul:"सियोल",
+ rgGgn:"ग्योंगगी",
+ rgBus:"बुसान",
+ rgMetro:"महानगर",
+ rgEtc:"बाकी देश",
  t2Head:"मेरी दुकान की प्रतिस्पर्धात्मकता",
  t2Intro:"क्षेत्र डेटा, आपकी शर्तें और चार स्व-जाँच मिलकर 100 में स्कोर देते हैं।",
  totalLab:"कुल स्कोर",
@@ -2661,6 +3253,39 @@ mn:{
  srcBody:"Борлуулалт нь картын төлбөрт суурилсан тооцоо тул бодит борлуулалтаас зөрж болно. Харуулсан улирал нь жишиг улирал.",
  srcNext:"2-р шатанд дэлгүүрийн мэдээлэл (15012005), Сөүлийн тооцоолсон борлуулалт (15147229), оршин суугчийн тоо (15108072), гадаад иргэн (15149911)-ийг бодит цагаар холбоно.",
  srcOutside:"Сөүлийн гадна салбарын түүвэр багассан тул зөвхөн лавлагаа болгон үзнэ үү.",
+ surMiniT:"Бүс нутгийн өгөгдөл · нээлт, хаалтын оршин тогтнох хувь",
+ surT:"Бүс нутгийн өгөгдлийн эх сурвалж ба улсын хэмжээний нээлт·хаалтын оршин тогтнох хувь",
+ surIntro:"Улсын аль ч хаяг, дүүргийн нэрээр нээлт, хаалт, оршин тогтнох хувийг жишээ өгөгдлөөр тооцно. Радиус дотор ижил төрлийн 20-оос цөөн дэлгүүр байвал суурийг засаг захиргааны дүүрэг, хотын түвшинд өргөтгөнө.",
+ surOpen:"Нээлт",
+ surClose:"Хаалт",
+ surNet:"Цэвэр өсөлт",
+ surRate:"3 жилийн оршин тогтнох хувь",
+ surMed:"Үйл ажиллагааны дундаж хугацаа",
+ uStore:"газар",
+ surOpenSub:"Сүүлийн 12 сарын шинэ",
+ surCloseSub:"Сүүлийн 12 сарын хаалт",
+ surNetSub:"Нээлт − хаалт",
+ surRateSub:"3 жилийн дараа ч ажиллаж байгаа",
+ surMedSub:"Зөвшөөрлөөс хаалт хүртэл",
+ surUnit:"Суурь",
+ unitRad:"Радиус {r}",
+ unitDong:"Дүүрэг {d}",
+ unitSgg:"Хот {d}",
+ surReg:"Бүс нутгийн өгөгдөл",
+ srcSeoul:"Сөүлийн тооцоолсон борлуулалт 15147229 · улирал",
+ srcGgn:"Кёнгийн картын борлуулалт 15151650·15151648 · {q} байдлаар",
+ srcBus:"Бусаны өдрийн дундаж карт 15164434 · дүүрэг",
+ srcEtc:"Small Business 365 дүүргийн холбоос",
+ srcOC:"Нээлт ба хаалт · MOIS 15154916 + MFDS 15107371",
+ s365Btn:"Small Business 365 дэх дүүргийн шинжилгээг нээх",
+ s365Note:"Small Business 365-д дүүргийн түвшний борлуулалт, хөл хөдөлгөөнийг харна уу. Эх тоог дахин боловсруулахгүй; товч шинэ цонх нээнэ.",
+ surNote:"Харагдах нээлт, хаалт, оршин тогтнох хувь нь жишээ/симуляц өгөгдөл бөгөөд хоёрдугаар шатанд бодит нээлттэй өгөгдлийн нэгтгэлээр солигдоно.",
+ surMedVal:"{y} жил {m} сар",
+ rgSeoul:"Сөүл",
+ rgGgn:"Кёнги",
+ rgBus:"Бусан",
+ rgMetro:"Том хотууд",
+ rgEtc:"Бусад бүс",
  t2Head:"Миний дэлгүүрийн өрсөлдөх чадвар",
  t2Intro:"Бүсийн өгөгдөл, таны нөхцөл, дөрвөн өөрөө шалгалтыг нэгтгэж 100 оноотой үнэлнэ.",
  totalLab:"Нийт оноо",
@@ -2730,6 +3355,7 @@ mn:{
 var $ = function(id){ return document.getElementById(id); };
 var LS_UI = 'mr.ui.', LS_IN = 'mr.in.', LS_CHK = 'mr.chk.', LS_CMP = 'mr.cmp.';
 var QUARTER = '2026 Q3';
+var QGGN = '2026-06';
 var LANGS = ['ko','en','ja','zh','zh-TW','es','fr','de','vi','th','id','pt','it','ru','ar','hi','mn'];
 var lang = 'ko', fs = 17;
 
@@ -2795,31 +3421,47 @@ var IND_KEY = { food:'indFood', cafe:'indCafe', snack:'indSnack', bakery:'indBak
 var TYPE_COEF = { office:1.14, university:0.96, residential:0.9, market:1.0, mixed:1.04 };
 var AGE_KEYS = ['age20','age30','age40','age50','age60'];
 
-/* 매장·후보 지역 기준값 (반경 1km 기준 근사치) */
+/* 매장·후보 지역 기준값 (반경 1km 기준 근사치)
+   rg: seoul 서울 · ggn 경기도 · bus 부산 · metro 광역시(인천·대전·대구·광주·울산) · etc 그 외 전국 */
 var ANCHORS = [
-  {n:'구로디지털단지', a:['구로디지털','구디단','디지털단지'], lat:37.4852, lng:126.9015, pop:18000, stores:1600, fr:900,  ty:'office'},
-  {n:'온수동',        a:['온수','온수역'],                     lat:37.4922, lng:126.8235, pop:24000, stores:1150, fr:1200, ty:'residential'},
-  {n:'신도림',        a:['신도림'],                            lat:37.5085, lng:126.8913, pop:21000, stores:1500, fr:800,  ty:'mixed'},
-  {n:'부천 송내',     a:['송내','부천'],                        lat:37.4876, lng:126.7526, pop:26000, stores:1200, fr:1500, ty:'residential'},
-  {n:'부평',          a:['부평'],                              lat:37.4894, lng:126.7247, pop:32000, stores:2100, fr:2200, ty:'market'},
-  {n:'강남역',        a:['강남','역삼'],                        lat:37.4979, lng:127.0276, pop:15000, stores:3200, fr:1400, ty:'office'},
-  {n:'홍대입구',      a:['홍대','서교','합정'],                 lat:37.5572, lng:126.9245, pop:12000, stores:2800, fr:2600, ty:'university'},
-  {n:'성수동',        a:['성수'],                              lat:37.5446, lng:127.0559, pop:14000, stores:1700, fr:1100, ty:'mixed'},
-  {n:'잠실',          a:['잠실','송파'],                        lat:37.5133, lng:127.1000, pop:22000, stores:1900, fr:900,  ty:'mixed'},
-  {n:'신촌',          a:['신촌','이대'],                        lat:37.5551, lng:126.9368, pop:13000, stores:2300, fr:1900, ty:'university'},
-  {n:'영등포',        a:['영등포','당산'],                      lat:37.5157, lng:126.9075, pop:19000, stores:2000, fr:1000, ty:'office'},
-  {n:'노원역',        a:['노원','상계'],                        lat:37.6553, lng:127.0613, pop:27000, stores:1500, fr:700,  ty:'residential'},
-  {n:'판교',          a:['판교','분당'],                        lat:37.3948, lng:127.1112, pop:16000, stores:1400, fr:800,  ty:'office'},
-  {n:'일산',          a:['일산','정발산'],                      lat:37.6584, lng:126.7700, pop:25000, stores:1500, fr:1000, ty:'residential'},
-  {n:'안양 범계',     a:['범계','안양'],                        lat:37.3896, lng:126.9507, pop:23000, stores:1700, fr:900,  ty:'office'},
-  {n:'안산',          a:['안산','중앙역'],                      lat:37.3160, lng:126.8380, pop:24000, stores:1400, fr:2400, ty:'market'},
-  {n:'수원 인계',     a:['인계','수원'],                        lat:37.2636, lng:127.0311, pop:25000, stores:1800, fr:1200, ty:'office'},
-  {n:'인천 구월',     a:['구월','인천'],                        lat:37.4498, lng:126.7012, pop:28000, stores:2000, fr:1300, ty:'office'},
-  {n:'대전 둔산',     a:['둔산','대전'],                        lat:36.3510, lng:127.3845, pop:24000, stores:1900, fr:900,  ty:'office'},
-  {n:'부산 서면',     a:['서면','부산'],                        lat:35.1577, lng:129.0595, pop:20000, stores:2600, fr:1600, ty:'mixed'},
-  {n:'대구 동성로',   a:['동성로','대구'],                      lat:35.8694, lng:128.5954, pop:14000, stores:2400, fr:1200, ty:'market'},
-  {n:'광주 충장로',   a:['충장로','광주'],                      lat:35.1486, lng:126.9137, pop:13000, stores:2000, fr:1300, ty:'market'},
-  {n:'창원 상남',     a:['상남','창원'],                        lat:35.2225, lng:128.6811, pop:21000, stores:1500, fr:800,  ty:'office'}
+  {n:'구로디지털단지', rg:'seoul', a:['구로디지털','구디단','디지털단지'], lat:37.4852, lng:126.9015, pop:18000, stores:1600, fr:900,  ty:'office'},
+  {n:'온수동',        rg:'seoul', a:['온수','온수역'],                     lat:37.4922, lng:126.8235, pop:24000, stores:1150, fr:1200, ty:'residential'},
+  {n:'신도림',        rg:'seoul', a:['신도림'],                            lat:37.5085, lng:126.8913, pop:21000, stores:1500, fr:800,  ty:'mixed'},
+  {n:'부천 송내',     rg:'ggn',   a:['송내','부천'],                        lat:37.4876, lng:126.7526, pop:26000, stores:1200, fr:1500, ty:'residential'},
+  {n:'부평',          rg:'metro', a:['부평'],                              lat:37.4894, lng:126.7247, pop:32000, stores:2100, fr:2200, ty:'market'},
+  {n:'강남역',        rg:'seoul', a:['강남','역삼'],                        lat:37.4979, lng:127.0276, pop:15000, stores:3200, fr:1400, ty:'office'},
+  {n:'홍대입구',      rg:'seoul', a:['홍대','서교','합정'],                 lat:37.5572, lng:126.9245, pop:12000, stores:2800, fr:2600, ty:'university'},
+  {n:'성수동',        rg:'seoul', a:['성수'],                              lat:37.5446, lng:127.0559, pop:14000, stores:1700, fr:1100, ty:'mixed'},
+  {n:'잠실',          rg:'seoul', a:['잠실','송파'],                        lat:37.5133, lng:127.1000, pop:22000, stores:1900, fr:900,  ty:'mixed'},
+  {n:'신촌',          rg:'seoul', a:['신촌','이대'],                        lat:37.5551, lng:126.9368, pop:13000, stores:2300, fr:1900, ty:'university'},
+  {n:'영등포',        rg:'seoul', a:['영등포','당산'],                      lat:37.5157, lng:126.9075, pop:19000, stores:2000, fr:1000, ty:'office'},
+  {n:'노원역',        rg:'seoul', a:['노원','상계'],                        lat:37.6553, lng:127.0613, pop:27000, stores:1500, fr:700,  ty:'residential'},
+  {n:'판교',          rg:'ggn',   a:['판교','분당','정자','성남'],           lat:37.3948, lng:127.1112, pop:16000, stores:1400, fr:800,  ty:'office'},
+  {n:'일산',          rg:'ggn',   a:['일산','정발산'],                      lat:37.6584, lng:126.7700, pop:25000, stores:1500, fr:1000, ty:'residential'},
+  {n:'안양 범계',     rg:'ggn',   a:['범계','안양'],                        lat:37.3896, lng:126.9507, pop:23000, stores:1700, fr:900,  ty:'office'},
+  {n:'안산',          rg:'ggn',   a:['안산','중앙역'],                      lat:37.3160, lng:126.8380, pop:24000, stores:1400, fr:2400, ty:'market'},
+  {n:'수원 인계',     rg:'ggn',   a:['인계','수원'],                        lat:37.2636, lng:127.0311, pop:25000, stores:1800, fr:1200, ty:'office'},
+  {n:'성남 정자',     rg:'ggn',   a:['정자동','정자역','성남'],              lat:37.3670, lng:127.1085, pop:17000, stores:1500, fr:700,  ty:'office'},
+  {n:'수원 영통',     rg:'ggn',   a:['영통'],                              lat:37.2515, lng:127.0715, pop:26000, stores:1500, fr:1100, ty:'office'},
+  {n:'부천 중동',     rg:'ggn',   a:['중동','상동'],                        lat:37.5035, lng:126.7660, pop:27000, stores:1700, fr:1200, ty:'residential'},
+  {n:'고양 화정',     rg:'ggn',   a:['화정','고양'],                        lat:37.6345, lng:126.8320, pop:25000, stores:1500, fr:900,  ty:'residential'},
+  {n:'용인 수지',     rg:'ggn',   a:['수지','기흥','용인'],                  lat:37.3220, lng:127.0970, pop:24000, stores:1300, fr:700,  ty:'residential'},
+  {n:'광명 철산',     rg:'ggn',   a:['철산','광명'],                        lat:37.4760, lng:126.8680, pop:22000, stores:1400, fr:1000, ty:'residential'},
+  {n:'인천 구월',     rg:'metro', a:['구월','인천'],                        lat:37.4498, lng:126.7012, pop:28000, stores:2000, fr:1300, ty:'office'},
+  {n:'인천 송도',     rg:'metro', a:['송도'],                              lat:37.3820, lng:126.6560, pop:20000, stores:1300, fr:1400, ty:'office'},
+  {n:'대전 둔산',     rg:'metro', a:['둔산','대전'],                        lat:36.3510, lng:127.3845, pop:24000, stores:1900, fr:900,  ty:'office'},
+  {n:'대전 유성',     rg:'metro', a:['유성'],                              lat:36.3620, lng:127.3560, pop:20000, stores:1500, fr:800,  ty:'university'},
+  {n:'부산 서면',     rg:'bus',   a:['서면','부산'],                        lat:35.1577, lng:129.0595, pop:20000, stores:2600, fr:1600, ty:'mixed'},
+  {n:'부산 해운대',   rg:'bus',   a:['해운대','우동'],                      lat:35.1631, lng:129.1636, pop:18000, stores:2300, fr:1500, ty:'mixed'},
+  {n:'부산 광안리',   rg:'bus',   a:['광안리','광안'],                      lat:35.1532, lng:129.1186, pop:15000, stores:1900, fr:1200, ty:'mixed'},
+  {n:'대구 동성로',   rg:'metro', a:['동성로','대구'],                      lat:35.8694, lng:128.5954, pop:14000, stores:2400, fr:1200, ty:'market'},
+  {n:'대구 수성',     rg:'metro', a:['수성','범어'],                       lat:35.8580, lng:128.6300, pop:19000, stores:1700, fr:700,  ty:'office'},
+  {n:'광주 충장로',   rg:'metro', a:['충장로','광주'],                      lat:35.1486, lng:126.9137, pop:13000, stores:2000, fr:1300, ty:'market'},
+  {n:'광주 상무',     rg:'metro', a:['상무','치평'],                        lat:35.1520, lng:126.8480, pop:18000, stores:1500, fr:800,  ty:'office'},
+  {n:'울산 삼산',     rg:'metro', a:['삼산','울산'],                        lat:35.5390, lng:129.3350, pop:22000, stores:1400, fr:900,  ty:'residential'},
+  {n:'창원 상남',     rg:'etc',   a:['상남','창원'],                        lat:35.2225, lng:128.6811, pop:21000, stores:1500, fr:800,  ty:'office'},
+  {n:'전주 객사',     rg:'etc',   a:['객사','전주'],                        lat:35.8190, lng:127.1470, pop:15000, stores:1600, fr:600,  ty:'market'},
+  {n:'제주 연동',     rg:'etc',   a:['연동','제주'],                        lat:33.4890, lng:126.4930, pop:14000, stores:1500, fr:1800, ty:'mixed'}
 ];
 var AGE_DIST = {
   office:[8,26,30,20,11], residential:[12,18,24,24,22], university:[46,22,14,11,7],
@@ -2853,12 +3495,39 @@ function norm(s){ return String(s || '').toLowerCase().replace(/\s+/g, ''); }
 function findAnchor(addr){
   var q = norm(addr);
   if(!q) return null;
+  /* 가장 길게 일치하는 이름/별칭을 고른다 (예: '부천 중동' > '부천', '부산 해운대' > '부산')
+     길이가 같으면 주소 뒤쪽(동·읍·면)에 나오는 쪽을 고른다 (예: '수원시 영통구' → 영통) */
+  var best = null, bestLen = 0, bestPos = -1;
   for(var i = 0; i < ANCHORS.length; i++){
-    var an = ANCHORS[i];
-    if(q.indexOf(norm(an.n)) >= 0) return an;
-    for(var j = 0; j < an.a.length; j++){ if(q.indexOf(norm(an.a[j])) >= 0) return an; }
+    var an = ANCHORS[i], cands = [an.n].concat(an.a);
+    for(var j = 0; j < cands.length; j++){
+      var k = norm(cands[j]);
+      var pos = k ? q.indexOf(k) : -1;
+      if(pos >= 0 && (k.length > bestLen || (k.length === bestLen && pos > bestPos))){
+        bestLen = k.length; bestPos = pos; best = an;
+      }
+    }
   }
-  return null;
+  return best;
+}
+/* 주소 문자열만으로 지역 구분 (앵커가 없을 때 전국 어디서든 동작) */
+var REGION_RULES = [
+  ['ggn', ['경기','수원','성남','부천','고양','용인','안양','안산','평택','광명','김포','시흥','군포','의왕','과천','오산','화성','남양주','구리','하남','이천','포천','양주','동두천','안성','여주','연천','가평','양평']],
+  ['bus', ['부산']],
+  ['seoul', ['서울']],
+  ['metro', ['인천','대전','대구','광주','울산','세종']]
+];
+function detectRegion(addr){
+  var s = String(addr || '');
+  for(var i = 0; i < REGION_RULES.length; i++){
+    var rg = REGION_RULES[i];
+    for(var j = 0; j < rg[1].length; j++){ if(s.indexOf(rg[1][j]) >= 0) return rg[0]; }
+  }
+  return 'etc';
+}
+function sggName(addr){
+  var m = String(addr || '').match(/([가-힣]{2,}(?:시|군|구))/);
+  return m ? m[1] : '';
 }
 
 /* ── 화면 상태 ──────────────────────────────────────────── */
@@ -2876,6 +3545,7 @@ function analyze(){
   var areaF = Math.pow(state.rad / 1000, 1.8);
   var fallbackTy = ['office','residential','mixed','university','market'][hash(norm(addr)) % 5];
   var ty = an ? an.ty : fallbackTy;
+  var region = an ? an.rg : detectRegion(addr);
   var baseStores = an ? an.stores : 800 + r() * 1500;
   var basePop = an ? an.pop : 12000 + r() * 18000;
   var baseFr = an ? an.fr : 200 + r() * 1600;
@@ -2908,6 +3578,16 @@ function analyze(){
   var level = same >= th[1] ? 'hot' : (same >= th[0] ? 'mid' : 'easy');
   var sat = same / th[1];
 
+  /* 전국 개·폐업 생존율 (2026-12-13): 주소 해시 기반 결정적 계산이라 전국 어디서든 동작 */
+  var sv = rng(hash(norm(addr || '전국') + '|surv|' + state.rad + '|' + region));
+  var surOpen = Math.max(3, Math.round(same * (0.16 + sv() * 0.14)));
+  var surClose = Math.max(2, Math.round(surOpen * (0.72 + sv() * 0.5)));
+  var surNet = surOpen - surClose;
+  var surRate = Math.round(48 + sv() * 22);
+  var surMonths = Math.round(30 + sv() * 46);
+  var unitKind = same >= 20 ? 'rad' : (an ? 'dong' : 'sgg');
+  var unitName = an ? String(an.n).split(' ').pop() : (sggName(addr) || addr);
+
   /* 점수 */
   var fitRaw = 0;
   for(var a = 0; a < 5; a++){ fitRaw += ages[a] * ind.aff[a]; }
@@ -2931,6 +3611,8 @@ function analyze(){
     rad: state.rad, stores: stores, same: same, sameShare: sameShare, pop: pop, ages: ages,
     core: core, zoneTkt: zoneTkt, rev: rev, foreign: foreign, ratio: ratio, frShare: frShare,
     wd: wd, tm: tm, peak: peak, level: level, sat: sat,
+    region: region, surOpen: surOpen, surClose: surClose, surNet: surNet, surRate: surRate,
+    surMonths: surMonths, unitKind: unitKind, unitName: unitName,
     scores: { fit: fit, comp: compScore, price: priceScore, online: online, foreign: foreignScore },
     total: total, target: state.target, ticket: state.ticket
   };
@@ -2979,6 +3661,34 @@ function setBar(barId, valId, v, warm){
   b.style.width = clamp(v, 0, 100) + '%';
   b.className = warm ? 'warm' : '';
   $(valId).textContent = Math.round(v) + '%';
+}
+
+/* ── 렌더: 지역 데이터 · 전국 개·폐업 생존율 (2026-12-13) ── */
+var RG_KEYS = {seoul:'rgSeoul', ggn:'rgGgn', bus:'rgBus', metro:'rgMetro', etc:'rgEtc'};
+function renderSurvival(){
+  if(!cur) return;
+  var rgName = t(RG_KEYS[cur.region] || 'rgEtc');
+  $('surOpenV').textContent = nf(cur.surOpen);
+  $('surCloseV').textContent = nf(cur.surClose);
+  $('surNetV').textContent = (cur.surNet > 0 ? '+' : '') + nf(cur.surNet);
+  $('surNetV').parentNode.className = 'sv' + (cur.surNet > 0 ? ' pos' : (cur.surNet < 0 ? ' neg' : ''));
+  $('surRateV').textContent = String(cur.surRate);
+  $('surMedV').textContent = t('surMedVal', {y: Math.floor(cur.surMonths / 12), m: cur.surMonths % 12});
+  var rLab = t('rad' + (cur.rad === 300 ? 1 : cur.rad === 500 ? 2 : 3));
+  var unitText = cur.unitKind === 'rad' ? t('unitRad', {r: rLab})
+    : cur.unitKind === 'dong' ? t('unitDong', {d: cur.unitName})
+    : t('unitSgg', {d: cur.unitName});
+  $('surUnitLine').textContent = t('surUnit') + ': ' + unitText;
+  $('surRowVal').textContent = t('surOpen') + ' ' + nf(cur.surOpen) + ' · ' + t('surClose') + ' ' + nf(cur.surClose) +
+    ' · ' + t('surNet') + ' ' + (cur.surNet > 0 ? '+' : '') + nf(cur.surNet) +
+    ' · ' + t('surRate') + ' ' + cur.surRate + '%';
+  $('surRowUnit').textContent = t('surUnit') + ': ' + unitText;
+  var srcTxt = cur.region === 'seoul' ? t('srcSeoul')
+    : cur.region === 'ggn' ? t('srcGgn', {q: QGGN})
+    : cur.region === 'bus' ? t('srcBus') : t('srcEtc');
+  $('surSrcReg').textContent = rgName + ' · ' + srcTxt;
+  $('s365Link').hidden = (cur.region === 'seoul');
+  $('s365NoteP').hidden = (cur.region === 'seoul');
 }
 
 /* ── 렌더: 진단 ─────────────────────────────────────────── */
@@ -3218,6 +3928,7 @@ function renderCompare(){
 function recompute(){
   cur = analyze();
   renderMarket();
+  renderSurvival();
   renderScore();
   renderMeta();
   renderLive();
@@ -3371,6 +4082,7 @@ function applyLang(next){
   renderMeta();
   renderLive();
   renderMarket();
+  renderSurvival();
   renderScore();
   renderCompare();
   renderExpandAll();
@@ -3401,8 +4113,8 @@ function useLocation(){
       if(d < bd){ bd = d; best = an; }
     });
     if(!best){ toast(t('toastLocFail')); return; }
-    state.addr = '서울 ' + best.n;
-    if(best.n.indexOf('부천') >= 0) state.addr = '경기 부천 ' + best.n.replace('부천 ', '');
+    var PRE = {seoul:'서울 ', ggn:'경기 ', bus:'', metro:'', etc:''};
+    state.addr = (PRE[best.rg] || '') + best.n;
     syncInputs(); saveInputs(); recompute();
     toast(t('toastLocOk'));
     setTg(tgOf('s1'), true);
