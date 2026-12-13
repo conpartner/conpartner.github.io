@@ -2755,7 +2755,8 @@ function renderSortChips(){
   for(var i = 0; i < chips.length; i++){
     var on = chips[i].getAttribute('data-sort') === curSort;
     chips[i].setAttribute('data-on', on ? '1' : '0');
-    var base = chips[i].getAttribute('data-base') || chips[i].textContent.replace(/[↑↓]/g, '').trim();
+    var key = chips[i].getAttribute('data-i18n');
+    var base = key ? t(key) : (chips[i].getAttribute('data-base') || chips[i].textContent.replace(/[↑↓]/g, '').trim());
     chips[i].setAttribute('data-base', base);
     chips[i].innerHTML = esc(base) + (on ? '<i>' + (sortDir === 'asc' ? '↑' : '↓') + '</i>' : '');
   }
