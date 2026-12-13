@@ -6,8 +6,16 @@
 <body>
 <iframe id="f" src="expense-diary.html"></iframe>
 <script>
+var f = document.getElementById('f');
+window.__errs = [];
+f.addEventListener('load', function(){
+  try {
+    f.contentWindow.addEventListener('error', function(e){ window.__errs.push('error: ' + (e.message || e.type)); });
+    f.contentWindow.addEventListener('unhandledrejection', function(){ window.__errs.push('unhandledrejection'); });
+  } catch (e) {}
+});
 var v = new URLSearchParams(location.search).get('v') || '';
-if (v) document.getElementById('f').src = 'expense-diary.html?v=' + encodeURIComponent(v);
+if (v) f.src = 'expense-diary.html?v=' + encodeURIComponent(v);
 </script>
 </body>
 </html>
