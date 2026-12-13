@@ -3197,7 +3197,6 @@ function renderCompare(){
       if(!x) return;
       state.addr = x.d.addr; state.rad = x.d.rad;
       state.ind = x.d.userId || x.d.indKey; state.custom = x.d.custom || '';
-      state.target = 0; state.ticket = 0;
       syncInputs(); saveInputs(); recompute();
       setTg(tgOf('s1'), true);
       $('icard').scrollIntoView({behavior:'smooth', block:'start'});
