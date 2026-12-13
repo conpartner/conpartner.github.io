@@ -640,6 +640,7 @@ textarea.inp{resize:vertical;min-height:62px}
 }
 
 /* ── 수입일기 전용 ─────────────────────────────────────── */
+.hero .squig{width:140px;height:26px;margin:7px 0 0}
 .today{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
 @media (min-width:560px){ .today{grid-template-columns:repeat(4,minmax(0,1fr))} }
 .today .tcell{min-width:0;display:block}
@@ -655,6 +656,8 @@ textarea.inp{resize:vertical;min-height:62px}
 .today .tsum{color:var(--gain)}
 .today .tpaid{color:var(--accent)}
 .today .tdue{color:var(--per)}
+.today .tsum.zero,.today .tpaid.zero,.today .tdue.zero{color:var(--muted)}
+.kpi .k-v.zero{color:var(--muted) !important}
 html:lang(de) .today .tv,html:lang(de) .today .tsum,
 html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
 
@@ -4929,6 +4932,9 @@ function updateToday(){
   todaySum.textContent = money(sum);
   todayPaid.textContent = money(paid);
   todayDue.textContent = money(due);
+  todaySum.classList.toggle('zero', sum === 0);
+  todayPaid.classList.toggle('zero', paid === 0);
+  todayDue.classList.toggle('zero', due === 0);
 }
 
 /* ── 품목 선택 ───────────────────────────────────────────── */
@@ -5342,6 +5348,9 @@ function renderStats(){
   kTotal.textContent = money(sum);
   kPaidEl.textContent = money(paid);
   kDue.textContent = money(due);
+  kTotal.classList.toggle('zero', sum === 0);
+  kPaidEl.classList.toggle('zero', paid === 0);
+  kDue.classList.toggle('zero', due === 0);
   kCount.textContent = t('countFmt', { n: rows.length });
   vatMeta.textContent = rows.length ? t('vatLine', { a: money(supply), b: money(vat) }) : '';
   statsMeta.textContent = t('entriesFmt', { n: rows.length, sum: money(sum) });
