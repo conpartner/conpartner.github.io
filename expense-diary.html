@@ -22,9 +22,12 @@
 <meta name="twitter:title" content="지출일기 — 피클 스튜디오">
 <meta name="twitter:description" content="매일 지출을 일기처럼. 영수증 사진·수기 입력·외화 환율 절사·정기 지출 알림·기간별 통계.">
 <meta name="twitter:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
-<link rel="icon" type="image/png" sizes="1024x1024" href="assets/pickle-studio-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/expense-diary-icon-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/expense-diary-icon-180.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/expense-diary-icon-180.png">
+<meta name="apple-mobile-web-app-title" content="지출일기">
+<meta name="application-name" content="지출일기">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -391,6 +394,7 @@ textarea.inp{resize:vertical;min-height:62px}
 .badge.auto{color:var(--accent);background:var(--accent-soft)}
 .badge.reg{color:var(--stamp);background:var(--accent-soft)}
 .badge.irr{color:var(--muted);background:var(--soft)}
+.badge.pay{color:var(--ink);background:var(--paper-2)}
 
 .autoflag{font-size:.66rem;font-weight:800;color:var(--accent)}
 
@@ -845,6 +849,17 @@ textarea.inp{resize:vertical;min-height:62px}
                 <span class="tl-k" id="totalEq"></span>
                 <span class="tl-v amt" id="fTotal">₩0</span>
               </div>
+
+              <div class="f" style="margin:14px 0 0">
+                <label class="f-l" data-i18n="fPay">결제 수단</label>
+                <div class="seg sm pays" id="segPay" role="group" data-i18n-aria="fPay" aria-label="결제 수단">
+                  <button type="button" data-v="credit" aria-pressed="true" data-i18n="payCredit">신용카드</button>
+                  <button type="button" data-v="debit" aria-pressed="false" data-i18n="payDebit">체크카드</button>
+                  <button type="button" data-v="cash" aria-pressed="false" data-i18n="payCash">현금</button>
+                  <button type="button" data-v="transfer" aria-pressed="false" data-i18n="payTransfer">계좌이체</button>
+                  <button type="button" data-v="easy" aria-pressed="false" data-i18n="payEasy">간편결제</button>
+                </div>
+              </div>
             </div></div></div>
           </div>
 
@@ -992,6 +1007,7 @@ textarea.inp{resize:vertical;min-height:62px}
                 <button class="schip" type="button" data-sort="item" data-i18n="sortItem">품목</button>
                 <button class="schip" type="button" data-sort="purpose" data-i18n="sortPurpose">목적</button>
                 <button class="schip" type="button" data-sort="use" data-i18n="sortUse">용도</button>
+                <button class="schip" type="button" data-sort="pay" data-i18n="sortPay">결제수단</button>
                 <button class="schip" type="button" data-sort="total" data-on="1" data-i18n="sortTotal">합계</button>
                 <button class="schip" type="button" data-sort="date" data-i18n="sortDate">날짜</button>
               </div>
@@ -2097,7 +2113,10 @@ ko:{
  csvFail:'CSV 파일을 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요',
  homeTipBtn:'스마트폰 홈 화면에 앱처럼 추가하기',
  homeTipIphone:'Safari 하단의 공유 버튼 → ‘홈 화면에 추가’',
- homeTipAndroid:'Chrome 오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’'
+ homeTipAndroid:'Chrome 오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’',
+ fPay:'결제 수단', payCredit:'신용카드', payDebit:'체크카드',
+ payCash:'현금', payTransfer:'계좌이체', payEasy:'간편결제',
+ dPay:'결제 수단', sortPay:'결제수단'
 },
 en:{
  csvBtn:'Export to Excel (CSV)',
@@ -2108,7 +2127,10 @@ en:{
  csvFail:'Could not create the CSV file. Please try again in a moment',
  homeTipBtn:'Add to your phone home screen like an app',
  homeTipIphone:'Safari: tap the Share button at the bottom → Add to Home Screen',
- homeTipAndroid:'Chrome: tap the ⋮ menu at the top right → Add to Home screen'
+ homeTipAndroid:'Chrome: tap the ⋮ menu at the top right → Add to Home screen',
+ fPay:'Payment method', payCredit:'Credit card', payDebit:'Debit card',
+ payCash:'Cash', payTransfer:'Bank transfer', payEasy:'Mobile pay',
+ dPay:'Payment method', sortPay:'Payment'
 },
 ja:{
  csvBtn:'エクセル(CSV)書き出し',
@@ -2119,7 +2141,10 @@ ja:{
  csvFail:'CSVファイルを作成できませんでした。しばらくしてからもう一度お試しください',
  homeTipBtn:'スマホのホーム画面にアプリのように追加する',
  homeTipIphone:'Safari 下部の共有ボタン →「ホーム画面に追加」',
- homeTipAndroid:'Chrome 右上の ⋮ メニュー →「ホーム画面に追加」'
+ homeTipAndroid:'Chrome 右上の ⋮ メニュー →「ホーム画面に追加」',
+ fPay:'支払方法', payCredit:'クレジットカード', payDebit:'デビットカード',
+ payCash:'現金', payTransfer:'銀行振込', payEasy:'電子マネー',
+ dPay:'支払方法', sortPay:'支払方法'
 },
 zh:{
  csvBtn:'导出 Excel（CSV）',
@@ -2130,7 +2155,10 @@ zh:{
  csvFail:'未能生成 CSV 文件，请稍后重试',
  homeTipBtn:'把网页像应用一样添加到手机主屏幕',
  homeTipIphone:'Safari 底部分享按钮 →“添加到主屏幕”',
- homeTipAndroid:'Chrome 右上角 ⋮ 菜单 →“添加到主屏幕”'
+ homeTipAndroid:'Chrome 右上角 ⋮ 菜单 →“添加到主屏幕”',
+ fPay:'支付方式', payCredit:'信用卡', payDebit:'借记卡',
+ payCash:'现金', payTransfer:'银行转账', payEasy:'快捷支付',
+ dPay:'支付方式', sortPay:'支付方式'
 },
 'zh-TW':{
  csvBtn:'匯出 Excel（CSV）',
@@ -2141,7 +2169,10 @@ zh:{
  csvFail:'無法建立 CSV 檔，請稍後再試',
  homeTipBtn:'把網頁像 App 一樣加到手機主畫面',
  homeTipIphone:'Safari 底部分享按鈕 →「加入主畫面」',
- homeTipAndroid:'Chrome 右上角 ⋮ 選單 →「加到主畫面」'
+ homeTipAndroid:'Chrome 右上角 ⋮ 選單 →「加到主畫面」',
+ fPay:'付款方式', payCredit:'信用卡', payDebit:'簽帳金融卡',
+ payCash:'現金', payTransfer:'銀行轉帳', payEasy:'行動支付',
+ dPay:'付款方式', sortPay:'付款方式'
 },
 es:{
  csvBtn:'Exportar a Excel (CSV)',
@@ -2152,7 +2183,10 @@ es:{
  csvFail:'No se pudo crear el archivo CSV. Inténtalo de nuevo en un momento',
  homeTipBtn:'Añadir a la pantalla de inicio del móvil como una app',
  homeTipIphone:'Safari: botón Compartir abajo → Añadir a pantalla de inicio',
- homeTipAndroid:'Chrome: menú ⋮ arriba a la derecha → Añadir a pantalla de inicio'
+ homeTipAndroid:'Chrome: menú ⋮ arriba a la derecha → Añadir a pantalla de inicio',
+ fPay:'Forma de pago', payCredit:'Tarjeta de crédito', payDebit:'Tarjeta de débito',
+ payCash:'Efectivo', payTransfer:'Transferencia', payEasy:'Pago móvil',
+ dPay:'Forma de pago', sortPay:'Pago'
 },
 fr:{
  csvBtn:'Exporter vers Excel (CSV)',
@@ -2163,7 +2197,10 @@ fr:{
  csvFail:'Impossible de créer le fichier CSV. Réessayez dans un instant',
  homeTipBtn:'Ajouter à l’écran d’accueil du téléphone comme une app',
  homeTipIphone:'Safari : bouton Partager en bas → Sur l’écran d’accueil',
- homeTipAndroid:'Chrome : menu ⋮ en haut à droite → Ajouter à l’écran d’accueil'
+ homeTipAndroid:'Chrome : menu ⋮ en haut à droite → Ajouter à l’écran d’accueil',
+ fPay:'Moyen de paiement', payCredit:'Carte de crédit', payDebit:'Carte de débit',
+ payCash:'Espèces', payTransfer:'Virement', payEasy:'Paiement mobile',
+ dPay:'Moyen de paiement', sortPay:'Paiement'
 },
 de:{
  csvBtn:'Nach Excel exportieren (CSV)',
@@ -2174,7 +2211,10 @@ de:{
  csvFail:'Die CSV-Datei konnte nicht erstellt werden. Bitte gleich noch einmal versuchen',
  homeTipBtn:'Wie eine App zum Startbildschirm des Handys hinzufügen',
  homeTipIphone:'Safari: Teilen-Symbol unten → Zum Home-Bildschirm',
- homeTipAndroid:'Chrome: Menü ⋮ oben rechts → Zum Startbildschirm hinzufügen'
+ homeTipAndroid:'Chrome: Menü ⋮ oben rechts → Zum Startbildschirm hinzufügen',
+ fPay:'Zahlungsart', payCredit:'Kreditkarte', payDebit:'Debitkarte',
+ payCash:'Bargeld', payTransfer:'Überweisung', payEasy:'Mobile Zahlung',
+ dPay:'Zahlungsart', sortPay:'Zahlung'
 },
 vi:{
  csvBtn:'Xuất Excel (CSV)',
@@ -2185,7 +2225,10 @@ vi:{
  csvFail:'Không tạo được tệp CSV. Vui lòng thử lại sau giây lát',
  homeTipBtn:'Thêm vào màn hình chính của điện thoại như một ứng dụng',
  homeTipIphone:'Safari: nút Chia sẻ ở dưới → Thêm vào màn hình chính',
- homeTipAndroid:'Chrome: menu ⋮ ở trên bên phải → Thêm vào màn hình chính'
+ homeTipAndroid:'Chrome: menu ⋮ ở trên bên phải → Thêm vào màn hình chính',
+ fPay:'Phương thức thanh toán', payCredit:'Thẻ tín dụng', payDebit:'Thẻ ghi nợ',
+ payCash:'Tiền mặt', payTransfer:'Chuyển khoản', payEasy:'Ví điện tử',
+ dPay:'Phương thức thanh toán', sortPay:'Thanh toán'
 },
 th:{
  csvBtn:'ส่งออก Excel (CSV)',
@@ -2196,7 +2239,10 @@ th:{
  csvFail:'สร้างไฟล์ CSV ไม่สำเร็จ กรุณาลองอีกครั้งในอีกสักครู่',
  homeTipBtn:'เพิ่มลงหน้าจอโฮมของมือถือให้ใช้เหมือนแอป',
  homeTipIphone:'Safari: ปุ่มแชร์ด้านล่าง → เพิ่มไปที่หน้าจอโฮม',
- homeTipAndroid:'Chrome: เมนู ⋮ มุมขวาบน → เพิ่มไปที่หน้าจอโฮม'
+ homeTipAndroid:'Chrome: เมนู ⋮ มุมขวาบน → เพิ่มไปที่หน้าจอโฮม',
+ fPay:'วิธีชำระเงิน', payCredit:'บัตรเครดิต', payDebit:'บัตรเดบิต',
+ payCash:'เงินสด', payTransfer:'โอนเงิน', payEasy:'ชำระผ่านมือถือ',
+ dPay:'วิธีชำระเงิน', sortPay:'ชำระเงิน'
 },
 id:{
  csvBtn:'Ekspor ke Excel (CSV)',
@@ -2207,7 +2253,10 @@ id:{
  csvFail:'Gagal membuat file CSV. Coba lagi sebentar lagi',
  homeTipBtn:'Tambahkan ke layar utama ponsel seperti aplikasi',
  homeTipIphone:'Safari: tombol Bagikan di bawah → Tambahkan ke Layar Utama',
- homeTipAndroid:'Chrome: menu ⋮ kanan atas → Tambahkan ke layar utama'
+ homeTipAndroid:'Chrome: menu ⋮ kanan atas → Tambahkan ke layar utama',
+ fPay:'Metode pembayaran', payCredit:'Kartu kredit', payDebit:'Kartu debit',
+ payCash:'Tunai', payTransfer:'Transfer bank', payEasy:'Pembayaran digital',
+ dPay:'Metode pembayaran', sortPay:'Pembayaran'
 },
 pt:{
  csvBtn:'Exportar para Excel (CSV)',
@@ -2218,7 +2267,10 @@ pt:{
  csvFail:'Não foi possível criar o arquivo CSV. Tente de novo em instantes',
  homeTipBtn:'Adicionar à tela inicial do celular como um app',
  homeTipIphone:'Safari: botão Compartilhar embaixo → Adicionar à Tela de Início',
- homeTipAndroid:'Chrome: menu ⋮ no canto superior direito → Adicionar à tela inicial'
+ homeTipAndroid:'Chrome: menu ⋮ no canto superior direito → Adicionar à tela inicial',
+ fPay:'Forma de pagamento', payCredit:'Cartão de crédito', payDebit:'Cartão de débito',
+ payCash:'Dinheiro', payTransfer:'Transferência', payEasy:'Pagamento digital',
+ dPay:'Forma de pagamento', sortPay:'Pagamento'
 },
 it:{
  csvBtn:'Esporta in Excel (CSV)',
@@ -2229,7 +2281,10 @@ it:{
  csvFail:'Impossibile creare il file CSV. Riprova tra poco',
  homeTipBtn:'Aggiungi alla schermata Home del telefono come un’app',
  homeTipIphone:'Safari: pulsante Condividi in basso → Aggiungi alla schermata Home',
- homeTipAndroid:'Chrome: menu ⋮ in alto a destra → Aggiungi alla schermata Home'
+ homeTipAndroid:'Chrome: menu ⋮ in alto a destra → Aggiungi alla schermata Home',
+ fPay:'Metodo di pagamento', payCredit:'Carta di credito', payDebit:'Carta di debito',
+ payCash:'Contanti', payTransfer:'Bonifico', payEasy:'Pagamento mobile',
+ dPay:'Metodo di pagamento', sortPay:'Pagamento'
 },
 ru:{
  csvBtn:'Экспорт в Excel (CSV)',
@@ -2240,7 +2295,10 @@ ru:{
  csvFail:'Не удалось создать файл CSV. Попробуйте ещё раз чуть позже',
  homeTipBtn:'Добавить на главный экран телефона как приложение',
  homeTipIphone:'Safari: кнопка «Поделиться» внизу → «На экран «Домой»»',
- homeTipAndroid:'Chrome: меню ⋮ справа вверху → «Добавить на главный экран»'
+ homeTipAndroid:'Chrome: меню ⋮ справа вверху → «Добавить на главный экран»',
+ fPay:'Способ оплаты', payCredit:'Кредитная карта', payDebit:'Дебетовая карта',
+ payCash:'Наличные', payTransfer:'Перевод', payEasy:'Мобильная оплата',
+ dPay:'Способ оплаты', sortPay:'Оплата'
 },
 ar:{
  csvBtn:'تصدير إلى Excel (CSV)',
@@ -2251,7 +2309,10 @@ ar:{
  csvFail:'تعذّر إنشاء ملف CSV. حاول مرة أخرى بعد قليل',
  homeTipBtn:'أضف إلى الشاشة الرئيسية للهاتف كتطبيق',
  homeTipIphone:'Safari: زر المشاركة في الأسفل → إضافة إلى الشاشة الرئيسية',
- homeTipAndroid:'Chrome: قائمة ⋮ أعلى اليمين → إضافة إلى الشاشة الرئيسية'
+ homeTipAndroid:'Chrome: قائمة ⋮ أعلى اليمين → إضافة إلى الشاشة الرئيسية',
+ fPay:'طريقة الدفع', payCredit:'بطاقة ائتمان', payDebit:'بطاقة خصم',
+ payCash:'نقدًا', payTransfer:'تحويل بنكي', payEasy:'دفع إلكتروني',
+ dPay:'طريقة الدفع', sortPay:'الدفع'
 },
 hi:{
  csvBtn:'Excel (CSV) में निर्यात करें',
@@ -2262,7 +2323,10 @@ hi:{
  csvFail:'CSV फ़ाइल नहीं बन सकी। कृपया थोड़ी देर बाद फिर कोशिश करें',
  homeTipBtn:'फ़ोन की होम स्क्रीन पर ऐप की तरह जोड़ें',
  homeTipIphone:'Safari: नीचे शेयर बटन → होम स्क्रीन में जोड़ें',
- homeTipAndroid:'Chrome: ऊपर दाएँ ⋮ मेन्यू → होम स्क्रीन में जोड़ें'
+ homeTipAndroid:'Chrome: ऊपर दाएँ ⋮ मेन्यू → होम स्क्रीन में जोड़ें',
+ fPay:'भुगतान का तरीका', payCredit:'क्रेडिट कार्ड', payDebit:'डेबिट कार्ड',
+ payCash:'नकद', payTransfer:'बैंक ट्रांसफ़र', payEasy:'मोबाइल भुगतान',
+ dPay:'भुगतान का तरीका', sortPay:'भुगतान'
 }
 };
 Object.keys(I18N_EXTRA).forEach(function(l){
@@ -2278,6 +2342,8 @@ var pickMode = 'new', selectedItem = '';
 var curSort = 'total', sortDir = 'desc';
 var statTab = 'period', bucketKind = 'month';
 var cycleMode = 'irregular', periodKind = 'month', useKind = 'personal';
+var PAYS = ['credit', 'debit', 'cash', 'transfer', 'easy'];
+var payKind = 'credit';
 var queue = [], openIds = {}, pendingDel = '', enteredMode = 'manual';
 var rateCache = null, ratesAsked = false, ocrInfo = null, shotUrl = '';
 
@@ -2680,6 +2746,7 @@ function chooseItem(name){
     if(!editId){
       fPurpose.value = p.last.purpose || '';
       purposeNote.hidden = !fPurpose.value;
+      if(p.last.pay){ payKind = p.last.pay; renderPay(); }
     }
   }
   openPicker(false);
@@ -2717,6 +2784,8 @@ function resetForm(keepDate){
   fPurpose.value = '';
   fMemo.value = '';
   fItem.value = '';
+  payKind = lsGet(LS_UI + 'pay') || 'credit';
+  if(PAYS.indexOf(payKind) < 0) payKind = 'credit';
   purposeNote.hidden = true;
   rateBox.hidden = true;
   formErr.hidden = true;
@@ -2726,7 +2795,7 @@ function resetForm(keepDate){
   renderUnitList([]);
   renderPicker();
   renderCalc();
-  renderCycle(); renderUse(); renderModeChip('manual');
+  renderCycle(); renderUse(); renderPay(); renderModeChip('manual');
 }
 function fillForm(rec){
   editId = rec.id;
@@ -2742,6 +2811,7 @@ function fillForm(rec){
   cycleMode = (rec.cMode === 'regular') ? 'regular' : 'irregular';
   periodKind = rec.cPeriod || 'month';
   useKind = rec.use === 'business' ? 'business' : 'personal';
+  payKind = PAYS.indexOf(rec.pay) >= 0 ? rec.pay : 'credit';
   pickMode = 'pick';
   selectedItem = rec.item || '';
   fItem.value = rec.item || '';
@@ -2750,7 +2820,7 @@ function fillForm(rec){
   btnSave.textContent = t('updateBtn');
   btnSave.classList.add('editing');
   btnCancel.hidden = false;
-  renderCycle(); renderUse(); renderPicker(); renderCurrency(); renderModeChip(enteredMode);
+  renderCycle(); renderUse(); renderPay(); renderPicker(); renderCurrency(); renderModeChip(enteredMode);
   var p = null;
   profiles().forEach(function(x){ if(x.item === rec.item) p = x; });
   if(p) renderUnitList(p.units);
@@ -2789,6 +2859,16 @@ function renderUse(){
   }
   useMeta.textContent = useKind === 'business' ? t('useBusiness') : t('usePersonal');
 }
+function payLabel(v){
+  var k = PAYS.indexOf(v) >= 0 ? v : 'credit';
+  return t('pay' + k.charAt(0).toUpperCase() + k.slice(1));
+}
+function renderPay(){
+  var bs = $('segPay').querySelectorAll('button');
+  for(var i = 0; i < bs.length; i++){
+    bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-v') === payKind ? 'true' : 'false');
+  }
+}
 
 /* ── 저장 처리 ───────────────────────────────────────────── */
 function itemValue(){
@@ -2819,6 +2899,7 @@ function submitForm(){
     total: c.total,
     purpose: fPurpose.value.trim(),
     use: useKind,
+    pay: payKind,
     cMode: cycleMode,
     cPeriod: cycleMode === 'regular' ? periodKind : '',
     merchant: fMerchant.value.trim(),
@@ -2827,6 +2908,7 @@ function submitForm(){
     upd: Date.now()
   };
   if(!saveRec(rec)){ showErr(t('errSave')); return; }
+  lsSet(LS_UI + 'pay', payKind);
   records = loadRecords();
   toast(editId ? t('updatedToast') : t('savedToast'));
   var wasEdit = !!editId;
@@ -2875,23 +2957,30 @@ function groupByItem(rows){
   var map = {};
   rows.forEach(function(r){
     var k = r.item || '—';
-    if(!map[k]) map[k] = { item:k, count:0, qty:0, total:0, biz:0, per:0, purposes:[], units:[], last:'' };
+    if(!map[k]) map[k] = { item:k, count:0, qty:0, total:0, biz:0, per:0, purposes:[], units:[], pays:{}, payTop:'', last:'' };
     var g = map[k];
     g.count++;
     g.qty += Number(r.qty) || 0;
     g.total += Number(r.total) || 0;
     if(r.use === 'business') g.biz++; else g.per++;
+    if(r.pay){ g.pays[r.pay] = (g.pays[r.pay] || 0) + 1; }
     if(r.purpose && g.purposes.indexOf(r.purpose) < 0) g.purposes.push(r.purpose);
     if(r.unit && g.units.indexOf(r.unit) < 0) g.units.push(r.unit);
     if(String(r.date || '') > g.last) g.last = r.date || '';
   });
   var arr = Object.keys(map).map(function(k){ return map[k]; });
+  arr.forEach(function(g){
+    var top = '', n = 0;
+    Object.keys(g.pays).forEach(function(p){ if(g.pays[p] > n){ n = g.pays[p]; top = p; } });
+    g.payTop = top ? payLabel(top) : '';
+  });
   var dir = sortDir === 'asc' ? 1 : -1;
   arr.sort(function(a, b){
     var x, y;
     if(curSort === 'item'){ x = a.item; y = b.item; }
     else if(curSort === 'purpose'){ x = a.purposes[0] || ''; y = b.purposes[0] || ''; }
     else if(curSort === 'use'){ x = a.biz >= a.per ? 1 : 0; y = b.biz >= b.per ? 1 : 0; }
+    else if(curSort === 'pay'){ x = a.payTop || ''; y = b.payTop || ''; }
     else if(curSort === 'date'){ x = a.last; y = b.last; }
     else { x = a.total; y = b.total; }
     if(typeof x === 'number') return (x - y) * dir;
@@ -2975,6 +3064,7 @@ function renderStats(){
     var meta = [t('countFmt', { n: g.count })];
     if(g.qty) meta.push(t('dQty') + ' ' + plain(g.qty) + (g.units.length ? ' ' + g.units[0] : ''));
     if(g.purposes.length) meta.push(g.purposes.slice(0, 2).join(' · '));
+    if(g.payTop) meta.push(g.payTop);
     var badge = g.biz > g.per ? '<i class="badge biz">' + esc(t('bizTag')) + '</i>'
       : (g.per > g.biz ? '<i class="badge per">' + esc(t('perTag')) + '</i>' : '');
     return '<div class="grow"><span class="gn">' + esc(g.item) + '</span>' +
@@ -3018,11 +3108,13 @@ function renderEntries(rows){
     if(r.purpose) meta.push('<span>' + esc(r.purpose) + '</span>');
     if(r.unit) meta.push('<span>' + esc(plain(r.qty) + ' ' + r.unit) + '</span>');
     meta.push(useBadge(r.use));
+    if(r.pay) meta.push('<i class="badge pay">' + esc(payLabel(r.pay)) + '</i>');
     if(r.cMode === 'regular' && r.cPeriod){
       meta.push('<i class="badge reg">' + esc(t('regFmt', { p: t('p' + r.cPeriod.charAt(0).toUpperCase() + r.cPeriod.slice(1)) })) + '</i>');
     }
     var dl = ['<dt>' + esc(t('dPrice')) + '</dt><dd class="amt">' + esc(money(r.unitKrw)) + (r.cur !== 'KRW' ? ' <span style="color:var(--muted)">(' + esc(plain(r.price) + ' ' + r.cur + ' × ' + fmtRate(r.rate)) + ')</span>' : '') + '</dd>'];
     if(r.unit) dl.push('<dt>' + esc(t('dQty')) + '</dt><dd class="amt">' + esc(plain(r.qty) + ' ' + r.unit) + '</dd>');
+    if(r.pay) dl.push('<dt>' + esc(t('dPay')) + '</dt><dd>' + esc(payLabel(r.pay)) + '</dd>');
     if(r.merchant) dl.push('<dt>' + esc(t('dMerchant')) + '</dt><dd>' + esc(r.merchant) + '</dd>');
     if(r.cMode === 'regular' && r.cPeriod) dl.push('<dt>' + esc(t('dCycle')) + '</dt><dd>' + esc(t('regFmt', { p: t('p' + r.cPeriod.charAt(0).toUpperCase() + r.cPeriod.slice(1)) })) + '</dd>');
     if(r.memo) dl.push('<dt>' + esc(t('dMemo')) + '</dt><dd>' + esc(r.memo) + '</dd>');
@@ -3073,7 +3165,7 @@ function exportCsv(){
   var rows = rangeRows();
   if(!rows.length){ toast(t('csvEmpty')); return; }
   var head = [t('csvDate'), t('fItemShort'), t('dPrice'), t('dCur'), t('dQty'),
-    t('dTotal') + '(' + t('won') + ')', t('dCycle'), t('dPurpose'), t('dUse'), t('dMerchant'), t('dMemo')];
+    t('dTotal') + '(' + t('won') + ')', t('dCycle'), t('dPurpose'), t('dUse'), t('sortPay'), t('dMerchant'), t('dMemo')];
   var lines = [head.map(csvCell).join(',')];
   rows.forEach(function(r){
     var cyc = (r.cMode === 'regular' && r.cPeriod)
@@ -3083,6 +3175,7 @@ function exportCsv(){
       r.date || '', r.item || '', csvNum(r.price), r.cur || 'KRW', csvNum(r.qty),
       csvNum(r.total), cyc, r.purpose || '',
       (r.use === 'business' ? t('useBusiness') : t('usePersonal')),
+      (r.pay ? payLabel(r.pay) : ''),
       r.merchant || '', r.memo || ''
     ].map(csvCell).join(','));
   });
@@ -3109,6 +3202,7 @@ function renderAll(){
   renderCurrency();
   renderCycle();
   renderUse();
+  renderPay();
   renderExpandAll();
   if(editId) btnSave.textContent = t('updateBtn');
   else { btnSave.textContent = t('saveBtn'); btnCancel.hidden = true; }
@@ -3479,6 +3573,12 @@ function bind(){
     if(!b) return;
     useKind = b.getAttribute('data-v');
     renderUse();
+  });
+  $('segPay').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-v]');
+    if(!b) return;
+    payKind = b.getAttribute('data-v');
+    renderPay();
   });
 
   // 저장
