@@ -12,21 +12,155 @@
 </style>
 </head>
 <body>
-<div class="bar">390px 뷰포트 점검용 임시 페이지 · 배포 후 삭제</div>
+<div class="bar">390px 뷰포트 점검용 임시 페이지 · 배포 후 삭제 · <span id="status">running</span></div>
 <div class="wrap"><iframe id="f" src="expense-diary.html" title="390 check"></iframe></div>
 <script>
-window.__errs = [];
-var f = document.getElementById('f');
-f.addEventListener('load', function(){
-  var w = f.contentWindow;
-  w.addEventListener('error', function(e){ window.__errs.push('error: ' + (e.message || e.type)); });
-  w.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + e.reason); });
-  var ce = w.console.error;
-  w.console.error = function(){
-    window.__errs.push('console.error: ' + Array.prototype.join.call(arguments, ' '));
-    ce.apply(w.console, arguments);
-  };
-});
+(function(){
+  var LANGS = ['ko','en','ja','zh','zh-TW','es','fr','de','vi','th','id','pt','it','ru','ar','hi'];
+  var f = document.getElementById('f');
+  var T = {langs: [], errors: [], interactions: {}};
+  window.__t = T;
+  window.__errs = [];
+
+  function hook(w){
+    if(!w) return;
+    w.addEventListener('error', function(e){ T.errors.push('error: ' + (e.message || e.type)); });
+    w.addEventListener('unhandledrejection', function(e){ T.errors.push('rejection: ' + e.reason); });
+    try{
+      var ce = w.console.error;
+      w.console.error = function(){ T.errors.push('console.error: ' + Array.prototype.join.call(arguments,' ')); ce.apply(w.console, arguments); };
+    }catch(e){}
+  }
+
+  function load(){
+    return new Promise(function(res){
+      var done = false;
+      function ok(){ if(done) return; done = true; f.removeEventListener('load', ok); setTimeout(res, 350); }
+      f.addEventListener('load', ok);
+      f.src = 'expense-diary.html?t=' + Date.now();
+    });
+  }
+
+  function measure(){
+    var w = f.contentWindow, d = w.document;
+    var box = function(el){ var r = el.getBoundingClientRect(); return {w:+r.width.toFixed(1), h:+r.height.toFixed(1), x:+r.left.toFixed(1), y:+r.top.toFixed(1), r:+r.right.toFixed(1)}; };
+    var pill = d.getElementById('expandAll'), fs = d.querySelector('.fsgrp'), ls = d.getElementById('langSel');
+    var spans = [].slice.call(d.querySelectorAll('.method .m-t, .method .m-s')).map(function(e){
+      var cs = getComputedStyle(e);
+      return {t:e.textContent, inline:e.style.fontSize||'', fs:+parseFloat(cs.fontSize).toFixed(2), sw:e.scrollWidth, cw:e.clientWidth,
+              h:+e.getBoundingClientRect().height.toFixed(1), lh:+parseFloat(cs.lineHeight).toFixed(1)};
+    });
+    var btn = d.querySelector('.method'), bcs = getComputedStyle(btn);
+    var inner = +(btn.clientWidth - parseFloat(bcs.paddingLeft) - parseFloat(bcs.paddingRight)).toFixed(1);
+    return {
+      lang: ls.value,
+      clientW: d.documentElement.clientWidth, innerW: w.innerWidth, docW: d.documentElement.scrollWidth,
+      htmlFont: getComputedStyle(d.documentElement).fontSize,
+      tgs: [].slice.call(d.querySelectorAll('.tg')).map(function(t){ return [t.getAttribute('data-sec'), t.classList.contains('open'), t.querySelector('.tg-head').getAttribute('aria-expanded')]; }),
+      pill: box(pill), fs: box(fs), langBox: box(ls),
+      pillText: pill.textContent, pillFS: +parseFloat(getComputedStyle(pill).fontSize).toFixed(2),
+      pillOver: pill.scrollWidth - pill.clientWidth,
+      langSelSW: ls.scrollWidth, langSelCW: ls.clientWidth,
+      methodInner: inner,
+      spans: spans,
+      jump: [].slice.call(d.querySelectorAll('.jbtn')).map(function(e){ return {id:e.id, box:box(e), disabled:e.disabled}; })
+    };
+  }
+
+  function click(sel){ var el = f.contentDocument.querySelector(sel); if(el) el.click(); return !!el; }
+
+  async function run(){
+    await load(); hook(f.contentWindow);
+    T.first = measure();
+    T.firstErrors = T.errors.slice();
+
+    for (var i = 0; i < LANGS.length; i++){
+      localStorage.setItem('ui:lang', LANGS[i]);
+      localStorage.setItem('ui:fs', '17');
+      await load(); hook(f.contentWindow);
+      var m = measure();
+      T.langs.push(m);
+      // 24px에서도 한 번
+      try{
+        localStorage.setItem('ui:fs', '24');
+        await load(); hook(f.contentWindow);
+        var m24 = measure();
+        m24.lang = LANGS[i] + '@24';
+        T.langs.push(m24);
+      }catch(e){ T.errors.push('loop24 ' + LANGS[i] + ': ' + e.message); }
+    }
+
+    // 마지막: 한국어 17px로 되돌리고 상호작용 시험
+    localStorage.setItem('ui:lang', 'ko');
+    localStorage.setItem('ui:fs', '17');
+    await load(); hook(f.contentWindow);
+    var w = f.contentWindow, d = w.document;
+
+    var I = T.interactions;
+    I.initial = measure();
+
+    // 모두 펼치기
+    click('#expandAll');
+    await new Promise(r => setTimeout(r, 600));
+    I.afterExpand = {
+      open: [].slice.call(d.querySelectorAll('.tg')).map(t => t.classList.contains('open')),
+      label: d.getElementById('expandAll').textContent
+    };
+    click('#expandAll');
+    await new Promise(r => setTimeout(r, 600));
+    I.afterCollapse = {
+      open: [].slice.call(d.querySelectorAll('.tg')).map(t => t.classList.contains('open')),
+      label: d.getElementById('expandAll').textContent
+    };
+
+    // Bottom / Top 버튼
+    var jb = d.getElementById('jumpBottom'), jt = d.getElementById('jumpTop');
+    I.startY = Math.round(w.scrollY);
+    I.startDisabled = {top: jt.disabled, bot: jb.disabled};
+    jb.click();
+    await new Promise(r => setTimeout(r, 1400));
+    I.afterBottomY = Math.round(w.scrollY);
+    I.afterBottomDisabled = {top: jt.disabled, bot: jb.disabled};
+    I.maxScroll = Math.round(d.documentElement.scrollHeight - w.innerHeight);
+    jt.click();
+    await new Promise(r => setTimeout(r, 1600));
+    I.afterTopY = Math.round(w.scrollY);
+    I.afterTopDisabled = {top: jt.disabled, bot: jb.disabled};
+
+    // 수기 입력 → entry + s1 열림
+    click('#btnManual');
+    await new Promise(r => setTimeout(r, 700));
+    I.manual = {
+      entry: d.querySelector('[data-sec=entry]').classList.contains('open'),
+      s1: d.querySelector('[data-sec=s1]').classList.contains('open'),
+      s2: d.querySelector('[data-sec=s2]').classList.contains('open')
+    };
+
+    // 품목 수정: 기록 1건 편집 버튼 (통계 카드 펼친 뒤)
+    click('[data-sec=stats] .tg-head');
+    await new Promise(r => setTimeout(r, 500));
+    var editBtn = d.querySelector('[data-act=edit]');
+    if(editBtn){
+      editBtn.click();
+      await new Promise(r => setTimeout(r, 700));
+      I.edit = {
+        entry: d.querySelector('[data-sec=entry]').classList.contains('open'),
+        s1: d.querySelector('[data-sec=s1]').classList.contains('open'),
+        s3: d.querySelector('[data-sec=s3]').classList.contains('open'),
+        mode: (d.getElementById('modeChip')||{}).textContent
+      };
+    } else { I.edit = 'no edit button'; }
+
+    // 다시 닫기(첫 화면 상태로)
+    await load(); hook(f.contentWindow);
+
+    T.errors = T.errors.filter(function(x){ return true; });
+    T.done = true;
+    document.getElementById('status').textContent = 'done';
+  }
+
+  run().catch(function(e){ T.fatal = String(e); document.getElementById('status').textContent = 'fatal'; });
+})();
 </script>
 </body>
 </html>
