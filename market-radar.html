@@ -4148,6 +4148,8 @@ function bind(){
   $('jumpBottom').addEventListener('click', function(){ scrollDocTo(maxScroll()); });
   window.addEventListener('scroll', syncJump, {passive:true});
   window.addEventListener('resize', function(){ syncJump(); renderLive(); });
+  /* 상하 이동 표준 v2: 토글 등으로 문서 높이가 바뀌어도 Top/Bottom 상태를 다시 계산 */
+  if(window.ResizeObserver){ try{ new ResizeObserver(function(){ syncJump(); }).observe(document.body); }catch(e){} }
 
   $('addr').addEventListener('input', function(){ state.addr = this.value; lsSet(LS_IN + 'addr', state.addr); });
   $('ind').addEventListener('change', function(){
