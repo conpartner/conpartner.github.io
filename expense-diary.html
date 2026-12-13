@@ -140,7 +140,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 @media (min-width:720px){ .page{padding-left:22px;padding-right:22px} }
 
 /* ── 상단 ─────────────────────────────────────────────── */
-.bar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;min-width:0}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;min-width:0}
 .brand{
   display:inline-flex;align-items:center;gap:6px;min-width:0;justify-self:start;
   font-size:.74rem;font-weight:800;letter-spacing:.02em;
@@ -152,7 +152,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   align-items:center;gap:7px;min-width:0;
 }
 @media (min-width:560px){
-  .bar{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .topbar{grid-template-columns:auto minmax(0,1fr);gap:12px}
   .ctrls{grid-template-columns:auto auto auto;justify-content:end}
 }
 .fsgrp{
@@ -578,7 +578,7 @@ textarea.inp{resize:vertical;min-height:62px}
     </nav>
   </div>
 
-  <div class="bar">
+  <div class="topbar">
     <span class="brand">📒 지출일기</span>
 
     <div class="ctrls">
