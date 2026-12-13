@@ -339,7 +339,7 @@ html[dir="rtl"] .goal b{margin-right:0;margin-left:7px}
 /* ── 입력 카드 ─────────────────────────────────────────── */
 .icard{padding:14px 14px 15px}
 .ic-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.ic-h{font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;min-width:0}
+.ic-h{flex:1 1 11em;font-size:.95rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;min-width:0}
 .chip{
   display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;
   font-size:.6rem;font-weight:800;letter-spacing:.02em;
@@ -530,7 +530,7 @@ html[dir="rtl"] .runmeta .dot{order:0}
 .cmp-head > *{background:var(--accent-soft);color:var(--mint-ink);font-weight:800;text-align:center;font-size:.72rem;letter-spacing:.04em}
 .cmp-head .cl{background:transparent}
 .cmp-row .cv.best{background:#F0FDF4}
-.cmp-row .cv .small{display:block;font-size:.6rem;color:var(--muted);font-weight:600;margin-top:1px}
+.cmp-row .cv .small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.6rem;color:var(--muted);font-weight:600;margin-top:1px}
 .cmpacts{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
 .cmpacts button{
   border:1px solid var(--line-2);background:#fff;border-radius:7px;font-size:.62rem;font-weight:800;
@@ -670,7 +670,7 @@ html:lang(ar) .tile .tv,html[dir="rtl"] .tile .tv{text-align:right}
     <span class="brand">📡 PICKLE STUDIO</span>
 
     <div class="ctrls">
-      <button class="pill" id="expandAll" type="button" aria-pressed="false" aria-label="모두 펼치기">
+      <button class="pill" id="expandAll" type="button" aria-pressed="false">
         <span class="ell" id="expandAllT" data-i18n="expandAll">모두 펼치기</span>
       </button>
       <div class="fsgrp" role="group" data-i18n-aria="fsLab" aria-label="글씨 크기">
@@ -1153,7 +1153,7 @@ ko:{
  rxC2:"원가율을 먼저 확인하고, 할인 대신 구성으로 값을 지키는 메뉴를 하나 만드세요.",
  rxD1:"네이버 플레이스 사진·영업시간을 이번 주에 갱신하고, 당근 단골 소식을 주 2회 예약 발행하세요.",
  rxD2:"메뉴 소개 쇼츠 1편을 만들고, 가게 앞 QR로 바로 연결하세요.",
- rxE1:"체류 외국인 {n} 규모입니다. 영어·중국어·일본어 메뉴판과 QR 주문 안내를 먼저 붙이세요.",
+ rxE1:"체류 외국인 {n}명 규모입니다. 영어·중국어·일본어 메뉴판과 QR 주문 안내를 먼저 붙이세요.",
  rxE2:"다국어 안내가 준비되면 구글 지도와 여행 앱에 가게 정보를 등록하세요.",
  t3Head:"후보 입지 비교",
  t3Intro:"최대 3곳까지 저장해 경쟁 점포·배후 인구·종합 점수를 나란히 비교합니다.",
@@ -1212,7 +1212,7 @@ en:{
  compHead:"Competition density", scEasy:"Relaxed", scMid:"Moderate", scHot:"Intense",
  densRatio:"Same-type share {p}%",
  densNote:"{m} of {n} shops within {r} are the same type.",
- wdHead:"Weekday", wdWeek:"Weekday", wdWeekend:"Weekend",
+ wdHead:"Day of week", wdWeek:"Weekday", wdWeekend:"Weekend",
  tmHead:"Time of day", tmLunch:"Lunch", tmDinner:"Dinner", tmLate:"Late night",
  ageHead:"Age group", age20:"20s", age30:"30s", age40:"40s", age50:"50s", age60:"60+",
  pillFranch:"Franchise {p}%", pillForeign:"Foreign residents {n}", pillAge:"Core {a}",
@@ -3162,7 +3162,7 @@ function renderCompare(){
       if(!x){ html += '<span class="cv">–</span>'; return; }
       var v = '';
       if(lk === 'rAddr') v = '<span class="small">' + esc(String(x.d.addr).slice(0, 18)) + '</span>';
-      else if(lk === 'rInd') v = esc(String(x.d.indLabel).slice(0, 14));
+      else if(lk === 'rInd') v = esc(String(x.d.userId === 'custom' ? (x.d.custom || x.d.indLabel) : t(IND_KEY[x.d.indKey] || 'etc')).slice(0, 14));
       else if(lk === 'rRad') v = t('rad' + (x.d.rad === 300 ? 1 : x.d.rad === 500 ? 2 : 3));
       else if(lk === 'rComp') v = '<b>' + nf(x.d.comp) + '</b>';
       else if(lk === 'rPop') v = '<b>' + nf(x.d.pop) + '</b>';
@@ -3333,6 +3333,9 @@ function applyLang(next){
   }
   if($('langSel').value !== lang) $('langSel').value = lang;
   lsSet(LS_UI + 'lang', lang);
+  if(cur){
+    cur.indLabel = (state.ind === 'custom') ? (state.custom.trim() || t('indEtc')) : t(IND_KEY[cur.indKey]);
+  }
   buildIndSelect();
   renderMeta();
   renderLive();
