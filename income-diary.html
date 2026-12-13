@@ -2630,7 +2630,7 @@ var I18N = {
  mManual:'Selbst eintragen',
  mManualSub:'Mit dem Posten beginnen',
  photoHead:'Verkaufsbeleg-Foto',
- photoChipWait:'Prüfe',
+ photoChipWait:'Wird geprüft',
  photoChipOk:'Beleg gelesen',
  photoChipNo:'Selbst eintragen',
  stWait:'Wartet',
@@ -4663,6 +4663,7 @@ var cycleMode = 'irregular', periodKind = 'month', useKind = 'b2c';
 var payKind = 'credit', paidKind = 'paid', saleKind = 'sale';
 var queue = [], openIds = {}, pendingDel = '', enteredMode = 'manual';
 var ocrInfo = null, shotUrl = '';
+var photoState = 'wait', pStatState = null;   // 사진 패널 문구도 언어 전환을 따라간다
 
 /* ── 작은 도구 ───────────────────────────────────────────── */
 function t(k, v){
@@ -5145,6 +5146,18 @@ function renderPay(){
     bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-v') === payKind ? 'true' : 'false');
   }
 }
+function renderPhotoChip(){
+  photoChip.textContent = t(photoState === 'ok' ? 'photoChipOk' : (photoState === 'no' ? 'photoChipNo' : 'photoChipWait'));
+  photoChip.className = 'chip-mode';
+}
+function setPhotoState(s){
+  photoState = s;
+  renderPhotoChip();
+}
+function setPStat(k, v){
+  pStatState = k ? { k: k, v: v || null } : null;
+  pStat.textContent = pStatState ? t(k, v || undefined) : '';
+}
 
 /* ── 저장 처리 ───────────────────────────────────────────── */
 function itemValue(){
@@ -5539,6 +5552,9 @@ function renderAll(){
   renderPaid();
   renderKind();
   renderExpandAll();
+  renderPhotoChip();
+  if(pStatState) pStat.textContent = t(pStatState.k, pStatState.v || undefined);
+  if(shotUrl) photoName.textContent = t('pstatFile');
   if(editId) btnSave.textContent = t('updateBtn');
   else { btnSave.textContent = t('saveBtn'); btnCancel.hidden = true; }
   renderModeChip(enteredMode);
@@ -5735,9 +5751,8 @@ function openPhotoPanel(){
   photoCard.hidden = false;
   setTg(tgOf('photo'), true);
   if(!shotUrl){
-    photoChip.textContent = t('stWait');
-    photoChip.className = 'chip-mode';
-    pStat.textContent = t('pstatIntro');
+    setPhotoState('wait');
+    setPStat('pstatIntro');
   }
   photoCard.scrollIntoView({ behavior:'smooth', block:'center' });
 }
@@ -5750,9 +5765,8 @@ function handlePhoto(file){
   photoName.textContent = t('pstatFile');
   shotImg.src = shotUrl;
   shotImg.alt = file.name || 'slip';
-  photoChip.textContent = t('photoChipWait');
-  photoChip.className = 'chip-mode';
-  pStat.textContent = t('pstatChecking');
+  setPhotoState('wait');
+  setPStat('pstatChecking');
   resetOrec();
   queue = []; renderQueue();
   setMode('receipt');
@@ -5769,21 +5783,20 @@ function handlePhoto(file){
             if(j && j.ok && String(j.text || '').trim()){
               var parsed = parseSlip(j.text);
               applyParsed(parsed, true);
-              photoChip.textContent = t('photoChipOk');
-              photoChip.className = 'chip-mode';
-              pStat.textContent = t('pstatOcrOk');
+              setPhotoState('ok');
+              setPStat('pstatOcrOk');
             } else {
-              photoChip.textContent = t('photoChipNo');
-              pStat.textContent = t('pstatOcrFail');
+              setPhotoState('no');
+              setPStat('pstatOcrFail');
             }
           });
       });
     }
-    photoChip.textContent = t('photoChipNo');
-    pStat.textContent = t('pstatNoOcr');
+    setPhotoState('no');
+    setPStat('pstatNoOcr');
   }).catch(function(){
-    photoChip.textContent = t('photoChipNo');
-    pStat.textContent = t('pstatNoOcr');
+    setPhotoState('no');
+    setPStat('pstatNoOcr');
   });
 }
 
@@ -5856,8 +5869,8 @@ function bind(){
     if(!txt.trim()){ pasteArea.focus(); return; }
     var parsed = parseSlip(txt);
     applyParsed(parsed, false);
-    photoChip.textContent = queue.length ? t('photoChipOk') : t('photoChipNo');
-    pStat.textContent = queue.length ? t('pasteDone', { n: queue.length }) : t('pasteNone');
+    setPhotoState(queue.length ? 'ok' : 'no');
+    setPStat(queue.length ? 'pasteDone' : 'pasteNone', { n: queue.length });
     toast(queue.length ? t('pasteDone', { n: queue.length }) : t('pasteNone'));
   });
   queueEl.addEventListener('click', function(e){
