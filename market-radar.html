@@ -1115,7 +1115,7 @@ ko:{
  k1s:"동종 포함 전체", k2s:"동종 비율 {p}%", k3s:"주력 {a}", k4s:"카드 추정 · {q}",
  compHead:"경쟁 밀집도", scEasy:"여유", scMid:"보통", scHot:"치열",
  densRatio:"동종 비율 {p}%",
- densNote:"반경 {r} 안 점포 {n}곳 중 동종 {m}곳입니다.",
+ densNote:"{r} 안 점포 {n}곳 중 동종 {m}곳입니다.",
  wdHead:"요일", wdWeek:"평일", wdWeekend:"주말",
  tmHead:"시간대", tmLunch:"점심", tmDinner:"저녁", tmLate:"심야",
  ageHead:"연령대", age20:"20대", age30:"30대", age40:"40대", age50:"50대", age60:"60대+",
@@ -2830,9 +2830,9 @@ var WD = { office:[72,28], residential:[55,45], university:[60,40], market:[58,4
 var TM = { office:[42,38,20], residential:[28,44,28], university:[22,40,38], market:[30,42,28], mixed:[34,40,26] };
 /* 경쟁 밀집도 기준: [보통, 치열] 동종 점포 수 */
 var TH = {
-  300:{ food:[12,22], cafe:[5,11], snack:[5,10], bakery:[3,6], bar:[4,9], retail:[12,22], beauty:[5,10], laundry:[3,7], academy:[3,7], etc:[5,11] },
-  500:{ food:[32,60], cafe:[15,30], snack:[14,28], bakery:[8,16], bar:[12,24], retail:[32,60], beauty:[14,28], laundry:[9,18], academy:[9,18], etc:[15,30] },
-  1000:{ food:[110,210], cafe:[52,105], snack:[49,98], bakery:[28,56], bar:[42,84], retail:[110,210], beauty:[49,98], laundry:[31,63], academy:[31,63], etc:[52,105] }
+  300:{ food:[16,31], cafe:[7,16], snack:[6,13], bakery:[4,8], bar:[6,13], retail:[16,31], beauty:[7,14], laundry:[4,9], academy:[5,11], etc:[7,14] },
+  500:{ food:[45,85], cafe:[20,45], snack:[18,36], bakery:[10,22], bar:[18,36], retail:[45,85], beauty:[20,40], laundry:[12,25], academy:[15,30], etc:[20,40] },
+  1000:{ food:[158,298], cafe:[70,158], snack:[63,126], bakery:[35,77], bar:[63,126], retail:[158,298], beauty:[70,140], laundry:[42,88], academy:[53,105], etc:[70,140] }
 };
 
 /* ── 결정적 난수 ────────────────────────────────────────── */
@@ -2914,12 +2914,12 @@ function analyze(){
   for(var a = 0; a < 5; a++){ fitRaw += ages[a] * ind.aff[a]; }
   var fit = clamp(Math.round(((fitRaw / 100) - 1) / 4 * 68 + 28), 22, 96);
   var compScore = clamp(Math.round(96 - sat * 50 - frShare * 40), 20, 96);
-  var priceScore = 62, priceDiff = 0;
+  var priceScore = 68, priceDiff = 0;
   if(state.ticket > 0){
     priceDiff = state.ticket / zoneTkt - 1;
     priceScore = clamp(Math.round(92 - Math.abs(priceDiff) * 120), 24, 95);
   }
-  var online = clamp(28 + (chk[0] ? 22 : 0) + (chk[1] ? 20 : 0) + (chk[2] ? 15 : 0) + (chk[3] ? 5 : 0), 20, 92);
+  var online = clamp(32 + (chk[0] ? 22 : 0) + (chk[1] ? 20 : 0) + (chk[2] ? 15 : 0) + (chk[3] ? 5 : 0), 20, 92);
   var foreignScore = clamp(Math.round(24 + ratio * 6 + (chk[3] ? 30 : 0)), 22, 92);
   var total = Math.round(fit * 0.24 + compScore * 0.24 + priceScore * 0.18 + online * 0.19 + foreignScore * 0.15);
 
@@ -2991,7 +2991,7 @@ function renderScore(){
   $('scoreArc').setAttribute('stroke-dashoffset', String(C * (1 - cur.total / 100)));
   $('scoreArc').setAttribute('stroke', cur.total >= 85 ? '#10B981' : cur.total >= 70 ? '#34D399' : cur.total >= 55 ? '#F59E0B' : '#EF4444');
 
-  var g = cur.total >= 85 ? 'A' : cur.total >= 70 ? 'B' : cur.total >= 55 ? 'C' : 'D';
+  var g = cur.total >= 85 ? 'A' : cur.total >= 70 ? 'B' : cur.total >= 50 ? 'C' : 'D';
   $('gradeT').textContent = t('grade' + g);
   $('gradeD').textContent = t('grade' + g + 'D');
 
