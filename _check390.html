@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>390px 레이아웃 점검 (임시)</title>
+<style>
+  html,body{margin:0;background:#dbeafe;font:13px/1.4 -apple-system,"Apple SD Gothic Neo",system-ui,sans-serif}
+  .bar{padding:6px 10px;background:#1e293b;color:#fff;text-align:center}
+  .wrap{width:390px;margin:0 auto;background:#fff}
+  iframe{width:390px;height:844px;border:0;display:block}
+</style>
+</head>
+<body>
+<div class="bar">390px 뷰포트 점검용 임시 페이지 · 배포 후 삭제</div>
+<div class="wrap"><iframe id="f" src="expense-diary.html" title="390 check"></iframe></div>
+<script>
+window.__errs = [];
+var f = document.getElementById('f');
+f.addEventListener('load', function(){
+  var w = f.contentWindow;
+  w.addEventListener('error', function(e){ window.__errs.push('error: ' + (e.message || e.type)); });
+  w.addEventListener('unhandledrejection', function(e){ window.__errs.push('rejection: ' + e.reason); });
+  var ce = w.console.error;
+  w.console.error = function(){
+    window.__errs.push('console.error: ' + Array.prototype.join.call(arguments, ' '));
+    ce.apply(w.console, arguments);
+  };
+});
+</script>
+</body>
+</html>
