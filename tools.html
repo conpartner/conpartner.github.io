@@ -892,6 +892,75 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 .jbtn:active{transform:scale(.93)}
 .jbtn[disabled]{opacity:.28;cursor:default}
 </style>
+<style id="theme-lavender">
+/* ══════════════════════════════════════════════════════════════
+   테마 · 페일 라벤더 / 24px 모눈 / 인디고·바이올렛 / 도톰한 폴더 카드
+   (색·패턴·테두리만 바꾼다. 기능·문구·레이아웃은 그대로)
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#F7F5FD;
+  --paper:#F7F5FD;
+  --card:#FFFFFF;
+  --card2:#F3F0FD;
+  --soft:#EFECFC;
+  --ink:#1B1740;
+  --body:#3B3663;
+  --muted:#6C6690;
+  --line:rgba(79,70,229,.16);
+  --line2:rgba(79,70,229,.30);
+  --accent:#5B4BE0;
+  --accent-2:#4338CA;
+  --accent-soft:#EDEBFE;
+  --accent-line:rgba(91,75,224,.45);
+  --brand-navy:#161140;
+  --radius:26px;
+  --grad-accent:linear-gradient(158deg,#8F7DFF 0%,#5B4BE0 58%,#3D2FB8 100%);
+}
+html{background:#F7F5FD !important}
+body{
+  background-color:#F7F5FD !important;
+  background-image:
+    linear-gradient(rgba(79,70,229,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,70,229,.055) 1px,transparent 1px) !important;
+  background-size:24px 24px,24px 24px !important;
+  background-attachment:scroll !important;
+}
+.home,.screen{
+  background-color:transparent;
+  background-image:
+    radial-gradient(130% 70% at 50% -12%,rgba(255,255,255,.90) 0%,rgba(255,255,255,0) 60%),
+    linear-gradient(rgba(79,70,229,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,70,229,.06) 1px,transparent 1px);
+  background-size:auto,24px 24px,24px 24px;
+  background-attachment:scroll,scroll,scroll;
+}
+.toolbar{background:rgba(247,245,253,.94);border-bottom-color:var(--line)}
+.home-note{border-color:rgba(91,75,224,.20);background:#FBFAFF}
+.folder{
+  border:2px solid rgba(91,75,224,.26);
+  border-radius:36px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBFAFF 100%);
+  box-shadow:0 20px 46px rgba(67,56,202,.12), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.appicon{box-shadow:0 10px 20px rgba(67,56,202,.20), inset 0 1px 0 rgba(255,255,255,.38)}
+.panel,.preview,.grantbox{
+  border:2px solid rgba(91,75,224,.18);
+  box-shadow:0 12px 28px -22px rgba(67,56,202,.65);
+}
+.gcard,.studio-list li,.calc-line{border:1.5px solid rgba(91,75,224,.18)}
+.gstat,.result,.deepnote,.gempty{border-color:rgba(91,75,224,.20)}
+.preview{background:#FFFFFF}
+.btn-primary{background:var(--grad-accent);color:#FFFFFF;box-shadow:0 8px 20px rgba(91,75,224,.28)}
+.segbtn[aria-pressed="true"]{background:var(--grad-accent);color:#FFFFFF;box-shadow:0 4px 12px rgba(91,75,224,.30)}
+.chip[aria-pressed="true"]{background:var(--accent);color:#FFFFFF}
+.site-cta .links a.primary{background:var(--grad-accent);color:#FFFFFF}
+.tool-head h2,.home-title{color:var(--ink)}
+
+/* 상단 3칸 컨트롤도 라벤더 팔레트로 */
+.fs{border-color:rgba(91,75,224,.22);background:rgba(255,255,255,.72)}
+.fs button:active{background:var(--soft)}
+.backbtn{background:#F3F0FD;border-color:rgba(91,75,224,.22)}
+</style>
 </head>
 <body>
 
