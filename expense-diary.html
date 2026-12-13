@@ -148,7 +148,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   border:1px solid rgba(234,88,12,.20);border-radius:999px;padding:4px 10px 4px 8px;
 }
 .ctrls{
-  margin:9px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+  margin:9px 0 0;display:grid;grid-template-columns:auto auto minmax(0,1fr);
   align-items:center;gap:7px;min-width:0;
 }
 .fsgrp{
@@ -174,7 +174,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 
 .langsel{
   appearance:none;-webkit-appearance:none;-moz-appearance:none;
-  min-width:0;max-width:8rem;
+  min-width:0;width:100%;max-width:8rem;justify-self:end;
   border:1px solid var(--line);border-radius:999px;
   background-color:var(--card);
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%2364748B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
