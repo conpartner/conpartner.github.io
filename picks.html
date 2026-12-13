@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>소상공인 추천 장비·꿀템 | 매장과 1인 기업에 실제로 쓰이는 도구 — 피클 스튜디오</title>
-<meta name="description" content="매장 계산대, 1인 사무실, 외국인 응대, 생활 자리에서 반복되는 손을 줄여 주는 장비와 꿀템을 네 갈래로 정리했습니다. 무엇을 어떤 기준으로 고르면 되는지, 어느 피클 에피소드에서 다뤘는지 함께 안내합니다. 제휴 링크는 준비 중이며, 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다." />
+<meta name="description" content="매장 계산대, 1인 사무실, 외국인 응대, 생활 자리에서 반복되는 손을 줄여 주는 장비와 꿀템을 네 갈래로 정리했습니다. 무엇을 어떤 기준으로 고르면 되는지, 어느 피클 에피소드에서 다뤘는지 함께 안내합니다. 1호 상품은 토스쇼핑 쉐어링크로 연결되며, 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다." />
 <meta name="keywords" content="소상공인 추천 장비, 매장 장비, QR 리뷰 스탠드, 라벨프린터, 핀마이크, 번역 이어폰, 1인기업 업무도구, 생활 꿀템, 피클스튜디오, 쉐어링크, 제휴 링크, 대가성 표시" />
 <meta name="author" content="피클 스튜디오 (Pickle Studio)" />
 <link rel="canonical" href="https://conpartner.github.io/picks.html" />
@@ -167,10 +167,67 @@
   .picks-foot .pf-qr img { width: 112px; height: auto; background: #fff; padding: 5px; border-radius: 8px; border: 1px solid var(--line); }
   .picks-foot .pf-qr span { font-size: 11.5px; color: var(--muted); }
   .picks-foot .pf-copy { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
+  /* 1호 상품 — 진행 중인 쉐어링크 */
+  .feat {
+    background: linear-gradient(180deg, #fff8f2 0%, #fffdfa 100%);
+    border: 2px solid #f3c6ab;
+    border-radius: 20px;
+    padding: 18px 18px 14px;
+    margin: 24px 0 10px;
+  }
+  .feat.is-closed { background: #f5f4f1; border-color: var(--line-strong); }
+  .feat-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .feat-no {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+    color: #fff; background: var(--accent); padding: 4px 11px; border-radius: 999px;
+  }
+  .feat-exp {
+    margin-left: auto; white-space: nowrap;
+    font-size: 12.5px; font-weight: 800; color: #a83f10;
+    background: #ffe4d2; border: 1px solid #f3c6ab;
+    padding: 4px 11px; border-radius: 999px;
+  }
+  .feat.is-closed .feat-exp { color: var(--muted); background: #eceae5; border-color: var(--line-strong); }
+  .feat-body { display: flex; gap: 14px; align-items: flex-start; }
+  .feat-img {
+    flex: 0 0 104px; width: 104px; height: 104px; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 14px; background: #fff;
+  }
+  .feat-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .feat-info { flex: 1; min-width: 0; }
+  .feat-info h2 { margin: 0 0 7px; font-size: 19px; line-height: 1.4; }
+  .feat-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; font-size: 12.5px; }
+  .feat-src, .feat-star { padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+  .feat-src { background: #eef3fa; color: var(--navy); }
+  .feat-star { background: var(--accent-soft); color: #a83f10; }
+  .feat-why { margin: 0 0 12px; font-size: 14.5px; line-height: 1.72; }
+  .feat-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .feat-btn {
+    display: inline-block; border: 0;
+    background: var(--navy); color: #fff;
+    font-size: 15px; font-weight: 800; padding: 11px 20px; border-radius: 999px;
+  }
+  .feat-btn:hover { background: #12203a; border-bottom: 0; }
+  .feat-btn[aria-disabled="true"] { background: #c9ccd3; cursor: default; }
+  .feat-btn[aria-disabled="true"]:hover { background: #c9ccd3; }
+  .feat-period { font-size: 12.5px; color: var(--muted); }
+  .feat-ch {
+    display: inline-block; margin: 11px 0 0;
+    font-size: 12.5px; color: var(--navy); background: #fff;
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 12px;
+  }
+  .feat-ch b { color: var(--accent); }
+  .feat.is-target { box-shadow: 0 0 0 4px rgba(232, 93, 34, 0.16); }
+  .feat .pick-ad { margin-top: 12px; }
+  .feat .pick-ad.idline { padding-top: 7px; border-top: 0; }
   @media (max-width: 480px) {
     .disc { padding: 15px 14px; font-size: 14px; }
     .epref { font-size: 13.5px; }
     .pick { padding: 16px 15px 12px; }
+    .feat { padding: 15px 14px 12px; }
+    .feat-img { flex-basis: 86px; width: 86px; height: 86px; }
+    .feat-info h2 { font-size: 17px; }
+    .feat-btn { font-size: 14px; padding: 10px 16px; }
   }
 </style>
 <script type="application/ld+json">
@@ -221,7 +278,7 @@
     <span class="dlabel">광고·대가성 안내</span>
     <p>이 페이지는 <strong>토스쇼핑 쉐어링크, 쿠팡 파트너스, G마켓 큐레이터, 네이버 쇼핑커넥트</strong> 등 제휴 활동의 일환으로 운영됩니다. 페이지에 놓인 상품 링크를 통해 구매가 발생하면 피클 스튜디오는 해당 플랫폼으로부터 일정 수수료를 지급받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.</p>
     <p>어떤 상품을 어떤 순서로 놓을지는 <strong>매장에서 반복되는 불편을 기준으로 피클 스튜디오가 직접 정했습니다</strong>. 수수료가 높다는 이유로 순서를 바꾸지 않습니다.</p>
-    <p>현재 제휴 링크는 발급 전이라 각 카드의 버튼이 <strong>제휴 링크 준비 중(1단계 연결 후 오픈)</strong>으로 표시되어 있습니다. 링크가 열리면 이 안내와 카드별 문구를 함께 유지합니다.</p>
+    <p>아래 <strong>1호 상품</strong>은 토스쇼핑 쉐어링크로 실제 연결되어 있고, 나머지 카드는 링크 발급 전이라 버튼이 <strong>제휴 링크 준비 중(1단계 연결 후 오픈)</strong>으로 표시되어 있습니다. 링크가 열리면 이 안내와 카드별 문구를 함께 유지합니다.</p>
   </div>
 
   <div class="disc ai">
@@ -235,12 +292,40 @@
     <h1>소상공인 추천 장비·꿀템<br />하루의 손을 줄여 주는 네 갈래</h1>
     <p class="lead">물건을 많이 아는 것보다, <strong>어디에 놓으면 하루에 몇 번 손이 덜 가는지</strong>가 중요합니다. 계산대, 좁은 책상, 외국인 손님 앞, 그리고 매장과 집 사이의 생활 자리에서 반복되는 일을 기계와 종이 쪽으로 넘기는 도구만 골랐습니다.</p>
     <ul class="meta">
-      <li>기준일 <b>2026. 12. 11.</b></li>
-      <li>수록 <b>17개 아이템 · 4개 카테고리</b></li>
-      <li>링크 상태 <b>제휴 링크 준비 중</b></li>
+      <li>기준일 <b>2026. 12. 13.</b></li>
+      <li>수록 <b>17개 아이템 + 1호 상품 · 4개 카테고리</b></li>
+      <li>링크 상태 <b>1호 상품 연결 · 나머지 준비 중</b></li>
       <li>가격 <b>판매처에서 확인</b></li>
     </ul>
   </header>
+
+  <!-- 1호 상품 — 유효기간(expiresAt)이 지나면 스크립트가 '마감'으로 전환합니다. -->
+  <section class="feat" id="feat-mandou" aria-labelledby="feat-title-mandou">
+    <div class="feat-top">
+      <span class="feat-no">1호 상품</span>
+      <span class="feat-exp" id="feat-exp">~12.20까지</span>
+    </div>
+    <div class="feat-body">
+      <div class="feat-img">
+        <img src="assets/mandou.jpg" alt="장인의주방 호떡 군만두 960g 2개 상품 이미지" width="104" height="104" loading="lazy" />
+      </div>
+      <div class="feat-info">
+        <h2 id="feat-title-mandou">장인의주방 호떡 군만두, 960g, 2개</h2>
+        <div class="feat-meta">
+          <span class="feat-src">토스쇼핑</span>
+          <span class="feat-star">평점 5.0</span>
+        </div>
+        <p class="feat-why">960g 두 봉지 구성입니다. 매장에서 곁들이는 간단한 메뉴나 집에서 데워 먹는 한 끼로 쓰기 좋고, 유효기간이 짧은 특가 상품이라 기간 안에만 안내합니다.</p>
+        <div class="feat-acts">
+          <a class="feat-btn" id="feat-cta" href="https://toss.shopping/_m/9IGuMLQ1" target="_blank" rel="noopener noreferrer" data-item="mandou">보러 가기 →</a>
+          <span class="feat-period" id="feat-period">진행 기간 2026.12.13 ~ 2026.12.20</span>
+        </div>
+        <p class="feat-ch" id="feat-ch" hidden></p>
+      </div>
+    </div>
+    <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 토스쇼핑으로부터 일정 수수료를 받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.</p>
+    <p class="pick-ad idline">이 상품은 외부 제휴(식별 불가)로 관리합니다. 누가 구매했는지는 토스쇼핑이 알려 주지 않으며, 피클 스튜디오는 정산 합계만 확인합니다.</p>
+  </section>
 
   <div class="pick-note">
     <p><b>이 페이지를 읽는 방법.</b> 각 카드에는 ① 어떤 상황에서 쓰는지, ② 살 때 무엇을 확인하면 되는지, ③ 어느 피클 에피소드에서 다뤘는지가 함께 적혀 있습니다. 가격, 재고, 배송은 판매처 사정에 따라 달라지므로 이 페이지에 숫자로 적지 않았습니다. 구매 전 판매처 화면에서 확인해 주세요.</p>
@@ -563,8 +648,105 @@
     <img src="qr.png" alt="피클 스튜디오 웹사이트 QR 코드" width="112" height="143" loading="lazy" />
     <span>스마트폰 카메라로 스캔</span>
   </div>
-  <p class="pf-copy">© 2026 피클 스튜디오 (Pickle Studio) · 이 페이지의 상품 링크는 제휴 활동의 일환으로, 구매 시 일정 수수료를 지급받습니다. 수록 내용은 2026년 12월 11일 기준이며 이후 달라질 수 있습니다.</p>
+  <p class="pf-copy">© 2026 피클 스튜디오 (Pickle Studio) · 이 페이지의 상품 링크는 제휴 활동의 일환으로, 구매 시 일정 수수료를 지급받습니다. 수록 내용은 2026년 12월 13일 기준이며 이후 달라질 수 있습니다.</p>
   <span class="tags">#피클스튜디오 #피클AI #AI비서 #ThinkAndImagine #1인기업 #소상공인AI #매장장비 #업무도구 #생활꿀템 #AI활용법 #업무자동화</span>
 </footer>
+<script>
+/* 어필리에이터 정책 — 상품 데이터·유효기간·유입 경로 처리
+   ① 유효기간: 시작일 2026-12-13 + 7일 = 만료 2026-12-20(한국시간). 만료일이 지나면 '마감'으로 전환하고 링크를 잠급니다. 만료 하루 전(2026-12-19) 알림은 피클이 아침 브리핑에서 확인합니다.
+   ② 유입 경로: ?item=상품코드&utm_source=youtube|ig|kakao|band|tiktok|daangn|pickle_app — 어느 상품·어느 채널로 들어왔는지 화면에 표시하고, 보러 가기 클릭을 기록합니다.
+   ③ 구매자 식별: 외부 제휴는 식별 불가(구분 '외부제휴(식별불가)'), 직접 관리 품목은 시트에서 따로 관리합니다.
+   상품을 더할 때는 PRODUCTS에 항목을 추가하고 카드의 data-item과 맞춥니다. */
+(function () {
+  "use strict";
+  var PRODUCTS = {
+    mandou: {
+      code: "mandou",
+      name: "장인의주방 호떡 군만두, 960g, 2개",
+      start: "2026-12-13",
+      expires: "2026-12-20",
+      alertOn: "2026-12-19",
+      kind: "외부제휴(식별불가)",
+      url: "https://toss.shopping/_m/9IGuMLQ1"
+    }
+  };
+  var CHANNELS = {
+    youtube: "유튜브", ig: "인스타그램", kakao: "카카오톡 채널",
+    band: "네이버 밴드", tiktok: "틱톡", daangn: "당근",
+    pickle_app: "피클 스튜디오 미니앱"
+  };
+
+  function kstToday() {
+    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+  function mmdd(iso) {
+    var p = iso.split("-");
+    return Number(p[1]) + "." + Number(p[2]);
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var itemCode = (params.get("item") || "").toLowerCase();
+  var channelCode = (params.get("utm_source") || "").toLowerCase();
+  var channelName = CHANNELS[channelCode] || "";
+  var product = PRODUCTS[itemCode] || null;
+
+  if (product) {
+    var card = document.getElementById("feat-" + product.code);
+    if (card) {
+      var today = kstToday();
+      var closed = today > product.expires;
+      var expEl = document.getElementById("feat-exp");
+      var cta = document.getElementById("feat-cta");
+      var periodEl = document.getElementById("feat-period");
+
+      /* ① 유효기간 자동 처리 */
+      if (closed) {
+        card.classList.add("is-closed");
+        if (expEl) expEl.textContent = "모집 마감";
+        if (periodEl) periodEl.textContent = "진행 기간 " + product.start.replace(/-/g, ".") + " ~ " + product.expires.replace(/-/g, ".") + " (종료)";
+        if (cta) {
+          cta.removeAttribute("href");
+          cta.removeAttribute("target");
+          cta.setAttribute("aria-disabled", "true");
+          cta.textContent = "마감된 상품";
+        }
+      } else if (expEl) {
+        expEl.textContent = "~" + mmdd(product.expires) + "까지";
+      }
+
+      /* ② 유입 경로 표시 */
+      if (channelName) {
+        card.classList.add("is-target");
+        var chEl = document.getElementById("feat-ch");
+        if (chEl) {
+          chEl.hidden = false;
+          chEl.textContent = "유입 채널 · " + channelName + "에서 들어오셨습니다";
+        }
+        try {
+          sessionStorage.setItem("ps_picks_entry", JSON.stringify({
+            item: product.code, channel: channelCode, ts: new Date().toISOString()
+          }));
+        } catch (e) {}
+      }
+
+      /* 클릭 기록 — 채널별 유입 성과를 피클이 확인할 수 있게 남깁니다 */
+      if (cta && cta.tagName === "A") {
+        cta.setAttribute("data-channel", channelCode || "direct");
+        cta.addEventListener("click", function () {
+          if (closed) return;
+          try {
+            var key = "ps_picks_clicks";
+            var log = JSON.parse(localStorage.getItem(key) || "[]");
+            if (!Array.isArray(log)) log = [];
+            log.push({ item: product.code, channel: channelCode || "direct", ts: new Date().toISOString() });
+            if (log.length > 200) log = log.slice(-200);
+            localStorage.setItem(key, JSON.stringify(log));
+          } catch (e) {}
+        });
+      }
+    }
+  }
+})();
+</script>
 </body>
 </html>
