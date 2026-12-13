@@ -931,7 +931,7 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
             </button>
             <div class="tg-body" id="sec-s2"><div class="tg-in"><div class="tg-pad">
               <div class="f">
-                <div class="seg" id="segCycle" role="group" aria-label="매출 주기 구분">
+                <div class="seg" id="segCycle" role="group" aria-label="매출 주기 구분" data-i18n-aria="sec2">
                   <button type="button" data-v="irregular" aria-pressed="true" data-i18n="cycleIrr">비정기</button>
                   <button type="button" data-v="regular" aria-pressed="false" data-i18n="cycleReg">정기</button>
                 </div>
@@ -964,7 +964,7 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
             <div class="tg-body" id="sec-s3"><div class="tg-in"><div class="tg-pad">
               <div class="f">
                 <label class="f-l" data-i18n="fUse">매출 구분</label>
-                <div class="seg uses" id="segUse" role="group" aria-label="매출 구분">
+                <div class="seg uses" id="segUse" role="group" aria-label="매출 구분" data-i18n-aria="fUse">
                   <button type="button" data-v="b2c" aria-pressed="true" data-i18n="usePersonal">개인 매출(B2C)</button>
                   <button type="button" data-v="b2b" aria-pressed="false" data-i18n="useBusiness">사업용 매출(B2B)</button>
                 </div>
@@ -972,14 +972,14 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
               </div>
               <div class="f">
                 <label class="f-l" data-i18n="paidLab">입금 상태</label>
-                <div class="seg sm paids" id="segPaid" role="group" aria-label="입금 상태">
+                <div class="seg sm paids" id="segPaid" role="group" aria-label="입금 상태" data-i18n-aria="paidLab">
                   <button type="button" data-v="paid" aria-pressed="true" data-i18n="paidDone">입금 완료</button>
                   <button type="button" data-v="due" aria-pressed="false" data-i18n="paidDue">미수금</button>
                 </div>
               </div>
               <div class="f">
                 <label class="f-l" data-i18n="kindLab">매출 종류</label>
-                <div class="seg sm kinds" id="segKind" role="group" aria-label="매출 종류">
+                <div class="seg sm kinds" id="segKind" role="group" aria-label="매출 종류" data-i18n-aria="kindLab">
                   <button type="button" data-v="sale" aria-pressed="true" data-i18n="kindSale">정상 매출</button>
                   <button type="button" data-v="refund" aria-pressed="false" data-i18n="kindRefund">반품·취소(−)</button>
                 </div>
@@ -1067,7 +1067,7 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
               <span class="ex-note" id="csvHint" data-i18n="csvHint">위에서 고른 기간과 조건 그대로, 엑셀에서 바로 열리는 파일로 내려받습니다.</span>
             </div>
 
-            <div class="seg tabs" id="segTab" role="tablist" aria-label="통계 구분">
+            <div class="seg tabs" id="segTab" role="tablist" aria-label="통계 구분" data-i18n-aria="statsHead">
               <button type="button" data-tab="period" aria-pressed="true" data-i18n="tabPeriod">기간별 매출 현황</button>
               <button type="button" data-tab="cycle" aria-pressed="false" data-i18n="tabCycle">주기별 현황</button>
             </div>
@@ -1075,7 +1075,7 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
             <div id="tabPeriod">
               <div class="f" style="margin:11px 0 0">
                 <label class="f-l" data-i18n="groupLab">묶어 보기</label>
-                <div class="seg sm" id="segGroup" role="group" aria-label="묶어 보기">
+                <div class="seg sm" id="segGroup" role="group" aria-label="묶어 보기" data-i18n-aria="groupLab">
                   <button type="button" data-v="item" aria-pressed="true" data-i18n="gItem">품목별</button>
                   <button type="button" data-v="pay" aria-pressed="false" data-i18n="gPay">결제수단별</button>
                   <button type="button" data-v="use" aria-pressed="false" data-i18n="gUse">매출 구분별</button>
