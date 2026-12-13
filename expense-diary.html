@@ -140,16 +140,20 @@ input,select,textarea{font-family:inherit;font-size:1rem}
 @media (min-width:720px){ .page{padding-left:22px;padding-right:22px} }
 
 /* ── 상단 ─────────────────────────────────────────────── */
-.top{display:flex;align-items:center;gap:8px;min-width:0}
+.bar{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;min-width:0}
 .brand{
-  display:inline-flex;align-items:center;gap:6px;min-width:0;
+  display:inline-flex;align-items:center;gap:6px;min-width:0;justify-self:start;
   font-size:.74rem;font-weight:800;letter-spacing:.02em;
   color:var(--accent);background:var(--accent-soft);
   border:1px solid rgba(234,88,12,.20);border-radius:999px;padding:4px 10px 4px 8px;
 }
 .ctrls{
-  margin:9px 0 0;display:grid;grid-template-columns:auto auto minmax(0,1fr);
+  display:grid;grid-template-columns:auto auto minmax(0,1fr);
   align-items:center;gap:7px;min-width:0;
+}
+@media (min-width:560px){
+  .bar{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .ctrls{grid-template-columns:auto auto auto;justify-content:end}
 }
 .fsgrp{
   display:flex;align-items:center;gap:0;background:var(--card);
@@ -574,35 +578,35 @@ textarea.inp{resize:vertical;min-height:62px}
     </nav>
   </div>
 
-  <div class="top">
+  <div class="bar">
     <span class="brand">📒 지출일기</span>
-  </div>
 
-  <div class="ctrls">
-    <button class="pill" id="expandAll" type="button" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
-    <div class="fsgrp" role="group" aria-label="글씨 크기">
-      <button class="fsb" id="fsDown" type="button" aria-label="글씨 작게">가<i>−</i></button>
-      <span class="fsv" id="fsVal">17</span>
-      <button class="fsb" id="fsUp" type="button" aria-label="글씨 크게">가<i>+</i></button>
+    <div class="ctrls">
+      <button class="pill" id="expandAll" type="button" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" id="fsDown" type="button" aria-label="글씨 작게">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" id="fsUp" type="button" aria-label="글씨 크게">가<i>+</i></button>
+      </div>
+      <select class="langsel" id="langSel" aria-label="언어" data-i18n-aria="langLab">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文(简体)</option>
+        <option value="zh-TW">中文(繁體)</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="th">ไทย</option>
+        <option value="id">Bahasa Indonesia</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="ru">Русский</option>
+        <option value="ar">العربية</option>
+        <option value="hi">हिन्दी</option>
+      </select>
     </div>
-    <select class="langsel" id="langSel" aria-label="언어" data-i18n-aria="langLab">
-      <option value="ko">한국어</option>
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-      <option value="zh">中文(简体)</option>
-      <option value="zh-TW">中文(繁體)</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-      <option value="de">Deutsch</option>
-      <option value="vi">Tiếng Việt</option>
-      <option value="th">ไทย</option>
-      <option value="id">Bahasa Indonesia</option>
-      <option value="pt">Português</option>
-      <option value="it">Italiano</option>
-      <option value="ru">Русский</option>
-      <option value="ar">العربية</option>
-      <option value="hi">हिन्दी</option>
-    </select>
   </div>
 
   <header class="hero">
