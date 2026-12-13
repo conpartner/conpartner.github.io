@@ -5587,7 +5587,7 @@ function parseSlip(raw){
     var nums = numList(line);
     if(!nums.length) return;
     var name = line.replace(/\d[\d,]*(?:\.\d+)?/g, ' ')
-      .replace(/[x×*:·.…,=_\-\[\]()]/g, ' ')
+      .replace(/[x×*:·.…,=\-\[\]()]/g, ' ')
       .replace(/\s+/g, ' ').trim();
     if(name.length < 1) return;
     if(name.replace(/[^가-힣A-Za-z]/g, '').length < 1) return;
@@ -5857,7 +5857,7 @@ function bind(){
     var parsed = parseSlip(txt);
     applyParsed(parsed, false);
     photoChip.textContent = queue.length ? t('photoChipOk') : t('photoChipNo');
-    pStat.textContent = queue.length ? t('pstatOcrOk') : t('pasteNone');
+    pStat.textContent = queue.length ? t('pasteDone', { n: queue.length }) : t('pasteNone');
     toast(queue.length ? t('pasteDone', { n: queue.length }) : t('pasteNone'));
   });
   queueEl.addEventListener('click', function(e){
