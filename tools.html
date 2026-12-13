@@ -1021,9 +1021,9 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       <p class="slogan">Think and imagine.</p>
       <p class="who" data-i18n="who">피클 스튜디오 · 혼자 일하는 사장님의 도구를 만듭니다</p>
       <div class="links">
-        <span class="mailtext"><span data-i18n="emailLabel">이메일</span> jinhonet@gmail.com</span>
-        <a href="https://pf.kakao.com/_ZyZxmX" data-i18n="kakao">카카오톡 채널</a>
-        <a href="https://www.youtube.com/@AI-shortcontents" data-i18n="youtube">유튜브</a>
+        <span class="mailtext"><span data-i18n="emailLabel"><span data-i18n="emailLabel">이메일</span></span> jinhonet@gmail.com</span>
+        <a href="https://pf.kakao.com/_ZyZxmX" data-i18n="kakao"><span data-i18n="kakao">카카오톡 채널</span></a>
+        <a href="https://www.youtube.com/@AI-shortcontents" data-i18n="youtube"><span data-i18n="youtube">유튜브</span></a>
         <a href="https://conpartner.github.io/" data-i18n="website">웹사이트</a>
       </div>
       <p class="fine" data-i18n="fine">시안·계산·장부·지원금 정보는 참고용입니다. 인쇄 전 인쇄소의 재단·해상도 기준을, 지원금은 신청 전 공고 원문을 확인해 주세요. 이 도구함은 제도나 요금이 바뀌면 피클 스튜디오가 고쳐 둡니다.</p>
@@ -1062,50 +1062,50 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       <div class="editor">
         <div class="panel">
           <div class="field">
-            <span class="flabel">시안 종류</span>
+            <span class="flabel"><span data-i18n="t1type">시안 종류</span></span>
             <div class="seg" role="group" aria-label="시안 종류">
-              <button type="button" class="segbtn" data-type="banner" aria-pressed="true">가로 현수막</button>
-              <button type="button" class="segbtn" data-type="xban" aria-pressed="false">세로 배너</button>
-              <button type="button" class="segbtn" data-type="menu" aria-pressed="false">매장 메뉴판</button>
+              <button type="button" class="segbtn" data-type="banner" aria-pressed="true"><span data-i18n="t1banner">가로 현수막</span></button>
+              <button type="button" class="segbtn" data-type="xban" aria-pressed="false"><span data-i18n="t1xban">세로 배너</span></button>
+              <button type="button" class="segbtn" data-type="menu" aria-pressed="false"><span data-i18n="t1menu">매장 메뉴판</span></button>
             </div>
           </div>
 
           <label class="field">
-            <span class="flabel">가게 이름</span>
+            <span class="flabel"><span data-i18n="t1shop">가게 이름</span></span>
             <input type="text" id="bmShop" value="정담 손칼국수" maxlength="24" placeholder="예: 정담 손칼국수">
           </label>
 
           <label class="field">
-            <span class="flabel">대표 문구 <em>가장 크게 들어갑니다</em></span>
+            <span class="flabel"><span data-i18n="t1head">대표 문구</span><em>가장 크게 들어갑니다</em></span>
             <input type="text" id="bmHead" value="겨울 김치수제비" maxlength="40" placeholder="예: 겨울 김치수제비">
           </label>
 
           <label class="field">
-            <span class="flabel">보조 문구 <em>비워 두어도 됩니다</em></span>
+            <span class="flabel"><span data-i18n="t1sub">보조 문구</span><em>비워 두어도 됩니다</em></span>
             <input type="text" id="bmSub" value="국물까지 남기지 않는 맛" maxlength="60" placeholder="예: 매일 아침 직접 담그는 김치">
           </label>
 
           <label class="field">
-            <span class="flabel" id="bmPriceLabel">가격·혜택 문구 <em>한 줄에 하나씩, 최대 3줄</em></span>
+            <span class="flabel" id="bmPriceLabel"><span data-i18n="t1price">가격·혜택 문구</span><em>한 줄에 하나씩, 최대 3줄</em></span>
             <textarea id="bmPrice" rows="3" maxlength="180" placeholder="김치수제비 9,000원&#10;점심 세트 11,000원">김치수제비 9,000원
 점심 세트 11,000원</textarea>
           </label>
 
           <div class="field">
-            <span class="flabel">컬러 테마</span>
+            <span class="flabel"><span data-i18n="t1theme">컬러 테마</span></span>
             <div class="themes" id="bmThemes"></div>
           </div>
         </div>
       </div>
 
       <aside class="preview" aria-label="시안 미리보기">
-        <div class="pv-head"><span>미리보기</span><span id="pvSize">2000 × 600 px</span></div>
+        <div class="pv-head"><span><span data-i18n="t1preview">미리보기</span></span><span id="pvSize">2000 × 600 px</span></div>
         <div class="canvasbox">
           <canvas id="bmCanvas" width="2000" height="600" aria-label="만든 시안 미리보기"></canvas>
         </div>
         <div class="btns">
-          <button type="button" class="btn-primary" id="bmSave">PNG로 저장</button>
-          <button type="button" class="btn web-only" id="bmPrint">인쇄하기</button>
+          <button type="button" class="btn-primary" id="bmSave"><span data-i18n="t1save">PNG로 저장</span></button>
+          <button type="button" class="btn web-only" id="bmPrint"><span data-i18n="t1print">인쇄하기</span></button>
         </div>
         <p class="hint web-only">저장한 PNG는 인쇄소에 그대로 보내면 됩니다. 인쇄는 A4 한 장에 맞춰 나오니, 현수막 실제 크기는 인쇄소에 한 번 더 확인하세요.</p>
         
@@ -1142,9 +1142,9 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 
     <div class="panel">
       <div class="funktop">
-        <div class="st"><b><span id="gAll">0</span><small>건</small></b><span>모아 둔 공고·혜택</span></div>
-        <div class="st soon"><b><span id="gSoon">0</span><small>건</small></b><span>2주 안에 마감</span></div>
-        <div class="st"><b><span id="gOpen">0</span><small>건</small></b><span>상시·예산 소진 시까지</span></div>
+        <div class="st"><b><span id="gAll">0</span><small>건</small></b><span><span data-i18n="t2stat1">모아 둔 공고·혜택</span></span></div>
+        <div class="st soon"><b><span id="gSoon">0</span><small>건</small></b><span><span data-i18n="t2stat2">2주 안에 마감</span></span></div>
+        <div class="st"><b><span id="gOpen">0</span><small>건</small></b><span><span data-i18n="t2stat3">상시·예산 소진 시까지</span></span></div>
       </div>
 
       <div class="search-box">
@@ -1153,30 +1153,30 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       </div>
 
       <div class="frow">
-        <span class="rlab">대상</span>
+        <span class="rlab"><span data-i18n="t2target">대상</span></span>
         <div class="chips" id="gTarget" role="group" aria-label="대상 선택">
-          <button type="button" class="chip" data-v="all" aria-pressed="true">전체</button>
-          <button type="button" class="chip" data-v="smb" aria-pressed="false">소상공인</button>
-          <button type="button" class="chip" data-v="solo" aria-pressed="false">1인기업·창업</button>
-          <button type="button" class="chip" data-v="senior" aria-pressed="false">중장년</button>
-          <button type="button" class="chip" data-v="anyone" aria-pressed="false">누구나</button>
+          <button type="button" class="chip" data-v="all" aria-pressed="true"><span data-i18n="t2all">전체</span></button>
+          <button type="button" class="chip" data-v="smb" aria-pressed="false"><span data-i18n="t2s1">소상공인</span></button>
+          <button type="button" class="chip" data-v="solo" aria-pressed="false"><span data-i18n="t2s2">1인기업·창업</span></button>
+          <button type="button" class="chip" data-v="senior" aria-pressed="false"><span data-i18n="t2s3">중장년</span></button>
+          <button type="button" class="chip" data-v="anyone" aria-pressed="false"><span data-i18n="t2s4">누구나</span></button>
         </div>
       </div>
 
       <div class="frow">
-        <span class="rlab">분야</span>
+        <span class="rlab"><span data-i18n="t2field">분야</span></span>
         <div class="chips" id="gField" role="group" aria-label="분야 선택">
-          <button type="button" class="chip" data-v="all" aria-pressed="true">전체</button>
-          <button type="button" class="chip" data-v="finance" aria-pressed="false">자금·융자</button>
-          <button type="button" class="chip" data-v="voucher" aria-pressed="false">보조금·바우처</button>
-          <button type="button" class="chip" data-v="market" aria-pressed="false">판로·마케팅</button>
-          <button type="button" class="chip" data-v="edu" aria-pressed="false">교육·컨설팅</button>
-          <button type="button" class="chip" data-v="life" aria-pressed="false">생활·상담</button>
+          <button type="button" class="chip" data-v="all" aria-pressed="true"><span data-i18n="t2all">전체</span></button>
+          <button type="button" class="chip" data-v="finance" aria-pressed="false"><span data-i18n="t2f1">자금·융자</span></button>
+          <button type="button" class="chip" data-v="voucher" aria-pressed="false"><span data-i18n="t2f2">보조금·바우처</span></button>
+          <button type="button" class="chip" data-v="market" aria-pressed="false"><span data-i18n="t2f3">판로·마케팅</span></button>
+          <button type="button" class="chip" data-v="edu" aria-pressed="false"><span data-i18n="t2f4">교육·컨설팅</span></button>
+          <button type="button" class="chip" data-v="life" aria-pressed="false"><span data-i18n="t2f5">생활·상담</span></button>
         </div>
       </div>
 
       <div class="frow">
-        <span class="rlab">지역</span>
+        <span class="rlab"><span data-i18n="t2region">지역</span></span>
         <div class="fbody">
           <div class="hscroll" id="gRegion" role="group" aria-label="지역 선택"></div>
           <p class="rhint">좌우로 넘겨 시·도를 고르세요</p>
@@ -1187,10 +1187,10 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       <hr class="line">
 
       <div class="gbar">
-        <span class="cnt" id="gCount">공고를 불러오는 중입니다</span>
+        <span class="cnt" id="gCount"><span data-i18n="t2loading">공고를 불러오는 중입니다</span></span>
         <span class="sp"></span>
-        <button type="button" class="tinybtn" id="gOpenAll">전체 펼치기</button>
-        <button type="button" class="tinybtn" id="gCloseAll">전체 접기</button>
+        <button type="button" class="tinybtn" id="gOpenAll"><span data-i18n="t2expand">전체 펼치기</span></button>
+        <button type="button" class="tinybtn" id="gCloseAll"><span data-i18n="t2collapse">전체 접기</span></button>
       </div>
 
       <div class="gcards" id="gCards"></div>
@@ -1231,96 +1231,96 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 
     <div class="erp">
       <div class="erpsum">
-        <div class="cell"><span>오늘 매출</span><b id="erpSale">0<small>원</small></b></div>
-        <div class="cell"><span>오늘 지출</span><b id="erpExp">0<small>원</small></b></div>
-        <div class="cell net" id="erpNetBox"><span>오늘 순이익</span><b id="erpNet">0<small>원</small></b></div>
+        <div class="cell"><span><span data-i18n="e_sales">오늘 매출</span></span><b id="erpSale">0<small>원</small></b></div>
+        <div class="cell"><span><span data-i18n="e_exp">오늘 지출</span></span><b id="erpExp">0<small>원</small></b></div>
+        <div class="cell net" id="erpNetBox"><span><span data-i18n="e_net">오늘 순이익</span></span><b id="erpNet">0<small>원</small></b></div>
       </div>
       <div class="monthbar">
-        <span>이번 달 매출 <b id="erpMSale">0</b></span>
-        <span>지출 <b id="erpMExp">0</b></span>
-        <span>순이익 <b id="erpMNet" class="ok">0</b></span>
+        <span><span data-i18n="e_msales">이번 달 매출</span><b id="erpMSale">0</b></span>
+        <span><span data-i18n="e_exp2">지출</span><b id="erpMExp">0</b></span>
+        <span><span data-i18n="e_net2">순이익</span><b id="erpMNet" class="ok">0</b></span>
       </div>
 
       <div class="panel">
         <div class="field">
-          <span class="flabel">무엇을 기록할까요</span>
+          <span class="flabel"><span data-i18n="e_what">무엇을 기록할까요</span></span>
           <div class="seg" id="erpKind" role="group" aria-label="매출 또는 지출">
-            <button type="button" class="segbtn" data-kind="sale" aria-pressed="true">매출</button>
-            <button type="button" class="segbtn" data-kind="exp" aria-pressed="false">지출·매입</button>
+            <button type="button" class="segbtn" data-kind="sale" aria-pressed="true"><span data-i18n="e_salesBtn">매출</span></button>
+            <button type="button" class="segbtn" data-kind="exp" aria-pressed="false"><span data-i18n="e_expBtn">지출·매입</span></button>
           </div>
         </div>
         <label class="field">
-          <span class="flabel">금액 <em>원</em></span>
+          <span class="flabel"><span data-i18n="e_amt">금액</span><em>원</em></span>
           <input type="text" inputmode="numeric" id="erpAmount" placeholder="예: 87,000" autocomplete="off">
         </label>
         <label class="field">
-          <span class="flabel">내용 <em>한 줄이면 됩니다</em></span>
+          <span class="flabel"><span data-i18n="e_desc">내용</span><em>한 줄이면 됩니다</em></span>
           <input type="text" id="erpLabel" placeholder="예: 점심 세트 18건" maxlength="60" autocomplete="off">
         </label>
         <label class="field">
-          <span class="flabel">날짜</span>
+          <span class="flabel"><span data-i18n="e_date">날짜</span></span>
           <input type="date" id="erpDate">
         </label>
         <div class="btns">
-          <button type="button" class="btn-primary" id="erpSave">장부에 기록하기</button>
+          <button type="button" class="btn-primary" id="erpSave"><span data-i18n="e_save">장부에 기록하기</span></button>
         </div>
         <p class="hint" id="erpMsg" role="status" aria-live="polite"></p>
       </div>
 
       <details class="fold">
-        <summary>최근 7일 흐름 <span class="fnum" id="erp7Total">0원</span></summary>
+        <summary><span data-i18n="e_flow">최근 7일 흐름</span><span class="fnum" id="erp7Total">0원</span></summary>
         <div class="fold-b">
           <div class="bars" id="erpBars"></div>
-          <p class="hint">막대는 날짜별 <b>매출</b>입니다. 지출이 많은 날은 기록 목록에서 바로 확인하세요.</p>
+          <p class="hint">막대는 날짜별 <b><span data-i18n="e_salesBtn">매출</span></b>입니다. 지출이 많은 날은 기록 목록에서 바로 확인하세요.</p>
         </div>
       </details>
 
       <details class="fold">
-        <summary>장부 기록 <span class="fsum">오늘과 최근 기록을 최신순으로</span></summary>
+        <summary><span data-i18n="e_book">장부 기록</span><span class="fsum">오늘과 최근 기록을 최신순으로</span></summary>
         <div class="fold-b">
           <div id="erpList"></div>
           <p class="empt" id="erpEmpty" hidden>아직 기록이 없습니다. 위에서 금액과 내용만 넣으면 오늘 장부가 열립니다.</p>
           <div class="btns">
-            <button type="button" class="btn" id="erpMore">지난 기록 보기</button>
+            <button type="button" class="btn" id="erpMore"><span data-i18n="e_past">지난 기록 보기</span></button>
           </div>
         </div>
       </details>
 
       <details class="fold">
-        <summary>월간 손익 자세히 <span class="fsum" id="erpMonthNote">이번 달 기록으로 계산</span></summary>
+        <summary><span data-i18n="e_month">월간 손익 자세히</span><span class="fsum" id="erpMonthNote">이번 달 기록으로 계산</span></summary>
         <div class="fold-b">
           <div class="monthbar">
-            <span>매출 <b id="erpMSale2">0</b></span>
-            <span>지출 <b id="erpMExp2">0</b></span>
-            <span>순이익 <b id="erpMNet2" class="ok">0</b></span>
+            <span><span data-i18n="e_salesBtn">매출</span><b id="erpMSale2">0</b></span>
+            <span><span data-i18n="e_exp2">지출</span><b id="erpMExp2">0</b></span>
+            <span><span data-i18n="e_net2">순이익</span><b id="erpMNet2" class="ok">0</b></span>
           </div>
           <p class="hint" id="erpMonthLine">기록이 쌓이면 이번 달 하루 평균과 남은 날 목표까지 함께 보여 드립니다.</p>
         </div>
       </details>
 
       <details class="fold">
-        <summary>재고 메모 <span class="fnum" id="erpInvLow">0</span></summary>
+        <summary><span data-i18n="e_stock">재고 메모</span><span class="fnum" id="erpInvLow">0</span></summary>
         <div class="fold-b">
           <div class="dual">
             <label class="field">
-              <span class="flabel">품목</span>
+              <span class="flabel"><span data-i18n="e_item">품목</span></span>
               <input type="text" id="erpInvName" placeholder="예: 원두" maxlength="24" autocomplete="off">
             </label>
             <label class="field">
-              <span class="flabel">단위</span>
+              <span class="flabel"><span data-i18n="e_unit">단위</span></span>
               <input type="text" id="erpInvUnit" placeholder="kg · 개 · 병" maxlength="8" autocomplete="off">
             </label>
             <label class="field">
-              <span class="flabel">지금 수량</span>
+              <span class="flabel"><span data-i18n="e_qty">지금 수량</span></span>
               <input type="text" inputmode="decimal" id="erpInvQty" placeholder="0" autocomplete="off">
             </label>
             <label class="field">
-              <span class="flabel">이 아래면 발주</span>
+              <span class="flabel"><span data-i18n="e_reorder">이 아래면 발주</span></span>
               <input type="text" inputmode="decimal" id="erpInvSafe" placeholder="0" autocomplete="off">
             </label>
           </div>
           <div class="btns">
-            <button type="button" class="btn" id="erpInvAdd">품목 추가</button>
+            <button type="button" class="btn" id="erpInvAdd"><span data-i18n="e_additem">품목 추가</span></button>
           </div>
           <div id="erpInvList"></div>
           <p class="empt" id="erpInvEmpty" hidden>등록한 품목이 없습니다. 자주 쓰는 재료 두세 개부터 넣어 보세요.</p>
@@ -1329,20 +1329,20 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       </details>
 
       <details class="fold">
-        <summary>단골 메모 <span class="fnum" id="erpFanCount">0</span></summary>
+        <summary><span data-i18n="e_regular">단골 메모</span><span class="fnum" id="erpFanCount">0</span></summary>
         <div class="fold-b">
           <div class="dual">
             <label class="field">
-              <span class="flabel">이름·부르는 말</span>
+              <span class="flabel"><span data-i18n="e_name">이름·부르는 말</span></span>
               <input type="text" id="erpFanName" placeholder="예: 3번 테이블 김 사장님" maxlength="30" autocomplete="off">
             </label>
             <label class="field">
-              <span class="flabel">메모</span>
+              <span class="flabel"><span data-i18n="e_memo">메모</span></span>
               <input type="text" id="erpFanMemo" placeholder="예: 아메리카노 연하게, 오전 8시" maxlength="80" autocomplete="off">
             </label>
           </div>
           <div class="btns">
-            <button type="button" class="btn" id="erpFanAdd">단골 추가</button>
+            <button type="button" class="btn" id="erpFanAdd"><span data-i18n="e_addreg">단골 추가</span></button>
           </div>
           <div id="erpFanList"></div>
           <p class="empt" id="erpFanEmpty" hidden>단골을 적어 두면 다음 방문에 바로 맞춰 드릴 수 있습니다.</p>
@@ -1387,33 +1387,33 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 
     <div class="calc">
       <div class="calc-peek" aria-hidden="true">
-        <span>건당 순이익</span><b id="peekProfit">-</b>
+        <span><span data-i18n="c_net">건당 순이익</span></span><b id="peekProfit">-</b>
         <span class="sep"></span>
-        <span>마진</span><b id="peekMargin">-</b>
+        <span><span data-i18n="c_margin">마진</span></span><b id="peekMargin">-</b>
       </div>
       <div class="panel">
         <label class="field">
-          <span class="flabel">판매가 <em>원</em></span>
+          <span class="flabel"><span data-i18n="c_price">판매가</span><em>원</em></span>
           <input type="text" inputmode="numeric" id="cPrice" value="9,000">
         </label>
         <label class="field">
-          <span class="flabel">원가 <em>재료·매입가, 원</em></span>
+          <span class="flabel"><span data-i18n="c_cost">원가</span><em>재료·매입가, 원</em></span>
           <input type="text" inputmode="numeric" id="cCost" value="3,500">
         </label>
         <label class="field">
-          <span class="flabel">카드 수수료 <em>%</em></span>
+          <span class="flabel"><span data-i18n="c_card">카드 수수료</span><em>%</em></span>
           <input type="text" inputmode="decimal" id="cCard" value="1.5">
         </label>
         <label class="field">
-          <span class="flabel">배달·플랫폼 수수료 <em>%</em></span>
+          <span class="flabel"><span data-i18n="c_delivery">배달·플랫폼 수수료</span><em>%</em></span>
           <input type="text" inputmode="decimal" id="cDeliv" value="12">
         </label>
         <label class="field">
-          <span class="flabel">포장·부자재 <em>한 건당, 원</em></span>
+          <span class="flabel"><span data-i18n="c_pack">포장·부자재</span><em>한 건당, 원</em></span>
           <input type="text" inputmode="numeric" id="cPack" value="300">
         </label>
         <label class="field">
-          <span class="flabel">월 고정비 <em>임대료·인건비·공과금, 원</em></span>
+          <span class="flabel"><span data-i18n="c_fixed">월 고정비</span><em>임대료·인건비·공과금, 원</em></span>
           <input type="text" inputmode="numeric" id="cFixed" value="1,800,000">
         </label>
         <p class="calc-note">부가세와 소득세, 4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.</p>
@@ -1422,13 +1422,13 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       <div>
         <div class="results">
           <div class="result main" id="rProfitBox">
-            <span id="rProfitLabel">건당 순이익</span>
+            <span id="rProfitLabel"><span data-i18n="c_net">건당 순이익</span></span>
             <b id="rProfit">0</b>
           </div>
-          <div class="result"><span>마진율</span><b id="rMargin">0</b></div>
-          <div class="result"><span>건당 수수료·부자재</span><b id="rFee">0</b></div>
-          <div class="result"><span>월 손익분기</span><b id="rBep">0</b></div>
-          <div class="result"><span>하루 필요 판매</span><b id="rDay">0</b></div>
+          <div class="result"><span><span data-i18n="c_rate">마진율</span></span><b id="rMargin">0</b></div>
+          <div class="result"><span><span data-i18n="c_fee">건당 수수료·부자재</span></span><b id="rFee">0</b></div>
+          <div class="result"><span><span data-i18n="c_break">월 손익분기</span></span><b id="rBep">0</b></div>
+          <div class="result"><span><span data-i18n="c_daily">하루 필요 판매</span></span><b id="rDay">0</b></div>
         </div>
         <p class="calc-line" id="calcLine">판매가를 넣으면 계산이 시작됩니다.</p>
         <p class="calc-note">하루 필요 판매는 한 달 30일 영업 기준입니다. 실제 영업일이 26일이라면 그 수로 나눠 보세요.</p>
@@ -1466,101 +1466,101 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
     <div class="plan">
       <div class="plancol">
         <details class="fold">
-          <summary>01 주제·제목 <span class="fnum" id="shCount">0</span></summary>
+          <summary><span data-i18n="s1">01 주제·제목</span><span class="fnum" id="shCount">0</span></summary>
           <div class="fold-b">
             <label class="field">
-              <span class="flabel">주제 <em>한 문장이면 충분합니다</em></span>
+              <span class="flabel"><span data-i18n="s_topic">주제</span><em>한 문장이면 충분합니다</em></span>
               <textarea id="shTopic" rows="2" maxlength="300" placeholder="예: 겨울에 잘 팔리는 김치수제비를 아침에 준비하는 법"></textarea>
             </label>
             <label class="field">
-              <span class="flabel">제목 <em>표지에 크게, 엔터로 두 줄까지</em></span>
+              <span class="flabel"><span data-i18n="s_title">제목</span><em>표지에 크게, 엔터로 두 줄까지</em></span>
               <textarea id="shTitle" rows="2" maxlength="120" placeholder="예: 겨울 아침 30분&#10;김치수제비 준비"></textarea>
             </label>
             <label class="field">
-              <span class="flabel">부제 <em>표지에서 제목을 받쳐 주는 한 줄</em></span>
+              <span class="flabel"><span data-i18n="s_sub">부제</span><em>표지에서 제목을 받쳐 주는 한 줄</em></span>
               <input type="text" id="shSub" maxlength="80" placeholder="예: 국물까지 남기지 않는 이유">
             </label>
           </div>
         </details>
 
         <details class="fold">
-          <summary>02 대화형 대본 <span class="fnum" id="shLineCount">0</span></summary>
+          <summary><span data-i18n="s2">02 대화형 대본</span><span class="fnum" id="shLineCount">0</span></summary>
           <div class="fold-b">
             <div id="shLines"></div>
             <div class="btns">
-              <button type="button" class="btn" id="shAddLine">＋ 대사 추가</button>
-              <button type="button" class="btn" id="shAddDir">＋ 장면 전환 메모</button>
+              <button type="button" class="btn" id="shAddLine"><span data-i18n="s_addline">＋ 대사 추가</span></button>
+              <button type="button" class="btn" id="shAddDir"><span data-i18n="s_addscene">＋ 장면 전환 메모</span></button>
             </div>
             <p class="hint">질문자가 묻고 답변자가 답하는 형식이면 시청자가 끝까지 봅니다. 쇼츠는 20~60초가 적당합니다.</p>
           </div>
         </details>
 
         <details class="fold">
-          <summary>03 배우·배경 <span class="fsum">누가 나오고 어디서 찍나요</span></summary>
+          <summary><span data-i18n="s3">03 배우·배경</span><span class="fsum" data-i18n="fs1">누가 나오고 어디서 찍나요</span></summary>
           <div class="fold-b">
             <div class="field">
-              <span class="flabel">질문자</span>
+              <span class="flabel"><span data-i18n="s_asker">질문자</span></span>
               <div class="chips" id="shQActor">
-                <button type="button" class="chip" data-g="q" data-k="age" data-v="30대" aria-pressed="false">30대</button>
-                <button type="button" class="chip" data-g="q" data-k="age" data-v="40대" aria-pressed="false">40대</button>
-                <button type="button" class="chip" data-g="q" data-k="age" data-v="50대" aria-pressed="false">50대</button>
-                <button type="button" class="chip" data-g="q" data-k="gender" data-v="여성" aria-pressed="false">여성</button>
-                <button type="button" class="chip" data-g="q" data-k="gender" data-v="남성" aria-pressed="false">남성</button>
-                <button type="button" class="chip" data-g="q" data-k="job" data-v="직장인" aria-pressed="false">직장인</button>
-                <button type="button" class="chip" data-g="q" data-k="job" data-v="주부" aria-pressed="false">주부</button>
-                <button type="button" class="chip" data-g="q" data-k="job" data-v="자영업자" aria-pressed="false">자영업자</button>
+                <button type="button" class="chip" data-g="q" data-k="age" data-v="30대" aria-pressed="false"><span data-i18n="s_30">30대</span></button>
+                <button type="button" class="chip" data-g="q" data-k="age" data-v="40대" aria-pressed="false"><span data-i18n="s_40">40대</span></button>
+                <button type="button" class="chip" data-g="q" data-k="age" data-v="50대" aria-pressed="false"><span data-i18n="s_50">50대</span></button>
+                <button type="button" class="chip" data-g="q" data-k="gender" data-v="여성" aria-pressed="false"><span data-i18n="s_woman">여성</span></button>
+                <button type="button" class="chip" data-g="q" data-k="gender" data-v="남성" aria-pressed="false"><span data-i18n="s_man">남성</span></button>
+                <button type="button" class="chip" data-g="q" data-k="job" data-v="직장인" aria-pressed="false"><span data-i18n="s_worker">직장인</span></button>
+                <button type="button" class="chip" data-g="q" data-k="job" data-v="주부" aria-pressed="false"><span data-i18n="s_house">주부</span></button>
+                <button type="button" class="chip" data-g="q" data-k="job" data-v="자영업자" aria-pressed="false"><span data-i18n="s_owner">자영업자</span></button>
               </div>
             </div>
             <div class="field">
-              <span class="flabel">답변자 <em>사장님 본인</em></span>
+              <span class="flabel"><span data-i18n="s_answer">답변자</span><em>사장님 본인</em></span>
               <div class="chips" id="shAActor">
-                <button type="button" class="chip" data-g="a" data-k="age" data-v="40대" aria-pressed="false">40대</button>
-                <button type="button" class="chip" data-g="a" data-k="age" data-v="50대" aria-pressed="false">50대</button>
-                <button type="button" class="chip" data-g="a" data-k="age" data-v="60대" aria-pressed="false">60대</button>
-                <button type="button" class="chip" data-g="a" data-k="gender" data-v="여성" aria-pressed="false">여성</button>
-                <button type="button" class="chip" data-g="a" data-k="gender" data-v="남성" aria-pressed="false">남성</button>
-                <button type="button" class="chip" data-g="a" data-k="job" data-v="자영업자" aria-pressed="false">자영업자</button>
-                <button type="button" class="chip" data-g="a" data-k="job" data-v="요리사" aria-pressed="false">요리사</button>
-                <button type="button" class="chip" data-g="a" data-k="job" data-v="점주" aria-pressed="false">점주</button>
+                <button type="button" class="chip" data-g="a" data-k="age" data-v="40대" aria-pressed="false"><span data-i18n="s_40">40대</span></button>
+                <button type="button" class="chip" data-g="a" data-k="age" data-v="50대" aria-pressed="false"><span data-i18n="s_50">50대</span></button>
+                <button type="button" class="chip" data-g="a" data-k="age" data-v="60대" aria-pressed="false"><span data-i18n="s_60">60대</span></button>
+                <button type="button" class="chip" data-g="a" data-k="gender" data-v="여성" aria-pressed="false"><span data-i18n="s_woman">여성</span></button>
+                <button type="button" class="chip" data-g="a" data-k="gender" data-v="남성" aria-pressed="false"><span data-i18n="s_man">남성</span></button>
+                <button type="button" class="chip" data-g="a" data-k="job" data-v="자영업자" aria-pressed="false"><span data-i18n="s_owner">자영업자</span></button>
+                <button type="button" class="chip" data-g="a" data-k="job" data-v="요리사" aria-pressed="false"><span data-i18n="s_chef">요리사</span></button>
+                <button type="button" class="chip" data-g="a" data-k="job" data-v="점주" aria-pressed="false"><span data-i18n="s_manager">점주</span></button>
               </div>
             </div>
             <label class="field">
-              <span class="flabel">배경 <em>가게라면 어디서 찍는지</em></span>
+              <span class="flabel"><span data-i18n="s_bg">배경</span><em>가게라면 어디서 찍는지</em></span>
               <textarea id="shBg" rows="3" maxlength="600" placeholder="예: 이른 아침 주방, 김이 오르는 큰 솥 앞. 따뜻한 조명."></textarea>
             </label>
           </div>
         </details>
 
         <details class="fold">
-          <summary>04 구독·좋아요 <span class="fsum">마지막에 한 번, 부담 없이</span></summary>
+          <summary><span data-i18n="s4">04 구독·좋아요</span><span class="fsum" data-i18n="fs2">마지막에 한 번, 부담 없이</span></summary>
           <div class="fold-b">
             <div class="presetrow" id="shPresets"></div>
             <label class="field">
-              <span class="flabel">문구 <em>원하는 대로 고쳐 쓰세요</em></span>
+              <span class="flabel"><span data-i18n="s_phrase">문구</span><em>원하는 대로 고쳐 쓰세요</em></span>
               <textarea id="shCta" rows="3" maxlength="300" placeholder="예: 오늘 한 가지는 가져가셨죠? 구독과 좋아요로 응원해 주세요."></textarea>
             </label>
           </div>
         </details>
 
         <details class="fold">
-          <summary>05 마지막 페이지 <span class="fsum">연락처와 채널</span></summary>
+          <summary><span data-i18n="s5">05 마지막 페이지</span><span class="fsum" data-i18n="fs3">연락처와 채널</span></summary>
           <div class="fold-b">
             <div class="dual">
               <label class="field">
-                <span class="flabel">이메일</span>
+                <span class="flabel"><span data-i18n="emailLabel">이메일</span></span>
                 <input type="text" id="shEndEmail" maxlength="60" inputmode="email" autocomplete="off">
               </label>
               <label class="field">
-                <span class="flabel">카카오톡 채널</span>
+                <span class="flabel"><span data-i18n="kakao">카카오톡 채널</span></span>
                 <input type="text" id="shEndKakao" maxlength="120" inputmode="url" autocomplete="off">
               </label>
             </div>
             <label class="field">
-              <span class="flabel">홈페이지</span>
+              <span class="flabel"><span data-i18n="s_home">홈페이지</span></span>
               <input type="text" id="shEndWeb" maxlength="120" inputmode="url" autocomplete="off">
             </label>
             <label class="field">
-              <span class="flabel">유튜브</span>
+              <span class="flabel"><span data-i18n="youtube">유튜브</span></span>
               <input type="text" id="shEndYt" maxlength="120" inputmode="url" autocomplete="off">
             </label>
             <p class="hint">기본값은 피클 스튜디오 채널입니다. 사장님 가게 채널로 바꿔 쓰세요.</p>
@@ -1568,11 +1568,11 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
         </details>
 
         <details class="fold">
-          <summary>06 해시태그 <span class="fnum" id="shTagCount">0</span></summary>
+          <summary><span data-i18n="s6">06 해시태그</span><span class="fnum" id="shTagCount">0</span></summary>
           <div class="fold-b">
             <div class="tagset" id="shSets"></div>
             <label class="field">
-              <span class="flabel">직접 넣을 태그 <em>띄어쓰기로 구분</em></span>
+              <span class="flabel"><span data-i18n="s_tags">직접 넣을 태그</span><em>띄어쓰기로 구분</em></span>
               <input type="text" id="shTags" maxlength="200" placeholder="예: #김치수제비 #겨울메뉴">
             </label>
             <div class="tag-preview" id="shTagPreview"></div>
@@ -1582,11 +1582,11 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 
       <div class="plancol">
         <div class="panel">
-          <div class="pv-head"><span>기획안 미리보기</span><span id="shPreNote">저장됨</span></div>
+          <div class="pv-head"><span><span data-i18n="s_plan">기획안 미리보기</span></span><span id="shPreNote"><span data-i18n="s_saved">저장됨</span></span></div>
           <pre class="planpre" id="shPre">아직 적은 내용이 없습니다. 왼쪽에서 주제와 대사를 채우면 여기에 기획안이 정리됩니다.</pre>
           <div class="planacts">
-            <button type="button" class="btn" id="shCopy">기획안 복사</button>
-            <button type="button" class="btn" id="shDownload">파일로 저장</button>
+            <button type="button" class="btn" id="shCopy"><span data-i18n="s_copy">기획안 복사</span></button>
+            <button type="button" class="btn" id="shDownload"><span data-i18n="s_file">파일로 저장</span></button>
           </div>
           <div class="planacts app-only">
             <a class="btn-primary" href="prompt:도구함 쇼츠 스튜디오에 적어 둔 기획안으로 쇼츠 영상 한 편을 만들어 줘">이 기획안으로 제작 요청</a>
@@ -1599,7 +1599,7 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
           <p class="hint" id="shMsg" role="status" aria-live="polite"></p>
         </div>
         <div class="btns">
-          <button type="button" class="btn" id="shReset">기획안 비우고 새로 시작</button>
+          <button type="button" class="btn" id="shReset"><span data-i18n="s_reset">기획안 비우고 새로 시작</span></button>
         </div>
         <p class="hint">같은 스튜디오가 앱 탭의 <b>쇼츠 제작 스튜디오</b>에도 따로 있습니다. 저장은 화면마다 따로 되니, 두 곳을 함께 쓰실 때는 한쪽에만 적어 두세요.</p>
       </div>
@@ -1626,17 +1626,17 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
           <path d="M18.9 3.1l.72 2.1 2.1.72-2.1.72-.72 2.1-.72-2.1-2.1-.72 2.1-.72.72-2.1z" fill="#fff" opacity=".55"/>
         </svg>
       </span>
-      <h3>이 도구를 만든 피클 스튜디오</h3>
-      <p>혼자 일하는 사장님의 반복 업무를 줄이는 도구와 콘텐츠를 만듭니다. 앱 안의 <b>피클 스튜디오</b> 화면에서 소개와 연락처를 한 번에 볼 수 있습니다.</p>
+      <h3><span data-i18n="st_h">이 도구를 만든 피클 스튜디오</span></h3>
+      <p data-i18n-html="p6">혼자 일하는 사장님의 반복 업무를 줄이는 도구와 콘텐츠를 만듭니다. 앱 안의 <b>피클 스튜디오</b> 화면에서 소개와 연락처를 한 번에 볼 수 있습니다.</p>
       <ul class="studio-list">
-        <li><span class="em" aria-hidden="true">🎨</span><span><b>콘텐츠 제작</b>가게 홍보에 쓰는 짧은 영상과 카드뉴스를 기획하고 만듭니다.</span></li>
-        <li><span class="em" aria-hidden="true">🧭</span><span><b>AI 컨설팅</b>우리 가게에서 AI로 줄일 수 있는 일부터 찾아 드립니다.</span></li>
-        <li><span class="em" aria-hidden="true">🧰</span><span><b>사장님 도구</b>이 도구함처럼 설치 없이 바로 쓰는 도구를 계속 고쳐 둡니다.</span></li>
+        <li><span class="em" aria-hidden="true">🎨</span><span data-i18n-html="st1"><b>콘텐츠 제작</b>가게 홍보에 쓰는 짧은 영상과 카드뉴스를 기획하고 만듭니다.</span></li>
+        <li><span class="em" aria-hidden="true">🧭</span><span data-i18n-html="st2"><b>AI 컨설팅</b>우리 가게에서 AI로 줄일 수 있는 일부터 찾아 드립니다.</span></li>
+        <li><span class="em" aria-hidden="true">🧰</span><span data-i18n-html="st3"><b>사장님 도구</b>이 도구함처럼 설치 없이 바로 쓰는 도구를 계속 고쳐 둡니다.</span></li>
       </ul>
       <div class="btns">
-        <a class="btn-primary" href="pickle://mini-app?id=cc6956ce-7f44-4f3c-b897-14fa519297a8" style="width:100%">피클 스튜디오 화면 열기</a>
+        <a class="btn-primary" href="pickle://mini-app?id=cc6956ce-7f44-4f3c-b897-14fa519297a8" style="width:100%" data-i18n="stcta">피클 스튜디오 화면 열기</a>
       </div>
-      <p class="hint">버튼이 열리지 않으면 피클 앱의 탭 목록에서 <b>피클 스튜디오</b>를 눌러 주세요. 웹에서는 <a href="https://conpartner.github.io/">conpartner.github.io</a>에서 볼 수 있습니다.</p>
+      <p class="hint" data-i18n-html="stnote">버튼이 열리지 않으면 피클 앱의 탭 목록에서 <b>피클 스튜디오</b>를 눌러 주세요. 웹에서는 <a href="https://conpartner.github.io/">conpartner.github.io</a>에서 볼 수 있습니다.</p>
     </div>
     <div class="btns" style="margin-top:16px">
       <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
@@ -2552,7 +2552,7 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
       '<details class="fold" style="margin:9px 0 0;background:var(--paper)">' +
         '<summary style="padding:10px 12px;font-size:.78rem">대상·기간·원문 보기</summary>' +
         '<div class="fold-b" style="padding:0 12px 12px">' +
-          '<p class="dbody" style="font-size:.78rem;line-height:1.65;color:var(--muted)"><b>대상</b> ' + esc(g.targetDesc) + '</p>' +
+          '<p class="dbody" style="font-size:.78rem;line-height:1.65;color:var(--muted)"><b><span data-i18n="t2target">대상</span></b> ' + esc(g.targetDesc) + '</p>' +
           '<p class="dbody" style="font-size:.78rem;line-height:1.65;color:var(--muted)"><b>신청 기간</b> ' + esc(g.period) + '</p>' +
           '<p class="dbody" style="font-size:.78rem;line-height:1.65;color:var(--muted)"><b>주관</b> ' + esc(g.org) + '</p>' +
           '<p class="dbody" style="margin:6px 0 0;font-size:.78rem"><a href="' + esc(g.url) + '" target="_blank" rel="noopener">공고 원문 열기</a></p>' +
@@ -2576,7 +2576,7 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 
     var regionBox = $("#gRegion");
     if(regionBox){
-      regionBox.innerHTML = '<button type="button" class="chip" data-v="all" aria-pressed="true">전체</button>' +
+      regionBox.innerHTML = '<button type="button" class="chip" data-v="all" aria-pressed="true"><span data-i18n="t2all">전체</span></button>' +
         REGIONS.map(function(r){
           return '<button type="button" class="chip" data-v="' + esc(r) + '" aria-pressed="false">' + esc(RSHORT[r]) + '</button>';
         }).join("");
@@ -3433,6 +3433,14 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 <script>
 var I18N = {
 ko:{
+ st1:"<b>콘텐츠 제작</b>가게 홍보에 쓰는 짧은 영상과 카드뉴스를 기획하고 만듭니다.",
+ st2:"<b>AI 컨설팅</b>우리 가게에서 AI로 줄일 수 있는 일부터 찾아 드립니다.",
+ st3:"<b>사장님 도구</b>이 도구함처럼 설치 없이 바로 쓰는 도구를 계속 고쳐 둡니다.",
+ stcta:"피클 스튜디오 화면 열기",
+ stnote:"버튼이 열리지 않으면 피클 앱의 탭 목록에서 <b>피클 스튜디오</b>를 눌러 주세요. 웹에서는 <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>에서 볼 수 있습니다.",
+ fs1:"누가 나오고 어디서 찍나요",
+ fs2:"마지막에 한 번, 부담 없이",
+ fs3:"연락처와 채널",
  appName:"소상공인 전용 도구함",
  homeSub:"가게 이름과 숫자만 넣으면 시안·장부·지원금이 그 자리에서 나옵니다. 설치도 로그인도 없이, 필요한 도구만 골라 쓰세요.",
  app1:"3분 시안 메이커",
@@ -3465,9 +3473,121 @@ ko:{
  h5:"쇼츠 기획안 한 장",
  p5:"주제와 대사만 정리하면 <b>가게 홍보 쇼츠 한 편</b>이 됩니다. 앱에서는 맨 아래 <b>제작 요청</b>을 누르면 적어 둔 기획안 그대로 영상 제작이 시작되고, 웹에서는 기획안을 복사하거나 파일로 내려받아 전달하시면 됩니다.",
  h6:"피클 스튜디오",
- p6:"혼자 일하는 사장님의 반복 업무를 줄이는 도구와 콘텐츠를 만듭니다. 앱 안의 <b>피클 스튜디오</b> 화면에서 소개와 연락처를 한 번에 볼 수 있습니다."
+ p6:"혼자 일하는 사장님의 반복 업무를 줄이는 도구와 콘텐츠를 만듭니다. 앱 안의 <b>피클 스튜디오</b> 화면에서 소개와 연락처를 한 번에 볼 수 있습니다.",
+ t1type:"시안 종류",
+ t1banner:"가로 현수막",
+ t1xban:"세로 배너",
+ t1menu:"매장 메뉴판",
+ t1shop:"가게 이름",
+ t1head:"대표 문구",
+ t1sub:"보조 문구",
+ t1price:"가격·혜택 문구",
+ t1theme:"컬러 테마",
+ t1preview:"미리보기",
+ t1save:"PNG로 저장",
+ t1print:"인쇄하기",
+ t2stat1:"모아 둔 공고·혜택",
+ t2stat2:"2주 안에 마감",
+ t2stat3:"상시·예산 소진 시까지",
+ t2target:"대상",
+ t2all:"전체",
+ t2s1:"소상공인",
+ t2s2:"1인기업·창업",
+ t2s3:"중장년",
+ t2s4:"누구나",
+ t2field:"분야",
+ t2f1:"자금·융자",
+ t2f2:"보조금·바우처",
+ t2f3:"판로·마케팅",
+ t2f4:"교육·컨설팅",
+ t2f5:"생활·상담",
+ t2region:"지역",
+ t2loading:"공고를 불러오는 중입니다",
+ t2expand:"전체 펼치기",
+ t2collapse:"전체 접기",
+ c_price:"판매가",
+ c_cost:"원가",
+ c_card:"카드 수수료",
+ c_delivery:"배달·플랫폼 수수료",
+ c_pack:"포장·부자재",
+ c_fixed:"월 고정비",
+ c_net:"건당 순이익",
+ c_rate:"마진율",
+ c_fee:"건당 수수료·부자재",
+ c_break:"월 손익분기",
+ c_daily:"하루 필요 판매",
+ c_margin:"마진",
+ e_sales:"오늘 매출",
+ e_exp:"오늘 지출",
+ e_net:"오늘 순이익",
+ e_msales:"이번 달 매출",
+ e_exp2:"지출",
+ e_net2:"순이익",
+ e_what:"무엇을 기록할까요",
+ e_salesBtn:"매출",
+ e_expBtn:"지출·매입",
+ e_amt:"금액",
+ e_desc:"내용",
+ e_date:"날짜",
+ e_save:"장부에 기록하기",
+ e_flow:"최근 7일 흐름",
+ e_book:"장부 기록",
+ e_past:"지난 기록 보기",
+ e_month:"월간 손익 자세히",
+ e_stock:"재고 메모",
+ e_item:"품목",
+ e_unit:"단위",
+ e_qty:"지금 수량",
+ e_reorder:"이 아래면 발주",
+ e_additem:"품목 추가",
+ e_regular:"단골 메모",
+ e_name:"이름·부르는 말",
+ e_memo:"메모",
+ e_addreg:"단골 추가",
+ s1:"01 주제·제목",
+ s_topic:"주제",
+ s_title:"제목",
+ s_sub:"부제",
+ s2:"02 대화형 대본",
+ s_addline:"＋ 대사 추가",
+ s_addscene:"＋ 장면 전환 메모",
+ s3:"03 배우·배경",
+ s_asker:"질문자",
+ s_30:"30대",
+ s_40:"40대",
+ s_50:"50대",
+ s_60:"60대",
+ s_woman:"여성",
+ s_man:"남성",
+ s_worker:"직장인",
+ s_house:"주부",
+ s_owner:"자영업자",
+ s_answer:"답변자",
+ s_chef:"요리사",
+ s_manager:"점주",
+ s_bg:"배경",
+ s4:"04 구독·좋아요",
+ s_phrase:"문구",
+ s5:"05 마지막 페이지",
+ s_home:"홈페이지",
+ s6:"06 해시태그",
+ s_tags:"직접 넣을 태그",
+ s_plan:"기획안 미리보기",
+ s_saved:"저장됨",
+ s_copy:"기획안 복사",
+ s_file:"파일로 저장",
+ s_reset:"기획안 비우고 새로 시작",
+ st_h:"이 도구를 만든 피클 스튜디오",
 },
 "en":{
+ st1:"<b>Content production</b>We plan and make short videos and card news for shop promotion.",
+ st2:"<b>AI consulting</b>We start by finding the work AI can take off your hands.",
+ st3:"<b>Owner’s tools</b>We keep improving tools you can use at once, like this toolkit.",
+ stcta:"Open the Pickle Studio screen",
+ stnote:"If the button does not open, tap <b>Pickle Studio</b> in the Pickle app’s tab list. On the web you can see it at <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Who appears and where you film",
+ fs2:"Once at the end, lightly",
+ fs3:"Contacts and channels",
  appName:"Small-business toolkit",
  homeSub:"Put in your shop name and numbers and designs, ledgers and subsidy matches come out on the spot. No install, no sign-in — just pick the tool you need.",
  app1:"3-minute design maker",
@@ -3500,9 +3620,121 @@ ko:{
  h5:"A one-page shorts plan",
  p5:"Sort out a topic and lines and you have <b>one promo short for your shop</b>. In the app, tap <b>Request production</b> at the bottom and video making starts exactly from your plan; on the web, copy the plan or download it as a file to pass on.",
  h6:"Pickle Studio",
- p6:"We make tools and content that cut the repetitive work of owners who work alone. In the app, the <b>Pickle Studio</b> screen shows the introduction and contacts at once."
+ p6:"We make tools and content that cut the repetitive work of owners who work alone. In the app, the <b>Pickle Studio</b> screen shows the introduction and contacts at once.",
+ t1type:"Design type",
+ t1banner:"Wide banner",
+ t1xban:"Vertical banner",
+ t1menu:"In-store menu board",
+ t1shop:"Shop name",
+ t1head:"Main line",
+ t1sub:"Supporting line",
+ t1price:"Price and offer lines",
+ t1theme:"Colour theme",
+ t1preview:"Preview",
+ t1save:"Save as PNG",
+ t1print:"Print",
+ t2stat1:"Notices and benefits gathered",
+ t2stat2:"Closing within 2 weeks",
+ t2stat3:"Ongoing / until funds run out",
+ t2target:"Who",
+ t2all:"All",
+ t2s1:"Small business",
+ t2s2:"Solo founder · startup",
+ t2s3:"Midlife and older",
+ t2s4:"Anyone",
+ t2field:"Field",
+ t2f1:"Funding and loans",
+ t2f2:"Grants and vouchers",
+ t2f3:"Sales channels and marketing",
+ t2f4:"Training and consulting",
+ t2f5:"Living support and counselling",
+ t2region:"Region",
+ t2loading:"Loading notices",
+ t2expand:"Expand all",
+ t2collapse:"Collapse all",
+ c_price:"Selling price",
+ c_cost:"Cost",
+ c_card:"Card fee",
+ c_delivery:"Delivery and platform fee",
+ c_pack:"Packaging and supplies",
+ c_fixed:"Monthly fixed costs",
+ c_net:"Profit per sale",
+ c_rate:"Margin rate",
+ c_fee:"Fees and supplies per sale",
+ c_break:"Monthly break-even",
+ c_daily:"Sales needed per day",
+ c_margin:"Margin",
+ e_sales:"Today’s sales",
+ e_exp:"Today’s spending",
+ e_net:"Today’s net profit",
+ e_msales:"Sales this month",
+ e_exp2:"Spending",
+ e_net2:"Net profit",
+ e_what:"What are you recording?",
+ e_salesBtn:"Sales",
+ e_expBtn:"Spending and purchases",
+ e_amt:"Amount",
+ e_desc:"Description",
+ e_date:"Date",
+ e_save:"Record in the books",
+ e_flow:"Last 7 days",
+ e_book:"Ledger entries",
+ e_past:"View past entries",
+ e_month:"Monthly result in detail",
+ e_stock:"Stock notes",
+ e_item:"Item",
+ e_unit:"Unit",
+ e_qty:"Current quantity",
+ e_reorder:"Reorder below this",
+ e_additem:"Add item",
+ e_regular:"Regular-customer notes",
+ e_name:"Name or nickname",
+ e_memo:"Note",
+ e_addreg:"Add a regular",
+ s1:"01 Topic and title",
+ s_topic:"Topic",
+ s_title:"Title",
+ s_sub:"Subtitle",
+ s2:"02 Dialogue script",
+ s_addline:"+ Add a line",
+ s_addscene:"+ Scene-change note",
+ s3:"03 Cast and setting",
+ s_asker:"Asker",
+ s_30:"30s",
+ s_40:"40s",
+ s_50:"50s",
+ s_60:"60s",
+ s_woman:"Woman",
+ s_man:"Man",
+ s_worker:"Office worker",
+ s_house:"Homemaker",
+ s_owner:"Shop owner",
+ s_answer:"Answerer",
+ s_chef:"Chef",
+ s_manager:"Store manager",
+ s_bg:"Setting",
+ s4:"04 Subscribe and like",
+ s_phrase:"Caption",
+ s5:"05 Final page",
+ s_home:"Website",
+ s6:"06 Hashtags",
+ s_tags:"Tags to add",
+ s_plan:"Plan preview",
+ s_saved:"Saved",
+ s_copy:"Copy the plan",
+ s_file:"Save as a file",
+ s_reset:"Clear the plan and start over",
+ st_h:"Pickle Studio, who made this tool",
 },
 "ja":{
+ st1:"<b>コンテンツ制作</b>店のPRに使うショート動画とカードニュースを企画・制作します。",
+ st2:"<b>AIコンサル</b>お店でAIで減らせる仕事から一緒に探します。",
+ st3:"<b>店主の道具</b>この道具箱のように、インストール不要ですぐ使える道具を改良し続けます。",
+ stcta:"ピクルスタジオ画面を開く",
+ stnote:"ボタンが開かないときは、ピクルアプリのタブ一覧で<b>ピクルスタジオ</b>を押してください。ウェブでは<a href=\"https://conpartner.github.io/\">conpartner.github.io</a>で見られます。",
+ fs1:"誰が出てどこで撮るか",
+ fs2:"最後に一度、気軽に",
+ fs3:"連絡先とチャンネル",
  appName:"小規模事業者向け道具箱",
  homeSub:"店名と数字を入れるだけで、デザイン・帳簿・補助金がその場で出ます。インストールもログインもなく、必要な道具だけ選んで使えます。",
  app1:"3分デザインメーカー",
@@ -3535,9 +3767,121 @@ ko:{
  h5:"ショート企画書一枚",
  p5:"テーマとセリフをまとめるだけで<b>店のPRショート1本</b>になります。アプリでは一番下の<b>制作リクエスト</b>を押すと企画書どおりに制作が始まり、ウェブでは企画書をコピーするかファイルで保存して渡せます。",
  h6:"ピクルスタジオ",
- p6:"一人で働く店主の繰り返し業務を減らす道具とコンテンツをつくります。アプリ内の<b>ピクルスタジオ</b>画面で紹介と連絡先を一度に確認できます。"
+ p6:"一人で働く店主の繰り返し業務を減らす道具とコンテンツをつくります。アプリ内の<b>ピクルスタジオ</b>画面で紹介と連絡先を一度に確認できます。",
+ t1type:"デザインの種類",
+ t1banner:"横断幕",
+ t1xban:"縦バナー",
+ t1menu:"店内メニュー表",
+ t1shop:"店名",
+ t1head:"メインの文言",
+ t1sub:"補助の文言",
+ t1price:"価格・特典の文言",
+ t1theme:"カラーテーマ",
+ t1preview:"プレビュー",
+ t1save:"PNGで保存",
+ t1print:"印刷する",
+ t2stat1:"集めた公募・支援",
+ t2stat2:"2週間以内に締切",
+ t2stat3:"随時・予算終了まで",
+ t2target:"対象",
+ t2all:"すべて",
+ t2s1:"小規模事業者",
+ t2s2:"一人企業・起業",
+ t2s3:"中高年",
+ t2s4:"誰でも",
+ t2field:"分野",
+ t2f1:"資金・融資",
+ t2f2:"補助金・バウチャー",
+ t2f3:"販路・マーケティング",
+ t2f4:"教育・コンサル",
+ t2f5:"生活・相談",
+ t2region:"地域",
+ t2loading:"公募を読み込み中です",
+ t2expand:"すべて開く",
+ t2collapse:"すべて閉じる",
+ c_price:"販売価格",
+ c_cost:"原価",
+ c_card:"カード手数料",
+ c_delivery:"配達・プラットフォーム手数料",
+ c_pack:"包装・資材",
+ c_fixed:"月の固定費",
+ c_net:"1件あたり純利益",
+ c_rate:"粗利率",
+ c_fee:"1件あたり手数料・資材",
+ c_break:"月の損益分岐",
+ c_daily:"1日に必要な販売数",
+ c_margin:"粗利",
+ e_sales:"今日の売上",
+ e_exp:"今日の支出",
+ e_net:"今日の純利益",
+ e_msales:"今月の売上",
+ e_exp2:"支出",
+ e_net2:"純利益",
+ e_what:"何を記録しますか",
+ e_salesBtn:"売上",
+ e_expBtn:"支出・仕入",
+ e_amt:"金額",
+ e_desc:"内容",
+ e_date:"日付",
+ e_save:"帳簿に記録する",
+ e_flow:"直近7日",
+ e_book:"帳簿の記録",
+ e_past:"過去の記録を見る",
+ e_month:"月次損益の詳細",
+ e_stock:"在庫メモ",
+ e_item:"品目",
+ e_unit:"単位",
+ e_qty:"現在の数量",
+ e_reorder:"これ以下で発注",
+ e_additem:"品目を追加",
+ e_regular:"常連メモ",
+ e_name:"名前・呼び名",
+ e_memo:"メモ",
+ e_addreg:"常連を追加",
+ s1:"01 テーマ・タイトル",
+ s_topic:"テーマ",
+ s_title:"タイトル",
+ s_sub:"サブタイトル",
+ s2:"02 対話台本",
+ s_addline:"＋ セリフ追加",
+ s_addscene:"＋ 場面転換メモ",
+ s3:"03 出演者・背景",
+ s_asker:"質問役",
+ s_30:"30代",
+ s_40:"40代",
+ s_50:"50代",
+ s_60:"60代",
+ s_woman:"女性",
+ s_man:"男性",
+ s_worker:"会社員",
+ s_house:"主婦",
+ s_owner:"自営業者",
+ s_answer:"回答役",
+ s_chef:"料理人",
+ s_manager:"店主",
+ s_bg:"背景",
+ s4:"04 登録・いいね",
+ s_phrase:"文言",
+ s5:"05 最後のページ",
+ s_home:"ウェブサイト",
+ s6:"06 ハッシュタグ",
+ s_tags:"自分で入れるタグ",
+ s_plan:"企画書プレビュー",
+ s_saved:"保存済み",
+ s_copy:"企画書をコピー",
+ s_file:"ファイルで保存",
+ s_reset:"企画書を空にして最初から",
+ st_h:"この道具を作ったピクルスタジオ",
 },
 "zh":{
+ st1:"<b>内容制作</b>策划并制作店铺宣传用的短视频与卡片新闻。",
+ st2:"<b>AI 咨询</b>先从本店能用 AI 减少的工作找起。",
+ st3:"<b>店主工具</b>像这个工具箱一样，免安装、即开即用的工具我们会持续改进。",
+ stcta:"打开 Pickle 工作室页面",
+ stnote:"按钮打不开时，请在 Pickle 应用的标签列表中点 <b>Pickle 工作室</b>。网页可在 <a href=\"https://conpartner.github.io/\">conpartner.github.io</a> 查看。",
+ fs1:"谁出镜、在哪拍",
+ fs2:"结尾一次，轻松开口",
+ fs3:"联系方式与渠道",
  appName:"小微商户专用工具箱",
  homeSub:"只要输入店名和数字，样稿、账簿与补助信息当场生成。无需安装、无需登录，按需选用。",
  app1:"3 分钟样稿制作",
@@ -3570,9 +3914,121 @@ ko:{
  h5:"一页短视频企划案",
  p5:"整理好主题与台词，就能得到<b>一条店铺宣传短视频</b>。在应用里点击最下方的<b>请求制作</b>，就按企划案开始制作；网页上可复制企划案或下载文件转交。",
  h6:"Pickle 工作室",
- p6:"我们制作减少独自经营者重复工作的工具与内容。可在应用内 <b>Pickle 工作室</b> 页面一次看到介绍与联系方式。"
+ p6:"我们制作减少独自经营者重复工作的工具与内容。可在应用内 <b>Pickle 工作室</b> 页面一次看到介绍与联系方式。",
+ t1type:"样稿类型",
+ t1banner:"横横幅",
+ t1xban:"竖幅横幅",
+ t1menu:"店内菜单牌",
+ t1shop:"店名",
+ t1head:"主文案",
+ t1sub:"辅助文案",
+ t1price:"价格与优惠文案",
+ t1theme:"配色主题",
+ t1preview:"预览",
+ t1save:"保存为 PNG",
+ t1print:"打印",
+ t2stat1:"汇总的公告与福利",
+ t2stat2:"两周内截止",
+ t2stat3:"常设·至预算用尽",
+ t2target:"对象",
+ t2all:"全部",
+ t2s1:"小微商户",
+ t2s2:"一人企业与创业",
+ t2s3:"中老年",
+ t2s4:"任何人",
+ t2field:"领域",
+ t2f1:"资金与贷款",
+ t2f2:"补助金与代金券",
+ t2f3:"销路与营销",
+ t2f4:"培训与咨询",
+ t2f5:"生活与咨询",
+ t2region:"地区",
+ t2loading:"正在加载公告",
+ t2expand:"全部展开",
+ t2collapse:"全部收起",
+ c_price:"售价",
+ c_cost:"成本",
+ c_card:"刷卡手续费",
+ c_delivery:"配送与平台手续费",
+ c_pack:"包装与耗材",
+ c_fixed:"月固定费用",
+ c_net:"单件净利",
+ c_rate:"毛利率",
+ c_fee:"单件手续费与耗材",
+ c_break:"月盈亏平衡",
+ c_daily:"每日所需销量",
+ c_margin:"毛利",
+ e_sales:"今日销售",
+ e_exp:"今日支出",
+ e_net:"今日净利",
+ e_msales:"本月销售",
+ e_exp2:"支出",
+ e_net2:"净利",
+ e_what:"要记录什么",
+ e_salesBtn:"销售",
+ e_expBtn:"支出与进货",
+ e_amt:"金额",
+ e_desc:"内容",
+ e_date:"日期",
+ e_save:"记入账簿",
+ e_flow:"最近 7 天",
+ e_book:"账簿记录",
+ e_past:"查看以往记录",
+ e_month:"月度损益详情",
+ e_stock:"库存备忘",
+ e_item:"品项",
+ e_unit:"单位",
+ e_qty:"当前数量",
+ e_reorder:"低于此值补货",
+ e_additem:"新增品项",
+ e_regular:"常客备忘",
+ e_name:"姓名或称呼",
+ e_memo:"备注",
+ e_addreg:"新增常客",
+ s1:"01 主题与标题",
+ s_topic:"主题",
+ s_title:"标题",
+ s_sub:"副标题",
+ s2:"02 对话脚本",
+ s_addline:"＋ 添加台词",
+ s_addscene:"＋ 转场备注",
+ s3:"03 演员与背景",
+ s_asker:"提问者",
+ s_30:"30 多岁",
+ s_40:"40 多岁",
+ s_50:"50 多岁",
+ s_60:"60 多岁",
+ s_woman:"女性",
+ s_man:"男性",
+ s_worker:"上班族",
+ s_house:"主妇",
+ s_owner:"个体经营者",
+ s_answer:"回答者",
+ s_chef:"厨师",
+ s_manager:"店主",
+ s_bg:"背景",
+ s4:"04 订阅与点赞",
+ s_phrase:"文案",
+ s5:"05 最后一页",
+ s_home:"网站",
+ s6:"06 话题标签",
+ s_tags:"自行添加标签",
+ s_plan:"企划案预览",
+ s_saved:"已保存",
+ s_copy:"复制企划案",
+ s_file:"保存为文件",
+ s_reset:"清空企划案重新开始",
+ st_h:"制作此工具的 Pickle 工作室",
 },
 "zh-TW":{
+ st1:"<b>內容製作</b>策劃並製作店鋪宣傳用的短影音與卡牌新聞。",
+ st2:"<b>AI 諮詢</b>先從本店能用 AI 減少的工作找起。",
+ st3:"<b>店主工具</b>像這個工具箱一樣，免安裝、即開即用的工具我們會持續改進。",
+ stcta:"開啟 Pickle 工作室頁面",
+ stnote:"按鈕打不開時，請在 Pickle 應用的標籤清單中点 <b>Pickle 工作室</b>。網頁可在 <a href=\"https://conpartner.github.io/\">conpartner.github.io</a> 查看。",
+ fs1:"誰出鏡、在哪拍",
+ fs2:"結尾一次，輕鬆開口",
+ fs3:"聯絡方式與頻道",
  appName:"小微商家專用工具箱",
  homeSub:"只要輸入店名和數字，樣稿、帳簿與補助資訊當場產生。無需安裝、無需登入，按需選用。",
  app1:"3 分鐘樣稿製作",
@@ -3605,9 +4061,121 @@ ko:{
  h5:"一頁短影音企劃",
  p5:"整理好主題與台詞，就能得到<b>一支店鋪宣傳短影音</b>。在應用裡點最下方的<b>請求製作</b>，就按企劃案開始製作；網頁上可複製企劃案或下載檔案轉交。",
  h6:"Pickle 工作室",
- p6:"我們製作減少獨自經營者重複工作的工具與內容。可在應用內 <b>Pickle 工作室</b> 頁面一次看到介紹與聯絡方式。"
+ p6:"我們製作減少獨自經營者重複工作的工具與內容。可在應用內 <b>Pickle 工作室</b> 頁面一次看到介紹與聯絡方式。",
+ t1type:"樣稿類型",
+ t1banner:"橫橫幅",
+ t1xban:"直幅橫幅",
+ t1menu:"店內菜單牌",
+ t1shop:"店名",
+ t1head:"主文案",
+ t1sub:"輔助文案",
+ t1price:"價格與優惠文案",
+ t1theme:"配色主題",
+ t1preview:"預覽",
+ t1save:"儲存為 PNG",
+ t1print:"列印",
+ t2stat1:"彙整的公告與福利",
+ t2stat2:"兩週內截止",
+ t2stat3:"常設·至預算用盡",
+ t2target:"對象",
+ t2all:"全部",
+ t2s1:"小微商家",
+ t2s2:"一人企業與創業",
+ t2s3:"中老年",
+ t2s4:"任何人",
+ t2field:"領域",
+ t2f1:"資金與貸款",
+ t2f2:"補助金與抵用券",
+ t2f3:"銷路與行銷",
+ t2f4:"培訓與諮詢",
+ t2f5:"生活與諮詢",
+ t2region:"地區",
+ t2loading:"正在載入公告",
+ t2expand:"全部展開",
+ t2collapse:"全部收合",
+ c_price:"售價",
+ c_cost:"成本",
+ c_card:"刷卡手續費",
+ c_delivery:"外送與平台手續費",
+ c_pack:"包裝與耗材",
+ c_fixed:"月固定費用",
+ c_net:"單件淨利",
+ c_rate:"毛利率",
+ c_fee:"單件手續費與耗材",
+ c_break:"月損益平衡",
+ c_daily:"每日所需銷量",
+ c_margin:"毛利",
+ e_sales:"今日銷售",
+ e_exp:"今日支出",
+ e_net:"今日淨利",
+ e_msales:"本月銷售",
+ e_exp2:"支出",
+ e_net2:"淨利",
+ e_what:"要記錄什麼",
+ e_salesBtn:"銷售",
+ e_expBtn:"支出與進貨",
+ e_amt:"金額",
+ e_desc:"內容",
+ e_date:"日期",
+ e_save:"記入帳簿",
+ e_flow:"最近 7 天",
+ e_book:"帳簿記錄",
+ e_past:"查看以往記錄",
+ e_month:"月度損益詳情",
+ e_stock:"庫存備忘",
+ e_item:"品項",
+ e_unit:"單位",
+ e_qty:"目前數量",
+ e_reorder:"低於此值補貨",
+ e_additem:"新增品項",
+ e_regular:"常客備忘",
+ e_name:"姓名或稱呼",
+ e_memo:"備註",
+ e_addreg:"新增常客",
+ s1:"01 主題與標題",
+ s_topic:"主題",
+ s_title:"標題",
+ s_sub:"副標題",
+ s2:"02 對話腳本",
+ s_addline:"＋ 新增台詞",
+ s_addscene:"＋ 轉場備註",
+ s3:"03 演員與背景",
+ s_asker:"提問者",
+ s_30:"30 多歲",
+ s_40:"40 多歲",
+ s_50:"50 多歲",
+ s_60:"60 多歲",
+ s_woman:"女性",
+ s_man:"男性",
+ s_worker:"上班族",
+ s_house:"主婦",
+ s_owner:"個體經營者",
+ s_answer:"回答者",
+ s_chef:"廚師",
+ s_manager:"店主",
+ s_bg:"背景",
+ s4:"04 訂閱與按讚",
+ s_phrase:"文案",
+ s5:"05 最後一頁",
+ s_home:"網站",
+ s6:"06 標籤",
+ s_tags:"自行新增標籤",
+ s_plan:"企劃案預覽",
+ s_saved:"已儲存",
+ s_copy:"複製企劃案",
+ s_file:"儲存為檔案",
+ s_reset:"清空企劃案重新開始",
+ st_h:"製作此工具的 Pickle 工作室",
 },
 "es":{
+ st1:"<b>Producción de contenidos</b>Planificamos y creamos vídeos cortos y tarjetas para promocionar tu negocio.",
+ st2:"<b>Consultoría de IA</b>Empezamos por encontrar lo que la IA puede quitarte de encima.",
+ st3:"<b>Herramientas del dueño</b>Seguimos mejorando herramientas de uso inmediato, como esta caja.",
+ stcta:"Abrir la pantalla de Pickle Studio",
+ stnote:"Si el botón no abre, toca <b>Pickle Studio</b> en la lista de pestañas de la app. En la web está en <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Quién sale y dónde se graba",
+ fs2:"Una vez al final, sin presión",
+ fs3:"Contactos y canales",
  appName:"Caja de herramientas para pequeños negocios",
  homeSub:"Con solo el nombre y los números de tu negocio salen al momento diseños, libros y ayudas. Sin instalar ni registrarte: elige la herramienta que necesites.",
  app1:"Creador de diseños en 3 minutos",
@@ -3640,9 +4208,121 @@ ko:{
  h5:"Un plan de short en una página",
  p5:"Ordena tema y diálogos y tienes <b>un short de promoción</b>. En la app, toca <b>Solicitar producción</b> abajo y la producción empieza con tu plan; en la web, copia el plan o descárgalo para enviarlo.",
  h6:"Pickle Studio",
- p6:"Creamos herramientas y contenidos que reducen el trabajo repetitivo de quien trabaja solo. En la app, la pantalla <b>Pickle Studio</b> reúne presentación y contactos."
+ p6:"Creamos herramientas y contenidos que reducen el trabajo repetitivo de quien trabaja solo. En la app, la pantalla <b>Pickle Studio</b> reúne presentación y contactos.",
+ t1type:"Tipo de diseño",
+ t1banner:"Pancarta horizontal",
+ t1xban:"Banner vertical",
+ t1menu:"Carta del local",
+ t1shop:"Nombre del negocio",
+ t1head:"Frase principal",
+ t1sub:"Frase secundaria",
+ t1price:"Frases de precio y oferta",
+ t1theme:"Tema de color",
+ t1preview:"Vista previa",
+ t1save:"Guardar como PNG",
+ t1print:"Imprimir",
+ t2stat1:"Convocatorias y ayudas reunidas",
+ t2stat2:"Cierra en 2 semanas",
+ t2stat3:"Permanente / hasta agotar presupuesto",
+ t2target:"Para quién",
+ t2all:"Todos",
+ t2s1:"Pequeño negocio",
+ t2s2:"Autónomo · emprendedor",
+ t2s3:"Mayores de 50",
+ t2s4:"Cualquiera",
+ t2field:"Campo",
+ t2f1:"Financiación y préstamos",
+ t2f2:"Subvenciones y vales",
+ t2f3:"Canales y marketing",
+ t2f4:"Formación y consultoría",
+ t2f5:"Apoyo y asesoría",
+ t2region:"Zona",
+ t2loading:"Cargando convocatorias",
+ t2expand:"Abrir todo",
+ t2collapse:"Cerrar todo",
+ c_price:"Precio de venta",
+ c_cost:"Coste",
+ c_card:"Comisión de tarjeta",
+ c_delivery:"Comisión de reparto y plataforma",
+ c_pack:"Envase y materiales",
+ c_fixed:"Costes fijos mensuales",
+ c_net:"Beneficio por venta",
+ c_rate:"Margen",
+ c_fee:"Comisiones y materiales por venta",
+ c_break:"Equilibrio mensual",
+ c_daily:"Ventas necesarias al día",
+ c_margin:"Margen",
+ e_sales:"Ventas de hoy",
+ e_exp:"Gastos de hoy",
+ e_net:"Beneficio neto de hoy",
+ e_msales:"Ventas del mes",
+ e_exp2:"Gastos",
+ e_net2:"Beneficio neto",
+ e_what:"¿Qué registras?",
+ e_salesBtn:"Ventas",
+ e_expBtn:"Gastos y compras",
+ e_amt:"Importe",
+ e_desc:"Concepto",
+ e_date:"Fecha",
+ e_save:"Registrar en el libro",
+ e_flow:"Últimos 7 días",
+ e_book:"Registros del libro",
+ e_past:"Ver registros anteriores",
+ e_month:"Resultado mensual detallado",
+ e_stock:"Notas de stock",
+ e_item:"Artículo",
+ e_unit:"Unidad",
+ e_qty:"Cantidad actual",
+ e_reorder:"Reponer por debajo de",
+ e_additem:"Añadir artículo",
+ e_regular:"Notas de clientes fieles",
+ e_name:"Nombre o apodo",
+ e_memo:"Nota",
+ e_addreg:"Añadir cliente fiel",
+ s1:"01 Tema y título",
+ s_topic:"Tema",
+ s_title:"Título",
+ s_sub:"Subtítulo",
+ s2:"02 Guion dialogado",
+ s_addline:"+ Añadir diálogo",
+ s_addscene:"+ Nota de cambio de escena",
+ s3:"03 Reparto y escenario",
+ s_asker:"Quien pregunta",
+ s_30:"Treintañero",
+ s_40:"Cuarentón",
+ s_50:"Cincuentón",
+ s_60:"Sesentón",
+ s_woman:"Mujer",
+ s_man:"Hombre",
+ s_worker:"Empleado",
+ s_house:"Ama de casa",
+ s_owner:"Autónomo",
+ s_answer:"Quien responde",
+ s_chef:"Cocinero",
+ s_manager:"Dueño de tienda",
+ s_bg:"Escenario",
+ s4:"04 Suscripción y me gusta",
+ s_phrase:"Texto",
+ s5:"05 Página final",
+ s_home:"Web",
+ s6:"06 Etiquetas",
+ s_tags:"Etiquetas propias",
+ s_plan:"Vista previa del plan",
+ s_saved:"Guardado",
+ s_copy:"Copiar el plan",
+ s_file:"Guardar como archivo",
+ s_reset:"Borrar el plan y empezar de nuevo",
+ st_h:"Pickle Studio, creador de esta herramienta",
 },
 "fr":{
+ st1:"<b>Production de contenus</b>Nous concevons et réalisons vidéos courtes et cartes pour la promotion du commerce.",
+ st2:"<b>Conseil IA</b>Nous commençons par repérer ce que l’IA peut vous retirer.",
+ st3:"<b>Outils du patron</b>Nous améliorons sans cesse des outils immédiats, comme cette boîte.",
+ stcta:"Ouvrir l’écran Pickle Studio",
+ stnote:"Si le bouton ne s’ouvre pas, touchez <b>Pickle Studio</b> dans les onglets de l’app. Sur le web : <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Qui apparaît et où filmer",
+ fs2:"Une fois à la fin, sans pression",
+ fs3:"Contacts et canaux",
  appName:"Boîte à outils du petit commerce",
  homeSub:"Avec le nom et les chiffres de votre commerce, visuels, comptes et aides apparaissent aussitôt. Sans installation ni compte : choisissez l’outil utile.",
  app1:"Visuels en 3 minutes",
@@ -3675,9 +4355,121 @@ ko:{
  h5:"Un plan de short sur une page",
  p5:"Résumez sujet et répliques et vous avez <b>un short de promotion</b>. Dans l’app, touchez <b>Demander la production</b> en bas : la production démarre selon votre plan ; sur le web, copiez ou téléchargez le plan pour le transmettre.",
  h6:"Pickle Studio",
- p6:"Nous créons des outils et contenus qui réduisent le travail répétitif de ceux qui travaillent seuls. Dans l’app, l’écran <b>Pickle Studio</b> réunit présentation et contacts."
+ p6:"Nous créons des outils et contenus qui réduisent le travail répétitif de ceux qui travaillent seuls. Dans l’app, l’écran <b>Pickle Studio</b> réunit présentation et contacts.",
+ t1type:"Type de visuel",
+ t1banner:"Banderole horizontale",
+ t1xban:"Bannière verticale",
+ t1menu:"Menu du magasin",
+ t1shop:"Nom du commerce",
+ t1head:"Phrase principale",
+ t1sub:"Phrase secondaire",
+ t1price:"Lignes prix et offres",
+ t1theme:"Thème de couleur",
+ t1preview:"Aperçu",
+ t1save:"Enregistrer en PNG",
+ t1print:"Imprimer",
+ t2stat1:"Appels et aides réunis",
+ t2stat2:"Clôture sous 2 semaines",
+ t2stat3:"Permanent / jusqu’à épuisement",
+ t2target:"Public",
+ t2all:"Tous",
+ t2s1:"Petit commerce",
+ t2s2:"Indépendant · création",
+ t2s3:"Seniors",
+ t2s4:"Tout le monde",
+ t2field:"Domaine",
+ t2f1:"Financement et prêts",
+ t2f2:"Subventions et bons",
+ t2f3:"Débouchés et marketing",
+ t2f4:"Formation et conseil",
+ t2f5:"Aide et accompagnement",
+ t2region:"Région",
+ t2loading:"Chargement des appels",
+ t2expand:"Tout ouvrir",
+ t2collapse:"Tout fermer",
+ c_price:"Prix de vente",
+ c_cost:"Coût",
+ c_card:"Commission carte",
+ c_delivery:"Commission livraison et plateforme",
+ c_pack:"Emballage et fournitures",
+ c_fixed:"Charges fixes mensuelles",
+ c_net:"Bénéfice par vente",
+ c_rate:"Taux de marge",
+ c_fee:"Commissions et fournitures par vente",
+ c_break:"Seuil mensuel",
+ c_daily:"Ventes nécessaires par jour",
+ c_margin:"Marge",
+ e_sales:"Ventes du jour",
+ e_exp:"Dépenses du jour",
+ e_net:"Bénéfice net du jour",
+ e_msales:"Ventes du mois",
+ e_exp2:"Dépenses",
+ e_net2:"Bénéfice net",
+ e_what:"Qu’enregistrez-vous ?",
+ e_salesBtn:"Ventes",
+ e_expBtn:"Dépenses et achats",
+ e_amt:"Montant",
+ e_desc:"Libellé",
+ e_date:"Date",
+ e_save:"Enregistrer dans les comptes",
+ e_flow:"7 derniers jours",
+ e_book:"Écritures",
+ e_past:"Voir les écritures passées",
+ e_month:"Résultat mensuel détaillé",
+ e_stock:"Notes de stock",
+ e_item:"Article",
+ e_unit:"Unité",
+ e_qty:"Quantité actuelle",
+ e_reorder:"Réapprovisionner en dessous",
+ e_additem:"Ajouter un article",
+ e_regular:"Notes clients fidèles",
+ e_name:"Nom ou surnom",
+ e_memo:"Note",
+ e_addreg:"Ajouter un habitué",
+ s1:"01 Sujet et titre",
+ s_topic:"Sujet",
+ s_title:"Titre",
+ s_sub:"Sous-titre",
+ s2:"02 Script dialogué",
+ s_addline:"+ Ajouter une réplique",
+ s_addscene:"+ Note de changement de scène",
+ s3:"03 Personnages et décor",
+ s_asker:"Celui qui demande",
+ s_30:"Trentaine",
+ s_40:"Quarantaine",
+ s_50:"Cinquantaine",
+ s_60:"Soixantaine",
+ s_woman:"Femme",
+ s_man:"Homme",
+ s_worker:"Salarié",
+ s_house:"Personne au foyer",
+ s_owner:"Commerçant",
+ s_answer:"Celui qui répond",
+ s_chef:"Cuisinier",
+ s_manager:"Gérant",
+ s_bg:"Décor",
+ s4:"04 Abonnement et j’aime",
+ s_phrase:"Texte",
+ s5:"05 Dernière page",
+ s_home:"Site web",
+ s6:"06 Hashtags",
+ s_tags:"Tags à ajouter",
+ s_plan:"Aperçu du plan",
+ s_saved:"Enregistré",
+ s_copy:"Copier le plan",
+ s_file:"Enregistrer en fichier",
+ s_reset:"Vider le plan et recommencer",
+ st_h:"Pickle Studio, créateur de cet outil",
 },
 "de":{
+ st1:"<b>Content-Produktion</b>Wir planen und erstellen Kurzvideos und Karten für Ihre Werbung.",
+ st2:"<b>KI-Beratung</b>Wir finden zuerst, was KI Ihnen abnehmen kann.",
+ st3:"<b>Werkzeuge für Inhaber</b>Wir verbessern laufend sofort nutzbare Werkzeuge wie diesen Kasten.",
+ stcta:"Pickle-Studio-Bildschirm öffnen",
+ stnote:"Öffnet der Knopf nicht, tippen Sie in der App-Tableiste auf <b>Pickle Studio</b>. Im Web: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Wer auftritt und wo gedreht wird",
+ fs2:"Einmal am Ende, ganz locker",
+ fs3:"Kontakte und Kanäle",
  appName:"Werkzeugkasten für kleine Betriebe",
  homeSub:"Mit Ladenname und Zahlen entstehen Vorlagen, Bücher und Förderungen sofort. Ohne Installation, ohne Login – nur das nötige Werkzeug wählen.",
  app1:"3-Minuten-Vorlagen",
@@ -3710,9 +4502,121 @@ ko:{
  h5:"Ein Short-Konzept auf einer Seite",
  p5:"Thema und Text festhalten – schon haben Sie <b>einen Werbe-Short</b>. In der App startet <b>Produktion anfragen</b> unten die Umsetzung genau nach Plan; im Web Plan kopieren oder als Datei weitergeben.",
  h6:"Pickle Studio",
- p6:"Wir bauen Werkzeuge und Inhalte, die wiederkehrende Arbeit von Einzelkämpfern reduzieren. Im App-Bildschirm <b>Pickle Studio</b> stehen Vorstellung und Kontakte zusammen."
+ p6:"Wir bauen Werkzeuge und Inhalte, die wiederkehrende Arbeit von Einzelkämpfern reduzieren. Im App-Bildschirm <b>Pickle Studio</b> stehen Vorstellung und Kontakte zusammen.",
+ t1type:"Art der Vorlage",
+ t1banner:"Querbanner",
+ t1xban:"Hochformat-Banner",
+ t1menu:"Laden-Menütafel",
+ t1shop:"Ladenname",
+ t1head:"Hauptzeile",
+ t1sub:"Zusatzzeile",
+ t1price:"Preis- und Angebotszeilen",
+ t1theme:"Farbschema",
+ t1preview:"Vorschau",
+ t1save:"Als PNG speichern",
+ t1print:"Drucken",
+ t2stat1:"Gesammelte Ausschreibungen",
+ t2stat2:"Schließt in 2 Wochen",
+ t2stat3:"Laufend / bis Mittel erschöpft",
+ t2target:"Zielgruppe",
+ t2all:"Alle",
+ t2s1:"Kleine Betriebe",
+ t2s2:"Einzelgründer · Start-up",
+ t2s3:"Ältere",
+ t2s4:"Alle",
+ t2field:"Bereich",
+ t2f1:"Finanzierung und Kredite",
+ t2f2:"Zuschüsse und Gutscheine",
+ t2f3:"Absatz und Marketing",
+ t2f4:"Schulung und Beratung",
+ t2f5:"Lebenshilfe und Beratung",
+ t2region:"Region",
+ t2loading:"Ausschreibungen werden geladen",
+ t2expand:"Alle öffnen",
+ t2collapse:"Alle schließen",
+ c_price:"Verkaufspreis",
+ c_cost:"Kosten",
+ c_card:"Kartengebühr",
+ c_delivery:"Liefer- und Plattformgebühr",
+ c_pack:"Verpackung und Material",
+ c_fixed:"Monatliche Fixkosten",
+ c_net:"Gewinn pro Verkauf",
+ c_rate:"Margenquote",
+ c_fee:"Gebühren und Material pro Verkauf",
+ c_break:"Monatliche Gewinnschwelle",
+ c_daily:"Nötige Verkäufe pro Tag",
+ c_margin:"Marge",
+ e_sales:"Umsatz heute",
+ e_exp:"Ausgaben heute",
+ e_net:"Gewinn heute",
+ e_msales:"Umsatz diesen Monat",
+ e_exp2:"Ausgaben",
+ e_net2:"Gewinn",
+ e_what:"Was erfassen Sie?",
+ e_salesBtn:"Umsatz",
+ e_expBtn:"Ausgaben und Einkauf",
+ e_amt:"Betrag",
+ e_desc:"Beschreibung",
+ e_date:"Datum",
+ e_save:"Ins Buch eintragen",
+ e_flow:"Letzte 7 Tage",
+ e_book:"Buchungen",
+ e_past:"Frühere Einträge ansehen",
+ e_month:"Monatsergebnis im Detail",
+ e_stock:"Bestandsnotizen",
+ e_item:"Artikel",
+ e_unit:"Einheit",
+ e_qty:"Aktueller Bestand",
+ e_reorder:"Nachbestellen unter",
+ e_additem:"Artikel hinzufügen",
+ e_regular:"Stammkunden-Notizen",
+ e_name:"Name oder Rufname",
+ e_memo:"Notiz",
+ e_addreg:"Stammkunde hinzufügen",
+ s1:"01 Thema und Titel",
+ s_topic:"Thema",
+ s_title:"Titel",
+ s_sub:"Untertitel",
+ s2:"02 Dialog-Skript",
+ s_addline:"+ Zeile hinzufügen",
+ s_addscene:"+ Szenenwechsel-Notiz",
+ s3:"03 Darsteller und Kulisse",
+ s_asker:"Fragende Person",
+ s_30:"30er",
+ s_40:"40er",
+ s_50:"50er",
+ s_60:"60er",
+ s_woman:"Frau",
+ s_man:"Mann",
+ s_worker:"Angestellter",
+ s_house:"Hausfrau",
+ s_owner:"Selbstständiger",
+ s_answer:"Antwortende Person",
+ s_chef:"Koch",
+ s_manager:"Ladeninhaber",
+ s_bg:"Kulisse",
+ s4:"04 Abo und Like",
+ s_phrase:"Text",
+ s5:"05 Letzte Seite",
+ s_home:"Website",
+ s6:"06 Hashtags",
+ s_tags:"Eigene Hashtags",
+ s_plan:"Konzeptvorschau",
+ s_saved:"Gespeichert",
+ s_copy:"Konzept kopieren",
+ s_file:"Als Datei speichern",
+ s_reset:"Konzept leeren und neu starten",
+ st_h:"Pickle Studio, Entwickler dieses Werkzeugs",
 },
 "vi":{
+ st1:"<b>Sản xuất nội dung</b>Lên kế hoạch và làm video ngắn, card quảng bá cửa hàng.",
+ st2:"<b>Tư vấn AI</b>Bắt đầu từ việc AI có thể giúp bạn bớt đi.",
+ st3:"<b>Công cụ cho chủ quán</b>Chúng tôi liên tục cải tiến công cụ dùng ngay như hộp này.",
+ stcta:"Mở màn hình Pickle Studio",
+ stnote:"Nếu nút không mở, chạm <b>Pickle Studio</b> trong danh sách tab của app. Trên web: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Ai xuất hiện và quay ở đâu",
+ fs2:"Một lần ở cuối, nhẹ nhàng",
+ fs3:"Liên hệ và kênh",
  appName:"Hộp công cụ cho hộ kinh doanh",
  homeSub:"Chỉ cần tên quán và con số, bản thử, sổ sách và thông tin hỗ trợ hiện ra ngay. Không cài đặt, không đăng nhập, chọn công cụ cần dùng.",
  app1:"Tạo mẫu trong 3 phút",
@@ -3745,9 +4649,121 @@ ko:{
  h5:"Kế hoạch short một trang",
  p5:"Sắp xếp chủ đề và lời thoại là có <b>một short quảng bá</b>. Trong app, nhấn <b>Yêu cầu sản xuất</b> ở cuối để bắt đầu làm theo kế hoạch; trên web, sao chép hoặc tải tệp kế hoạch để gửi.",
  h6:"Pickle Studio",
- p6:"Chúng tôi tạo công cụ và nội dung giúp giảm việc lặp lại cho người làm một mình. Trong app, màn hình <b>Pickle Studio</b> gom giới thiệu và liên hệ một chỗ."
+ p6:"Chúng tôi tạo công cụ và nội dung giúp giảm việc lặp lại cho người làm một mình. Trong app, màn hình <b>Pickle Studio</b> gom giới thiệu và liên hệ một chỗ.",
+ t1type:"Loại bản thử",
+ t1banner:"Băng rôn ngang",
+ t1xban:"Banner dọc",
+ t1menu:"Bảng menu tại quán",
+ t1shop:"Tên quán",
+ t1head:"Câu chính",
+ t1sub:"Câu phụ",
+ t1price:"Dòng giá và ưu đãi",
+ t1theme:"Bảng màu",
+ t1preview:"Xem trước",
+ t1save:"Lưu thành PNG",
+ t1print:"In",
+ t2stat1:"Thông báo và ưu đãi đã gom",
+ t2stat2:"Đóng trong 2 tuần",
+ t2stat3:"Thường xuyên / đến hết ngân sách",
+ t2target:"Đối tượng",
+ t2all:"Tất cả",
+ t2s1:"Hộ kinh doanh",
+ t2s2:"Doanh nghiệp một người · khởi nghiệp",
+ t2s3:"Trung niên",
+ t2s4:"Mọi người",
+ t2field:"Lĩnh vực",
+ t2f1:"Vốn và vay",
+ t2f2:"Trợ cấp và voucher",
+ t2f3:"Đầu ra và tiếp thị",
+ t2f4:"Đào tạo và tư vấn",
+ t2f5:"Hỗ trợ đời sống và tư vấn",
+ t2region:"Khu vực",
+ t2loading:"Đang tải thông báo",
+ t2expand:"Mở tất cả",
+ t2collapse:"Thu gọn tất cả",
+ c_price:"Giá bán",
+ c_cost:"Giá vốn",
+ c_card:"Phí thẻ",
+ c_delivery:"Phí giao hàng và nền tảng",
+ c_pack:"Đóng gói và vật tư",
+ c_fixed:"Chi phí cố định tháng",
+ c_net:"Lợi nhuận mỗi đơn",
+ c_rate:"Tỷ lệ lãi",
+ c_fee:"Phí và vật tư mỗi đơn",
+ c_break:"Hòa vốn tháng",
+ c_daily:"Số bán cần mỗi ngày",
+ c_margin:"Biên lợi nhuận",
+ e_sales:"Doanh thu hôm nay",
+ e_exp:"Chi phí hôm nay",
+ e_net:"Lợi nhuận ròng hôm nay",
+ e_msales:"Doanh thu tháng này",
+ e_exp2:"Chi phí",
+ e_net2:"Lợi nhuận ròng",
+ e_what:"Ghi gì?",
+ e_salesBtn:"Doanh thu",
+ e_expBtn:"Chi phí và nhập hàng",
+ e_amt:"Số tiền",
+ e_desc:"Nội dung",
+ e_date:"Ngày",
+ e_save:"Ghi vào sổ",
+ e_flow:"7 ngày gần đây",
+ e_book:"Bản ghi sổ",
+ e_past:"Xem bản ghi trước",
+ e_month:"Chi tiết kết quả tháng",
+ e_stock:"Ghi chú tồn kho",
+ e_item:"Mặt hàng",
+ e_unit:"Đơn vị",
+ e_qty:"Số lượng hiện tại",
+ e_reorder:"Đặt hàng khi dưới",
+ e_additem:"Thêm mặt hàng",
+ e_regular:"Ghi chú khách quen",
+ e_name:"Tên hoặc cách gọi",
+ e_memo:"Ghi chú",
+ e_addreg:"Thêm khách quen",
+ s1:"01 Chủ đề và tiêu đề",
+ s_topic:"Chủ đề",
+ s_title:"Tiêu đề",
+ s_sub:"Phụ đề",
+ s2:"02 Kịch bản hội thoại",
+ s_addline:"+ Thêm lời thoại",
+ s_addscene:"+ Ghi chú chuyển cảnh",
+ s3:"03 Diễn viên và bối cảnh",
+ s_asker:"Người hỏi",
+ s_30:"Tuổi 30",
+ s_40:"Tuổi 40",
+ s_50:"Tuổi 50",
+ s_60:"Tuổi 60",
+ s_woman:"Nữ",
+ s_man:"Nam",
+ s_worker:"Nhân viên văn phòng",
+ s_house:"Nội trợ",
+ s_owner:"Chủ kinh doanh",
+ s_answer:"Người trả lời",
+ s_chef:"Đầu bếp",
+ s_manager:"Chủ quán",
+ s_bg:"Bối cảnh",
+ s4:"04 Đăng ký và thích",
+ s_phrase:"Câu chữ",
+ s5:"05 Trang cuối",
+ s_home:"Website",
+ s6:"06 Hashtag",
+ s_tags:"Hashtag tự thêm",
+ s_plan:"Xem trước kế hoạch",
+ s_saved:"Đã lưu",
+ s_copy:"Sao chép kế hoạch",
+ s_file:"Lưu thành tệp",
+ s_reset:"Xóa kế hoạch và làm lại",
+ st_h:"Pickle Studio, đơn vị tạo công cụ này",
 },
 "th":{
+ st1:"<b>ผลิตเนื้อหา</b>วางแผนและทำวิดีโอสั้นและการ์ดข่าวเพื่อโปรโมตร้าน",
+ st2:"<b>ที่ปรึกษา AI</b>เริ่มจากงานที่ AI ช่วยลดได้ในร้านคุณ",
+ st3:"<b>เครื่องมือเจ้าของร้าน</b>เราปรับปรุงเครื่องมือใช้ได้ทันทีแบบกล่องนี้เรื่อย ๆ",
+ stcta:"เปิดหน้า Pickle Studio",
+ stnote:"ถ้าปุ่มไม่เปิด ให้แตะ <b>Pickle Studio</b> ในรายการแท็บของแอป บนเว็บดูได้ที่ <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>",
+ fs1:"ใครออกและถ่ายที่ไหน",
+ fs2:"ครั้งเดียวท้ายคลิป ไม่หนัก",
+ fs3:"ช่องทางติดต่อ",
  appName:"กล่องเครื่องมือสำหรับธุรกิจขนาดเล็ก",
  homeSub:"ใส่ชื่อร้านกับตัวเลข ก็ได้แบบร่าง บัญชี และข้อมูลทุนทันที ไม่ต้องติดตั้ง ไม่ต้องล็อกอิน เลือกใช้เฉพาะเครื่องมือที่ต้องการ",
  app1:"สร้างแบบร่างใน 3 นาที",
@@ -3780,9 +4796,121 @@ ko:{
  h5:"แผนวิดีโอสั้นหนึ่งหน้า",
  p5:"จัดหัวข้อและบทพูดก็ได้<b>วิดีโอสั้นโปรโมตร้านหนึ่งชิ้น</b> ในแอปกด<b>ขอให้ผลิต</b>ด้านล่าง จะเริ่มผลิตตามแผน บนเว็บคัดลอกหรือดาวน์โหลดไฟล์แผนเพื่อส่งต่อ",
  h6:"Pickle Studio",
- p6:"เราสร้างเครื่องมือและเนื้อหาที่ลดงานซ้ำของเจ้าของที่ทำงานคนเดียว ในแอป หน้า <b>Pickle Studio</b> รวมข้อมูลแนะนำและช่องทางติดต่อไว้ที่เดียว"
+ p6:"เราสร้างเครื่องมือและเนื้อหาที่ลดงานซ้ำของเจ้าของที่ทำงานคนเดียว ในแอป หน้า <b>Pickle Studio</b> รวมข้อมูลแนะนำและช่องทางติดต่อไว้ที่เดียว",
+ t1type:"ชนิดแบบ",
+ t1banner:"ป้ายแนวนอน",
+ t1xban:"แบนเนอร์แนวตั้ง",
+ t1menu:"ป้ายเมนูในร้าน",
+ t1shop:"ชื่อร้าน",
+ t1head:"ข้อความหลัก",
+ t1sub:"ข้อความรอง",
+ t1price:"ข้อความราคาและโปรโมชัน",
+ t1theme:"ธีมสี",
+ t1preview:"ดูตัวอย่าง",
+ t1save:"บันทึกเป็น PNG",
+ t1print:"พิมพ์",
+ t2stat1:"ประกาศและสิทธิประโยชน์ที่รวบรวม",
+ t2stat2:"ปิดรับใน 2 สัปดาห์",
+ t2stat3:"ตลอด / จนงบหมด",
+ t2target:"กลุ่มเป้าหมาย",
+ t2all:"ทั้งหมด",
+ t2s1:"ธุรกิจขนาดเล็ก",
+ t2s2:"ธุรกิจคนเดียว · สตาร์ทอัพ",
+ t2s3:"วัยกลางคนขึ้นไป",
+ t2s4:"ทุกคน",
+ t2field:"สาขา",
+ t2f1:"เงินทุนและสินเชื่อ",
+ t2f2:"เงินอุดหนุนและบัตรกำนัล",
+ t2f3:"ช่องทางขายและการตลาด",
+ t2f4:"ฝึกอบรมและที่ปรึกษา",
+ t2f5:"การใช้ชีวิตและให้คำปรึกษา",
+ t2region:"พื้นที่",
+ t2loading:"กำลังโหลดประกาศ",
+ t2expand:"เปิดทั้งหมด",
+ t2collapse:"ย่อทั้งหมด",
+ c_price:"ราคาขาย",
+ c_cost:"ต้นทุน",
+ c_card:"ค่าธรรมเนียมบัตร",
+ c_delivery:"ค่าธรรมเนียมส่งและแพลตฟอร์ม",
+ c_pack:"บรรจุภัณฑ์และวัสดุ",
+ c_fixed:"ค่าใช้จ่ายคงที่รายเดือน",
+ c_net:"กำไรต่อชิ้น",
+ c_rate:"อัตรากำไร",
+ c_fee:"ค่าธรรมเนียมและวัสดุต่อชิ้น",
+ c_break:"จุดคุ้มทุนรายเดือน",
+ c_daily:"ยอดขายที่ต้องได้ต่อวัน",
+ c_margin:"กำไร",
+ e_sales:"ยอดขายวันนี้",
+ e_exp:"รายจ่ายวันนี้",
+ e_net:"กำไรสุทธิวันนี้",
+ e_msales:"ยอดขายเดือนนี้",
+ e_exp2:"รายจ่าย",
+ e_net2:"กำไรสุทธิ",
+ e_what:"จะบันทึกอะไร",
+ e_salesBtn:"ยอดขาย",
+ e_expBtn:"รายจ่ายและการซื้อ",
+ e_amt:"จำนวนเงิน",
+ e_desc:"รายละเอียด",
+ e_date:"วันที่",
+ e_save:"บันทึกลงบัญชี",
+ e_flow:"7 วันล่าสุด",
+ e_book:"รายการบัญชี",
+ e_past:"ดูรายการก่อนหน้า",
+ e_month:"รายละเอียดผลเดือน",
+ e_stock:"บันทึกสต็อก",
+ e_item:"รายการ",
+ e_unit:"หน่วย",
+ e_qty:"จำนวนปัจจุบัน",
+ e_reorder:"สั่งเพิ่มเมื่อต่ำกว่า",
+ e_additem:"เพิ่มรายการ",
+ e_regular:"บันทึกลูกค้าประจำ",
+ e_name:"ชื่อหรือคำเรียก",
+ e_memo:"บันทึก",
+ e_addreg:"เพิ่มลูกค้าประจำ",
+ s1:"01 หัวข้อและชื่อ",
+ s_topic:"หัวข้อ",
+ s_title:"ชื่อเรื่อง",
+ s_sub:"คำโปรย",
+ s2:"02 บทสนทนา",
+ s_addline:"+ เพิ่มบทพูด",
+ s_addscene:"+ โน้ตเปลี่ยนฉาก",
+ s3:"03 นักแสดงและฉาก",
+ s_asker:"ผู้ถาม",
+ s_30:"วัย 30",
+ s_40:"วัย 40",
+ s_50:"วัย 50",
+ s_60:"วัย 60",
+ s_woman:"ผู้หญิง",
+ s_man:"ผู้ชาย",
+ s_worker:"พนักงานออฟฟิศ",
+ s_house:"แม่บ้าน",
+ s_owner:"เจ้าของธุรกิจ",
+ s_answer:"ผู้ตอบ",
+ s_chef:"พ่อครัว",
+ s_manager:"เจ้าของร้าน",
+ s_bg:"ฉาก",
+ s4:"04 ติดตามและถูกใจ",
+ s_phrase:"ข้อความ",
+ s5:"05 หน้าสุดท้าย",
+ s_home:"เว็บไซต์",
+ s6:"06 แฮชแท็ก",
+ s_tags:"แฮชแท็กที่ใส่เอง",
+ s_plan:"ดูตัวอย่างแผน",
+ s_saved:"บันทึกแล้ว",
+ s_copy:"คัดลอกแผน",
+ s_file:"บันทึกเป็นไฟล์",
+ s_reset:"ล้างแผนแล้วเริ่มใหม่",
+ st_h:"Pickle Studio ผู้สร้างเครื่องมือนี้",
 },
 "id":{
+ st1:"<b>Produksi konten</b>Kami merancang dan membuat video pendek serta kartu berita untuk promosi toko.",
+ st2:"<b>Konsultasi AI</b>Mulai dari pekerjaan yang bisa diambil alih AI.",
+ st3:"<b>Alat pemilik</b>Kami terus memperbaiki alat siap pakai seperti kotak ini.",
+ stcta:"Buka layar Pickle Studio",
+ stnote:"Jika tombol tidak terbuka, ketuk <b>Pickle Studio</b> di daftar tab app. Di web: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Siapa tampil dan di mana syuting",
+ fs2:"Sekali di akhir, santai",
+ fs3:"Kontak dan kanal",
  appName:"Kotak alat usaha kecil",
  homeSub:"Cukup nama toko dan angka, rancangan, pembukuan, dan info bantuan langsung muncul. Tanpa instalasi dan login, pakai alat yang perlu saja.",
  app1:"Pembuat rancangan 3 menit",
@@ -3815,9 +4943,121 @@ ko:{
  h5:"Rencana short satu halaman",
  p5:"Susun topik dan dialog, jadilah <b>satu short promosi toko</b>. Di app, ketuk <b>Minta produksi</b> di bawah dan produksi mulai sesuai rencana; di web, salin atau unduh rencananya untuk dikirim.",
  h6:"Pickle Studio",
- p6:"Kami membuat alat dan konten yang mengurangi pekerjaan berulang pemilik yang bekerja sendiri. Di app, layar <b>Pickle Studio</b> menampilkan perkenalan dan kontak sekaligus."
+ p6:"Kami membuat alat dan konten yang mengurangi pekerjaan berulang pemilik yang bekerja sendiri. Di app, layar <b>Pickle Studio</b> menampilkan perkenalan dan kontak sekaligus.",
+ t1type:"Jenis rancangan",
+ t1banner:"Spanduk lebar",
+ t1xban:"Banner vertikal",
+ t1menu:"Papan menu toko",
+ t1shop:"Nama toko",
+ t1head:"Teks utama",
+ t1sub:"Teks pendukung",
+ t1price:"Baris harga dan promo",
+ t1theme:"Tema warna",
+ t1preview:"Pratinjau",
+ t1save:"Simpan sebagai PNG",
+ t1print:"Cetak",
+ t2stat1:"Pengumuman dan bantuan terkumpul",
+ t2stat2:"Tutup dalam 2 minggu",
+ t2stat3:"Sepanjang waktu / sampai anggaran habis",
+ t2target:"Sasaran",
+ t2all:"Semua",
+ t2s1:"Usaha kecil",
+ t2s2:"Usaha perorangan · rintisan",
+ t2s3:"Usia lanjut",
+ t2s4:"Semua orang",
+ t2field:"Bidang",
+ t2f1:"Pendanaan dan pinjaman",
+ t2f2:"Hibah dan voucher",
+ t2f3:"Pemasaran dan penjualan",
+ t2f4:"Pelatihan dan konsultasi",
+ t2f5:"Bantuan hidup dan konseling",
+ t2region:"Wilayah",
+ t2loading:"Memuat pengumuman",
+ t2expand:"Buka semua",
+ t2collapse:"Tutup semua",
+ c_price:"Harga jual",
+ c_cost:"Modal",
+ c_card:"Biaya kartu",
+ c_delivery:"Biaya antar dan platform",
+ c_pack:"Kemasan dan bahan",
+ c_fixed:"Biaya tetap bulanan",
+ c_net:"Laba per penjualan",
+ c_rate:"Rasio margin",
+ c_fee:"Biaya dan bahan per penjualan",
+ c_break:"Titik impas bulanan",
+ c_daily:"Penjualan per hari yang perlu",
+ c_margin:"Margin",
+ e_sales:"Penjualan hari ini",
+ e_exp:"Pengeluaran hari ini",
+ e_net:"Laba bersih hari ini",
+ e_msales:"Penjualan bulan ini",
+ e_exp2:"Pengeluaran",
+ e_net2:"Laba bersih",
+ e_what:"Mau mencatat apa?",
+ e_salesBtn:"Penjualan",
+ e_expBtn:"Pengeluaran dan pembelian",
+ e_amt:"Jumlah",
+ e_desc:"Keterangan",
+ e_date:"Tanggal",
+ e_save:"Catat ke buku",
+ e_flow:"7 hari terakhir",
+ e_book:"Catatan buku",
+ e_past:"Lihat catatan lalu",
+ e_month:"Rincian hasil bulanan",
+ e_stock:"Catatan stok",
+ e_item:"Item",
+ e_unit:"Satuan",
+ e_qty:"Jumlah saat ini",
+ e_reorder:"Pesan ulang di bawah",
+ e_additem:"Tambah item",
+ e_regular:"Catatan pelanggan setia",
+ e_name:"Nama atau panggilan",
+ e_memo:"Catatan",
+ e_addreg:"Tambah pelanggan setia",
+ s1:"01 Topik dan judul",
+ s_topic:"Topik",
+ s_title:"Judul",
+ s_sub:"Subjudul",
+ s2:"02 Naskah dialog",
+ s_addline:"+ Tambah dialog",
+ s_addscene:"+ Catatan ganti adegan",
+ s3:"03 Pemeran dan latar",
+ s_asker:"Penanya",
+ s_30:"Usia 30-an",
+ s_40:"Usia 40-an",
+ s_50:"Usia 50-an",
+ s_60:"Usia 60-an",
+ s_woman:"Perempuan",
+ s_man:"Laki-laki",
+ s_worker:"Karyawan",
+ s_house:"Ibu rumah tangga",
+ s_owner:"Pemilik usaha",
+ s_answer:"Penjawab",
+ s_chef:"Koki",
+ s_manager:"Pemilik toko",
+ s_bg:"Latar",
+ s4:"04 Langganan dan suka",
+ s_phrase:"Teks",
+ s5:"05 Halaman akhir",
+ s_home:"Situs web",
+ s6:"06 Tagar",
+ s_tags:"Tag sendiri",
+ s_plan:"Pratinjau rencana",
+ s_saved:"Tersimpan",
+ s_copy:"Salin rencana",
+ s_file:"Simpan sebagai file",
+ s_reset:"Kosongkan rencana dan mulai lagi",
+ st_h:"Pickle Studio, pembuat alat ini",
 },
 "pt":{
+ st1:"<b>Produção de conteúdo</b>Planejamos e criamos vídeos curtos e cards para divulgar a loja.",
+ st2:"<b>Consultoria de IA</b>Começamos pelo que a IA pode tirar das suas mãos.",
+ st3:"<b>Ferramentas do dono</b>Seguimos melhorando ferramentas de uso imediato como esta caixa.",
+ stcta:"Abrir a tela do Pickle Studio",
+ stnote:"Se o botão não abrir, toque em <b>Pickle Studio</b> na lista de abas do app. Na web: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Quem aparece e onde gravar",
+ fs2:"Uma vez no fim, sem pressão",
+ fs3:"Contatos e canais",
  appName:"Caixa de ferramentas para pequenos negócios",
  homeSub:"Basta o nome e os números da loja para sair na hora modelo, livro-caixa e apoios. Sem instalar nem entrar: escolha a ferramenta que precisa.",
  app1:"Modelo em 3 minutos",
@@ -3850,9 +5090,121 @@ ko:{
  h5:"Um plano de short em uma página",
  p5:"Organize tema e falas e você tem <b>um short de divulgação</b>. No app, toque em <b>Pedir produção</b> no fim e a produção começa conforme o plano; na web, copie ou baixe o plano para enviar.",
  h6:"Pickle Studio",
- p6:"Criamos ferramentas e conteúdos que reduzem o trabalho repetitivo de quem trabalha sozinho. No app, a tela <b>Pickle Studio</b> reúne apresentação e contatos."
+ p6:"Criamos ferramentas e conteúdos que reduzem o trabalho repetitivo de quem trabalha sozinho. No app, a tela <b>Pickle Studio</b> reúne apresentação e contatos.",
+ t1type:"Tipo de modelo",
+ t1banner:"Faixa horizontal",
+ t1xban:"Banner vertical",
+ t1menu:"Cardápio da loja",
+ t1shop:"Nome da loja",
+ t1head:"Frase principal",
+ t1sub:"Frase secundária",
+ t1price:"Linhas de preço e oferta",
+ t1theme:"Tema de cores",
+ t1preview:"Prévia",
+ t1save:"Salvar como PNG",
+ t1print:"Imprimir",
+ t2stat1:"Editais e benefícios reunidos",
+ t2stat2:"Encerra em 2 semanas",
+ t2stat3:"Contínuo / até acabar o orçamento",
+ t2target:"Público",
+ t2all:"Todos",
+ t2s1:"Pequeno negócio",
+ t2s2:"Negócio individual · startup",
+ t2s3:"Pessoas 50+",
+ t2s4:"Qualquer pessoa",
+ t2field:"Área",
+ t2f1:"Financiamento e empréstimos",
+ t2f2:"Subsídios e vouchers",
+ t2f3:"Canais e marketing",
+ t2f4:"Capacitação e consultoria",
+ t2f5:"Apoio e orientação",
+ t2region:"Região",
+ t2loading:"Carregando editais",
+ t2expand:"Abrir tudo",
+ t2collapse:"Fechar tudo",
+ c_price:"Preço de venda",
+ c_cost:"Custo",
+ c_card:"Taxa de cartão",
+ c_delivery:"Taxa de entrega e plataforma",
+ c_pack:"Embalagem e materiais",
+ c_fixed:"Custos fixos mensais",
+ c_net:"Lucro por venda",
+ c_rate:"Margem",
+ c_fee:"Taxas e materiais por venda",
+ c_break:"Equilíbrio mensal",
+ c_daily:"Vendas necessárias por dia",
+ c_margin:"Margem",
+ e_sales:"Vendas de hoje",
+ e_exp:"Despesas de hoje",
+ e_net:"Lucro líquido de hoje",
+ e_msales:"Vendas do mês",
+ e_exp2:"Despesas",
+ e_net2:"Lucro líquido",
+ e_what:"O que registrar?",
+ e_salesBtn:"Vendas",
+ e_expBtn:"Despesas e compras",
+ e_amt:"Valor",
+ e_desc:"Descrição",
+ e_date:"Data",
+ e_save:"Registrar no livro",
+ e_flow:"Últimos 7 dias",
+ e_book:"Registros do livro",
+ e_past:"Ver registros anteriores",
+ e_month:"Resultado mensal detalhado",
+ e_stock:"Notas de estoque",
+ e_item:"Item",
+ e_unit:"Unidade",
+ e_qty:"Quantidade atual",
+ e_reorder:"Repor abaixo de",
+ e_additem:"Adicionar item",
+ e_regular:"Notas de clientes fiéis",
+ e_name:"Nome ou apelido",
+ e_memo:"Nota",
+ e_addreg:"Adicionar cliente fiel",
+ s1:"01 Tema e título",
+ s_topic:"Tema",
+ s_title:"Título",
+ s_sub:"Subtítulo",
+ s2:"02 Roteiro dialogado",
+ s_addline:"+ Adicionar fala",
+ s_addscene:"+ Nota de troca de cena",
+ s3:"03 Elenco e cenário",
+ s_asker:"Quem pergunta",
+ s_30:"Trinta e poucos",
+ s_40:"Quarenta e poucos",
+ s_50:"Cinquenta e poucos",
+ s_60:"Sessenta e poucos",
+ s_woman:"Mulher",
+ s_man:"Homem",
+ s_worker:"Funcionário",
+ s_house:"Dona de casa",
+ s_owner:"Comerciante",
+ s_answer:"Quem responde",
+ s_chef:"Cozinheiro",
+ s_manager:"Dono de loja",
+ s_bg:"Cenário",
+ s4:"04 Inscrever e curtir",
+ s_phrase:"Texto",
+ s5:"05 Página final",
+ s_home:"Site",
+ s6:"06 Hashtags",
+ s_tags:"Hashtags próprias",
+ s_plan:"Prévia do plano",
+ s_saved:"Salvo",
+ s_copy:"Copiar o plano",
+ s_file:"Salvar como arquivo",
+ s_reset:"Limpar o plano e recomeçar",
+ st_h:"Pickle Studio, criador desta ferramenta",
 },
 "it":{
+ st1:"<b>Produzione contenuti</b>Progettiamo e realizziamo video brevi e card per promuovere il negozio.",
+ st2:"<b>Consulenza IA</b>Partiamo da ciò che l’IA può toglierti.",
+ st3:"<b>Strumenti del titolare</b>Miglioriamo strumenti pronti all’uso come questa cassetta.",
+ stcta:"Apri la schermata Pickle Studio",
+ stnote:"Se il pulsante non si apre, tocca <b>Pickle Studio</b> nelle schede dell’app. Sul web: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Chi appare e dove girare",
+ fs2:"Una volta alla fine, senza pressione",
+ fs3:"Contatti e canali",
  appName:"Cassetta degli attrezzi per piccole attività",
  homeSub:"Con il nome e i numeri del negozio escono subito bozze, registri e contributi. Senza installazione né accesso: scegli lo strumento che serve.",
  app1:"Bozze in 3 minuti",
@@ -3885,9 +5237,121 @@ ko:{
  h5:"Un piano short in una pagina",
  p5:"Metti a punto tema e battute e hai <b>un breve promozionale</b>. Nell’app tocca <b>Richiedi produzione</b> in fondo e la produzione parte dal tuo piano; sul web copia o scarica il piano per inoltrarlo.",
  h6:"Pickle Studio",
- p6:"Creiamo strumenti e contenuti che riducono il lavoro ripetitivo di chi lavora da solo. Nell’app la schermata <b>Pickle Studio</b> riunisce presentazione e contatti."
+ p6:"Creiamo strumenti e contenuti che riducono il lavoro ripetitivo di chi lavora da solo. Nell’app la schermata <b>Pickle Studio</b> riunisce presentazione e contatti.",
+ t1type:"Tipo di bozza",
+ t1banner:"Striscione orizzontale",
+ t1xban:"Banner verticale",
+ t1menu:"Menu del negozio",
+ t1shop:"Nome del negozio",
+ t1head:"Frase principale",
+ t1sub:"Frase secondaria",
+ t1price:"Righe prezzo e offerta",
+ t1theme:"Tema colori",
+ t1preview:"Anteprima",
+ t1save:"Salva come PNG",
+ t1print:"Stampa",
+ t2stat1:"Bandi e agevolazioni raccolti",
+ t2stat2:"Chiude in 2 settimane",
+ t2stat3:"Continuo / fino a esaurimento fondi",
+ t2target:"Destinatari",
+ t2all:"Tutti",
+ t2s1:"Piccola attività",
+ t2s2:"Impresa individuale · startup",
+ t2s3:"Over 50",
+ t2s4:"Chiunque",
+ t2field:"Settore",
+ t2f1:"Finanziamenti e prestiti",
+ t2f2:"Contributi e voucher",
+ t2f3:"Vendite e marketing",
+ t2f4:"Formazione e consulenza",
+ t2f5:"Sostegno e consulenza",
+ t2region:"Zona",
+ t2loading:"Caricamento bandi",
+ t2expand:"Apri tutto",
+ t2collapse:"Chiudi tutto",
+ c_price:"Prezzo di vendita",
+ c_cost:"Costo",
+ c_card:"Commissione carta",
+ c_delivery:"Commissione consegna e piattaforma",
+ c_pack:"Imballaggio e materiali",
+ c_fixed:"Costi fissi mensili",
+ c_net:"Utile per vendita",
+ c_rate:"Margine",
+ c_fee:"Commissioni e materiali per vendita",
+ c_break:"Break-even mensile",
+ c_daily:"Vendite necessarie al giorno",
+ c_margin:"Margine",
+ e_sales:"Vendite di oggi",
+ e_exp:"Spese di oggi",
+ e_net:"Utile netto di oggi",
+ e_msales:"Vendite del mese",
+ e_exp2:"Spese",
+ e_net2:"Utile netto",
+ e_what:"Cosa registri?",
+ e_salesBtn:"Vendite",
+ e_expBtn:"Spese e acquisti",
+ e_amt:"Importo",
+ e_desc:"Descrizione",
+ e_date:"Data",
+ e_save:"Registra nel registro",
+ e_flow:"Ultimi 7 giorni",
+ e_book:"Registrazioni",
+ e_past:"Vedi registrazioni passate",
+ e_month:"Risultato mensile in dettaglio",
+ e_stock:"Note scorte",
+ e_item:"Articolo",
+ e_unit:"Unità",
+ e_qty:"Quantità attuale",
+ e_reorder:"Riordina sotto",
+ e_additem:"Aggiungi articolo",
+ e_regular:"Note clienti affezionati",
+ e_name:"Nome o soprannome",
+ e_memo:"Nota",
+ e_addreg:"Aggiungi cliente affezionato",
+ s1:"01 Tema e titolo",
+ s_topic:"Tema",
+ s_title:"Titolo",
+ s_sub:"Sottotitolo",
+ s2:"02 Script dialogico",
+ s_addline:"+ Aggiungi battuta",
+ s_addscene:"+ Nota cambio scena",
+ s3:"03 Attori e ambientazione",
+ s_asker:"Chi domanda",
+ s_30:"Trent'anni",
+ s_40:"Quarant'anni",
+ s_50:"Cinquant'anni",
+ s_60:"Sessant'anni",
+ s_woman:"Donna",
+ s_man:"Uomo",
+ s_worker:"Impiegato",
+ s_house:"Casalinga",
+ s_owner:"Titolare",
+ s_answer:"Chi risponde",
+ s_chef:"Cuoco",
+ s_manager:"Titolare del negozio",
+ s_bg:"Ambientazione",
+ s4:"04 Iscrizione e like",
+ s_phrase:"Testo",
+ s5:"05 Pagina finale",
+ s_home:"Sito",
+ s6:"06 Hashtag",
+ s_tags:"Hashtag da aggiungere",
+ s_plan:"Anteprima piano",
+ s_saved:"Salvato",
+ s_copy:"Copia il piano",
+ s_file:"Salva come file",
+ s_reset:"Svuota il piano e ricomincia",
+ st_h:"Pickle Studio, che ha creato questo strumento",
 },
 "ru":{
+ st1:"<b>Производство контента</b>Планируем и делаем короткие видео и карточки для продвижения магазина.",
+ st2:"<b>Консалтинг по ИИ</b>Начинаем с того, что ИИ может с вас снять.",
+ st3:"<b>Инструменты владельца</b>Постоянно улучшаем инструменты, готовые к работе, как этот набор.",
+ stcta:"Открыть экран Pickle Studio",
+ stnote:"Если кнопка не открывается, нажмите <b>Pickle Studio</b> в списке вкладок приложения. В вебе: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Кто в кадре и где снимаем",
+ fs2:"Один раз в конце, без нажима",
+ fs3:"Контакты и каналы",
  appName:"Инструменты для малого бизнеса",
  homeSub:"Введите название и цифры — макеты, книги и субсидии появятся сразу. Без установки и входа: берите нужный инструмент.",
  app1:"Макеты за 3 минуты",
@@ -3920,9 +5384,121 @@ ko:{
  h5:"План шортса на одной странице",
  p5:"Соберите тему и реплики — получите <b>один рекламный шортс</b>. В приложении нажмите <b>Запросить производство</b> внизу, и съёмка начнётся по плану; в вебе скопируйте или скачайте план, чтобы передать.",
  h6:"Pickle Studio",
- p6:"Делаем инструменты и контент, снижающие рутину тех, кто работает один. В приложении экран <b>Pickle Studio</b> показывает описание и контакты сразу."
+ p6:"Делаем инструменты и контент, снижающие рутину тех, кто работает один. В приложении экран <b>Pickle Studio</b> показывает описание и контакты сразу.",
+ t1type:"Тип макета",
+ t1banner:"Горизонтальный баннер",
+ t1xban:"Вертикальный баннер",
+ t1menu:"Меню для зала",
+ t1shop:"Название магазина",
+ t1head:"Главная строка",
+ t1sub:"Дополнительная строка",
+ t1price:"Строки цены и акций",
+ t1theme:"Цветовая тема",
+ t1preview:"Предпросмотр",
+ t1save:"Сохранить в PNG",
+ t1print:"Печать",
+ t2stat1:"Собранные конкурсы и льготы",
+ t2stat2:"Закрывается через 2 недели",
+ t2stat3:"Постоянно / до исчерпания бюджета",
+ t2target:"Кому",
+ t2all:"Все",
+ t2s1:"Малый бизнес",
+ t2s2:"Самозанятый · стартап",
+ t2s3:"Люди 50+",
+ t2s4:"Для всех",
+ t2field:"Сфера",
+ t2f1:"Финансирование и кредиты",
+ t2f2:"Гранты и ваучеры",
+ t2f3:"Сбыт и маркетинг",
+ t2f4:"Обучение и консалтинг",
+ t2f5:"Поддержка и консультации",
+ t2region:"Регион",
+ t2loading:"Загрузка конкурсов",
+ t2expand:"Раскрыть всё",
+ t2collapse:"Свернуть всё",
+ c_price:"Цена продажи",
+ c_cost:"Себестоимость",
+ c_card:"Комиссия за карту",
+ c_delivery:"Комиссия доставки и платформы",
+ c_pack:"Упаковка и материалы",
+ c_fixed:"Постоянные расходы месяца",
+ c_net:"Прибыль с продажи",
+ c_rate:"Маржинальность",
+ c_fee:"Комиссии и материалы на продажу",
+ c_break:"Месячная точка безубыточности",
+ c_daily:"Нужно продаж в день",
+ c_margin:"Маржа",
+ e_sales:"Продажи за сегодня",
+ e_exp:"Расходы за сегодня",
+ e_net:"Чистая прибыль за сегодня",
+ e_msales:"Продажи за месяц",
+ e_exp2:"Расходы",
+ e_net2:"Чистая прибыль",
+ e_what:"Что записываем?",
+ e_salesBtn:"Продажи",
+ e_expBtn:"Расходы и закупки",
+ e_amt:"Сумма",
+ e_desc:"Описание",
+ e_date:"Дата",
+ e_save:"Записать в книгу",
+ e_flow:"Последние 7 дней",
+ e_book:"Записи книги",
+ e_past:"Смотреть прошлые записи",
+ e_month:"Месячный результат подробно",
+ e_stock:"Заметки по складу",
+ e_item:"Позиция",
+ e_unit:"Единица",
+ e_qty:"Текущее количество",
+ e_reorder:"Заказать ниже",
+ e_additem:"Добавить позицию",
+ e_regular:"Заметки о постоянных клиентах",
+ e_name:"Имя или обращение",
+ e_memo:"Заметка",
+ e_addreg:"Добавить постоянного клиента",
+ s1:"01 Тема и заголовок",
+ s_topic:"Тема",
+ s_title:"Заголовок",
+ s_sub:"Подзаголовок",
+ s2:"02 Диалоговый сценарий",
+ s_addline:"+ Добавить реплику",
+ s_addscene:"+ Заметка о смене сцены",
+ s3:"03 Герои и обстановка",
+ s_asker:"Спрашивающий",
+ s_30:"30 лет",
+ s_40:"40 лет",
+ s_50:"50 лет",
+ s_60:"60 лет",
+ s_woman:"Женщина",
+ s_man:"Мужчина",
+ s_worker:"Офисный работник",
+ s_house:"Домохозяйка",
+ s_owner:"Владелец бизнеса",
+ s_answer:"Отвечающий",
+ s_chef:"Повар",
+ s_manager:"Владелец магазина",
+ s_bg:"Обстановка",
+ s4:"04 Подписка и лайк",
+ s_phrase:"Строка",
+ s5:"05 Последняя страница",
+ s_home:"Сайт",
+ s6:"06 Хештеги",
+ s_tags:"Свои хештеги",
+ s_plan:"Предпросмотр плана",
+ s_saved:"Сохранено",
+ s_copy:"Скопировать план",
+ s_file:"Сохранить в файл",
+ s_reset:"Очистить план и начать заново",
+ st_h:"Pickle Studio, создатель этого инструмента",
 },
 "ar":{
+ st1:"<b>إنتاج المحتوى</b>نخطط وننتج فيديوهات قصيرة وبطاقات للترويج للمتجر.",
+ st2:"<b>استشارات الذكاء الاصطناعي</b>نبدأ بما يمكن للذكاء الاصطناعي إنجازه عنك.",
+ st3:"<b>أدوات صاحب العمل</b>نطوّر باستمرار أدوات جاهزة مثل هذا الصندوق.",
+ stcta:"افتح شاشة بيكل ستوديو",
+ stnote:"إن لم يُفتح الزر، اضغط <b>بيكل ستوديو</b> في قائمة تبويبات التطبيق. على الويب: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"من يظهر وأين التصوير",
+ fs2:"مرة في النهاية بلا إلحاح",
+ fs3:"بيانات التواصل والقنوات",
  appName:"صندوق أدوات الأعمال الصغيرة",
  homeSub:"أدخل اسم متجرك والأرقام لتحصل فورًا على التصاميم والدفاتر ومعلومات الدعم. دون تثبيت أو تسجيل: اختر الأداة التي تحتاجها.",
  app1:"تصميم في 3 دقائق",
@@ -3955,9 +5531,121 @@ ko:{
  h5:"خطة فيديو قصير في صفحة",
  p5:"رتّب الموضوع والحوار لتحصل على <b>فيديو قصير دعائي</b>. في التطبيق اضغط <b>طلب الإنتاج</b> بالأسفل ليبدأ الإنتاج وفق خطتك؛ وعلى الويب انسخ الخطة أو نزّلها لإرسالها.",
  h6:"بيكل ستوديو",
- p6:"نصنع أدوات ومحتوى يقلّل العمل المتكرر لمن يعملون وحدهم. في التطبيق تجمع شاشة <b>بيكل ستوديو</b> التعريف وبيانات التواصل."
+ p6:"نصنع أدوات ومحتوى يقلّل العمل المتكرر لمن يعملون وحدهم. في التطبيق تجمع شاشة <b>بيكل ستوديو</b> التعريف وبيانات التواصل.",
+ t1type:"نوع التصميم",
+ t1banner:"لافتة أفقية",
+ t1xban:"لافتة عمودية",
+ t1menu:"لوحة قائمة المتجر",
+ t1shop:"اسم المتجر",
+ t1head:"العبارة الرئيسية",
+ t1sub:"عبارة مساندة",
+ t1price:"أسطر السعر والعروض",
+ t1theme:"نمط الألوان",
+ t1preview:"معاينة",
+ t1save:"حفظ بصيغة PNG",
+ t1print:"طباعة",
+ t2stat1:"إعلانات ومزايا مجموعة",
+ t2stat2:"يُغلق خلال أسبوعين",
+ t2stat3:"مستمر / حتى نفاد الميزانية",
+ t2target:"الجهة",
+ t2all:"الكل",
+ t2s1:"الأعمال الصغيرة",
+ t2s2:"عمل فردي · تأسيس",
+ t2s3:"فوق الخمسين",
+ t2s4:"الجميع",
+ t2field:"المجال",
+ t2f1:"تمويل وقروض",
+ t2f2:"منح وقسائم",
+ t2f3:"الأسواق والتسويق",
+ t2f4:"تدريب واستشارات",
+ t2f5:"دعم الحياة والإرشاد",
+ t2region:"المنطقة",
+ t2loading:"جارٍ تحميل الإعلانات",
+ t2expand:"فتح الكل",
+ t2collapse:"طي الكل",
+ c_price:"سعر البيع",
+ c_cost:"التكلفة",
+ c_card:"عمولة البطاقة",
+ c_delivery:"عمولة التوصيل والمنصة",
+ c_pack:"التغليف والمواد",
+ c_fixed:"التكاليف الثابتة الشهرية",
+ c_net:"ربح البيعة",
+ c_rate:"نسبة الهامش",
+ c_fee:"العمولة والمواد لكل بيعة",
+ c_break:"نقطة التعادل الشهرية",
+ c_daily:"المبيعات المطلوبة يوميًا",
+ c_margin:"الهامش",
+ e_sales:"مبيعات اليوم",
+ e_exp:"مصروفات اليوم",
+ e_net:"صافي ربح اليوم",
+ e_msales:"مبيعات الشهر",
+ e_exp2:"المصروفات",
+ e_net2:"صافي الربح",
+ e_what:"ماذا تسجّل؟",
+ e_salesBtn:"المبيعات",
+ e_expBtn:"مصروفات ومشتريات",
+ e_amt:"المبلغ",
+ e_desc:"الوصف",
+ e_date:"التاريخ",
+ e_save:"تسجيل في الدفتر",
+ e_flow:"آخر 7 أيام",
+ e_book:"قيود الدفتر",
+ e_past:"عرض القيود السابقة",
+ e_month:"نتيجة الشهر بالتفصيل",
+ e_stock:"ملاحظات المخزون",
+ e_item:"الصنف",
+ e_unit:"الوحدة",
+ e_qty:"الكمية الحالية",
+ e_reorder:"أعد الطلب دون",
+ e_additem:"إضافة صنف",
+ e_regular:"ملاحظات العملاء الدائمين",
+ e_name:"الاسم أو اللقب",
+ e_memo:"ملاحظة",
+ e_addreg:"إضافة عميل دائم",
+ s1:"01 الموضوع والعنوان",
+ s_topic:"الموضوع",
+ s_title:"العنوان",
+ s_sub:"عنوان فرعي",
+ s2:"02 نص حواري",
+ s_addline:"+ إضافة سطر",
+ s_addscene:"+ ملاحظة تغيير المشهد",
+ s3:"03 الشخصيات والمكان",
+ s_asker:"السائل",
+ s_30:"في الثلاثين",
+ s_40:"في الأربعين",
+ s_50:"في الخمسين",
+ s_60:"في الستين",
+ s_woman:"امرأة",
+ s_man:"رجل",
+ s_worker:"موظف",
+ s_house:"ربة منزل",
+ s_owner:"صاحب عمل",
+ s_answer:"المجيب",
+ s_chef:"طاهٍ",
+ s_manager:"صاحب المتجر",
+ s_bg:"المكان",
+ s4:"04 اشترك وأعجبني",
+ s_phrase:"العبارة",
+ s5:"05 الصفحة الأخيرة",
+ s_home:"الموقع",
+ s6:"06 الوسوم",
+ s_tags:"وسوم تضيفها",
+ s_plan:"معاينة الخطة",
+ s_saved:"محفوظ",
+ s_copy:"نسخ الخطة",
+ s_file:"حفظ كملف",
+ s_reset:"امسح الخطة وابدأ من جديد",
+ st_h:"بيكل ستوديو، صانع هذه الأداة",
 },
 "hi":{
+ st1:"<b>कंटेंट निर्माण</b>दुकान के प्रचार के लिए शॉर्ट वीडियो और कार्ड न्यूज़ बनाते हैं।",
+ st2:"<b>एआई परामर्श</b>पहले वह काम ढूँढते हैं जो एआई आपसे ले सकता है।",
+ st3:"<b>मालिक के टूल</b>इस टूलबॉक्स जैसे तुरंत काम आने वाले टूल सुधारते रहते हैं।",
+ stcta:"पिकल स्टूडियो स्क्रीन खोलें",
+ stnote:"अगर बटन न खुले तो ऐप के टैब में <b>पिकल स्टूडियो</b> दबाएँ। वेब पर: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>।",
+ fs1:"कौन दिखेगा और कहाँ शूट होगा",
+ fs2:"आख़िर में एक बार, बिना दबाव",
+ fs3:"संपर्क और चैनल",
  appName:"छोटे कारोबार का टूलबॉक्स",
  homeSub:"दुकान का नाम और आँकड़े डालते ही डिज़ाइन, बहीखाता और सहायता वहीं मिल जाती है। न इंस्टॉल, न लॉगिन — जो चाहिए वही टूल चुनें।",
  app1:"3 मिनट में डिज़ाइन",
@@ -3990,9 +5678,121 @@ ko:{
  h5:"एक पेज का शॉर्ट प्लान",
  p5:"विषय और संवाद तय करें और <b>दुकान का एक प्रोमो शॉर्ट</b> तैयार। ऐप में नीचे <b>निर्माण का अनुरोध</b> दबाएँ तो योजना के अनुसार बनना शुरू होगा; वेब पर योजना कॉपी करें या फ़ाइल में डाउनलोड कर भेजें।",
  h6:"पिकल स्टूडियो",
- p6:"हम अकेले काम करने वालों का दोहराव कम करने वाले टूल और कंटेंट बनाते हैं। ऐप में <b>पिकल स्टूडियो</b> स्क्रीन पर परिचय और संपर्क एक साथ दिखते हैं।"
+ p6:"हम अकेले काम करने वालों का दोहराव कम करने वाले टूल और कंटेंट बनाते हैं। ऐप में <b>पिकल स्टूडियो</b> स्क्रीन पर परिचय और संपर्क एक साथ दिखते हैं।",
+ t1type:"डिज़ाइन का प्रकार",
+ t1banner:"चौड़ा बैनर",
+ t1xban:"वर्टिकल बैनर",
+ t1menu:"दुकान का मेन्यू बोर्ड",
+ t1shop:"दुकान का नाम",
+ t1head:"मुख्य पंक्ति",
+ t1sub:"सहायक पंक्ति",
+ t1price:"कीमत और ऑफ़र की पंक्तियाँ",
+ t1theme:"रंग थीम",
+ t1preview:"पूर्वावलोकन",
+ t1save:"PNG में सहेजें",
+ t1print:"प्रिंट करें",
+ t2stat1:"एकत्रित अधिसूचनाएँ और लाभ",
+ t2stat2:"2 हफ़्ते में बंद",
+ t2stat3:"निरंतर / बजट खत्म होने तक",
+ t2target:"किसके लिए",
+ t2all:"सभी",
+ t2s1:"छोटा कारोबार",
+ t2s2:"एक व्यक्ति · स्टार्टअप",
+ t2s3:"50+ आयु",
+ t2s4:"कोई भी",
+ t2field:"क्षेत्र",
+ t2f1:"फ़ंडिंग और ऋण",
+ t2f2:"अनुदान और वाउचर",
+ t2f3:"बिक्री और मार्केटिंग",
+ t2f4:"प्रशिक्षण और परामर्श",
+ t2f5:"जीवन सहायता और परामर्श",
+ t2region:"इलाक़ा",
+ t2loading:"अधिसूचनाएँ लोड हो रही हैं",
+ t2expand:"सब खोलें",
+ t2collapse:"सब बंद करें",
+ c_price:"बिक्री मूल्य",
+ c_cost:"लागत",
+ c_card:"कार्ड शुल्क",
+ c_delivery:"डिलीवरी और प्लेटफ़ॉर्म शुल्क",
+ c_pack:"पैकेजिंग और सामग्री",
+ c_fixed:"मासिक तय खर्च",
+ c_net:"प्रति बिक्री लाभ",
+ c_rate:"मार्जिन दर",
+ c_fee:"प्रति बिक्री शुल्क और सामग्री",
+ c_break:"मासिक ब्रेक-ईवन",
+ c_daily:"रोज़ की ज़रूरी बिक्री",
+ c_margin:"मार्जिन",
+ e_sales:"आज की बिक्री",
+ e_exp:"आज का खर्च",
+ e_net:"आज का शुद्ध लाभ",
+ e_msales:"इस महीने की बिक्री",
+ e_exp2:"खर्च",
+ e_net2:"शुद्ध लाभ",
+ e_what:"क्या दर्ज करें?",
+ e_salesBtn:"बिक्री",
+ e_expBtn:"खर्च और ख़रीद",
+ e_amt:"रकम",
+ e_desc:"विवरण",
+ e_date:"तारीख",
+ e_save:"बहीखाते में दर्ज करें",
+ e_flow:"पिछले 7 दिन",
+ e_book:"बही के रिकॉर्ड",
+ e_past:"पिछले रिकॉर्ड देखें",
+ e_month:"महीने का नतीजा विस्तार से",
+ e_stock:"स्टॉक नोट",
+ e_item:"वस्तु",
+ e_unit:"इकाई",
+ e_qty:"मौजूदा मात्रा",
+ e_reorder:"इससे नीचे पर ऑर्डर",
+ e_additem:"वस्तु जोड़ें",
+ e_regular:"पुराने ग्राहक नोट",
+ e_name:"नाम या पुकार",
+ e_memo:"नोट",
+ e_addreg:"पुराना ग्राहक जोड़ें",
+ s1:"01 विषय और शीर्षक",
+ s_topic:"विषय",
+ s_title:"शीर्षक",
+ s_sub:"उपशीर्षक",
+ s2:"02 संवाद स्क्रिप्ट",
+ s_addline:"+ संवाद जोड़ें",
+ s_addscene:"+ दृश्य बदलाव नोट",
+ s3:"03 कलाकार और पृष्ठभूमि",
+ s_asker:"पूछने वाला",
+ s_30:"30 की उम्र",
+ s_40:"40 की उम्र",
+ s_50:"50 की उम्र",
+ s_60:"60 की उम्र",
+ s_woman:"महिला",
+ s_man:"पुरुष",
+ s_worker:"दफ़्तर कर्मचारी",
+ s_house:"गृहिणी",
+ s_owner:"दुकानदार",
+ s_answer:"जवाब देने वाला",
+ s_chef:"रसोइया",
+ s_manager:"दुकान मालिक",
+ s_bg:"पृष्ठभूमि",
+ s4:"04 सब्सक्राइब और लाइक",
+ s_phrase:"पाठ",
+ s5:"05 आख़िरी पेज",
+ s_home:"वेबसाइट",
+ s6:"06 हैशटैग",
+ s_tags:"अपने हैशटैग",
+ s_plan:"योजना पूर्वावलोकन",
+ s_saved:"सहेजा गया",
+ s_copy:"योजना कॉपी करें",
+ s_file:"फ़ाइल में सहेजें",
+ s_reset:"योजना खाली कर नए सिरे से",
+ st_h:"पिकल स्टूडियो, इस टूल के निर्माता",
 },
 "mn":{
+ st1:"<b>Контент бүтээл</b>Дэлгүүрийн сурталчилгаанд зориулсан богино видео, карт мэдээг төлөвлөж бүтээнэ.",
+ st2:"<b>AI зөвлөгөө</b>AI-аар хөнгөлж болох ажлаас эхэлнэ.",
+ st3:"<b>Эзний хэрэгсэл</b>Энэ хайрцаг мэт шууд ашиглах хэрэгслийг байнга сайжруулна.",
+ stcta:"Пикл Студио дэлгэц нээх",
+ stnote:"Товч нээгдэхгүй бол аппын таб жагсаалтаас <b>Пикл Студио</b>-г дарна уу. Вэб дээр: <a href=\"https://conpartner.github.io/\">conpartner.github.io</a>.",
+ fs1:"Хэн гарч, хаана зураг авах",
+ fs2:"Төгсгөлд нэг удаа, хөнгөн",
+ fs3:"Холбоо барих, суваг",
  appName:"Жижиг бизнесийн хэрэгслийн хайрцаг",
  homeSub:"Дэлгүүрийн нэр, тоо оруулахад загвар, дэвтэр, тэтгэмжийн мэдээлэл тэр дороо гарна. Суулгах, нэвтрэх шаардлагагүй, хэрэгтэй хэрэгслээ сонгоно уу.",
  app1:"3 минутын загвар",
@@ -4025,7 +5825,111 @@ ko:{
  h5:"Нэг хуудас шорт төлөвлөгөө",
  p5:"Сэдэв, яриагаа цэгцлэхэд <b>дэлгүүрийн сурталчилгааны нэг шорт</b> бэлэн. Апп дээр доорх <b>Үйлдвэрлэл хүсэх</b>-ийг дарвал төлөвлөгөөгөөр нь эхэлнэ; вэб дээр төлөвлөгөөг хуулж эсвэл файлаар татаж илгээнэ.",
  h6:"Пикл Студио",
- p6:"Ганцаараа ажилладаг эздийн давтагдах ажлыг багасгах хэрэгсэл, контент бүтээдэг. Апп доторх <b>Пикл Студио</b> дэлгэцээр танилцуулга, холбоо барих мэдээллийг нэг дор үзнэ."
+ p6:"Ганцаараа ажилладаг эздийн давтагдах ажлыг багасгах хэрэгсэл, контент бүтээдэг. Апп доторх <b>Пикл Студио</b> дэлгэцээр танилцуулга, холбоо барих мэдээллийг нэг дор үзнэ.",
+ t1type:"Загварын төрөл",
+ t1banner:"Хэвтээ баннер",
+ t1xban:"Босоо баннер",
+ t1menu:"Дэлгүүрийн цэсний самбар",
+ t1shop:"Дэлгүүрийн нэр",
+ t1head:"Гол мөр",
+ t1sub:"Туслах мөр",
+ t1price:"Үнэ, урамшууллын мөр",
+ t1theme:"Өнгөний загвар",
+ t1preview:"Урьдчилан харах",
+ t1save:"PNG-ээр хадгалах",
+ t1print:"Хэвлэх",
+ t2stat1:"Цуглуулсан зарлал, тэтгэмж",
+ t2stat2:"2 долоо хоногт хаагдана",
+ t2stat3:"Байнгын / төсөв дуустал",
+ t2target:"Хэнд",
+ t2all:"Бүгд",
+ t2s1:"Жижиг бизнес",
+ t2s2:"Ганц эрхлэгч · стартап",
+ t2s3:"Дөчөөс дээш",
+ t2s4:"Хүн бүр",
+ t2field:"Чиглэл",
+ t2f1:"Санхүү, зээл",
+ t2f2:"Тэтгэмж, ваучер",
+ t2f3:"Борлуулалт, маркетинг",
+ t2f4:"Сургалт, зөвлөгөө",
+ t2f5:"Амьдралын дэмжлэг, зөвлөгөө",
+ t2region:"Бүс",
+ t2loading:"Зарлал ачаалж байна",
+ t2expand:"Бүгдийг дэлгэх",
+ t2collapse:"Бүгдийг хураах",
+ c_price:"Борлуулалтын үнэ",
+ c_cost:"Өртөг",
+ c_card:"Картын шимтгэл",
+ c_delivery:"Хүргэлт, платформын шимтгэл",
+ c_pack:"Сав баглаа, материал",
+ c_fixed:"Сарын тогтмол зардал",
+ c_net:"Нэг борлуулалтын ашиг",
+ c_rate:"Ашгийн хувь",
+ c_fee:"Нэг борлуулалтын шимтгэл, материал",
+ c_break:"Сарын алдагдалгүй цэг",
+ c_daily:"Өдөрт хэрэгтэй борлуулалт",
+ c_margin:"Ашиг",
+ e_sales:"Өнөөдрийн борлуулалт",
+ e_exp:"Өнөөдрийн зардал",
+ e_net:"Өнөөдрийн цэвэр ашиг",
+ e_msales:"Энэ сарын борлуулалт",
+ e_exp2:"Зардал",
+ e_net2:"Цэвэр ашиг",
+ e_what:"Юу бүртгэх вэ?",
+ e_salesBtn:"Борлуулалт",
+ e_expBtn:"Зардал, худалдан авалт",
+ e_amt:"Дүн",
+ e_desc:"Тайлбар",
+ e_date:"Огноо",
+ e_save:"Дэвтэрт бүртгэх",
+ e_flow:"Сүүлийн 7 хоног",
+ e_book:"Дэвтрийн бүртгэл",
+ e_past:"Өмнөх бүртгэл үзэх",
+ e_month:"Сарын үр дүн дэлгэрэнгүй",
+ e_stock:"Нөөцийн тэмдэглэл",
+ e_item:"Бараа",
+ e_unit:"Нэгж",
+ e_qty:"Одоогийн тоо",
+ e_reorder:"Үүнээс доош бол захиалах",
+ e_additem:"Бараа нэмэх",
+ e_regular:"Байнгын үйлчлүүлэгчийн тэмдэглэл",
+ e_name:"Нэр эсвэл дуудах нэр",
+ e_memo:"Тэмдэглэл",
+ e_addreg:"Байнгын үйлчлүүлэгч нэмэх",
+ s1:"01 Сэдэв, гарчиг",
+ s_topic:"Сэдэв",
+ s_title:"Гарчиг",
+ s_sub:"Дэд гарчиг",
+ s2:"02 Харилцан ярианы зохиол",
+ s_addline:"+ Яриа нэмэх",
+ s_addscene:"+ Дүрс солих тэмдэглэл",
+ s3:"03 Дүр, орчин",
+ s_asker:"Асуух хүн",
+ s_30:"30 нас",
+ s_40:"40 нас",
+ s_50:"50 нас",
+ s_60:"60 нас",
+ s_woman:"Эмэгтэй",
+ s_man:"Эрэгтэй",
+ s_worker:"Ажилтан",
+ s_house:"Гэрийн эзэгтэй",
+ s_owner:"Бизнес эрхлэгч",
+ s_answer:"Хариулах хүн",
+ s_chef:"Тогооч",
+ s_manager:"Дэлгүүрийн эзэн",
+ s_bg:"Орчин",
+ s4:"04 Бүртгэл, таалагдсан",
+ s_phrase:"Текст",
+ s5:"05 Сүүлийн хуудас",
+ s_home:"Вэбсайт",
+ s6:"06 Хэштэг",
+ s_tags:"Өөрөө нэмэх хэштэг",
+ s_plan:"Төлөвлөгөөний урьдчилсан харагдац",
+ s_saved:"Хадгалагдсан",
+ s_copy:"Төлөвлөгөө хуулах",
+ s_file:"Файлаар хадгалах",
+ s_reset:"Төлөвлөгөөг цэвэрлэж дахин эхлэх",
+ st_h:"Энэ хэрэгслийг бүтээсэн Пикл Студио",
 }
 };
 
