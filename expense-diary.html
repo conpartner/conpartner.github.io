@@ -2206,7 +2206,7 @@ function applyLang(next){
   if(langSel && langSel.value !== lang) langSel.value = lang;
   lsSet(LS_UI + 'lang', lang);
   renderAll();
-  fitLabels();
+  scheduleFit();
 }
 
 /* ── 한 줄에 맞추기 (긴 번역어는 글씨만 살짝 줄인다) ───────── */
@@ -2233,6 +2233,14 @@ function fitLabels(){
     fitOne(expandAll, expandAll.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight));
   }
 }
+function scheduleFit(){
+  fitLabels();
+  if(window.requestAnimationFrame){
+    requestAnimationFrame(function(){ requestAnimationFrame(fitLabels); });
+  } else {
+    setTimeout(fitLabels, 80);
+  }
+}
 
 /* ── 글씨 크기 ───────────────────────────────────────────── */
 function applyFs(v){
@@ -2242,7 +2250,7 @@ function applyFs(v){
   fsDown.disabled = fs <= 16;
   fsUp.disabled = fs >= 24;
   lsSet(LS_UI + 'fs', String(fs));
-  fitLabels();
+  scheduleFit();
 }
 
 /* ── 토글 ────────────────────────────────────────────────── */
@@ -3133,7 +3141,9 @@ function bind(){
   if(jTop) jTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
   if(jBot) jBot.addEventListener('click', function(){ window.scrollTo({ top:scrollRoot().scrollHeight, behavior:'smooth' }); });
   window.addEventListener('scroll', syncJump, { passive:true });
-  window.addEventListener('resize', function(){ syncJump(); fitLabels(); });
+  window.addEventListener('resize', function(){ syncJump(); scheduleFit(); });
+  window.addEventListener('load', scheduleFit);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ scheduleFit(); });
   syncJump();
 
   // 입력 방식
