@@ -89,6 +89,7 @@
   --grad-purple:linear-gradient(158deg,#D08CFF 0%,#A44BFF 55%,#6B21C9 100%);
   --grad-teal:linear-gradient(158deg,#5FE3D8 0%,#17C0C8 55%,#0A7E8F 100%);
   --grad-pink:linear-gradient(158deg,#FF9AB0 0%,#FF4D7E 55%,#C9216B 100%);
+  --grad-signal:linear-gradient(158deg,#9BAEC8 0%,#55688A 55%,#1E2A3E 100%);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -197,6 +198,7 @@ strong{color:var(--ink)}
 .ic-d{background:var(--grad-purple)}
 .ic-e{background:var(--grad-teal)}
 .ic-f{background:var(--grad-pink)}
+.ic-g{background:var(--grad-signal)}
 
 .home-note{
   margin:18px 0 0;display:flex;gap:9px;align-items:flex-start;
@@ -1005,6 +1007,19 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
               </svg>
             </span>
             <span class="appname" data-i18n="app6">무료 진단</span>
+          </a>
+        </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/traffic-light.html">
+            <span class="appicon ic-g">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="8" y="2.6" width="8" height="18.8" rx="2.6" fill="#fff"/>
+                <circle cx="12" cy="6.9" r="1.5" fill="#E23B2E"/>
+                <circle cx="12" cy="12" r="1.5" fill="#F2A00E"/>
+                <circle cx="12" cy="17.1" r="1.5" fill="#17B457"/>
+              </svg>
+            </span>
+            <span class="appname" data-i18n="app7">개업·폐업 신호등</span>
           </a>
         </li>
       </ul>
@@ -3449,6 +3464,7 @@ ko:{
  app4:"마진 계산기",
  app5:"쇼츠 스튜디오",
  app6:"무료 진단",
+ app7:"개업·폐업 신호등",
  linkPicks:"추천 장비",
  linkStudio:"피클 스튜디오",
  noteB:"입력한 값은 이 기기 브라우저에만 남습니다.",
@@ -3596,6 +3612,7 @@ ko:{
  app4:"Margin calculator",
  app5:"Shorts studio",
  app6:"Free check",
+ app7:"Open & close signal",
  linkPicks:"Recommended gear",
  linkStudio:"Pickle Studio",
  noteB:"What you type stays in this device’s browser only.",
@@ -3743,6 +3760,7 @@ ko:{
  app4:"粗利計算機",
  app5:"ショートスタジオ",
  app6:"無料診断",
+ app7:"開業・廃業の信号",
  linkPicks:"おすすめ道具",
  linkStudio:"ピクルスタジオ",
  noteB:"入力した値はこの端末のブラウザにだけ残ります。",
@@ -3890,6 +3908,7 @@ ko:{
  app4:"毛利计算器",
  app5:"短视频工作室",
  app6:"免费诊断",
+ app7:"开业停业信号灯",
  linkPicks:"推荐装备",
  linkStudio:"Pickle 工作室",
  noteB:"输入的内容只留在本设备浏览器。",
@@ -4037,6 +4056,7 @@ ko:{
  app4:"毛利計算器",
  app5:"短影音工作室",
  app6:"免費診斷",
+ app7:"開業停業信號燈",
  linkPicks:"推薦裝備",
  linkStudio:"Pickle 工作室",
  noteB:"輸入的內容只留在本裝置瀏覽器。",
@@ -4184,6 +4204,7 @@ ko:{
  app4:"Calculadora de margen",
  app5:"Estudio de shorts",
  app6:"Diagnóstico gratis",
+ app7:"Aperturas y cierres",
  linkPicks:"Equipo recomendado",
  linkStudio:"Pickle Studio",
  noteB:"Lo que escribes queda solo en el navegador de este dispositivo.",
@@ -4331,6 +4352,7 @@ ko:{
  app4:"Calcul de marge",
  app5:"Studio shorts",
  app6:"Diagnostic gratuit",
+ app7:"Ouvertures et fermetures",
  linkPicks:"Matériel conseillé",
  linkStudio:"Pickle Studio",
  noteB:"Ce que vous saisissez reste dans le navigateur de cet appareil.",
@@ -4478,6 +4500,7 @@ ko:{
  app4:"Margenrechner",
  app5:"Shorts-Studio",
  app6:"Kostenlose Diagnose",
+ app7:"Eröffnungs-Ampel",
  linkPicks:"Empfohlenes Zubehör",
  linkStudio:"Pickle Studio",
  noteB:"Ihre Eingaben bleiben nur im Browser dieses Geräts.",
@@ -4625,6 +4648,7 @@ ko:{
  app4:"Máy tính lợi nhuận",
  app5:"Studio shorts",
  app6:"Chẩn đoán miễn phí",
+ app7:"Đèn mở/đóng cửa",
  linkPicks:"Thiết bị đề xuất",
  linkStudio:"Pickle Studio",
  noteB:"Dữ liệu bạn nhập chỉ lưu trong trình duyệt thiết bị này.",
@@ -4772,6 +4796,7 @@ ko:{
  app4:"เครื่องคิดกำไร",
  app5:"สตูดิโอวิดีโอสั้น",
  app6:"วินิจฉัยฟรี",
+ app7:"สัญญาณเปิด-ปิดร้าน",
  linkPicks:"อุปกรณ์แนะนำ",
  linkStudio:"Pickle Studio",
  noteB:"ข้อมูลที่กรอกอยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น",
@@ -4919,6 +4944,7 @@ ko:{
  app4:"Kalkulator margin",
  app5:"Studio short",
  app6:"Diagnosis gratis",
+ app7:"Lampu buka-tutup",
  linkPicks:"Perlengkapan rekomendasi",
  linkStudio:"Pickle Studio",
  noteB:"Yang Anda isi hanya tersimpan di browser perangkat ini.",
@@ -5066,6 +5092,7 @@ ko:{
  app4:"Calculadora de margem",
  app5:"Estúdio de shorts",
  app6:"Diagnóstico grátis",
+ app7:"Aberturas e fechamentos",
  linkPicks:"Equipamento recomendado",
  linkStudio:"Pickle Studio",
  noteB:"O que você digita fica só no navegador deste aparelho.",
@@ -5213,6 +5240,7 @@ ko:{
  app4:"Calcolatore margine",
  app5:"Studio short",
  app6:"Diagnosi gratuita",
+ app7:"Aperture e chiusure",
  linkPicks:"Attrezzatura consigliata",
  linkStudio:"Pickle Studio",
  noteB:"Ciò che inserisci resta solo nel browser di questo dispositivo.",
@@ -5360,6 +5388,7 @@ ko:{
  app4:"Калькулятор маржи",
  app5:"Студия шортсов",
  app6:"Бесплатная диагностика",
+ app7:"Светофор открытий",
  linkPicks:"Рекомендую принадлежности",
  linkStudio:"Pickle Studio",
  noteB:"Введённые данные остаются только в браузере этого устройства.",
@@ -5507,6 +5536,7 @@ ko:{
  app4:"حاسبة الهامش",
  app5:"استوديو الفيديوهات القصيرة",
  app6:"تشخيص مجاني",
+ app7:"إشارة الافتتاح والإغلاق",
  linkPicks:"أدوات موصى بها",
  linkStudio:"بيكل ستوديو",
  noteB:"ما تكتبه يبقى في متصفح هذا الجهاز فقط.",
@@ -5654,6 +5684,7 @@ ko:{
  app4:"मार्जिन कैलकुलेटर",
  app5:"शॉर्ट स्टूडियो",
  app6:"मुफ़्त जाँच",
+ app7:"खुलने-बंद का सिग्नल",
  linkPicks:"सुझाया सामान",
  linkStudio:"पिकल स्टूडियो",
  noteB:"आप जो भरते हैं वह इसी डिवाइस के ब्राउज़र में रहता है।",
@@ -5801,6 +5832,7 @@ ko:{
  app4:"Ашгийн тооцоолуур",
  app5:"Шорт студио",
  app6:"Үнэгүй оношилгоо",
+ app7:"Нээлт, хаалтын гэрэл",
  linkPicks:"Санал болгосон хэрэгсэл",
  linkStudio:"Пикл Студио",
  noteB:"Оруулсан утга зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ.",

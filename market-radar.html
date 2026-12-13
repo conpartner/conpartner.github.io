@@ -4203,6 +4203,60 @@ function bind(){
   $('cmpSave').addEventListener('click', saveCmp);
 }
 
+/* ── 주소창 파라미터 (개업·폐업 신호등 → 상권레이더) ─────── */
+var BIZ_ALIAS = {
+  food:   ['food','restaurant','음식','음식점','식당','한식','고깃집','국밥','정식','레스토랑','치킨','chicken'],
+  cafe:   ['cafe','coffee','카페','커피','디저트','dessert'],
+  snack:  ['snack','분식','김밥','떡볶이','간식','패스트푸드'],
+  bakery: ['bakery','베이커리','제과','제빵','빵집'],
+  bar:    ['bar','pub','hof','술집','주점','호프','호프집','이자카야'],
+  retail: ['retail','conv','convenience','소매','편의점','마트','슈퍼','잡화'],
+  beauty: ['beauty','미용','미용실','헤어','뷰티','네일','피부'],
+  laundry:['laundry','세탁','빨래방','세탁소'],
+  academy:['academy','학원','교습소','교육']
+};
+function bizNorm(s){ return String(s == null ? '' : s).toLowerCase().replace(/[\s·&.,\-\/()\[\]'"+]/g, ''); }
+function matchBiz(v){
+  var n = bizNorm(v);
+  if(!n) return null;
+  if(IND[n]) return n;
+  for(var i = 0; i < IND_ORDER.length; i++){
+    var k = IND_ORDER[i];
+    if(k === 'etc') continue;
+    var lab = bizNorm(t(IND_KEY[k]));
+    if(lab && (lab === n || lab.indexOf(n) >= 0 || n.indexOf(lab) >= 0)) return k;
+  }
+  for(var key in BIZ_ALIAS){
+    var al = BIZ_ALIAS[key];
+    for(var j = 0; j < al.length; j++){
+      var a = bizNorm(al[j]);
+      if(a && (a === n || n.indexOf(a) >= 0)) return key;
+    }
+  }
+  return null;
+}
+function applyUrlParams(){
+  var qs;
+  try{ qs = new URLSearchParams(window.location.search || ''); }catch(e){ return false; }
+  var addr = qs.get('addr'), biz = qs.get('biz'), rad = qs.get('r');
+  var hit = false;
+  if(addr && addr.trim()){ state.addr = addr.trim(); hit = true; }
+  if(biz && biz.trim()){
+    var bv = biz.trim();
+    if(bv === 'custom'){ state.ind = 'custom'; }
+    else {
+      var k = matchBiz(bv);
+      if(k){ state.ind = k; }
+      else { state.ind = 'custom'; state.custom = bv; }
+    }
+    hit = true;
+  }
+  var rn = Number(rad);
+  if(rn === 300 || rn === 500 || rn === 1000){ state.rad = rn; hit = true; }
+  if(hit){ syncInputs(); }
+  return hit;
+}
+
 /* ── 시작 ───────────────────────────────────────────────── */
 function init(){
   var l = lsGet(LS_UI + 'lang');
@@ -4231,9 +4285,18 @@ function init(){
   syncInputs();
   bind();
   applyLang(lang);
+  var fromUrl = applyUrlParams();
   recompute();
   renderExpandAll();
   syncJump();
+  if(fromUrl){
+    saveInputs();
+    setTg(tgOf('s1'), true);
+    setTg(tgOf('s2'), true);
+    renderExpandAll();
+    syncJump();
+    setTimeout(function(){ if($('rmAddr')) $('rmAddr').scrollIntoView({behavior:'smooth', block:'center'}); }, 260);
+  }
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
