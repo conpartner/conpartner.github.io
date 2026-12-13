@@ -5051,6 +5051,8 @@ function resetForm(keepDate){
   if(useKind !== 'b2c' && useKind !== 'b2b') useKind = 'b2c';
   paidKind = 'paid';      // 기본값 입금 완료
   saleKind = 'sale';
+  cycleMode = 'irregular';  // 매출 주기는 매번 비정기에서 시작
+  periodKind = 'month';
   formErr.hidden = true;
   btnSave.textContent = t('saveBtn');
   btnSave.classList.remove('editing');
