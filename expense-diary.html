@@ -2210,10 +2210,20 @@ function applyLang(next){
 }
 
 /* ── 한 줄에 맞추기 (긴 번역어는 글씨만 살짝 줄인다) ───────── */
+function textW(el){
+  var w = 0;
+  try{
+    var r = document.createRange();
+    r.selectNodeContents(el);
+    w = r.getBoundingClientRect().width;
+  }catch(e){}
+  if(el.scrollWidth > el.clientWidth + 0.5) w = Math.max(w, el.scrollWidth);
+  return w;
+}
 function fitOne(el, avail){
   el.style.fontSize = '';
   var base = parseFloat(getComputedStyle(el).fontSize);
-  var w = el.scrollWidth;
+  var w = textW(el);
   if(base > 0 && avail > 0 && w > avail + 0.5){
     var next = Math.max(9, Math.floor((base * avail / w - 0.3) * 10) / 10);
     el.style.fontSize = next + 'px';
@@ -2233,13 +2243,16 @@ function fitLabels(){
     fitOne(expandAll, expandAll.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight));
   }
 }
+function fitLater(n){
+  fitLabels();
+  if(n > 0) setTimeout(function(){ fitLater(n - 1); }, 140);
+}
 function scheduleFit(){
   fitLabels();
   if(window.requestAnimationFrame){
     requestAnimationFrame(function(){ requestAnimationFrame(fitLabels); });
-  } else {
-    setTimeout(fitLabels, 80);
   }
+  fitLater(4);
 }
 
 /* ── 글씨 크기 ───────────────────────────────────────────── */
