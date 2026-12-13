@@ -971,13 +971,46 @@ function applyFs(v, save){
 
 /* ── 상하 이동 ───────────────────────────────────────────── */
 function scrollRoot(){ return document.scrollingElement || document.documentElement; }
+function maxScroll(){
+  var d = scrollRoot();
+  return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
+}
+var jumpRaf = 0;
 function syncJump(){
   var top = $('jumpTop'), bot = $('jumpBottom');
   if(!top || !bot) return;
-  var d = scrollRoot();
-  var max = Math.max(0, d.scrollHeight - d.clientHeight);
+  var d = scrollRoot(), max = maxScroll();
   top.disabled = d.scrollTop <= 2;
   bot.disabled = d.scrollTop >= max - 2;
+}
+/* 상하 이동 표준 v2 (2026-12-13): iOS WKWebView에서 Bottom 뒤 흰 화면이 남던 원인 제거
+   1) 목표를 실제 최대 스크롤(scrollHeight - clientHeight)로 클램프
+   2) 엔진 smooth 스크롤 대신 rAF로 직접 이동 (긴 거리에서 타일 미도색 방지)
+   3) 도착 후 0~max로 한 번 더 맞춤 (러버밴드 잔여 위치 복구) */
+function scrollDocTo(target){
+  var d = scrollRoot(), max = maxScroll();
+  var to = Math.max(0, Math.min(Math.round(target), max));
+  var from = d.scrollTop;
+  var raf = window.requestAnimationFrame ? function(cb){ return window.requestAnimationFrame(cb); } : function(cb){ return setTimeout(function(){ cb(Date.now()); }, 16); };
+  if(jumpRaf){ if(window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduce || Math.abs(to - from) < 3){ d.scrollTop = to; syncJump(); return; }
+  var prevSB = d.style.scrollBehavior;
+  d.style.scrollBehavior = 'auto';
+  var dur = Math.min(460, 200 + Math.abs(to - from) * .04), t0 = 0;
+  function step(ts){
+    if(!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / dur);
+    var e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2)/2;
+    d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));
+    if(p < 1){ jumpRaf = raf(step); return; }
+    jumpRaf = 0;
+    d.style.scrollBehavior = prevSB;
+    d.scrollTop = to;
+    if(d.scrollTop > max) d.scrollTop = max;
+    syncJump();
+  }
+  jumpRaf = raf(step);
 }
 
 /* ── 시작 ────────────────────────────────────────────────── */
@@ -1010,8 +1043,8 @@ function init(){
     })(heads[h]);
   }
 
-  $('jumpTop').addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
-  $('jumpBottom').addEventListener('click', function(){ window.scrollTo({ top:scrollRoot().scrollHeight, behavior:'smooth' }); });
+  $('jumpTop').addEventListener('click', function(){ scrollDocTo(0); });
+  $('jumpBottom').addEventListener('click', function(){ scrollDocTo(maxScroll()); });
   window.addEventListener('scroll', syncJump, { passive:true });
   window.addEventListener('resize', syncJump);
 
