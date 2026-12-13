@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="1인기업이나 소상공인의 매출 수입을 놓치지 않고 매일 일기처럼 입력하고 관리. 매출전표 사진·수기 입력, 품목별 단가·단위 자동 연동, 부가세 계산, 입금 완료·미수금, 반품·취소 마이너스 매출, 기간별·주기별 통계와 CSV 내보내기.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#F2FBF7">
 <title>수입일기 | 매일 쓰는 1인기업·소상공인 매출 장부 — 피클 스튜디오</title>
 <meta name="description" content="매출전표 사진과 수기 입력으로 매일 매출을 일기처럼 기록합니다. 품목별 단가·단위 자동 연동, 부가세 자동 계산, 입금 완료·미수금 구분, 반품·취소 마이너스 매출, 기간별·주기별 통계와 CSV 내보내기까지. 설치도 로그인도 없이 브라우저에서 무료로 씁니다.">
 <meta name="keywords" content="수입일기, 매출일기, 매출 장부, 소상공인 장부, 1인기업 매출, 매출전표 입력, 부가세 계산, 미수금 관리, 반품 취소, 매출 통계, 무료 매출장부, 피클스튜디오">
@@ -77,15 +77,15 @@
 <style>
 /* ── 지출일기 : 종이 영수증 장부 ───────────────────────────── */
 :root{
-  --paper:#F8FAFC;
-  --paper-2:#F1F5F9;
+  --paper:#F2FBF7;
+  --paper-2:#E4F6EC;
   --card:#FFFFFF;
-  --soft:#F1F5F9;
-  --ink:#0F172A;
-  --body:#334155;
-  --muted:#64748B;
-  --line:rgba(15,23,42,.10);
-  --line-2:rgba(15,23,42,.20);
+  --soft:#EDF9F2;
+  --ink:#10241E;
+  --body:#35544B;
+  --muted:#67887C;
+  --line:rgba(9,74,56,.13);
+  --line-2:rgba(9,74,56,.26);
   --accent:#059669;
   --accent-2:#34D399;
   --accent-soft:#ECFDF5;
@@ -98,7 +98,7 @@
   --mint:#10B981;
   --mint-bg:#D1FAE5;
   --mint-ink:#065F46;
-  --shadow:0 10px 26px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.05);
+  --shadow:0 10px 26px rgba(6,64,46,.07), 0 1px 3px rgba(6,64,46,.06);
   --r:20px;
   --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei",sans-serif;
   --display:"Jua","Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
@@ -124,7 +124,10 @@ body{
   line-height:1.62;
   word-break:keep-all;
   -webkit-font-smoothing:antialiased;
-  background:linear-gradient(180deg,#FFFFFF 0,rgba(255,255,255,0) 460px), var(--paper);
+  background:
+    repeating-linear-gradient(45deg, rgba(5,150,105,.055) 0 1px, rgba(5,150,105,0) 1px 11px),
+    linear-gradient(180deg,rgba(250,255,252,.96) 0,rgba(242,251,247,.6) 460px),
+    var(--paper);
   background-attachment:scroll;
 }
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(5,150,105,.30)}
@@ -271,12 +274,11 @@ html:lang(de) .method .m-s{font-size:min(.7rem, 2.95vw)}
 }
 .card{
   position:relative;background:var(--card);border:1px solid var(--line);
+  border-top:3px solid var(--accent);
   border-radius:var(--r);box-shadow:var(--shadow);min-width:0;overflow:hidden;
 }
-.perf{
-  height:7px;
-  background:radial-gradient(circle at 4.5px 0, var(--paper) 3.6px, rgba(0,0,0,0) 3.9px) repeat-x left top / 9px 7px;
-}
+/* 수입일기는 영수증 뜯은 자리 대신 깔끔한 상단 강조선을 쓴다 */
+.perf{display:none}
 .card-in{padding:13px 13px 15px}
 @media (min-width:520px){ .card-in{padding:17px 17px 19px} }
 .card-head{display:flex;align-items:center;gap:8px;margin:0 0 4px}

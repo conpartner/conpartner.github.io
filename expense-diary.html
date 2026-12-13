@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="1인기업이나 소상공인의 비용 지출을 놓치지 않고 매일 일기처럼 입력하고 관리. 영수증 사진·수기 입력, 외화 환율 적용 100원 절사, 정기 지출 알림, 기간별·주기별 통계.">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#FFFBF6">
 <title>지출일기 | 매일 쓰는 1인기업·소상공인 지출 장부 — 피클 스튜디오</title>
 <meta name="description" content="영수증 사진과 수기 입력으로 매일 지출을 일기처럼 기록합니다. 외화 환율을 적용해 100원 이하를 절사하고, 정기 지출은 일정·알림과 연결하며, 기간별·주기별 통계와 개인용·사업용 구분까지. 설치도 로그인도 없이 브라우저에서 무료로 씁니다.">
 <meta name="keywords" content="지출일기, 지출 관리, 소상공인 장부, 1인기업 지출, 영수증 입력, 외화 환율, 100원 절사, 정기 지출 알림, 지출 통계, 무료 가계부, 피클스튜디오">
@@ -76,19 +76,19 @@
 <style>
 /* ── 지출일기 : 종이 영수증 장부 ───────────────────────────── */
 :root{
-  --paper:#F8FAFC;
-  --paper-2:#F1F5F9;
+  --paper:#FFFBF6;
+  --paper-2:#FBEEDF;
   --card:#FFFFFF;
-  --soft:#F1F5F9;
-  --ink:#0F172A;
-  --body:#334155;
-  --muted:#64748B;
-  --line:rgba(15,23,42,.10);
-  --line-2:rgba(15,23,42,.20);
-  --accent:#EA580C;
-  --accent-2:#F59E0B;
-  --accent-soft:#FFF2E8;
-  --stamp:#DC2626;
+  --soft:#FDF2E7;
+  --ink:#241A12;
+  --body:#4A3A2F;
+  --muted:#87715F;
+  --line:rgba(122,74,32,.16);
+  --line-2:rgba(122,74,32,.32);
+  --accent:#E15A2B;
+  --accent-2:#F5A356;
+  --accent-soft:#FFF0E4;
+  --stamp:#C43A2C;
   --biz:#0F766E;
   --biz-soft:#ECFDF5;
   --per:#B45309;
@@ -96,8 +96,8 @@
   --mint:#10B981;
   --mint-bg:#D1FAE5;
   --mint-ink:#065F46;
-  --shadow:0 10px 26px rgba(15,23,42,.06), 0 1px 3px rgba(15,23,42,.05);
-  --r:20px;
+  --shadow:0 10px 26px rgba(92,55,26,.07), 0 1px 3px rgba(92,55,26,.06);
+  --r:22px;
   --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Hiragino Sans","Yu Gothic","Microsoft YaHei",sans-serif;
   --display:"Jua","Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --hand:"Nanum Pen","Nanum Pen Script","Gaegu","Jua","Pretendard",sans-serif;
@@ -122,10 +122,13 @@ body{
   line-height:1.62;
   word-break:keep-all;
   -webkit-font-smoothing:antialiased;
-  background:linear-gradient(180deg,#FFFFFF 0,rgba(255,255,255,0) 460px), var(--paper);
+  background:
+    radial-gradient(circle at 1px 1px, rgba(176,116,62,.13) 1px, rgba(176,116,62,0) 1.7px) 0 0/15px 15px,
+    linear-gradient(180deg,rgba(255,253,249,.95) 0,rgba(255,251,246,.55) 460px),
+    var(--paper);
   background-attachment:scroll;
 }
-a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(217,84,31,.35)}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(225,90,43,.35)}
 a:active{opacity:.72}
 button{font-family:inherit;color:inherit}
 h1,h2,h3,h4,p,ul,ol,figure{margin:0}
@@ -147,7 +150,7 @@ input,select,textarea{font-family:inherit;font-size:1rem}
   display:inline-flex;align-items:center;gap:6px;min-width:0;justify-self:start;
   font-size:.74rem;font-weight:800;letter-spacing:.02em;
   color:var(--accent);background:var(--accent-soft);
-  border:1px solid rgba(234,88,12,.20);border-radius:999px;padding:4px 10px 4px 8px;
+  border:1px solid rgba(225,90,43,.22);border-radius:999px;padding:4px 10px 4px 8px;
 }
 .ctrls{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -283,7 +286,7 @@ html:lang(de) .method .m-s{font-size:min(.7rem, 2.95vw)}
   margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.02em;
   color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;
 }
-.tg{border-top:1px solid var(--line)}
+.tg{border-top:1px dashed var(--line)}
 .tg:first-of-type{border-top:0}
 .tg-head{
   width:100%;display:flex;align-items:center;gap:8px;text-align:left;
@@ -405,8 +408,8 @@ textarea.inp{resize:vertical;min-height:62px}
 }
 .btn:active{transform:translateY(1px)}
 .btn.primary{
-  flex:1 1 auto;background:linear-gradient(160deg,#F0863E,#D9541F 70%);color:#fff;
-  border-color:rgba(0,0,0,.06);box-shadow:0 8px 18px rgba(217,84,31,.26);
+  flex:1 1 auto;background:linear-gradient(160deg,#F08A4B,#D14A22 70%);color:#fff;
+  border-color:rgba(0,0,0,.06);box-shadow:0 8px 18px rgba(209,74,34,.26);
 }
 .btn.primary.editing{background:linear-gradient(160deg,#3E9C82,#1D6A56 70%);box-shadow:0 8px 18px rgba(29,106,86,.26)}
 .btn.ghost{flex:0 0 auto;background:transparent}
