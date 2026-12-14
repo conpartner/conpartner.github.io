@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>📘 전자책 『코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기』 — 얼리버드 사전 예약 | 피클 스튜디오</title>
+<meta name="description" content="코딩 문법 설명 0%. 비서에게 말하듯 시켜서 내 가게 웹·앱을 하루 만에 만드는 실전 가이드. 피클 스튜디오가 실제로 만들어 배포한 도구 4종을 그대로 따라 만들고, 라이트 19,000원 / 스탠다드 49,000원 / 디럭스 149,000원 세 가지 패키지로 얼리버드 사전 예약을 받습니다." />
+<meta name="keywords" content="코딩 몰라도 앱 만들기, AI 비서 전자책, 소상공인 앱 만들기, 피클 스튜디오, 정진호, 프롬프트 템플릿, 웹앱 제작, 외주 개발비 절감, 얼리버드 사전예약" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="canonical" href="https://conpartner.github.io/ebook.html" />
+<meta property="og:type" content="book" />
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
+<meta property="og:title" content="📘 코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기 — 얼리버드 사전 예약" />
+<meta property="og:description" content="외주 개발비 500만 원 아끼고, 내 비즈니스 도구 직접 만드는 실전 가이드. 실제로 배포한 도구 4종을 그대로 따라 만듭니다." />
+<meta property="og:url" content="https://conpartner.github.io/ebook.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png" />
+<link rel="icon" type="image/png" sizes="1024x1024" href="assets/pickle-studio-icon.png" />
+<link rel="stylesheet" href="guide.css" />
+<style>
+  /* ebook.html 전용 — guide.css 위에 얹습니다 */
+  :root {
+    --eb-card: #ffffff;
+    --eb-deep: #16243a;
+    --eb-gold: #b98200;
+  }
+  body { overflow-wrap: anywhere; }
+  .eb-wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 30px; }
+  @media (max-width: 640px) { .eb-wrap { padding: 0 12px 24px; } }
+
+  .topbar-inner { flex-wrap: wrap; row-gap: 6px; }
+  .topbar .brand { display: flex; align-items: center; gap: 8px; }
+  .topbar-inner .navset { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: flex-end; }
+  .topbar .navset a[aria-current] { color: #fff; border-bottom: 1px solid rgba(255,255,255,.55); }
+
+  /* ── 히어로 ── */
+  .eb-hero {
+    background: linear-gradient(165deg, #fff8f2 0%, #ffffff 46%, #f7f9fd 100%);
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 22px 22px;
+    padding: 30px 26px 30px;
+    margin: 0 0 26px;
+  }
+  @media (max-width: 640px) { .eb-hero { padding: 22px 16px 24px; border-radius: 0 0 16px 16px; } }
+  .eb-eyebrow {
+    display: inline-block;
+    font-size: 12px; font-weight: 800; letter-spacing: .04em;
+    color: #a83f10; background: #ffe6d6;
+    border: 1px solid #f6c9ae;
+    padding: 6px 12px; border-radius: 999px; margin: 0 0 14px;
+  }
+  .eb-hero h1 {
+    margin: 0 0 12px;
+    font-size: clamp(23px, 5.4vw, 34px);
+    line-height: 1.38;
+    letter-spacing: -.02em;
+  }
+  .eb-hero h1 .ttl { display: block; }
+  .eb-hero h1 .ttl b { color: var(--accent); }
+  .eb-sub {
+    margin: 0 0 16px;
+    font-size: clamp(15.5px, 3.8vw, 18px);
+    line-height: 1.7;
+    color: var(--body);
+  }
+  .eb-sub strong { color: var(--navy); }
+  .eb-badges { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
+  .eb-badges li {
+    font-size: 12.5px; font-weight: 700; color: var(--navy);
+    background: #fff; border: 1px solid var(--line-strong);
+    border-radius: 999px; padding: 5px 11px; margin: 0;
+  }
+  .eb-badges li.hot { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .eb-cta { display: flex; flex-wrap: wrap; gap: 9px; margin: 0 0 16px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 12px 22px;
+    border-radius: 999px; border: 0;
+    background: var(--accent); color: #fff;
+    font-size: 15.5px; font-weight: 800; line-height: 1.3;
+    text-align: center; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(232,93,34,.22);
+  }
+  .btn:hover { background: #f06c31; }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 12px 20px;
+    border-radius: 999px; border: 1.5px solid var(--line-strong);
+    background: #fff; color: var(--navy);
+    font-size: 15px; font-weight: 800; line-height: 1.3;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-line {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 18px;
+    border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4);
+    background: transparent; color: #fff; font-size: 14.5px; font-weight: 700;
+  }
+  .btn-line:hover { background: rgba(255,255,255,.12); }
+  .eb-facts {
+    display: grid; grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 1px; margin: 0; padding: 0; list-style: none;
+    background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  }
+  .eb-facts li { background: #fff; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted); margin: 0; }
+  .eb-facts b { display: block; color: var(--navy); font-size: 13.5px; font-weight: 800; }
+
+  /* 책 모형 */
+  .eb-bookrow { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+  @media (max-width: 719px) {
+    /* 모바일: 제목 → 표지 → 부제 순으로 보이게 */
+    .eb-bookrow { display: flex; flex-direction: column; gap: 0; }
+    .eb-bookrow .htext { display: contents; }
+    .eb-bookrow h1 { order: 1; }
+    .eb-bookrow > .eb-book { order: 2; margin: 4px auto 16px; width: min(186px, 52vw); }
+    .eb-bookrow .eb-sub { order: 3; }
+    .eb-bookrow .eb-badges { order: 4; }
+    .eb-bookrow .eb-cta { order: 5; }
+    .eb-bookrow .eb-facts { order: 6; }
+  }
+  @media (min-width: 720px) {
+    .eb-bookrow { grid-template-columns: minmax(0, 1fr) 250px; gap: 26px; }
+  }
+  .eb-book {
+    position: relative;
+    width: min(216px, 58vw);
+    margin: 0 auto;
+    aspect-ratio: 3 / 4.15;
+    border-radius: 5px 13px 13px 5px;
+    background:
+      radial-gradient(120% 80% at 85% 0%, rgba(232,93,34,.32) 0%, rgba(232,93,34,0) 55%),
+      linear-gradient(160deg, #22344f 0%, #16243a 62%, #101a2b 100%);
+    color: #fff;
+    padding: 17px 16px 15px 24px;
+    box-shadow: 0 18px 34px -14px rgba(16,26,43,.55), 0 2px 0 rgba(255,255,255,.5) inset;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .eb-book::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 9px;
+    background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(255,255,255,.14) 55%, rgba(0,0,0,.18));
+  }
+  .eb-book .bk-top {
+    font-size: 9.5px; font-weight: 800; letter-spacing: .18em;
+    color: #ffb08a; margin-bottom: 12px;
+  }
+  .eb-book .bk-title {
+    font-size: clamp(15px, 4.5vw, 19px); font-weight: 800; line-height: 1.42; letter-spacing: -.01em;
+    margin: 0 0 auto;
+    word-break: keep-all;
+  }
+  .eb-book .bk-title span { display: block; }
+  .eb-book .bk-title em { font-style: normal; color: #ffc8a6; }
+  .eb-book .bk-rule { height: 1px; background: rgba(255,255,255,.25); margin: 10px 0 8px; }
+  .eb-book .bk-sub { font-size: 10.5px; line-height: 1.55; color: rgba(255,255,255,.78); margin: 0 0 10px; }
+  .eb-book .bk-foot { font-size: 10px; color: rgba(255,255,255,.72); display: flex; justify-content: space-between; gap: 8px; }
+  .eb-book .bk-foot b { color: #fff; font-weight: 700; }
+  .eb-book .bk-badge {
+    position: absolute; right: 12px; top: 12px;
+    font-size: 9.5px; font-weight: 800; letter-spacing: .06em;
+    background: var(--accent); color: #fff; padding: 4px 8px; border-radius: 999px;
+  }
+
+  /* ── 섹션 공통 ── */
+  section.eb { margin: 0 0 30px; }
+  section.eb > h2 {
+    margin: 0 0 8px; font-size: clamp(20px, 4.6vw, 24px); line-height: 1.42;
+    display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap;
+  }
+  section.eb > h2 .num {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: .06em;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 3px 8px; margin: 0;
+  }
+  .eb-lead { margin: 0 0 16px; font-size: 15.5px; line-height: 1.78; color: var(--muted); }
+  .eb-lead b { color: var(--navy); }
+
+  /* 결과물 카드 */
+  .ocards { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 620px) { .ocards { grid-template-columns: 1fr 1fr; } }
+  .ocard {
+    display: flex; flex-direction: column;
+    background: var(--eb-card); border: 1px solid var(--line);
+    border-radius: 15px; padding: 16px 16px 14px;
+    min-width: 0;
+  }
+  .ocard .ico { font-size: 22px; line-height: 1; margin-bottom: 8px; }
+  .ocard h3 { margin: 0 0 6px; font-size: 16.5px; line-height: 1.4; }
+  .ocard p { margin: 0 0 12px; font-size: 14px; line-height: 1.72; color: var(--muted); }
+  .ocard .go {
+    margin-top: auto; align-self: flex-start;
+    display: inline-flex; align-items: center; min-height: 40px;
+    font-size: 13.5px; font-weight: 800; color: var(--navy);
+    border: 1px solid var(--line-strong); border-radius: 999px; padding: 8px 14px;
+  }
+  .ocard .go:hover { color: var(--accent); border-color: var(--accent); }
+  .ocard .tagline { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: .03em; margin: 0 0 4px; }
+
+  .eb-note {
+    background: #f6f8fc; border: 1px solid var(--line-strong);
+    border-radius: 12px; padding: 14px 16px; margin: 16px 0 0;
+    font-size: 14px; line-height: 1.75; color: var(--muted);
+  }
+  .eb-note b { color: var(--navy); }
+
+  /* 목차 토글 */
+  .toc-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+  .toc-btn {
+    font: inherit; font-size: 13px; font-weight: 800; color: var(--navy);
+    background: #fff; border: 1px solid var(--line-strong); border-radius: 999px;
+    padding: 9px 14px; min-height: 40px; cursor: pointer;
+  }
+  .toc-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .toc-item {
+    background: #fff; border: 1px solid var(--line); border-radius: 13px;
+    margin: 0 0 9px; overflow: hidden;
+  }
+  .toc-item[open] { border-color: var(--line-strong); box-shadow: 0 2px 10px -6px rgba(28,45,70,.35); }
+  .toc-item > summary {
+    list-style: none; cursor: pointer; position: relative;
+    display: flex; align-items: baseline; gap: 10px;
+    padding: 14px 42px 14px 15px; min-height: 52px;
+  }
+  .toc-item > summary::-webkit-details-marker { display: none; }
+  .toc-item > summary:hover { background: #fdfbf8; }
+  .toc-item .ch {
+    flex: 0 0 auto; font-size: 11px; font-weight: 800; letter-spacing: .03em;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 5px; padding: 3px 7px; white-space: nowrap;
+  }
+  .toc-item .t { font-size: 15.5px; font-weight: 700; line-height: 1.48; color: var(--navy); min-width: 0; }
+  .toc-item > summary::after {
+    content: ""; position: absolute; right: 17px; top: 50%;
+    width: 8px; height: 8px; margin-top: -5px;
+    border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg); transition: transform .18s ease;
+  }
+  .toc-item[open] > summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .toc-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+  .toc-body p { font-size: 14.5px; line-height: 1.78; color: var(--muted); margin: 12px 0 10px; }
+  .toc-body p:last-child { margin-bottom: 0; }
+  .toc-body .lines { margin: 12px 0 12px; padding: 0; list-style: none; }
+  .toc-body .lines li {
+    position: relative; margin: 0 0 7px; padding-left: 15px;
+    font-size: 14.5px; line-height: 1.7; color: var(--body);
+  }
+  .toc-body .lines li::before { content: "–"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  .toc-body .made {
+    margin: 12px 0 0; padding: 10px 12px;
+    background: #fbfaf7; border: 1px dashed var(--line-strong); border-radius: 9px;
+    font-size: 13.5px; line-height: 1.7; color: var(--muted);
+  }
+  .toc-body .made b { color: var(--navy); }
+  .toc-body .made a { font-weight: 700; }
+
+  /* 패키지 */
+  .pkgs { display: grid; grid-template-columns: 1fr; gap: 13px; }
+  @media (min-width: 800px) { .pkgs { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; } }
+  .pkg {
+    display: flex; flex-direction: column;
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 17px 18px; min-width: 0;
+  }
+  .pkg.mid { border: 2px solid var(--accent); background: linear-gradient(180deg,#fffaf6 0%,#fff 60%); }
+  .pkg .pk-name { font-size: 12px; font-weight: 800; letter-spacing: .05em; color: var(--accent); margin: 0 0 4px; }
+  .pkg.mid .pk-name { color: #a83f10; }
+  .pkg h3 { margin: 0 0 2px; font-size: 18px; line-height: 1.4; }
+  .pkg .pk-who { margin: 0 0 12px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
+  .pkg .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 0 0 2px; }
+  .pkg .was { font-size: 13.5px; color: var(--muted); text-decoration: line-through; }
+  .pkg .now { font-size: 27px; font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.2; }
+  .pkg.mid .now { color: var(--accent); }
+  .pkg .off { font-size: 11.5px; font-weight: 800; color: #a83f10; background: #ffe6d6; border-radius: 999px; padding: 3px 8px; }
+  .pkg .pk-cap { margin: 0 0 12px; font-size: 11.5px; color: var(--muted); }
+  .pkg .feats { list-style: none; margin: 0 0 16px; padding: 12px 0 0; border-top: 1px solid var(--line); }
+  .pkg .feats li {
+    position: relative; margin: 0 0 8px; padding-left: 22px;
+    font-size: 14px; line-height: 1.62; color: var(--body);
+  }
+  .pkg .feats li::before {
+    content: "✓"; position: absolute; left: 0; top: 0;
+    color: var(--accent); font-weight: 800; font-size: 13px;
+  }
+  .pkg .feats li.off-item { color: #9aa0aa; }
+  .pkg .feats li.off-item::before { content: "–"; color: #b9bec6; }
+  .pkg .pk-cta { margin-top: auto; }
+  .pkg .pk-cta .btn, .pkg .pk-cta .btn-ghost { width: 100%; font-size: 14.5px; padding: 11px 14px; }
+
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .cmp { width: 100%; min-width: 0; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
+  .cmp th, .cmp td { border-bottom: 1px solid var(--line); padding: 9px 7px; text-align: center; vertical-align: middle; }
+  .cmp thead th { background: #f6f8fc; color: var(--navy); font-size: 12px; font-weight: 800; }
+  .cmp th[scope="row"] { text-align: left; font-weight: 700; color: var(--body); background: #fff; }
+  @media (max-width: 400px) { .cmp th, .cmp td { padding: 8px 5px; font-size: 12px; } }
+  .cmp tbody tr:last-child td, .cmp tbody tr:last-child th { border-bottom: 0; }
+  .cmp .yes { color: var(--accent); font-weight: 800; }
+  .cmp .no { color: #b4b9c1; }
+  .cmp .col-mid { background: #fffaf6; }
+  .cmp tfoot th, .cmp tfoot td { background: #fdfbf8; font-weight: 800; color: var(--navy); }
+
+  /* 예약 */
+  .reserve {
+    background: linear-gradient(170deg, #f8fafd 0%, #ffffff 55%);
+    border: 1px solid var(--line-strong); border-radius: 18px;
+    padding: 22px 20px 20px; margin: 0;
+  }
+  @media (max-width: 640px) { .reserve { padding: 18px 14px 16px; } }
+  .reserve h2 { margin: 0 0 8px; font-size: clamp(19px, 4.4vw, 22px); }
+  .reserve .rlead { margin: 0 0 16px; font-size: 14.5px; line-height: 1.78; color: var(--muted); }
+  .reserve .rlead b { color: var(--navy); }
+  .fields { display: grid; grid-template-columns: 1fr; gap: 11px; margin: 0 0 14px; }
+  @media (min-width: 620px) { .fields { grid-template-columns: 1fr 1fr; } .fields .full { grid-column: 1 / -1; } }
+  .field { min-width: 0; }
+  .field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--navy); margin: 0 0 5px; }
+  .field label .opt { font-weight: 600; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+    background: #fff; border: 1.5px solid var(--line-strong); border-radius: 10px;
+    padding: 11px 12px; min-height: 46px; line-height: 1.4;
+    -webkit-appearance: none; appearance: none;
+  }
+  .field select {
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+    padding-right: 34px;
+  }
+  .field textarea { min-height: 78px; resize: vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(232,93,34,.16);
+  }
+  .rbtns { display: flex; flex-wrap: wrap; gap: 9px; }
+  .rbtns .btn { flex: 1 1 240px; }
+  .rmsg {
+    display: none; margin: 12px 0 0; padding: 12px 14px;
+    background: #edf7ee; border: 1px solid #bfe3c4; border-radius: 10px;
+    font-size: 14px; line-height: 1.7; color: #215d2a;
+  }
+  .rmsg.on { display: block; }
+  .rmsg b { color: #17471e; }
+  .other { margin: 16px 0 0; padding: 14px 0 0; border-top: 1px dashed var(--line-strong); }
+  .other p { margin: 0 0 9px; font-size: 13.5px; line-height: 1.7; color: var(--muted); }
+  .other .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .other .btn-ghost { flex: 0 1 auto; font-size: 13.5px; min-height: 42px; padding: 9px 15px; }
+  .privacy { margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: #8a909b; }
+
+  /* FAQ */
+  .faq details {
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    margin: 0 0 9px;
+  }
+  .faq details[open] { border-color: var(--line-strong); background: #fcfcfa; }
+  .faq summary {
+    list-style: none; cursor: pointer; position: relative;
+    padding: 14px 42px 14px 15px; font-size: 15px; font-weight: 700; color: var(--navy);
+    line-height: 1.55;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+    font-size: 20px; font-weight: 400; color: var(--accent); line-height: 1;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq .a { padding: 0 15px 15px; font-size: 14px; line-height: 1.78; color: var(--muted); }
+  .faq .a p { margin: 0 0 8px; }
+  .faq .a p:last-child { margin-bottom: 0; }
+  .faq .a b { color: var(--navy); }
+
+  /* 마지막 CTA */
+  .eb-close {
+    background: linear-gradient(150deg, #22344f 0%, var(--eb-deep) 70%);
+    color: rgba(255,255,255,.9);
+    border-radius: 18px; padding: 26px 22px; margin: 0 0 26px;
+  }
+  .eb-close h2 { margin: 0 0 8px; color: #fff; font-size: clamp(19px, 4.4vw, 22px); line-height: 1.45; }
+  .eb-close p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.75; color: rgba(255,255,255,.82); }
+  .eb-close .row { display: flex; flex-wrap: wrap; gap: 9px; }
+
+  .eb-pager { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .eb-pager a {
+    flex: 1 1 150px; display: block; text-align: center;
+    background: #fff; border: 1px solid var(--line); border-radius: 11px;
+    padding: 11px 10px; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .eb-pager a:hover { border-color: var(--accent); color: var(--accent); }
+
+  .eb-foot { text-align: center; padding: 28px 16px 44px; font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+  .eb-foot .fbrand { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .eb-foot .fbrand img { width: 96px; height: auto; display: block; }
+  .eb-foot .fslogan { font-family: "Noto Serif KR", Georgia, serif; letter-spacing: .2em; font-size: 12.5px; color: var(--navy); }
+  .eb-foot .flinks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 15px 0 0; font-size: 12.5px; font-weight: 700; }
+  .eb-foot .flinks a { color: var(--navy); border-bottom: 1px solid rgba(28,45,70,.25); }
+  .eb-foot .flinks a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .eb-foot .fcopy { margin: 14px 0 0; font-size: 11.5px; color: #8a909b; }
+  .eb-foot .tags { display: block; margin-top: 7px; font-size: 11px; color: #9aa0aa; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><img src="assets/pickle-studio-mark.png" alt="" width="30" height="30" style="width:30px;height:30px;padding:3px;background:#fff8f0;border-radius:9px;display:block;object-fit:contain;" />피클 <span>스튜디오</span></a>
+    <span class="navset">
+      <a href="ebook.html" aria-current="page">전자책</a>
+      <a href="profile.html">대표 소개</a>
+      <a href="tools.html">도구함</a>
+      <a href="diagnosis.html">무료 진단</a>
+      <a href="./">홈으로</a>
+    </span>
+  </div>
+</div>
+
+<div class="eb-wrap">
+
+  <!-- ══ 히어로 ══ -->
+  <header class="eb-hero">
+    <span class="eb-eyebrow">📘 피클 스튜디오 전자책 · 얼리버드 사전 예약 접수 중</span>
+    <div class="eb-bookrow">
+      <div class="htext">
+        <h1>
+          <span class="ttl">코딩 1도 몰라도</span>
+          <span class="ttl"><b>AI 비서로 내 가게 웹·앱</b></span>
+          <span class="ttl">하루 만에 만들기</span>
+        </h1>
+        <p class="eb-sub">외주 개발비 500만 원 아끼고, <strong>내 비즈니스 도구 직접 만드는 실전 가이드</strong>.<br />
+        문법 설명은 한 줄도 없습니다. 비서에게 <strong>말로 시키는 프롬프트와 확인 순서</strong>만 담았습니다.</p>
+        <ul class="eb-badges">
+          <li class="hot">얼리버드 사전 예약</li>
+          <li>정가 대비 최대 34% 할인</li>
+          <li>PDF 80~100쪽</li>
+          <li>결과물 4종 실제 링크</li>
+        </ul>
+        <div class="eb-cta">
+          <a class="btn" href="#reserve">얼리버드로 사전 예약하기</a>
+          <a class="btn-ghost" href="#outputs">이 책에서 만드는 결과물 보기</a>
+        </div>
+        <ul class="eb-facts">
+          <li><b>지은이</b>피클 스튜디오 대표 정진호</li>
+          <li><b>형태</b>PDF 전자책 + 프롬프트 치트시트</li>
+          <li><b>패키지</b>라이트 · 스탠다드 · 디럭스 3종</li>
+          <li><b>출간</b>1차 원고 집필 중</li>
+        </ul>
+      </div>
+
+      <div class="eb-book" role="img" aria-label="전자책 표지 모형 — 코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기, 정진호 지음">
+        <span class="bk-badge">EARLY BIRD</span>
+        <span class="bk-top">PICKLE STUDIO · 실전 가이드</span>
+        <p class="bk-title">
+          <span>코딩 1도 몰라도</span>
+          <span><em>AI 비서로</em></span>
+          <span>내 가게 웹·앱</span>
+          <span>하루 만에 만들기</span>
+        </p>
+        <div class="bk-rule"></div>
+        <p class="bk-sub">외주 개발비 500만 원 아끼고<br />내 비즈니스 도구 직접 만들기</p>
+        <p class="bk-foot"><b>정진호 지음</b><span>Pickle Studio</span></p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══ 01 결과물 ══ -->
+  <section class="eb" id="outputs">
+    <h2><span class="num">01</span>이 책에서 만드는 결과물</h2>
+    <p class="eb-lead">아래 네 개는 <b>책에 실린 방법 그대로, 하루 만에 만들어 실제로 배포한 도구</b>입니다. 지금 누르면 바로 열려서 쓸 수 있습니다. 책은 이 화면들을 <b>어떤 말로 시켜서, 어떤 순서로 고쳤는지</b>를 그대로 따라갑니다.</p>
+    <div class="ocards">
+      <article class="ocard">
+        <div class="ico" aria-hidden="true">🧰</div>
+        <p class="tagline">제2장 · 제3장</p>
+        <h3>소상공인 전용 도구함</h3>
+        <p>장부, 손님 응대, 홍보 도구를 내 가게에 필요한 것만 한 화면에 모은 허브. 이 책에서는 이 도구함을 내 업종에 맞게 직접 고칩니다.</p>
+        <a class="go" href="tools.html">도구함 열어 보기 →</a>
+      </article>
+      <article class="ocard">
+        <div class="ico" aria-hidden="true">🚦</div>
+        <p class="tagline">제4장</p>
+        <h3>개업·폐업 신호등</h3>
+        <p>동네 상권을 초록·노랑·빨강으로 판정하는 화면. 창업 전 점검과 기존 매장 위험도 확인에 씁니다.</p>
+        <a class="go" href="traffic-light.html">신호등 열어 보기 →</a>
+      </article>
+      <article class="ocard">
+        <div class="ico" aria-hidden="true">📡</div>
+        <p class="tagline">제4장</p>
+        <h3>상권레이더</h3>
+        <p>경쟁 매장과 유동인구, 폐업 통계를 한눈에 겹쳐 보는 화면. 상권 진단을 말로 시켜서 만듭니다.</p>
+        <a class="go" href="market-radar.html">상권레이더 열어 보기 →</a>
+      </article>
+      <article class="ocard">
+        <div class="ico" aria-hidden="true">👤</div>
+        <p class="tagline">제2장</p>
+        <h3>대표 소개 웹페이지</h3>
+        <p>내 얼굴과 경력, 자격증, 하는 일을 모바일 명함처럼 접고 펴는 소개 페이지. 도메인 없이 무료로 배포합니다.</p>
+        <a class="go" href="profile.html">대표 소개 열어 보기 →</a>
+      </article>
+    </div>
+    <p class="eb-note"><b>미리 확인해 두세요.</b> 위 링크는 전부 무료로 열리는 실제 배포본입니다. 책을 사기 전에 결과물의 완성도를 직접 보고 판단하셔도 됩니다. 화면마다 들어간 안내 문구와 버튼 크기까지, 책에서는 그 값을 왜 그렇게 정했는지 함께 설명합니다.</p>
+  </section>
+
+  <!-- ══ 02 목차 ══ -->
+  <section class="eb" id="toc">
+    <h2><span class="num">02</span>상세 목차</h2>
+    <p class="eb-lead">프롤로그부터 부록까지, <b>무엇을 만들고 무엇을 확인하는지</b>만 적었습니다. 장을 눌러 펼쳐 보세요.</p>
+    <div class="toc-tools">
+      <button type="button" class="toc-btn" id="tocOpen">모두 펼치기</button>
+      <button type="button" class="toc-btn" id="tocClose">모두 접기</button>
+    </div>
+
+    <details class="toc-item">
+      <summary><span class="ch">프롤로그</span><span class="t">외주 견적서 500만 원 받고, 직접 만들기로 결심했다</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>왜 사장님은 코딩을 배울 필요가 없는가</li>
+          <li>해야 할 일은 기획뿐, 만드는 일은 AI 비서가 한다</li>
+          <li>1인 기업이 4본부 22팀을 거느리는 방식</li>
+          <li>이 책을 읽는 순서와 준비물</li>
+        </ul>
+        <p class="made"><b>이 장에서 얻는 것</b> · 견적서를 받고 멈추지 않아도 되는 이유와, 책 전체의 지도.</p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제1장</span><span class="t">AI 비서에게 일 시키는 3대 황금 원칙</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>“알아서 해줘” 대신 “이 결과물을 원해”라고 말하기</li>
+          <li>실패하지 않는 프롬프트 구조 — 배경 · 핵심 요구 · UI 규격 · 자체 디버깅</li>
+          <li>미니앱 개발 표준으로 한 번에 깔끔한 화면 뽑아내기</li>
+          <li>17개국어, 접이식 토글, 모바일 최적화를 처음부터 넣는 법</li>
+        </ul>
+        <p class="made"><b>이 장에서 얻는 것</b> · 어떤 AI 비서에게도 통하는 지시문 4단 구조와, 다시 손볼 일을 줄이는 확인 순서.</p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제2장</span><span class="t">실전 1 — 내 얼굴과 사업을 알리는 「대표 소개 웹페이지」 30분 완성</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>프로필 사진 올리기와 모바일 최적화 명함 만들기</li>
+          <li>경력·자격증·저서를 한눈에 접고 펴는 토글 구성</li>
+          <li>클릭 한 번으로 내 주소(GitHub Pages)에 무료 배포하기</li>
+          <li>상담 버튼과 문의처를 안전하게 다는 법</li>
+        </ul>
+        <p class="made"><b>이 장에서 만드는 것</b> · <a href="profile.html">대표 소개 웹페이지</a> · <a href="tools.html">도구함</a></p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제3장</span><span class="t">실전 2 — 매일 장부 쓰기 귀찮을 때 「수입·지출일기 &amp; 미니 ERP」</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>사진을 찍거나 말만 해도 장부에 들어가는 구조</li>
+          <li>영수증 분실 방지와 부가세 10% 자동 분리 계산</li>
+          <li>오늘 쓴 돈이 미니 ERP에 자동으로 합산되는 연동</li>
+          <li>기간별 합계와 통계를 화면 하나로 보기</li>
+        </ul>
+        <p class="made"><b>이 장에서 만드는 것</b> · <a href="income-diary.html">수입일기</a> · <a href="expense-diary.html">지출일기</a> · <a href="tools.html">도구함</a></p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제4장</span><span class="t">실전 3 — 동네 상권과 경쟁 매장 1초 진단 「개업·폐업 신호등 &amp; 상권레이더」</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>공공데이터(상가정보·인구·폐업통계)를 무료로 붙이는 법</li>
+          <li>초록·노랑·빨강 신호등으로 내 가게 주변 위험도 판정하기</li>
+          <li>서울 밖 전국 상권까지 넓히는 방법</li>
+          <li>숫자를 사장님 언어로 바꿔 읽는 기준</li>
+        </ul>
+        <p class="made"><b>이 장에서 만드는 것</b> · <a href="traffic-light.html">개업·폐업 신호등</a> · <a href="market-radar.html">상권레이더</a></p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제5장</span><span class="t">실전 4 — 직원과 알바생도 함께 쓰는 「클라우드 실시간 동기화」</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>복잡한 서버 개발 없이 무료 클라우드(Supabase) 붙이기</li>
+          <li>사장님과 직원이 동시에 입력해도 꼬이지 않는 2중 백업</li>
+          <li>퇴사한 직원의 권한을 1초에 끊고 비밀번호 지키기</li>
+          <li>직원에게 설명할 때 쓰는 한 장 안내문</li>
+        </ul>
+        <p class="made"><b>이 장에서 얻는 것</b> · 내 앱을 혼자 쓰는 도구에서 함께 쓰는 도구로 넓히는 최소 구성.</p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">제6장</span><span class="t">내 앱으로 돈 버는 4가지 수익화 모델</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>무료 도구로 손님을 모으고 본업 상담으로 연결하기</li>
+          <li>매장 소모품·추천 장비 공동구매 링크로 부수입 만들기</li>
+          <li>소상공인 실무 워크숍과 강의로 넓히기</li>
+          <li>해외 판매(Gumroad)와 외국어판으로 확장하기</li>
+        </ul>
+        <p class="made"><b>이 장에서 얻는 것</b> · 만든 도구를 매출과 연결하는 순서, 그리고 하지 말아야 할 것.</p>
+      </div>
+    </details>
+
+    <details class="toc-item">
+      <summary><span class="ch">에필로그 · 부록</span><span class="t">지휘하는 대표가 되는 법 + 복사해서 쓰는 프롬프트 10선</span></summary>
+      <div class="toc-body">
+        <ul class="lines">
+          <li>에필로그 — 코딩하는 사장님이 아니라 지휘하는 대표</li>
+          <li>부록 1 — 그대로 복사해 쓰는 「AI 비서 개발 지시 프롬프트 템플릿 10선」 치트시트</li>
+          <li>부록 2 — 소상공인 전용 도구함 무료 체험 링크와 활용 안내</li>
+        </ul>
+        <p class="made"><b>이 장에서 얻는 것</b> · 책을 덮은 뒤에도 매일 꺼내 쓰는 프롬프트 치트시트와 도구 링크.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- ══ 03 패키지 ══ -->
+  <section class="eb" id="packages">
+    <h2><span class="num">03</span>3종 패키지 비교</h2>
+    <p class="eb-lead">책만 사도 되고, 소스코드와 영상까지 받아도 되고, 옆에서 한 번 같이 세팅해도 됩니다. <b>아래 가격은 얼리버드 사전 예약가</b>입니다.</p>
+
+    <div class="pkgs">
+      <article class="pkg">
+        <p class="pk-name">LIGHT</p>
+        <h3>라이트</h3>
+        <p class="pk-who">일단 책으로 직접 따라 해 보고 싶은 분</p>
+        <p class="price"><span class="was">29,000원</span><span class="now">19,000원</span><span class="off">34% 할인</span></p>
+        <p class="pk-cap">결제는 출간 후 판매 페이지에서</p>
+        <ul class="feats">
+          <li>PDF 전자책 (약 80~100쪽)</li>
+          <li>실전 프롬프트 10선 치트시트</li>
+          <li class="off-item">웹 4종 원본 소스코드</li>
+          <li class="off-item">30분 화면 녹화 영상</li>
+          <li class="off-item">1:1 코칭</li>
+        </ul>
+        <div class="pk-cta"><a class="btn-ghost" href="#reserve" data-pick="라이트 (전자책) 19,000원">라이트로 예약하기</a></div>
+      </article>
+
+      <article class="pkg mid">
+        <p class="pk-name">STANDARD · 책 + 소스 + 영상</p>
+        <h3>스탠다드 풀패키지</h3>
+        <p class="pk-who">책 + 소스 + 영상까지 한 번에 받고 싶은 분</p>
+        <p class="price"><span class="was">69,000원</span><span class="now">49,000원</span><span class="off">29% 할인</span></p>
+        <p class="pk-cap">결제는 출간 후 판매 페이지에서</p>
+        <ul class="feats">
+          <li>PDF 전자책 + 프롬프트 치트시트</li>
+          <li>검증된 웹 4종 원본 소스코드</li>
+          <li>30분 화면 녹화 실전 영상</li>
+          <li class="off-item">1:1 세팅 코칭</li>
+          <li class="off-item">맞춤 도구 감수</li>
+        </ul>
+        <div class="pk-cta"><a class="btn" href="#reserve" data-pick="스탠다드 풀패키지 49,000원">스탠다드로 예약하기</a></div>
+      </article>
+
+      <article class="pkg">
+        <p class="pk-name">DELUXE</p>
+        <h3>디럭스 코칭</h3>
+        <p class="pk-who">내 가게에 맞춰 옆에서 한 번 같이 세팅받고 싶은 분</p>
+        <p class="price"><span class="was">190,000원</span><span class="now">149,000원</span><span class="off">21% 할인</span></p>
+        <p class="pk-cap">결제는 출간 후 판매 페이지에서 · 일정은 예약 후 조율</p>
+        <ul class="feats">
+          <li>스탠다드 풀패키지 전체</li>
+          <li>1:1 온라인 세팅 코칭 40분</li>
+          <li>맞춤 도구 1종 감수</li>
+          <li>코칭 뒤 적용 점검 메일 1회</li>
+        </ul>
+        <div class="pk-cta"><a class="btn-ghost" href="#reserve" data-pick="디럭스 코칭 149,000원">디럭스로 예약하기</a></div>
+      </article>
+    </div>
+
+    <div class="table-scroll">
+      <table class="cmp">
+        <caption class="sr-only" style="position:absolute;left:-9999px;">라이트·스탠다드·디럭스 패키지 구성 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col">구성</th>
+            <th scope="col">라이트</th>
+            <th scope="col" class="col-mid">스탠다드</th>
+            <th scope="col">디럭스</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">PDF 전자책 (80~100쪽)</th><td class="yes">포함</td><td class="yes col-mid">포함</td><td class="yes">포함</td></tr>
+          <tr><th scope="row">프롬프트 10선 치트시트</th><td class="yes">포함</td><td class="yes col-mid">포함</td><td class="yes">포함</td></tr>
+          <tr><th scope="row">웹 4종 원본 소스코드</th><td class="no">—</td><td class="yes col-mid">포함</td><td class="yes">포함</td></tr>
+          <tr><th scope="row">30분 화면 녹화 영상</th><td class="no">—</td><td class="yes col-mid">포함</td><td class="yes">포함</td></tr>
+          <tr><th scope="row">1:1 온라인 세팅 코칭 40분</th><td class="no">—</td><td class="no col-mid">—</td><td class="yes">포함</td></tr>
+          <tr><th scope="row">맞춤 도구 1종 감수</th><td class="no">—</td><td class="no col-mid">—</td><td class="yes">포함</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">얼리버드 가격</th><td>19,000원</td><td class="col-mid">49,000원</td><td>149,000원</td></tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="eb-note"><b>가격에 대해 분명히 해 둡니다.</b> 표시된 얼리버드 가격은 <b>출간 후 사전 예약자에게 적용되는 판매가</b>이며, 이 페이지에서는 결제를 받지 않습니다. 실제 결제와 영수증 발급은 크몽·스마트스토어·자사 웹 판매 페이지에서 진행되고, 환불·교환은 그 판매처의 규정을 따릅니다. 정가는 라이트 29,000원 · 스탠다드 69,000원 · 디럭스 190,000원입니다.</p>
+  </section>
+
+  <!-- ══ 04 예약 ══ -->
+  <section class="eb" id="reserve">
+    <div class="reserve">
+      <h2>📩 사전 예약 · 알림 신청</h2>
+      <p class="rlead">사전 예약은 <b>결제가 아닙니다.</b> 출간되면 가장 먼저 알려 드리고, <b>얼리버드 가격으로 살 자리</b>를 남겨 둡니다. 원하는 패키지를 고르고 아래 버튼을 누르면 메일 앱에 신청 내용이 채워집니다.</p>
+
+      <div class="fields">
+        <div class="field">
+          <label for="pick">희망 패키지</label>
+          <select id="pick" name="package">
+            <option value="아직 고민 중">아직 고민 중 (출간 알림만 받기)</option>
+            <option value="라이트 (전자책) 19,000원">라이트 · 19,000원</option>
+            <option value="스탠다드 풀패키지 49,000원">스탠다드 풀패키지 · 49,000원</option>
+            <option value="디럭스 코칭 149,000원">디럭스 코칭 · 149,000원</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="who">성함 <span class="opt">(선택)</span></label>
+          <input id="who" name="name" type="text" autocomplete="name" placeholder="예: 홍길동" />
+        </div>
+        <div class="field">
+          <label for="mail">알림 받을 이메일 <span class="opt">(선택)</span></label>
+          <input id="mail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="예: name@example.com" />
+        </div>
+        <div class="field">
+          <label for="biz">업종 · 상황 <span class="opt">(선택)</span></label>
+          <input id="biz" name="biz" type="text" placeholder="예: 식당, 미용실, 1인 기업" />
+        </div>
+        <div class="field full">
+          <label for="ask">궁금한 점 <span class="opt">(선택)</span></label>
+          <textarea id="ask" name="question" rows="3" placeholder="예: 코딩을 전혀 못 해도 따라갈 수 있을까요?"></textarea>
+        </div>
+      </div>
+
+      <div class="rbtns">
+        <a class="btn" id="mailBtn" href="mailto:jinhonet@gmail.com?subject=%5B%ED%94%BC%ED%81%B4%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4%5D%20%EC%A0%84%EC%9E%90%EC%B1%85%20%EC%82%AC%EC%A0%84%20%EC%98%88%EC%95%BD%20%EC%8B%A0%EC%B2%AD">이 내용으로 예약 신청 메일 보내기</a>
+      </div>
+      <p class="rmsg" id="rmsg" role="status" aria-live="polite"></p>
+
+      <div class="other">
+        <p>메일 앱이 열리지 않는 환경이라면 아래 방법으로도 신청할 수 있습니다.</p>
+        <div class="row">
+          <a class="btn-ghost" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널로 알림 받기</a>
+          <a class="btn-ghost" href="diagnosis.html">무료 15분 진단 먼저 받기</a>
+          <a class="btn-ghost" href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
+        </div>
+      </div>
+      <p class="privacy">입력한 내용은 이 페이지에 저장되지 않습니다. 버튼을 누르면 메일 앱에 내용이 채워질 뿐이고, 보내기를 눌러야 비로소 피클 스튜디오(jinhonet@gmail.com)에 전달됩니다. 받은 내용은 출간 알림과 예약 확인에만 씁니다.</p>
+    </div>
+  </section>
+
+  <!-- ══ 05 FAQ ══ -->
+  <section class="eb" id="faq">
+    <h2><span class="num">05</span>예약 전에 자주 묻는 것</h2>
+    <div class="faq">
+      <details>
+        <summary>코딩을 정말 하나도 몰라도 되나요?</summary>
+        <div class="a"><p>네. 이 책에는 HTML·자바스크립트 문법 설명이 없습니다. 대신 <b>비서에게 무엇을 어떤 말로 시키고, 결과가 나왔을 때 어디를 확인해 다시 시킬지</b>를 순서대로 담았습니다. 다만 컴퓨터에서 브라우저와 채팅창을 쓰는 기본 조작은 필요합니다.</p></div>
+      </details>
+      <details>
+        <summary>어떤 AI 비서가 필요한가요?</summary>
+        <div class="a"><p>이 책은 피클 스튜디오가 실제로 쓰는 <b>‘파일을 만들어 주고 배포까지 도와주는 AI 비서’</b>를 기준으로 썼습니다. 같은 방식으로 웹 파일을 만들어 주는 비서라면 순서를 그대로 따라 할 수 있습니다. 특정 서비스의 유료 결제를 강요하지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>출간은 언제인가요?</summary>
+        <div class="a"><p>지금 <b>1차 원고를 집필 중</b>입니다. 사전 예약을 남겨 주신 분께 출간 일정과 구매 링크를 가장 먼저 보내 드립니다. 예약만으로 결제가 이루어지지는 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>결제와 환불은 어떻게 되나요?</summary>
+        <div class="a"><p>결제는 출간 후 크몽·스마트스토어·자사 웹 판매 페이지에서 진행됩니다. <b>환불과 교환은 그 판매처의 규정</b>을 따르며, 영수증·세금계산서 발급도 판매처 정책에 따릅니다. 이 페이지에서는 카드 정보 같은 결제 정보를 받지 않습니다.</p></div>
+      </details>
+      <details>
+        <summary>디럭스 코칭은 어떻게 진행되나요?</summary>
+        <div class="a"><p>온라인 화상으로 <b>40분 1회</b> 진행하고, 사장님 도구 1종을 함께 보며 <b>감수</b>합니다. 일정은 예약 확인 메일에서 조율하고, 코칭 뒤에는 적용 점검 메일을 한 번 더 드립니다.</p></div>
+      </details>
+      <details>
+        <summary>책만 사고 나중에 패키지를 올릴 수 있나요?</summary>
+        <div class="a"><p>출간 후에는 판매 페이지에서 패키지를 따로 올릴 수 있게 준비할 예정입니다. 다만 <b>얼리버드 가격은 사전 예약 기간에만</b> 적용되므로, 소스코드나 코칭까지 생각하고 계시면 지금 예약해 두시는 편이 낫습니다.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ══ 마지막 CTA ══ -->
+  <section class="eb-close">
+    <h2>하루면 충분합니다.<br />첫 도구는 이번 주에 만들 수 있습니다.</h2>
+    <p>외주 견적서를 기다리는 동안에도, 이 책의 순서대로라면 내 가게 소개 페이지 하나는 오늘 저녁에 열 수 있습니다. 얼리버드 가격은 출간 전 사전 예약 기간에만 적용됩니다.</p>
+    <div class="row">
+      <a class="btn" href="#reserve">사전 예약 신청하기</a>
+      <a class="btn-line" href="tools.html">무료 도구함 먼저 써 보기</a>
+    </div>
+  </section>
+
+  <nav class="eb-pager" aria-label="페이지 이동">
+    <a href="./">피클 스튜디오 홈</a>
+    <a href="tools.html">소상공인 도구함</a>
+    <a href="diagnosis.html">무료 15분 진단</a>
+    <a href="profile.html">대표 소개</a>
+  </nav>
+</div>
+
+<footer class="eb-foot">
+  <div class="fbrand">
+    <img src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="96" height="94" loading="lazy" />
+    <span class="fslogan">Think and imagine.</span>
+  </div>
+  <div class="flinks">
+    <a href="mailto:jinhonet@gmail.com">이메일 jinhonet@gmail.com</a>
+    <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>
+    <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브 @AI-shortcontents</a>
+    <a href="./">conpartner.github.io</a>
+  </div>
+  <p class="fcopy">© 2026 피클 스튜디오 (Pickle Studio) · 『코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기』 사전 예약 안내 · 가격과 구성은 2026년 12월 14일 기준이며 출간 시 달라질 수 있습니다.</p>
+  <span class="tags">#피클스튜디오 #AI비서 #전자책 #소상공인AI #코딩없이앱만들기 #프롬프트 #1인기업 #업무자동화 #ThinkAndImagine</span>
+</footer>
+
+<script>
+/* ebook.html — 목차 토글 · 패키지 선택 연동 · 예약 메일 작성 · 예약 링크 유입 표시 */
+(function () {
+  "use strict";
+  var MAIL = "jinhonet@gmail.com";
+
+  /* 1) 목차 모두 펼치기 / 접기 */
+  var items = Array.prototype.slice.call(document.querySelectorAll(".toc-item"));
+  var openBtn = document.getElementById("tocOpen");
+  var closeBtn = document.getElementById("tocClose");
+  function setAll(open) {
+    items.forEach(function (d) { d.open = open; });
+  }
+  if (openBtn) openBtn.addEventListener("click", function () { setAll(true); });
+  if (closeBtn) closeBtn.addEventListener("click", function () { setAll(false); });
+
+  /* 2) 패키지 카드 → 예약 폼 패키지 미리 선택 */
+  var pick = document.getElementById("pick");
+  document.querySelectorAll("[data-pick]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (!pick) return;
+      var want = a.getAttribute("data-pick");
+      for (var i = 0; i < pick.options.length; i++) {
+        if (pick.options[i].value === want) { pick.selectedIndex = i; break; }
+      }
+    });
+  });
+
+  /* 3) 예약 메일 작성 — 페이지에는 아무것도 저장하지 않습니다 */
+  var btn = document.getElementById("mailBtn");
+  var msg = document.getElementById("rmsg");
+  function val(id) {
+    var el = document.getElementById(id);
+    return el && el.value ? String(el.value).trim() : "";
+  }
+  function buildMailto() {
+    var pk = pick ? pick.value : "아직 고민 중";
+    var lines = [
+      "안녕하세요, 피클 스튜디오 전자책 사전 예약을 신청합니다.",
+      "",
+      "· 희망 패키지: " + pk,
+      "· 성함: " + (val("who") || "미기재"),
+      "· 알림 받을 이메일: " + (val("mail") || "미기재"),
+      "· 업종·상황: " + (val("biz") || "미기재"),
+      "· 궁금한 점: " + (val("ask") || "없음"),
+      "",
+      "출간되면 알림과 얼리버드 구매 링크를 보내 주세요.",
+      "(이 메일은 ebook.html 사전 예약 양식에서 작성되었습니다.)"
+    ];
+    var subject = "[피클 스튜디오] 전자책 사전 예약 신청 — " + pk;
+    return "mailto:" + MAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+  }
+  if (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      btn.setAttribute("href", buildMailto());
+      if (msg) {
+        msg.innerHTML = "<b>메일 앱이 열립니다.</b> 내용을 확인하고 ‘보내기’만 누르시면 접수됩니다. 메일 앱이 열리지 않으면 <a href=\"mailto:" + MAIL + "\">jinhonet@gmail.com</a>으로 같은 내용을 보내 주세요.";
+        msg.classList.add("on");
+      }
+      window.location.href = btn.getAttribute("href");
+    });
+  }
+
+  /* 4) 유입 경로 표시 — ?utm_source=youtube|ig|kakao|band|tiktok|daangn|pickle_app&pick=standard */
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var src = q.get("utm_source");
+    var p = q.get("pick");
+    if (p && pick) {
+      var key = p.toLowerCase();
+      var map = { light: 1, standard: 2, deluxe: 3 };
+      if (map[key]) pick.selectedIndex = map[key];
+    }
+    if (src) {
+      var foot = document.querySelector(".eb-foot .fcopy");
+      if (foot) foot.insertAdjacentHTML("beforeend", "<br />유입 경로: " + String(src).replace(/[<>&]/g, "") + " · 이 전자책 소개 페이지");
+    }
+  } catch (err) { /* 구형 브라우저는 무시 */ }
+})();
+</script>
+</body>
+</html>
