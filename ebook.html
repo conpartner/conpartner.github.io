@@ -306,7 +306,12 @@
     padding: 22px 20px 20px; margin: 0;
   }
   @media (max-width: 640px) { .reserve { padding: 18px 14px 16px; } }
-  .reserve h2 { margin: 0 0 8px; font-size: clamp(19px, 4.4vw, 22px); }
+  .reserve h2 { margin: 0 0 8px; font-size: clamp(19px, 4.4vw, 22px); display: flex; align-items: baseline; gap: 9px; flex-wrap: wrap; }
+  .reserve h2 .num {
+    flex: 0 0 auto; font-size: 12.5px; font-weight: 800; letter-spacing: .06em;
+    color: var(--accent); background: var(--accent-soft);
+    border-radius: 6px; padding: 3px 8px;
+  }
   .reserve .rlead { margin: 0 0 16px; font-size: 14.5px; line-height: 1.78; color: var(--muted); }
   .reserve .rlead b { color: var(--navy); }
   .fields { display: grid; grid-template-columns: 1fr; gap: 11px; margin: 0 0 14px; }
@@ -692,7 +697,7 @@
   <!-- ══ 04 예약 ══ -->
   <section class="eb" id="reserve">
     <div class="reserve">
-      <h2>📩 사전 예약 · 알림 신청</h2>
+      <h2><span class="num">04</span>사전 예약 · 알림 신청</h2>
       <p class="rlead">사전 예약은 <b>결제가 아닙니다.</b> 출간되면 가장 먼저 알려 드리고, <b>얼리버드 가격으로 살 자리</b>를 남겨 둡니다. 원하는 패키지를 고르고 아래 버튼을 누르면 메일 앱에 신청 내용이 채워집니다.</p>
 
       <div class="fields">
