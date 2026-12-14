@@ -284,8 +284,13 @@ input[type=text],input[type=number],textarea,select{
   color:var(--ink);background:var(--card2);
   border:1px solid var(--line2);border-radius:12px;padding:11px 13px;
   appearance:none;-webkit-appearance:none;
+  caret-color:var(--accent);   /* 입력·UI 6대 규칙 4: 커서는 포인트 컬러 */
 }
-input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+/* 입력·UI 6대 규칙 4: 포커스는 선명한 링 + 부드러운 글로우 */
+input[type=text]:focus,input[type=number]:focus,textarea:focus,select:focus{
+  border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
 textarea{min-height:88px;resize:vertical}
 input::placeholder,textarea::placeholder{color:#94A3B8}
 select{
@@ -808,10 +813,12 @@ html[data-mode="web"] .app-only{display:none !important}
   width:100%;min-width:0;font-family:inherit;font-size:.94rem;line-height:1.55;
   color:var(--ink);background:var(--card2);border:1px solid var(--line2);
   border-radius:12px;padding:11px 13px;appearance:none;-webkit-appearance:none;
+  caret-color:var(--accent);   /* 입력·UI 6대 규칙 4 */
 }
 .search-box input[type=search]{padding-right:38px}
 .search-box input[type=search]:focus,.field input[type=date]:focus{
-  border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft);
+  border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;
+  box-shadow:0 0 0 4px var(--accent-soft);
 }
 .search-box input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .search-box input[type=search]::-webkit-search-decoration{-webkit-appearance:none}
@@ -849,7 +856,8 @@ html[data-mode="web"] .app-only{display:none !important}
   font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.1em;color:var(--accent);
   background:var(--accent-soft);border:1px solid rgba(234,88,12,.24);border-radius:999px;
   padding:4px 10px 4px 8px;white-space:nowrap}
-.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > a.pill{text-decoration:none;color:inherit}
 .ctrls > *{min-width:0;width:100%;height:42px;max-height:42px}
 @media (min-width:560px){
   .topbar{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
@@ -2770,6 +2778,23 @@ body{
 #exp-app .exp-topbar .exp-ctrls > .exp-fsgrp,
 #exp-app .exp-topbar .exp-ctrls > .exp-langsel{display:none !important}
 
+/* ══ 입력·UI 6대 규칙 (2026-12-14) ═════════════════════════════════
+   4) 입력 커서는 앱 포인트 컬러, 포커스는 선명한 링 + 부드러운 글로우
+   6) textarea 로 쓴 메모는 엔터 줄바꿈을 그대로 보여 준다 (white-space: pre-line) */
+input, textarea, select{caret-color:var(--accent, #EA580C)}
+input:not([type=checkbox]):not([type=radio]):not([type=file]):focus,
+textarea:focus, select:focus{
+  outline:2px solid var(--accent, #EA580C) !important;
+  outline-offset:1px !important;
+  border-color:var(--accent, #EA580C) !important;
+  box-shadow:0 0 0 4px var(--accent-soft, #FFF2E8) !important;
+}
+input[type=checkbox]:focus-visible, input[type=radio]:focus-visible, input[type=file]:focus-visible{
+  outline:2px solid var(--accent, #EA580C) !important; outline-offset:2px !important;
+}
+.tk-pre,
+.exp-dl dd, .inc-dl dd{white-space:pre-line}
+
 </style>
 </head>
 <body>
@@ -2777,6 +2802,7 @@ body{
 <div class="topbar" id="topbar">
   <span class="brand">🧰 PICKLE STUDIO</span>
   <div class="ctrls">
+    <a class="pill" href="profile.html" data-i18n="profileNav">대표 소개</a>
     <button class="pill" id="homeBtn" type="button" data-back aria-label="도구함"><span class="ell" data-i18n="toolbox">도구함</span></button>
     <div class="fsgrp" role="group" aria-label="글씨 크기">
       <button class="fsb" type="button" data-fs="-1" aria-label="가−">가<i>−</i></button>
@@ -10486,6 +10512,29 @@ ko:{
 
 (function(){
   var ADD={"ko": {"grpLedger": "📒 매일 장부", "grpMarket": "🚦 상권 진단", "grpPromo": "📣 가게 홍보 · 계산", "grpDaily": "☀️ 매일 혜택", "linkPicks": "공동구매", "linkPicksD": "장비 추천과 공동구매를 한곳에서", "sgBadge": "일기 자동 연동", "sgAuto": "자동 연동", "sgNote": "수입일기·지출일기에 적은 오늘 합계가 아래 「오늘 매출 / 오늘 지출」에 자동으로 더해집니다.", "sgOffNote": "자동 연동을 껐습니다. 미니 ERP에 직접 적은 숫자만 보입니다.", "sgInc": "수입일기 오늘", "sgExp": "지출일기 오늘", "sgLoad": "오늘 일기 합계 불러오기", "sgLoaded": "오늘 일기 기록 {n}건의 합계를 불러왔습니다.", "sgEmpty": "오늘 일기에 적힌 기록이 아직 없습니다. 수입일기·지출일기에 한 줄 넣으면 여기로 자동으로 옵니다."}, "en": {"grpLedger": "📒 Daily ledger", "grpMarket": "🚦 Market checkup", "grpPromo": "📣 Shop promo & pricing", "grpDaily": "☀️ Daily benefits", "linkPicks": "Group buying", "linkPicksD": "Gear picks and group buys in one place", "sgBadge": "Diary auto-sync", "sgAuto": "Auto-sync", "sgNote": "Today's totals from the income and expense diaries are added to today's sales and spending below.", "sgOffNote": "Auto-sync is off. Only what you enter in the mini ERP is shown.", "sgInc": "Income diary today", "sgExp": "Expense diary today", "sgLoad": "Load today's diary totals", "sgLoaded": "Loaded {n} diary entries for today.", "sgEmpty": "No diary entries for today yet. Add one line in the income or expense diary and it arrives here automatically."}, "ja": {"grpLedger": "📒 毎日の帳簿", "grpMarket": "🚦 商圏診断", "grpPromo": "📣 店の宣伝・計算", "grpDaily": "☀️ 毎日の特典", "linkPicks": "共同購入", "linkPicksD": "道具選びと共同購入を一か所に", "sgBadge": "日記の自動連携", "sgAuto": "自動連携", "sgNote": "収入日記・支出日記に書いた今日の合計が、下の「今日の売上／今日の支出」に自動で加算されます。", "sgOffNote": "自動連携を切りました。ミニERPに直接入力した数字だけを表示します。", "sgInc": "収入日記 今日", "sgExp": "支出日記 今日", "sgLoad": "今日の日記合計を読み込む", "sgLoaded": "今日の日記{n}件の合計を読み込みました。", "sgEmpty": "今日の日記にはまだ記録がありません。収入日記・支出日記に一行入れると、ここに自動で届きます。"}, "zh": {"grpLedger": "📒 每日账簿", "grpMarket": "🚦 商圈诊断", "grpPromo": "📣 店铺宣传·计算", "grpDaily": "☀️ 每日福利", "linkPicks": "拼团购", "linkPicksD": "装备推荐与拼团购一站看", "sgBadge": "日记自动同步", "sgAuto": "自动同步", "sgNote": "收入日记、支出日记里记的今日合计会自动加到下面的「今日销售／今日支出」。", "sgOffNote": "已关闭自动同步。只显示你在迷你 ERP 里直接输入的数字。", "sgInc": "收入日记 今日", "sgExp": "支出日记 今日", "sgLoad": "读取今日日记合计", "sgLoaded": "已读取今日日记 {n} 条的合计。", "sgEmpty": "今日日记还没有记录。在收入日记或支出日记里写一行，就会自动出现在这里。"}, "zh-TW": {"grpLedger": "📒 每日帳簿", "grpMarket": "🚦 商圈診斷", "grpPromo": "📣 店鋪宣傳·計算", "grpDaily": "☀️ 每日福利", "linkPicks": "拼團購", "linkPicksD": "裝備推薦與拼團購一站看", "sgBadge": "日記自動同步", "sgAuto": "自動同步", "sgNote": "收入日記、支出日記裡記的今日合計會自動加到下方的「今日銷售／今日支出」。", "sgOffNote": "已關閉自動同步。只顯示你在迷你 ERP 直接輸入的數字。", "sgInc": "收入日記 今日", "sgExp": "支出日記 今日", "sgLoad": "讀取今日日記合計", "sgLoaded": "已讀取今日日記 {n} 筆的合計。", "sgEmpty": "今日日記還沒有記錄。在收入日記或支出日記寫一行，就會自動出現在這裡。"}, "es": {"grpLedger": "📒 Libro diario", "grpMarket": "🚦 Diagnóstico del entorno", "grpPromo": "📣 Promoción y cálculo", "grpDaily": "☀️ Ventajas diarias", "linkPicks": "Compra conjunta", "linkPicksD": "Equipo recomendado y compras conjuntas en un lugar", "sgBadge": "Sincronía con el diario", "sgAuto": "Sincronizar", "sgNote": "Los totales de hoy de los diarios de ingresos y gastos se suman a las ventas y los gastos de hoy.", "sgOffNote": "Sincronía desactivada. Solo se muestra lo que escribes en el mini ERP.", "sgInc": "Diario de ingresos hoy", "sgExp": "Diario de gastos hoy", "sgLoad": "Cargar los totales del diario de hoy", "sgLoaded": "Se cargaron {n} registros del diario de hoy.", "sgEmpty": "Aún no hay registros hoy. Escribe una línea en el diario de ingresos o gastos y llegará aquí sola."}, "fr": {"grpLedger": "📒 Journal du jour", "grpMarket": "🚦 Diagnostic du quartier", "grpPromo": "📣 Promo et calcul", "grpDaily": "☀️ Avantages du jour", "linkPicks": "Achat groupé", "linkPicksD": "Équipement et achats groupés au même endroit", "sgBadge": "Synchro avec le journal", "sgAuto": "Synchroniser", "sgNote": "Les totaux du jour des journaux de recettes et de dépenses s'ajoutent aux ventes et dépenses du jour.", "sgOffNote": "Synchronisation désactivée. Seul ce que vous saisissez dans le mini ERP s'affiche.", "sgInc": "Journal des recettes aujourd'hui", "sgExp": "Journal des dépenses aujourd'hui", "sgLoad": "Charger les totaux du journal du jour", "sgLoaded": "{n} écritures du journal du jour chargées.", "sgEmpty": "Aucune écriture aujourd'hui. Ajoutez une ligne dans le journal des recettes ou des dépenses."}, "de": {"grpLedger": "📒 Tägliches Buch", "grpMarket": "🚦 Standort-Check", "grpPromo": "📣 Werbung & Kalkulation", "grpDaily": "☀️ Tägliche Vorteile", "linkPicks": "Sammelkauf", "linkPicksD": "Zubehör und Sammelkauf an einem Ort", "sgBadge": "Tagebuch-Abgleich", "sgAuto": "Abgleichen", "sgNote": "Die heutigen Summen aus Einnahmen- und Ausgabentagebuch werden unten zu Umsatz und Ausgaben addiert.", "sgOffNote": "Abgleich aus. Es wird nur angezeigt, was du im Mini-ERP einträgst.", "sgInc": "Einnahmentagebuch heute", "sgExp": "Ausgabentagebuch heute", "sgLoad": "Heutige Tagebuchsummen laden", "sgLoaded": "{n} Einträge von heute geladen.", "sgEmpty": "Für heute gibt es noch keine Einträge. Eine Zeile im Tagebuch genügt, dann kommt sie hier an."}, "vi": {"grpLedger": "📒 Sổ hằng ngày", "grpMarket": "🚦 Kiểm tra khu vực", "grpPromo": "📣 Quảng bá & tính giá", "grpDaily": "☀️ Ưu đãi mỗi ngày", "linkPicks": "Mua chung", "linkPicksD": "Thiết bị gợi ý và mua chung một nơi", "sgBadge": "Tự đồng bộ nhật ký", "sgAuto": "Đồng bộ", "sgNote": "Tổng hôm nay trong nhật ký thu và chi được cộng vào doanh thu và chi phí hôm nay bên dưới.", "sgOffNote": "Đã tắt đồng bộ. Chỉ hiện số bạn nhập trực tiếp vào mini ERP.", "sgInc": "Nhật ký thu hôm nay", "sgExp": "Nhật ký chi hôm nay", "sgLoad": "Tải tổng nhật ký hôm nay", "sgLoaded": "Đã tải tổng {n} mục nhật ký hôm nay.", "sgEmpty": "Hôm nay chưa có mục nào. Ghi một dòng vào nhật ký thu hoặc chi là sẽ tự sang đây."}, "th": {"grpLedger": "📒 บัญชีประจำวัน", "grpMarket": "🚦 ตรวจย่านการค้า", "grpPromo": "📣 โปรโมทร้าน·คำนวณ", "grpDaily": "☀️ สิทธิประโยชน์ประจำวัน", "linkPicks": "ซื้อร่วม", "linkPicksD": "อุปกรณ์แนะนำและซื้อร่วมในที่เดียว", "sgBadge": "ซิงก์บันทึกอัตโนมัติ", "sgAuto": "ซิงก์อัตโนมัติ", "sgNote": "ยอดรวมวันนี้จากบันทึกรายรับและรายจ่ายถูกบวกเข้ายอดขายและรายจ่ายวันนี้ด้านล่าง", "sgOffNote": "ปิดการซิงก์แล้ว จะแสดงเฉพาะตัวเลขที่กรอกในมินิ ERP", "sgInc": "รายรับวันนี้", "sgExp": "รายจ่ายวันนี้", "sgLoad": "โหลดยอดรวมบันทึกวันนี้", "sgLoaded": "โหลดยอดรวมบันทึกวันนี้ {n} รายการแล้ว", "sgEmpty": "วันนี้ยังไม่มีรายการในบันทึก กรอกหนึ่งบรรทัดแล้วจะมาที่นี่เอง"}, "id": {"grpLedger": "📒 Buku harian", "grpMarket": "🚦 Cek area usaha", "grpPromo": "📣 Promosi & hitung harga", "grpDaily": "☀️ Manfaat harian", "linkPicks": "Beli bareng", "linkPicksD": "Perlengkapan pilihan dan beli bareng di satu tempat", "sgBadge": "Sinkron catatan otomatis", "sgAuto": "Sinkron otomatis", "sgNote": "Total hari ini dari buku pemasukan dan pengeluaran ditambahkan ke penjualan dan pengeluaran hari ini.", "sgOffNote": "Sinkron otomatis dimatikan. Hanya angka yang Anda masukkan di mini ERP yang tampil.", "sgInc": "Buku pemasukan hari ini", "sgExp": "Buku pengeluaran hari ini", "sgLoad": "Muat total catatan hari ini", "sgLoaded": "{n} catatan hari ini dimuat.", "sgEmpty": "Belum ada catatan hari ini. Tulis satu baris di buku pemasukan atau pengeluaran."}, "pt": {"grpLedger": "📒 Livro diário", "grpMarket": "🚦 Diagnóstico da região", "grpPromo": "📣 Divulgação e cálculo", "grpDaily": "☀️ Benefícios diários", "linkPicks": "Compra coletiva", "linkPicksD": "Equipamentos e compras coletivas num só lugar", "sgBadge": "Sincronia com o diário", "sgAuto": "Sincronizar", "sgNote": "Os totais de hoje dos diários de receitas e despesas entram nas vendas e despesas de hoje abaixo.", "sgOffNote": "Sincronia desligada. Só aparece o que você digita no mini ERP.", "sgInc": "Diário de receitas hoje", "sgExp": "Diário de despesas hoje", "sgLoad": "Carregar os totais do diário de hoje", "sgLoaded": "{n} registros do diário de hoje carregados.", "sgEmpty": "Ainda não há registros hoje. Escreva uma linha no diário de receitas ou despesas."}, "it": {"grpLedger": "📒 Libro giornaliero", "grpMarket": "🚦 Diagnosi della zona", "grpPromo": "📣 Promozione e calcolo", "grpDaily": "☀️ Vantaggi quotidiani", "linkPicks": "Acquisto collettivo", "linkPicksD": "Attrezzatura e acquisti collettivi in un posto", "sgBadge": "Sincronia col diario", "sgAuto": "Sincronizza", "sgNote": "I totali di oggi dei diari di entrate e spese si sommano alle vendite e alle spese di oggi.", "sgOffNote": "Sincronia disattivata. Viene mostrato solo ciò che inserisci nel mini ERP.", "sgInc": "Diario delle entrate oggi", "sgExp": "Diario delle spese oggi", "sgLoad": "Carica i totali del diario di oggi", "sgLoaded": "Caricati {n} movimenti di oggi.", "sgEmpty": "Oggi non ci sono ancora movimenti. Scrivi una riga nel diario delle entrate o delle spese."}, "ru": {"grpLedger": "📒 Ежедневный журнал", "grpMarket": "🚦 Анализ района", "grpPromo": "📣 Реклама и расчёт", "grpDaily": "☀️ Ежедневные выгоды", "linkPicks": "Совместная покупка", "linkPicksD": "Снаряжение и совместные покупки в одном месте", "sgBadge": "Связка с дневником", "sgAuto": "Связка", "sgNote": "Итоги сегодняшнего дня из дневников доходов и расходов добавляются к выручке и расходам ниже.", "sgOffNote": "Связка выключена. Показывается только то, что введено в мини-ERP.", "sgInc": "Дневник доходов сегодня", "sgExp": "Дневник расходов сегодня", "sgLoad": "Загрузить итоги дневника за сегодня", "sgLoaded": "Загружено записей за сегодня: {n}.", "sgEmpty": "На сегодня записей пока нет. Добавьте строку в дневник доходов или расходов."}, "ar": {"grpLedger": "📒 دفتر يومي", "grpMarket": "🚦 تشخيص الحي", "grpPromo": "📣 ترويج وحساب", "grpDaily": "☀️ مزايا يومية", "linkPicks": "شراء جماعي", "linkPicksD": "معدات وشراء جماعي في مكان واحد", "sgBadge": "مزامنة المفكرة", "sgAuto": "مزامنة تلقائية", "sgNote": "تُضاف إجماليات اليوم من مفكرة الإيرادات والمصروفات إلى مبيعات اليوم ومصروفاته أدناه.", "sgOffNote": "أُوقفت المزامنة. تُعرض فقط الأرقام التي تُدخلها في الـ ERP المصغّر.", "sgInc": "مفكرة الإيرادات اليوم", "sgExp": "مفكرة المصروفات اليوم", "sgLoad": "تحميل إجماليات مفكرة اليوم", "sgLoaded": "تم تحميل إجمالي {n} سجلات من مفكرة اليوم.", "sgEmpty": "لا توجد سجلات اليوم. اكتب سطرًا في مفكرة الإيرادات أو المصروفات."}, "hi": {"grpLedger": "📒 रोज़ का बहीखाता", "grpMarket": "🚦 बाज़ार जाँच", "grpPromo": "📣 दुकान प्रचार व गणना", "grpDaily": "☀️ रोज़ के लाभ", "linkPicks": "सामूहिक खरीद", "linkPicksD": "उपकरण और सामूहिक खरीद एक जगह", "sgBadge": "डायरी ऑटो-सिंक", "sgAuto": "ऑटो-सिंक", "sgNote": "आय और खर्च डायरी में लिखा आज का कुल नीचे आज की बिक्री और खर्च में जुड़ जाता है।", "sgOffNote": "ऑटो-सिंक बंद है। सिर्फ़ मिनी ERP में लिखे आँकड़े दिखते हैं।", "sgInc": "आय डायरी आज", "sgExp": "खर्च डायरी आज", "sgLoad": "आज की डायरी का कुल लाएँ", "sgLoaded": "आज की डायरी की {n} प्रविष्टियों का कुल लाया गया।", "sgEmpty": "आज की डायरी में अभी कोई प्रविष्टि नहीं है। आय या खर्च डायरी में एक पंक्ति लिखें।"}, "mn": {"grpLedger": "📒 Өдөр тутмын дэвтэр", "grpMarket": "🚦 Зах зээлийн шинжилгээ", "grpPromo": "📣 Дэлгүүрийн сурталчилгаа, тооцоо", "grpDaily": "☀️ Өдөр тутмын хөнгөлөлт", "linkPicks": "Хамтын худалдан авалт", "linkPicksD": "Хэрэгсэл, хамтын худалдан авалт нэг дор", "sgBadge": "Өдрийн тэмдэглэл холболт", "sgAuto": "Автомат холболт", "sgNote": "Орлого, зарлагын тэмдэглэлд бичсэн өнөөдрийн нийлбэр доорх борлуулалт, зарлагад нэмэгдэнэ.", "sgOffNote": "Автомат холболтыг унтраалаа. Зөвхөн мини ERP-д бичсэн тоо харагдана.", "sgInc": "Орлогын тэмдэглэл өнөөдөр", "sgExp": "Зарлагын тэмдэглэл өнөөдөр", "sgLoad": "Өнөөдрийн тэмдэглэлийн нийлбэрийг авах", "sgLoaded": "Өнөөдрийн {n} бичлэгийн нийлбэрийг авлаа.", "sgEmpty": "Өнөөдрийн тэмдэглэлд бичлэг алга. Орлого эсвэл зарлагын тэмдэглэлд нэг мөр бичвэл энд ирнэ."}};
+  for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
+})();
+
+
+(function(){
+  var ADD={};
+  ADD['ko']={profileNav:'대표 소개'};
+  ADD['en']={profileNav:'Founder'};
+  ADD['ja']={profileNav:'代表紹介'};
+  ADD['zh']={profileNav:'代表介绍'};
+  ADD['zh-TW']={profileNav:'代表介紹'};
+  ADD['es']={profileNav:'Fundador'};
+  ADD['fr']={profileNav:'Le fondateur'};
+  ADD['de']={profileNav:'Gründer'};
+  ADD['vi']={profileNav:'Người sáng lập'};
+  ADD['th']={profileNav:'ผู้ก่อตั้ง'};
+  ADD['id']={profileNav:'Pendiri'};
+  ADD['pt']={profileNav:'Fundador'};
+  ADD['it']={profileNav:'Fondatore'};
+  ADD['ru']={profileNav:'Основатель'};
+  ADD['ar']={profileNav:'المؤسس'};
+  ADD['hi']={profileNav:'संस्थापक परिचय'};
+  ADD['mn']={profileNav:'Үүсгэн байгуулагч'};
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
