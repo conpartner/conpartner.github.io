@@ -2262,7 +2262,130 @@ body{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   border-bottom:1px solid var(--line);padding:9px 0 10px;margin:0 0 4px;
   font-size:.78rem;
-}#exp-app .exp-sitebar .exp-sb-brand{font-weight:800;color:var(--ink)}#exp-app .exp-sitebar .exp-sb-nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}#exp-app .exp-sitebar a{border-bottom:0;color:var(--body);font-weight:700}#exp-app .exp-sitebar a:active{color:var(--accent)}@media (prefers-reduced-motion: reduce){#exp-app *{transition:none !important;animation:none !important}}
+}#exp-app .exp-sitebar .exp-sb-brand{font-weight:800;color:var(--ink)}#exp-app .exp-sitebar .exp-sb-nav{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}#exp-app .exp-sitebar a{border-bottom:0;color:var(--body);font-weight:700}#exp-app .exp-sitebar a:active{color:var(--accent)}@media (prefers-reduced-motion: reduce){#exp-app *{transition:none !important;animation:none !important}}/* ══ 도구함 · 데이터 백업 & 복구 (2026-12-14) ═════════════
+   홈 안내 문구 아래 접이식 패널. 처음에는 닫힌 상태.
+   색은 테마 변수만 쓰므로 테마를 바꿔도 그대로 어울린다. */
+.bk{
+  margin:16px 0 0;
+  border:1.5px solid var(--line);
+  border-radius:20px;
+  background:var(--card);
+  box-shadow:0 8px 20px -18px rgba(15,23,42,.55);
+  overflow:hidden;
+}
+.bk *{box-sizing:border-box}
+.bk-head{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:11px 13px;margin:0;border:0;background:none;
+  font:inherit;color:var(--ink);text-align:start;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.bk-head:active{background:var(--soft)}
+.bk-head:focus-visible{outline:2px solid var(--accent-line);outline-offset:-2px}
+.bk-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;
+  display:grid;place-items:center;font-size:1rem;line-height:1;
+  background:var(--accent-soft);
+  border:1px solid var(--line);
+}
+.bk-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bk-t{font-size:.82rem;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.bk-s{
+  font-size:.685rem;font-weight:600;color:var(--muted);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bk-chev{
+  flex:0 0 auto;width:20px;height:20px;color:var(--muted);
+  transition:transform .18s ease;
+}
+.bk-chev svg{width:100%;height:100%;display:block}
+.bk[data-open="1"] .bk-chev{transform:rotate(180deg)}
+
+.bk-panel{
+  padding:0 13px 13px;
+  border-top:1px solid var(--line);
+  margin:0;
+}
+.bk-panel[hidden]{display:none !important}
+.bk-lead{
+  margin:11px 0 0;font-size:.735rem;line-height:1.62;color:var(--muted);
+}
+.bk-sec{margin:13px 0 0}
+.bk-sec-h{
+  margin:0 0 7px;font-size:.675rem;font-weight:800;letter-spacing:.04em;
+  color:var(--muted);text-transform:uppercase;
+}
+.bk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.bk-item{
+  display:flex;align-items:center;gap:8px;
+  border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);padding:8px 9px;
+}
+.bk-item:first-child{border-color:var(--accent-line);background:var(--accent-soft)}
+.bk-when{flex:1 1 auto;min-width:0}
+.bk-time{
+  display:block;font-family:var(--mono);font-size:.72rem;font-weight:700;
+  color:var(--ink);letter-spacing:-.02em;line-height:1.3;
+}
+.bk-cnt{
+  display:block;margin-top:2px;font-size:.665rem;color:var(--muted);line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bk-empty{
+  margin:0;padding:11px 12px;border:1px dashed var(--line2);border-radius:14px;
+  font-size:.715rem;line-height:1.6;color:var(--muted);
+}
+.bk-empty[hidden]{display:none !important}
+
+.bk-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:34px;padding:7px 11px;border-radius:11px;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  font:inherit;font-size:.725rem;font-weight:800;letter-spacing:-.01em;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.bk-btn:active{background:var(--soft)}
+.bk-btn:focus-visible{outline:2px solid var(--accent-line);outline-offset:1px}
+.bk-btn.bk-go{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.bk-btn[disabled]{opacity:.45;cursor:default}
+.bk-ic{font-size:.85rem;line-height:1}
+
+.bk-confirm{
+  margin:11px 0 0;padding:11px 12px;border-radius:14px;
+  border:1.5px solid var(--accent-line);background:var(--accent-soft);
+}
+.bk-confirm[hidden]{display:none !important}
+.bk-q{margin:0;font-size:.735rem;line-height:1.62;color:var(--body);word-break:keep-all}
+.bk-btns{display:flex;gap:7px;justify-content:flex-end;margin:10px 0 0;flex-wrap:wrap}
+.bk-btns .bk-btn{flex:1 1 auto;min-width:0}
+
+.bk-files{display:flex;gap:7px;margin:13px 0 0;flex-wrap:wrap}
+.bk-files .bk-btn{flex:1 1 0;min-width:0}
+.bk-file{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.bk-label{cursor:pointer}
+.bk-msg{
+  margin:10px 0 0;padding:9px 11px;border-radius:12px;
+  font-size:.715rem;font-weight:700;line-height:1.55;
+  border:1px solid var(--line);background:var(--soft);color:var(--body);
+  word-break:keep-all;
+}
+.bk-msg[hidden]{display:none !important}
+.bk-msg[data-kind="ok"]{border-color:rgba(22,163,74,.35);background:var(--ok-soft);color:#15803D}
+.bk-msg[data-kind="err"]{border-color:rgba(220,38,38,.32);background:var(--warn-soft);color:#B91C1C}
+.bk-note{
+  display:flex;gap:7px;align-items:flex-start;margin:11px 0 0;
+  font-size:.665rem;line-height:1.6;color:var(--muted);
+}
+.bk-note .bk-ic{font-size:.75rem}
+
+@media (min-width:520px){
+  .bk-files .bk-btn{flex:0 0 auto}
+}
+[dir="rtl"] .bk-note,[dir="rtl"] .bk-lead{text-align:right}
+
 /* ══ 통합 5종 도구 공통 (2026-12-14) ═══════════════════ */
 .tkapp .tkbody{padding:0 0 10px}
 .tkapp .tkapp-root{display:block;font-size:1rem;min-height:72vh}
@@ -2493,6 +2616,52 @@ body{
     </div>
 
     <p class="home-note"><span class="ic" aria-hidden="true">🔒</span><span><b data-i18n="noteB">입력한 값은 이 기기 브라우저에만 남습니다.</b> <span data-i18n="noteT">서버로 보내지 않습니다. 가게 이름, 매출·지출, 원가를 그대로 넣어도 괜찮습니다.</span></span></p>
+
+    <section class="bk" id="bk" aria-labelledby="bkTitle">
+      <button class="bk-head" id="bkHead" type="button" aria-expanded="false" aria-controls="bkPanel">
+        <span class="bk-badge" aria-hidden="true">💾</span>
+        <span class="bk-ht">
+          <span class="bk-t" id="bkTitle" data-i18n="bkTitle">데이터 백업 · 복구</span>
+          <span class="bk-s" id="bkSub"></span>
+        </span>
+        <span class="bk-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9.5 12 15.5 18 9.5"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="bk-panel" id="bkPanel" hidden>
+        <p class="bk-lead" data-i18n="bkLead">값이 바뀔 때마다 최근 5시점을 자동으로 저장합니다. 잘못 지운 값이 있으면 그 시점으로 되돌리세요.</p>
+
+        <div class="bk-sec">
+          <p class="bk-sec-h" data-i18n="bkSnapHead">자동 백업 시점</p>
+          <ul class="bk-list" id="bkList"></ul>
+          <p class="bk-empty" id="bkEmpty" data-i18n="bkEmpty" hidden>도구에 값을 넣으면 여기에 자동 백업이 쌓입니다.</p>
+        </div>
+
+        <div class="bk-confirm" id="bkConfirm" hidden>
+          <p class="bk-q" id="bkQ"></p>
+          <div class="bk-btns">
+            <button class="bk-btn" id="bkCancel" type="button" data-i18n="bkCancel">취소</button>
+            <button class="bk-btn bk-go" id="bkGo" type="button" data-i18n="bkRestoreGo">되돌리기</button>
+          </div>
+        </div>
+
+        <div class="bk-files">
+          <button class="bk-btn bk-line" id="bkExport" type="button">
+            <span class="bk-ic" aria-hidden="true">⬇︎</span><span data-i18n="bkExport">파일로 내려받기</span>
+          </button>
+          <label class="bk-btn bk-line" for="bkFile" id="bkImportLbl">
+            <span class="bk-ic" aria-hidden="true">⬆︎</span><span data-i18n="bkImport">파일 불러오기</span>
+          </label>
+          <input class="bk-file" id="bkFile" type="file" accept=".json,application/json">
+        </div>
+
+        <p class="bk-msg" id="bkMsg" role="status" hidden></p>
+        <p class="bk-note"><span class="bk-ic" aria-hidden="true">🔒</span><span data-i18n="bkNote">백업은 이 기기 브라우저에만 남습니다. 기기를 바꿀 때는 JSON 파일로 내려받아 불러오세요.</span></p>
+      </div>
+    </section>
 
     <footer class="home-foot">
       <p class="slogan">Think and imagine.</p>
@@ -9329,6 +9498,11 @@ ko:{
   ADD['ar']={morning:'ملخص الصباح',traffic:'إشارة الفتح والإغلاق',radar:'رادار الحي',income:'مفكرة الإيرادات',expense:'مفكرة المصروفات'};
   ADD['hi']={morning:'सुबह की ब्रीफ',traffic:'खुलने-बंद होने का संकेत',radar:'मार्केट रडार',income:'आय डायरी',expense:'खर्च डायरी'};
   ADD['mn']={morning:'Өглөөний мэдээ',traffic:'Нээлт, хаалтын гэрлэн дохио',radar:'Зах зээлийн радар',income:'Орлогын өдрийн тэмдэглэл',expense:'Зарлагын өдрийн тэмдэглэл'};
+  for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
+})();
+
+(function(){
+  var ADD={"ko": {"bkTitle": "데이터 백업 · 복구", "bkLead": "값이 바뀔 때마다 최근 5시점을 자동으로 저장합니다. 잘못 지운 값이 있으면 그 시점으로 되돌리세요.", "bkSnapHead": "자동 백업 시점", "bkEmpty": "도구에 값을 넣으면 여기에 자동 백업이 쌓입니다.", "bkNone": "아직 자동 백업이 없습니다", "bkSub": "최근 {n}개 시점 · 마지막 {t}", "bkLExp": "지출", "bkLInc": "수입", "bkLErp": "ERP", "bkLOther": "기타", "bkRestore": "복구", "bkRestoreQ": "{t} 시점으로 되돌릴까요? 지금 값은 이 시점 값으로 바뀌고, 되돌리기 전 상태도 백업에 남습니다.", "bkRestoreGo": "되돌리기", "bkCancel": "취소", "bkDone": "복구했습니다. 화면을 새로 고칩니다.", "bkExport": "파일로 내려받기", "bkImport": "파일 불러오기", "bkImportQ": "파일의 {n}개 항목을 불러올까요? 지금 값은 파일 내용으로 바뀝니다.", "bkImportGo": "불러오기", "bkImportBad": "도구함 백업 파일이 아닙니다.", "bkImportDone": "불러왔습니다. 화면을 새로 고칩니다.", "bkNote": "백업은 이 기기 브라우저에만 남습니다. 기기를 바꿀 때는 JSON 파일로 내려받아 불러오세요.", "bkFail": "백업을 저장하지 못했습니다."}, "en": {"bkTitle": "Data backup & restore", "bkLead": "The latest 5 points are saved automatically whenever a value changes. If you delete something by mistake, go back to that point.", "bkSnapHead": "Automatic backup points", "bkEmpty": "Values you enter in the tools will be backed up here.", "bkNone": "No automatic backup yet", "bkSub": "Latest {n} points · last {t}", "bkLExp": "Expenses", "bkLInc": "Income", "bkLErp": "ERP", "bkLOther": "Other", "bkRestore": "Restore", "bkRestoreQ": "Go back to {t}? Current values will be replaced by that point, and the state before the restore stays in the backup list.", "bkRestoreGo": "Go back", "bkCancel": "Cancel", "bkDone": "Restored. Reloading the screen.", "bkExport": "Download a file", "bkImport": "Load a file", "bkImportQ": "Load {n} entries from the file? Current values will be replaced by the file.", "bkImportGo": "Load", "bkImportBad": "This is not a toolkit backup file.", "bkImportDone": "Loaded. Reloading the screen.", "bkNote": "Backups stay in this device's browser only. To move to another device, download the JSON file and load it there.", "bkFail": "Could not save the backup."}, "ja": {"bkTitle": "データのバックアップ・復元", "bkLead": "値が変わるたびに直近5時点を自動で保存します。誤って消した値はその時点に戻せます。", "bkSnapHead": "自動バックアップの時点", "bkEmpty": "道具に値を入れると、ここに自動バックアップがたまります。", "bkNone": "自動バックアップはまだありません", "bkSub": "直近{n}時点 · 最後 {t}", "bkLExp": "支出", "bkLInc": "収入", "bkLErp": "ERP", "bkLOther": "その他", "bkRestore": "復元", "bkRestoreQ": "{t} の時点に戻しますか？今の値はこの時点の値になり、戻す前の状態もバックアップに残ります。", "bkRestoreGo": "戻す", "bkCancel": "キャンセル", "bkDone": "復元しました。画面を更新します。", "bkExport": "ファイルに保存", "bkImport": "ファイルを読み込む", "bkImportQ": "ファイルの{n}件を読み込みますか？今の値はファイルの内容になります。", "bkImportGo": "読み込む", "bkImportBad": "道具箱のバックアップファイルではありません。", "bkImportDone": "読み込みました。画面を更新します。", "bkNote": "バックアップはこの端末のブラウザにだけ残ります。端末を変えるときはJSONファイルに保存して読み込んでください。", "bkFail": "バックアップを保存できませんでした。"}, "zh": {"bkTitle": "数据备份·恢复", "bkLead": "每次数值变化都会自动保存最近5个时点。误删的数值可以回到那个时点。", "bkSnapHead": "自动备份时点", "bkEmpty": "在工具里填入数值后，自动备份会累积在这里。", "bkNone": "还没有自动备份", "bkSub": "最近{n}个时点 · 最后 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "恢复", "bkRestoreQ": "要回到 {t} 的时点吗？当前数值将变为该时点的数值，恢复前的状态也会留在备份中。", "bkRestoreGo": "回到该时点", "bkCancel": "取消", "bkDone": "已恢复。正在刷新页面。", "bkExport": "下载为文件", "bkImport": "导入文件", "bkImportQ": "要导入文件中的{n}项吗？当前数值将变为文件内容。", "bkImportGo": "导入", "bkImportBad": "这不是工具箱的备份文件。", "bkImportDone": "已导入。正在刷新页面。", "bkNote": "备份只留在本设备的浏览器中。更换设备时请下载JSON文件再导入。", "bkFail": "未能保存备份。"}, "zh-TW": {"bkTitle": "資料備份·還原", "bkLead": "每次數值變更都會自動保存最近5個時點。誤刪的數值可以回到那個時點。", "bkSnapHead": "自動備份時點", "bkEmpty": "在工具裡填入數值後，自動備份會累積在這裡。", "bkNone": "還沒有自動備份", "bkSub": "最近{n}個時點 · 最後 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "還原", "bkRestoreQ": "要回到 {t} 的時點嗎？目前數值將變成該時點的數值，還原前的狀態也會留在備份中。", "bkRestoreGo": "還原", "bkCancel": "取消", "bkDone": "已還原。正在重新整理頁面。", "bkExport": "下載為檔案", "bkImport": "匯入檔案", "bkImportQ": "要匯入檔案中的{n}項嗎？目前數值將變成檔案內容。", "bkImportGo": "匯入", "bkImportBad": "這不是工具箱的備份檔案。", "bkImportDone": "已匯入。正在重新整理頁面。", "bkNote": "備份只留在本裝置的瀏覽器中。更換裝置時請下載JSON檔案再匯入。", "bkFail": "未能儲存備份。"}, "es": {"bkTitle": "Copia de seguridad y restauración", "bkLead": "Cada vez que cambia un valor se guardan automáticamente los últimos 5 puntos. Si borras algo por error, vuelve a ese punto.", "bkSnapHead": "Puntos de copia automática", "bkEmpty": "Cuando pongas valores en las herramientas, las copias se acumularán aquí.", "bkNone": "Todavía no hay copias automáticas", "bkSub": "Últimos {n} puntos · último {t}", "bkLExp": "Gastos", "bkLInc": "Ingresos", "bkLErp": "ERP", "bkLOther": "Otros", "bkRestore": "Restaurar", "bkRestoreQ": "¿Volver al punto {t}? Los valores actuales se cambiarán por los de ese punto y el estado anterior a la restauración quedará en las copias.", "bkRestoreGo": "Volver", "bkCancel": "Cancelar", "bkDone": "Restaurado. Actualizando la pantalla.", "bkExport": "Descargar un archivo", "bkImport": "Cargar un archivo", "bkImportQ": "¿Cargar {n} elementos del archivo? Los valores actuales se cambiarán por el contenido del archivo.", "bkImportGo": "Cargar", "bkImportBad": "No es un archivo de copia de la caja de herramientas.", "bkImportDone": "Cargado. Actualizando la pantalla.", "bkNote": "Las copias solo se quedan en el navegador de este dispositivo. Para cambiar de dispositivo, descarga el archivo JSON y cárgalo allí.", "bkFail": "No se pudo guardar la copia."}, "fr": {"bkTitle": "Sauvegarde et restauration", "bkLead": "À chaque changement de valeur, les 5 derniers points sont enregistrés automatiquement. Si vous effacez quelque chose par erreur, revenez à ce point.", "bkSnapHead": "Points de sauvegarde automatique", "bkEmpty": "Les valeurs saisies dans les outils s'accumuleront ici en sauvegarde automatique.", "bkNone": "Aucune sauvegarde automatique", "bkSub": "Derniers {n} points · dernier {t}", "bkLExp": "Dépenses", "bkLInc": "Recettes", "bkLErp": "ERP", "bkLOther": "Autres", "bkRestore": "Restaurer", "bkRestoreQ": "Revenir au point {t} ? Les valeurs actuelles seront remplacées par celles de ce point, et l'état d'avant la restauration reste dans les sauvegardes.", "bkRestoreGo": "Revenir", "bkCancel": "Annuler", "bkDone": "Restauré. Actualisation de l'écran.", "bkExport": "Télécharger un fichier", "bkImport": "Charger un fichier", "bkImportQ": "Charger les {n} éléments du fichier ? Les valeurs actuelles seront remplacées par le contenu du fichier.", "bkImportGo": "Charger", "bkImportBad": "Ce n'est pas un fichier de sauvegarde de la boîte à outils.", "bkImportDone": "Chargé. Actualisation de l'écran.", "bkNote": "Les sauvegardes restent dans le navigateur de cet appareil. Pour changer d'appareil, téléchargez le fichier JSON puis chargez-le.", "bkFail": "Impossible d'enregistrer la sauvegarde."}, "de": {"bkTitle": "Datensicherung & Wiederherstellung", "bkLead": "Bei jeder Wertänderung werden die letzten 5 Zeitpunkte automatisch gespeichert. Wenn Sie etwas versehentlich löschen, gehen Sie zu diesem Zeitpunkt zurück.", "bkSnapHead": "Zeitpunkte der automatischen Sicherung", "bkEmpty": "Sobald Sie Werte in die Werkzeuge eingeben, sammeln sich hier Sicherungen.", "bkNone": "Noch keine automatische Sicherung", "bkSub": "Letzte {n} Zeitpunkte · zuletzt {t}", "bkLExp": "Ausgaben", "bkLInc": "Einnahmen", "bkLErp": "ERP", "bkLOther": "Sonstiges", "bkRestore": "Wiederherstellen", "bkRestoreQ": "Zum Zeitpunkt {t} zurückkehren? Die aktuellen Werte werden durch diesen Zeitpunkt ersetzt; der Stand davor bleibt in den Sicherungen.", "bkRestoreGo": "Zurückkehren", "bkCancel": "Abbrechen", "bkDone": "Wiederhergestellt. Der Bildschirm wird neu geladen.", "bkExport": "Als Datei herunterladen", "bkImport": "Datei laden", "bkImportQ": "{n} Einträge aus der Datei laden? Die aktuellen Werte werden durch den Dateiinhalt ersetzt.", "bkImportGo": "Laden", "bkImportBad": "Das ist keine Sicherungsdatei der Werkzeugkiste.", "bkImportDone": "Geladen. Der Bildschirm wird neu geladen.", "bkNote": "Sicherungen bleiben nur im Browser dieses Geräts. Für ein anderes Gerät die JSON-Datei herunterladen und dort laden.", "bkFail": "Die Sicherung konnte nicht gespeichert werden."}, "vi": {"bkTitle": "Sao lưu & phục hồi dữ liệu", "bkLead": "Mỗi lần giá trị thay đổi, 5 mốc gần nhất được tự động lưu. Nếu lỡ xóa, hãy quay lại mốc đó.", "bkSnapHead": "Các mốc sao lưu tự động", "bkEmpty": "Khi nhập giá trị vào công cụ, bản sao lưu tự động sẽ tích ở đây.", "bkNone": "Chưa có bản sao lưu tự động", "bkSub": "{n} mốc gần nhất · lần cuối {t}", "bkLExp": "Chi", "bkLInc": "Thu", "bkLErp": "ERP", "bkLOther": "Khác", "bkRestore": "Phục hồi", "bkRestoreQ": "Quay lại mốc {t}? Giá trị hiện tại sẽ đổi thành giá trị của mốc này, trạng thái trước khi phục hồi cũng được giữ trong bản sao lưu.", "bkRestoreGo": "Quay lại", "bkCancel": "Hủy", "bkDone": "Đã phục hồi. Đang tải lại màn hình.", "bkExport": "Tải về thành tệp", "bkImport": "Nạp tệp", "bkImportQ": "Nạp {n} mục từ tệp? Giá trị hiện tại sẽ đổi thành nội dung tệp.", "bkImportGo": "Nạp", "bkImportBad": "Đây không phải tệp sao lưu của hộp công cụ.", "bkImportDone": "Đã nạp. Đang tải lại màn hình.", "bkNote": "Bản sao lưu chỉ lưu trong trình duyệt của thiết bị này. Khi đổi thiết bị, hãy tải tệp JSON về rồi nạp lên.", "bkFail": "Không lưu được bản sao lưu."}, "th": {"bkTitle": "สำรองและกู้คืนข้อมูล", "bkLead": "ทุกครั้งที่ค่าเปลี่ยน ระบบจะบันทึก 5 จุดล่าสุดให้อัตโนมัติ ถ้าลบพลาดให้ย้อนกลับไปจุดนั้น", "bkSnapHead": "จุดสำรองอัตโนมัติ", "bkEmpty": "เมื่อใส่ค่าในเครื่องมือ จุดสำรองจะสะสมที่นี่", "bkNone": "ยังไม่มีจุดสำรองอัตโนมัติ", "bkSub": "{n} จุดล่าสุด · ครั้งล่าสุด {t}", "bkLExp": "รายจ่าย", "bkLInc": "รายรับ", "bkLErp": "ERP", "bkLOther": "อื่น ๆ", "bkRestore": "กู้คืน", "bkRestoreQ": "ย้อนกลับไปจุด {t} ไหม ค่าปัจจุบันจะเปลี่ยนเป็นค่าของจุดนั้น และสถานะก่อนกู้คืนจะถูกเก็บไว้ในจุดสำรองด้วย", "bkRestoreGo": "ย้อนกลับ", "bkCancel": "ยกเลิก", "bkDone": "กู้คืนแล้ว กำลังโหลดหน้าจอใหม่", "bkExport": "ดาวน์โหลดเป็นไฟล์", "bkImport": "โหลดไฟล์", "bkImportQ": "โหลด {n} รายการจากไฟล์ไหม ค่าปัจจุบันจะเปลี่ยนเป็นเนื้อหาในไฟล์", "bkImportGo": "โหลด", "bkImportBad": "ไฟล์นี้ไม่ใช่ไฟล์สำรองของกล่องเครื่องมือ", "bkImportDone": "โหลดแล้ว กำลังโหลดหน้าจอใหม่", "bkNote": "จุดสำรองเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น เมื่อเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์ JSON แล้วโหลดที่นั่น", "bkFail": "บันทึกจุดสำรองไม่สำเร็จ"}, "id": {"bkTitle": "Cadangan & pemulihan data", "bkLead": "Setiap kali nilai berubah, 5 titik terakhir disimpan otomatis. Jika salah hapus, kembalilah ke titik itu.", "bkSnapHead": "Titik cadangan otomatis", "bkEmpty": "Begitu Anda mengisi nilai di alat, cadangan otomatis terkumpul di sini.", "bkNone": "Belum ada cadangan otomatis", "bkSub": "{n} titik terakhir · terakhir {t}", "bkLExp": "Pengeluaran", "bkLInc": "Pemasukan", "bkLErp": "ERP", "bkLOther": "Lainnya", "bkRestore": "Pulihkan", "bkRestoreQ": "Kembali ke titik {t}? Nilai sekarang akan diganti dengan nilai titik itu, dan keadaan sebelum pemulihan tetap tersimpan di cadangan.", "bkRestoreGo": "Kembali", "bkCancel": "Batal", "bkDone": "Dipulihkan. Memuat ulang layar.", "bkExport": "Unduh sebagai file", "bkImport": "Muat file", "bkImportQ": "Muat {n} item dari file? Nilai sekarang akan diganti dengan isi file.", "bkImportGo": "Muat", "bkImportBad": "Ini bukan file cadangan kotak alat.", "bkImportDone": "Dimuat. Memuat ulang layar.", "bkNote": "Cadangan hanya tersimpan di browser perangkat ini. Untuk pindah perangkat, unduh file JSON lalu muat di sana.", "bkFail": "Cadangan gagal disimpan."}, "pt": {"bkTitle": "Backup e restauração", "bkLead": "Sempre que um valor muda, os 5 pontos mais recentes são salvos automaticamente. Se apagar algo por engano, volte a esse ponto.", "bkSnapHead": "Pontos de backup automático", "bkEmpty": "Quando você puser valores nas ferramentas, os backups se acumulam aqui.", "bkNone": "Ainda não há backup automático", "bkSub": "Últimos {n} pontos · último {t}", "bkLExp": "Gastos", "bkLInc": "Receitas", "bkLErp": "ERP", "bkLOther": "Outros", "bkRestore": "Restaurar", "bkRestoreQ": "Voltar ao ponto {t}? Os valores atuais serão trocados pelos desse ponto, e o estado antes da restauração fica nos backups.", "bkRestoreGo": "Voltar", "bkCancel": "Cancelar", "bkDone": "Restaurado. Recarregando a tela.", "bkExport": "Baixar como arquivo", "bkImport": "Carregar arquivo", "bkImportQ": "Carregar {n} itens do arquivo? Os valores atuais serão trocados pelo conteúdo do arquivo.", "bkImportGo": "Carregar", "bkImportBad": "Este não é um arquivo de backup da caixa de ferramentas.", "bkImportDone": "Carregado. Recarregando a tela.", "bkNote": "Os backups ficam só no navegador deste aparelho. Para mudar de aparelho, baixe o arquivo JSON e carregue-o lá.", "bkFail": "Não foi possível salvar o backup."}, "it": {"bkTitle": "Backup e ripristino", "bkLead": "Ogni volta che un valore cambia, gli ultimi 5 punti vengono salvati automaticamente. Se cancelli qualcosa per errore, torna a quel punto.", "bkSnapHead": "Punti di backup automatico", "bkEmpty": "Quando inserisci valori negli strumenti, i backup automatici si accumulano qui.", "bkNone": "Nessun backup automatico", "bkSub": "Ultimi {n} punti · ultimo {t}", "bkLExp": "Spese", "bkLInc": "Entrate", "bkLErp": "ERP", "bkLOther": "Altro", "bkRestore": "Ripristina", "bkRestoreQ": "Tornare al punto {t}? I valori attuali saranno sostituiti da quelli di quel punto e lo stato precedente al ripristino resta nei backup.", "bkRestoreGo": "Torna", "bkCancel": "Annulla", "bkDone": "Ripristinato. Aggiornamento dello schermo.", "bkExport": "Scarica come file", "bkImport": "Carica un file", "bkImportQ": "Caricare {n} voci dal file? I valori attuali saranno sostituiti dal contenuto del file.", "bkImportGo": "Carica", "bkImportBad": "Non è un file di backup della cassetta degli attrezzi.", "bkImportDone": "Caricato. Aggiornamento dello schermo.", "bkNote": "I backup restano solo nel browser di questo dispositivo. Per cambiare dispositivo, scarica il file JSON e caricalo lì.", "bkFail": "Impossibile salvare il backup."}, "ru": {"bkTitle": "Резервная копия и восстановление", "bkLead": "При каждом изменении значения автоматически сохраняются 5 последних точек. Если что-то удалено по ошибке, вернитесь к этой точке.", "bkSnapHead": "Точки автосохранения", "bkEmpty": "Как только вы введёте значения в инструменты, здесь начнут накапливаться копии.", "bkNone": "Автосохранений пока нет", "bkSub": "Последние {n} точек · последняя {t}", "bkLExp": "Расходы", "bkLInc": "Доходы", "bkLErp": "ERP", "bkLOther": "Прочее", "bkRestore": "Восстановить", "bkRestoreQ": "Вернуться к точке {t}? Текущие значения заменятся значениями этой точки, а состояние до восстановления останется в копиях.", "bkRestoreGo": "Вернуть", "bkCancel": "Отмена", "bkDone": "Восстановлено. Экран обновляется.", "bkExport": "Скачать файлом", "bkImport": "Загрузить файл", "bkImportQ": "Загрузить {n} записей из файла? Текущие значения заменятся содержимым файла.", "bkImportGo": "Загрузить", "bkImportBad": "Это не файл резервной копии набора инструментов.", "bkImportDone": "Загружено. Экран обновляется.", "bkNote": "Копии остаются только в браузере этого устройства. Чтобы перенести на другое устройство, скачайте файл JSON и загрузите его там.", "bkFail": "Не удалось сохранить копию."}, "ar": {"bkTitle": "نسخ احتياطي واستعادة", "bkLead": "في كل مرة تتغير قيمة تُحفظ آخر 5 لحظات تلقائيًا. إذا حذفت شيئًا بالخطأ فارجع إلى تلك اللحظة.", "bkSnapHead": "لحظات النسخ التلقائي", "bkEmpty": "عند إدخال قيم في الأدوات ستتجمع النسخ التلقائية هنا.", "bkNone": "لا يوجد نسخ تلقائي بعد", "bkSub": "آخر {n} لحظات · الأخيرة {t}", "bkLExp": "مصروفات", "bkLInc": "إيرادات", "bkLErp": "ERP", "bkLOther": "أخرى", "bkRestore": "استعادة", "bkRestoreQ": "العودة إلى لحظة {t}؟ ستُستبدل القيم الحالية بقيم تلك اللحظة، وستبقى الحالة قبل الاستعادة في النسخ.", "bkRestoreGo": "عودة", "bkCancel": "إلغاء", "bkDone": "تمت الاستعادة. يتم تحديث الشاشة.", "bkExport": "تنزيل كملف", "bkImport": "تحميل ملف", "bkImportQ": "تحميل {n} عنصرًا من الملف؟ ستُستبدل القيم الحالية بمحتوى الملف.", "bkImportGo": "تحميل", "bkImportBad": "هذا ليس ملف نسخ احتياطي لصندوق الأدوات.", "bkImportDone": "تم التحميل. يتم تحديث الشاشة.", "bkNote": "تبقى النسخ في متصفح هذا الجهاز فقط. لنقلها إلى جهاز آخر نزّل ملف JSON ثم حمّله هناك.", "bkFail": "تعذر حفظ النسخة الاحتياطية."}, "hi": {"bkTitle": "डेटा बैकअप और बहाली", "bkLead": "हर बार मान बदलने पर हाल के 5 समय-बिंदु अपने आप सहेजे जाते हैं। गलती से मिट गया हो तो उस बिंदु पर लौटें।", "bkSnapHead": "स्वचालित बैकअप समय-बिंदु", "bkEmpty": "जैसे ही आप औज़ारों में मान डालेंगे, स्वचालित बैकअप यहाँ जमा होंगे।", "bkNone": "अभी कोई स्वचालित बैकअप नहीं", "bkSub": "हाल के {n} बिंदु · पिछला {t}", "bkLExp": "खर्च", "bkLInc": "आय", "bkLErp": "ERP", "bkLOther": "अन्य", "bkRestore": "बहाल करें", "bkRestoreQ": "{t} बिंदु पर लौटें? मौजूदा मान उस बिंदु के मान से बदल जाएँगे, और बहाली से पहले की स्थिति भी बैकअप में रहेगी।", "bkRestoreGo": "लौटें", "bkCancel": "रद्द करें", "bkDone": "बहाल हो गया। स्क्रीन फिर से खुल रही है।", "bkExport": "फ़ाइल के रूप में डाउनलोड करें", "bkImport": "फ़ाइल लोड करें", "bkImportQ": "फ़ाइल से {n} प्रविष्टियाँ लोड करें? मौजूदा मान फ़ाइल की सामग्री से बदल जाएँगे।", "bkImportGo": "लोड करें", "bkImportBad": "यह टूलबॉक्स की बैकअप फ़ाइल नहीं है।", "bkImportDone": "लोड हो गया। स्क्रीन फिर से खुल रही है।", "bkNote": "बैकअप सिर्फ़ इस डिवाइस के ब्राउज़र में रहते हैं। डिवाइस बदलने के लिए JSON फ़ाइल डाउनलोड करके वहाँ लोड करें।", "bkFail": "बैकअप सहेजा नहीं जा सका।"}, "mn": {"bkTitle": "Өгөгдлийн нөөц ба сэргээлт", "bkLead": "Утга өөрчлөгдөх бүрд сүүлийн 5 цэгийг автоматаар хадгална. Андуурч устгасан бол тэр цэг рүү буцна уу.", "bkSnapHead": "Автомат нөөцийн цэгүүд", "bkEmpty": "Хэрэгсэлд утга оруулахад автомат нөөц энд хуримтлагдана.", "bkNone": "Одоогоор автомат нөөц алга", "bkSub": "Сүүлийн {n} цэг · хамгийн сүүлд {t}", "bkLExp": "Зарлага", "bkLInc": "Орлого", "bkLErp": "ERP", "bkLOther": "Бусад", "bkRestore": "Сэргээх", "bkRestoreQ": "{t} цэг рүү буцах уу? Одоогийн утгууд тэр цэгийн утгаар солигдох бөгөөд сэргээхийн өмнөх байдал нь нөөцөд үлдэнэ.", "bkRestoreGo": "Буцах", "bkCancel": "Болих", "bkDone": "Сэргээлээ. Дэлгэцийг шинэчилж байна.", "bkExport": "Файлаар татах", "bkImport": "Файл ачаалах", "bkImportQ": "Файлаас {n} бичлэг ачаалах уу? Одоогийн утгууд файлын агуулгаар солигдоно.", "bkImportGo": "Ачаалах", "bkImportBad": "Энэ нь хэрэгслийн хайрцгийн нөөц файл биш.", "bkImportDone": "Ачааллаа. Дэлгэцийг шинэчилж байна.", "bkNote": "Нөөц зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Төхөөрөмж солихдоо JSON файлыг татаж аваад тэнд ачаална уу.", "bkFail": "Нөөцийг хадгалж чадсангүй."}};
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
@@ -21077,6 +21251,579 @@ try{ window.TKAPP = window.TKAPP || {};
 })();
 
 
+})();
+
+/* ══ 도구함 · 자동 스냅샷 백업 + 원클릭 복구 + JSON 저장/불러오기 ══════════
+   · 사용자 데이터 키(지출일기 exp:*, 수입일기 inc:*, 미니 ERP tk.erp.*,
+     시안·쇼츠 등 tk.*, 신호등 tl.*, 상권레이더 mr.*)가 바뀔 때마다
+     IndexedDB에 최근 5개 스냅샷 + localStorage 최신 슬롯에 자동 저장한다.
+   · 백업 키는 tkc.* 로 분리하고 감시 대상에서 빼서 무한 루프가 돌지 않는다.
+   · 기존 11개 도구의 저장 키·화면·동작은 건드리지 않는다(읽기·복사만).
+   ══════════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+var NS = "tkc.";                       /* 백업 전용 이름공간 — 감시 제외 */
+var K_LAST = NS + "last";              /* localStorage 백업 슬롯(최신 1개) */
+var K_RING = NS + "ring";              /* IndexedDB를 못 쓸 때의 5개 링 */
+var MAX = 5;
+var DEBOUNCE = 420;
+var SLOT_LIMIT = 240000;               /* 슬롯에 넣을 최대 글자 수 */
+
+var SETTING = /(^|[.:])(lang|fs|rates|pay)$/;   /* 언어·글씨 크기 등 화면 설정 */
+function isDataKey(k){
+  if(!k || k.indexOf(NS) === 0) return false;
+  if(SETTING.test(k)) return false;
+  return k.indexOf("exp:") === 0 || k.indexOf("inc:") === 0 ||
+         k.indexOf("tk.") === 0 || k.indexOf("tl.") === 0 ||
+         k.indexOf("mr.") === 0 || k.indexOf("mr:") === 0;
+}
+
+/* ── 문구 ───────────────────────────────────────────────── */
+function curLang(){
+  var l = (document.documentElement.getAttribute("lang") || "ko");
+  return l;
+}
+function t(k){
+  var D = window.I18N || {};
+  var d = D[curLang()] || D.ko || {};
+  var v = d[k];
+  if(v == null) v = (D.ko || {})[k];
+  return v == null ? "" : v;
+}
+function fmt(str, obj){
+  return String(str).replace(/\{(\w+)\}/g, function(_, k){
+    return obj[k] == null ? "" : obj[k];
+  });
+}
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function fmtTime(at){
+  var d = new Date(at);
+  if(!isFinite(d.getTime())) return "";
+  return pad2(d.getMonth() + 1) + "." + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+}
+function ymd(d){
+  return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate());
+}
+
+/* ── 읽기 ───────────────────────────────────────────────── */
+/* 빈 쇼츠 대본 줄(앱이 처음 열릴 때 만드는 빈 자리)은 사용자 데이터로 세지 않는다 */
+function blankLine(v){
+  try{
+    var o = JSON.parse(v);
+    return !o || !String(o.text || "").trim();
+  }catch(e){ return false; }
+}
+function collect(){
+  var data = {}, i, k, v;
+  try{
+    for(i = 0; i < localStorage.length; i++){
+      k = localStorage.key(i);
+      if(!isDataKey(k)) continue;
+      try{ v = localStorage.getItem(k); }catch(e){ continue; }
+      if(typeof v !== "string") continue;
+      if(k.indexOf("tk.sh.line.") === 0 && blankLine(v)) continue;
+      data[k] = v;
+    }
+  }catch(e){}
+  return data;
+}
+function signature(data){
+  var keys = [], k;
+  for(k in data){ if(Object.prototype.hasOwnProperty.call(data, k)) keys.push(k); }
+  keys.sort();
+  var out = [], i;
+  for(i = 0; i < keys.length; i++){ out.push(keys[i] + "=" + data[keys[i]]); }
+  return out.join("\u0001");
+}
+function counts(data){
+  var c = {e:0, i:0, r:0, o:0, t:0}, k;
+  for(k in data){
+    if(!Object.prototype.hasOwnProperty.call(data, k)) continue;
+    c.t++;
+    if(k.indexOf("exp:") === 0) c.e++;
+    else if(k.indexOf("inc:") === 0) c.i++;
+    else if(k.indexOf("tk.erp.") === 0) c.r++;
+    else c.o++;
+  }
+  return c;
+}
+
+/* ── 저장소 ─────────────────────────────────────────────── */
+var list = [];          /* 최근 → 오래된 순 */
+var lastSavedSig = null;
+var writing = false;    /* 백업 자신이 쓰는 동안에는 감시하지 않는다 */
+var db = null, idbOK = false, idbTried = false;
+
+function readSlot(){
+  try{
+    var raw = localStorage.getItem(K_LAST);
+    if(!raw) return null;
+    var o = JSON.parse(raw);
+    return validSnap(o) ? o : null;
+  }catch(e){ return null; }
+}
+function writeSlot(snap){
+  try{
+    var txt = JSON.stringify(snap);
+    if(txt.length > SLOT_LIMIT) return;
+    localStorage.setItem(K_LAST, txt);
+  }catch(e){}
+}
+function validSnap(o){
+  return !!(o && typeof o === "object" && isFinite(o.at) && o.data && typeof o.data === "object");
+}
+function sortDesc(arr){
+  return arr.filter(validSnap).sort(function(a, b){ return b.at - a.at; });
+}
+function ringRead(){
+  try{
+    var raw = localStorage.getItem(K_RING);
+    if(!raw) return [];
+    var arr = JSON.parse(raw);
+    if(!arr || !arr.length) return [];
+    return sortDesc(arr).slice(0, MAX);
+  }catch(e){ return []; }
+}
+function ringWrite(arr){
+  try{
+    var txt = JSON.stringify(arr.slice(0, MAX));
+    if(txt.length > 700000) txt = JSON.stringify(arr.slice(0, 2));
+    if(txt.length > 700000) return false;
+    localStorage.setItem(K_RING, txt);
+    return true;
+  }catch(e){
+    try{ localStorage.setItem(K_RING, JSON.stringify(arr.slice(0, 1))); return true; }catch(e2){ return false; }
+  }
+}
+
+function idbOpen(cb){
+  if(idbTried) return cb(idbOK);
+  idbTried = true;
+  var done = false;
+  function fin(ok, err){
+    if(done) return;
+    done = true;
+    idbOK = ok;
+    if(!ok && err) db = null;
+    cb(ok);
+  }
+  try{
+    if(!window.indexedDB) return fin(false);
+    var req = window.indexedDB.open("tk-backup", 1);
+    req.onupgradeneeded = function(){
+      var d = req.result;
+      try{
+        if(!d.objectStoreNames.contains("snap")) d.createObjectStore("snap", { keyPath:"id" });
+      }catch(e){}
+    };
+    req.onsuccess = function(){ db = req.result; fin(true); };
+    req.onerror = function(){ fin(false, true); };
+    req.onblocked = function(){ fin(false, true); };
+    setTimeout(function(){ fin(!!db, true); }, 1600);
+  }catch(e){ fin(false, true); }
+}
+function idbAll(cb){
+  if(!db) return cb(null);
+  try{
+    var tx = db.transaction("snap", "readonly");
+    var st = tx.objectStore("snap");
+    var out = [];
+    if(st.getAll){
+      var r = st.getAll();
+      r.onsuccess = function(){ cb(r.result || []); };
+      r.onerror = function(){ cb(null); };
+    }else{
+      var cur = st.openCursor();
+      cur.onsuccess = function(){
+        var c = cur.result;
+        if(c){ out.push(c.value); c.continue(); }
+        else cb(out);
+      };
+      cur.onerror = function(){ cb(null); };
+    }
+  }catch(e){ cb(null); }
+}
+function idbPut(snap, cb){
+  if(!db) return cb(false);
+  try{
+    var tx = db.transaction("snap", "readwrite");
+    tx.objectStore("snap").put(snap);
+    tx.oncomplete = function(){ cb(true); };
+    tx.onerror = function(){ cb(false); };
+    tx.onabort = function(){ cb(false); };
+  }catch(e){ cb(false); }
+}
+function idbPrune(){
+  if(!db) return;
+  try{
+    idbAll(function(arr){
+      if(!arr || arr.length <= MAX) return;
+      var olds = sortDesc(arr).slice(MAX);
+      try{
+        var tx = db.transaction("snap", "readwrite");
+        var st = tx.objectStore("snap");
+        for(var i = 0; i < olds.length; i++){ try{ st["delete"](olds[i].id); }catch(e){} }
+      }catch(e){}
+    });
+  }catch(e){}
+}
+function persist(){
+  if(idbOK){
+    idbPut(list[0], function(ok){
+      if(ok){ idbPrune(); }
+      else { ringWrite(list); }
+    });
+  }else{
+    ringWrite(list);
+  }
+}
+
+/* ── 스냅샷 만들기 ──────────────────────────────────────── */
+function save(data, why){
+  var c = counts(data);
+  if(!c.t) return null;                                   /* 빈 상태는 남기지 않는다 */
+  var sig = signature(data);
+  if(list.length && sig === signature(list[0].data)) return null;  /* 같은 상태 중복 방지 */
+  var snap = {
+    id: "b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    at: Date.now(),
+    why: why || "auto",
+    c: c,
+    data: data
+  };
+  list.unshift(snap);
+  if(list.length > MAX) list.length = MAX;
+  lastSavedSig = sig;
+  writeSlot(snap);
+  persist();
+  render();
+  return snap;
+}
+
+var timer = 0, bursting = false;
+function snapshotIfChanged(){
+  return save(collect(), "auto");
+}
+/* 값이 바뀌기 직전에 한 번 호출 — 버스트 첫 변경이면 '변경 전' 상태를 먼저 남긴다 */
+function noteMutation(){
+  if(writing) return;
+  if(!bursting){
+    bursting = true;
+    snapshotIfChanged();          /* 지금(=변경 직전) 상태 보존 → 삭제 복구 가능 */
+  }
+  if(timer) clearTimeout(timer);
+  timer = setTimeout(function(){
+    timer = 0;
+    bursting = false;
+    snapshotIfChanged();          /* 변경 후 상태 */
+  }, DEBOUNCE);
+}
+function flush(){
+  if(!timer) return;
+  clearTimeout(timer);
+  timer = 0;
+  bursting = false;
+  snapshotIfChanged();
+}
+
+/* ── 기존 도구의 저장 호출을 그대로 지켜본다(도구 코드는 손대지 않음) ── */
+(function patchStorage(){
+  try{
+    var proto = window.Storage && window.Storage.prototype;
+    if(!proto || proto.__tkBackup) return;
+    var _set = proto.setItem, _rem = proto.removeItem, _clr = proto.clear;
+    proto.setItem = function(k, v){
+      if(!writing && isDataKey(String(k))) noteMutation();
+      return _set.apply(this, arguments);
+    };
+    proto.removeItem = function(k){
+      if(!writing && isDataKey(String(k))) noteMutation();
+      return _rem.apply(this, arguments);
+    };
+    proto.clear = function(){
+      if(!writing) noteMutation();
+      return _clr.apply(this, arguments);
+    };
+    proto.__tkBackup = 1;
+  }catch(e){}
+})();
+
+/* ── 화면 ───────────────────────────────────────────────── */
+var root, head, panel, listEl, emptyEl, subEl, confirmEl, qEl, goBtn, cancelBtn,
+    exportBtn, fileInput, msgEl;
+var pending = null;     /* {type:'snap', id} | {type:'import', data} */
+var msgTimer = 0;
+
+function msg(text, kind){
+  if(!msgEl) return;
+  msgEl.textContent = text || "";
+  if(kind) msgEl.setAttribute("data-kind", kind);
+  else msgEl.removeAttribute("data-kind");
+  msgEl.hidden = !text;
+  if(msgTimer) clearTimeout(msgTimer);
+  if(text){ msgTimer = setTimeout(function(){ msgEl.hidden = true; }, 5200); }
+}
+function byId(id){
+  for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+  return null;
+}
+function cntText(snap){
+  var c = snap.c || counts(snap.data || {});
+  var parts = [];
+  if(c.e) parts.push(t("bkLExp") + " " + c.e);
+  if(c.i) parts.push(t("bkLInc") + " " + c.i);
+  if(c.r) parts.push(t("bkLErp") + " " + c.r);
+  if(c.o) parts.push(t("bkLOther") + " " + c.o);
+  return parts.join(" · ");
+}
+function row(snap){
+  var li = document.createElement("li");
+  li.className = "bk-item";
+  var w = document.createElement("span");
+  w.className = "bk-when";
+  var tm = document.createElement("span");
+  tm.className = "bk-time";
+  tm.textContent = fmtTime(snap.at);
+  var cn = document.createElement("span");
+  cn.className = "bk-cnt";
+  cn.textContent = cntText(snap);
+  w.appendChild(tm);
+  w.appendChild(cn);
+  var b = document.createElement("button");
+  b.type = "button";
+  b.className = "bk-btn";
+  b.setAttribute("data-bk-restore", snap.id);
+  b.textContent = t("bkRestore");
+  li.appendChild(w);
+  li.appendChild(b);
+  return li;
+}
+function renderConfirm(){
+  if(!confirmEl) return;
+  if(!pending){ confirmEl.hidden = true; return; }
+  if(pending.type === "snap"){
+    var s = byId(pending.id);
+    if(!s){ pending = null; confirmEl.hidden = true; return; }
+    qEl.textContent = fmt(t("bkRestoreQ"), { t: fmtTime(s.at) });
+    goBtn.textContent = t("bkRestoreGo");
+  }else{
+    qEl.textContent = fmt(t("bkImportQ"), { n: pending.n });
+    goBtn.textContent = t("bkImportGo");
+  }
+  confirmEl.hidden = false;
+}
+function render(){
+  if(!subEl) return;
+  if(!list.length) subEl.textContent = t("bkNone");
+  else subEl.textContent = fmt(t("bkSub"), { n: list.length, t: fmtTime(list[0].at) });
+  if(listEl){
+    listEl.innerHTML = "";
+    for(var i = 0; i < list.length; i++) listEl.appendChild(row(list[i]));
+    listEl.hidden = !list.length;
+  }
+  if(emptyEl) emptyEl.hidden = !!list.length;
+  renderConfirm();
+}
+
+/* ── 복구·불러오기 적용 ─────────────────────────────────── */
+function applyData(src, doneText){
+  var cur = collect();
+  /* 되돌리기 전 상태도 백업에 남긴다 */
+  if(counts(cur).t > 0 && signature(cur) !== lastSavedSig) save(cur, "pre");
+  var k, i, keys = [];
+  writing = true;
+  try{
+    for(k in cur){ if(Object.prototype.hasOwnProperty.call(cur, k)) keys.push(k); }
+    for(i = 0; i < keys.length; i++){
+      if(!Object.prototype.hasOwnProperty.call(src, keys[i])){
+        try{ localStorage.removeItem(keys[i]); }catch(e){}
+      }
+    }
+    for(k in src){
+      if(!Object.prototype.hasOwnProperty.call(src, k)) continue;
+      if(!isDataKey(k)) continue;
+      try{ localStorage.setItem(k, String(src[k])); }catch(e){}
+    }
+  }finally{
+    writing = false;
+  }
+  lastSavedSig = signature(collect());
+  msg(doneText, "ok");
+  setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
+}
+
+/* ── 내려받기 ───────────────────────────────────────────── */
+function doExport(){
+  var data = collect();
+  var payload = {
+    app: "pickle-toolkit",
+    format: 1,
+    exported_at: new Date().toISOString(),
+    counts: counts(data),
+    data: data
+  };
+  var txt = JSON.stringify(payload, null, 1);
+  var name = "pickle-toolkit-backup-" + ymd(new Date()) + ".json";
+  try{
+    var blob = new Blob([txt], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    a.rel = "noopener";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){
+      try{ URL.revokeObjectURL(url); }catch(e){}
+      try{ a.parentNode.removeChild(a); }catch(e){}
+    }, 5000);
+    msg("", "");
+  }catch(e){
+    msg(t("bkFail"), "err");
+  }
+}
+
+/* ── 불러오기 ───────────────────────────────────────────── */
+function parseBackup(txt){
+  var obj = null;
+  try{ obj = JSON.parse(txt); }catch(e){ return null; }
+  if(!obj || typeof obj !== "object") return null;
+  var src = (obj.data && typeof obj.data === "object") ? obj.data : obj;
+  var out = {}, n = 0, size = 0, k;
+  for(k in src){
+    if(!Object.prototype.hasOwnProperty.call(src, k)) continue;
+    if(!isDataKey(k)) continue;
+    var v = src[k];
+    if(typeof v === "string"){ /* 그대로 */ }
+    else if(v && typeof v === "object"){ try{ v = JSON.stringify(v); }catch(e){ continue; } }
+    else continue;
+    if(k.indexOf("tk.sh.line.") === 0 && blankLine(v)) continue;
+    size += v.length;
+    if(size > 2000000) return null;
+    out[k] = v;
+    n++;
+    if(n > 800) break;
+  }
+  if(!n) return null;
+  return { data: out, n: n };
+}
+function onFile(ev){
+  var inp = ev.target;
+  var f = inp.files && inp.files[0];
+  if(!f) return;
+  var fr = new FileReader();
+  fr.onload = function(){
+    var parsed = parseBackup(String(fr.result || ""));
+    if(!parsed){
+      msg(t("bkImportBad"), "err");
+    }else{
+      pending = { type: "import", data: parsed.data, n: parsed.n };
+      msg("", "");
+      renderConfirm();
+      try{ confirmEl.scrollIntoView({ block: "nearest" }); }catch(e){}
+    }
+    try{ inp.value = ""; }catch(e){}
+  };
+  fr.onerror = function(){ msg(t("bkImportBad"), "err"); try{ inp.value = ""; }catch(e){} };
+  try{ fr.readAsText(f); }catch(e){ msg(t("bkImportBad"), "err"); }
+}
+
+/* ── 시작 ───────────────────────────────────────────────── */
+function start(){
+  root = document.getElementById("bk");
+  if(!root) return;
+  head = document.getElementById("bkHead");
+  panel = document.getElementById("bkPanel");
+  listEl = document.getElementById("bkList");
+  emptyEl = document.getElementById("bkEmpty");
+  subEl = document.getElementById("bkSub");
+  confirmEl = document.getElementById("bkConfirm");
+  qEl = document.getElementById("bkQ");
+  goBtn = document.getElementById("bkGo");
+  cancelBtn = document.getElementById("bkCancel");
+  exportBtn = document.getElementById("bkExport");
+  fileInput = document.getElementById("bkFile");
+  msgEl = document.getElementById("bkMsg");
+
+  head.addEventListener("click", function(){
+    var open = panel.hidden;
+    panel.hidden = !open;
+    root.setAttribute("data-open", open ? "1" : "0");
+    head.setAttribute("aria-expanded", open ? "true" : "false");
+    if(open) render();
+  });
+
+  listEl.addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest("[data-bk-restore]") : null;
+    if(!b) return;
+    pending = { type: "snap", id: b.getAttribute("data-bk-restore") };
+    msg("", "");
+    renderConfirm();
+  });
+  cancelBtn.addEventListener("click", function(){
+    pending = null;
+    renderConfirm();
+  });
+  goBtn.addEventListener("click", function(){
+    var p = pending;
+    if(!p) return;
+    pending = null;
+    confirmEl.hidden = true;
+    goBtn.disabled = true;
+    try{
+      if(p.type === "snap"){
+        var s = byId(p.id);
+        if(!s || !validSnap(s)){ msg(t("bkFail"), "err"); goBtn.disabled = false; return; }
+        applyData(s.data, t("bkDone"));
+      }else{
+        applyData(p.data, t("bkImportDone"));
+      }
+    }catch(e){
+      writing = false;
+      msg(t("bkFail"), "err");
+      goBtn.disabled = false;
+    }
+  });
+  exportBtn.addEventListener("click", doExport);
+  fileInput.addEventListener("change", onFile);
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.visibilityState === "hidden") flush();
+  });
+  window.addEventListener("pagehide", flush);
+
+  render();   /* 닫힌 상태에서도 머리말 요약은 보여 준다 */
+
+  idbOpen(function(){
+    if(idbOK){
+      idbAll(function(arr){
+        list = (arr && arr.length) ? sortDesc(arr).slice(0, MAX) : ringRead();
+        if(!list.length){ var s = readSlot(); if(s) list = [s]; }
+        afterLoad();
+      });
+    }else{
+      list = ringRead();
+      if(!list.length){ var s = readSlot(); if(s) list = [s]; }
+      afterLoad();
+    }
+  });
+
+  /* 언어가 바뀌면 동적 문구(시각·건수·버튼)를 다시 그린다 */
+  window.TKAPP = window.TKAPP || {};
+  window.TKAPP.bk = { setLang: function(){ render(); } };
+}
+
+function afterLoad(){
+  lastSavedSig = list.length ? signature(list[0].data) : null;
+  render();
+  var cur = collect();
+  if(signature(cur) !== lastSavedSig) save(cur, "auto");
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+else start();
 })();
 
 </script>
