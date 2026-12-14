@@ -2274,6 +2274,30 @@ body{
   overflow:hidden;
 }
 .bk *{box-sizing:border-box}
+
+/* 파일 백업 권장 알림 — 카드 안쪽 상단의 작은 띠 */
+.bk-nudge{
+  padding:10px 12px 11px;
+  background:var(--accent-soft);
+  border-bottom:1px solid var(--accent-line);
+}
+.bk-nudge[hidden]{display:none !important}
+.bk-nudge-ht{
+  display:flex;align-items:center;gap:6px;margin:0;
+  font-size:.735rem;font-weight:800;letter-spacing:-.01em;line-height:1.3;
+  color:var(--accent-2);word-break:keep-all;
+}
+.bk-nudge-ic{flex:0 0 auto;font-size:.82rem;line-height:1}
+.bk-nudge-d{
+  margin:4px 0 0;font-size:.665rem;font-weight:600;line-height:1.5;
+  color:var(--body);word-break:keep-all;
+}
+.bk-nudge-btns{display:flex;gap:6px;margin:8px 0 0}
+.bk-nudge-btns .bk-btn{
+  flex:1 1 0;min-width:0;min-height:32px;padding:6px 9px;font-size:.71rem;
+}
+.bk-nudge-btns .bk-save{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.bk-nudge-btns .bk-later{background:var(--card);border-color:var(--accent-line);color:var(--accent-2)}
 .bk-head{
   width:100%;display:flex;align-items:center;gap:10px;
   padding:11px 13px;margin:0;border:0;background:none;
@@ -2618,6 +2642,18 @@ body{
     <p class="home-note"><span class="ic" aria-hidden="true">🔒</span><span><b data-i18n="noteB">입력한 값은 이 기기 브라우저에만 남습니다.</b> <span data-i18n="noteT">서버로 보내지 않습니다. 가게 이름, 매출·지출, 원가를 그대로 넣어도 괜찮습니다.</span></span></p>
 
     <section class="bk" id="bk" aria-labelledby="bkTitle">
+      <div class="bk-nudge" id="bkNudge" hidden>
+        <p class="bk-nudge-ht">
+          <span class="bk-nudge-ic" aria-hidden="true">💡</span>
+          <span data-i18n="bkNudgeTitle">파일로 백업할 때가 됐습니다</span>
+        </p>
+        <p class="bk-nudge-d" id="bkNudgeDetail"></p>
+        <div class="bk-nudge-btns">
+          <button class="bk-btn bk-save" id="bkNudgeSave" type="button" data-i18n="bkNudgeSave">지금 파일 저장</button>
+          <button class="bk-btn bk-later" id="bkNudgeLater" type="button" data-i18n="bkNudgeLater">나중에</button>
+        </div>
+      </div>
+
       <button class="bk-head" id="bkHead" type="button" aria-expanded="false" aria-controls="bkPanel">
         <span class="bk-badge" aria-hidden="true">💾</span>
         <span class="bk-ht">
@@ -9502,7 +9538,7 @@ ko:{
 })();
 
 (function(){
-  var ADD={"ko": {"bkTitle": "데이터 백업 · 복구", "bkLead": "값이 바뀔 때마다 최근 5시점을 자동으로 저장합니다. 잘못 지운 값이 있으면 그 시점으로 되돌리세요.", "bkSnapHead": "자동 백업 시점", "bkEmpty": "도구에 값을 넣으면 여기에 자동 백업이 쌓입니다.", "bkNone": "아직 자동 백업이 없습니다", "bkSub": "최근 {n}개 시점 · 마지막 {t}", "bkLExp": "지출", "bkLInc": "수입", "bkLErp": "ERP", "bkLOther": "기타", "bkRestore": "복구", "bkRestoreQ": "{t} 시점으로 되돌릴까요? 지금 값은 이 시점 값으로 바뀌고, 되돌리기 전 상태도 백업에 남습니다.", "bkRestoreGo": "되돌리기", "bkCancel": "취소", "bkDone": "복구했습니다. 화면을 새로 고칩니다.", "bkExport": "파일로 내려받기", "bkImport": "파일 불러오기", "bkImportQ": "파일의 {n}개 항목을 불러올까요? 지금 값은 파일 내용으로 바뀝니다.", "bkImportGo": "불러오기", "bkImportBad": "도구함 백업 파일이 아닙니다.", "bkImportDone": "불러왔습니다. 화면을 새로 고칩니다.", "bkNote": "백업은 이 기기 브라우저에만 남습니다. 기기를 바꿀 때는 JSON 파일로 내려받아 불러오세요.", "bkFail": "백업을 저장하지 못했습니다."}, "en": {"bkTitle": "Data backup & restore", "bkLead": "The latest 5 points are saved automatically whenever a value changes. If you delete something by mistake, go back to that point.", "bkSnapHead": "Automatic backup points", "bkEmpty": "Values you enter in the tools will be backed up here.", "bkNone": "No automatic backup yet", "bkSub": "Latest {n} points · last {t}", "bkLExp": "Expenses", "bkLInc": "Income", "bkLErp": "ERP", "bkLOther": "Other", "bkRestore": "Restore", "bkRestoreQ": "Go back to {t}? Current values will be replaced by that point, and the state before the restore stays in the backup list.", "bkRestoreGo": "Go back", "bkCancel": "Cancel", "bkDone": "Restored. Reloading the screen.", "bkExport": "Download a file", "bkImport": "Load a file", "bkImportQ": "Load {n} entries from the file? Current values will be replaced by the file.", "bkImportGo": "Load", "bkImportBad": "This is not a toolkit backup file.", "bkImportDone": "Loaded. Reloading the screen.", "bkNote": "Backups stay in this device's browser only. To move to another device, download the JSON file and load it there.", "bkFail": "Could not save the backup."}, "ja": {"bkTitle": "データのバックアップ・復元", "bkLead": "値が変わるたびに直近5時点を自動で保存します。誤って消した値はその時点に戻せます。", "bkSnapHead": "自動バックアップの時点", "bkEmpty": "道具に値を入れると、ここに自動バックアップがたまります。", "bkNone": "自動バックアップはまだありません", "bkSub": "直近{n}時点 · 最後 {t}", "bkLExp": "支出", "bkLInc": "収入", "bkLErp": "ERP", "bkLOther": "その他", "bkRestore": "復元", "bkRestoreQ": "{t} の時点に戻しますか？今の値はこの時点の値になり、戻す前の状態もバックアップに残ります。", "bkRestoreGo": "戻す", "bkCancel": "キャンセル", "bkDone": "復元しました。画面を更新します。", "bkExport": "ファイルに保存", "bkImport": "ファイルを読み込む", "bkImportQ": "ファイルの{n}件を読み込みますか？今の値はファイルの内容になります。", "bkImportGo": "読み込む", "bkImportBad": "道具箱のバックアップファイルではありません。", "bkImportDone": "読み込みました。画面を更新します。", "bkNote": "バックアップはこの端末のブラウザにだけ残ります。端末を変えるときはJSONファイルに保存して読み込んでください。", "bkFail": "バックアップを保存できませんでした。"}, "zh": {"bkTitle": "数据备份·恢复", "bkLead": "每次数值变化都会自动保存最近5个时点。误删的数值可以回到那个时点。", "bkSnapHead": "自动备份时点", "bkEmpty": "在工具里填入数值后，自动备份会累积在这里。", "bkNone": "还没有自动备份", "bkSub": "最近{n}个时点 · 最后 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "恢复", "bkRestoreQ": "要回到 {t} 的时点吗？当前数值将变为该时点的数值，恢复前的状态也会留在备份中。", "bkRestoreGo": "回到该时点", "bkCancel": "取消", "bkDone": "已恢复。正在刷新页面。", "bkExport": "下载为文件", "bkImport": "导入文件", "bkImportQ": "要导入文件中的{n}项吗？当前数值将变为文件内容。", "bkImportGo": "导入", "bkImportBad": "这不是工具箱的备份文件。", "bkImportDone": "已导入。正在刷新页面。", "bkNote": "备份只留在本设备的浏览器中。更换设备时请下载JSON文件再导入。", "bkFail": "未能保存备份。"}, "zh-TW": {"bkTitle": "資料備份·還原", "bkLead": "每次數值變更都會自動保存最近5個時點。誤刪的數值可以回到那個時點。", "bkSnapHead": "自動備份時點", "bkEmpty": "在工具裡填入數值後，自動備份會累積在這裡。", "bkNone": "還沒有自動備份", "bkSub": "最近{n}個時點 · 最後 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "還原", "bkRestoreQ": "要回到 {t} 的時點嗎？目前數值將變成該時點的數值，還原前的狀態也會留在備份中。", "bkRestoreGo": "還原", "bkCancel": "取消", "bkDone": "已還原。正在重新整理頁面。", "bkExport": "下載為檔案", "bkImport": "匯入檔案", "bkImportQ": "要匯入檔案中的{n}項嗎？目前數值將變成檔案內容。", "bkImportGo": "匯入", "bkImportBad": "這不是工具箱的備份檔案。", "bkImportDone": "已匯入。正在重新整理頁面。", "bkNote": "備份只留在本裝置的瀏覽器中。更換裝置時請下載JSON檔案再匯入。", "bkFail": "未能儲存備份。"}, "es": {"bkTitle": "Copia de seguridad y restauración", "bkLead": "Cada vez que cambia un valor se guardan automáticamente los últimos 5 puntos. Si borras algo por error, vuelve a ese punto.", "bkSnapHead": "Puntos de copia automática", "bkEmpty": "Cuando pongas valores en las herramientas, las copias se acumularán aquí.", "bkNone": "Todavía no hay copias automáticas", "bkSub": "Últimos {n} puntos · último {t}", "bkLExp": "Gastos", "bkLInc": "Ingresos", "bkLErp": "ERP", "bkLOther": "Otros", "bkRestore": "Restaurar", "bkRestoreQ": "¿Volver al punto {t}? Los valores actuales se cambiarán por los de ese punto y el estado anterior a la restauración quedará en las copias.", "bkRestoreGo": "Volver", "bkCancel": "Cancelar", "bkDone": "Restaurado. Actualizando la pantalla.", "bkExport": "Descargar un archivo", "bkImport": "Cargar un archivo", "bkImportQ": "¿Cargar {n} elementos del archivo? Los valores actuales se cambiarán por el contenido del archivo.", "bkImportGo": "Cargar", "bkImportBad": "No es un archivo de copia de la caja de herramientas.", "bkImportDone": "Cargado. Actualizando la pantalla.", "bkNote": "Las copias solo se quedan en el navegador de este dispositivo. Para cambiar de dispositivo, descarga el archivo JSON y cárgalo allí.", "bkFail": "No se pudo guardar la copia."}, "fr": {"bkTitle": "Sauvegarde et restauration", "bkLead": "À chaque changement de valeur, les 5 derniers points sont enregistrés automatiquement. Si vous effacez quelque chose par erreur, revenez à ce point.", "bkSnapHead": "Points de sauvegarde automatique", "bkEmpty": "Les valeurs saisies dans les outils s'accumuleront ici en sauvegarde automatique.", "bkNone": "Aucune sauvegarde automatique", "bkSub": "Derniers {n} points · dernier {t}", "bkLExp": "Dépenses", "bkLInc": "Recettes", "bkLErp": "ERP", "bkLOther": "Autres", "bkRestore": "Restaurer", "bkRestoreQ": "Revenir au point {t} ? Les valeurs actuelles seront remplacées par celles de ce point, et l'état d'avant la restauration reste dans les sauvegardes.", "bkRestoreGo": "Revenir", "bkCancel": "Annuler", "bkDone": "Restauré. Actualisation de l'écran.", "bkExport": "Télécharger un fichier", "bkImport": "Charger un fichier", "bkImportQ": "Charger les {n} éléments du fichier ? Les valeurs actuelles seront remplacées par le contenu du fichier.", "bkImportGo": "Charger", "bkImportBad": "Ce n'est pas un fichier de sauvegarde de la boîte à outils.", "bkImportDone": "Chargé. Actualisation de l'écran.", "bkNote": "Les sauvegardes restent dans le navigateur de cet appareil. Pour changer d'appareil, téléchargez le fichier JSON puis chargez-le.", "bkFail": "Impossible d'enregistrer la sauvegarde."}, "de": {"bkTitle": "Datensicherung & Wiederherstellung", "bkLead": "Bei jeder Wertänderung werden die letzten 5 Zeitpunkte automatisch gespeichert. Wenn Sie etwas versehentlich löschen, gehen Sie zu diesem Zeitpunkt zurück.", "bkSnapHead": "Zeitpunkte der automatischen Sicherung", "bkEmpty": "Sobald Sie Werte in die Werkzeuge eingeben, sammeln sich hier Sicherungen.", "bkNone": "Noch keine automatische Sicherung", "bkSub": "Letzte {n} Zeitpunkte · zuletzt {t}", "bkLExp": "Ausgaben", "bkLInc": "Einnahmen", "bkLErp": "ERP", "bkLOther": "Sonstiges", "bkRestore": "Wiederherstellen", "bkRestoreQ": "Zum Zeitpunkt {t} zurückkehren? Die aktuellen Werte werden durch diesen Zeitpunkt ersetzt; der Stand davor bleibt in den Sicherungen.", "bkRestoreGo": "Zurückkehren", "bkCancel": "Abbrechen", "bkDone": "Wiederhergestellt. Der Bildschirm wird neu geladen.", "bkExport": "Als Datei herunterladen", "bkImport": "Datei laden", "bkImportQ": "{n} Einträge aus der Datei laden? Die aktuellen Werte werden durch den Dateiinhalt ersetzt.", "bkImportGo": "Laden", "bkImportBad": "Das ist keine Sicherungsdatei der Werkzeugkiste.", "bkImportDone": "Geladen. Der Bildschirm wird neu geladen.", "bkNote": "Sicherungen bleiben nur im Browser dieses Geräts. Für ein anderes Gerät die JSON-Datei herunterladen und dort laden.", "bkFail": "Die Sicherung konnte nicht gespeichert werden."}, "vi": {"bkTitle": "Sao lưu & phục hồi dữ liệu", "bkLead": "Mỗi lần giá trị thay đổi, 5 mốc gần nhất được tự động lưu. Nếu lỡ xóa, hãy quay lại mốc đó.", "bkSnapHead": "Các mốc sao lưu tự động", "bkEmpty": "Khi nhập giá trị vào công cụ, bản sao lưu tự động sẽ tích ở đây.", "bkNone": "Chưa có bản sao lưu tự động", "bkSub": "{n} mốc gần nhất · lần cuối {t}", "bkLExp": "Chi", "bkLInc": "Thu", "bkLErp": "ERP", "bkLOther": "Khác", "bkRestore": "Phục hồi", "bkRestoreQ": "Quay lại mốc {t}? Giá trị hiện tại sẽ đổi thành giá trị của mốc này, trạng thái trước khi phục hồi cũng được giữ trong bản sao lưu.", "bkRestoreGo": "Quay lại", "bkCancel": "Hủy", "bkDone": "Đã phục hồi. Đang tải lại màn hình.", "bkExport": "Tải về thành tệp", "bkImport": "Nạp tệp", "bkImportQ": "Nạp {n} mục từ tệp? Giá trị hiện tại sẽ đổi thành nội dung tệp.", "bkImportGo": "Nạp", "bkImportBad": "Đây không phải tệp sao lưu của hộp công cụ.", "bkImportDone": "Đã nạp. Đang tải lại màn hình.", "bkNote": "Bản sao lưu chỉ lưu trong trình duyệt của thiết bị này. Khi đổi thiết bị, hãy tải tệp JSON về rồi nạp lên.", "bkFail": "Không lưu được bản sao lưu."}, "th": {"bkTitle": "สำรองและกู้คืนข้อมูล", "bkLead": "ทุกครั้งที่ค่าเปลี่ยน ระบบจะบันทึก 5 จุดล่าสุดให้อัตโนมัติ ถ้าลบพลาดให้ย้อนกลับไปจุดนั้น", "bkSnapHead": "จุดสำรองอัตโนมัติ", "bkEmpty": "เมื่อใส่ค่าในเครื่องมือ จุดสำรองจะสะสมที่นี่", "bkNone": "ยังไม่มีจุดสำรองอัตโนมัติ", "bkSub": "{n} จุดล่าสุด · ครั้งล่าสุด {t}", "bkLExp": "รายจ่าย", "bkLInc": "รายรับ", "bkLErp": "ERP", "bkLOther": "อื่น ๆ", "bkRestore": "กู้คืน", "bkRestoreQ": "ย้อนกลับไปจุด {t} ไหม ค่าปัจจุบันจะเปลี่ยนเป็นค่าของจุดนั้น และสถานะก่อนกู้คืนจะถูกเก็บไว้ในจุดสำรองด้วย", "bkRestoreGo": "ย้อนกลับ", "bkCancel": "ยกเลิก", "bkDone": "กู้คืนแล้ว กำลังโหลดหน้าจอใหม่", "bkExport": "ดาวน์โหลดเป็นไฟล์", "bkImport": "โหลดไฟล์", "bkImportQ": "โหลด {n} รายการจากไฟล์ไหม ค่าปัจจุบันจะเปลี่ยนเป็นเนื้อหาในไฟล์", "bkImportGo": "โหลด", "bkImportBad": "ไฟล์นี้ไม่ใช่ไฟล์สำรองของกล่องเครื่องมือ", "bkImportDone": "โหลดแล้ว กำลังโหลดหน้าจอใหม่", "bkNote": "จุดสำรองเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น เมื่อเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์ JSON แล้วโหลดที่นั่น", "bkFail": "บันทึกจุดสำรองไม่สำเร็จ"}, "id": {"bkTitle": "Cadangan & pemulihan data", "bkLead": "Setiap kali nilai berubah, 5 titik terakhir disimpan otomatis. Jika salah hapus, kembalilah ke titik itu.", "bkSnapHead": "Titik cadangan otomatis", "bkEmpty": "Begitu Anda mengisi nilai di alat, cadangan otomatis terkumpul di sini.", "bkNone": "Belum ada cadangan otomatis", "bkSub": "{n} titik terakhir · terakhir {t}", "bkLExp": "Pengeluaran", "bkLInc": "Pemasukan", "bkLErp": "ERP", "bkLOther": "Lainnya", "bkRestore": "Pulihkan", "bkRestoreQ": "Kembali ke titik {t}? Nilai sekarang akan diganti dengan nilai titik itu, dan keadaan sebelum pemulihan tetap tersimpan di cadangan.", "bkRestoreGo": "Kembali", "bkCancel": "Batal", "bkDone": "Dipulihkan. Memuat ulang layar.", "bkExport": "Unduh sebagai file", "bkImport": "Muat file", "bkImportQ": "Muat {n} item dari file? Nilai sekarang akan diganti dengan isi file.", "bkImportGo": "Muat", "bkImportBad": "Ini bukan file cadangan kotak alat.", "bkImportDone": "Dimuat. Memuat ulang layar.", "bkNote": "Cadangan hanya tersimpan di browser perangkat ini. Untuk pindah perangkat, unduh file JSON lalu muat di sana.", "bkFail": "Cadangan gagal disimpan."}, "pt": {"bkTitle": "Backup e restauração", "bkLead": "Sempre que um valor muda, os 5 pontos mais recentes são salvos automaticamente. Se apagar algo por engano, volte a esse ponto.", "bkSnapHead": "Pontos de backup automático", "bkEmpty": "Quando você puser valores nas ferramentas, os backups se acumulam aqui.", "bkNone": "Ainda não há backup automático", "bkSub": "Últimos {n} pontos · último {t}", "bkLExp": "Gastos", "bkLInc": "Receitas", "bkLErp": "ERP", "bkLOther": "Outros", "bkRestore": "Restaurar", "bkRestoreQ": "Voltar ao ponto {t}? Os valores atuais serão trocados pelos desse ponto, e o estado antes da restauração fica nos backups.", "bkRestoreGo": "Voltar", "bkCancel": "Cancelar", "bkDone": "Restaurado. Recarregando a tela.", "bkExport": "Baixar como arquivo", "bkImport": "Carregar arquivo", "bkImportQ": "Carregar {n} itens do arquivo? Os valores atuais serão trocados pelo conteúdo do arquivo.", "bkImportGo": "Carregar", "bkImportBad": "Este não é um arquivo de backup da caixa de ferramentas.", "bkImportDone": "Carregado. Recarregando a tela.", "bkNote": "Os backups ficam só no navegador deste aparelho. Para mudar de aparelho, baixe o arquivo JSON e carregue-o lá.", "bkFail": "Não foi possível salvar o backup."}, "it": {"bkTitle": "Backup e ripristino", "bkLead": "Ogni volta che un valore cambia, gli ultimi 5 punti vengono salvati automaticamente. Se cancelli qualcosa per errore, torna a quel punto.", "bkSnapHead": "Punti di backup automatico", "bkEmpty": "Quando inserisci valori negli strumenti, i backup automatici si accumulano qui.", "bkNone": "Nessun backup automatico", "bkSub": "Ultimi {n} punti · ultimo {t}", "bkLExp": "Spese", "bkLInc": "Entrate", "bkLErp": "ERP", "bkLOther": "Altro", "bkRestore": "Ripristina", "bkRestoreQ": "Tornare al punto {t}? I valori attuali saranno sostituiti da quelli di quel punto e lo stato precedente al ripristino resta nei backup.", "bkRestoreGo": "Torna", "bkCancel": "Annulla", "bkDone": "Ripristinato. Aggiornamento dello schermo.", "bkExport": "Scarica come file", "bkImport": "Carica un file", "bkImportQ": "Caricare {n} voci dal file? I valori attuali saranno sostituiti dal contenuto del file.", "bkImportGo": "Carica", "bkImportBad": "Non è un file di backup della cassetta degli attrezzi.", "bkImportDone": "Caricato. Aggiornamento dello schermo.", "bkNote": "I backup restano solo nel browser di questo dispositivo. Per cambiare dispositivo, scarica il file JSON e caricalo lì.", "bkFail": "Impossibile salvare il backup."}, "ru": {"bkTitle": "Резервная копия и восстановление", "bkLead": "При каждом изменении значения автоматически сохраняются 5 последних точек. Если что-то удалено по ошибке, вернитесь к этой точке.", "bkSnapHead": "Точки автосохранения", "bkEmpty": "Как только вы введёте значения в инструменты, здесь начнут накапливаться копии.", "bkNone": "Автосохранений пока нет", "bkSub": "Последние {n} точек · последняя {t}", "bkLExp": "Расходы", "bkLInc": "Доходы", "bkLErp": "ERP", "bkLOther": "Прочее", "bkRestore": "Восстановить", "bkRestoreQ": "Вернуться к точке {t}? Текущие значения заменятся значениями этой точки, а состояние до восстановления останется в копиях.", "bkRestoreGo": "Вернуть", "bkCancel": "Отмена", "bkDone": "Восстановлено. Экран обновляется.", "bkExport": "Скачать файлом", "bkImport": "Загрузить файл", "bkImportQ": "Загрузить {n} записей из файла? Текущие значения заменятся содержимым файла.", "bkImportGo": "Загрузить", "bkImportBad": "Это не файл резервной копии набора инструментов.", "bkImportDone": "Загружено. Экран обновляется.", "bkNote": "Копии остаются только в браузере этого устройства. Чтобы перенести на другое устройство, скачайте файл JSON и загрузите его там.", "bkFail": "Не удалось сохранить копию."}, "ar": {"bkTitle": "نسخ احتياطي واستعادة", "bkLead": "في كل مرة تتغير قيمة تُحفظ آخر 5 لحظات تلقائيًا. إذا حذفت شيئًا بالخطأ فارجع إلى تلك اللحظة.", "bkSnapHead": "لحظات النسخ التلقائي", "bkEmpty": "عند إدخال قيم في الأدوات ستتجمع النسخ التلقائية هنا.", "bkNone": "لا يوجد نسخ تلقائي بعد", "bkSub": "آخر {n} لحظات · الأخيرة {t}", "bkLExp": "مصروفات", "bkLInc": "إيرادات", "bkLErp": "ERP", "bkLOther": "أخرى", "bkRestore": "استعادة", "bkRestoreQ": "العودة إلى لحظة {t}؟ ستُستبدل القيم الحالية بقيم تلك اللحظة، وستبقى الحالة قبل الاستعادة في النسخ.", "bkRestoreGo": "عودة", "bkCancel": "إلغاء", "bkDone": "تمت الاستعادة. يتم تحديث الشاشة.", "bkExport": "تنزيل كملف", "bkImport": "تحميل ملف", "bkImportQ": "تحميل {n} عنصرًا من الملف؟ ستُستبدل القيم الحالية بمحتوى الملف.", "bkImportGo": "تحميل", "bkImportBad": "هذا ليس ملف نسخ احتياطي لصندوق الأدوات.", "bkImportDone": "تم التحميل. يتم تحديث الشاشة.", "bkNote": "تبقى النسخ في متصفح هذا الجهاز فقط. لنقلها إلى جهاز آخر نزّل ملف JSON ثم حمّله هناك.", "bkFail": "تعذر حفظ النسخة الاحتياطية."}, "hi": {"bkTitle": "डेटा बैकअप और बहाली", "bkLead": "हर बार मान बदलने पर हाल के 5 समय-बिंदु अपने आप सहेजे जाते हैं। गलती से मिट गया हो तो उस बिंदु पर लौटें।", "bkSnapHead": "स्वचालित बैकअप समय-बिंदु", "bkEmpty": "जैसे ही आप औज़ारों में मान डालेंगे, स्वचालित बैकअप यहाँ जमा होंगे।", "bkNone": "अभी कोई स्वचालित बैकअप नहीं", "bkSub": "हाल के {n} बिंदु · पिछला {t}", "bkLExp": "खर्च", "bkLInc": "आय", "bkLErp": "ERP", "bkLOther": "अन्य", "bkRestore": "बहाल करें", "bkRestoreQ": "{t} बिंदु पर लौटें? मौजूदा मान उस बिंदु के मान से बदल जाएँगे, और बहाली से पहले की स्थिति भी बैकअप में रहेगी।", "bkRestoreGo": "लौटें", "bkCancel": "रद्द करें", "bkDone": "बहाल हो गया। स्क्रीन फिर से खुल रही है।", "bkExport": "फ़ाइल के रूप में डाउनलोड करें", "bkImport": "फ़ाइल लोड करें", "bkImportQ": "फ़ाइल से {n} प्रविष्टियाँ लोड करें? मौजूदा मान फ़ाइल की सामग्री से बदल जाएँगे।", "bkImportGo": "लोड करें", "bkImportBad": "यह टूलबॉक्स की बैकअप फ़ाइल नहीं है।", "bkImportDone": "लोड हो गया। स्क्रीन फिर से खुल रही है।", "bkNote": "बैकअप सिर्फ़ इस डिवाइस के ब्राउज़र में रहते हैं। डिवाइस बदलने के लिए JSON फ़ाइल डाउनलोड करके वहाँ लोड करें।", "bkFail": "बैकअप सहेजा नहीं जा सका।"}, "mn": {"bkTitle": "Өгөгдлийн нөөц ба сэргээлт", "bkLead": "Утга өөрчлөгдөх бүрд сүүлийн 5 цэгийг автоматаар хадгална. Андуурч устгасан бол тэр цэг рүү буцна уу.", "bkSnapHead": "Автомат нөөцийн цэгүүд", "bkEmpty": "Хэрэгсэлд утга оруулахад автомат нөөц энд хуримтлагдана.", "bkNone": "Одоогоор автомат нөөц алга", "bkSub": "Сүүлийн {n} цэг · хамгийн сүүлд {t}", "bkLExp": "Зарлага", "bkLInc": "Орлого", "bkLErp": "ERP", "bkLOther": "Бусад", "bkRestore": "Сэргээх", "bkRestoreQ": "{t} цэг рүү буцах уу? Одоогийн утгууд тэр цэгийн утгаар солигдох бөгөөд сэргээхийн өмнөх байдал нь нөөцөд үлдэнэ.", "bkRestoreGo": "Буцах", "bkCancel": "Болих", "bkDone": "Сэргээлээ. Дэлгэцийг шинэчилж байна.", "bkExport": "Файлаар татах", "bkImport": "Файл ачаалах", "bkImportQ": "Файлаас {n} бичлэг ачаалах уу? Одоогийн утгууд файлын агуулгаар солигдоно.", "bkImportGo": "Ачаалах", "bkImportBad": "Энэ нь хэрэгслийн хайрцгийн нөөц файл биш.", "bkImportDone": "Ачааллаа. Дэлгэцийг шинэчилж байна.", "bkNote": "Нөөц зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Төхөөрөмж солихдоо JSON файлыг татаж аваад тэнд ачаална уу.", "bkFail": "Нөөцийг хадгалж чадсангүй."}};
+  var ADD={"ko": {"bkTitle": "데이터 백업 · 복구", "bkLead": "값이 바뀔 때마다 최근 5시점을 자동으로 저장합니다. 잘못 지운 값이 있으면 그 시점으로 되돌리세요.", "bkSnapHead": "자동 백업 시점", "bkEmpty": "도구에 값을 넣으면 여기에 자동 백업이 쌓입니다.", "bkNone": "아직 자동 백업이 없습니다", "bkSub": "최근 {n}개 시점 · 마지막 {t}", "bkLExp": "지출", "bkLInc": "수입", "bkLErp": "ERP", "bkLOther": "기타", "bkRestore": "복구", "bkRestoreQ": "{t} 시점으로 되돌릴까요? 지금 값은 이 시점 값으로 바뀌고, 되돌리기 전 상태도 백업에 남습니다.", "bkRestoreGo": "되돌리기", "bkCancel": "취소", "bkDone": "복구했습니다. 화면을 새로 고칩니다.", "bkExport": "파일로 내려받기", "bkImport": "파일 불러오기", "bkImportQ": "파일의 {n}개 항목을 불러올까요? 지금 값은 파일 내용으로 바뀝니다.", "bkImportGo": "불러오기", "bkImportBad": "도구함 백업 파일이 아닙니다.", "bkImportDone": "불러왔습니다. 화면을 새로 고칩니다.", "bkNote": "백업은 이 기기 브라우저에만 남습니다. 기기를 바꿀 때는 JSON 파일로 내려받아 불러오세요.", "bkFail": "백업을 저장하지 못했습니다.", "bkNudgeTitle": "파일로 백업할 때가 됐습니다", "bkNudgeCnt": "변경 {n}건이 쌓였습니다", "bkNudgeAge": "{d}일 동안 파일로 저장하지 않았습니다", "bkNudgeLast": "마지막 파일 저장 {t}", "bkNudgeNever": "아직 파일로 저장한 적이 없습니다", "bkNudgeSave": "지금 파일 저장", "bkNudgeLater": "나중에"}, "en": {"bkTitle": "Data backup & restore", "bkLead": "The latest 5 points are saved automatically whenever a value changes. If you delete something by mistake, go back to that point.", "bkSnapHead": "Automatic backup points", "bkEmpty": "Values you enter in the tools will be backed up here.", "bkNone": "No automatic backup yet", "bkSub": "Latest {n} points · last {t}", "bkLExp": "Expenses", "bkLInc": "Income", "bkLErp": "ERP", "bkLOther": "Other", "bkRestore": "Restore", "bkRestoreQ": "Go back to {t}? Current values will be replaced by that point, and the state before the restore stays in the backup list.", "bkRestoreGo": "Go back", "bkCancel": "Cancel", "bkDone": "Restored. Reloading the screen.", "bkExport": "Download a file", "bkImport": "Load a file", "bkImportQ": "Load {n} entries from the file? Current values will be replaced by the file.", "bkImportGo": "Load", "bkImportBad": "This is not a toolkit backup file.", "bkImportDone": "Loaded. Reloading the screen.", "bkNote": "Backups stay in this device's browser only. To move to another device, download the JSON file and load it there.", "bkFail": "Could not save the backup.", "bkNudgeTitle": "Time to save a backup file", "bkNudgeCnt": "{n} changes have piled up", "bkNudgeAge": "No file saved for {d} days", "bkNudgeLast": "Last file saved {t}", "bkNudgeNever": "Never saved to a file yet", "bkNudgeSave": "Save a file now", "bkNudgeLater": "Later"}, "ja": {"bkTitle": "データのバックアップ・復元", "bkLead": "値が変わるたびに直近5時点を自動で保存します。誤って消した値はその時点に戻せます。", "bkSnapHead": "自動バックアップの時点", "bkEmpty": "道具に値を入れると、ここに自動バックアップがたまります。", "bkNone": "自動バックアップはまだありません", "bkSub": "直近{n}時点 · 最後 {t}", "bkLExp": "支出", "bkLInc": "収入", "bkLErp": "ERP", "bkLOther": "その他", "bkRestore": "復元", "bkRestoreQ": "{t} の時点に戻しますか？今の値はこの時点の値になり、戻す前の状態もバックアップに残ります。", "bkRestoreGo": "戻す", "bkCancel": "キャンセル", "bkDone": "復元しました。画面を更新します。", "bkExport": "ファイルに保存", "bkImport": "ファイルを読み込む", "bkImportQ": "ファイルの{n}件を読み込みますか？今の値はファイルの内容になります。", "bkImportGo": "読み込む", "bkImportBad": "道具箱のバックアップファイルではありません。", "bkImportDone": "読み込みました。画面を更新します。", "bkNote": "バックアップはこの端末のブラウザにだけ残ります。端末を変えるときはJSONファイルに保存して読み込んでください。", "bkFail": "バックアップを保存できませんでした。", "bkNudgeTitle": "ファイルへのバックアップ時です", "bkNudgeCnt": "変更が{n}件たまりました", "bkNudgeAge": "{d}日間ファイルに保存していません", "bkNudgeLast": "最後のファイル保存 {t}", "bkNudgeNever": "まだファイルに保存したことがありません", "bkNudgeSave": "今すぐファイル保存", "bkNudgeLater": "あとで"}, "zh": {"bkTitle": "数据备份·恢复", "bkLead": "每次数值变化都会自动保存最近5个时点。误删的数值可以回到那个时点。", "bkSnapHead": "自动备份时点", "bkEmpty": "在工具里填入数值后，自动备份会累积在这里。", "bkNone": "还没有自动备份", "bkSub": "最近{n}个时点 · 最后 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "恢复", "bkRestoreQ": "要回到 {t} 的时点吗？当前数值将变为该时点的数值，恢复前的状态也会留在备份中。", "bkRestoreGo": "回到该时点", "bkCancel": "取消", "bkDone": "已恢复。正在刷新页面。", "bkExport": "下载为文件", "bkImport": "导入文件", "bkImportQ": "要导入文件中的{n}项吗？当前数值将变为文件内容。", "bkImportGo": "导入", "bkImportBad": "这不是工具箱的备份文件。", "bkImportDone": "已导入。正在刷新页面。", "bkNote": "备份只留在本设备的浏览器中。更换设备时请下载JSON文件再导入。", "bkFail": "未能保存备份。", "bkNudgeTitle": "该把备份保存成文件了", "bkNudgeCnt": "已累积 {n} 项更改", "bkNudgeAge": "已 {d} 天没有保存文件", "bkNudgeLast": "上次文件保存 {t}", "bkNudgeNever": "还没有保存过文件", "bkNudgeSave": "现在保存文件", "bkNudgeLater": "稍后"}, "zh-TW": {"bkTitle": "資料備份·還原", "bkLead": "每次數值變更都會自動保存最近5個時點。誤刪的數值可以回到那個時點。", "bkSnapHead": "自動備份時點", "bkEmpty": "在工具裡填入數值後，自動備份會累積在這裡。", "bkNone": "還沒有自動備份", "bkSub": "最近{n}個時點 · 最後 {t}", "bkLExp": "支出", "bkLInc": "收入", "bkLErp": "ERP", "bkLOther": "其他", "bkRestore": "還原", "bkRestoreQ": "要回到 {t} 的時點嗎？目前數值將變成該時點的數值，還原前的狀態也會留在備份中。", "bkRestoreGo": "還原", "bkCancel": "取消", "bkDone": "已還原。正在重新整理頁面。", "bkExport": "下載為檔案", "bkImport": "匯入檔案", "bkImportQ": "要匯入檔案中的{n}項嗎？目前數值將變成檔案內容。", "bkImportGo": "匯入", "bkImportBad": "這不是工具箱的備份檔案。", "bkImportDone": "已匯入。正在重新整理頁面。", "bkNote": "備份只留在本裝置的瀏覽器中。更換裝置時請下載JSON檔案再匯入。", "bkFail": "未能儲存備份。", "bkNudgeTitle": "該把備份存成檔案了", "bkNudgeCnt": "已累積 {n} 項變更", "bkNudgeAge": "已 {d} 天沒有存成檔案", "bkNudgeLast": "上次檔案儲存 {t}", "bkNudgeNever": "還沒有存成檔案過", "bkNudgeSave": "現在儲存檔案", "bkNudgeLater": "稍後"}, "es": {"bkTitle": "Copia de seguridad y restauración", "bkLead": "Cada vez que cambia un valor se guardan automáticamente los últimos 5 puntos. Si borras algo por error, vuelve a ese punto.", "bkSnapHead": "Puntos de copia automática", "bkEmpty": "Cuando pongas valores en las herramientas, las copias se acumularán aquí.", "bkNone": "Todavía no hay copias automáticas", "bkSub": "Últimos {n} puntos · último {t}", "bkLExp": "Gastos", "bkLInc": "Ingresos", "bkLErp": "ERP", "bkLOther": "Otros", "bkRestore": "Restaurar", "bkRestoreQ": "¿Volver al punto {t}? Los valores actuales se cambiarán por los de ese punto y el estado anterior a la restauración quedará en las copias.", "bkRestoreGo": "Volver", "bkCancel": "Cancelar", "bkDone": "Restaurado. Actualizando la pantalla.", "bkExport": "Descargar un archivo", "bkImport": "Cargar un archivo", "bkImportQ": "¿Cargar {n} elementos del archivo? Los valores actuales se cambiarán por el contenido del archivo.", "bkImportGo": "Cargar", "bkImportBad": "No es un archivo de copia de la caja de herramientas.", "bkImportDone": "Cargado. Actualizando la pantalla.", "bkNote": "Las copias solo se quedan en el navegador de este dispositivo. Para cambiar de dispositivo, descarga el archivo JSON y cárgalo allí.", "bkFail": "No se pudo guardar la copia.", "bkNudgeTitle": "Es hora de guardar una copia en archivo", "bkNudgeCnt": "Hay {n} cambios acumulados", "bkNudgeAge": "Sin guardar un archivo desde hace {d} días", "bkNudgeLast": "Último archivo guardado {t}", "bkNudgeNever": "Aún no has guardado ningún archivo", "bkNudgeSave": "Guardar archivo ahora", "bkNudgeLater": "Más tarde"}, "fr": {"bkTitle": "Sauvegarde et restauration", "bkLead": "À chaque changement de valeur, les 5 derniers points sont enregistrés automatiquement. Si vous effacez quelque chose par erreur, revenez à ce point.", "bkSnapHead": "Points de sauvegarde automatique", "bkEmpty": "Les valeurs saisies dans les outils s'accumuleront ici en sauvegarde automatique.", "bkNone": "Aucune sauvegarde automatique", "bkSub": "Derniers {n} points · dernier {t}", "bkLExp": "Dépenses", "bkLInc": "Recettes", "bkLErp": "ERP", "bkLOther": "Autres", "bkRestore": "Restaurer", "bkRestoreQ": "Revenir au point {t} ? Les valeurs actuelles seront remplacées par celles de ce point, et l'état d'avant la restauration reste dans les sauvegardes.", "bkRestoreGo": "Revenir", "bkCancel": "Annuler", "bkDone": "Restauré. Actualisation de l'écran.", "bkExport": "Télécharger un fichier", "bkImport": "Charger un fichier", "bkImportQ": "Charger les {n} éléments du fichier ? Les valeurs actuelles seront remplacées par le contenu du fichier.", "bkImportGo": "Charger", "bkImportBad": "Ce n'est pas un fichier de sauvegarde de la boîte à outils.", "bkImportDone": "Chargé. Actualisation de l'écran.", "bkNote": "Les sauvegardes restent dans le navigateur de cet appareil. Pour changer d'appareil, téléchargez le fichier JSON puis chargez-le.", "bkFail": "Impossible d'enregistrer la sauvegarde.", "bkNudgeTitle": "Il est temps d'enregistrer un fichier de sauvegarde", "bkNudgeCnt": "{n} modifications se sont accumulées", "bkNudgeAge": "Aucun fichier enregistré depuis {d} jours", "bkNudgeLast": "Dernier fichier enregistré {t}", "bkNudgeNever": "Aucun fichier enregistré pour l'instant", "bkNudgeSave": "Enregistrer un fichier", "bkNudgeLater": "Plus tard"}, "de": {"bkTitle": "Datensicherung & Wiederherstellung", "bkLead": "Bei jeder Wertänderung werden die letzten 5 Zeitpunkte automatisch gespeichert. Wenn Sie etwas versehentlich löschen, gehen Sie zu diesem Zeitpunkt zurück.", "bkSnapHead": "Zeitpunkte der automatischen Sicherung", "bkEmpty": "Sobald Sie Werte in die Werkzeuge eingeben, sammeln sich hier Sicherungen.", "bkNone": "Noch keine automatische Sicherung", "bkSub": "Letzte {n} Zeitpunkte · zuletzt {t}", "bkLExp": "Ausgaben", "bkLInc": "Einnahmen", "bkLErp": "ERP", "bkLOther": "Sonstiges", "bkRestore": "Wiederherstellen", "bkRestoreQ": "Zum Zeitpunkt {t} zurückkehren? Die aktuellen Werte werden durch diesen Zeitpunkt ersetzt; der Stand davor bleibt in den Sicherungen.", "bkRestoreGo": "Zurückkehren", "bkCancel": "Abbrechen", "bkDone": "Wiederhergestellt. Der Bildschirm wird neu geladen.", "bkExport": "Als Datei herunterladen", "bkImport": "Datei laden", "bkImportQ": "{n} Einträge aus der Datei laden? Die aktuellen Werte werden durch den Dateiinhalt ersetzt.", "bkImportGo": "Laden", "bkImportBad": "Das ist keine Sicherungsdatei der Werkzeugkiste.", "bkImportDone": "Geladen. Der Bildschirm wird neu geladen.", "bkNote": "Sicherungen bleiben nur im Browser dieses Geräts. Für ein anderes Gerät die JSON-Datei herunterladen und dort laden.", "bkFail": "Die Sicherung konnte nicht gespeichert werden.", "bkNudgeTitle": "Zeit, eine Sicherungsdatei zu speichern", "bkNudgeCnt": "{n} Änderungen sind angesammelt", "bkNudgeAge": "Seit {d} Tagen keine Datei gespeichert", "bkNudgeLast": "Zuletzt gespeicherte Datei {t}", "bkNudgeNever": "Noch nie als Datei gespeichert", "bkNudgeSave": "Jetzt Datei speichern", "bkNudgeLater": "Später"}, "vi": {"bkTitle": "Sao lưu & phục hồi dữ liệu", "bkLead": "Mỗi lần giá trị thay đổi, 5 mốc gần nhất được tự động lưu. Nếu lỡ xóa, hãy quay lại mốc đó.", "bkSnapHead": "Các mốc sao lưu tự động", "bkEmpty": "Khi nhập giá trị vào công cụ, bản sao lưu tự động sẽ tích ở đây.", "bkNone": "Chưa có bản sao lưu tự động", "bkSub": "{n} mốc gần nhất · lần cuối {t}", "bkLExp": "Chi", "bkLInc": "Thu", "bkLErp": "ERP", "bkLOther": "Khác", "bkRestore": "Phục hồi", "bkRestoreQ": "Quay lại mốc {t}? Giá trị hiện tại sẽ đổi thành giá trị của mốc này, trạng thái trước khi phục hồi cũng được giữ trong bản sao lưu.", "bkRestoreGo": "Quay lại", "bkCancel": "Hủy", "bkDone": "Đã phục hồi. Đang tải lại màn hình.", "bkExport": "Tải về thành tệp", "bkImport": "Nạp tệp", "bkImportQ": "Nạp {n} mục từ tệp? Giá trị hiện tại sẽ đổi thành nội dung tệp.", "bkImportGo": "Nạp", "bkImportBad": "Đây không phải tệp sao lưu của hộp công cụ.", "bkImportDone": "Đã nạp. Đang tải lại màn hình.", "bkNote": "Bản sao lưu chỉ lưu trong trình duyệt của thiết bị này. Khi đổi thiết bị, hãy tải tệp JSON về rồi nạp lên.", "bkFail": "Không lưu được bản sao lưu.", "bkNudgeTitle": "Đã đến lúc lưu bản sao ra tệp", "bkNudgeCnt": "Đã tích lũy {n} thay đổi", "bkNudgeAge": "Đã {d} ngày chưa lưu tệp", "bkNudgeLast": "Lần lưu tệp gần nhất {t}", "bkNudgeNever": "Chưa từng lưu ra tệp", "bkNudgeSave": "Lưu tệp ngay", "bkNudgeLater": "Để sau"}, "th": {"bkTitle": "สำรองและกู้คืนข้อมูล", "bkLead": "ทุกครั้งที่ค่าเปลี่ยน ระบบจะบันทึก 5 จุดล่าสุดให้อัตโนมัติ ถ้าลบพลาดให้ย้อนกลับไปจุดนั้น", "bkSnapHead": "จุดสำรองอัตโนมัติ", "bkEmpty": "เมื่อใส่ค่าในเครื่องมือ จุดสำรองจะสะสมที่นี่", "bkNone": "ยังไม่มีจุดสำรองอัตโนมัติ", "bkSub": "{n} จุดล่าสุด · ครั้งล่าสุด {t}", "bkLExp": "รายจ่าย", "bkLInc": "รายรับ", "bkLErp": "ERP", "bkLOther": "อื่น ๆ", "bkRestore": "กู้คืน", "bkRestoreQ": "ย้อนกลับไปจุด {t} ไหม ค่าปัจจุบันจะเปลี่ยนเป็นค่าของจุดนั้น และสถานะก่อนกู้คืนจะถูกเก็บไว้ในจุดสำรองด้วย", "bkRestoreGo": "ย้อนกลับ", "bkCancel": "ยกเลิก", "bkDone": "กู้คืนแล้ว กำลังโหลดหน้าจอใหม่", "bkExport": "ดาวน์โหลดเป็นไฟล์", "bkImport": "โหลดไฟล์", "bkImportQ": "โหลด {n} รายการจากไฟล์ไหม ค่าปัจจุบันจะเปลี่ยนเป็นเนื้อหาในไฟล์", "bkImportGo": "โหลด", "bkImportBad": "ไฟล์นี้ไม่ใช่ไฟล์สำรองของกล่องเครื่องมือ", "bkImportDone": "โหลดแล้ว กำลังโหลดหน้าจอใหม่", "bkNote": "จุดสำรองเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น เมื่อเปลี่ยนเครื่องให้ดาวน์โหลดไฟล์ JSON แล้วโหลดที่นั่น", "bkFail": "บันทึกจุดสำรองไม่สำเร็จ", "bkNudgeTitle": "ถึงเวลาบันทึกไฟล์สำรองแล้ว", "bkNudgeCnt": "มีการเปลี่ยนแปลงสะสม {n} รายการ", "bkNudgeAge": "ไม่ได้บันทึกเป็นไฟล์มา {d} วัน", "bkNudgeLast": "บันทึกไฟล์ล่าสุด {t}", "bkNudgeNever": "ยังไม่เคยบันทึกเป็นไฟล์", "bkNudgeSave": "บันทึกไฟล์ตอนนี้", "bkNudgeLater": "ไว้ทีหลัง"}, "id": {"bkTitle": "Cadangan & pemulihan data", "bkLead": "Setiap kali nilai berubah, 5 titik terakhir disimpan otomatis. Jika salah hapus, kembalilah ke titik itu.", "bkSnapHead": "Titik cadangan otomatis", "bkEmpty": "Begitu Anda mengisi nilai di alat, cadangan otomatis terkumpul di sini.", "bkNone": "Belum ada cadangan otomatis", "bkSub": "{n} titik terakhir · terakhir {t}", "bkLExp": "Pengeluaran", "bkLInc": "Pemasukan", "bkLErp": "ERP", "bkLOther": "Lainnya", "bkRestore": "Pulihkan", "bkRestoreQ": "Kembali ke titik {t}? Nilai sekarang akan diganti dengan nilai titik itu, dan keadaan sebelum pemulihan tetap tersimpan di cadangan.", "bkRestoreGo": "Kembali", "bkCancel": "Batal", "bkDone": "Dipulihkan. Memuat ulang layar.", "bkExport": "Unduh sebagai file", "bkImport": "Muat file", "bkImportQ": "Muat {n} item dari file? Nilai sekarang akan diganti dengan isi file.", "bkImportGo": "Muat", "bkImportBad": "Ini bukan file cadangan kotak alat.", "bkImportDone": "Dimuat. Memuat ulang layar.", "bkNote": "Cadangan hanya tersimpan di browser perangkat ini. Untuk pindah perangkat, unduh file JSON lalu muat di sana.", "bkFail": "Cadangan gagal disimpan.", "bkNudgeTitle": "Saatnya menyimpan cadangan ke file", "bkNudgeCnt": "{n} perubahan sudah menumpuk", "bkNudgeAge": "Sudah {d} hari tidak menyimpan file", "bkNudgeLast": "File terakhir disimpan {t}", "bkNudgeNever": "Belum pernah menyimpan ke file", "bkNudgeSave": "Simpan file sekarang", "bkNudgeLater": "Nanti"}, "pt": {"bkTitle": "Backup e restauração", "bkLead": "Sempre que um valor muda, os 5 pontos mais recentes são salvos automaticamente. Se apagar algo por engano, volte a esse ponto.", "bkSnapHead": "Pontos de backup automático", "bkEmpty": "Quando você puser valores nas ferramentas, os backups se acumulam aqui.", "bkNone": "Ainda não há backup automático", "bkSub": "Últimos {n} pontos · último {t}", "bkLExp": "Gastos", "bkLInc": "Receitas", "bkLErp": "ERP", "bkLOther": "Outros", "bkRestore": "Restaurar", "bkRestoreQ": "Voltar ao ponto {t}? Os valores atuais serão trocados pelos desse ponto, e o estado antes da restauração fica nos backups.", "bkRestoreGo": "Voltar", "bkCancel": "Cancelar", "bkDone": "Restaurado. Recarregando a tela.", "bkExport": "Baixar como arquivo", "bkImport": "Carregar arquivo", "bkImportQ": "Carregar {n} itens do arquivo? Os valores atuais serão trocados pelo conteúdo do arquivo.", "bkImportGo": "Carregar", "bkImportBad": "Este não é um arquivo de backup da caixa de ferramentas.", "bkImportDone": "Carregado. Recarregando a tela.", "bkNote": "Os backups ficam só no navegador deste aparelho. Para mudar de aparelho, baixe o arquivo JSON e carregue-o lá.", "bkFail": "Não foi possível salvar o backup.", "bkNudgeTitle": "É hora de salvar um arquivo de cópia de segurança", "bkNudgeCnt": "{n} alterações acumuladas", "bkNudgeAge": "Sem salvar um arquivo há {d} dias", "bkNudgeLast": "Último arquivo salvo {t}", "bkNudgeNever": "Ainda não salvou nenhum arquivo", "bkNudgeSave": "Salvar arquivo agora", "bkNudgeLater": "Depois"}, "it": {"bkTitle": "Backup e ripristino", "bkLead": "Ogni volta che un valore cambia, gli ultimi 5 punti vengono salvati automaticamente. Se cancelli qualcosa per errore, torna a quel punto.", "bkSnapHead": "Punti di backup automatico", "bkEmpty": "Quando inserisci valori negli strumenti, i backup automatici si accumulano qui.", "bkNone": "Nessun backup automatico", "bkSub": "Ultimi {n} punti · ultimo {t}", "bkLExp": "Spese", "bkLInc": "Entrate", "bkLErp": "ERP", "bkLOther": "Altro", "bkRestore": "Ripristina", "bkRestoreQ": "Tornare al punto {t}? I valori attuali saranno sostituiti da quelli di quel punto e lo stato precedente al ripristino resta nei backup.", "bkRestoreGo": "Torna", "bkCancel": "Annulla", "bkDone": "Ripristinato. Aggiornamento dello schermo.", "bkExport": "Scarica come file", "bkImport": "Carica un file", "bkImportQ": "Caricare {n} voci dal file? I valori attuali saranno sostituiti dal contenuto del file.", "bkImportGo": "Carica", "bkImportBad": "Non è un file di backup della cassetta degli attrezzi.", "bkImportDone": "Caricato. Aggiornamento dello schermo.", "bkNote": "I backup restano solo nel browser di questo dispositivo. Per cambiare dispositivo, scarica il file JSON e caricalo lì.", "bkFail": "Impossibile salvare il backup.", "bkNudgeTitle": "È ora di salvare un file di backup", "bkNudgeCnt": "Ci sono {n} modifiche accumulate", "bkNudgeAge": "Nessun file salvato da {d} giorni", "bkNudgeLast": "Ultimo file salvato {t}", "bkNudgeNever": "Non hai mai salvato un file", "bkNudgeSave": "Salva file ora", "bkNudgeLater": "Più tardi"}, "ru": {"bkTitle": "Резервная копия и восстановление", "bkLead": "При каждом изменении значения автоматически сохраняются 5 последних точек. Если что-то удалено по ошибке, вернитесь к этой точке.", "bkSnapHead": "Точки автосохранения", "bkEmpty": "Как только вы введёте значения в инструменты, здесь начнут накапливаться копии.", "bkNone": "Автосохранений пока нет", "bkSub": "Последние {n} точек · последняя {t}", "bkLExp": "Расходы", "bkLInc": "Доходы", "bkLErp": "ERP", "bkLOther": "Прочее", "bkRestore": "Восстановить", "bkRestoreQ": "Вернуться к точке {t}? Текущие значения заменятся значениями этой точки, а состояние до восстановления останется в копиях.", "bkRestoreGo": "Вернуть", "bkCancel": "Отмена", "bkDone": "Восстановлено. Экран обновляется.", "bkExport": "Скачать файлом", "bkImport": "Загрузить файл", "bkImportQ": "Загрузить {n} записей из файла? Текущие значения заменятся содержимым файла.", "bkImportGo": "Загрузить", "bkImportBad": "Это не файл резервной копии набора инструментов.", "bkImportDone": "Загружено. Экран обновляется.", "bkNote": "Копии остаются только в браузере этого устройства. Чтобы перенести на другое устройство, скачайте файл JSON и загрузите его там.", "bkFail": "Не удалось сохранить копию.", "bkNudgeTitle": "Пора сохранить резервную копию в файл", "bkNudgeCnt": "Накопилось изменений: {n}", "bkNudgeAge": "Файл не сохранялся {d} дн.", "bkNudgeLast": "Последнее сохранение файла {t}", "bkNudgeNever": "Файл ещё ни разу не сохранялся", "bkNudgeSave": "Сохранить файл сейчас", "bkNudgeLater": "Позже"}, "ar": {"bkTitle": "نسخ احتياطي واستعادة", "bkLead": "في كل مرة تتغير قيمة تُحفظ آخر 5 لحظات تلقائيًا. إذا حذفت شيئًا بالخطأ فارجع إلى تلك اللحظة.", "bkSnapHead": "لحظات النسخ التلقائي", "bkEmpty": "عند إدخال قيم في الأدوات ستتجمع النسخ التلقائية هنا.", "bkNone": "لا يوجد نسخ تلقائي بعد", "bkSub": "آخر {n} لحظات · الأخيرة {t}", "bkLExp": "مصروفات", "bkLInc": "إيرادات", "bkLErp": "ERP", "bkLOther": "أخرى", "bkRestore": "استعادة", "bkRestoreQ": "العودة إلى لحظة {t}؟ ستُستبدل القيم الحالية بقيم تلك اللحظة، وستبقى الحالة قبل الاستعادة في النسخ.", "bkRestoreGo": "عودة", "bkCancel": "إلغاء", "bkDone": "تمت الاستعادة. يتم تحديث الشاشة.", "bkExport": "تنزيل كملف", "bkImport": "تحميل ملف", "bkImportQ": "تحميل {n} عنصرًا من الملف؟ ستُستبدل القيم الحالية بمحتوى الملف.", "bkImportGo": "تحميل", "bkImportBad": "هذا ليس ملف نسخ احتياطي لصندوق الأدوات.", "bkImportDone": "تم التحميل. يتم تحديث الشاشة.", "bkNote": "تبقى النسخ في متصفح هذا الجهاز فقط. لنقلها إلى جهاز آخر نزّل ملف JSON ثم حمّله هناك.", "bkFail": "تعذر حفظ النسخة الاحتياطية.", "bkNudgeTitle": "حان وقت حفظ نسخة احتياطية في ملف", "bkNudgeCnt": "تراكمت {n} تغييرات", "bkNudgeAge": "لم يُحفظ أي ملف منذ {d} أيام", "bkNudgeLast": "آخر حفظ للملف {t}", "bkNudgeNever": "لم تحفظ أي ملف بعد", "bkNudgeSave": "احفظ ملفًا الآن", "bkNudgeLater": "لاحقًا"}, "hi": {"bkTitle": "डेटा बैकअप और बहाली", "bkLead": "हर बार मान बदलने पर हाल के 5 समय-बिंदु अपने आप सहेजे जाते हैं। गलती से मिट गया हो तो उस बिंदु पर लौटें।", "bkSnapHead": "स्वचालित बैकअप समय-बिंदु", "bkEmpty": "जैसे ही आप औज़ारों में मान डालेंगे, स्वचालित बैकअप यहाँ जमा होंगे।", "bkNone": "अभी कोई स्वचालित बैकअप नहीं", "bkSub": "हाल के {n} बिंदु · पिछला {t}", "bkLExp": "खर्च", "bkLInc": "आय", "bkLErp": "ERP", "bkLOther": "अन्य", "bkRestore": "बहाल करें", "bkRestoreQ": "{t} बिंदु पर लौटें? मौजूदा मान उस बिंदु के मान से बदल जाएँगे, और बहाली से पहले की स्थिति भी बैकअप में रहेगी।", "bkRestoreGo": "लौटें", "bkCancel": "रद्द करें", "bkDone": "बहाल हो गया। स्क्रीन फिर से खुल रही है।", "bkExport": "फ़ाइल के रूप में डाउनलोड करें", "bkImport": "फ़ाइल लोड करें", "bkImportQ": "फ़ाइल से {n} प्रविष्टियाँ लोड करें? मौजूदा मान फ़ाइल की सामग्री से बदल जाएँगे।", "bkImportGo": "लोड करें", "bkImportBad": "यह टूलबॉक्स की बैकअप फ़ाइल नहीं है।", "bkImportDone": "लोड हो गया। स्क्रीन फिर से खुल रही है।", "bkNote": "बैकअप सिर्फ़ इस डिवाइस के ब्राउज़र में रहते हैं। डिवाइस बदलने के लिए JSON फ़ाइल डाउनलोड करके वहाँ लोड करें।", "bkFail": "बैकअप सहेजा नहीं जा सका।", "bkNudgeTitle": "फ़ाइल में बैकअप सहेजने का समय है", "bkNudgeCnt": "{n} बदलाव जमा हो गए हैं", "bkNudgeAge": "{d} दिनों से कोई फ़ाइल नहीं सहेजी गई", "bkNudgeLast": "पिछली फ़ाइल सेव {t}", "bkNudgeNever": "अभी तक कोई फ़ाइल नहीं सहेजी", "bkNudgeSave": "अभी फ़ाइल सहेजें", "bkNudgeLater": "बाद में"}, "mn": {"bkTitle": "Өгөгдлийн нөөц ба сэргээлт", "bkLead": "Утга өөрчлөгдөх бүрд сүүлийн 5 цэгийг автоматаар хадгална. Андуурч устгасан бол тэр цэг рүү буцна уу.", "bkSnapHead": "Автомат нөөцийн цэгүүд", "bkEmpty": "Хэрэгсэлд утга оруулахад автомат нөөц энд хуримтлагдана.", "bkNone": "Одоогоор автомат нөөц алга", "bkSub": "Сүүлийн {n} цэг · хамгийн сүүлд {t}", "bkLExp": "Зарлага", "bkLInc": "Орлого", "bkLErp": "ERP", "bkLOther": "Бусад", "bkRestore": "Сэргээх", "bkRestoreQ": "{t} цэг рүү буцах уу? Одоогийн утгууд тэр цэгийн утгаар солигдох бөгөөд сэргээхийн өмнөх байдал нь нөөцөд үлдэнэ.", "bkRestoreGo": "Буцах", "bkCancel": "Болих", "bkDone": "Сэргээлээ. Дэлгэцийг шинэчилж байна.", "bkExport": "Файлаар татах", "bkImport": "Файл ачаалах", "bkImportQ": "Файлаас {n} бичлэг ачаалах уу? Одоогийн утгууд файлын агуулгаар солигдоно.", "bkImportGo": "Ачаалах", "bkImportBad": "Энэ нь хэрэгслийн хайрцгийн нөөц файл биш.", "bkImportDone": "Ачааллаа. Дэлгэцийг шинэчилж байна.", "bkNote": "Нөөц зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Төхөөрөмж солихдоо JSON файлыг татаж аваад тэнд ачаална уу.", "bkFail": "Нөөцийг хадгалж чадсангүй.", "bkNudgeTitle": "Файлаар нөөцлөх цаг боллоо", "bkNudgeCnt": "{n} өөрчлөлт хуримтлагдлаа", "bkNudgeAge": "{d} хоног файлд хадгалаагүй байна", "bkNudgeLast": "Хамгийн сүүлд файлд хадгалсан {t}", "bkNudgeNever": "Файлд хадгалаагүй байна", "bkNudgeSave": "Одоо файлд хадгалах", "bkNudgeLater": "Дараа"}};
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
@@ -21266,9 +21302,13 @@ try{ window.TKAPP = window.TKAPP || {};
 var NS = "tkc.";                       /* 백업 전용 이름공간 — 감시 제외 */
 var K_LAST = NS + "last";              /* localStorage 백업 슬롯(최신 1개) */
 var K_RING = NS + "ring";              /* IndexedDB를 못 쓸 때의 5개 링 */
+var K_META = NS + "meta";              /* 파일 백업 알림 메타(감시 제외) */
 var MAX = 5;
 var DEBOUNCE = 420;
 var SLOT_LIMIT = 240000;               /* 슬롯에 넣을 최대 글자 수 */
+var NUDGE_COUNT = 10;                  /* 파일 백업 뒤 이만큼 변경이 쌓이면 알림 */
+var NUDGE_DAYS = 7;                    /* 파일 백업 없이 이만큼 지나면 알림 */
+var DAY = 86400000;
 
 var SETTING = /(^|[.:])(lang|fs|rates|pay)$/;   /* 언어·글씨 크기 등 화면 설정 */
 function isDataKey(k){
@@ -21347,6 +21387,116 @@ function counts(data){
     else c.o++;
   }
   return c;
+}
+
+/* ── 파일 백업 권장 알림 ──────────────────────────────────
+   · tkc.meta 에 마지막 파일 내려받기 시각과 그 뒤 변경 건수를 남긴다.
+   · 데이터가 바뀔 때마다 changesSinceExport 를 1씩 올린다(설정 키·백업 키 제외).
+   · 내려받기를 마치면 lastExportAt=지금, changesSinceExport=0 으로 풀려 배지가 즉시 사라진다.
+   · 한 번도 내려받지 않았으면 첫 기록 뒤 10건이 쌓이거나 7일이 지나고 데이터가
+     있을 때만 띄운다(처음부터 재촉하지 않는다).
+   ────────────────────────────────────────────────────────── */
+var meta = { lastExportAt:0, changesSinceExport:0, firstChangeAt:0,
+             snoozeUntil:0, snoozeChanges:0 };
+var nudgeEl, nudgeDetailEl, nudgeSaveBtn, nudgeLaterBtn;
+
+function num(v){
+  v = Number(v);
+  return isFinite(v) && v > 0 ? v : 0;
+}
+function readMeta(){
+  try{
+    var raw = localStorage.getItem(K_META);
+    if(!raw) return null;
+    var o = JSON.parse(raw);
+    return (o && typeof o === "object") ? o : null;
+  }catch(e){ return null; }
+}
+function saveMeta(){
+  try{ localStorage.setItem(K_META, JSON.stringify(meta)); }catch(e){}
+}
+function endOfToday(){
+  var d = new Date();
+  d.setHours(24, 0, 0, 0);          /* 오늘 하루만 숨긴다 → 자정에 다시 볼 수 있다 */
+  return d.getTime();
+}
+function countChange(){
+  if(!meta.firstChangeAt) meta.firstChangeAt = Date.now();
+  meta.changesSinceExport = (meta.changesSinceExport | 0) + 1;
+  saveMeta();
+  renderNudge();
+}
+/* k 의 값이 실제로 달라졌을 때만 1건으로 센다. next=null 이면 삭제. */
+function dataChange(k, next){
+  var prev;
+  try{ prev = localStorage.getItem(k); }catch(e){ prev = null; }
+  if(prev === next) return false;
+  if(k.indexOf("tk.sh.line.") === 0 &&
+     (prev === null || blankLine(prev)) &&
+     (next === null || blankLine(next))) return false;   /* 빈 대본 줄은 사용자 데이터가 아니다 */
+  countChange();
+  return true;
+}
+/* 띄울 조건을 만족하면 {n, days, byCount, byDays, last} 를, 아니면 null 을 준다 */
+function nudgeInfo(){
+  var n = meta.changesSinceExport | 0;
+  var cur = counts(collect());
+  if(!cur.t) return null;                       /* 백업할 값이 없으면 재촉하지 않는다 */
+  var base = num(meta.lastExportAt) || num(meta.firstChangeAt);
+  if(!base) return null;                        /* 아직 기록이 없다 */
+  var gap = Date.now() - base;
+  if(gap < 0) gap = 0;
+  var days = Math.floor(gap / DAY);
+  var byCount = n >= NUDGE_COUNT;
+  var byDays = days >= NUDGE_DAYS;
+  if(!byCount && !byDays) return null;
+  /* '나중에' — 오늘 안이면서 그 뒤로 새 변경이 없으면 숨긴다 */
+  if(num(meta.snoozeUntil) && Date.now() < meta.snoozeUntil && n <= (meta.snoozeChanges | 0)) return null;
+  return { n:n, days:days, byCount:byCount, byDays:byDays, last:num(meta.lastExportAt) };
+}
+function renderNudge(){
+  if(!nudgeEl) return;
+  var v = nudgeInfo();
+  if(!v){ nudgeEl.hidden = true; return; }
+  var parts = [];
+  if(v.byCount) parts.push(fmt(t("bkNudgeCnt"), { n:v.n }));
+  if(v.byDays) parts.push(fmt(t("bkNudgeAge"), { d:v.days }));
+  parts.push(v.last ? fmt(t("bkNudgeLast"), { t: fmtTime(v.last) }) : t("bkNudgeNever"));
+  if(nudgeDetailEl) nudgeDetailEl.textContent = parts.join(" · ");
+  nudgeEl.hidden = false;
+}
+function markExported(){
+  meta.lastExportAt = Date.now();
+  meta.changesSinceExport = 0;
+  meta.firstChangeAt = 0;
+  meta.snoozeUntil = 0;
+  meta.snoozeChanges = 0;
+  saveMeta();
+  renderNudge();
+}
+function nudgeLater(){
+  meta.snoozeUntil = endOfToday();
+  meta.snoozeChanges = meta.changesSinceExport | 0;
+  saveMeta();
+  renderNudge();
+}
+function loadMeta(){
+  var o = readMeta();
+  if(o){
+    meta.lastExportAt = num(o.lastExportAt);
+    meta.changesSinceExport = num(o.changesSinceExport);
+    meta.firstChangeAt = num(o.firstChangeAt);
+    meta.snoozeUntil = num(o.snoozeUntil);
+    meta.snoozeChanges = num(o.snoozeChanges);
+  }
+  if(!meta.firstChangeAt && counts(collect()).t){
+    /* 이 기능 전부터 있던 값이면 가장 오래된 자동 백업 시각을 첫 기록으로 본다 */
+    var i, earliest = 0;
+    for(i = 0; i < list.length; i++){
+      if(list[i].at && (!earliest || list[i].at < earliest)) earliest = list[i].at;
+    }
+    if(earliest){ meta.firstChangeAt = earliest; saveMeta(); }
+  }
 }
 
 /* ── 저장소 ─────────────────────────────────────────────── */
@@ -21538,15 +21688,32 @@ function flush(){
     if(!proto || proto.__tkBackup) return;
     var _set = proto.setItem, _rem = proto.removeItem, _clr = proto.clear;
     proto.setItem = function(k, v){
-      if(!writing && isDataKey(String(k))) noteMutation();
+      var key = String(k), val = String(v);
+      if(!writing && isDataKey(key)){
+        noteMutation();
+        dataChange(key, val);           /* 파일 백업 알림: 변경 1건으로 센다 */
+      }
       return _set.apply(this, arguments);
     };
     proto.removeItem = function(k){
-      if(!writing && isDataKey(String(k))) noteMutation();
+      var key = String(k);
+      if(!writing && isDataKey(key)){
+        noteMutation();
+        dataChange(key, null);
+      }
       return _rem.apply(this, arguments);
     };
     proto.clear = function(){
-      if(!writing) noteMutation();
+      if(!writing){
+        noteMutation();
+        var has = false;
+        try{
+          for(var i = 0; i < localStorage.length; i++){
+            if(isDataKey(localStorage.key(i))){ has = true; break; }
+          }
+        }catch(e){}
+        if(has) countChange();          /* 한꺼번에 지운 것은 1건으로 센다 */
+      }
       return _clr.apply(this, arguments);
     };
     proto.__tkBackup = 1;
@@ -21653,6 +21820,7 @@ function applyData(src, doneText){
     writing = false;
   }
   lastSavedSig = signature(collect());
+  countChange();                 /* 복구·불러오기는 데이터를 바꾼다 → 백업 알림에 1건으로 센다 */
   msg(doneText, "ok");
   setTimeout(function(){ try{ location.reload(); }catch(e){} }, 900);
 }
@@ -21683,6 +21851,7 @@ function doExport(){
       try{ URL.revokeObjectURL(url); }catch(e){}
       try{ a.parentNode.removeChild(a); }catch(e){}
     }, 5000);
+    markExported();              /* 이 시점으로 파일 백업 완료 → 알림 배지 해제 */
     msg("", "");
   }catch(e){
     msg(t("bkFail"), "err");
@@ -21750,6 +21919,10 @@ function start(){
   exportBtn = document.getElementById("bkExport");
   fileInput = document.getElementById("bkFile");
   msgEl = document.getElementById("bkMsg");
+  nudgeEl = document.getElementById("bkNudge");
+  nudgeDetailEl = document.getElementById("bkNudgeDetail");
+  nudgeSaveBtn = document.getElementById("bkNudgeSave");
+  nudgeLaterBtn = document.getElementById("bkNudgeLater");
 
   head.addEventListener("click", function(){
     var open = panel.hidden;
@@ -21792,9 +21965,12 @@ function start(){
   });
   exportBtn.addEventListener("click", doExport);
   fileInput.addEventListener("change", onFile);
+  if(nudgeSaveBtn) nudgeSaveBtn.addEventListener("click", doExport);
+  if(nudgeLaterBtn) nudgeLaterBtn.addEventListener("click", nudgeLater);
 
   document.addEventListener("visibilitychange", function(){
     if(document.visibilityState === "hidden") flush();
+    else renderNudge();           /* 다시 열였을 때 날짜·건수 기준을 다시 본다 */
   });
   window.addEventListener("pagehide", flush);
 
@@ -21816,12 +21992,14 @@ function start(){
 
   /* 언어가 바뀌면 동적 문구(시각·건수·버튼)를 다시 그린다 */
   window.TKAPP = window.TKAPP || {};
-  window.TKAPP.bk = { setLang: function(){ render(); } };
+  window.TKAPP.bk = { setLang: function(){ render(); renderNudge(); } };
 }
 
 function afterLoad(){
   lastSavedSig = list.length ? signature(list[0].data) : null;
+  loadMeta();
   render();
+  renderNudge();
   var cur = collect();
   if(signature(cur) !== lastSavedSig) save(cur, "auto");
 }
