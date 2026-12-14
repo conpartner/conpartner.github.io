@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="1인기업이나 소상공인의 비용 지출을 놓치지 않고 매일 일기처럼 입력하고 관리. 영수증 사진·수기 입력, 외화 환율 적용 100원 절사, 정기 지출 알림, 기간별·주기별 통계.">
+<meta name="description" content="1인기업이나 소상공인의 비용 지출을 놓치지 않고 매일 일기처럼 입력하고 관리. 품목·금액 수기 입력, 외화 환율 적용 100원 절사, 정기 지출 알림, 기간별·주기별 통계.">
 <meta name="theme-color" content="#FFFBF6">
 <title>지출일기 | 매일 쓰는 1인기업·소상공인 지출 장부 — 피클 스튜디오</title>
-<meta name="description" content="영수증 사진과 수기 입력으로 매일 지출을 일기처럼 기록합니다. 외화 환율을 적용해 100원 이하를 절사하고, 정기 지출은 일정·알림과 연결하며, 기간별·주기별 통계와 개인용·사업용 구분까지. 설치도 로그인도 없이 브라우저에서 무료로 씁니다.">
-<meta name="keywords" content="지출일기, 지출 관리, 소상공인 장부, 1인기업 지출, 영수증 입력, 외화 환율, 100원 절사, 정기 지출 알림, 지출 통계, 무료 가계부, 피클스튜디오">
+<meta name="description" content="품목과 금액을 수기로 입력해 매일 지출을 일기처럼 기록합니다. 외화 환율을 적용해 100원 이하를 절사하고, 정기 지출은 일정·알림과 연결하며, 기간별·주기별 통계·품목별 현황·체크박스 일괄 삭제와 개인용·사업용 구분까지. 설치도 로그인도 없이 브라우저에서 무료로 씁니다.">
+<meta name="keywords" content="지출일기, 지출 관리, 소상공인 장부, 1인기업 지출, 품목 입력, 외화 환율, 100원 절사, 정기 지출 알림, 지출 통계, 무료 가계부, 피클스튜디오">
 <meta name="author" content="피클 스튜디오 (Pickle Studio)">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://conpartner.github.io/expense-diary.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
 <meta property="og:title" content="지출일기 | 매일 쓰는 1인기업·소상공인 지출 장부">
-<meta property="og:description" content="영수증 사진·수기 입력으로 매일 지출을 기록. 외화 환율 100원 절사, 정기 지출 알림 연동, 기간별·주기별 통계. 무료, 설치 없음.">
+<meta property="og:description" content="품목·금액 수기 입력으로 매일 지출을 기록. 외화 환율 100원 절사, 정기 지출 알림 연동, 기간별·주기별 통계와 품목별 현황. 무료, 설치 없음.">
 <meta property="og:url" content="https://conpartner.github.io/expense-diary.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="지출일기 — 피클 스튜디오">
-<meta name="twitter:description" content="매일 지출을 일기처럼. 영수증 사진·수기 입력·외화 환율 절사·정기 지출 알림·기간별 통계.">
+<meta name="twitter:description" content="매일 지출을 일기처럼. 품목·금액 수기 입력·외화 환율 절사·정기 지출 알림·기간별 통계.">
 <meta name="twitter:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/expense-diary-icon-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="assets/expense-diary-icon-180.png">
@@ -41,10 +41,10 @@
   "operatingSystem": "웹 브라우저",
   "inLanguage": ["ko", "en", "ja", "zh"],
   "isAccessibleForFree": true,
-  "description": "1인기업과 소상공인이 매일 지출을 일기처럼 기록하는 무료 지출 장부. 영수증 사진과 수기 입력, 외화 환율 적용과 100원 이하 절사, 정기 지출 일정·알림 연동, 기간별·주기별 통계, 개인용·사업용 구분.",
+  "description": "1인기업과 소상공인이 매일 지출을 일기처럼 기록하는 무료 지출 장부. 품목과 금액 수기 입력, 외화 환율 적용과 100원 이하 절사, 정기 지출 일정·알림 연동, 기간별·주기별 통계와 품목별 현황, 체크박스 일괄 삭제, 개인용·사업용 구분.",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
   "featureList": [
-    "영수증 사진 선택과 미리보기, 영수증 글자 붙여넣기 자동 채우기",
+    "기존 품목 선택과 새 품목 입력",
     "수기 입력 (품목부터 바로 입력)",
     "기존 품목 스크롤 선택과 단위·목적 자동 연동",
     "외화(KRW·USD·JPY·EUR·CNY) 환율 적용과 100원 이하 절사",
@@ -231,40 +231,6 @@ h1.ttl{
 .today .tsep{flex:1 1 auto}
 .today .tsum{font-size:1.14rem;font-weight:800;color:var(--stamp)}
 
-/* ── 입력 방식 스퀘어클 버튼 ───────────────────────────── */
-.methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0 0}
-.method{
-  border:1px solid var(--line);background:var(--card);border-radius:26px;
-  padding:15px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;
-  box-shadow:var(--shadow);cursor:pointer;text-align:center;min-width:0;
-  transition:transform .13s ease, box-shadow .13s ease;
-}
-.method:active{transform:scale(.972);box-shadow:0 4px 12px rgba(46,35,18,.12)}
-.sq{
-  width:60px;height:60px;border-radius:19px;display:grid;place-items:center;
-  font-size:29px;line-height:1;
-  box-shadow:0 9px 18px rgba(46,35,18,.18), inset 0 1px 0 rgba(255,255,255,.42);
-}
-.sq.a{background:linear-gradient(157deg,#FFC873 0%,#F07C36 58%,#D0461C 100%)}
-.sq.b{background:linear-gradient(157deg,#9AD6BC 0%,#318F73 58%,#175C4A 100%)}
-.mwrap{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;max-width:100%}
-.m-t{display:block;font-size:min(.95rem, 4.3vw);font-weight:800;color:var(--ink);line-height:1.25;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-.m-s{display:block;font-size:min(.7rem, 3.1vw);color:var(--muted);line-height:1.3;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
-/* 번역어가 긴 언어(독·이·러)만 한 단계 작게 */
-html:lang(de) .method .m-t,
-html:lang(it) .method .m-t,
-html:lang(ru) .method .m-t{font-size:min(.95rem, 4.05vw)}
-html:lang(it) .method .m-t{font-size:min(.95rem, 3.6vw)}
-html:lang(de) .method .m-s{font-size:min(.7rem, 2.95vw)}
-@media (min-width:520px){
-  .methods{grid-template-columns:1fr 1fr;gap:14px}
-  .method{flex-direction:row;align-items:center;justify-content:flex-start;gap:13px;padding:16px 16px;text-align:left}
-  .method .mwrap{min-width:0;align-items:flex-start}
-  .m-t{font-size:.95rem}
-  .m-s{font-size:.7rem}
-  .sq{width:56px;height:56px;flex:0 0 auto}
-}
-
 /* ── 카드 · 토글 ──────────────────────────────────────── */
 .main{display:grid;gap:14px;margin:14px 0 0;min-width:0}
 @media (min-width:900px){
@@ -282,10 +248,6 @@ html:lang(de) .method .m-s{font-size:min(.7rem, 2.95vw)}
 @media (min-width:520px){ .card-in{padding:17px 17px 19px} }
 .card-head{display:flex;align-items:center;gap:8px;margin:0 0 4px}
 .card-head h2{font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-.chip-mode{
-  margin-left:auto;font-size:.66rem;font-weight:800;letter-spacing:.02em;
-  color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;
-}
 .tg{border-top:1px dashed var(--line)}
 .tg:first-of-type{border-top:0}
 .tg-head{
@@ -294,7 +256,6 @@ html:lang(de) .method .m-s{font-size:min(.7rem, 2.95vw)}
 }
 .tg-head.lead{padding:12px 2px}
 .tg-head.lead .tg-t{font-size:1rem}
-.tg-head .chip-mode{flex:0 0 auto}
 .tg-t{font-size:.9rem;font-weight:800;color:var(--ink);min-width:0}
 .tg-meta{margin-left:auto;font-size:.68rem;color:var(--muted);text-align:right;min-width:0}
 .chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease}
@@ -339,9 +300,9 @@ textarea.inp{resize:vertical;min-height:62px}
 .pick .pv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick.ph{color:var(--muted);font-weight:600}
 .picklist{
-  margin:6px 0 0;max-height:238px;overflow-y:auto;overscroll-behavior:contain;
+  margin:6px 0 12px;max-height:238px;overflow-y:auto;overscroll-behavior:contain;
   border:1px solid var(--line);border-radius:12px;background:var(--card);
-  box-shadow:0 12px 26px rgba(46,35,18,.14);
+  box-shadow:0 4px 10px rgba(46,35,18,.10);
 }
 .picklist button{
   width:100%;display:flex;align-items:baseline;gap:8px;text-align:left;
@@ -430,37 +391,6 @@ textarea.inp{resize:vertical;min-height:62px}
 .empty{padding:16px 2px;font-size:.84rem;color:var(--muted);line-height:1.6}
 .empty .exbtn{margin-top:8px}
 
-/* 영수증 사진 패널 */
-.photo{margin:14px 0 0}
-.shot{
-  margin:2px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;
-  background:var(--soft);display:grid;place-items:center;min-height:96px;
-}
-.shot img{display:block;width:100%;max-height:320px;object-fit:contain}
-.pstat{margin:9px 0 0;font-size:.8rem;line-height:1.55;color:var(--body)}
-.pstat b{color:var(--ink)}
-.orec{margin:11px 0 0;border:1px dashed var(--line-2);border-radius:12px;overflow:hidden}
-.orec li{display:flex;align-items:center;gap:9px;padding:7px 11px;border-bottom:1px dashed var(--line)}
-.orec li:last-child{border-bottom:0}
-.orec .ok-l{flex:0 0 auto;width:4.4em;font-size:.74rem;font-weight:800;color:var(--muted)}
-.orec .ok-v{flex:1 1 auto;min-width:0;font-size:.84rem;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.orec .ok-s{flex:0 0 auto;font-size:.64rem;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}
-.orec .ok-s.on{color:var(--biz);border-color:rgba(29,106,86,.35);background:var(--biz-soft)}
-.paste{margin:13px 0 0;border-top:1px dashed var(--line-2);padding-top:11px}
-.paste textarea{width:100%;min-height:74px;border:1px solid var(--line);background:var(--soft);border-radius:11px;padding:9px 10px;color:var(--ink);-webkit-appearance:none;appearance:none}
-.paste textarea:focus{outline:2px solid var(--accent);border-color:var(--accent)}
-.paste .prow{margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.queue{margin:12px 0 0}
-.queue h4{font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin:0 0 6px}
-.qrow{
-  width:100%;display:flex;align-items:baseline;gap:8px;text-align:left;
-  border:1px solid var(--line);background:var(--soft);border-radius:10px;
-  padding:8px 10px;margin:0 0 6px;cursor:pointer;
-}
-.qrow:active{background:var(--accent-soft)}
-.qrow .qn{flex:1 1 auto;min-width:0;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.qrow .qm{flex:0 0 auto;font-size:.72rem;color:var(--muted);font-family:var(--mono)}
-
 /* ── 통계 ────────────────────────────────────────────── */
 .filters{margin:4px 0 0}
 .dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
@@ -523,10 +453,29 @@ textarea.inp{resize:vertical;min-height:62px}
 .schip i{font-style:normal;font-size:.66rem;padding-left:2px}
 
 /* 지출 일기 목록 */
+.listbar{
+  margin:2px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  border-top:1px dashed var(--line-2);padding-top:9px;
+}
+.listbar .chkall{
+  display:flex;align-items:center;gap:7px;min-height:34px;
+  font-size:.8rem;font-weight:800;color:var(--body);cursor:pointer;
+}
+.listbar input[type="checkbox"]{
+  width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--accent);
+}
+.listbar .bulk{margin-left:auto;padding:7px 12px;font-size:.8rem;border-radius:10px}
+.listbar .bulk:disabled{opacity:.42;cursor:default}
+.listbar .confirm{font-size:.78rem;font-weight:800;color:var(--stamp)}
 .erow{border-top:1px dashed var(--line);padding:2px 0}
 .erow-main{
-  width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;
-  text-align:left;border:0;background:transparent;padding:9px 2px;cursor:pointer;
+  width:100%;display:grid;grid-template-columns:auto minmax(0,1fr);
+  gap:0 10px;align-items:start;padding:9px 2px;
+}
+.erow-main .rchk{width:20px;height:20px;margin:5px 0 0;flex:0 0 auto;accent-color:var(--accent)}
+.erow-btn{
+  width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:1px 10px;text-align:left;border:0;background:transparent;padding:0;cursor:pointer;
 }
 .erow-main .e-name{font-weight:800;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .erow-main .e-amt{font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
@@ -634,6 +583,27 @@ textarea.inp{resize:vertical;min-height:62px}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
 }
+/* inui:start — 입력·UI 6대 표준 ④커서·포커스 링 ⑥줄바꿈 */
+:root{--in-pt:var(--accent, #2563EB);--in-halo:var(--accent-soft, #E8F0FF)}
+input,textarea,select{caret-color:var(--in-pt)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+textarea:focus,
+select:focus{
+  outline:2px solid var(--in-pt) !important;
+  outline-offset:1px;
+  border-color:var(--in-pt) !important;
+  box-shadow:0 0 0 4px var(--in-halo) !important;
+}
+input[type="checkbox"]:focus,input[type="radio"]:focus,input[type="file"]:focus{
+  outline:none;box-shadow:none;
+}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{
+  outline:2px solid var(--in-pt) !important;
+  outline-offset:2px;
+}
+/* ⑥ 엔터로 줄바꿈한 메모를 목록 상세에서도 그대로 보여 준다 */
+.dl dd{white-space:pre-line}
+/* inui:end */
 /* man:start */
 
 /* ══ 📖 사용 설명서 · Q&A (2026-12-14) ══════════════════════════
@@ -710,27 +680,6 @@ textarea.inp{resize:vertical;min-height:62px}
 [dir="rtl"] .man-tx,[dir="rtl"] .man-q,[dir="rtl"] .man-a{text-align:right}
 
 /* man:end */
-/* inui:start — 입력·UI 6대 표준 ④커서·포커스 링 ⑥줄바꿈 */
-:root{--in-pt:var(--accent, #2563EB);--in-halo:var(--accent-soft, #E8F0FF)}
-input,textarea,select{caret-color:var(--in-pt)}
-input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
-textarea:focus,
-select:focus{
-  outline:2px solid var(--in-pt) !important;
-  outline-offset:1px;
-  border-color:var(--in-pt) !important;
-  box-shadow:0 0 0 4px var(--in-halo) !important;
-}
-input[type="checkbox"]:focus,input[type="radio"]:focus,input[type="file"]:focus{
-  outline:none;box-shadow:none;
-}
-input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{
-  outline:2px solid var(--in-pt) !important;
-  outline-offset:2px;
-}
-/* ⑥ 엔터로 줄바꿈한 메모를 목록 상세에서도 그대로 보여 준다 */
-.dl dd{white-space:pre-line}
-/* inui:end */
 </style>
 </head>
 <body>
@@ -740,7 +689,7 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
     <nav class="sb-nav" aria-label="피클 스튜디오 페이지">
       <a href="index.html">홈</a>
       <a href="tools.html">소상공인 도구함</a>
-      <a href="picks.html">공동구매</a>
+      <a href="picks.html">쉐어링크</a>
       <a href="mediakit.html">광고·협찬</a>
     </nav>
   </div>
@@ -791,67 +740,6 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
     </div>
   </header>
 
-  <section class="methods" aria-label="입력 방식">
-    <button class="method" id="btnPhoto" type="button">
-      <span class="sq a" aria-hidden="true">📷</span>
-      <span class="mwrap">
-        <span class="m-t" data-i18n="mPhoto">영수증 사진</span>
-        <span class="m-s" data-i18n="mPhotoSub">사진 앱에서 선택</span>
-      </span>
-    </button>
-    <button class="method" id="btnManual" type="button">
-      <span class="sq b" aria-hidden="true">✍️</span>
-      <span class="mwrap">
-        <span class="m-t" data-i18n="mManual">수기 입력</span>
-        <span class="m-s" data-i18n="mManualSub">품목부터 바로 입력</span>
-      </span>
-    </button>
-    <input type="file" id="fileIn" accept="image/*" hidden>
-  </section>
-
-  <section class="card photo" id="photoCard" hidden>
-    <div class="perf"></div>
-    <div class="card-in">
-      <div class="tg" data-sec="photo">
-        <button class="tg-head lead" type="button" aria-expanded="false" aria-controls="sec-photo">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="tg-t" data-i18n="photoHead">영수증 사진</span>
-          <span class="chip-mode" id="photoChip" data-i18n="photoChipWait">확인 중</span>
-        </button>
-        <div class="tg-body" id="sec-photo"><div class="tg-in"><div class="tg-pad">
-      <figure class="shot" id="shotBox" hidden><img id="shotImg" alt=""></figure>
-      <div class="prow" style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <button class="btn" id="pickPhotoBtn" type="button" style="padding:8px 13px;font-size:.84rem" data-i18n="mPhotoSub">사진 앱에서 선택</button>
-        <span class="note" id="photoName" style="margin:0"></span>
-      </div>
-      <p class="pstat" id="pStat"></p>
-      <ul class="orec" id="orec">
-        <li><span class="ok-l" data-i18n="fMerchant">상호</span><span class="ok-v" id="ov-merchant">–</span><span class="ok-s" id="os-merchant" data-i18n="stWait">대기</span></li>
-        <li><span class="ok-l" data-i18n="fDate">날짜</span><span class="ok-v" id="ov-date">–</span><span class="ok-s" id="os-date" data-i18n="stWait">대기</span></li>
-        <li><span class="ok-l" data-i18n="fItemShort">품목</span><span class="ok-v" id="ov-item">–</span><span class="ok-s" id="os-item" data-i18n="stWait">대기</span></li>
-        <li><span class="ok-l" data-i18n="fPrice">단가</span><span class="ok-v" id="ov-price">–</span><span class="ok-s" id="os-price" data-i18n="stWait">대기</span></li>
-        <li><span class="ok-l" data-i18n="fQty">수량</span><span class="ok-v" id="ov-qty">–</span><span class="ok-s" id="os-qty" data-i18n="stWait">대기</span></li>
-        <li><span class="ok-l" data-i18n="fTotal">합계</span><span class="ok-v" id="ov-total">–</span><span class="ok-s" id="os-total" data-i18n="stWait">대기</span></li>
-      </ul>
-      <div class="paste">
-        <label class="f-l" for="pasteArea" data-i18n="pasteLab">영수증 글자로 자동 채우기</label>
-        <textarea id="pasteArea" data-i18n-ph="pastePh" placeholder="아이폰 사진 앱에서 영수증을 열고 ‘텍스트 복사’한 내용을 여기에 붙여넣으세요."></textarea>
-        <div class="prow">
-          <button class="btn primary" id="pasteBtn" type="button" style="flex:0 0 auto;padding:9px 14px;font-size:.85rem" data-i18n="pasteBtn">자동 채우기</button>
-          <button class="linkbtn" id="photoClose" type="button" data-i18n="closeBtn">닫기</button>
-        </div>
-        <p class="note" data-i18n="pasteNote">붙여넣은 글자에서 상호·날짜·품목·단가·수량·합계를 찾아 폼에 채웁니다. 사진은 이 화면 밖으로 나가지 않습니다.</p>
-      </div>
-      <div class="queue" id="queue" hidden>
-        <h4 data-i18n="queueHead">인식한 항목</h4>
-        <div id="queueList"></div>
-        <p class="note" data-i18n="queueNote">항목을 누르면 그 값이 입력 폼에 들어갑니다. 하나씩 확인하고 저장해 주세요.</p>
-      </div>
-        </div></div></div>
-      </div>
-    </div>
-  </section>
-
   <div class="main">
     <section class="card entry" id="entryCard">
       <div class="perf"></div>
@@ -860,7 +748,6 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
           <button class="tg-head lead" type="button" aria-expanded="false" aria-controls="sec-entry">
             <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="tg-t" data-i18n="entryHead">지출 기록</span>
-            <span class="chip-mode" id="modeChip" data-i18n="modeManual">수기 입력</span>
           </button>
           <div class="tg-body" id="sec-entry"><div class="tg-in"><div class="tg-pad">
 
@@ -883,15 +770,15 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
                   </button>
                   <div class="picklist" id="itemList" hidden></div>
                 </div>
-                <div id="itemInputWrap" hidden>
+                <div id="itemInputWrap">
+                  <label class="f-l" for="fItem" data-i18n="fItemNew">새 품목 입력 (목록에 없을 때)</label>
                   <input class="inp" id="fItem" data-i18n-ph="itemPh" placeholder="예) 달걀_10개, 전기요금">
                 </div>
                 <p class="note hand" data-i18n="itemNote">유사 품목은 품목명을 다르게 입력: 예) 달걀_10개, 달걀_15개, 달걀_20개, 달걀_1판</p>
                 <div class="switchline">
-                  <button class="linkbtn" id="itemNewBtn" type="button" hidden data-i18n="newItem">+ 새 품목 입력</button>
-                  <button class="linkbtn" id="itemPickBtn" type="button" hidden data-i18n="pickExisting">기존 품목에서 선택</button>
                   <span class="badge auto" id="itemAuto" hidden data-i18n="autoLinked">자동 연동</span>
                 </div>
+                <p class="note" id="itemHint" hidden></p>
                 <p class="note" id="itemLast" hidden></p>
               </div>
 
@@ -1130,6 +1017,13 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
             </div>
 
             <div class="subhead"><h3 data-i18n="listHead">지출 일기 목록</h3><span class="sh-m" id="listMeta"></span></div>
+            <div class="listbar" id="listBar" hidden>
+              <label class="chkall"><input type="checkbox" id="chkAll"><span data-i18n="selAll">전체 선택</span></label>
+              <span class="confirm" id="bulkAskEl" hidden></span>
+              <button class="btn" id="bulkYes" type="button" hidden data-i18n="delYes">삭제</button>
+              <button class="btn" id="bulkCancel" type="button" hidden data-i18n="delNo">취소</button>
+              <button class="btn danger bulk" id="bulkBtn" type="button">선택 삭제 (0건)</button>
+            </div>
             <div id="entryList"></div>
           </div></div></div>
         </div>
@@ -1188,19 +1082,19 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
       <div class="man-panel" id="wmanPanel-expense" hidden>
         <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
         <ol class="man-steps">
-          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="expense_s1">영수증 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="expense_s2">결제수단을 고르면 카드·현금 지출로 나뉘어 쌓입니다.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="expense_s3">기간별 합계와 품목별 통계를 보고 CSV로 내려받습니다. 오늘 합계는 미니 ERP에 자동으로 더해집니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="expense_s1">품목 선택에서 기존 품목을 고르거나, 「새 품목 입력」 칸에 새 품목명을 그대로 적습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="expense_s2">단가·수량·결제수단을 넣으면 합계가 바로 계산되고, 같은 품목명은 하나로 묶여 품목별 현황에 쌓입니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="expense_s3">목록에서 기록을 고치거나, 왼쪽 체크박스로 골라 「선택 삭제」로 한꺼번에 지웁니다. 오늘 합계는 미니 ERP에 자동으로 더해집니다.</span></li>
         </ol>
         <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
         <div class="man-qas">
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q1">해외 결제도 넣을 수 있나요?</span></p>
-            <p class="man-a" data-i18n="expense_a1">네. 환율을 새로 고쳐 원화로 바꿔 기록할 수 있습니다.</p>
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q1">새 품목은 어떻게 추가하나요?</span></p>
+            <p class="man-a" data-i18n="expense_a1">품목 칸에 새 이름을 적고 저장하면, 다음 입력부터 품목 선택 목록에 바로 나옵니다.</p>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q2">사진 인식이 잘 안 됩니다.</span></p>
-            <p class="man-a" data-i18n="expense_a2">밝은 곳에서 영수증 전체가 보이게 찍어 주세요. 안 되면 수기 입력으로 넣으면 됩니다.</p>
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q2">기록을 여러 건 한꺼번에 지울 수 있나요?</span></p>
+            <p class="man-a" data-i18n="expense_a2">목록 위 「전체 선택」을 켜거나 각 줄의 체크박스를 고른 뒤 「선택 삭제 (N건)」을 누르면 한 번에 지워집니다.</p>
           </div>
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
@@ -1221,7 +1115,7 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
       <a href="checklist.html">소상공인 무료 점검표</a>
       <a href="diagnosis.html">무료 15분 진단</a>
       <a href="ep1.html">피클 활용법 1편</a>
-      <a href="picks.html">공동구매</a>
+      <a href="picks.html">쉐어링크</a>
     </div>
   </section>
 
@@ -1277,22 +1171,13 @@ ko:{
  goal:'지출 내역 작성을 잊어버리고 누락하거나 수기로 작성 시 오류 등을 줄이고 쉽게 관리',
  goalLab:'목표', langLab:'언어', expandAll:'모두 펼치기', expandAllOff:'모두 접기',
  todayLab:'오늘', sumLab:'합계',
- mPhoto:'영수증 사진', mPhotoSub:'사진 앱에서 선택', mManual:'수기 입력', mManualSub:'품목부터 바로 입력',
- photoHead:'영수증 사진', photoChipWait:'확인 중', photoChipOk:'사진 인식', photoChipNo:'직접 입력',
- stWait:'대기', stAuto:'자동', stManual:'직접',
- pasteLab:'영수증 글자로 자동 채우기',
- pastePh:'아이폰 사진 앱에서 영수증을 열고 ‘텍스트 복사’한 내용을 여기에 붙여넣으세요.',
- pasteBtn:'자동 채우기', closeBtn:'닫기',
- pasteNote:'붙여넣은 글자에서 상호·날짜·품목·단가·수량·합계를 찾아 폼에 채웁니다. 사진은 이 화면 밖으로 나가지 않습니다.',
- queueHead:'인식한 항목',
- queueNote:'항목을 누르면 그 값이 입력 폼에 들어갑니다. 하나씩 확인하고 저장해 주세요.',
- entryHead:'지출 기록', modeManual:'수기 입력', modeReceipt:'영수증',
+ entryHead:'지출 기록',
  sec1:'지출 품목과 금액', sec1Meta:'필수', sec2:'지출 주기', sec3:'지출 목적과 용도',
  sec4:'메모', sec4Meta:'선택',
  fItem:'지출 품목 (제품 또는 서비스)', fItemShort:'품목', pickPlaceholder:'품목 선택',
  itemPh:'예) 달걀_10개, 전기요금',
  itemNote:'유사 품목은 품목명을 다르게 입력: 예) 달걀_10개, 달걀_15개, 달걀_20개, 달걀_1판',
- newItem:'+ 새 품목 입력', pickExisting:'기존 품목에서 선택', autoLinked:'자동 연동',
+ newItem:'+ 새 품목 입력', autoLinked:'자동 연동',
  itemLast:'지난 기록: {unit} · {price} ({date})',
  fDate:'지출 날짜', fPrice:'단가', pricePh:'0', won:'원',
  rateDefault:'기본값 (수정 가능)', rateFresh:'최신 환율 {date} 기준', rateRefresh:'환율 새로 고침',
@@ -1315,16 +1200,8 @@ ko:{
  errPick:'품목을 선택하거나 입력해 주세요', errPrice:'단가를 입력해 주세요', errSave:'저장하지 못했습니다. 이 화면의 저장 공간을 확인해 주세요',
  savedToast:'저장했습니다', updatedToast:'수정했습니다', deletedToast:'삭제했습니다',
  recentHead:'최근 기록',
- emptyRecent:'아직 기록이 없습니다. 영수증 사진이나 수기 입력으로 첫 지출을 남겨 보세요.',
+ emptyRecent:'아직 기록이 없습니다. 품목과 금액을 넣어 첫 지출을 남겨 보세요.',
  exampleFill:'예시로 채워 보기',
- pstatChecking:'사진을 확인하고 있습니다…',
- pstatIntro:'사진 앱에서 영수증을 고르거나, 사진의 글자를 복사해 아래에 붙여넣으세요.',
- pstatFile:'사진 1장 · 이 기기에서만 열람',
- pstatNoOcr:'이 기기에서는 사진 글자를 자동으로 읽는 기능(OCR)을 쓸 수 없습니다. 사진을 보면서 아래 여섯 항목을 채워 주세요. 아이폰 사진 앱에서 글자를 복사해 붙여넣으면 자동으로 채워 드립니다.',
- pstatOcrOk:'사진에서 글자를 읽었습니다. 인식된 값을 확인하고 빈 항목은 직접 입력해 주세요.',
- pstatOcrFail:'사진을 읽지 못했습니다. 아래에 직접 입력해 주세요.',
- pasteDone:'{n}개 항목을 찾았습니다. 아래에서 확인해 주세요.',
- pasteNone:'자동으로 찾은 항목이 없습니다. 직접 입력해 주세요.',
  statsHead:'통계', fStart:'시작 일자', fEnd:'끝 일자',
  qMonth:'이번 달', qPrev:'지난 달', qYear:'올해', qAll:'전체',
  kTotal:'합계', kBiz:'사업용', kPer:'개인용', kCount:'건수',
@@ -1344,29 +1221,28 @@ ko:{
  mcDiag:'무료 15분 진단', mcDiagD:'우리 가게 AI 진단',
  fKakao:'카톡 채널', fYt:'유튜브 @AI-shortcontents', fHome:'홈페이지',
  footNote:'지출일기 · 1인기업과 소상공인의 매일 지출 기록. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다.'
-},
+,
+ fItemNew:'새 품목 입력 (목록에 없을 때)',
+ itemNewHint:'‘{name}’은(는) 새 품목입니다. 저장하면 품목 선택 목록에 바로 추가됩니다.',
+ savedNewToast:'저장했습니다. ‘{name}’을(를) 품목 목록에 추가했습니다.',
+ selAll:'전체 선택',
+ selRow:'이 기록 선택',
+ bulkDel:'선택 삭제 ({n}건)',
+ bulkAsk:'선택한 {n}건을 삭제할까요?',
+ bulkDone:'선택한 {n}건을 삭제했습니다'},
 en:{
  appName:'Expense Diary',
  intro:'Record and manage every expense like a daily diary, so a one-person business or small shop misses nothing',
  goal:'Fewer forgotten entries and hand-written mistakes, with spending that stays easy to manage',
  goalLab:'Goal', langLab:'Language', expandAll:'Expand all', expandAllOff:'Collapse all',
  todayLab:'Today', sumLab:'Total',
- mPhoto:'Receipt photo', mPhotoSub:'Pick from Photos', mManual:'Type it in', mManualSub:'Start with the item',
- photoHead:'Receipt photo', photoChipWait:'Checking', photoChipOk:'Photo read', photoChipNo:'Type it in',
- stWait:'Waiting', stAuto:'Auto', stManual:'Manual',
- pasteLab:'Fill from the receipt text',
- pastePh:'Open the receipt in Photos, copy its text, and paste it here.',
- pasteBtn:'Fill the form', closeBtn:'Close',
- pasteNote:'It finds the store, date, items, unit price, quantity and total in the text and fills the form. The photo never leaves this screen.',
- queueHead:'Items found',
- queueNote:'Tap an item to put it in the form. Check them one by one and save.',
- entryHead:'Expense entry', modeManual:'Typing', modeReceipt:'Receipt',
+ entryHead:'Expense entry',
  sec1:'Item and amount', sec1Meta:'Required', sec2:'Spending cycle', sec3:'Purpose and use',
  sec4:'Note', sec4Meta:'Optional',
  fItem:'Item (product or service)', fItemShort:'Item', pickPlaceholder:'Choose an item',
  itemPh:'e.g. eggs_10, electricity',
  itemNote:'For similar items, name them differently: eggs_10, eggs_15, eggs_20, eggs_1tray',
- newItem:'+ New item', pickExisting:'Choose an existing item', autoLinked:'Auto-filled',
+ newItem:'+ New item', autoLinked:'Auto-filled',
  itemLast:'Last entry: {unit} · {price} ({date})',
  fDate:'Date', fPrice:'Unit price', pricePh:'0', won:'KRW',
  rateDefault:'Default (editable)', rateFresh:'Latest rate, {date}', rateRefresh:'Refresh rate',
@@ -1389,16 +1265,8 @@ en:{
  errPick:'Choose or type an item', errPrice:'Enter a unit price', errSave:'Could not save. Check this screen\u2019s storage',
  savedToast:'Saved', updatedToast:'Updated', deletedToast:'Deleted',
  recentHead:'Recent entries',
- emptyRecent:'No entries yet. Add your first expense with a receipt photo or by typing it in.',
+ emptyRecent:'No entries yet. Add your first expense by typing the item and amount.',
  exampleFill:'Fill an example',
- pstatChecking:'Checking the photo…',
- pstatIntro:'Pick a receipt in Photos, or copy the text from the photo and paste it below.',
- pstatFile:'1 photo · viewed on this device only',
- pstatNoOcr:'This device cannot read text in photos automatically (no OCR). Fill the six fields below while looking at the photo, or copy the text in Photos and paste it here to fill them.',
- pstatOcrOk:'Text was read from the photo. Check the values and fill anything empty by hand.',
- pstatOcrFail:'Could not read the photo. Please fill it in below.',
- pasteDone:'Found {n} item(s). Check them below.',
- pasteNone:'Nothing was recognised. Please fill it in by hand.',
  statsHead:'Statistics', fStart:'From', fEnd:'To',
  qMonth:'This month', qPrev:'Last month', qYear:'This year', qAll:'All',
  kTotal:'Total', kBiz:'Business', kPer:'Personal', kCount:'Entries',
@@ -1418,29 +1286,28 @@ en:{
  mcDiag:'Free 15-min check', mcDiagD:'AI check for your shop',
  fKakao:'Kakao channel', fYt:'YouTube @AI-shortcontents', fHome:'Website',
  footNote:'Expense Diary · a daily expense record for one-person businesses and small shops. What you enter stays in this screen and is not sent to a server.'
-},
+,
+ fItemNew:'New item (when it is not in the list)',
+ itemNewHint:'“{name}” is a new item. Save and it goes into the item list.',
+ savedNewToast:'Saved. “{name}” was added to your item list.',
+ selAll:'Select all',
+ selRow:'Select this entry',
+ bulkDel:'Delete selected ({n})',
+ bulkAsk:'Delete the {n} selected entries?',
+ bulkDone:'Deleted {n} selected entries'},
 ja:{
  appName:'支出ダイアリー',
  intro:'ひとり起業家や小規模事業者の支出を、毎日日記のように記録して管理',
  goal:'記入漏れや手書きのミスを減らし、支出管理をかんたんに',
  goalLab:'目標', langLab:'言語', expandAll:'すべて開く', expandAllOff:'すべて閉じる',
  todayLab:'今日', sumLab:'合計',
- mPhoto:'レシート写真', mPhotoSub:'写真アプリから選択', mManual:'手入力', mManualSub:'品目から入力',
- photoHead:'レシート写真', photoChipWait:'確認中', photoChipOk:'写真を認識', photoChipNo:'手入力',
- stWait:'待機', stAuto:'自動', stManual:'手入力',
- pasteLab:'レシートの文字から自動入力',
- pastePh:'iPhoneの写真アプリでレシートを開き「テキストをコピー」した内容をここに貼り付けてください。',
- pasteBtn:'自動入力', closeBtn:'閉じる',
- pasteNote:'貼り付けた文字から店名・日付・品目・単価・数量・合計を見つけてフォームに入れます。写真はこの画面の外に出ません。',
- queueHead:'認識した品目',
- queueNote:'品目を押すと入力フォームに入ります。一つずつ確認して保存してください。',
- entryHead:'支出の記録', modeManual:'手入力', modeReceipt:'レシート',
+ entryHead:'支出の記録',
  sec1:'品目と金額', sec1Meta:'必須', sec2:'支出サイクル', sec3:'目的と用途',
  sec4:'メモ', sec4Meta:'任意',
  fItem:'支出品目（製品またはサービス）', fItemShort:'品目', pickPlaceholder:'品目を選ぶ',
  itemPh:'例）卵_10個、電気料金',
  itemNote:'似た品目は品目名を変えて入力：例）卵_10個、卵_15個、卵_20個、卵_1パック',
- newItem:'＋ 新しい品目', pickExisting:'既存の品目から選ぶ', autoLinked:'自動連携',
+ newItem:'＋ 新しい品目', autoLinked:'自動連携',
  itemLast:'前回の記録：{unit}・{price}（{date}）',
  fDate:'日付', fPrice:'単価', pricePh:'0', won:'ウォン',
  rateDefault:'既定値（変更できます）', rateFresh:'最新レート {date} 時点', rateRefresh:'レートを更新',
@@ -1463,16 +1330,8 @@ ja:{
  errPick:'品目を選ぶか入力してください', errPrice:'単価を入力してください', errSave:'保存できませんでした。この画面の保存領域を確認してください',
  savedToast:'保存しました', updatedToast:'修正しました', deletedToast:'削除しました',
  recentHead:'最近の記録',
- emptyRecent:'まだ記録がありません。レシート写真か手入力で最初の支出を残してみましょう。',
+ emptyRecent:'まだ記録がありません。品目と金額を入れて最初の支出を残してみましょう。',
  exampleFill:'例を入れてみる',
- pstatChecking:'写真を確認しています…',
- pstatIntro:'写真アプリでレシートを選ぶか、写真の文字をコピーして下に貼り付けてください。',
- pstatFile:'写真1枚・この端末内のみ',
- pstatNoOcr:'この端末では写真の文字を自動で読み取る機能（OCR）が使えません。写真を見ながら下の6項目を入れてください。iPhoneの写真アプリで文字をコピーして貼り付けると自動で入ります。',
- pstatOcrOk:'写真から文字を読み取りました。値を確認し、空欄は手入力してください。',
- pstatOcrFail:'写真を読み取れませんでした。下に入力してください。',
- pasteDone:'{n}件の品目を見つけました。下で確認してください。',
- pasteNone:'自動で見つかった品目がありません。手入力してください。',
  statsHead:'統計', fStart:'開始日', fEnd:'終了日',
  qMonth:'今月', qPrev:'先月', qYear:'今年', qAll:'すべて',
  kTotal:'合計', kBiz:'事業用', kPer:'私用', kCount:'件数',
@@ -1492,29 +1351,28 @@ ja:{
  mcDiag:'無料15分診断', mcDiagD:'お店のAI診断',
  fKakao:'カカオチャンネル', fYt:'YouTube @AI-shortcontents', fHome:'ホームページ',
  footNote:'支出ダイアリー・ひとり起業家と小規模事業者の毎日の支出記録。入力した値はサーバーに送らず、この画面の保存領域にだけ残ります。'
-},
+,
+ fItemNew:'新しい品目を入力（一覧にないとき）',
+ itemNewHint:'「{name}」は新しい品目です。保存すると品目一覧に追加されます。',
+ savedNewToast:'保存しました。「{name}」を品目一覧に追加しました。',
+ selAll:'すべて選択',
+ selRow:'この記録を選択',
+ bulkDel:'選択を削除（{n}件）',
+ bulkAsk:'選択した{n}件を削除しますか？',
+ bulkDone:'選択した{n}件を削除しました'},
 zh:{
  appName:'支出日记',
  intro:'让一人企业和小微商户像写日记一样每天记录支出，不漏一笔',
  goal:'减少漏记和手写错误，让支出管理更省心',
  goalLab:'目标', langLab:'语言', expandAll:'全部展开', expandAllOff:'全部收起',
  todayLab:'今天', sumLab:'合计',
- mPhoto:'小票照片', mPhotoSub:'从相册选择', mManual:'手动输入', mManualSub:'从品目开始输入',
- photoHead:'小票照片', photoChipWait:'检查中', photoChipOk:'已识别', photoChipNo:'手动输入',
- stWait:'待填', stAuto:'自动', stManual:'手动',
- pasteLab:'用小票文字自动填写',
- pastePh:'在 iPhone 相册中打开小票，复制文字后粘贴到这里。',
- pasteBtn:'自动填写', closeBtn:'关闭',
- pasteNote:'从粘贴的文字中找出商户、日期、品目、单价、数量和合计并填入表单。照片不会离开本页面。',
- queueHead:'识别到的品目',
- queueNote:'点击品目即可填入表单，请逐条确认并保存。',
- entryHead:'支出记录', modeManual:'手动输入', modeReceipt:'小票',
+ entryHead:'支出记录',
  sec1:'品目与金额', sec1Meta:'必填', sec2:'支出周期', sec3:'目的与用途',
  sec4:'备注', sec4Meta:'选填',
  fItem:'支出品目（产品或服务）', fItemShort:'品目', pickPlaceholder:'选择品目',
  itemPh:'例如）鸡蛋_10个、电费',
  itemNote:'相似品目请用不同名称：例如鸡蛋_10个、鸡蛋_15个、鸡蛋_20个、鸡蛋_1盘',
- newItem:'+ 新增品目', pickExisting:'从已有品目中选择', autoLinked:'自动关联',
+ newItem:'+ 新增品目', autoLinked:'自动关联',
  itemLast:'上次记录：{unit} · {price}（{date}）',
  fDate:'日期', fPrice:'单价', pricePh:'0', won:'韩元',
  rateDefault:'默认值（可修改）', rateFresh:'最新汇率 {date}', rateRefresh:'刷新汇率',
@@ -1537,16 +1395,8 @@ zh:{
  errPick:'请选择或输入品目', errPrice:'请输入单价', errSave:'未能保存，请检查本页面的存储空间',
  savedToast:'已保存', updatedToast:'已修改', deletedToast:'已删除',
  recentHead:'最近记录',
- emptyRecent:'还没有记录，用照片或手动输入留下第一笔支出吧。',
+ emptyRecent:'还没有记录，填写品目和金额，记下第一笔支出吧。',
  exampleFill:'填入示例',
- pstatChecking:'正在检查照片…',
- pstatIntro:'从相册选择小票，或复制照片中的文字粘贴到下方。',
- pstatFile:'1张照片 · 仅本设备查看',
- pstatNoOcr:'此设备无法自动识别照片中的文字（OCR）。请对照照片填写下面六项，或在相册中复制文字后粘贴，即可自动填写。',
- pstatOcrOk:'已读取照片中的文字，请确认数值，空项请手动填写。',
- pstatOcrFail:'未能读取照片，请在下方手动填写。',
- pasteDone:'找到 {n} 个品目，请在下方确认。',
- pasteNone:'没有自动识别到品目，请手动填写。',
  statsHead:'统计', fStart:'开始日期', fEnd:'结束日期',
  qMonth:'本月', qPrev:'上月', qYear:'今年', qAll:'全部',
  kTotal:'合计', kBiz:'经营', kPer:'个人', kCount:'笔数',
@@ -1566,18 +1416,21 @@ zh:{
  mcDiag:'免费15分钟诊断', mcDiagD:'店铺AI诊断',
  fKakao:'Kakao频道', fYt:'YouTube @AI-shortcontents', fHome:'官网',
  footNote:'支出日记 · 一人企业与小微商户的每日支出记录。输入的内容只保存在本页面，不会发送到服务器。'
-},
-
+,
+ fItemNew:'新增品目（列表中没有时）',
+ itemNewHint:'「{name}」是新品类，保存后会加入品目列表。',
+ savedNewToast:'已保存，并把「{name}」加入品目列表。',
+ selAll:'全选',
+ selRow:'选择此记录',
+ bulkDel:'删除所选（{n}条）',
+ bulkAsk:'要删除选中的 {n} 条吗？',
+ bulkDone:'已删除选中的 {n} 条'},
 "zh-TW":{
  appName:"支出日記", intro:"一人公司或小微商家不漏記每筆費用，像日記一樣每天記錄與管理", goal:"減少漏記支出或手寫錯誤，讓管理更輕鬆", goalLab:"目標", langLab:"語言",
- expandAll:"全部展開", expandAllOff:"全部收合", todayLab:"今天", sumLab:"合計", mPhoto:"收據照片", mPhotoSub:"從照片App選擇",
- mManual:"手動輸入", mManualSub:"從品項開始輸入", photoHead:"收據照片", photoChipWait:"確認中", photoChipOk:"已辨識照片",
- photoChipNo:"手動輸入", stWait:"待確認", stAuto:"自動", stManual:"手動", pasteLab:"用收據文字自動填入",
- pastePh:"在iPhone照片App開啟收據，複製文字後貼到這裡。", pasteBtn:"自動填入", closeBtn:"關閉",
- pasteNote:"從貼上的文字找出店家、日期、品項、單價、數量與合計並填入表單。照片不會離開這個畫面。", queueHead:"辨識到的項目", queueNote:"點選項目即可把數值帶入表單。請逐一確認後儲存。",
- entryHead:"支出記錄", modeManual:"手動輸入", modeReceipt:"收據", sec1:"支出品項與金額", sec1Meta:"必填", sec2:"支出週期", sec3:"支出目的與用途",
+ expandAll:"全部展開", expandAllOff:"全部收合", todayLab:"今天", sumLab:"合計",
+ entryHead:"支出記錄", sec1:"支出品項與金額", sec1Meta:"必填", sec2:"支出週期", sec3:"支出目的與用途",
  sec4:"備註", sec4Meta:"選填", fItem:"支出品項（產品或服務）", fItemShort:"品項", pickPlaceholder:"選擇品項", itemPh:"例）雞蛋_10個、電費",
- itemNote:"類似品項請用不同名稱：例）雞蛋_10個、雞蛋_15個、雞蛋_20個、雞蛋_1盤", newItem:"+ 新增品項", pickExisting:"從既有品項選擇", autoLinked:"自動帶入",
+ itemNote:"類似品項請用不同名稱：例）雞蛋_10個、雞蛋_15個、雞蛋_20個、雞蛋_1盤", newItem:"+ 新增品項", autoLinked:"自動帶入",
  itemLast:"上次記錄：{unit} · {price}（{date}）", fDate:"支出日期", fPrice:"單價", pricePh:"0", won:"韓元", rateDefault:"預設值（可修改）",
  rateFresh:"最新匯率 {date}", rateRefresh:"更新匯率", rateFail:"無法取得匯率，使用預設值", rateLoading:"正在確認匯率…",
  cutNote:"100韓元以下捨去：{a} → {b}", fUnit:"單位", unitPh:"例）個、盤、㎏", fQty:"數量", fMerchant:"店家（選填）",
@@ -1587,10 +1440,9 @@ zh:{
  purposePh:"例）藥果、電費", purposeAuto:"已自動帶入既有品項的目的。需要時請修改。", fUse:"支出用途", usePersonal:"個人支出", useBusiness:"營業支出",
  useNote:"個人支出日後可連結到家庭記帳。", fMemo:"備註", memoPh:"例）12月定期扣款、卡片末四碼 2345", saveBtn:"儲存記錄", updateBtn:"儲存修改",
  cancelBtn:"取消", errPick:"請選擇或輸入品項", errPrice:"請輸入單價", errSave:"儲存失敗。請確認這個畫面的儲存空間", savedToast:"已儲存",
- updatedToast:"已修改", deletedToast:"已刪除", recentHead:"最近記錄", emptyRecent:"還沒有記錄。用收據照片或手動輸入記下第一筆支出吧。",
- exampleFill:"填入範例", pstatChecking:"正在確認照片…", pstatIntro:"在照片App選擇收據，或複製照片中的文字貼到下方。", pstatFile:"1張照片 · 僅在此裝置檢視",
- pstatNoOcr:"此裝置無法自動讀取照片文字（OCR）。請看著照片填寫下方六個欄位，或在照片App複製文字後貼上，即可自動填入。", pstatOcrOk:"已從照片讀取文字。請確認數值，空白欄位請手動填寫。",
- pstatOcrFail:"無法讀取照片。請在下方手動輸入。", pasteDone:"找到 {n} 個項目。請在下方確認。", pasteNone:"沒有自動找到的項目。請手動輸入。", statsHead:"統計",
+ updatedToast:"已修改", deletedToast:"已刪除", recentHead:"最近記錄", emptyRecent:'還沒有記錄。填寫品項和金額，記下第一筆支出吧。',
+ exampleFill:"填入範例",
+ statsHead:"統計",
  fStart:"開始日期", fEnd:"結束日期", qMonth:"本月", qPrev:"上月", qYear:"今年", qAll:"全部", kTotal:"合計", kBiz:"營業", kPer:"個人",
  kCount:"筆數", tabPeriod:"期間品項現況", tabCycle:"週期現況", byItemHead:"品項現況", sortLab:"排序", sortItem:"品項", sortPurpose:"目的",
  sortUse:"用途", sortTotal:"合計", sortDate:"日期", fBucket:"週期分類", bDay:"日", bWeek:"週", bMonth:"月", bQuarter:"季", bHalf:"半年",
@@ -1601,26 +1453,26 @@ zh:{
  regFmt:"定期·{p}", mcPicks:"拼團購", mcPicksD:"裝備推薦與拼團購一站看", mcAd:"廣告·合作", mcAdD:"查看媒體資料", mcDiag:"免費15分鐘診斷",
  mcDiagD:"為你的店做AI診斷", fKakao:"Kakao頻道", fYt:"YouTube @AI-shortcontents", fHome:"官網",
  footNote:"支出日記 · 一人公司與小微商家的每日支出記錄。輸入的內容只留在這個畫面，不會傳送到伺服器。"
-},
+,
+ fItemNew:'新增品項（清單中沒有時）',
+ itemNewHint:'「{name}」是新品項，儲存後會加入品項清單。',
+ savedNewToast:'已儲存，並把「{name}」加入品項清單。',
+ selAll:'全選',
+ selRow:'選擇此紀錄',
+ bulkDel:'刪除所選（{n}筆）',
+ bulkAsk:'要刪除選取的 {n} 筆嗎？',
+ bulkDone:'已刪除選取的 {n} 筆'},
 es:{
  appName:"Diario de gastos",
  intro:"Anota y gestiona cada gasto como un diario, para que un negocio unipersonal o una pequeña tienda no pierda ninguno",
  goal:"Menos gastos olvidados y menos errores al escribir a mano, con un control sencillo", goalLab:"Objetivo",
  langLab:"Idioma", expandAll:"Abrir todo", expandAllOff:"Cerrar todo", todayLab:"Hoy", sumLab:"Total",
- mPhoto:"Foto del recibo", mPhotoSub:"Elegir de Fotos", mManual:"Escribir a mano",
- mManualSub:"Empieza por el artículo", photoHead:"Foto del recibo", photoChipWait:"Comprobando",
- photoChipOk:"Foto leída", photoChipNo:"Escribir a mano", stWait:"En espera", stAuto:"Auto", stManual:"Manual",
- pasteLab:"Rellenar con el texto del recibo", pastePh:"Abre el recibo en Fotos, copia su texto y pégalo aquí.",
- pasteBtn:"Rellenar", closeBtn:"Cerrar",
- pasteNote:"Busca la tienda, la fecha, los artículos, el precio unitario, la cantidad y el total en el texto y rellena el formulario. La foto no sale de esta pantalla.",
- queueHead:"Artículos encontrados",
- queueNote:"Toca un artículo para llevarlo al formulario. Revísalos uno a uno y guarda.",
- entryHead:"Registro de gasto", modeManual:"A mano", modeReceipt:"Recibo", sec1:"Artículo e importe",
+ entryHead:"Registro de gasto", sec1:"Artículo e importe",
  sec1Meta:"Obligatorio", sec2:"Periodicidad", sec3:"Motivo y uso", sec4:"Nota", sec4Meta:"Opcional",
  fItem:"Artículo (producto o servicio)", fItemShort:"Artículo", pickPlaceholder:"Elegir un artículo",
  itemPh:"p. ej. huevos_10, electricidad",
  itemNote:"Para artículos parecidos, usa nombres distintos: huevos_10, huevos_15, huevos_20, huevos_1bandeja",
- newItem:"+ Nuevo artículo", pickExisting:"Elegir uno existente", autoLinked:"Autorrellenado",
+ newItem:"+ Nuevo artículo", autoLinked:"Autorrellenado",
  itemLast:"Último registro: {unit} · {price} ({date})", fDate:"Fecha", fPrice:"Precio unitario", pricePh:"0",
  won:"KRW", rateDefault:"Valor por defecto (editable)", rateFresh:"Último tipo, {date}",
  rateRefresh:"Actualizar tipo", rateFail:"No se pudo obtener el tipo; se usa el valor por defecto",
@@ -1640,15 +1492,9 @@ es:{
  updateBtn:"Guardar cambios", cancelBtn:"Cancelar", errPick:"Elige o escribe un artículo",
  errPrice:"Escribe un precio unitario", errSave:"No se pudo guardar. Revisa el almacenamiento de esta pantalla",
  savedToast:"Guardado", updatedToast:"Actualizado", deletedToast:"Eliminado", recentHead:"Registros recientes",
- emptyRecent:"Aún no hay registros. Añade tu primer gasto con una foto del recibo o escribiéndolo.",
- exampleFill:"Rellenar un ejemplo", pstatChecking:"Comprobando la foto…",
- pstatIntro:"Elige un recibo en Fotos o copia el texto de la foto y pégalo abajo.",
- pstatFile:"1 foto · solo se ve en este dispositivo",
- pstatNoOcr:"Este dispositivo no puede leer el texto de las fotos automáticamente (sin OCR). Rellena los seis campos mirando la foto o copia el texto en Fotos y pégalo aquí.",
- pstatOcrOk:"Se ha leído el texto de la foto. Revisa los valores y completa a mano lo que falte.",
- pstatOcrFail:"No se pudo leer la foto. Rellénala abajo.",
- pasteDone:"Se han encontrado {n} artículo(s). Revísalos abajo.",
- pasteNone:"No se reconoció nada. Rellénalo a mano.", statsHead:"Estadísticas", fStart:"Desde", fEnd:"Hasta",
+ emptyRecent:'Aún no hay registros. Escribe el artículo y el importe para añadir tu primer gasto.',
+ exampleFill:"Rellenar un ejemplo",
+ statsHead:"Estadísticas", fStart:"Desde", fEnd:"Hasta",
  qMonth:"Este mes", qPrev:"Mes pasado", qYear:"Este año", qAll:"Todo", kTotal:"Total", kBiz:"Negocio",
  kPer:"Personal", kCount:"Registros", tabPeriod:"Artículos por periodo", tabCycle:"Por periodicidad",
  byItemHead:"Por artículo", sortLab:"Orden", sortItem:"Artículo", sortPurpose:"Motivo", sortUse:"Uso",
@@ -1663,27 +1509,26 @@ es:{
  mcAdD:"Ver el media kit", mcDiag:"Diagnóstico gratis 15 min", mcDiagD:"Diagnóstico con IA para tu tienda",
  fKakao:"Canal de Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Web",
  footNote:"Diario de gastos · registro diario para negocios unipersonales y pequeñas tiendas. Lo que escribes se queda en esta pantalla y no se envía a ningún servidor."
-},
+,
+ fItemNew:'Nuevo artículo (si no está en la lista)',
+ itemNewHint:'«{name}» es un artículo nuevo. Al guardar se añade a la lista.',
+ savedNewToast:'Guardado. «{name}» se añadió a tu lista de artículos.',
+ selAll:'Seleccionar todo',
+ selRow:'Seleccionar este registro',
+ bulkDel:'Borrar seleccionados ({n})',
+ bulkAsk:'¿Borrar los {n} registros seleccionados?',
+ bulkDone:'Se borraron {n} registros'},
 fr:{
  appName:"Journal des dépenses",
  intro:"Notez et gérez chaque dépense comme un journal, pour qu'une entreprise individuelle ou un petit commerce n'en oublie aucune",
  goal:"Moins d'oublis et moins d'erreurs de saisie, avec des dépenses faciles à gérer", goalLab:"Objectif",
  langLab:"Langue", expandAll:"Tout ouvrir", expandAllOff:"Tout fermer", todayLab:"Aujourd'hui", sumLab:"Total",
- mPhoto:"Photo du ticket", mPhotoSub:"Choisir dans Photos", mManual:"Saisir à la main",
- mManualSub:"Commencer par l'article", photoHead:"Photo du ticket", photoChipWait:"Vérification",
- photoChipOk:"Photo lue", photoChipNo:"Saisie manuelle", stWait:"En attente", stAuto:"Auto", stManual:"Manuel",
- pasteLab:"Remplir avec le texte du ticket",
- pastePh:"Ouvrez le ticket dans Photos, copiez son texte et collez-le ici.", pasteBtn:"Remplir",
- closeBtn:"Fermer",
- pasteNote:"Le texte est analysé pour trouver le commerce, la date, les articles, le prix unitaire, la quantité et le total, puis le formulaire est rempli. La photo ne quitte pas cet écran.",
- queueHead:"Éléments trouvés",
- queueNote:"Touchez un élément pour l'ajouter au formulaire. Vérifiez-les un par un puis enregistrez.",
- entryHead:"Saisie d'une dépense", modeManual:"Saisie", modeReceipt:"Ticket", sec1:"Article et montant",
+ entryHead:"Saisie d'une dépense", sec1:"Article et montant",
  sec1Meta:"Obligatoire", sec2:"Périodicité", sec3:"Objet et usage", sec4:"Note", sec4Meta:"Facultatif",
  fItem:"Article (produit ou service)", fItemShort:"Article", pickPlaceholder:"Choisir un article",
  itemPh:"ex. œufs_10, électricité",
  itemNote:"Pour des articles proches, donnez des noms différents : œufs_10, œufs_15, œufs_20, œufs_1plateau",
- newItem:"+ Nouvel article", pickExisting:"Choisir un article existant", autoLinked:"Rempli auto",
+ newItem:"+ Nouvel article", autoLinked:"Rempli auto",
  itemLast:"Dernière saisie : {unit} · {price} ({date})", fDate:"Date", fPrice:"Prix unitaire", pricePh:"0",
  won:"KRW", rateDefault:"Valeur par défaut (modifiable)", rateFresh:"Taux du {date}",
  rateRefresh:"Actualiser le taux", rateFail:"Taux indisponible, la valeur par défaut est utilisée",
@@ -1702,15 +1547,9 @@ fr:{
  updateBtn:"Enregistrer les modifications", cancelBtn:"Annuler", errPick:"Choisissez ou saisissez un article",
  errPrice:"Saisissez un prix unitaire", errSave:"Enregistrement impossible. Vérifiez le stockage de cet écran",
  savedToast:"Enregistré", updatedToast:"Modifié", deletedToast:"Supprimé", recentHead:"Saisies récentes",
- emptyRecent:"Aucune saisie pour l'instant. Ajoutez votre première dépense avec une photo de ticket ou en la saisissant.",
- exampleFill:"Remplir un exemple", pstatChecking:"Vérification de la photo…",
- pstatIntro:"Choisissez un ticket dans Photos, ou copiez le texte de la photo et collez-le ci-dessous.",
- pstatFile:"1 photo · visible uniquement sur cet appareil",
- pstatNoOcr:"Cet appareil ne peut pas lire le texte des photos automatiquement (pas d'OCR). Remplissez les six champs en regardant la photo, ou copiez le texte dans Photos et collez-le ici.",
- pstatOcrOk:"Le texte de la photo a été lu. Vérifiez les valeurs et complétez à la main ce qui manque.",
- pstatOcrFail:"Impossible de lire la photo. Remplissez ci-dessous.",
- pasteDone:"{n} élément(s) trouvé(s). Vérifiez ci-dessous.",
- pasteNone:"Rien n'a été reconnu. Saisissez à la main.", statsHead:"Statistiques", fStart:"Du", fEnd:"Au",
+ emptyRecent:'Aucune saisie pour l’instant. Saisissez l’article et le montant pour ajouter votre première dépense.',
+ exampleFill:"Remplir un exemple",
+ statsHead:"Statistiques", fStart:"Du", fEnd:"Au",
  qMonth:"Ce mois", qPrev:"Mois dernier", qYear:"Cette année", qAll:"Tout", kTotal:"Total", kBiz:"Pro", kPer:"Perso",
  kCount:"Saisies", tabPeriod:"Articles par période", tabCycle:"Par périodicité", byItemHead:"Par article",
  sortLab:"Tri", sortItem:"Article", sortPurpose:"Objet", sortUse:"Usage", sortTotal:"Total", sortDate:"Date",
@@ -1725,27 +1564,26 @@ fr:{
  mcDiag:"Bilan gratuit 15 min", mcDiagD:"Bilan IA pour votre commerce", fKakao:"Chaîne Kakao",
  fYt:"YouTube @AI-shortcontents", fHome:"Site web",
  footNote:"Journal des dépenses · un relevé quotidien pour les entreprises individuelles et les petits commerces. Ce que vous saisissez reste sur cet écran et n'est envoyé à aucun serveur."
-},
+,
+ fItemNew:'Nouvel article (s’il n’est pas dans la liste)',
+ itemNewHint:'« {name} » est un nouvel article. Enregistrez : il rejoint la liste.',
+ savedNewToast:'Enregistré. « {name} » a été ajouté à la liste des articles.',
+ selAll:'Tout sélectionner',
+ selRow:'Sélectionner cette entrée',
+ bulkDel:'Supprimer la sélection ({n})',
+ bulkAsk:'Supprimer les {n} entrées sélectionnées ?',
+ bulkDone:'{n} entrées supprimées'},
 de:{
  appName:"Ausgabentagebuch",
  intro:"Erfassen und verwalten Sie jede Ausgabe wie in einem Tagebuch, damit Einzelunternehmen und kleine Läden nichts übersehen",
  goal:"Weniger vergessene Ausgaben und weniger Fehler beim Abschreiben, einfach zu verwalten", goalLab:"Ziel",
  langLab:"Sprache", expandAll:"Alle öffnen", expandAllOff:"Alle schließen", todayLab:"Heute", sumLab:"Summe",
- mPhoto:"Belegfoto", mPhotoSub:"Aus Fotos wählen", mManual:"Selbst eintragen",
- mManualSub:"Mit dem Posten beginnen", photoHead:"Belegfoto", photoChipWait:"Prüfe", photoChipOk:"Foto gelesen",
- photoChipNo:"Selbst eintragen", stWait:"Wartet", stAuto:"Auto", stManual:"Manuell",
- pasteLab:"Aus dem Belegtext füllen",
- pastePh:"Öffnen Sie den Beleg in Fotos, kopieren Sie den Text und fügen Sie ihn hier ein.",
- pasteBtn:"Formular füllen", closeBtn:"Schließen",
- pasteNote:"Aus dem Text werden Laden, Datum, Posten, Einzelpreis, Menge und Summe herausgesucht und ins Formular eingetragen. Das Foto verlässt diesen Bildschirm nicht.",
- queueHead:"Gefundene Posten",
- queueNote:"Tippen Sie einen Posten an, um ihn ins Formular zu übernehmen. Prüfen Sie sie einzeln und speichern Sie.",
- entryHead:"Ausgabe erfassen", modeManual:"Eingabe", modeReceipt:"Beleg", sec1:"Posten und Betrag",
+ entryHead:"Ausgabe erfassen", sec1:"Posten und Betrag",
  sec1Meta:"Pflicht", sec2:"Rhythmus", sec3:"Zweck und Verwendung", sec4:"Notiz", sec4Meta:"Optional",
  fItem:"Posten (Produkt oder Leistung)", fItemShort:"Posten", pickPlaceholder:"Posten wählen",
  itemPh:"z. B. Eier_10, Strom",
  itemNote:"Ähnliche Posten anders benennen: Eier_10, Eier_15, Eier_20, Eier_1Karton", newItem:"+ Neuer Posten",
- pickExisting:"Bestehenden Posten wählen", autoLinked:"Automatisch",
+ autoLinked:"Automatisch",
  itemLast:"Letzter Eintrag: {unit} · {price} ({date})", fDate:"Datum", fPrice:"Einzelpreis", pricePh:"0", won:"KRW",
  rateDefault:"Standard (änderbar)", rateFresh:"Aktueller Kurs, {date}", rateRefresh:"Kurs aktualisieren",
  rateFail:"Kurs nicht abrufbar, Standardwert wird genutzt", rateLoading:"Kurs wird geprüft…",
@@ -1764,14 +1602,8 @@ de:{
  cancelBtn:"Abbrechen", errPick:"Posten wählen oder eingeben", errPrice:"Einzelpreis eingeben",
  errSave:"Speichern fehlgeschlagen. Prüfen Sie den Speicher dieses Bildschirms", savedToast:"Gespeichert",
  updatedToast:"Geändert", deletedToast:"Gelöscht", recentHead:"Letzte Einträge",
- emptyRecent:"Noch keine Einträge. Erfassen Sie die erste Ausgabe per Belegfoto oder Eingabe.",
- exampleFill:"Beispiel einsetzen", pstatChecking:"Foto wird geprüft…",
- pstatIntro:"Wählen Sie einen Beleg in Fotos oder kopieren Sie den Text aus dem Foto und fügen Sie ihn unten ein.",
- pstatFile:"1 Foto · nur auf diesem Gerät sichtbar",
- pstatNoOcr:"Dieses Gerät kann Text in Fotos nicht automatisch lesen (kein OCR). Füllen Sie die sechs Felder mit Blick auf das Foto aus, oder kopieren Sie den Text in Fotos und fügen Sie ihn hier ein.",
- pstatOcrOk:"Der Text wurde aus dem Foto gelesen. Prüfen Sie die Werte und ergänzen Sie Leeres von Hand.",
- pstatOcrFail:"Das Foto konnte nicht gelesen werden. Bitte unten eintragen.",
- pasteDone:"{n} Posten gefunden. Bitte unten prüfen.", pasteNone:"Nichts erkannt. Bitte von Hand eintragen.",
+ emptyRecent:'Noch keine Einträge. Tragen Sie Posten und Betrag ein, um die erste Ausgabe zu erfassen.',
+ exampleFill:"Beispiel einsetzen",
  statsHead:"Statistik", fStart:"Von", fEnd:"Bis", qMonth:"Dieser Monat", qPrev:"Letzter Monat", qYear:"Dieses Jahr",
  qAll:"Alles", kTotal:"Summe", kBiz:"Geschäft", kPer:"Privat", kCount:"Einträge", tabPeriod:"Posten nach Zeitraum",
  tabCycle:"Nach Rhythmus", byItemHead:"Nach Posten", sortLab:"Sortieren", sortItem:"Posten", sortPurpose:"Zweck",
@@ -1786,24 +1618,26 @@ de:{
  mcAdD:"Media-Kit ansehen", mcDiag:"Gratis-Check 15 Min.", mcDiagD:"KI-Check für Ihren Laden",
  fKakao:"Kakao-Kanal", fYt:"YouTube @AI-shortcontents", fHome:"Website",
  footNote:"Ausgabentagebuch · die tägliche Ausgabenliste für Einzelunternehmen und kleine Läden. Eingaben bleiben auf diesem Bildschirm und werden nicht an einen Server gesendet."
-},
+,
+ fItemNew:'Neuer Posten (wenn nicht in der Liste)',
+ itemNewHint:'„{name}“ ist ein neuer Posten. Beim Speichern kommt er in die Liste.',
+ savedNewToast:'Gespeichert. „{name}“ wurde in die Liste aufgenommen.',
+ selAll:'Alle auswählen',
+ selRow:'Diesen Eintrag auswählen',
+ bulkDel:'Auswahl löschen ({n})',
+ bulkAsk:'Die {n} ausgewählten Einträge löschen?',
+ bulkDone:'{n} Einträge gelöscht'},
 vi:{
  appName:"Nhật ký chi tiêu",
  intro:"Ghi và quản lý từng khoản chi như một cuốn nhật ký, để hộ kinh doanh một người hay cửa hàng nhỏ không bỏ sót khoản nào",
  goal:"Ít quên khoản chi và ít sai khi ghi tay hơn, quản lý nhẹ nhàng", goalLab:"Mục tiêu", langLab:"Ngôn ngữ",
- expandAll:"Mở tất cả", expandAllOff:"Thu gọn tất cả", todayLab:"Hôm nay", sumLab:"Tổng", mPhoto:"Ảnh hóa đơn",
- mPhotoSub:"Chọn từ Ảnh", mManual:"Nhập tay", mManualSub:"Bắt đầu từ mặt hàng", photoHead:"Ảnh hóa đơn",
- photoChipWait:"Đang kiểm tra", photoChipOk:"Đã đọc ảnh", photoChipNo:"Nhập tay", stWait:"Chờ", stAuto:"Tự động",
- stManual:"Thủ công", pasteLab:"Điền từ chữ trên hóa đơn",
- pastePh:"Mở hóa đơn trong Ảnh, sao chép chữ rồi dán vào đây.", pasteBtn:"Điền vào biểu mẫu", closeBtn:"Đóng",
- pasteNote:"Tìm cửa hàng, ngày, mặt hàng, đơn giá, số lượng và tổng trong đoạn chữ rồi điền vào biểu mẫu. Ảnh không rời khỏi màn hình này.",
- queueHead:"Mục đã nhận ra", queueNote:"Chạm một mục để đưa giá trị vào biểu mẫu. Kiểm tra từng mục rồi lưu.",
- entryHead:"Ghi khoản chi", modeManual:"Nhập tay", modeReceipt:"Hóa đơn", sec1:"Mặt hàng và số tiền",
+ expandAll:"Mở tất cả", expandAllOff:"Thu gọn tất cả", todayLab:"Hôm nay", sumLab:"Tổng",
+ entryHead:"Ghi khoản chi", sec1:"Mặt hàng và số tiền",
  sec1Meta:"Bắt buộc", sec2:"Chu kỳ chi", sec3:"Mục đích và cách dùng", sec4:"Ghi chú", sec4Meta:"Tùy chọn",
  fItem:"Mặt hàng (sản phẩm hoặc dịch vụ)", fItemShort:"Mặt hàng", pickPlaceholder:"Chọn mặt hàng",
  itemPh:"ví dụ: trứng_10, tiền điện",
  itemNote:"Mặt hàng tương tự nên đặt tên khác nhau: trứng_10, trứng_15, trứng_20, trứng_1vỉ",
- newItem:"+ Mặt hàng mới", pickExisting:"Chọn mặt hàng đã có", autoLinked:"Tự điền",
+ newItem:"+ Mặt hàng mới", autoLinked:"Tự điền",
  itemLast:"Lần trước: {unit} · {price} ({date})", fDate:"Ngày chi", fPrice:"Đơn giá", pricePh:"0", won:"KRW",
  rateDefault:"Giá trị mặc định (sửa được)", rateFresh:"Tỷ giá mới nhất {date}", rateRefresh:"Cập nhật tỷ giá",
  rateFail:"Không lấy được tỷ giá, dùng giá trị mặc định", rateLoading:"Đang kiểm tra tỷ giá…",
@@ -1821,14 +1655,9 @@ vi:{
  cancelBtn:"Hủy", errPick:"Hãy chọn hoặc nhập mặt hàng", errPrice:"Hãy nhập đơn giá",
  errSave:"Không lưu được. Hãy kiểm tra bộ nhớ của màn hình này", savedToast:"Đã lưu", updatedToast:"Đã sửa",
  deletedToast:"Đã xóa", recentHead:"Ghi gần đây",
- emptyRecent:"Chưa có mục nào. Hãy thêm khoản chi đầu tiên bằng ảnh hóa đơn hoặc nhập tay.",
- exampleFill:"Điền ví dụ", pstatChecking:"Đang kiểm tra ảnh…",
- pstatIntro:"Chọn hóa đơn trong Ảnh, hoặc sao chép chữ từ ảnh và dán vào bên dưới.",
- pstatFile:"1 ảnh · chỉ xem trên thiết bị này",
- pstatNoOcr:"Thiết bị này không tự đọc được chữ trong ảnh (không có OCR). Hãy nhìn ảnh và điền sáu ô bên dưới, hoặc sao chép chữ trong Ảnh rồi dán vào đây.",
- pstatOcrOk:"Đã đọc chữ từ ảnh. Hãy kiểm tra các giá trị và điền tay phần còn trống.",
- pstatOcrFail:"Không đọc được ảnh. Hãy điền bên dưới.", pasteDone:"Tìm thấy {n} mục. Hãy kiểm tra bên dưới.",
- pasteNone:"Không nhận ra mục nào. Hãy điền tay.", statsHead:"Thống kê", fStart:"Từ ngày", fEnd:"Đến ngày",
+ emptyRecent:'Chưa có mục nào. Nhập tên mục và số tiền để thêm khoản chi đầu tiên.',
+ exampleFill:"Điền ví dụ",
+ statsHead:"Thống kê", fStart:"Từ ngày", fEnd:"Đến ngày",
  qMonth:"Tháng này", qPrev:"Tháng trước", qYear:"Năm nay", qAll:"Tất cả", kTotal:"Tổng", kBiz:"Kinh doanh",
  kPer:"Cá nhân", kCount:"Số mục", tabPeriod:"Mặt hàng theo kỳ", tabCycle:"Theo chu kỳ", byItemHead:"Theo mặt hàng",
  sortLab:"Sắp xếp", sortItem:"Mặt hàng", sortPurpose:"Mục đích", sortUse:"Cách dùng", sortTotal:"Tổng",
@@ -1843,23 +1672,25 @@ vi:{
  mcAdD:"Xem media kit", mcDiag:"Kiểm tra miễn phí 15 phút", mcDiagD:"Kiểm tra AI cho cửa hàng",
  fKakao:"Kênh Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Trang web",
  footNote:"Nhật ký chi tiêu · sổ chi tiêu hằng ngày cho hộ kinh doanh một người và cửa hàng nhỏ. Nội dung bạn nhập chỉ ở lại màn hình này và không gửi lên máy chủ."
-},
+,
+ fItemNew:'Nhập mục mới (khi chưa có trong danh sách)',
+ itemNewHint:'“{name}” là mục mới. Lưu lại là mục này được thêm vào danh sách.',
+ savedNewToast:'Đã lưu. Đã thêm “{name}” vào danh sách mục.',
+ selAll:'Chọn tất cả',
+ selRow:'Chọn mục này',
+ bulkDel:'Xóa mục đã chọn ({n})',
+ bulkAsk:'Xóa {n} mục đã chọn?',
+ bulkDone:'Đã xóa {n} mục'},
 th:{
  appName:"บันทึกค่าใช้จ่าย",
  intro:"บันทึกและจัดการทุกค่าใช้จ่ายเหมือนไดอารี่รายวัน ธุรกิจคนเดียวหรือร้านเล็กจะไม่หลุดค่าใช้จ่ายใด",
  goal:"ลืมบันทึกน้อยลง ผิดพลาดจากการจดมือน้อยลง และจัดการได้ง่าย", goalLab:"เป้าหมาย", langLab:"ภาษา",
- expandAll:"เปิดทั้งหมด", expandAllOff:"หุบทั้งหมด", todayLab:"วันนี้", sumLab:"รวม", mPhoto:"รูปใบเสร็จ",
- mPhotoSub:"เลือกจากรูปภาพ", mManual:"พิมพ์เอง", mManualSub:"เริ่มจากรายการ", photoHead:"รูปใบเสร็จ",
- photoChipWait:"กำลังตรวจ", photoChipOk:"อ่านรูปแล้ว", photoChipNo:"พิมพ์เอง", stWait:"รอ", stAuto:"อัตโนมัติ",
- stManual:"ด้วยมือ", pasteLab:"กรอกจากข้อความบนใบเสร็จ",
- pastePh:"เปิดใบเสร็จในแอปรูปภาพ คัดลอกข้อความ แล้ววางที่นี่", pasteBtn:"กรอกแบบฟอร์ม", closeBtn:"ปิด",
- pasteNote:"ค้นหาร้าน วันที่ รายการ ราคาต่อหน่วย จำนวน และยอดรวมจากข้อความที่วาง แล้วกรอกลงแบบฟอร์ม รูปจะไม่ออกจากหน้าจอนี้",
- queueHead:"รายการที่พบ", queueNote:"แตะรายการเพื่อใส่ค่าลงแบบฟอร์ม ตรวจทีละรายการแล้วบันทึก",
- entryHead:"บันทึกค่าใช้จ่าย", modeManual:"พิมพ์", modeReceipt:"ใบเสร็จ", sec1:"รายการและจำนวนเงิน",
+ expandAll:"เปิดทั้งหมด", expandAllOff:"หุบทั้งหมด", todayLab:"วันนี้", sumLab:"รวม",
+ entryHead:"บันทึกค่าใช้จ่าย", sec1:"รายการและจำนวนเงิน",
  sec1Meta:"จำเป็น", sec2:"รอบการจ่าย", sec3:"วัตถุประสงค์และการใช้", sec4:"หมายเหตุ", sec4Meta:"ไม่บังคับ",
  fItem:"รายการ (สินค้าหรือบริการ)", fItemShort:"รายการ", pickPlaceholder:"เลือกรายการ",
  itemPh:"เช่น ไข่_10, ค่าไฟ", itemNote:"รายการที่คล้ายกันให้ตั้งชื่อต่างกัน: ไข่_10, ไข่_15, ไข่_20, ไข่_1แผง",
- newItem:"+ รายการใหม่", pickExisting:"เลือกรายการที่มีอยู่", autoLinked:"กรอกอัตโนมัติ",
+ newItem:"+ รายการใหม่", autoLinked:"กรอกอัตโนมัติ",
  itemLast:"ครั้งก่อน: {unit} · {price} ({date})", fDate:"วันที่จ่าย", fPrice:"ราคาต่อหน่วย", pricePh:"0", won:"วอน",
  rateDefault:"ค่าเริ่มต้น (แก้ไขได้)", rateFresh:"อัตราล่าสุด {date}", rateRefresh:"อัปเดตอัตรา",
  rateFail:"ดึงอัตราไม่ได้ ใช้ค่าเริ่มต้น", rateLoading:"กำลังตรวจอัตรา…",
@@ -1876,13 +1707,8 @@ th:{
  cancelBtn:"ยกเลิก", errPick:"เลือกหรือพิมพ์รายการ", errPrice:"กรอกราคาต่อหน่วย",
  errSave:"บันทึกไม่ได้ ตรวจที่เก็บข้อมูลของหน้าจอนี้", savedToast:"บันทึกแล้ว", updatedToast:"แก้ไขแล้ว",
  deletedToast:"ลบแล้ว", recentHead:"บันทึกล่าสุด",
- emptyRecent:"ยังไม่มีบันทึก เพิ่มค่าใช้จ่ายรายการแรกด้วยรูปใบเสร็จหรือพิมพ์เอง", exampleFill:"กรอกตัวอย่าง",
- pstatChecking:"กำลังตรวจรูป…", pstatIntro:"เลือกใบเสร็จในแอปรูปภาพ หรือคัดลอกข้อความจากรูปแล้ววางด้านล่าง",
- pstatFile:"1 รูป · ดูได้เฉพาะเครื่องนี้",
- pstatNoOcr:"เครื่องนี้อ่านข้อความในรูปอัตโนมัติไม่ได้ (ไม่มี OCR) กรอกหกช่องด้านล่างโดยดูจากรูป หรือคัดลอกข้อความในแอปรูปภาพแล้ววางที่นี่",
- pstatOcrOk:"อ่านข้อความจากรูปแล้ว ตรวจค่าต่าง ๆ และกรอกช่องที่ว่างด้วยมือ",
- pstatOcrFail:"อ่านรูปไม่ได้ กรุณากรอกด้านล่าง", pasteDone:"พบ {n} รายการ ตรวจสอบด้านล่าง",
- pasteNone:"ไม่พบรายการที่รู้จัก กรุณากรอกด้วยมือ", statsHead:"สถิติ", fStart:"ตั้งแต่", fEnd:"ถึง",
+ emptyRecent:'ยังไม่มีบันทึก พิมพ์ชื่อรายการและจำนวนเงินเพื่อเพิ่มค่าใช้จ่ายรายการแรก', exampleFill:"กรอกตัวอย่าง",
+ statsHead:"สถิติ", fStart:"ตั้งแต่", fEnd:"ถึง",
  qMonth:"เดือนนี้", qPrev:"เดือนก่อน", qYear:"ปีนี้", qAll:"ทั้งหมด", kTotal:"รวม", kBiz:"ธุรกิจ", kPer:"ส่วนตัว",
  kCount:"รายการ", tabPeriod:"รายการตามช่วงเวลา", tabCycle:"ตามรอบ", byItemHead:"ตามรายการ", sortLab:"เรียง",
  sortItem:"รายการ", sortPurpose:"วัตถุประสงค์", sortUse:"การใช้", sortTotal:"รวม", sortDate:"วันที่",
@@ -1896,26 +1722,26 @@ th:{
  mcAd:"โฆษณาและสปอนเซอร์", mcAdD:"ดูมีเดียคิต", mcDiag:"ตรวจฟรี 15 นาที", mcDiagD:"ตรวจร้านด้วย AI",
  fKakao:"ช่อง Kakao", fYt:"YouTube @AI-shortcontents", fHome:"เว็บไซต์",
  footNote:"บันทึกค่าใช้จ่าย · บันทึกค่าใช้จ่ายรายวันสำหรับธุรกิจคนเดียวและร้านเล็ก ข้อมูลที่กรอกอยู่ในหน้าจอนี้และไม่ถูกส่งไปเซิร์ฟเวอร์"
-},
+,
+ fItemNew:'พิมพ์รายการใหม่ (เมื่อไม่มีในรายการ)',
+ itemNewHint:'“{name}” เป็นรายการใหม่ บันทึกแล้วจะเพิ่มในรายการ',
+ savedNewToast:'บันทึกแล้ว เพิ่ม “{name}” ในรายการแล้ว',
+ selAll:'เลือกทั้งหมด',
+ selRow:'เลือกรายการนี้',
+ bulkDel:'ลบที่เลือก ({n})',
+ bulkAsk:'ลบ {n} รายการที่เลือกหรือไม่',
+ bulkDone:'ลบแล้ว {n} รายการ'},
 id:{
  appName:"Buku Catatan Pengeluaran",
  intro:"Catat dan kelola setiap pengeluaran seperti buku harian, agar usaha perorangan atau toko kecil tidak melewatkan satu pun",
  goal:"Lebih sedikit catatan terlewat dan salah tulis, pengeluaran tetap mudah dikelola", goalLab:"Tujuan",
  langLab:"Bahasa", expandAll:"Buka semua", expandAllOff:"Tutup semua", todayLab:"Hari ini", sumLab:"Total",
- mPhoto:"Foto struk", mPhotoSub:"Pilih dari Foto", mManual:"Ketik sendiri", mManualSub:"Mulai dari barang",
- photoHead:"Foto struk", photoChipWait:"Memeriksa", photoChipOk:"Foto terbaca", photoChipNo:"Ketik sendiri",
- stWait:"Menunggu", stAuto:"Otomatis", stManual:"Manual", pasteLab:"Isi dari teks struk",
- pastePh:"Buka struk di aplikasi Foto, salin teksnya, lalu tempel di sini.", pasteBtn:"Isi formulir",
- closeBtn:"Tutup",
- pasteNote:"Teks dibaca untuk menemukan toko, tanggal, barang, harga satuan, jumlah, dan total, lalu mengisi formulir. Foto tidak keluar dari layar ini.",
- queueHead:"Barang ditemukan",
- queueNote:"Ketuk barang untuk memasukkannya ke formulir. Periksa satu per satu lalu simpan.",
- entryHead:"Catat pengeluaran", modeManual:"Ketik", modeReceipt:"Struk", sec1:"Barang dan jumlah", sec1Meta:"Wajib",
+ entryHead:"Catat pengeluaran", sec1:"Barang dan jumlah", sec1Meta:"Wajib",
  sec2:"Siklus pengeluaran", sec3:"Tujuan dan penggunaan", sec4:"Catatan", sec4Meta:"Opsional",
  fItem:"Barang (produk atau jasa)", fItemShort:"Barang", pickPlaceholder:"Pilih barang",
  itemPh:"mis. telur_10, listrik",
  itemNote:"Barang serupa beri nama berbeda: telur_10, telur_15, telur_20, telur_1nampan",
- newItem:"+ Barang baru", pickExisting:"Pilih barang yang ada", autoLinked:"Terisi otomatis",
+ newItem:"+ Barang baru", autoLinked:"Terisi otomatis",
  itemLast:"Catatan terakhir: {unit} · {price} ({date})", fDate:"Tanggal", fPrice:"Harga satuan", pricePh:"0",
  won:"KRW", rateDefault:"Nilai bawaan (bisa diubah)", rateFresh:"Kurs terbaru, {date}",
  rateRefresh:"Muat ulang kurs", rateFail:"Kurs gagal diambil, nilai bawaan dipakai",
@@ -1933,14 +1759,9 @@ id:{
  cancelBtn:"Batal", errPick:"Pilih atau ketik barang", errPrice:"Isi harga satuan",
  errSave:"Gagal menyimpan. Periksa penyimpanan layar ini", savedToast:"Tersimpan", updatedToast:"Diperbarui",
  deletedToast:"Dihapus", recentHead:"Catatan terbaru",
- emptyRecent:"Belum ada catatan. Tambahkan pengeluaran pertama lewat foto struk atau ketik sendiri.",
- exampleFill:"Isi contoh", pstatChecking:"Memeriksa foto…",
- pstatIntro:"Pilih struk di aplikasi Foto, atau salin teks dari foto lalu tempel di bawah.",
- pstatFile:"1 foto · hanya terlihat di perangkat ini",
- pstatNoOcr:"Perangkat ini tidak bisa membaca teks di foto secara otomatis (tanpa OCR). Isi enam kolom di bawah sambil melihat foto, atau salin teks di aplikasi Foto lalu tempel di sini.",
- pstatOcrOk:"Teks terbaca dari foto. Periksa nilainya dan isi yang kosong secara manual.",
- pstatOcrFail:"Foto tidak terbaca. Silakan isi di bawah.", pasteDone:"Ditemukan {n} barang. Periksa di bawah.",
- pasteNone:"Tidak ada yang dikenali. Silakan isi manual.", statsHead:"Statistik", fStart:"Dari", fEnd:"Sampai",
+ emptyRecent:'Belum ada catatan. Isi nama item dan jumlahnya untuk menambah pengeluaran pertama.',
+ exampleFill:"Isi contoh",
+ statsHead:"Statistik", fStart:"Dari", fEnd:"Sampai",
  qMonth:"Bulan ini", qPrev:"Bulan lalu", qYear:"Tahun ini", qAll:"Semua", kTotal:"Total", kBiz:"Usaha",
  kPer:"Pribadi", kCount:"Catatan", tabPeriod:"Barang per periode", tabCycle:"Per siklus", byItemHead:"Per barang",
  sortLab:"Urut", sortItem:"Barang", sortPurpose:"Tujuan", sortUse:"Penggunaan", sortTotal:"Total",
@@ -1954,24 +1775,26 @@ id:{
  mcPicksD:"Perlengkapan pilihan dan beli bareng di satu tempat", mcAd:"Iklan & sponsor", mcAdD:"Lihat media kit", mcDiag:"Cek gratis 15 menit",
  mcDiagD:"Cek AI untuk tokomu", fKakao:"Kanal Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Situs web",
  footNote:"Buku Catatan Pengeluaran · catatan pengeluaran harian untuk usaha perorangan dan toko kecil. Yang Anda isi tetap di layar ini dan tidak dikirim ke server."
-},
+,
+ fItemNew:'Item baru (jika belum ada di daftar)',
+ itemNewHint:'“{name}” adalah item baru. Simpan dan item masuk ke daftar.',
+ savedNewToast:'Tersimpan. “{name}” ditambahkan ke daftar item.',
+ selAll:'Pilih semua',
+ selRow:'Pilih catatan ini',
+ bulkDel:'Hapus pilihan ({n})',
+ bulkAsk:'Hapus {n} catatan terpilih?',
+ bulkDone:'{n} catatan dihapus'},
 pt:{
  appName:"Diário de gastos",
  intro:"Registre e gerencie cada gasto como um diário, para que um negócio individual ou uma loja pequena não perca nenhum",
  goal:"Menos gastos esquecidos e menos erros de anotação, com controle simples", goalLab:"Meta", langLab:"Idioma",
- expandAll:"Abrir tudo", expandAllOff:"Fechar tudo", todayLab:"Hoje", sumLab:"Total", mPhoto:"Foto do recibo",
- mPhotoSub:"Escolher em Fotos", mManual:"Digitar", mManualSub:"Comece pelo item", photoHead:"Foto do recibo",
- photoChipWait:"Verificando", photoChipOk:"Foto lida", photoChipNo:"Digitar", stWait:"Aguardando", stAuto:"Auto",
- stManual:"Manual", pasteLab:"Preencher com o texto do recibo",
- pastePh:"Abra o recibo em Fotos, copie o texto e cole aqui.", pasteBtn:"Preencher", closeBtn:"Fechar",
- pasteNote:"O texto é lido para achar a loja, a data, os itens, o preço unitário, a quantidade e o total, e o formulário é preenchido. A foto não sai desta tela.",
- queueHead:"Itens encontrados",
- queueNote:"Toque em um item para levá-lo ao formulário. Confira um por um e salve.", entryHead:"Lançar gasto",
- modeManual:"Digitação", modeReceipt:"Recibo", sec1:"Item e valor", sec1Meta:"Obrigatório", sec2:"Periodicidade",
+ expandAll:"Abrir tudo", expandAllOff:"Fechar tudo", todayLab:"Hoje", sumLab:"Total",
+ entryHead:"Lançar gasto",
+ sec1:"Item e valor", sec1Meta:"Obrigatório", sec2:"Periodicidade",
  sec3:"Finalidade e uso", sec4:"Nota", sec4Meta:"Opcional", fItem:"Item (produto ou serviço)", fItemShort:"Item",
  pickPlaceholder:"Escolher um item", itemPh:"ex. ovos_10, energia",
  itemNote:"Para itens parecidos, use nomes diferentes: ovos_10, ovos_15, ovos_20, ovos_1bandeja",
- newItem:"+ Novo item", pickExisting:"Escolher item existente", autoLinked:"Preenchido",
+ newItem:"+ Novo item", autoLinked:"Preenchido",
  itemLast:"Último registro: {unit} · {price} ({date})", fDate:"Data", fPrice:"Preço unitário", pricePh:"0",
  won:"KRW", rateDefault:"Valor padrão (editável)", rateFresh:"Cotação de {date}", rateRefresh:"Atualizar cotação",
  rateFail:"Não foi possível obter a cotação; usa o valor padrão", rateLoading:"Verificando a cotação…",
@@ -1989,14 +1812,8 @@ pt:{
  updateBtn:"Salvar alterações", cancelBtn:"Cancelar", errPick:"Escolha ou digite um item",
  errPrice:"Informe um preço unitário", errSave:"Não foi possível salvar. Verifique o armazenamento desta tela",
  savedToast:"Salvo", updatedToast:"Atualizado", deletedToast:"Excluído", recentHead:"Lançamentos recentes",
- emptyRecent:"Ainda não há lançamentos. Adicione o primeiro gasto com uma foto do recibo ou digitando.",
- exampleFill:"Preencher um exemplo", pstatChecking:"Verificando a foto…",
- pstatIntro:"Escolha um recibo em Fotos ou copie o texto da foto e cole abaixo.",
- pstatFile:"1 foto · vista só neste dispositivo",
- pstatNoOcr:"Este dispositivo não lê texto em fotos automaticamente (sem OCR). Preencha os seis campos olhando a foto, ou copie o texto em Fotos e cole aqui.",
- pstatOcrOk:"O texto foi lido da foto. Confira os valores e complete à mão o que faltar.",
- pstatOcrFail:"Não foi possível ler a foto. Preencha abaixo.",
- pasteDone:"{n} item(ns) encontrado(s). Confira abaixo.", pasteNone:"Nada foi reconhecido. Preencha à mão.",
+ emptyRecent:'Ainda não há lançamentos. Escreva o item e o valor para adicionar o primeiro gasto.',
+ exampleFill:"Preencher um exemplo",
  statsHead:"Estatísticas", fStart:"De", fEnd:"Até", qMonth:"Este mês", qPrev:"Mês passado", qYear:"Este ano",
  qAll:"Tudo", kTotal:"Total", kBiz:"Empresa", kPer:"Pessoal", kCount:"Lançamentos", tabPeriod:"Itens por período",
  tabCycle:"Por periodicidade", byItemHead:"Por item", sortLab:"Ordem", sortItem:"Item", sortPurpose:"Finalidade",
@@ -2011,24 +1828,26 @@ pt:{
  mcAd:"Anúncios e parcerias", mcAdD:"Ver o media kit", mcDiag:"Diagnóstico grátis 15 min",
  mcDiagD:"Diagnóstico com IA da sua loja", fKakao:"Canal no Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Site",
  footNote:"Diário de gastos · registro diário para negócios individuais e lojas pequenas. O que você digita fica nesta tela e não é enviado a nenhum servidor."
-},
+,
+ fItemNew:'Novo item (se não estiver na lista)',
+ itemNewHint:'“{name}” é um item novo. Ao guardar, entra na lista.',
+ savedNewToast:'Guardado. “{name}” foi adicionado à lista de itens.',
+ selAll:'Selecionar tudo',
+ selRow:'Selecionar este registo',
+ bulkDel:'Eliminar selecionados ({n})',
+ bulkAsk:'Eliminar os {n} registos selecionados?',
+ bulkDone:'{n} registos eliminados'},
 it:{
  appName:"Diario delle spese",
  intro:"Registra e gestisci ogni spesa come un diario, così un'attività individuale o un piccolo negozio non ne perde nessuna",
  goal:"Meno spese dimenticate e meno errori di scrittura, con una gestione semplice", goalLab:"Obiettivo",
  langLab:"Lingua", expandAll:"Apri tutto", expandAllOff:"Chiudi tutto", todayLab:"Oggi", sumLab:"Totale",
- mPhoto:"Foto dello scontrino", mPhotoSub:"Scegli da Foto", mManual:"Scrivi a mano", mManualSub:"Parti dalla voce",
- photoHead:"Foto dello scontrino", photoChipWait:"Verifica", photoChipOk:"Foto letta", photoChipNo:"Scrivi a mano",
- stWait:"In attesa", stAuto:"Auto", stManual:"Manuale", pasteLab:"Compila dal testo dello scontrino",
- pastePh:"Apri lo scontrino in Foto, copia il testo e incollalo qui.", pasteBtn:"Compila", closeBtn:"Chiudi",
- pasteNote:"Dal testo vengono cercati negozio, data, voci, prezzo unitario, quantità e totale, poi il modulo viene compilato. La foto non lascia questa schermata.",
- queueHead:"Voci trovate", queueNote:"Tocca una voce per portarla nel modulo. Controllale una per una e salva.",
- entryHead:"Registra spesa", modeManual:"Digitazione", modeReceipt:"Scontrino", sec1:"Voce e importo",
+ entryHead:"Registra spesa", sec1:"Voce e importo",
  sec1Meta:"Obbligatorio", sec2:"Periodicità", sec3:"Scopo e uso", sec4:"Nota", sec4Meta:"Facoltativo",
  fItem:"Voce (prodotto o servizio)", fItemShort:"Voce", pickPlaceholder:"Scegli una voce",
  itemPh:"es. uova_10, elettricità",
  itemNote:"Per voci simili usa nomi diversi: uova_10, uova_15, uova_20, uova_1vassoio", newItem:"+ Nuova voce",
- pickExisting:"Scegli una voce esistente", autoLinked:"Compilato",
+ autoLinked:"Compilato",
  itemLast:"Ultimo registro: {unit} · {price} ({date})", fDate:"Data", fPrice:"Prezzo unitario", pricePh:"0",
  won:"KRW", rateDefault:"Valore predefinito (modificabile)", rateFresh:"Cambio del {date}",
  rateRefresh:"Aggiorna cambio", rateFail:"Cambio non disponibile, si usa il valore predefinito",
@@ -2048,14 +1867,9 @@ it:{
  cancelBtn:"Annulla", errPick:"Scegli o scrivi una voce", errPrice:"Inserisci un prezzo unitario",
  errSave:"Salvataggio non riuscito. Controlla lo spazio di questa schermata", savedToast:"Salvato",
  updatedToast:"Aggiornato", deletedToast:"Eliminato", recentHead:"Registri recenti",
- emptyRecent:"Ancora nessun registro. Aggiungi la prima spesa con una foto dello scontrino o scrivendola.",
- exampleFill:"Compila un esempio", pstatChecking:"Verifica della foto…",
- pstatIntro:"Scegli uno scontrino in Foto, oppure copia il testo dalla foto e incollalo sotto.",
- pstatFile:"1 foto · visibile solo su questo dispositivo",
- pstatNoOcr:"Questo dispositivo non legge il testo nelle foto automaticamente (senza OCR). Compila i sei campi guardando la foto, oppure copia il testo in Foto e incollalo qui.",
- pstatOcrOk:"Il testo è stato letto dalla foto. Controlla i valori e completa a mano ciò che manca.",
- pstatOcrFail:"Impossibile leggere la foto. Compila sotto.", pasteDone:"Trovate {n} voci. Controlla sotto.",
- pasteNone:"Niente è stato riconosciuto. Compila a mano.", statsHead:"Statistiche", fStart:"Da", fEnd:"A",
+ emptyRecent:'Ancora nessun registro. Scrivi la voce e l’importo per aggiungere la prima spesa.',
+ exampleFill:"Compila un esempio",
+ statsHead:"Statistiche", fStart:"Da", fEnd:"A",
  qMonth:"Questo mese", qPrev:"Mese scorso", qYear:"Quest'anno", qAll:"Tutto", kTotal:"Totale", kBiz:"Azienda",
  kPer:"Personale", kCount:"Registri", tabPeriod:"Voci per periodo", tabCycle:"Per periodicità",
  byItemHead:"Per voce", sortLab:"Ordine", sortItem:"Voce", sortPurpose:"Scopo", sortUse:"Uso", sortTotal:"Totale",
@@ -2070,26 +1884,26 @@ it:{
  mcAdD:"Vedi il media kit", mcDiag:"Check gratuito 15 min", mcDiagD:"Check IA per il tuo negozio",
  fKakao:"Canale Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Sito web",
  footNote:"Diario delle spese · registro quotidiano per attività individuali e piccoli negozi. Ciò che scrivi resta su questa schermata e non viene inviato a un server."
-},
+,
+ fItemNew:'Nuova voce (se non è nella lista)',
+ itemNewHint:'«{name}» è una nuova voce. Salvando entra nella lista.',
+ savedNewToast:'Salvato. «{name}» è stato aggiunto alla lista.',
+ selAll:'Seleziona tutto',
+ selRow:'Seleziona questa voce',
+ bulkDel:'Elimina selezionati ({n})',
+ bulkAsk:'Eliminare {n} voci selezionate?',
+ bulkDone:'Eliminate {n} voci'},
 ru:{
  appName:"Дневник расходов",
  intro:"Записывайте и ведите каждый расход как дневник, чтобы ИП или небольшой магазин ничего не упустил",
  goal:"Меньше забытых записей и ошибок при записи от руки, расходы легко вести", goalLab:"Цель", langLab:"Язык",
- expandAll:"Раскрыть всё", expandAllOff:"Свернуть всё", todayLab:"Сегодня", sumLab:"Итого", mPhoto:"Фото чека",
- mPhotoSub:"Выбрать из Фото", mManual:"Ввести вручную", mManualSub:"Начните с позиции", photoHead:"Фото чека",
- photoChipWait:"Проверка", photoChipOk:"Чек прочитан", photoChipNo:"Ввести вручную", stWait:"Ожидание",
- stAuto:"Авто", stManual:"Вручную", pasteLab:"Заполнить из текста чека",
- pastePh:"Откройте чек в приложении «Фото», скопируйте текст и вставьте его здесь.", pasteBtn:"Заполнить форму",
- closeBtn:"Закрыть",
- pasteNote:"Из текста находятся магазин, дата, позиции, цена за единицу, количество и итог, затем они вносятся в форму. Фото не покидает этот экран.",
- queueHead:"Найденные позиции",
- queueNote:"Нажмите позицию, чтобы перенести её в форму. Проверьте по одной и сохраните.",
- entryHead:"Запись расхода", modeManual:"Ввод", modeReceipt:"Чек", sec1:"Позиция и сумма", sec1Meta:"Обязательно",
+ expandAll:"Раскрыть всё", expandAllOff:"Свернуть всё", todayLab:"Сегодня", sumLab:"Итого",
+ entryHead:"Запись расхода", sec1:"Позиция и сумма", sec1Meta:"Обязательно",
  sec2:"Периодичность", sec3:"Цель и назначение", sec4:"Заметка", sec4Meta:"Необязательно",
  fItem:"Позиция (товар или услуга)", fItemShort:"Позиция", pickPlaceholder:"Выбрать позицию",
  itemPh:"напр. яйца_10, электричество",
  itemNote:"Похожие позиции называйте по-разному: яйца_10, яйца_15, яйца_20, яйца_1лоток",
- newItem:"+ Новая позиция", pickExisting:"Выбрать из списка", autoLinked:"Заполнено",
+ newItem:"+ Новая позиция", autoLinked:"Заполнено",
  itemLast:"Прошлая запись: {unit} · {price} ({date})", fDate:"Дата", fPrice:"Цена за единицу", pricePh:"0",
  won:"KRW", rateDefault:"Значение по умолчанию (можно изменить)", rateFresh:"Курс на {date}",
  rateRefresh:"Обновить курс", rateFail:"Курс не получен, используется значение по умолчанию",
@@ -2109,14 +1923,9 @@ ru:{
  updateBtn:"Сохранить изменения", cancelBtn:"Отмена", errPick:"Выберите или введите позицию",
  errPrice:"Введите цену за единицу", errSave:"Не удалось сохранить. Проверьте память этого экрана",
  savedToast:"Сохранено", updatedToast:"Изменено", deletedToast:"Удалено", recentHead:"Последние записи",
- emptyRecent:"Записей пока нет. Добавьте первый расход по фото чека или вручную.",
- exampleFill:"Заполнить примером", pstatChecking:"Проверка фото…",
- pstatIntro:"Выберите чек в «Фото» или скопируйте текст с фото и вставьте ниже.",
- pstatFile:"1 фото · видно только на этом устройстве",
- pstatNoOcr:"Это устройство не читает текст на фото автоматически (нет OCR). Заполните шесть полей, глядя на фото, или скопируйте текст в «Фото» и вставьте здесь.",
- pstatOcrOk:"Текст с фото прочитан. Проверьте значения и заполните пустое вручную.",
- pstatOcrFail:"Не удалось прочитать фото. Заполните ниже.", pasteDone:"Найдено {n} позиций. Проверьте ниже.",
- pasteNone:"Ничего не распознано. Заполните вручную.", statsHead:"Статистика", fStart:"С", fEnd:"По",
+ emptyRecent:'Записей пока нет. Укажите пункт и сумму, чтобы добавить первый расход.',
+ exampleFill:"Заполнить примером",
+ statsHead:"Статистика", fStart:"С", fEnd:"По",
  qMonth:"Этот месяц", qPrev:"Прошлый месяц", qYear:"Этот год", qAll:"Всё", kTotal:"Итого", kBiz:"Рабочие",
  kPer:"Личные", kCount:"Записей", tabPeriod:"Позиции по периоду", tabCycle:"По периодичности",
  byItemHead:"По позициям", sortLab:"Сортировка", sortItem:"Позиция", sortPurpose:"Цель", sortUse:"Назначение",
@@ -2131,23 +1940,25 @@ ru:{
  mcAdD:"Смотреть медиакит", mcDiag:"Бесплатная проверка 15 мин", mcDiagD:"ИИ-проверка для вашего магазина",
  fKakao:"Канал Kakao", fYt:"YouTube @AI-shortcontents", fHome:"Сайт",
  footNote:"Дневник расходов · ежедневный учёт расходов для ИП и небольших магазинов. Введённое остаётся на этом экране и не отправляется на сервер."
-},
+,
+ fItemNew:'Новый пункт (если его нет в списке)',
+ itemNewHint:'«{name}» — новый пункт. После сохранения он появится в списке.',
+ savedNewToast:'Сохранено. «{name}» добавлен в список пунктов.',
+ selAll:'Выбрать все',
+ selRow:'Выбрать эту запись',
+ bulkDel:'Удалить выбранные ({n})',
+ bulkAsk:'Удалить выбранные записи ({n})?',
+ bulkDone:'Удалено записей: {n}'},
 ar:{
  appName:"مفكرة المصروفات",
  intro:"سجّل كل مصروف وأدره كأنه مفكرة يومية، حتى لا يفوت صاحب عمل فردي أو متجر صغير أي مصروف",
  goal:"تقليل المصروفات المنسية والأخطاء في الكتابة اليدوية مع إدارة سهلة", goalLab:"الهدف", langLab:"اللغة",
- expandAll:"فتح الكل", expandAllOff:"طي الكل", todayLab:"اليوم", sumLab:"الإجمالي", mPhoto:"صورة الإيصال",
- mPhotoSub:"اختيار من الصور", mManual:"كتابة يدوية", mManualSub:"ابدأ بالبند", photoHead:"صورة الإيصال",
- photoChipWait:"جارٍ التحقق", photoChipOk:"تمت قراءة الصورة", photoChipNo:"كتابة يدوية", stWait:"في الانتظار",
- stAuto:"تلقائي", stManual:"يدوي", pasteLab:"التعبئة من نص الإيصال",
- pastePh:"افتح الإيصال في تطبيق الصور، انسخ النص، والصقه هنا.", pasteBtn:"تعبئة النموذج", closeBtn:"إغلاق",
- pasteNote:"يبحث النص عن المتجر والتاريخ والبنود وسعر الوحدة والكمية والإجمالي ثم يملأ النموذج. الصورة لا تغادر هذه الشاشة.",
- queueHead:"البنود التي عُثر عليها", queueNote:"انقر على بند لإضافته إلى النموذج. راجعها واحداً واحداً ثم احفظ.",
- entryHead:"تسجيل مصروف", modeManual:"كتابة", modeReceipt:"إيصال", sec1:"البند والمبلغ", sec1Meta:"مطلوب",
+ expandAll:"فتح الكل", expandAllOff:"طي الكل", todayLab:"اليوم", sumLab:"الإجمالي",
+ entryHead:"تسجيل مصروف", sec1:"البند والمبلغ", sec1Meta:"مطلوب",
  sec2:"دورة المصروف", sec3:"الغرض والاستخدام", sec4:"ملاحظة", sec4Meta:"اختياري", fItem:"البند (منتج أو خدمة)",
  fItemShort:"البند", pickPlaceholder:"اختر بنداً", itemPh:"مثال: بيض_10، كهرباء",
  itemNote:"للبنود المتشابهة استخدم أسماء مختلفة: بيض_10، بيض_15، بيض_20، بيض_1طبق", newItem:"+ بند جديد",
- pickExisting:"اختيار بند موجود", autoLinked:"مُعبأ تلقائياً", itemLast:"آخر تسجيل: {unit} · {price} ({date})",
+ autoLinked:"مُعبأ تلقائياً", itemLast:"آخر تسجيل: {unit} · {price} ({date})",
  fDate:"التاريخ", fPrice:"سعر الوحدة", pricePh:"0", won:"وون", rateDefault:"القيمة الافتراضية (قابلة للتعديل)",
  rateFresh:"أحدث سعر، {date}", rateRefresh:"تحديث السعر", rateFail:"تعذّر جلب السعر، تُستخدم القيمة الافتراضية",
  rateLoading:"جارٍ التحقق من السعر…", cutNote:"تقريب لأسفل إلى 100 وون: {a} → {b}", fUnit:"الوحدة",
@@ -2163,14 +1974,8 @@ ar:{
  cancelBtn:"إلغاء", errPick:"اختر بنداً أو اكتبه", errPrice:"أدخل سعر الوحدة",
  errSave:"تعذّر الحفظ. تحقق من مساحة هذه الشاشة", savedToast:"تم الحفظ", updatedToast:"تم التعديل",
  deletedToast:"تم الحذف", recentHead:"أحدث السجلات",
- emptyRecent:"لا توجد سجلات بعد. أضف أول مصروف بصورة إيصال أو بالكتابة.", exampleFill:"تعبئة مثال",
- pstatChecking:"جارٍ التحقق من الصورة…",
- pstatIntro:"اختر إيصالاً في تطبيق الصور، أو انسخ النص من الصورة والصقه أدناه.",
- pstatFile:"صورة واحدة · تُعرض على هذا الجهاز فقط",
- pstatNoOcr:"هذا الجهاز لا يقرأ النص في الصور تلقائياً (بدون OCR). املأ الحقول الستة أدناه وأنت تنظر إلى الصورة، أو انسخ النص في تطبيق الصور والصقه هنا.",
- pstatOcrOk:"تمت قراءة النص من الصورة. تحقق من القيم واملأ الفارغ يدوياً.",
- pstatOcrFail:"تعذّرت قراءة الصورة. يرجى التعبئة أدناه.", pasteDone:"عُثر على {n} بنداً. راجعها أدناه.",
- pasteNone:"لم يُتعرَّف على أي بند. يرجى التعبئة يدوياً.", statsHead:"الإحصاءات", fStart:"من", fEnd:"إلى",
+ emptyRecent:'لا توجد سجلات بعد. أدخل البند والمبلغ لإضافة أول مصروف.', exampleFill:"تعبئة مثال",
+ statsHead:"الإحصاءات", fStart:"من", fEnd:"إلى",
  qMonth:"هذا الشهر", qPrev:"الشهر الماضي", qYear:"هذا العام", qAll:"الكل", kTotal:"الإجمالي", kBiz:"تجاري",
  kPer:"شخصي", kCount:"السجلات", tabPeriod:"البنود حسب الفترة", tabCycle:"حسب الدورة", byItemHead:"حسب البند",
  sortLab:"ترتيب", sortItem:"البند", sortPurpose:"الغرض", sortUse:"الاستخدام", sortTotal:"الإجمالي",
@@ -2184,25 +1989,25 @@ ar:{
  mcPicksD:"معدات وشراء جماعي في مكان واحد", mcAd:"إعلانات ورعاية", mcAdD:"عرض الملف الإعلامي", mcDiag:"تشخيص مجاني 15 دقيقة",
  mcDiagD:"تشخيص بالذكاء الاصطناعي لمتجرك", fKakao:"قناة كاكاو", fYt:"YouTube @AI-shortcontents", fHome:"الموقع",
  footNote:"مفكرة المصروفات · سجل مصروفات يومي للأعمال الفردية والمتاجر الصغيرة. ما تكتبه يبقى في هذه الشاشة ولا يُرسل إلى أي خادم."
-},
+,
+ fItemNew:'إدخال بند جديد (إذا لم يكن في القائمة)',
+ itemNewHint:'«{name}» بند جديد. عند الحفظ يُضاف إلى قائمة البنود.',
+ savedNewToast:'تم الحفظ. أُضيف «{name}» إلى قائمة البنود.',
+ selAll:'تحديد الكل',
+ selRow:'تحديد هذا السجل',
+ bulkDel:'حذف المحدد ({n})',
+ bulkAsk:'هل تحذف {n} سجلًا محددًا؟',
+ bulkDone:'تم حذف {n} سجلًا'},
 hi:{
  appName:"खर्च डायरी",
  intro:"हर खर्च को डायरी की तरह रोज़ दर्ज करें और संभालें, ताकि एक व्यक्ति का कारोबार या छोटी दुकान कोई खर्च न छूटे",
  goal:"खर्च दर्ज करना कम भूलें और हाथ से लिखने की गलतियाँ कम हों, प्रबंधन आसान रहे", goalLab:"लक्ष्य",
  langLab:"भाषा", expandAll:"सब खोलें", expandAllOff:"सब बंद करें", todayLab:"आज", sumLab:"कुल",
- mPhoto:"रसीद का फ़ोटो", mPhotoSub:"फ़ोटो से चुनें", mManual:"हाथ से लिखें", mManualSub:"मद से शुरू करें",
- photoHead:"रसीद का फ़ोटो", photoChipWait:"जाँच हो रही है", photoChipOk:"फ़ोटो पढ़ी गई",
- photoChipNo:"हाथ से लिखें", stWait:"प्रतीक्षा", stAuto:"स्वतः", stManual:"हाथ से",
- pasteLab:"रसीद के टेक्स्ट से भरें", pastePh:"फ़ोटो ऐप में रसीद खोलें, उसका टेक्स्ट कॉपी करें और यहाँ चिपकाएँ।",
- pasteBtn:"फ़ॉर्म भरें", closeBtn:"बंद करें",
- pasteNote:"चिपके टेक्स्ट से दुकान, तारीख, मद, इकाई दाम, मात्रा और कुल ढूँढकर फ़ॉर्म में भर दिए जाते हैं। फ़ोटो इस स्क्रीन से बाहर नहीं जाती।",
- queueHead:"मिली मदें",
- queueNote:"किसी मद पर टैप करें तो उसका मान फ़ॉर्म में आ जाता है। एक-एक कर जाँचें और सहेजें।",
- entryHead:"खर्च दर्ज करें", modeManual:"टाइपिंग", modeReceipt:"रसीद", sec1:"मद और रकम", sec1Meta:"आवश्यक",
+ entryHead:"खर्च दर्ज करें", sec1:"मद और रकम", sec1Meta:"आवश्यक",
  sec2:"खर्च का चक्र", sec3:"उद्देश्य और उपयोग", sec4:"टिप्पणी", sec4Meta:"वैकल्पिक", fItem:"मद (उत्पाद या सेवा)",
  fItemShort:"मद", pickPlaceholder:"मद चुनें", itemPh:"जैसे अंडे_10, बिजली",
  itemNote:"मिलती-जुलती मदों के नाम अलग रखें: अंडे_10, अंडे_15, अंडे_20, अंडे_1ट्रे", newItem:"+ नई मद",
- pickExisting:"मौजूदा मद चुनें", autoLinked:"स्वतः भरा", itemLast:"पिछली प्रविष्टि: {unit} · {price} ({date})",
+ autoLinked:"स्वतः भरा", itemLast:"पिछली प्रविष्टि: {unit} · {price} ({date})",
  fDate:"तारीख", fPrice:"इकाई दाम", pricePh:"0", won:"KRW", rateDefault:"डिफ़ॉल्ट (बदल सकते हैं)",
  rateFresh:"नवीनतम दर, {date}", rateRefresh:"दर अपडेट करें", rateFail:"दर नहीं मिली, डिफ़ॉल्ट मान लिया गया",
  rateLoading:"दर जाँची जा रही है…", cutNote:"100 KRW से नीचे हटाया: {a} → {b}", fUnit:"इकाई",
@@ -2218,14 +2023,8 @@ hi:{
  cancelBtn:"रद्द करें", errPick:"मद चुनें या लिखें", errPrice:"इकाई दाम लिखें",
  errSave:"सहेजा नहीं जा सका। इस स्क्रीन का स्टोरेज जाँचें", savedToast:"सहेजा गया", updatedToast:"बदला गया",
  deletedToast:"हटाया गया", recentHead:"हाल की प्रविष्टियाँ",
- emptyRecent:"अभी कोई प्रविष्टि नहीं। रसीद के फ़ोटो से या हाथ से पहला खर्च जोड़ें।", exampleFill:"उदाहरण भरें",
- pstatChecking:"फ़ोटो जाँची जा रही है…",
- pstatIntro:"फ़ोटो ऐप में रसीद चुनें, या फ़ोटो का टेक्स्ट कॉपी करके नीचे चिपकाएँ।",
- pstatFile:"1 फ़ोटो · केवल इस डिवाइस पर दिखेगी",
- pstatNoOcr:"यह डिवाइस फ़ोटो का टेक्स्ट स्वतः नहीं पढ़ सकता (OCR नहीं)। फ़ोटो देखकर नीचे के छह खाने भरें, या फ़ोटो ऐप में टेक्स्ट कॉपी करके यहाँ चिपकाएँ।",
- pstatOcrOk:"फ़ोटो से टेक्स्ट पढ़ लिया गया। मान जाँचें और खाली खाने हाथ से भरें।",
- pstatOcrFail:"फ़ोटो नहीं पढ़ी जा सकी। कृपया नीचे भरें।", pasteDone:"{n} मदें मिलीं। नीचे जाँचें।",
- pasteNone:"कुछ पहचाना नहीं गया। कृपया हाथ से भरें।", statsHead:"आँकड़े", fStart:"से", fEnd:"तक", qMonth:"इस माह",
+ emptyRecent:'अभी कोई प्रविष्टि नहीं। मद और राशि भरकर पहला खर्च जोड़ें।', exampleFill:"उदाहरण भरें",
+ statsHead:"आँकड़े", fStart:"से", fEnd:"तक", qMonth:"इस माह",
  qPrev:"पिछला माह", qYear:"इस वर्ष", qAll:"सब", kTotal:"कुल", kBiz:"कारोबारी", kPer:"निजी", kCount:"प्रविष्टियाँ",
  tabPeriod:"अवधि के अनुसार मदें", tabCycle:"चक्र के अनुसार", byItemHead:"मद के अनुसार", sortLab:"क्रम",
  sortItem:"मद", sortPurpose:"उद्देश्य", sortUse:"उपयोग", sortTotal:"कुल", sortDate:"तारीख", fBucket:"समूह बनाएँ",
@@ -2239,7 +2038,15 @@ hi:{
  mcAd:"विज्ञापन और प्रायोजन", mcAdD:"मीडिया किट देखें", mcDiag:"मुफ़्त 15 मिनट जाँच",
  mcDiagD:"अपनी दुकान की AI जाँच", fKakao:"Kakao चैनल", fYt:"YouTube @AI-shortcontents", fHome:"वेबसाइट",
  footNote:"खर्च डायरी · एक व्यक्ति के कारोबार और छोटी दुकानों के लिए रोज़ का खर्च रिकॉर्ड। आपका लिखा इस स्क्रीन पर ही रहता है और सर्वर पर नहीं भेजा जाता।"
-},
+,
+ fItemNew:'नया मद दर्ज करें (सूची में न हो तो)',
+ itemNewHint:'“{name}” नया मद है। सहेजने पर यह मद सूची में जुड़ जाएगा।',
+ savedNewToast:'सहेजा गया। “{name}” मद सूची में जोड़ा गया।',
+ selAll:'सभी चुनें',
+ selRow:'यह प्रविष्टि चुनें',
+ bulkDel:'चुने हुए हटाएँ ({n})',
+ bulkAsk:'चुनी हुई {n} प्रविष्टियाँ हटाएँ?',
+ bulkDone:'{n} प्रविष्टियाँ हटाई गईं'},
 mn:{
 appName:'Зардлын өдрийн тэмдэглэл',
 intro:'Нэг хүний бизнес, жижиг дэлгүүрийн зардлыг орхихгүй, өдөр бүр өдрийн тэмдэглэл мэт бүртгэж удирдана',
@@ -2250,27 +2057,7 @@ expandAll:'Бүгдийг дэлгэх',
 expandAllOff:'Бүгдийг хураах',
 todayLab:'Өнөөдөр',
 sumLab:'Нийт',
-mPhoto:'Баримтын зураг',
-mPhotoSub:'Зургийн аппаас сонгох',
-mManual:'Гараар оруулах',
-mManualSub:'Бараанаас шууд оруулна',
-photoHead:'Баримтын зураг',
-photoChipWait:'Шалгаж байна',
-photoChipOk:'Зураг танигдсан',
-photoChipNo:'Өөрөө оруулах',
-stWait:'Хүлээж байна',
-stAuto:'Авто',
-stManual:'Гар',
-pasteLab:'Баримтын текстийг автоматаар бөглөх',
-pastePh:'iPhone-ийн Зураг аппаас баримтыг нээж «Текст хуулах» хийсэн агуулгыг энд буулгана уу.',
-pasteBtn:'Автомат бөглөх',
-closeBtn:'Хаах',
-pasteNote:'Буулгасан текстээс дэлгүүрийн нэр, огноо, бараа, нэгж үнэ, тоо, нийт дүнг олж маягтад бөглөнө. Зураг энэ дэлгэцээс гарчгийн.',
-queueHead:'Танисан зүйлс',
-queueNote:'Зүйл дээр дарвал утга нь маягтад орно. Нэг нэгээр шалгаж хадгална уу.',
 entryHead:'Зардлын бүртгэл',
-modeManual:'Гараар оруулах',
-modeReceipt:'Баримт',
 sec1:'Зардлын бараа ба дүн',
 sec1Meta:'Заавал',
 sec2:'Зардлын давтамж',
@@ -2283,7 +2070,6 @@ pickPlaceholder:'Бараа сонгох',
 itemPh:'Ж: өндөг_10ш, цахилгааны төлбөр',
 itemNote:'Төстэй барааг ялгаатай нэрээр оруулна: ж: өндөг_10ш, өндөг_15ш, өндөг_20ш, өндөг_1хайрцаг',
 newItem:'+ Шинэ бараа оруулах',
-pickExisting:'Өмнөх бараанаас сонгох',
 autoLinked:'Авто холболт',
 itemLast:'Өмнөх бүртгэл: {unit} · {price} ({date})',
 fDate:'Зардлын огноо',
@@ -2334,16 +2120,8 @@ savedToast:'Хадгаллаа',
 updatedToast:'Зассан',
 deletedToast:'Устгасан',
 recentHead:'Сүүлийн бүртгэл',
-emptyRecent:'Одоогоор бүртгэл байхгүй. Баримтын зураг эсвэл гараар оруулж эхний зардлаа бүртгээрэй.',
+emptyRecent:'Одоогоор бүртгэл байхгүй. Зүйл, дүнг оруулаад эхний зардлаа бүртгээрэй.',
 exampleFill:'Жишээгээр бөглөх',
-pstatChecking:'Зургийг шалгаж байна…',
-pstatIntro:'Зургийн аппаас баримт сонгох, эсвэл зургийн текстийг хуулж доор буулгана уу.',
-pstatFile:'1 зураг · зөвхөн энэ төхөөрөмж дээр',
-pstatNoOcr:'Энэ төхөөрөмж дээр зургийн текстийг автоматаар унших (OCR) боломжгүй. Зургийг харж доорх зургаан зүйлийг бөглөнө үү. iPhone-ийн Зураг аппаас текст хуулж буулгавал автоматаар бөглөнө.',
-pstatOcrOk:'Зургаас текст уншлаа. Танигдсан утгыг шалгаж, хоосон зүйлийг өөрөө оруулна уу.',
-pstatOcrFail:'Зургийг уншиж чадсангүй. Доор өөрөө оруулна уу.',
-pasteDone:'{n} зүйл олдлоо. Доор шалгана уу.',
-pasteNone:'Автоматаар олдсон зүйл байхгүй. Өөрөө оруулна уу.',
 statsHead:'Статистик',
 fStart:'Эхлэх огноо',
 fEnd:'Дуусах огноо',
@@ -2411,9 +2189,17 @@ fKakao:'КакаоТок суваг',
 fYt:'Юүтүб @AI-shortcontents',
 fHome:'Вэбсайт',
 footNote:'Зардлын өдрийн тэмдэглэл · Нэг хүний бизнес, жижиг дэлгүүрийн өдөр тутмын зардлын бүртгэл. Оруулсан утгыг серверт илгээхгүй, энэ дэлгэцийн санд л үлдээнэ.'
-}
+,
+ fItemNew:'Шинэ зүйл оруулах (жагсаалтад байхгүй бол)',
+ itemNewHint:'«{name}» шинэ зүйл байна. Хадгалахад жагсаалтад нэмэгдэнэ.',
+ savedNewToast:'Хадгаллаа. «{name}»-г зүйлийн жагсаалтад нэмлээ.',
+ selAll:'Бүгдийг сонгох',
+ selRow:'Энэ бичлэгийг сонгох',
+ bulkDel:'Сонгосныг устгах ({n})',
+ bulkAsk:'Сонгосон {n} бичлэгийг устгах уу?',
+ bulkDone:'Сонгосон {n} бичлэгийг устгалаа'}
 }/* mani18n:start */
-;(function(){var M={"ko":{"manTitle":"사용 설명서 · Q&A","manSub":"3단계 사용법과 자주 묻는 질문","manStepH":"3단계 간단 사용법","manQH":"자주 묻는 질문","manQSave":"넣은 값은 어디에 저장되나요?","manASave":"서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.","wManQBak":"브라우저 기록을 지우면 입력한 값도 사라지나요?","wManABak":"이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.","expense_s1":"영수증 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.","expense_s2":"결제수단을 고르면 카드·현금 지출로 나뉘어 쌓입니다.","expense_s3":"기간별 합계와 품목별 통계를 보고 CSV로 내려받습니다. 오늘 합계는 미니 ERP에 자동으로 더해집니다.","expense_q1":"해외 결제도 넣을 수 있나요?","expense_a1":"네. 환율을 새로 고쳐 원화로 바꿔 기록할 수 있습니다.","expense_q2":"사진 인식이 잘 안 됩니다.","expense_a2":"밝은 곳에서 영수증 전체가 보이게 찍어 주세요. 안 되면 수기 입력으로 넣으면 됩니다."},"en":{"manTitle":"User guide · Q&A","manSub":"Three steps and the questions people ask most","manStepH":"Three simple steps","manQH":"Frequently asked","manQSave":"Where is what I enter saved?","manASave":"In this device's browser only, not on a server. There is no login, and nothing leaves the device.","wManQBak":"Does clearing my browser data erase what I entered?","wManABak":"This screen has no automatic backup. Clearing browser data erases your entries too, so keep important records with the screen's CSV export or in a note.","expense_s1":"Choose a receipt photo, or tap \"Enter by hand\" and type the item and amount.","expense_s2":"Choose the payment method and expenses are kept apart as card or cash.","expense_s3":"See totals by period and statistics by item, and download CSV. Today's total is added to the mini ERP automatically.","expense_q1":"Can I record payments made abroad?","expense_a1":"Yes. Refresh the exchange rate to convert it to won and record it.","expense_q2":"The photo is not being recognised.","expense_a2":"Take the photo in a bright place with the whole receipt in view. If it still fails, enter it by hand."},"ja":{"manTitle":"使い方ガイド · Q&A","manSub":"3ステップの使い方とよくある質問","manStepH":"3ステップかんたん使い方","manQH":"よくある質問","manQSave":"入力した値はどこに保存されますか？","manASave":"サーバーではなく、この端末のブラウザにだけ保存されます。ログインも不要で、外に出ることはありません。","wManQBak":"ブラウザの履歴を消すと入力した値も消えますか？","wManABak":"この画面には自動バックアップがありません。ブラウザのデータを消すと入力した値も消えるため、大切な記録は画面の書き出し(CSV)やメモに残してください。","expense_s1":"レシートの写真を選ぶか、「手入力」で品目と金額を入れます。","expense_s2":"支払方法を選ぶと、カード・現金の支出に分かれてたまります。","expense_s3":"期間別の合計と品目別の統計を見てCSVで書き出せます。今日の合計はミニERPに自動で加算されます。","expense_q1":"海外での支払いも入れられますか？","expense_a1":"はい。為替レートを更新してウォンに換算して記録できます。","expense_q2":"写真の読み取りがうまくいきません。","expense_a2":"明るい場所でレシート全体が入るように撮ってください。だめなら手入力で構いません。"},"zh":{"manTitle":"使用说明 · Q&A","manSub":"三步上手与常见问题","manStepH":"三步简单用法","manQH":"常见问题","manQSave":"填写的内容保存在哪里？","manASave":"只保存在这台设备的浏览器里，不在服务器上。无需登录，也不会外传。","wManQBak":"清除浏览器记录后，填写的内容会消失吗？","wManABak":"本页面没有自动备份。清除浏览器数据会把填写的内容一起清掉，重要记录请用页面的导出(CSV)或另行记下。","expense_s1":"选择收据照片，或用“手动输入”填写品名和金额。","expense_s2":"选择支付方式后，会分成刷卡和现金支出累积。","expense_s3":"查看分期合计与按品项统计并用 CSV 导出。今日合计会自动加到迷你 ERP。","expense_q1":"海外支付也能记嗎？","expense_a1":"可以。刷新汇率后换算成韩元记录即可。","expense_q2":"照片识别不太好。","expense_a2":"请在光线充足处把整张收据拍进去。还不行就用手动输入。"},"zh-TW":{"manTitle":"使用說明 · Q&A","manSub":"三步上手與常見問題","manStepH":"三步簡單用法","manQH":"常見問題","manQSave":"填寫的內容保存在哪裡？","manASave":"只保存在這台裝置的瀏覽器裡，不在伺服器上。無需登入，也不會外傳。","wManQBak":"清除瀏覽器記錄後，填寫的內容會消失嗎？","wManABak":"本頁面沒有自動備份。清除瀏覽器資料會把填寫的內容一起清掉，重要記錄請用頁面的匯出(CSV)或另行記下。","expense_s1":"選擇收據照片，或用「手動輸入」填寫品項和金額。","expense_s2":"選擇付款方式後，會分成刷卡和現金支出累積。","expense_s3":"查看分期合計與按品項統計並用 CSV 匯出。今日合計會自動加到迷你 ERP。","expense_q1":"海外付款也能記嗎？","expense_a1":"可以。重新整理匯率後換算成韓元記錄即可。","expense_q2":"照片辨識不太順。","expense_a2":"請在光線充足處把整張收據拍進去。還是不行就用手動輸入。"},"es":{"manTitle":"Guía de uso · Preguntas","manSub":"Tres pasos y las dudas más frecuentes","manStepH":"Tres pasos sencillos","manQH":"Preguntas frecuentes","manQSave":"¿Dónde se guarda lo que escribo?","manASave":"Solo en el navegador de este dispositivo, no en un servidor. Sin registro y sin salir del dispositivo.","wManQBak":"Si borro los datos del navegador, ¿se pierde lo que escribí?","wManABak":"Esta pantalla no tiene copia automática. Si borras los datos del navegador se borra lo escrito, así que guarda lo importante con la exportación CSV o en una nota.","expense_s1":"Elige una foto del recibo, o usa «Introducir a mano» y escribe el artículo y el importe.","expense_s2":"Elige el medio de pago y los gastos se separan en tarjeta o efectivo.","expense_s3":"Consulta los totales por periodo y las estadísticas por artículo, y descarga CSV. El total de hoy se suma al mini ERP solo.","expense_q1":"¿Se pueden registrar pagos en el extranjero?","expense_a1":"Sí. Actualiza el tipo de cambio para pasarlo a wones y registrarlo.","expense_q2":"La foto no se reconoce bien.","expense_a2":"Haz la foto con luz y el recibo entero a la vista. Si falla, introdúcelo a mano."},"fr":{"manTitle":"Guide d'utilisation · Questions","manSub":"Trois étapes et les questions les plus fréquentes","manStepH":"Trois étapes simples","manQH":"Questions fréquentes","manQSave":"Où sont enregistrées mes saisies ?","manASave":"Uniquement dans le navigateur de cet appareil, pas sur un serveur. Sans compte, et rien ne sort de l'appareil.","wManQBak":"Si j'efface les données du navigateur, mes saisies disparaissent-elles ?","wManABak":"Cet écran n'a pas de sauvegarde automatique. Effacer les données du navigateur efface aussi vos saisies : gardez l'essentiel avec l'export CSV ou dans une note.","expense_s1":"Choisissez une photo du reçu, ou « Saisie manuelle » pour l'article et le montant.","expense_s2":"Choisissez le moyen de paiement : les dépenses se séparent en carte ou espèces.","expense_s3":"Consultez les totaux par période et les statistiques par article, et exportez en CSV. Le total du jour s'ajoute au mini ERP automatiquement.","expense_q1":"Peut-on noter des paiements à l'étranger ?","expense_a1":"Oui. Actualisez le taux de change pour convertir en wons et l'enregistrer.","expense_q2":"La photo n'est pas bien reconnue.","expense_a2":"Prenez la photo dans un endroit lumineux, reçu entier. Sinon, saisissez à la main."},"de":{"manTitle":"Bedienungsanleitung · Q&A","manSub":"Drei Schritte und die häufigsten Fragen","manStepH":"Drei einfache Schritte","manQH":"Häufige Fragen","manQSave":"Wo werden meine Eingaben gespeichert?","manASave":"Nur im Browser dieses Geräts, nicht auf einem Server. Ohne Anmeldung, und nichts verlässt das Gerät.","wManQBak":"Verschwinden meine Eingaben, wenn ich Browserdaten lösche?","wManABak":"Diese Seite hat keine automatische Sicherung. Beim Löschen der Browserdaten verschwinden auch die Eingaben. Wichtiges daher über den CSV-Export oder als Notiz festhalten.","expense_s1":"Wähle ein Foto des Belegs oder tippe auf „Manuell eingeben“ und trage Artikel und Betrag ein.","expense_s2":"Wähle die Zahlungsart: Ausgaben werden als Karte oder Bar getrennt geführt.","expense_s3":"Zeitraumsummen und Statistiken je Artikel ansehen und als CSV laden. Die heutige Summe fließt automatisch ins Mini-ERP.","expense_q1":"Kann ich Zahlungen im Ausland erfassen?","expense_a1":"Ja. Aktualisiere den Wechselkurs, um in Won umzurechnen und zu speichern.","expense_q2":"Das Foto wird schlecht erkannt.","expense_a2":"Fotografiere bei gutem Licht den ganzen Beleg. Sonst trage es manuell ein."},"vi":{"manTitle":"Hướng dẫn sử dụng · Hỏi đáp","manSub":"Ba bước dùng và các câu hỏi thường gặp","manStepH":"Ba bước đơn giản","manQH":"Câu hỏi thường gặp","manQSave":"Dữ liệu tôi nhập được lưu ở đâu?","manASave":"Chỉ trong trình duyệt của thiết bị này, không lên máy chủ. Không cần đăng nhập và không gửi ra ngoài.","wManQBak":"Xoá dữ liệu trình duyệt có mất phần đã nhập không?","wManABak":"Trang này không có sao lưu tự động. Xoá dữ liệu trình duyệt sẽ mất cả phần đã nhập, nên hãy giữ ghi chép quan trọng bằng xuất CSV hoặc ghi chú riêng.","expense_s1":"Chọn ảnh biên lai, hoặc «Nhập tay» để ghi mặt hàng và số tiền.","expense_s2":"Chọn cách thanh toán, chi tiêu sẽ tách thành thẻ hoặc tiền mặt.","expense_s3":"Xem tổng theo kỳ và thống kê theo mặt hàng, tải CSV. Tổng hôm nay tự cộng vào mini ERP.","expense_q1":"Có ghi được thanh toán ở nước ngoài không?","expense_a1":"Có. Cập nhật tỷ giá để đổi sang won rồi ghi lại.","expense_q2":"Nhận diện ảnh không tốt.","expense_a2":"Chụp ở nơi đủ sáng và thấy toàn bộ biên lai. Không được thì nhập tay."},"th":{"manTitle":"คู่มือใช้งาน · ถาม-ตอบ","manSub":"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย","manStepH":"วิธีใช้ 3 ขั้น","manQH":"คำถามที่พบบ่อย","manQSave":"ข้อมูลที่กรอกถูกเก็บไว้ที่ไหน?","manASave":"เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ไม่ต้องล็อกอิน และไม่ส่งออกไปข้างนอก","wManQBak":"ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลที่กรอกจะหายไหม?","wManABak":"หน้านี้ไม่มีการสำรองอัตโนมัติ การล้างข้อมูลเบราว์เซอร์จะลบข้อมูลที่กรอกด้วย จึงควรเก็บบันทึกสำคัญด้วยการส่งออก CSV หรือจดไว้ที่อื่น","expense_s1":"เลือกภาพใบเสร็จ หรือ «กรอกเอง» เพื่อใส่รายการและจำนวนเงิน","expense_s2":"เลือกช่องทางชำระ ค่าใช้จ่ายจะแยกเป็นบัตรหรือเงินสด","expense_s3":"ดูยอดรวมตามช่วงเวลาและสถิติตามรายการ ดาวน์โหลด CSV ยอดวันนี้จะถูกบวกเข้ามินิ ERP เอง","expense_q1":"บันทึกจ่ายต่างประเทศได้ไหม?","expense_a1":"ได้ รีเฟรชอัตราแลกเปลี่ยนเพื่อแปลงเป็นวอนแล้วบันทึก","expense_q2":"อ่านภาพไม่ค่อยได้","expense_a2":"ถ่ายในที่สว่างให้เห็นใบเสร็จทั้งใบ ถ้ายังไม่ได้ให้กรอกเอง"},"id":{"manTitle":"Panduan pemakaian · Tanya jawab","manSub":"Tiga langkah dan pertanyaan yang paling sering muncul","manStepH":"Tiga langkah singkat","manQH":"Pertanyaan umum","manQSave":"Data yang saya isi disimpan di mana?","manASave":"Hanya di browser perangkat ini, bukan di server. Tanpa login, dan tidak keluar dari perangkat.","wManQBak":"Kalau data browser dihapus, isian saya ikut hilang?","wManABak":"Layar ini tidak punya cadangan otomatis. Menghapus data browser ikut menghapus isian, jadi simpan catatan penting lewat ekspor CSV atau catatan terpisah.","expense_s1":"Pilih foto struk, atau ketuk «Isi manual» untuk mengetik barang dan jumlah.","expense_s2":"Pilih cara bayar, pengeluaran dipisah menjadi kartu atau tunai.","expense_s3":"Lihat total per periode dan statistik per item, unduh CSV. Total hari ini otomatis masuk ke mini ERP.","expense_q1":"Bisa mencatat pembayaran di luar negeri?","expense_a1":"Bisa. Segarkan kurs untuk mengubahnya ke won lalu catat.","expense_q2":"Foto tidak terbaca dengan baik.","expense_a2":"Foto di tempat terang dengan seluruh struk terlihat. Bila tetap gagal, isi manual."},"pt":{"manTitle":"Guia de uso · Perguntas","manSub":"Três passos e as dúvidas mais comuns","manStepH":"Três passos simples","manQH":"Perguntas frequentes","manQSave":"Onde ficam os dados que eu preencho?","manASave":"Só no navegador deste aparelho, não em um servidor. Sem login e nada sai do aparelho.","wManQBak":"Se eu limpar os dados do navegador, o que preenchi some?","wManABak":"Esta tela não tem backup automático. Limpar os dados do navegador apaga também o que foi preenchido, então guarde o que importa na exportação CSV ou em uma nota.","expense_s1":"Escolha a foto do recibo ou use «Digitar à mão» para informar item e valor.","expense_s2":"Escolha a forma de pagamento e as despesas se separam entre cartão e dinheiro.","expense_s3":"Veja totais por período e estatísticas por item, e baixe CSV. O total de hoje entra no mini ERP automaticamente.","expense_q1":"Dá para registrar pagamentos no exterior?","expense_a1":"Sim. Atualize o câmbio para converter em won e registrar.","expense_q2":"A foto não é reconhecida bem.","expense_a2":"Fotografe em local claro com o recibo inteiro. Se não der, digite à mão."},"it":{"manTitle":"Guida all'uso · Domande","manSub":"Tre passi e le domande più frequenti","manStepH":"Tre passi semplici","manQH":"Domande frequenti","manQSave":"Dove vengono salvati i dati che inserisco?","manASave":"Solo nel browser di questo dispositivo, non su un server. Senza accesso e senza uscire dal dispositivo.","wManQBak":"Se cancello i dati del browser, spariscono anche i dati inseriti?","wManABak":"Questa schermata non ha backup automatico. Cancellare i dati del browser cancella anche gli inserimenti: conserva ciò che conta con l'esportazione CSV o in una nota.","expense_s1":"Scegli la foto dello scontrino oppure «Inserisci a mano» per articolo e importo.","expense_s2":"Scegli il metodo di pagamento: le spese si dividono tra carta e contanti.","expense_s3":"Vedi i totali per periodo e le statistiche per voce, e scarica CSV. Il totale di oggi entra da solo nel mini ERP.","expense_q1":"Si possono registrare pagamenti all'estero?","expense_a1":"Sì. Aggiorna il cambio per convertirli in won e registrarli.","expense_q2":"La foto non viene riconosciuta bene.","expense_a2":"Scatta con buona luce e tutto lo scontrino visibile. Se non funziona, inserisci a mano."},"ru":{"manTitle":"Руководство · Вопросы","manSub":"Три шага и частые вопросы","manStepH":"Три простых шага","manQH":"Частые вопросы","manQSave":"Где сохраняются введённые данные?","manASave":"Только в браузере этого устройства, не на сервере. Без входа, и ничего не уходит наружу.","wManQBak":"Если очистить данные браузера, введённое пропадёт?","wManABak":"На этом экране нет автосохранения. Очистка данных браузера удалит и введённое, поэтому важное дублируйте через экспорт CSV или в заметках.","expense_s1":"Выберите фото чека или нажмите «Ввести вручную» и укажите позицию и сумму.","expense_s2":"Выберите способ оплаты — расходы разделятся на карту и наличные.","expense_s3":"Смотрите итоги по периодам и статистику по товарам, выгружайте CSV. Сегодняшний итог сам попадает в мини-ERP.","expense_q1":"Можно записывать платежи за границей?","expense_a1":"Да. Обновите курс, чтобы пересчитать в воны и записать.","expense_q2":"Фото плохо распознаётся.","expense_a2":"Снимите при хорошем свете, чтобы чек был виден целиком. Если не выходит — введите вручную."},"ar":{"manTitle":"دليل الاستخدام · أسئلة وأجوبة","manSub":"ثلاث خطوات والأسئلة الأكثر شيوعًا","manStepH":"ثلاث خطوات بسيطة","manQH":"أسئلة شائعة","manQSave":"أين تُحفظ البيانات التي أُدخلها؟","manASave":"في متصفح هذا الجهاز فقط، وليس على خادم. بلا تسجيل دخول، ولا شيء يخرج من الجهاز.","wManQBak":"إذا مسحت بيانات المتصفح، هل تُمسح البيانات التي أدخلتها؟","wManABak":"لا يوجد نسخ احتياطي تلقائي في هذه الشاشة. مسح بيانات المتصفح يمسح ما أدخلته أيضًا، لذا احفظ المهم بتصدير CSV أو في ملاحظة.","expense_s1":"اختر صورة الإيصال، أو «إدخال يدوي» لكتابة الصنف والمبلغ.","expense_s2":"اختر طريقة الدفع، فتُفصل المصروفات بين البطاقة والنقد.","expense_s3":"اطّلع على إجماليات الفترات وإحصاءات الأصناف ونزّل CSV. إجمالي اليوم يُضاف إلى ERP المصغّر تلقائيًا.","expense_q1":"هل يمكن تسجيل مدفوعات من الخارج؟","expense_a1":"نعم. حدّث سعر الصرف لتحويلها إلى الوون ثم سجّلها.","expense_q2":"الصورة لا تُقرأ جيدًا.","expense_a2":"صوّر في مكان مضيء مع ظهور الإيصال كاملًا. وإن لم ينجح، أدخله يدويًا."},"hi":{"manTitle":"उपयोग गाइड · सवाल-जवाब","manSub":"तीन कदम और सबसे आम सवाल","manStepH":"तीन आसान कदम","manQH":"आम सवाल","manQSave":"मैं जो भरता हूँ वह कहाँ सेव होता है?","manASave":"सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं। कोई लॉगिन नहीं और कुछ बाहर नहीं जाता।","wManQBak":"ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी चला जाएगा?","wManABak":"इस स्क्रीन में ऑटो बैकअप नहीं है। ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी मिट जाएगा, इसलिए ज़रूरी रिकॉर्ड CSV एक्सपोर्ट या अलग नोट में रखें।","expense_s1":"रसीद की फ़ोटो चुनें, या «हाथ से भरें» में वस्तु और रकम लिखें।","expense_s2":"भुगतान का तरीका चुनें, खर्च कार्ड और नकद में अलग-अलग जुड़ते हैं।","expense_s3":"अवधि के कुल और वस्तु के हिसाब से आँकड़े देखें, CSV डाउनलोड करें। आज का कुल अपने आप मिनी ERP में जुड़ता है।","expense_q1":"विदेश में किया भुगतान भी दर्ज हो सकता है?","expense_a1":"हाँ। विनिमय दर ताज़ा करके वॉन में बदलकर दर्ज करें।","expense_q2":"फ़ोटो ठीक से नहीं पढ़ी जाती।","expense_a2":"रोशनी में पूरी रसीद दिखते हुए फ़ोटो लें। न हो तो हाथ से भर दें।"},"mn":{"manTitle":"Хэрэглэх заавар · Асуулт хариулт","manSub":"Гурван алхам ба түгээмэл асуултууд","manStepH":"Гурван энгийн алхам","manQH":"Түгээмэл асуулт","manQSave":"Бичсэн мэдээлэл хаана хадгалагдах вэ?","manASave":"Зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана, серверт биш. Нэвтрэх шаардлагагүй бөгөөд гадагш гарахгүй.","wManQBak":"Хөтчийн өгөгдөл устгавал бичсэн зүйл ч устах уу?","wManABak":"Энэ дэлгэц автоматаар нөөцлөхгүй. Хөтчийн өгөгдөл устгахад бичсэн зүйл ч устана. Тиймээс чухал бүртгэлээ CSV экспорт эсвэл тэмдэглэлээр тусад нь хадгална уу.","expense_s1":"Баримтын зураг сонгох, эсвэл «Гараар оруулах»-аар бараа, дүнг бичнэ.","expense_s2":"Төлбөрийн хэлбэрийг сонгоход зарлага карт, бэлнээр тусдаа бүртгэгдэнэ.","expense_s3":"Хугацааны нийлбэр, бараа тус бүрийн статистикийг харж CSV татна. Өнөөдрийн нийлбэр мини ERP-д автоматаар нэмэгдэнэ.","expense_q1":"Гадаад төлбөрийг бүртгэж болох уу?","expense_a1":"Болно. Ханшийг шинэчлээд воноор хөрвүүлэн бүртгэнэ.","expense_q2":"Зургийг сайн танихгүй байна.","expense_a2":"Гэрэлтэй газарт бүх баримт харагдахаар зураг авна. Болохгүй бол гараар оруулна."}};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
+;(function(){var M={"ko":{"manTitle":"사용 설명서 · Q&A","manSub":"3단계 사용법과 자주 묻는 질문","manStepH":"3단계 간단 사용법","manQH":"자주 묻는 질문","manQSave":"넣은 값은 어디에 저장되나요?","manASave":"서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.","wManQBak":"브라우저 기록을 지우면 입력한 값도 사라지나요?","wManABak":"이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.","expense_s1":"품목 선택에서 기존 품목을 고르거나, 「새 품목 입력」 칸에 새 품목명을 그대로 적습니다.","expense_s2":"단가·수량·결제수단을 넣으면 합계가 바로 계산되고, 같은 품목명은 하나로 묶여 품목별 현황에 쌓입니다.","expense_s3":"목록에서 기록을 고치거나, 왼쪽 체크박스로 골라 「선택 삭제」로 한꺼번에 지웁니다. 오늘 합계는 미니 ERP에 자동으로 더해집니다.","expense_q1":"새 품목은 어떻게 추가하나요?","expense_a1":"품목 칸에 새 이름을 적고 저장하면, 다음 입력부터 품목 선택 목록에 바로 나옵니다.","expense_q2":"기록을 여러 건 한꺼번에 지울 수 있나요?","expense_a2":"목록 위 「전체 선택」을 켜거나 각 줄의 체크박스를 고른 뒤 「선택 삭제 (N건)」을 누르면 한 번에 지워집니다."},"en":{"manTitle":"User guide · Q&A","manSub":"Three steps and the questions people ask most","manStepH":"Three simple steps","manQH":"Frequently asked","manQSave":"Where is what I enter saved?","manASave":"In this device's browser only, not on a server. There is no login, and nothing leaves the device.","wManQBak":"Does clearing my browser data erase what I entered?","wManABak":"This screen has no automatic backup. Clearing browser data erases your entries too, so keep important records with the screen's CSV export or in a note.","expense_s1":"Pick an existing item from the item list, or type a new name in the New item box.","expense_s2":"Enter price, quantity and payment method and the total is calculated at once; entries with the same item name are grouped in the by-item view.","expense_s3":"Edit an entry in the list, or tick the box on the left and use Delete selected to remove several at once. Today's total is added to the mini ERP automatically.","expense_q1":"How do I add a new item?","expense_a1":"Type the new name in the item box and save. It appears in the item list from the next entry on.","expense_q2":"Can I delete several entries at once?","expense_a2":"Turn on Select all above the list, or tick the boxes you want, then tap Delete selected (N)."},"ja":{"manTitle":"使い方ガイド · Q&A","manSub":"3ステップの使い方とよくある質問","manStepH":"3ステップかんたん使い方","manQH":"よくある質問","manQSave":"入力した値はどこに保存されますか？","manASave":"サーバーではなく、この端末のブラウザにだけ保存されます。ログインも不要で、外に出ることはありません。","wManQBak":"ブラウザの履歴を消すと入力した値も消えますか？","wManABak":"この画面には自動バックアップがありません。ブラウザのデータを消すと入力した値も消えるため、大切な記録は画面の書き出し(CSV)やメモに残してください。","expense_s1":"品目一覧から既存の品目を選ぶか、「新しい品目を入力」欄に新しい名前を入れます。","expense_s2":"単価・数量・支払方法を入れると合計がすぐ計算され、同じ品目名は一つにまとまって品目別状況にたまります。","expense_s3":"一覧で記録を直したり、左のチェックボックスで選んで「選択を削除」でまとめて消せます。 今日の合計はミニERPに自動で加算されます。","expense_q1":"新しい品目はどう追加しますか？","expense_a1":"品目の欄に新しい名前を入れて保存すると、次から品目一覧に出てきます。","expense_q2":"記録をまとめて削除できますか？","expense_a2":"一覧上の「すべて選択」をオンにするか各行のチェックを入れて、「選択を削除（N件）」を押すと一度に消えます。"},"zh":{"manTitle":"使用说明 · Q&A","manSub":"三步上手与常见问题","manStepH":"三步简单用法","manQH":"常见问题","manQSave":"填写的内容保存在哪里？","manASave":"只保存在这台设备的浏览器里，不在服务器上。无需登录，也不会外传。","wManQBak":"清除浏览器记录后，填写的内容会消失吗？","wManABak":"本页面没有自动备份。清除浏览器数据会把填写的内容一起清掉，重要记录请用页面的导出(CSV)或另行记下。","expense_s1":"在品目列表中选择已有品目，或在「新增品目」栏直接输入新名称。","expense_s2":"填写单价、数量和付款方式后会立即算出合计，同名品目会合并计入品目统计。","expense_s3":"在列表中修改记录，或勾选左侧复选框后用「删除所选」一次删除。 今日合计会自动加到迷你 ERP。","expense_q1":"如何新增品目？","expense_a1":"在品目栏输入新名称并保存，下次起就会出现在品目列表中。","expense_q2":"可以一次删除多条记录吗？","expense_a2":"打开列表上方的「全选」或勾选各行的复选框，再按「删除所选（N条）」即可一次删除。"},"zh-TW":{"manTitle":"使用說明 · Q&A","manSub":"三步上手與常見問題","manStepH":"三步簡單用法","manQH":"常見問題","manQSave":"填寫的內容保存在哪裡？","manASave":"只保存在這台裝置的瀏覽器裡，不在伺服器上。無需登入，也不會外傳。","wManQBak":"清除瀏覽器記錄後，填寫的內容會消失嗎？","wManABak":"本頁面沒有自動備份。清除瀏覽器資料會把填寫的內容一起清掉，重要記錄請用頁面的匯出(CSV)或另行記下。","expense_s1":"在品項清單中選擇既有品項，或在「新增品項」欄直接輸入新名稱。","expense_s2":"填寫單價、數量和付款方式後會立即算出合計，同名品項會合併計入品項統計。","expense_s3":"在清單中修改紀錄，或勾選左側核取方塊後用「刪除所選」一次刪除。 今日合計會自動加到迷你 ERP。","expense_q1":"如何新增品項？","expense_a1":"在品項欄輸入新名稱並儲存，下次起就會出現在品項清單中。","expense_q2":"可以一次刪除多筆紀錄嗎？","expense_a2":"開啟清單上方的「全選」或勾選各列的核取方塊，再按「刪除所選（N筆）」即可一次刪除。"},"es":{"manTitle":"Guía de uso · Preguntas","manSub":"Tres pasos y las dudas más frecuentes","manStepH":"Tres pasos sencillos","manQH":"Preguntas frecuentes","manQSave":"¿Dónde se guarda lo que escribo?","manASave":"Solo en el navegador de este dispositivo, no en un servidor. Sin registro y sin salir del dispositivo.","wManQBak":"Si borro los datos del navegador, ¿se pierde lo que escribí?","wManABak":"Esta pantalla no tiene copia automática. Si borras los datos del navegador se borra lo escrito, así que guarda lo importante con la exportación CSV o en una nota.","expense_s1":"Elige un artículo de la lista o escribe un nombre nuevo en el campo Nuevo artículo.","expense_s2":"Al poner precio, cantidad y medio de pago, el total se calcula al momento; los artículos con el mismo nombre se agrupan en la vista por artículo.","expense_s3":"Edita un registro en la lista o marca la casilla de la izquierda y usa Borrar seleccionados para quitar varios a la vez. El total de hoy se suma al mini ERP solo.","expense_q1":"¿Cómo añado un artículo nuevo?","expense_a1":"Escribe el nombre nuevo en el campo del artículo y guarda. Aparecerá en la lista desde la siguiente vez.","expense_q2":"¿Puedo borrar varios registros a la vez?","expense_a2":"Activa Seleccionar todo sobre la lista o marca las casillas que quieras y pulsa Borrar seleccionados (N)."},"fr":{"manTitle":"Guide d'utilisation · Questions","manSub":"Trois étapes et les questions les plus fréquentes","manStepH":"Trois étapes simples","manQH":"Questions fréquentes","manQSave":"Où sont enregistrées mes saisies ?","manASave":"Uniquement dans le navigateur de cet appareil, pas sur un serveur. Sans compte, et rien ne sort de l'appareil.","wManQBak":"Si j'efface les données du navigateur, mes saisies disparaissent-elles ?","wManABak":"Cet écran n'a pas de sauvegarde automatique. Effacer les données du navigateur efface aussi vos saisies : gardez l'essentiel avec l'export CSV ou dans une note.","expense_s1":"Choisissez un article dans la liste ou saisissez un nouveau nom dans le champ Nouvel article.","expense_s2":"Prix, quantité et moyen de paiement saisis, le total se calcule aussitôt ; les articles de même nom sont regroupés dans la vue par article.","expense_s3":"Modifiez une entrée dans la liste, ou cochez la case à gauche et utilisez Supprimer la sélection pour en retirer plusieurs d’un coup. Le total du jour s'ajoute au mini ERP automatiquement.","expense_q1":"Comment ajouter un nouvel article ?","expense_a1":"Saisissez le nouveau nom dans le champ de l’article et enregistrez : il apparaît dans la liste dès la fois suivante.","expense_q2":"Peut-on supprimer plusieurs entrées d’un coup ?","expense_a2":"Activez Tout sélectionner au-dessus de la liste ou cochez les lignes voulues, puis touchez Supprimer la sélection (N)."},"de":{"manTitle":"Bedienungsanleitung · Q&A","manSub":"Drei Schritte und die häufigsten Fragen","manStepH":"Drei einfache Schritte","manQH":"Häufige Fragen","manQSave":"Wo werden meine Eingaben gespeichert?","manASave":"Nur im Browser dieses Geräts, nicht auf einem Server. Ohne Anmeldung, und nichts verlässt das Gerät.","wManQBak":"Verschwinden meine Eingaben, wenn ich Browserdaten lösche?","wManABak":"Diese Seite hat keine automatische Sicherung. Beim Löschen der Browserdaten verschwinden auch die Eingaben. Wichtiges daher über den CSV-Export oder als Notiz festhalten.","expense_s1":"Wählen Sie einen vorhandenen Posten aus der Liste oder tippen Sie einen neuen Namen ins Feld Neuer Posten.","expense_s2":"Preis, Menge und Zahlungsart eingegeben – die Summe steht sofort; gleiche Postennamen werden in der Postenübersicht zusammengefasst.","expense_s3":"Bearbeiten Sie einen Eintrag in der Liste, oder setzen Sie das Kästchen links und löschen Sie mehrere mit Auswahl löschen auf einmal. Die heutige Summe fließt automatisch ins Mini-ERP.","expense_q1":"Wie lege ich einen neuen Posten an?","expense_a1":"Neuen Namen ins Postenfeld tippen und speichern – ab der nächsten Eingabe steht er in der Liste.","expense_q2":"Kann ich mehrere Einträge auf einmal löschen?","expense_a2":"Aktivieren Sie Alle auswählen über der Liste oder setzen Sie die Kästchen der Zeilen und tippen Sie Auswahl löschen (N)."},"vi":{"manTitle":"Hướng dẫn sử dụng · Hỏi đáp","manSub":"Ba bước dùng và các câu hỏi thường gặp","manStepH":"Ba bước đơn giản","manQH":"Câu hỏi thường gặp","manQSave":"Dữ liệu tôi nhập được lưu ở đâu?","manASave":"Chỉ trong trình duyệt của thiết bị này, không lên máy chủ. Không cần đăng nhập và không gửi ra ngoài.","wManQBak":"Xoá dữ liệu trình duyệt có mất phần đã nhập không?","wManABak":"Trang này không có sao lưu tự động. Xoá dữ liệu trình duyệt sẽ mất cả phần đã nhập, nên hãy giữ ghi chép quan trọng bằng xuất CSV hoặc ghi chú riêng.","expense_s1":"Chọn mục có sẵn trong danh sách hoặc gõ tên mới vào ô Nhập mục mới.","expense_s2":"Nhập đơn giá, số lượng và cách thanh toán là tổng được tính ngay; các mục cùng tên được gộp trong phần theo mục.","expense_s3":"Sửa một mục trong danh sách, hoặc tích ô bên trái rồi dùng Xóa mục đã chọn để xóa nhiều mục một lần. Tổng hôm nay tự cộng vào mini ERP.","expense_q1":"Thêm mục mới bằng cách nào?","expense_a1":"Gõ tên mới vào ô mục rồi lưu; lần nhập sau mục đó sẽ có trong danh sách.","expense_q2":"Có xóa nhiều mục một lúc được không?","expense_a2":"Bật Chọn tất cả phía trên danh sách hoặc tích từng ô rồi bấm Xóa mục đã chọn (N)."},"th":{"manTitle":"คู่มือใช้งาน · ถาม-ตอบ","manSub":"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย","manStepH":"วิธีใช้ 3 ขั้น","manQH":"คำถามที่พบบ่อย","manQSave":"ข้อมูลที่กรอกถูกเก็บไว้ที่ไหน?","manASave":"เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ไม่ต้องล็อกอิน และไม่ส่งออกไปข้างนอก","wManQBak":"ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลที่กรอกจะหายไหม?","wManABak":"หน้านี้ไม่มีการสำรองอัตโนมัติ การล้างข้อมูลเบราว์เซอร์จะลบข้อมูลที่กรอกด้วย จึงควรเก็บบันทึกสำคัญด้วยการส่งออก CSV หรือจดไว้ที่อื่น","expense_s1":"เลือกรายการที่มีอยู่ในรายการ หรือพิมพ์ชื่อใหม่ในช่อง พิมพ์รายการใหม่","expense_s2":"ใส่ราคาต่อหน่วย จำนวน และวิธีชำระเงิน แล้วยอดรวมจะคำนวณทันที รายการชื่อเดียวกันจะรวมในสรุปตามรายการ","expense_s3":"แก้ไขรายการในรายการ หรือติ๊กช่องด้านซ้ายแล้วกด ลบที่เลือก เพื่อลบหลายรายการพร้อมกัน ยอดวันนี้จะถูกบวกเข้ามินิ ERP เอง","expense_q1":"เพิ่มรายการใหม่ได้อย่างไร","expense_a1":"พิมพ์ชื่อใหม่ในช่องรายการแล้วบันทึก ครั้งถัดไปจะปรากฏในรายการ","expense_q2":"ลบหลายรายการพร้อมกันได้ไหม","expense_a2":"เปิด เลือกทั้งหมด เหนือรายการ หรือติ๊กช่องที่ต้องการ แล้วกด ลบที่เลือก (N)"},"id":{"manTitle":"Panduan pemakaian · Tanya jawab","manSub":"Tiga langkah dan pertanyaan yang paling sering muncul","manStepH":"Tiga langkah singkat","manQH":"Pertanyaan umum","manQSave":"Data yang saya isi disimpan di mana?","manASave":"Hanya di browser perangkat ini, bukan di server. Tanpa login, dan tidak keluar dari perangkat.","wManQBak":"Kalau data browser dihapus, isian saya ikut hilang?","wManABak":"Layar ini tidak punya cadangan otomatis. Menghapus data browser ikut menghapus isian, jadi simpan catatan penting lewat ekspor CSV atau catatan terpisah.","expense_s1":"Pilih item yang sudah ada di daftar, atau ketik nama baru di kolom Item baru.","expense_s2":"Isi harga, jumlah dan cara bayar, total langsung dihitung; item dengan nama sama digabung di ringkasan per item.","expense_s3":"Ubah catatan di daftar, atau centang kotak di kiri lalu pakai Hapus pilihan untuk menghapus beberapa sekaligus. Total hari ini otomatis masuk ke mini ERP.","expense_q1":"Bagaimana menambah item baru?","expense_a1":"Ketik nama baru di kolom item lalu simpan; mulai entri berikutnya item muncul di daftar.","expense_q2":"Bisa menghapus beberapa catatan sekaligus?","expense_a2":"Aktifkan Pilih semua di atas daftar atau centang kotak yang diinginkan, lalu tekan Hapus pilihan (N)."},"pt":{"manTitle":"Guia de uso · Perguntas","manSub":"Três passos e as dúvidas mais comuns","manStepH":"Três passos simples","manQH":"Perguntas frequentes","manQSave":"Onde ficam os dados que eu preencho?","manASave":"Só no navegador deste aparelho, não em um servidor. Sem login e nada sai do aparelho.","wManQBak":"Se eu limpar os dados do navegador, o que preenchi some?","wManABak":"Esta tela não tem backup automático. Limpar os dados do navegador apaga também o que foi preenchido, então guarde o que importa na exportação CSV ou em uma nota.","expense_s1":"Escolha um item já existente na lista ou escreva um nome novo no campo Novo item.","expense_s2":"Com preço, quantidade e forma de pagamento, o total é calculado na hora; itens com o mesmo nome ficam juntos no resumo por item.","expense_s3":"Edite um registo na lista ou marque a caixa à esquerda e use Eliminar selecionados para apagar vários de uma vez. O total de hoje entra no mini ERP automaticamente.","expense_q1":"Como adiciono um item novo?","expense_a1":"Escreva o nome novo no campo do item e guarde; a partir do próximo registo aparece na lista.","expense_q2":"Posso eliminar vários registos de uma vez?","expense_a2":"Ative Selecionar tudo acima da lista ou marque as caixas e toque em Eliminar selecionados (N)."},"it":{"manTitle":"Guida all'uso · Domande","manSub":"Tre passi e le domande più frequenti","manStepH":"Tre passi semplici","manQH":"Domande frequenti","manQSave":"Dove vengono salvati i dati che inserisco?","manASave":"Solo nel browser di questo dispositivo, non su un server. Senza accesso e senza uscire dal dispositivo.","wManQBak":"Se cancello i dati del browser, spariscono anche i dati inseriti?","wManABak":"Questa schermata non ha backup automatico. Cancellare i dati del browser cancella anche gli inserimenti: conserva ciò che conta con l'esportazione CSV o in una nota.","expense_s1":"Scegli una voce già presente nell’elenco o scrivi un nome nuovo nel campo Nuova voce.","expense_s2":"Con prezzo, quantità e metodo di pagamento il totale si calcola subito; le voci con lo stesso nome si uniscono nella vista per voce.","expense_s3":"Modifica una voce nell’elenco, oppure spunta la casella a sinistra e usa Elimina selezionati per toglierne più di una insieme. Il totale di oggi entra da solo nel mini ERP.","expense_q1":"Come aggiungo una nuova voce?","expense_a1":"Scrivi il nome nuovo nel campo della voce e salva: dalla volta dopo compare nell’elenco.","expense_q2":"Posso eliminare più voci insieme?","expense_a2":"Attiva Seleziona tutto sopra l’elenco o spunta le caselle, poi tocca Elimina selezionati (N)."},"ru":{"manTitle":"Руководство · Вопросы","manSub":"Три шага и частые вопросы","manStepH":"Три простых шага","manQH":"Частые вопросы","manQSave":"Где сохраняются введённые данные?","manASave":"Только в браузере этого устройства, не на сервере. Без входа, и ничего не уходит наружу.","wManQBak":"Если очистить данные браузера, введённое пропадёт?","wManABak":"На этом экране нет автосохранения. Очистка данных браузера удалит и введённое, поэтому важное дублируйте через экспорт CSV или в заметках.","expense_s1":"Выберите пункт из списка или впишите новое название в поле Новый пункт.","expense_s2":"Укажите цену, количество и способ оплаты — сумма посчитается сразу; пункты с одинаковым названием объединяются в сводке.","expense_s3":"Исправьте запись в списке или отметьте флажок слева и нажмите Удалить выбранные, чтобы убрать несколько сразу. Сегодняшний итог сам попадает в мини-ERP.","expense_q1":"Как добавить новый пункт?","expense_a1":"Впишите новое название в поле пункта и сохраните — со следующего ввода он появится в списке.","expense_q2":"Можно удалить несколько записей сразу?","expense_a2":"Включите Выбрать все над списком или отметьте нужные флажки и нажмите Удалить выбранные (N)."},"ar":{"manTitle":"دليل الاستخدام · أسئلة وأجوبة","manSub":"ثلاث خطوات والأسئلة الأكثر شيوعًا","manStepH":"ثلاث خطوات بسيطة","manQH":"أسئلة شائعة","manQSave":"أين تُحفظ البيانات التي أُدخلها؟","manASave":"في متصفح هذا الجهاز فقط، وليس على خادم. بلا تسجيل دخول، ولا شيء يخرج من الجهاز.","wManQBak":"إذا مسحت بيانات المتصفح، هل تُمسح البيانات التي أدخلتها؟","wManABak":"لا يوجد نسخ احتياطي تلقائي في هذه الشاشة. مسح بيانات المتصفح يمسح ما أدخلته أيضًا، لذا احفظ المهم بتصدير CSV أو في ملاحظة.","expense_s1":"اختر بندًا موجودًا من القائمة أو اكتب اسمًا جديدًا في حقل إدخال بند جديد.","expense_s2":"أدخل السعر والكمية وطريقة الدفع ليُحسب المجموع فورًا، وتُجمع البنود المتشابهة في ملخص البنود.","expense_s3":"عدّل سجلًا في القائمة، أو حدّد المربع على اليسار ثم استخدم حذف المحدد لحذف عدة سجلات دفعة واحدة. إجمالي اليوم يُضاف إلى ERP المصغّر تلقائيًا.","expense_q1":"كيف أضيف بندًا جديدًا؟","expense_a1":"اكتب الاسم الجديد في حقل البند ثم احفظ، وسيظهر في القائمة من الإدخال التالي.","expense_q2":"هل يمكن حذف عدة سجلات دفعة واحدة؟","expense_a2":"فعّل تحديد الكل أعلى القائمة أو حدّد المربعات المطلوبة ثم اضغط حذف المحدد (N)."},"hi":{"manTitle":"उपयोग गाइड · सवाल-जवाब","manSub":"तीन कदम और सबसे आम सवाल","manStepH":"तीन आसान कदम","manQH":"आम सवाल","manQSave":"मैं जो भरता हूँ वह कहाँ सेव होता है?","manASave":"सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं। कोई लॉगिन नहीं और कुछ बाहर नहीं जाता।","wManQBak":"ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी चला जाएगा?","wManABak":"इस स्क्रीन में ऑटो बैकअप नहीं है। ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी मिट जाएगा, इसलिए ज़रूरी रिकॉर्ड CSV एक्सपोर्ट या अलग नोट में रखें।","expense_s1":"सूची से मौजूदा मद चुनें या नया मद दर्ज करें खाने में नया नाम लिखें।","expense_s2":"दाम, मात्रा और भुगतान का तरीका भरते ही कुल तुरंत जुड़ जाता है; एक ही नाम की मदें मद-वार सारांश में एक साथ जुड़ती हैं।","expense_s3":"सूची में प्रविष्टि सुधारें, या बाईं ओर का चेकबॉक्स चुनकर चुने हुए हटाएँ से कई एक साथ हटाएँ। आज का कुल अपने आप मिनी ERP में जुड़ता है।","expense_q1":"नया मद कैसे जोड़ें?","expense_a1":"मद के खाने में नया नाम लिखकर सहेजें; अगली बार से वह सूची में दिखेगा।","expense_q2":"कई प्रविष्टियाँ एक साथ हटा सकते हैं?","expense_a2":"सूची के ऊपर सभी चुनें चालू करें या पंक्तियों के चेकबॉक्स चुनें, फिर चुने हुए हटाएँ (N) दबाएँ।"},"mn":{"manTitle":"Хэрэглэх заавар · Асуулт хариулт","manSub":"Гурван алхам ба түгээмэл асуултууд","manStepH":"Гурван энгийн алхам","manQH":"Түгээмэл асуулт","manQSave":"Бичсэн мэдээлэл хаана хадгалагдах вэ?","manASave":"Зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана, серверт биш. Нэвтрэх шаардлагагүй бөгөөд гадагш гарахгүй.","wManQBak":"Хөтчийн өгөгдөл устгавал бичсэн зүйл ч устах уу?","wManABak":"Энэ дэлгэц автоматаар нөөцлөхгүй. Хөтчийн өгөгдөл устгахад бичсэн зүйл ч устана. Тиймээс чухал бүртгэлээ CSV экспорт эсвэл тэмдэглэлээр тусад нь хадгална уу.","expense_s1":"Жагсаалтаас байгаа зүйлийг сонгох эсвэл Шинэ зүйл оруулах талбарт шинэ нэрийг бичнэ.","expense_s2":"Нэгж үнэ, тоо, төлбөрийн хэлбэрийг оруулахад нийт дүн шууд бодогдож, ижил нэртэй зүйлс нэгтгэгдэнэ.","expense_s3":"Жагсаалтаас бичлэг засах, эсвэл зүүн талын нүдийг тэмдэглээд Сонгосныг устгах-аар олныг нэг дор устгана. Өнөөдрийн нийлбэр мини ERP-д автоматаар нэмэгдэнэ.","expense_q1":"Шинэ зүйлийг хэрхэн нэмэх вэ?","expense_a1":"Зүйлийн талбарт шинэ нэрийг бичээд хадгалбал дараагийн оруулгаас жагсаалтад гарна.","expense_q2":"Олон бичлэгийг нэг дор устгаж болох уу?","expense_a2":"Жагсаалтын дээрх Бүгдийг сонгох-ыг асаах эсвэл мөрүүдийн нүдийг тэмдэглээд Сонгосныг устгах (N)-ыг дарна."}};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
 /* mani18n:end */;
 
 /* ── 추가 문구 (CSV 내보내기 · 홈 화면 추가 안내) ───────── */
@@ -2671,14 +2457,14 @@ Object.keys(I18N_EXTRA).forEach(function(l){
 var lang = 'ko', fs = 17;
 var records = [];
 var editId = null;
-var pickMode = 'new', selectedItem = '';
+var selectedItem = '';
 var curSort = 'total', sortDir = 'desc';
 var statTab = 'period', bucketKind = 'month';
 var cycleMode = 'irregular', periodKind = 'month', useKind = 'personal';
 var PAYS = ['credit', 'debit', 'cash', 'transfer', 'easy'];
 var payKind = 'credit';
-var queue = [], openIds = {}, pendingDel = '', enteredMode = 'manual';
-var rateCache = null, ratesAsked = false, ocrInfo = null, shotUrl = '';
+var openIds = {}, pendingDel = '', checked = {}, bulkAsk = false, submitting = false;
+var rateCache = null, ratesAsked = false;
 
 /* ── 작은 도구 ───────────────────────────────────────────── */
 function t(k, v){
@@ -2798,19 +2584,18 @@ var fDate = $('fDate'), fPrice = $('fPrice'), fCur = $('fCur'), fRate = $('fRate
     fUnit = $('fUnit'), fQty = $('fQty'), fMerchant = $('fMerchant'), fPurpose = $('fPurpose'),
     fMemo = $('fMemo'), fItem = $('fItem'), fStart = $('fStart'), fEnd = $('fEnd'),
     itemPick = $('itemPick'), itemPickVal = $('itemPickVal'), itemList = $('itemList'),
-    itemInputWrap = $('itemInputWrap'), itemNewBtn = $('itemNewBtn'), itemPickBtn = $('itemPickBtn'),
-    itemAuto = $('itemAuto'), itemLast = $('itemLast'), unitList = $('unitList'),
+    itemInputWrap = $('itemInputWrap'),
+    itemAuto = $('itemAuto'), itemLast = $('itemLast'), itemHint = $('itemHint'), unitList = $('unitList'),
     rateBox = $('rateBox'), rateTag = $('rateTag'), rateSrc = $('rateSrc'), cutNote = $('cutNote'),
     fTotal = $('fTotal'), totalEq = $('totalEq'), cycleMeta = $('cycleMeta'), useMeta = $('useMeta'),
-    modeChip = $('modeChip'), formErr = $('formErr'), btnSave = $('btnSave'), btnCancel = $('btnCancel'),
+    formErr = $('formErr'), btnSave = $('btnSave'), btnCancel = $('btnCancel'),
     recentList = $('recentList'), entryList = $('entryList'), bars = $('bars'),
     groupTable = $('groupTable'), cycleListEl = $('cycleList'), periodMeta = $('periodMeta'),
     statsMeta = $('statsMeta'), listMeta = $('listMeta'), kTotal = $('kTotal'), kBiz = $('kBiz'),
-    kPer = $('kPer'), kCount = $('kCount'), toastEl = $('toast'), photoCard = $('photoCard'),
-    shotImg = $('shotImg'), shotBox = $('shotBox'), photoName = $('photoName'),
-    pickPhotoBtn = $('pickPhotoBtn'), pStat = $('pStat'), photoChip = $('photoChip'), pasteArea = $('pasteArea'),
-    queueEl = $('queue'), queueListEl = $('queueList'), fsVal = $('fsVal'),
-    fsDown = $('fsDown'), fsUp = $('fsUp'), expandAll = $('expandAll'), fileIn = $('fileIn'),
+    kPer = $('kPer'), kCount = $('kCount'), toastEl = $('toast'),
+    fsVal = $('fsVal'), listBar = $('listBar'), chkAll = $('chkAll'),
+    bulkBtn = $('bulkBtn'), bulkYes = $('bulkYes'), bulkCancel = $('bulkCancel'), bulkAskEl = $('bulkAskEl'),
+    fsDown = $('fsDown'), fsUp = $('fsUp'), expandAll = $('expandAll'),
     todayCount = $('todayCount'), todaySum = $('todaySum'), purposeNote = $('purposeNote'),
     langSel = $('langSel');
 
@@ -3043,22 +2828,30 @@ function renderUnitList(units){
   var list = units || [];
   unitList.innerHTML = list.map(function(u){ return '<option value="' + esc(u) + '"></option>'; }).join('');
 }
+function findProfile(name){
+  var p = null;
+  profiles().forEach(function(x){ if(x.item === name) p = x; });
+  return p;
+}
+/* 입력한 이름이 기존 품목이면 그 품목 정보를 그대로 쓰고, 새 이름이면 새 품목으로 안내한다. */
+function renderItemHint(){
+  if(!itemHint) return;
+  var v = fItem.value.trim();
+  itemHint.hidden = true;
+  if(!v || editId) return;
+  if(findProfile(v)) return;
+  itemHint.hidden = false;
+  itemHint.textContent = t('itemNewHint', { name: v });
+}
 function renderPicker(){
   var ps = profiles();
   var has = ps.length > 0;
 
-  if(!has){
-    pickMode = 'new';
-  } else if(pickMode !== 'new' && pickMode !== 'pick'){
-    pickMode = 'pick';
-  }
-  var pickShow = has && pickMode === 'pick';
-  $('pickWrap').hidden = !pickShow;
-  itemInputWrap.hidden = pickShow;
-  itemNewBtn.hidden = !pickShow;
-  itemPickBtn.hidden = !(has && pickMode === 'new' && !editId) ;
+  if(selectedItem && !findProfile(selectedItem)) selectedItem = '';
+  /* 품목 선택(기존 품목)은 기록이 있을 때만, 새 품목 입력칸은 항상 보인다 */
+  $('pickWrap').hidden = !has;
 
-  if(pickShow){
+  if(has){
     if(selectedItem){
       itemPickVal.textContent = selectedItem;
       itemPick.classList.remove('ph');
@@ -3076,62 +2869,69 @@ function renderPicker(){
         '<span class="pi-m">' + esc(meta.join(' · ')) + '</span></button>');
     });
     itemList.innerHTML = rows.join('');
+  } else {
+    itemList.hidden = true;
+    itemPick.setAttribute('aria-expanded', 'false');
   }
-  if(itemLast) itemLast.hidden = true;
 
-  if(pickShow && selectedItem){
-    var p = null;
-    ps.forEach(function(x){ if(x.item === selectedItem) p = x; });
-    if(p && p.last && itemLast){
+  if(itemLast){
+    itemLast.hidden = true;
+    var p = selectedItem ? findProfile(selectedItem) : null;
+    if(p && p.last){
       itemLast.hidden = false;
-      var parts = [];
-      if(p.last.unit) parts.push(p.last.unit);
       itemLast.textContent = t('itemLast', {
         unit: p.last.unit || t('dUnit'),
         price: money(p.last.total),
         date: fmtShort(p.last.date)
       });
     }
-    if(!p) selectedItem = '';
   }
-  itemAuto.hidden = !(pickShow && selectedItem);
+  itemAuto.hidden = !(has && selectedItem);
+  renderItemHint();
 }
 function openPicker(open){
-  if(!(profiles().length > 0) || pickMode !== 'pick') return;
+  if(!(profiles().length > 0)) return;
   itemList.hidden = !open;
   itemPick.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function applyProfile(p){
+  if(!p) return;
+  fUnit.value = p.last.unit || fUnit.value;
+  renderUnitList(p.units);
+  if(!editId){
+    if(p.last.purpose){ fPurpose.value = p.last.purpose; purposeNote.hidden = false; }
+    if(p.last.pay){ payKind = p.last.pay; renderPay(); }
+  }
 }
 function chooseItem(name){
   selectedItem = name;
   fItem.value = name;
-  var p = null;
-  profiles().forEach(function(x){ if(x.item === name) p = x; });
-  if(p){
-    fUnit.value = p.last.unit || '';
-    renderUnitList(p.units);
-    if(!editId){
-      fPurpose.value = p.last.purpose || '';
-      purposeNote.hidden = !fPurpose.value;
-      if(p.last.pay){ payKind = p.last.pay; renderPay(); }
-    }
-  }
+  applyProfile(findProfile(name));
   openPicker(false);
   renderPicker();
   renderCalc();
 }
+/* 새 품목 입력: 목록을 닫고 새 품목 칸으로 바로 이동한다. */
 function goNewItem(){
-  pickMode = 'new';
   selectedItem = '';
-  fItem.value = '';
-  itemList.hidden = true;
+  openPicker(false);
   renderPicker();
   renderCalc();
-  setTimeout(function(){ fItem.focus(); }, 30);
+  setTimeout(function(){
+    try{ fItem.focus(); if(fItem.select) fItem.select(); }catch(e){}
+  }, 30);
 }
-function goPickMode(){
-  pickMode = 'pick';
+/* 새 품목 칸에 직접 입력할 때 — 기존 품목과 같은 이름이면 그 품목으로 맞춰 준다. */
+function syncTypedItem(){
+  var v = fItem.value.trim();
+  if(!v){ if(selectedItem){ selectedItem = ''; renderPicker(); } return; }
+  var p = findProfile(v);
+  if(p){
+    if(selectedItem !== p.item){ selectedItem = p.item; applyProfile(p); }
+  } else if(selectedItem){
+    selectedItem = '';
+  }
   renderPicker();
-  openPicker(true);
 }
 
 /* ── 폼 초기화 · 채우기 ──────────────────────────────────── */
@@ -3139,7 +2939,6 @@ function resetForm(keepDate){
   var d = keepDate ? fDate.value : todayISO();
   editId = null;
   selectedItem = '';
-  pickMode = profiles().length ? 'pick' : 'new';
   fDate.value = d || todayISO();
   fPrice.value = '';
   fCur.value = 'KRW';
@@ -3161,7 +2960,7 @@ function resetForm(keepDate){
   renderUnitList([]);
   renderPicker();
   renderCalc();
-  renderCycle(); renderUse(); renderPay(); renderModeChip('manual');
+  renderCycle(); renderUse(); renderPay();
 }
 function fillForm(rec){
   editId = rec.id;
@@ -3178,7 +2977,6 @@ function fillForm(rec){
   periodKind = rec.cPeriod || 'month';
   useKind = rec.use === 'business' ? 'business' : 'personal';
   payKind = PAYS.indexOf(rec.pay) >= 0 ? rec.pay : 'credit';
-  pickMode = 'pick';
   selectedItem = rec.item || '';
   fItem.value = rec.item || '';
   purposeNote.hidden = true;
@@ -3186,7 +2984,7 @@ function fillForm(rec){
   btnSave.textContent = t('updateBtn');
   btnSave.classList.add('editing');
   btnCancel.hidden = false;
-  renderCycle(); renderUse(); renderPay(); renderPicker(); renderCurrency(); renderModeChip(enteredMode);
+  renderCycle(); renderUse(); renderPay(); renderPicker(); renderCurrency();
   var p = null;
   profiles().forEach(function(x){ if(x.item === rec.item) p = x; });
   if(p) renderUnitList(p.units);
@@ -3195,14 +2993,6 @@ function fillForm(rec){
   setTg(tgOf('s3'), true);
   $('entryCard').scrollIntoView({ behavior:'smooth', block:'start' });
 }
-function setMode(mode){
-  enteredMode = mode === 'receipt' ? 'receipt' : 'manual';
-  renderModeChip(enteredMode);
-}
-function renderModeChip(mode){
-  modeChip.textContent = mode === 'receipt' ? t('modeReceipt') : t('modeManual');
-}
-
 /* ── 주기 · 용도 ─────────────────────────────────────────── */
 function renderCycle(){
   var modes = $('segCycle').querySelectorAll('button');
@@ -3238,14 +3028,15 @@ function renderPay(){
 
 /* ── 저장 처리 ───────────────────────────────────────────── */
 function itemValue(){
-  if(pickMode === 'new') return fItem.value.trim();
-  return selectedItem || '';
+  return fItem.value.trim() || selectedItem || '';
 }
 function showErr(msg){
   formErr.textContent = msg;
   formErr.hidden = false;
 }
 function submitForm(){
+  /* 저장 버튼을 두 번 누르거나 연달아 제출해도 한 건만 남긴다 */
+  if(submitting) return;
   var item = itemValue();
   if(!item){ showErr(t('errPick')); setTg(tgOf('s1'), true); return; }
   var c = calc();
@@ -3273,11 +3064,14 @@ function submitForm(){
     ts: prev ? prev.ts : Date.now(),
     upd: Date.now()
   };
-  if(!saveRec(rec)){ showErr(t('errSave')); return; }
+  var wasEdit = !!editId;
+  var knownItem = !!findProfile(item);
+  submitting = true;
+  setTimeout(function(){ submitting = false; }, 600);
+  if(!saveRec(rec)){ submitting = false; showErr(t('errSave')); return; }
   lsSet(LS_UI + 'pay', payKind);
   records = loadRecords();
-  toast(editId ? t('updatedToast') : t('savedToast'));
-  var wasEdit = !!editId;
+  toast(wasEdit ? t('updatedToast') : (knownItem ? t('savedToast') : t('savedNewToast', { name: item })));
   resetForm(true);
   renderAll();
   if(wasEdit) setTg(tgOf('stats'), true);
@@ -3287,6 +3081,7 @@ function deleteRec(id){
   records = loadRecords();
   pendingDel = '';
   delete openIds[id];
+  delete checked[id];
   if(editId === id) resetForm(true);
   toast(t('deletedToast'));
   renderAll();
@@ -3442,6 +3237,7 @@ function renderStats(){
   renderCycleStats(rows);
   renderEntries(rows);
   renderSortChips();
+  renderBulk();
 }
 function renderCycleStats(rows){
   var map = {};
@@ -3494,14 +3290,59 @@ function renderEntries(rows){
         '<button class="btn danger" type="button" data-act="del" data-id="' + esc(r.id) + '">' + esc(t('delBtn')) + '</button>';
 
     return '<div class="erow" data-row="' + esc(r.id) + '">' +
-      '<button class="erow-main" type="button" data-act="open" data-id="' + esc(r.id) + '">' +
+      '<div class="erow-main">' +
+      '<input class="rchk" type="checkbox" data-chk="' + esc(r.id) + '"' + (checked[r.id] ? ' checked' : '') +
+      ' aria-label="' + esc(t('selRow')) + '">' +
+      '<button class="erow-btn" type="button" data-act="open" data-id="' + esc(r.id) + '">' +
       '<span class="e-name">' + esc(r.item) + '</span>' +
       '<span class="e-amt amt">' + esc(money(r.total)) + '</span>' +
-      '<span class="e-meta">' + meta.join('') + '</span></button>' +
+      '<span class="e-meta">' + meta.join('') + '</span></button></div>' +
       '<div class="e-detail"' + (open ? '' : ' hidden') + '>' +
       '<dl class="dl">' + dl.join('') + '</dl>' +
       '<div class="acts">' + acts + '</div></div></div>';
   }).join('');
+}
+/* ── 목록 선택 · 일괄 삭제 ───────────────────────────────── */
+function visibleRows(){ return rangeRows().slice(0, 200); }
+function checkedIds(){
+  var out = [];
+  visibleRows().forEach(function(r){ if(checked[r.id]) out.push(r.id); });
+  return out;
+}
+function renderBulk(){
+  var rows = visibleRows();
+  Object.keys(checked).forEach(function(id){ if(!byId(id)) delete checked[id]; });
+  var n = checkedIds().length;
+  listBar.hidden = rows.length === 0;
+  chkAll.checked = rows.length > 0 && n === rows.length;
+  try{ chkAll.indeterminate = n > 0 && n < rows.length; }catch(e){}
+  bulkAskEl.hidden = !bulkAsk;
+  bulkYes.hidden = !bulkAsk;
+  bulkCancel.hidden = !bulkAsk;
+  bulkBtn.hidden = bulkAsk;
+  if(bulkAsk){
+    bulkAskEl.textContent = t('bulkAsk', { n: n });
+    bulkYes.textContent = t('delYes');
+    bulkCancel.textContent = t('delNo');
+  } else {
+    bulkBtn.textContent = t('bulkDel', { n: n });
+    bulkBtn.disabled = n === 0;
+  }
+}
+function deleteChecked(){
+  var ids = checkedIds();
+  bulkAsk = false;
+  if(!ids.length){ renderAll(); return; }
+  ids.forEach(function(id){
+    lsDel(LS_REC + id);
+    delete openIds[id];
+    delete checked[id];
+  });
+  records = loadRecords();
+  pendingDel = '';
+  if(editId && ids.indexOf(editId) >= 0) resetForm(true);
+  toast(t('bulkDone', { n: ids.length }));
+  renderAll();
 }
 function renderSortChips(){
   var chips = document.querySelectorAll('.schip');
@@ -3572,253 +3413,7 @@ function renderAll(){
   renderExpandAll();
   if(editId) btnSave.textContent = t('updateBtn');
   else { btnSave.textContent = t('saveBtn'); btnCancel.hidden = true; }
-  renderModeChip(enteredMode);
-}
-
-/* ── 영수증 파싱 ─────────────────────────────────────────── */
-var SKIP_RE = /(합\s*계|총\s*액|총\s*합|소\s*계|부가\s*세|과\s*세|면\s*세|봉사\s*료|할\s*인|쿠\s*폰|적\s*립|포인\s*트|거스름|잔\s*액|받을\s*금액|결제|카드|현금|승인|사업자|대표|전화|TEL|tel|Tel|주소|영수증|일시|시간|POS|배달|주문|번호|No\.|no\.|TOTAL|Total|total|CASH|Cash|CARD|Card|VAT|Subtotal|subtotal)/;
-var TOTAL_RE = /(합\s*계|총\s*액|총\s*합|결제\s*금액|받을\s*금액|판매\s*금액|grand\s*total|TOTAL|Total|total)/;
-
-function numList(line){
-  var m = line.match(/\d[\d,]*(?:\.\d+)?/g);
-  if(!m) return [];
-  return m.map(function(s){ return parseFloat(s.replace(/,/g, '')); }).filter(function(n){ return isFinite(n); });
-}
-function parseReceipt(raw){
-  var out = { merchant:'', date:'', items:[], total:null };
-  var text = String(raw || '').replace(/\u00a0/g, ' ');
-  var lines = text.split(/\r?\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s.length > 0; });
-  if(!lines.length) return out;
-
-  var dm = text.match(/(20\d{2})\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/);
-  if(dm) out.date = isoOf(+dm[1], +dm[2], +dm[3]);
-  if(!out.date){
-    var dm2 = text.match(/(\d{2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);
-    if(dm2){
-      var y = +dm2[1]; y = y < 70 ? 2000 + y : 1900 + y;
-      out.date = isoOf(y, +dm2[2], +dm2[3]);
-    }
-  }
-  if(!out.date){
-    var dm3 = text.match(/(?:^|\s)(\d{1,2})\s*[.\-\/]\s*(\d{1,2})(?:\s|$)/);
-    if(dm3) out.date = isoOf(new Date().getFullYear(), +dm3[1], +dm3[2]);
-  }
-
-  var seen = {};
-  lines.forEach(function(line){
-    if(TOTAL_RE.test(line)){
-      var tn = numList(line);
-      if(tn.length && out.total == null) out.total = tn[tn.length - 1];
-      return;
-    }
-    if(SKIP_RE.test(line)) return;
-    if(/^\s*[\d\-.\/:~,\s]+$/.test(line)) return;
-    if(/\d{2,3}[-\s]?\d{3,4}[-\s]?\d{4}/.test(line)) return;
-
-    var nums = numList(line);
-    if(!nums.length) return;
-    var name = line.replace(/\d[\d,]*(?:\.\d+)?/g, ' ')
-      .replace(/[x×*:·.…,=_\-\[\]()]/g, ' ')
-      .replace(/\s+/g, ' ').trim();
-    if(name.length < 1) return;
-    if(name.replace(/[^가-힣A-Za-z]/g, '').length < 1) return;
-
-    var unit, qty = 1, amount;
-    if(nums.length >= 3){
-      var a = nums[nums.length - 3], b = nums[nums.length - 2], c = nums[nums.length - 1];
-      if(a > 0 && b > 0 && Math.abs(a * b - c) < 0.6 && b < 1000){ unit = a; qty = b; amount = c; }
-      else { unit = c; amount = c; }
-    } else if(nums.length === 2){
-      var p1 = nums[0], p2 = nums[1];
-      if(p1 > 0 && p2 > p1 * 1.5 && p2 < 50000000 && Math.abs((p2 / p1) - Math.round(p2 / p1)) < 0.02 && Math.round(p2 / p1) < 1000){
-        unit = p1; qty = Math.round(p2 / p1); amount = p2;
-      } else { unit = p2; amount = p2; }
-    } else { unit = nums[0]; amount = nums[0]; }
-
-    if(!(amount > 0) || amount > 100000000) return;
-    var key = name + '|' + amount;
-    if(seen[key]) return;
-    seen[key] = 1;
-    out.items.push({ name: name.slice(0, 40), unit: unit, qty: qty, amount: amount });
-  });
-
-  if(out.total == null && out.items.length){
-    var s = 0;
-    out.items.forEach(function(it){ s += it.amount; });
-    out.total = s;
-  }
-  for(var i = 0; i < Math.min(lines.length, 4); i++){
-    var L = lines[i];
-    if(!/[\uAC00-\uD7A3A-Za-z]{2,}/.test(L)) continue;
-    if(SKIP_RE.test(L)) continue;
-    if(/\d{2,3}[-\s]?\d{3,4}[-\s]?\d{4}/.test(L)) continue;
-    out.merchant = L.replace(/\s{2,}/g, ' ').slice(0, 40);
-    break;
-  }
-  return out;
-}
-
-/* ── 영수증 UI ───────────────────────────────────────────── */
-function orecSet(key, value, auto){
-  // key: merchant | date | item | price | qty | total
-  var v = $('ov-' + key), s = $('os-' + key);
-  if(!v || !s) return;
-  if(value === '' || value == null){
-    v.textContent = '–';
-    s.textContent = t('stWait');
-    s.className = 'ok-s';
-  } else {
-    v.textContent = String(value);
-    s.textContent = auto ? t('stAuto') : t('stManual');
-    s.className = 'ok-s' + (auto ? ' on' : '');
-  }
-}
-function resetOrec(){
-  ['merchant','date','item','price','qty','total'].forEach(function(k){ orecSet(k, '', false); });
-}
-function renderQueue(){
-  if(!queue.length){ queueEl.hidden = true; queueListEl.innerHTML = ''; return; }
-  queueEl.hidden = false;
-  queueListEl.innerHTML = queue.map(function(it, i){
-    return '<button type="button" class="qrow" data-qidx="' + i + '">' +
-      '<span class="qn">' + esc(it.name) + '</span>' +
-      '<span class="qm">' + esc(plain(it.unit) + ' × ' + plain(it.qty) + ' = ' + plain(it.amount)) + '</span></button>';
-  }).join('');
-}
-function applyItemToForm(it){
-  pickMode = 'new';
-  fItem.value = it.name || '';
-  fPrice.value = String(it.unit != null ? it.unit : '');
-  fQty.value = String(it.qty != null ? it.qty : 1);
-  fCur.value = 'KRW';
-  fRate.value = '';
-  renderCurrency();
-  renderPicker();
-  renderCalc();
-}
-function applyParsed(parsed, fromOcr){
-  if(parsed.date){ fDate.value = parsed.date; orecSet('date', fmtDate(parsed.date), fromOcr); }
-  if(parsed.merchant){ fMerchant.value = parsed.merchant; orecSet('merchant', parsed.merchant, fromOcr); }
-  queue = parsed.items || [];
-  if(queue.length){
-    var it = queue[0];
-    applyItemToForm(it);
-    orecSet('item', it.name, fromOcr);
-    orecSet('price', plain(it.unit) + ' ' + t('won'), fromOcr);
-    orecSet('qty', plain(it.qty), fromOcr);
-  }
-  if(parsed.total != null){
-    orecSet('total', money(parsed.total), fromOcr);
-  }
-  renderQueue();
-  setMode('receipt');
-  setTg(tgOf('s1'), true);
-  renderCalc();
-}
-function shrinkImage(file){
-  return new Promise(function(resolve){
-    try{
-      var img = new Image();
-      var url = URL.createObjectURL(file);
-      img.onload = function(){
-        try{
-          var max = 1000, w = img.width, h = img.height;
-          var sc = Math.min(1, max / Math.max(w, h));
-          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
-          var cv = document.createElement('canvas');
-          cv.width = cw; cv.height = ch;
-          var ctx = cv.getContext('2d');
-          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
-          ctx.drawImage(img, 0, 0, cw, ch);
-          URL.revokeObjectURL(url);
-          cv.toBlob(function(b){
-            if(!b){ resolve(file); return; }
-            if(b.size > 170000){
-              var cv2 = document.createElement('canvas');
-              cv2.width = Math.round(cw * 0.75); cv2.height = Math.round(ch * 0.75);
-              cv2.getContext('2d').drawImage(cv, 0, 0, cv2.width, cv2.height);
-              cv2.toBlob(function(b2){ resolve(b2 && b2.size < b.size ? b2 : b); }, 'image/jpeg', 0.5);
-            } else resolve(b);
-          }, 'image/jpeg', 0.62);
-        }catch(e){ resolve(file); }
-      };
-      img.onerror = function(){ URL.revokeObjectURL(url); resolve(file); };
-      img.src = url;
-    }catch(e){ resolve(file); }
-  });
-}
-function getOcrInfo(){
-  if(ocrInfo) return Promise.resolve(ocrInfo);
-  try{
-    if(window.initialData && window.initialData.ocr){ ocrInfo = window.initialData.ocr; return Promise.resolve(ocrInfo); }
-  }catch(e){}
-  if(IS_WEB){ ocrInfo = { available:false }; return Promise.resolve(ocrInfo); }
-  return fetch('api/status', { cache:'no-store' })
-    .then(function(r){
-      var ct = r.headers.get('content-type') || '';
-      if(!r.ok || ct.indexOf('json') < 0) throw new Error('no');
-      return r.json();
-    })
-    .then(function(j){
-      ocrInfo = (j && j.ocr) ? j.ocr : { available:false };
-      return ocrInfo;
-    })
-    .catch(function(){ ocrInfo = { available:false }; return ocrInfo; });
-}
-function openPhotoPanel(){
-  photoCard.hidden = false;
-  setTg(tgOf('photo'), true);
-  if(!shotUrl){
-    photoChip.textContent = t('stWait');
-    photoChip.className = 'chip-mode';
-    pStat.textContent = t('pstatIntro');
-  }
-  photoCard.scrollIntoView({ behavior:'smooth', block:'center' });
-}
-function handlePhoto(file){
-  if(shotUrl){ try{ URL.revokeObjectURL(shotUrl); }catch(e){} }
-  shotUrl = URL.createObjectURL(file);
-  photoCard.hidden = false;
-  setTg(tgOf('photo'), true);
-  shotBox.hidden = false;
-  photoName.textContent = t('pstatFile');
-  shotImg.src = shotUrl;
-  shotImg.alt = file.name || 'receipt';
-  photoChip.textContent = t('photoChipWait');
-  photoChip.className = 'chip-mode';
-  pStat.textContent = t('pstatChecking');
-  resetOrec();
-  queue = []; renderQueue();
-  setMode('receipt');
-  photoCard.scrollIntoView({ behavior:'smooth', block:'center' });
-
-  getOcrInfo().then(function(info){
-    if(info && info.available){
-      return shrinkImage(file).then(function(blob){
-        var fd = new FormData();
-        fd.append('image', blob, 'receipt.jpg');
-        return fetch('api/ocr', { method:'POST', body:fd })
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(j){
-            if(j && j.ok && String(j.text || '').trim()){
-              var parsed = parseReceipt(j.text);
-              applyParsed(parsed, true);
-              photoChip.textContent = t('photoChipOk');
-              photoChip.className = 'chip-mode';
-              pStat.textContent = t('pstatOcrOk');
-            } else {
-              photoChip.textContent = t('photoChipNo');
-              pStat.textContent = t('pstatOcrFail');
-            }
-          });
-      });
-    }
-    photoChip.textContent = t('photoChipNo');
-    pStat.textContent = t('pstatNoOcr');
-  }).catch(function(){
-    photoChip.textContent = t('photoChipNo');
-    pStat.textContent = t('pstatNoOcr');
-  });
+  renderBulk();
 }
 
 /* ── 이벤트 연결 ─────────────────────────────────────────── */
@@ -3853,52 +3448,6 @@ function bind(){
   window.addEventListener('resize', syncJump);
   syncJump();
 
-  // 입력 방식
-  $('btnManual').addEventListener('click', function(){
-    setMode('manual');
-    setTg(tgOf('entry'), true);
-    setTg(tgOf('s1'), true);
-    $('entryCard').scrollIntoView({ behavior:'smooth', block:'start' });
-    setTimeout(function(){
-      if(pickMode === 'pick' && profiles().length && !selectedItem){ openPicker(true); }
-      else if(pickMode === 'new') fItem.focus();
-      else itemPick.focus();
-    }, 320);
-  });
-  $('btnPhoto').addEventListener('click', function(){
-    setMode('receipt');
-    openPhotoPanel();
-    fileIn.value = '';
-    fileIn.click();
-  });
-  pickPhotoBtn.addEventListener('click', function(){
-    fileIn.value = '';
-    fileIn.click();
-  });
-  fileIn.addEventListener('change', function(){
-    var f = fileIn.files && fileIn.files[0];
-    if(f) handlePhoto(f);
-  });
-  $('photoClose').addEventListener('click', function(){
-    photoCard.hidden = true;
-    if(shotUrl){ try{ URL.revokeObjectURL(shotUrl); }catch(e){} shotUrl = ''; }
-  });
-  $('pasteBtn').addEventListener('click', function(){
-    var txt = pasteArea.value || '';
-    if(!txt.trim()){ pasteArea.focus(); return; }
-    var parsed = parseReceipt(txt);
-    applyParsed(parsed, false);
-    photoChip.textContent = queue.length ? t('photoChipOk') : t('photoChipNo');
-    pStat.textContent = queue.length ? t('pstatOcrOk') : t('pasteNone');
-    toast(queue.length ? t('pasteDone', { n: queue.length }) : t('pasteNone'));
-  });
-  queueEl.addEventListener('click', function(e){
-    var b = e.target.closest('[data-qidx]');
-    if(!b) return;
-    var it = queue[+b.getAttribute('data-qidx')];
-    if(it) applyItemToForm(it);
-  });
-
   // 품목 선택
   itemPick.addEventListener('click', function(){
     openPicker(itemList.hidden);
@@ -3910,8 +3459,8 @@ function bind(){
     if(v === '__new') goNewItem();
     else chooseItem(v);
   });
-  itemNewBtn.addEventListener('click', goNewItem);
-  itemPickBtn.addEventListener('click', goPickMode);
+  fItem.addEventListener('input', syncTypedItem);
+  fItem.addEventListener('change', syncTypedItem);
   document.addEventListener('click', function(e){
     if(!itemList.hidden && !e.target.closest('#pickWrap')) openPicker(false);
   });
@@ -4025,11 +3574,34 @@ function bind(){
     else if(act === 'delno'){ pendingDel = ''; renderEntries(rangeRows()); }
     else if(act === 'delyes'){ deleteRec(id); }
   });
+  // 목록 체크박스 → 일괄 삭제
+  entryList.addEventListener('change', function(e){
+    var c = e.target.closest('[data-chk]');
+    if(!c) return;
+    var id = c.getAttribute('data-chk');
+    if(c.checked) checked[id] = true; else delete checked[id];
+    renderBulk();
+  });
+  chkAll.addEventListener('change', function(){
+    var rows = visibleRows();
+    rows.forEach(function(r){
+      if(chkAll.checked) checked[r.id] = true; else delete checked[r.id];
+    });
+    renderEntries(rangeRows());
+    renderBulk();
+  });
+  bulkBtn.addEventListener('click', function(){
+    if(!checkedIds().length) return;
+    bulkAsk = true;
+    renderBulk();
+  });
+  bulkYes.addEventListener('click', deleteChecked);
+  bulkCancel.addEventListener('click', function(){ bulkAsk = false; renderBulk(); });
 }
 
 /* ── 예시 채우기 ─────────────────────────────────────────── */
 function fillExample(){
-  pickMode = 'new';
+  selectedItem = '';
   fItem.value = '약과_1판';
   fPrice.value = '12000';
   fQty.value = '1';
