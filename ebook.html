@@ -18,6 +18,14 @@
 <link rel="icon" type="image/png" sizes="1024x1024" href="assets/pickle-studio-icon.png" />
 <link rel="stylesheet" href="guide.css" />
 <style>
+  /* 표지 제목용 서체 「마포배낭여행」(서울특별시 마포구, 공공누리 제1유형) — 외부 CDN 대신 로컬 파일 */
+  @font-face {
+    font-family: "MapoBackpacking";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("assets/MapoBackpackingA.woff") format("woff");
+  }
   /* ebook.html 전용 — guide.css 위에 얹습니다 */
   :root {
     --eb-card: #ffffff;
@@ -214,7 +222,8 @@
     box-shadow: 0 0 8px rgba(255,183,3,.7);
   }
   .eb-book .bk-title {
-    font-size: clamp(15px, 4.5vw, 19px); font-weight: 800; line-height: 1.42; letter-spacing: -.01em;
+    font-family: "MapoBackpacking", "Noto Sans KR", -apple-system, "Malgun Gothic", sans-serif;
+    font-size: clamp(16px, 4.8vw, 20px); font-weight: 400; line-height: 1.42; letter-spacing: .004em;
     margin: 0 0 auto;
     word-break: keep-all;
   }
