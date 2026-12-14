@@ -763,6 +763,25 @@ html:lang(ar) .tile .tv,html[dir="rtl"] .tile .tv{text-align:right}
 [dir="rtl"] .man-tx,[dir="rtl"] .man-q,[dir="rtl"] .man-a{text-align:right}
 
 /* man:end */
+/* inui:start — 입력·UI 6대 표준 ④커서·포커스 링 */
+:root{--in-pt:var(--accent, #2563EB);--in-halo:var(--accent-soft, #E8F0FF)}
+input,textarea,select{caret-color:var(--in-pt)}
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+textarea:focus,
+select:focus{
+  outline:2px solid var(--in-pt) !important;
+  outline-offset:1px;
+  border-color:var(--in-pt) !important;
+  box-shadow:0 0 0 4px var(--in-halo) !important;
+}
+input[type="checkbox"]:focus,input[type="radio"]:focus,input[type="file"]:focus{
+  outline:none;box-shadow:none;
+}
+input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[type="file"]:focus-visible{
+  outline:2px solid var(--in-pt) !important;
+  outline-offset:2px;
+}
+/* inui:end */
 </style>
 </head>
 <body>
