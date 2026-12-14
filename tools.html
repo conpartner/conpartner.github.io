@@ -21417,7 +21417,11 @@ function idbOpen(cb){
         if(!d.objectStoreNames.contains("snap")) d.createObjectStore("snap", { keyPath:"id" });
       }catch(e){}
     };
-    req.onsuccess = function(){ db = req.result; fin(true); };
+    req.onsuccess = function(){
+      if(done){ try{ req.result.close(); }catch(e){} return; }
+      db = req.result;
+      fin(true);
+    };
     req.onerror = function(){ fin(false, true); };
     req.onblocked = function(){ fin(false, true); };
     setTimeout(function(){ fin(!!db, true); }, 1600);
