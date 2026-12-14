@@ -143,7 +143,11 @@
   }
   .eb-book .bk-top {
     font-size: 9.5px; font-weight: 800; letter-spacing: .18em;
-    color: #ffb08a; margin-bottom: 12px;
+    color: #ffb08a; margin-bottom: 3px;
+  }
+  .eb-book .bk-kicker {
+    display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .1em;
+    color: rgba(255,255,255,.62); margin-bottom: 12px;
   }
   .eb-book .bk-title {
     font-size: clamp(15px, 4.5vw, 19px); font-weight: 800; line-height: 1.42; letter-spacing: -.01em;
@@ -151,16 +155,11 @@
     word-break: keep-all;
   }
   .eb-book .bk-title span { display: block; }
-  .eb-book .bk-title em { font-style: normal; color: #ffc8a6; }
+  .eb-book .bk-title em { font-style: normal; color: #ffc8a6; background: none; }
   .eb-book .bk-rule { height: 1px; background: rgba(255,255,255,.25); margin: 10px 0 8px; }
   .eb-book .bk-sub { font-size: 10.5px; line-height: 1.55; color: rgba(255,255,255,.78); margin: 0 0 10px; }
   .eb-book .bk-foot { font-size: 10px; color: rgba(255,255,255,.72); display: flex; justify-content: space-between; gap: 8px; }
   .eb-book .bk-foot b { color: #fff; font-weight: 700; }
-  .eb-book .bk-badge {
-    position: absolute; right: 12px; top: 12px;
-    font-size: 9.5px; font-weight: 800; letter-spacing: .06em;
-    background: var(--accent); color: #fff; padding: 4px 8px; border-radius: 999px;
-  }
 
   /* ── 섹션 공통 ── */
   section.eb { margin: 0 0 30px; }
@@ -448,8 +447,8 @@
       </div>
 
       <div class="eb-book" role="img" aria-label="전자책 표지 모형 — 코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기, 정진호 지음">
-        <span class="bk-badge">EARLY BIRD</span>
-        <span class="bk-top">PICKLE STUDIO · 실전 가이드</span>
+        <span class="bk-top">PICKLE STUDIO</span>
+        <span class="bk-kicker">실전 가이드 · EARLY BIRD</span>
         <p class="bk-title">
           <span>코딩 1도 몰라도</span>
           <span><em>AI 비서로</em></span>
