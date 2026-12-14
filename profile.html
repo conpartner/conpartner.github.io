@@ -1,0 +1,2500 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>👤 자기 소개</title>
+<link rel="icon" id="favIcon" type="image/png" href="assets/profile-icon-32.png" />
+<link rel="apple-touch-icon" id="favTouch" href="assets/profile-icon-180.png" />
+<meta name="description" content="사진과 경력으로 나를 보여 주는 자기 소개. 휴대폰에서 바로 고치고, 내 정보로 새로 쓸 수 있습니다." />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#F2F4F9" />
+<style>
+/* ══ 👤 자기 소개 ═══════════════════════════════════════════════
+   테마: 웜 슬레이트 블루 종이 + 골드 포인트 + 미세 그리드.
+   명함(letterpress) 결 — 이중 골드 프레임, 모노그램/사진, 각진 번호. */
+:root{
+  --paper:#F2F4F9; --paper-2:#FAFBFE; --card:#FFFFFF;
+  --line:#DCE2EE; --line-2:#C3CDDE; --soft:#F5F7FC;
+  --ink:#16233A; --body:#3A4A62; --muted:#6C7B92;
+  --accent:#22497F; --accent-2:#A8823C; --accent-3:#C8A24E;
+  --accent-soft:#EBF1FA; --gold-soft:#F8F1E1;
+  --ok:#0F766E; --warn:#B45309; --danger:#B42318;
+  --caret:#C2410C;
+  --r:18px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --shadow:0 12px 26px -24px rgba(22,35,58,.62);
+  color-scheme:light;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  color:var(--body);font-size:1rem;line-height:1.6;
+  word-break:keep-all;overflow-wrap:break-word;
+  background:
+    linear-gradient(rgba(34,73,127,.042) 1px,transparent 1px) 0 0/18px 18px,
+    linear-gradient(90deg,rgba(34,73,127,.042) 1px,transparent 1px) 0 0/18px 18px,
+    radial-gradient(1200px 460px at 50% -160px,#FFFFFF 0%,rgba(255,255,255,0) 72%),
+    var(--paper);
+  background-attachment:scroll;
+}
+button{font-family:inherit;color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{list-style:none;padding:0}
+strong,b{color:var(--ink);font-weight:800}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(34,73,127,.32)}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px;border-radius:10px}
+input,textarea,select{font-family:inherit;font-size:1rem;color:inherit}
+input,textarea{caret-color:var(--caret)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+.page{max-width:880px;margin:0 auto;padding:calc(13px + env(safe-area-inset-top)) 14px calc(96px + env(safe-area-inset-bottom))}
+@media (min-width:720px){ .page{padding-left:22px;padding-right:22px} }
+
+/* ── 히어로: 명함 ─────────────────────────────────────── */
+.hero{margin:0 0 11px}
+.idcard{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:14px 14px 12px;box-shadow:var(--shadow);overflow:hidden;
+}
+.idcard::before{
+  content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent-3) 38%,rgba(200,162,78,.18) 100%);
+}
+.idcard::after{
+  content:"";position:absolute;inset:6px;border:1px solid rgba(168,130,60,.26);
+  border-radius:13px;pointer-events:none;
+}
+.id-top{display:flex;align-items:center;gap:8px;margin:2px 0 10px;min-width:0}
+.brand{
+  font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;
+  color:var(--accent-2);white-space:nowrap;flex:0 0 auto;
+}
+.id-line{flex:1 1 auto;min-width:8px;height:1px;background:linear-gradient(90deg,rgba(168,130,60,.42),rgba(168,130,60,.06))}
+.id-mark{
+  font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.02em;
+  color:var(--muted);flex:0 0 auto;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.id-main{display:flex;align-items:center;gap:11px;min-width:0}
+.ava{
+  position:relative;flex:0 0 auto;width:54px;height:54px;border-radius:15px;padding:0;
+  display:grid;place-items:center;cursor:pointer;overflow:hidden;
+  background:linear-gradient(150deg,#1B3559,#2C588F);border:1px solid rgba(200,162,78,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+}
+.ava span{
+  font-family:"Bodoni Moda",Pretendard,serif;font-size:1.3rem;font-weight:400;
+  letter-spacing:.02em;color:#F3E3BE;line-height:1;
+}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ava img[hidden]{display:none}
+.ava-cam{
+  position:absolute;right:-1px;bottom:-1px;width:19px;height:19px;border-radius:7px;
+  display:grid;place-items:center;font-size:.56rem;line-height:1;
+  background:var(--card);border:1px solid rgba(168,130,60,.5);color:var(--accent-2);
+}
+.ava:active{opacity:.9}
+.id-txt{flex:1 1 auto;min-width:0}
+h1.ttl{
+  font-size:1.4rem;font-weight:800;line-height:1.2;letter-spacing:-.03em;color:var(--ink);
+  margin:0 0 2px;overflow-wrap:anywhere;
+}
+.sub{font-size:.84rem;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.id-photo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:9px 0 0}
+.pill2{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line-2);
+  background:var(--paper-2);border-radius:999px;padding:5px 10px;
+  font-size:.72rem;font-weight:800;color:var(--accent);cursor:pointer;line-height:1.3;
+}
+.pill2:active{background:var(--accent-soft)}
+.pill2.del{color:var(--danger);border-color:rgba(180,35,24,.3);background:#FDF7F6}
+.pill2[hidden],.sub[hidden],.id-photo[hidden]{display:none !important}
+.id-stats{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;margin:10px 0 0;
+  padding-top:9px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--accent);
+}
+.id-stats .st{white-space:nowrap}
+.id-stats .st b{color:var(--ink);font-weight:700}
+.id-stats .dot{width:4px;height:4px;border-radius:50%;background:rgba(200,162,78,.85);flex:0 0 auto}
+#photoAsk{margin:8px 0 0}
+#photoAsk:empty{display:none}
+
+/* ── 상단 3칸 컨트롤 ──────────────────────────────────── */
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0;margin:0 0 12px}
+.ctrls > *{min-width:0;width:100%;height:42px;max-height:42px}
+.pill{
+  border:1px solid var(--line-2);background:var(--card);border-radius:999px;
+  display:flex;align-items:center;justify-content:center;padding:0 6px;
+  font-size:min(.72rem,3.25vw);font-weight:800;color:var(--accent);line-height:1.1;
+  cursor:pointer;box-shadow:var(--shadow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.pill:active{background:var(--accent-soft)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#FFFFFF}
+.fsgrp{
+  display:flex;align-items:center;justify-content:center;background:var(--card);
+  border:1px solid var(--line-2);border-radius:999px;padding:0 2px;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.fsb{
+  border:0;background:transparent;border-radius:999px;height:34px;padding:0 4px;
+  display:inline-flex;align-items:center;flex:0 0 auto;cursor:pointer;color:var(--ink);
+  font-size:min(.78rem,4vw);font-weight:800;line-height:1;white-space:nowrap;
+}
+.fsb i{font-style:normal;font-size:min(.64rem,3.3vw);padding-left:1px}
+.fsb:active{background:var(--soft)}
+.fsb:disabled{opacity:.32;cursor:default}
+.fsv{min-width:1.5em;text-align:center;flex:0 0 auto;font-family:var(--mono);font-size:min(.62rem,3.2vw);font-weight:700;color:var(--muted)}
+.langsel{
+  appearance:none;-webkit-appearance:none;
+  border:1px solid var(--line-2);border-radius:999px;background-color:var(--card);
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%236C7B92' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 7px center;background-size:9px 9px;
+  padding:0 18px 0 8px;font-size:min(.64rem,3.3vw);font-weight:800;color:var(--body);
+  cursor:pointer;text-overflow:ellipsis;white-space:nowrap;box-shadow:var(--shadow);
+}
+[dir="rtl"] .langsel{background-position:left 7px center;padding:0 8px 0 18px}
+.langsel:focus{outline:2px solid var(--accent-2);outline-offset:0;box-shadow:0 0 0 3px rgba(200,162,78,.26)}
+[dir="rtl"] .fsgrp,[dir="rtl"] .jump button{direction:ltr}
+
+/* ── 카드 · 노션 토글 ─────────────────────────────────── */
+.main{display:grid;gap:11px;min-width:0;margin:0}
+@media (min-width:860px){ .main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start} }
+.card{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);box-shadow:var(--shadow);min-width:0;overflow:hidden;
+  border-top:2px solid rgba(168,130,60,.55);
+}
+.card.sec{padding:0}
+.tg-head{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:start;
+  background:transparent;border:0;padding:12px 12px 11px;cursor:pointer;min-width:0;
+}
+.tg-head:active{background:var(--soft)}
+.num{
+  flex:0 0 auto;font-size:.66rem;font-weight:700;color:var(--accent-2);
+  border:1px solid rgba(168,130,60,.38);border-radius:5px;padding:2px 4px;line-height:1;
+  background:var(--gold-soft);
+}
+.tg-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.tg-t > span:first-child{font-size:.94rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.28}
+.tg-s{font-size:.7rem;font-weight:600;color:var(--muted);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{
+  flex:0 0 auto;font-size:.64rem;font-weight:700;color:var(--muted);
+  background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 7px;line-height:1.3;
+}
+.chev{flex:0 0 auto;width:12px;height:12px;color:var(--muted);transition:transform .2s ease}
+/* ▼ 중첩 버그 수정: 부모 상태가 자식 .tg-body 로 새지 않도록 자식 선택자만 쓴다 */
+.tg > .tg-head > .chev,.subtg > .stg-head > .chev{transition:transform .2s ease}
+.tg.open > .tg-head > .chev{transform:rotate(180deg)}
+.subtg.open > .stg-head > .chev{transform:rotate(180deg)}
+.tg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.tg.open > .tg-body{grid-template-rows:1fr}
+.subtg > .tg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.subtg.open > .tg-body{grid-template-rows:1fr}
+.tg-in{overflow:hidden;min-height:0}
+.tg-pad{padding:0 12px 13px}
+
+/* 중첩 토글 (자격증 · 전자도서) */
+.subtg{border:1px solid var(--line);border-radius:13px;background:var(--paper-2);margin:0 0 8px;overflow:hidden}
+.subtg:last-of-type{margin-bottom:0}
+.stg-head{
+  width:100%;display:flex;align-items:center;gap:7px;background:transparent;border:0;
+  padding:9px 10px;cursor:pointer;text-align:start;min-width:0;
+}
+.stg-head:active{background:var(--soft)}
+.stg-t{flex:1 1 auto;min-width:0;font-size:.82rem;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stg-head .cnt{font-size:.6rem}
+.subtg > .tg-body > .tg-in > .tg-pad{padding:0 9px 10px}
+
+/* ── 항목 ────────────────────────────────────────────── */
+.items{display:flex;flex-direction:column;gap:7px}
+.it{
+  position:relative;border:1px solid var(--line);border-radius:13px;background:var(--paper-2);
+  padding:9px 10px;min-width:0;
+}
+.it::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;border-radius:3px 0 0 3px;
+  background:linear-gradient(180deg,rgba(200,162,78,.75),rgba(200,162,78,.18));
+}
+[dir="rtl"] .it::before{inset:0 0 0 auto;border-radius:0 3px 3px 0}
+.it-in{padding-inline-start:5px;min-width:0}
+.it-k{display:block;font-size:.68rem;font-weight:800;letter-spacing:.03em;color:var(--accent-2);margin:0 0 1px}
+.it-v{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.5;margin:0;white-space:pre-line}
+.it-t{font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.4;letter-spacing:-.01em;margin:0;white-space:pre-line}
+.it-r{font-size:.76rem;font-weight:800;color:var(--accent-2);line-height:1.4;margin:1px 0 0;white-space:pre-line}
+.it-p{font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--accent);margin:1px 0 0}
+.it-d{font-size:.84rem;font-weight:500;color:var(--body);line-height:1.55;margin:3px 0 0;white-space:pre-line}
+.acts{display:flex;gap:5px;justify-content:flex-end;margin:7px 0 0;flex-wrap:wrap}
+.mini{
+  border:1px solid var(--line-2);background:var(--card);border-radius:8px;
+  padding:4px 9px;font-size:.7rem;font-weight:800;color:var(--accent);cursor:pointer;line-height:1.3;
+}
+.mini:active{background:var(--accent-soft)}
+.mini.del{color:var(--danger);border-color:rgba(180,35,24,.28)}
+.mini.del:active{background:#FDEDEB}
+.mini.go{background:var(--accent);border-color:var(--accent);color:#FFFFFF;text-decoration:none;border-bottom:1px solid var(--accent)}
+.mini.go:active{opacity:.86}
+.empty{font-size:.82rem;color:var(--muted);padding:6px 2px}
+.addwrap{margin:8px 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:1px dashed var(--line-2);background:var(--card);border-radius:11px;
+  padding:8px 12px;font-size:.8rem;font-weight:800;color:var(--accent);cursor:pointer;line-height:1.2;
+  max-width:100%;
+}
+.btn:active{background:var(--accent-soft)}
+.btn.primary{background:var(--accent);border:1px solid var(--accent);color:#FFFFFF}
+.btn.primary:active{opacity:.86}
+.btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--body)}
+.btn.danger{color:var(--danger);border-color:rgba(180,35,24,.34)}
+.btn[disabled]{opacity:.42;cursor:default}
+.ed{display:flex;flex-direction:column;gap:7px;min-width:0}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.f-l{font-size:.66rem;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.inp{
+  width:100%;border:1px solid var(--line-2);background:var(--card);border-radius:10px;
+  padding:8px 9px;color:var(--ink);line-height:1.45;min-width:0;
+  -webkit-appearance:none;appearance:none;
+}
+.inp::placeholder{color:#9AA6B8}
+.inp:focus,.sel:focus{
+  outline:2px solid var(--accent-2);outline-offset:0;border-color:var(--accent-2);
+  box-shadow:0 0 0 3px rgba(200,162,78,.26);
+}
+textarea.inp{resize:vertical;min-height:58px;white-space:pre-wrap}
+.sel{
+  width:100%;border:1px solid var(--line-2);background-color:var(--card);border-radius:10px;
+  padding:8px 24px 8px 9px;color:var(--ink);font-weight:700;line-height:1.4;min-width:0;
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%236C7B92' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:10px 10px;
+}
+[dir="rtl"] .sel{background-position:left 8px center;padding:8px 9px 8px 24px}
+.date3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;min-width:0}
+.date3 > *{min-width:0}
+.date3 .f-hint{line-height:1.15;padding-inline-start:1px}
+.muted-dash{color:var(--muted);font-weight:600}
+.period2{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:0}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr) 26px;gap:5px;align-items:center}
+.row2.one{grid-template-columns:minmax(0,1fr) 26px}
+.rowx{
+  width:26px;height:32px;border:1px solid var(--line-2);background:var(--card);border-radius:8px;
+  color:var(--danger);font-size:.9rem;font-weight:800;line-height:1;cursor:pointer;padding:0;
+}
+.rowx:active{background:#FDEDEB}
+.addrow{margin:1px 0 0}
+.f-hint{font-size:.66rem;font-weight:600;color:var(--muted);line-height:1.45;margin:0}
+.f-hint b{color:var(--accent);font-weight:800}
+.ed-acts{display:flex;gap:6px;flex-wrap:wrap}
+.ask{
+  border:1px solid rgba(180,35,24,.34);border-radius:11px;background:#FDF4F3;
+  padding:8px 9px;
+}
+.ask p{font-size:.8rem;font-weight:700;color:var(--danger);margin:0 0 6px;line-height:1.45}
+.ask .ed-acts{margin:0}
+.sum{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.62;white-space:pre-line;margin:0}
+
+/* 사진 · 파일 첨부 */
+.attach{border:1px dashed var(--line-2);border-radius:11px;background:var(--card);padding:8px;min-width:0}
+.attach-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.attach-name{font-size:.74rem;font-weight:700;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 90px}
+.attach-name.muted{color:var(--muted);font-weight:600}
+.thumb{display:block;margin:7px 0 0;max-width:100%;max-height:170px;border-radius:9px;border:1px solid var(--line);object-fit:cover}
+.itemthumb{display:block;margin:6px 0 0;max-width:100%;max-height:170px;border-radius:9px;border:1px solid var(--line);object-fit:cover}
+.fileline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:5px 0 0;min-width:0}
+.fileline .nm{font-size:.72rem;font-weight:700;color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:58%}
+
+/* ── 복사 · 백업 ─────────────────────────────────────── */
+.tools{padding:13px 13px 14px}
+.tools-head{display:flex;align-items:center;gap:8px;margin:0 0 3px}
+.tools-head h2{font-size:.94rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.tools-sub{font-size:.74rem;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.tg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tool{
+  display:flex;align-items:center;gap:8px;min-width:0;
+  border:1px solid var(--line-2);background:var(--paper-2);border-radius:12px;
+  padding:10px 9px;font-size:.78rem;font-weight:800;color:var(--ink);cursor:pointer;text-align:start;
+  line-height:1.35;
+}
+.tool:active{background:var(--accent-soft)}
+.tool .tic{flex:0 0 auto;font-size:1rem;line-height:1}
+.tool .ttxt{flex:1 1 auto;min-width:0}
+.tool.primary{background:var(--accent);border-color:var(--accent);color:#FFFFFF}
+.tool.primary:active{opacity:.88}
+.tool.danger{color:var(--danger);border-color:rgba(180,35,24,.3);background:#FDF7F6}
+.tool.ext{background:var(--gold-soft);border-color:rgba(168,130,60,.45);color:var(--ink)}
+.tools-note{font-size:.7rem;color:var(--muted);line-height:1.55;margin:9px 0 0}
+#fileIn,#photoIn,#imgIn,#docIn{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.ask.reset{margin:9px 0 0}
+.ask.reset p{color:var(--ink)}
+
+/* ── 시트(복사·사진 보기) ───────────────────────────── */
+.sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,24,38,.42);padding:12px}
+.sheet[hidden]{display:none !important}
+.sheet-in{
+  width:100%;max-width:520px;background:var(--card);border-radius:18px;
+  padding:13px;border:1px solid var(--line);box-shadow:0 -8px 30px rgba(16,24,38,.22);
+  max-height:82vh;display:flex;flex-direction:column;gap:8px;
+  margin-bottom:env(safe-area-inset-bottom);
+}
+.sheet-t{font-size:.88rem;font-weight:800;color:var(--ink)}
+.sheet-hint{font-size:.72rem;color:var(--muted);margin:0}
+.sheet textarea{
+  width:100%;flex:1 1 auto;min-height:180px;max-height:46vh;border:1px solid var(--line-2);
+  border-radius:11px;padding:9px;background:var(--paper-2);font-size:.78rem;line-height:1.55;
+  font-family:var(--mono);color:var(--ink);
+}
+.sheet-acts{display:flex;gap:7px;flex-wrap:wrap}
+.viewbox{flex:1 1 auto;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper-2);display:grid;place-items:center;padding:6px}
+.viewbox img{max-width:100%;max-height:52vh;display:block;border-radius:8px}
+
+/* ── 📖 사용 설명서 · Q&A ───────────────────────────── */
+.man{
+  --man-paper:#FAF8F2;--man-line:#E6E0D2;--man-line2:#D7CFBC;
+  --man-ink:#2A2A26;--man-body:#4A4740;--man-muted:#726D62;--man-soft:#F3EFE5;
+  --man-mark:#8A6D3B;--man-mark-soft:#F6EFDF;
+  margin:14px 0 0;border:1.5px solid var(--man-line);border-radius:20px;background:#FFFFFF;
+  overflow:hidden;box-shadow:var(--shadow);
+}
+.man-head{
+  width:100%;display:flex;align-items:center;gap:10px;padding:11px 13px;
+  border:0;background:none;font:inherit;color:var(--man-ink);text-align:start;cursor:pointer;
+}
+.man-head:active{background:var(--man-soft)}
+.man-head:focus-visible{outline:2px solid var(--man-line2);outline-offset:-2px}
+.man-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:1rem;line-height:1;background:var(--man-mark-soft);border:1px solid var(--man-line);
+}
+.man-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.man-t{font-size:.82rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--man-ink)}
+.man-s{
+  font-size:.685rem;font-weight:600;color:var(--man-muted);line-height:1.35;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.man-chev{flex:0 0 auto;width:20px;height:20px;color:var(--man-muted);transition:transform .18s ease}
+.man-chev svg{width:100%;height:100%;display:block}
+.man[data-open="1"] .man-chev{transform:rotate(180deg)}
+.man-panel{padding:0 13px 14px;border-top:1px solid var(--man-line)}
+.man-panel[hidden]{display:none !important}
+.man-h{margin:13px 0 0;font-size:.675rem;font-weight:800;letter-spacing:.04em;color:var(--man-muted);text-transform:uppercase}
+.man-steps{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.man-step{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px}
+.man-no{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font-size:.66rem;font-weight:800;line-height:1;background:var(--man-mark);color:#FFFFFF;
+}
+.man-tx{flex:1 1 auto;min-width:0;font-size:.755rem;font-weight:600;line-height:1.6;color:var(--man-body)}
+.man-qas{margin:8px 0 0;display:flex;flex-direction:column;gap:7px}
+.man-qa{border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px}
+.man-q{display:flex;align-items:flex-start;gap:6px;font-size:.755rem;font-weight:800;line-height:1.5;color:var(--man-ink)}
+.man-qmk{
+  flex:0 0 auto;width:15px;height:15px;border-radius:5px;display:grid;place-items:center;
+  font-size:.6rem;font-weight:800;line-height:1;background:var(--man-mark-soft);color:var(--man-mark);margin-top:1px;
+}
+.man-a{margin:5px 0 0;padding-inline-start:21px;font-size:.72rem;font-weight:600;line-height:1.65;color:var(--man-body)}
+[dir="rtl"] .man-tx,[dir="rtl"] .man-q,[dir="rtl"] .man-a{text-align:right}
+
+/* ── 푸터 ────────────────────────────────────────────── */
+.foot{margin:16px 0 0;text-align:center;padding:0 4px}
+.foot .slogan{font-family:"Bodoni Moda",Pretendard,serif;font-size:.98rem;color:var(--accent);letter-spacing:.02em}
+.foot .who{font-size:.7rem;color:var(--muted);margin:3px 0 0;line-height:1.55}
+.foot .date{font-family:var(--mono);font-size:.62rem;color:var(--muted);margin:6px 0 0;opacity:.85}
+
+/* ── 상하 이동 (표준 v2) ─────────────────────────────── */
+.jump{position:fixed;right:10px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;z-index:40}
+.jump button{
+  width:40px;height:38px;display:inline-flex;align-items:center;justify-content:center;gap:1px;
+  border:1px solid var(--line-2);border-radius:11px;background:rgba(255,255,255,.96);
+  color:var(--accent);font-size:.62rem;font-weight:800;cursor:pointer;
+  box-shadow:0 6px 16px -10px rgba(22,35,58,.6);backdrop-filter:blur(4px);
+}
+.jump button b{font-size:.72rem;font-weight:700;line-height:1}
+.jump button:disabled{opacity:.34;cursor:default}
+
+/* ── 토스트 ──────────────────────────────────────────── */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(64px + env(safe-area-inset-bottom));
+  z-index:70;max-width:calc(100vw - 40px);margin:0;padding:9px 14px;border-radius:999px;
+  background:rgba(22,35,58,.94);color:#FFFFFF;font-size:.76rem;font-weight:700;line-height:1.4;
+  box-shadow:0 10px 22px -12px rgba(0,0,0,.6);text-align:center;
+}
+.toast[hidden]{display:none !important}
+
+@media (prefers-reduced-motion:reduce){
+  .tg-body,.subtg .tg-body,.chev,.man-chev{transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="hero">
+    <div class="idcard">
+      <div class="id-top">
+        <span class="brand">PICKLE STUDIO</span>
+        <span class="id-line" aria-hidden="true"></span>
+        <span class="id-mark" data-i18n="ttl">자기 소개</span>
+      </div>
+      <div class="id-main">
+        <button class="ava" id="avaBtn" type="button" aria-label="프로필 사진">
+          <span id="avaPh" aria-hidden="true">JJ</span>
+          <img id="avaImg" alt="" hidden />
+          <i class="ava-cam" aria-hidden="true">📷</i>
+        </button>
+        <div class="id-txt">
+          <h1 class="ttl" id="heroName">정진호 (JinHo Jung)</h1>
+          <p class="sub" id="heroSub">㈜엠파트너스 대표</p>
+        </div>
+      </div>
+      <div class="id-photo">
+        <button class="pill2" id="photoBtn" type="button">📷 <span data-i18n="photoAdd" id="photoLbl">사진 올리기</span></button>
+        <button class="pill2 del" id="photoDelBtn" type="button" hidden>🗑 <span data-i18n="photoRemove">사진 지우기</span></button>
+      </div>
+      <div id="photoAsk"></div>
+      <div class="id-stats" id="idStats"></div>
+    </div>
+  </header>
+
+  <div class="ctrls">
+    <button class="pill" id="expandAll" type="button" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
+    <div class="fsgrp" role="group" data-i18n-aria="fsLab" aria-label="글씨 크기">
+      <button class="fsb" type="button" data-fs="-1" aria-label="가−">가<i>−</i></button>
+      <span class="fsv" id="fsVal" aria-live="polite">17</span>
+      <button class="fsb" type="button" data-fs="1" aria-label="가+">가<i>+</i></button>
+    </div>
+    <select class="langsel" id="langSel" data-i18n-aria="langLab" aria-label="언어"></select>
+  </div>
+
+  <main class="main" id="main">
+
+    <section class="card sec tg" data-sec="basics" id="sec-basics">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-basics">
+        <span class="num" aria-hidden="true">01</span>
+        <span class="tg-t"><span data-i18n="s1">기본 정보</span><span class="tg-s" data-i18n="s1s">이름 · 생년월일 · 소속</span></span>
+        <span class="cnt" id="c-basics">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+      </button>
+      <div class="tg-body" id="p-basics"><div class="tg-in"><div class="tg-pad">
+        <div class="items" id="l-basics"></div>
+        <div class="addwrap"><button class="btn" type="button" data-add="basics">＋ <span data-i18n="add">항목 추가</span></button></div>
+      </div></div></div>
+    </section>
+
+    <section class="card sec tg" data-sec="summary" id="sec-summary">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-summary">
+        <span class="num" aria-hidden="true">02</span>
+        <span class="tg-t"><span data-i18n="s2">한 줄 소개</span><span class="tg-s" data-i18n="s2s">요약 문장</span></span>
+        <span class="cnt" id="c-summary">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+      </button>
+      <div class="tg-body" id="p-summary"><div class="tg-in"><div class="tg-pad">
+        <div id="l-summary"></div>
+      </div></div></div>
+    </section>
+
+    <section class="card sec tg" data-sec="careers" id="sec-careers">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-careers">
+        <span class="num" aria-hidden="true">03</span>
+        <span class="tg-t"><span data-i18n="s3">주요 경력</span><span class="tg-s" data-i18n="s3s">회사 · 직함 · 업무</span></span>
+        <span class="cnt" id="c-careers">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+      </button>
+      <div class="tg-body" id="p-careers"><div class="tg-in"><div class="tg-pad">
+        <div class="items" id="l-careers"></div>
+        <div class="addwrap"><button class="btn" type="button" data-add="careers">＋ <span data-i18n="add">항목 추가</span></button></div>
+      </div></div></div>
+    </section>
+
+    <section class="card sec tg" id="sec-creds">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-creds">
+        <span class="num" aria-hidden="true">04</span>
+        <span class="tg-t"><span data-i18n="s4">자격증 · 전자도서</span><span class="tg-s" data-i18n="s4s">자격과 책</span></span>
+        <span class="cnt" id="c-creds">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+      </button>
+      <div class="tg-body" id="p-creds"><div class="tg-in"><div class="tg-pad">
+
+        <div class="subtg" id="sec-certs">
+          <button class="stg-head" type="button" aria-expanded="false" aria-controls="p-certs">
+            <span class="stg-t" data-i18n="certs">자격증</span>
+            <span class="cnt" id="c-certs">0</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+          </button>
+          <div class="tg-body" id="p-certs"><div class="tg-in"><div class="tg-pad">
+            <div class="items" id="l-certs"></div>
+            <div class="addwrap"><button class="btn" type="button" data-add="certs">＋ <span data-i18n="add">항목 추가</span></button></div>
+          </div></div></div>
+        </div>
+
+        <div class="subtg" id="sec-books">
+          <button class="stg-head" type="button" aria-expanded="false" aria-controls="p-books">
+            <span class="stg-t" data-i18n="books">전자도서</span>
+            <span class="cnt" id="c-books">0</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+          </button>
+          <div class="tg-body" id="p-books"><div class="tg-in"><div class="tg-pad">
+            <div class="items" id="l-books"></div>
+            <div class="addwrap"><button class="btn" type="button" data-add="books">＋ <span data-i18n="add">항목 추가</span></button></div>
+          </div></div></div>
+        </div>
+
+      </div></div></div>
+    </section>
+
+    <section class="card sec tg" data-sec="skills" id="sec-skills">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-skills">
+        <span class="num" aria-hidden="true">05</span>
+        <span class="tg-t"><span data-i18n="s5">핵심 역량 · 도구</span><span class="tg-s" data-i18n="s5s">잘하는 것과 쓰는 도구</span></span>
+        <span class="cnt" id="c-skills">0</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>
+      </button>
+      <div class="tg-body" id="p-skills"><div class="tg-in"><div class="tg-pad">
+        <div class="items" id="l-skills"></div>
+        <div class="addwrap"><button class="btn" type="button" data-add="skills">＋ <span data-i18n="add">항목 추가</span></button></div>
+      </div></div></div>
+    </section>
+
+    <section class="card tools" id="toolsCard">
+      <div class="tools-head">
+        <h2 data-i18n="toolsT">복사 · 백업</h2>
+      </div>
+      <p class="tools-sub" data-i18n="toolsS">노션·카톡에 붙이거나, 파일로 보관하고 되돌립니다.</p>
+      <div class="tg-grid">
+        <button class="tool primary" id="copyBtn" type="button" data-only="int">
+          <span class="tic" aria-hidden="true">📋</span>
+          <span class="ttxt" data-i18n="copyBtn">노션/카톡용 텍스트 복사</span>
+        </button>
+        <button class="tool" id="backupBtn" type="button">
+          <span class="tic" aria-hidden="true">💾</span>
+          <span class="ttxt" data-i18n="backupBtn">JSON 백업 저장</span>
+        </button>
+        <label class="tool" for="fileIn" id="restoreLbl">
+          <span class="tic" aria-hidden="true">📂</span>
+          <span class="ttxt" data-i18n="restoreBtn">JSON 불러오기</span>
+          <input id="fileIn" type="file" accept="application/json,.json" />
+        </label>
+        <button class="tool danger" id="resetBtn" type="button" data-only="int">
+          <span class="tic" aria-hidden="true">↺</span>
+          <span class="ttxt" data-i18n="resetBtn">노션 원본으로 초기화</span>
+        </button>
+        <button class="tool ext" id="extResetBtn" type="button" data-only="ext">
+          <span class="tic" aria-hidden="true">✎</span>
+          <span class="ttxt" data-i18n="extReset">내 정보로 새로 쓰기(초기화)</span>
+        </button>
+      </div>
+      <div id="resetAsk"></div>
+      <div id="extAsk"></div>
+      <p class="tools-note" id="toolsNote" data-i18n="toolsNote">고친 내용은 이 기기의 저장소에만 남고, 복사·백업은 이 화면에서 합니다.</p>
+    </section>
+
+  </main>
+
+  <section class="man" data-man="profile" data-open="0" aria-labelledby="manPanel-profileT">
+    <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel-profile">
+      <span class="man-badge" aria-hidden="true">📖</span>
+      <span class="man-ht">
+        <span class="man-t" id="manPanel-profileT" data-i18n="manTitle">사용 설명서 · Q&amp;A</span>
+        <span class="man-s" data-i18n="manSub">사용법과 자주 묻는 질문</span>
+      </span>
+      <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+    </button>
+    <div class="man-panel" id="manPanel-profile" hidden>
+      <p class="man-h" data-i18n="manStepH">간단 사용법</p>
+      <ol class="man-steps">
+        <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="m1">히어로의 사진을 눌러 내 사진을 올립니다. 언제든 바꾸거나 지울 수 있습니다.</span></li>
+        <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="m2">섹션을 펼치고 [수정]을 눌러 칸을 채웁니다. 생년월일과 경력 기간은 스크롤 박스로 고릅니다.</span></li>
+        <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="m3">칸을 고친 뒤 [저장]을 누르면 그 자리에서 저장됩니다. [＋ 항목 추가]와 [삭제]도 같은 방식입니다.</span></li>
+        <li class="man-step" id="m4step"><span class="man-no" aria-hidden="true">4</span><span class="man-tx" data-i18n="m4">맨 아래 [복사 · 백업]에서 노션·카톡용 텍스트로 복사하거나 JSON 파일로 보관합니다.</span></li>
+      </ol>
+      <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+      <div class="man-qas">
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q1">고친 내용은 어디에 저장되나요?</span></p>
+          <p class="man-a" data-i18n="a1">이 화면의 저장소(이 기기·브라우저)에만 남습니다. 서버로 보내지 않습니다.</p>
+        </div>
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q2">사진을 올리면 아이콘도 바뀌나요?</span></p>
+          <p class="man-a" data-i18n="a2">네. 히어로 사진을 올리면 카드 아이콘이 그 사진으로 바뀌고, 웹으로 배포한 화면에서는 브라우저 탭 아이콘까지 바뀝니다.</p>
+        </div>
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q3">생년월일과 경력 기간은 어떻게 넣나요?</span></p>
+          <p class="man-a" data-i18n="a3">연·월·일 스크롤 박스에서 고르고, 경력은 시작 연도와 끝나는 연도(또는 현재)를 고릅니다. 손으로 타이핑하지 않아도 됩니다.</p>
+        </div>
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q4">MBTI는 영문만 넣어도 되나요?</span></p>
+          <p class="man-a" data-i18n="a4">네. ENTJ, infp, ENTJ-A처럼 영문만 넣으면 16유형 한글 별칭이 자동으로 붙습니다.</p>
+        </div>
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q5">자격증 사진과 전자도서 파일은 어떻게 붙이나요?</span></p>
+          <p class="man-a" data-i18n="a5">[수정]에서 사진이나 파일을 고르면 미리보기와 함께 저장됩니다. 전자도서는 웹 링크(URL)를 넣어 [바로 열기]로 열 수도 있습니다.</p>
+        </div>
+        <div class="man-qa">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q6">기기를 바꾸거나 잘못 지웠을 때는요?</span></p>
+          <p class="man-a" data-i18n="a6">[JSON 백업 저장]으로 파일을 내려받아 두고, 새 기기에서 [JSON 불러오기]로 그 파일을 고르면 됩니다.</p>
+        </div>
+        <div class="man-qa" data-only="int">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q7">복사한 글은 어디에 붙이나요?</span></p>
+          <p class="man-a" data-i18n="a7">노션 페이지에 붙이면 제목·소제목·목록으로 정리되고, 카톡이나 메일에는 이력서 형태의 글로 붙습니다. 복사가 막히면 글 상자가 열리니 길게 눌러 복사합니다.</p>
+        </div>
+        <div class="man-qa" data-only="ext">
+          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q7e">예시 정보를 지우고 내 정보를 쓰려면요?</span></p>
+          <p class="man-a" data-i18n="a7e">맨 아래 [내 정보로 새로 쓰기(초기화)]를 누르면 예시 정보가 지워집니다. 빈 칸에 내 정보를 넣고 [저장]을 누르세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="slogan">Think and imagine.</p>
+    <p class="who" data-i18n="footNote">정진호 · 자기 소개</p>
+    <p class="date" data-i18n="updated">2026. 12. 14. 제작</p>
+  </footer>
+
+</div>
+
+<div class="jump">
+  <button id="topBtn" type="button" aria-label="Top"><b>⌃</b><span>Top</span></button>
+  <button id="botBtn" type="button" aria-label="Bottom"><b>⌄</b><span>Bottom</span></button>
+</div>
+
+<div class="sheet" id="copySheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="copySheetT">
+    <p class="sheet-t" id="copySheetT" data-i18n="copyPanelT">복사할 텍스트</p>
+    <p class="sheet-hint" data-i18n="copyFail">자동 복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.</p>
+    <textarea id="copyArea" readonly></textarea>
+    <div class="sheet-acts">
+      <button class="btn primary" id="copyAgain" type="button" data-i18n="copyBtn2">복사</button>
+      <button class="btn ghost" id="copyClose" type="button" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="viewSheet" hidden>
+  <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="viewT">
+    <p class="sheet-t" id="viewT">사진</p>
+    <div class="viewbox"><img id="viewImg" alt="" /></div>
+    <div class="sheet-acts">
+      <button class="btn ghost" id="viewClose" type="button" data-i18n="closeBtn">닫기</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="photoIn" accept="image/*" />
+<input type="file" id="imgIn" accept="image/*" />
+<input type="file" id="docIn" accept=".pdf,.epub,.txt,.md,.rtf,.doc,.docx,.hwp,.hwpx,application/pdf,text/plain" />
+
+<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+
+<script>
+var EXT=true;
+var I18N={
+"ko":{
+ttl:"대표 프로필 관리자",
+sub:"휴대폰에서 바로 고치고, 필요할 때 복사해 쓰는 나의 프로필",
+expandAll:"모두 펼치기",expandAllOff:"모두 접기",fsLab:"글씨 크기",langLab:"언어",
+s1:"기본 정보",s1s:"이름 · 연락처 · 소속",s2:"한 줄 소개",s2s:"요약 문장",
+s3:"주요 경력",s3s:"회사 · 기간 · 한 일",s4:"자격증 · 전자도서",s4s:"자격과 책",
+s5:"핵심 역량 · 도구",s5s:"잘하는 것과 쓰는 도구",certs:"자격증",books:"전자도서",
+edit:"수정",add:"항목 추가",del:"삭제",save:"저장",cancel:"취소",
+emptySec:"아직 항목이 없습니다.",added:"항목을 추가했습니다.",deleted:"삭제했습니다.",savedMsg:"저장했습니다.",
+delAsk:"이 항목을 삭제할까요? 되돌릴 수 없습니다.",resetAsk:"처음 상태로 되돌릴까요? 고친 내용은 사라집니다.",
+toolsT:"복사 · 백업",toolsS:"노션·카톡에 붙이거나, 파일로 보관하고 되돌립니다.",
+copyBtn:"노션/카톡용 텍스트 복사",backupBtn:"JSON 백업 저장",restoreBtn:"JSON 불러오기",resetBtn:"노션 원본으로 초기화",
+toolsNote:"고친 내용은 이 기기의 저장소에만 남고, 복사·백업은 이 화면에서 합니다. 010 번호는 내부용이니 공개 자료에는 쓰지 않습니다.",
+copied:"복사했습니다. 노션이나 카톡에 붙여 넣으세요.",copyFail:"자동 복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.",
+copyPanelT:"복사할 텍스트",copyBtn2:"다시 복사",closeBtn:"닫기",
+restored:"불러왔습니다.",badFile:"이 파일은 프로필 백업이 아닙니다.",resetDone:"노션 원본으로 되돌렸습니다.",
+fName:"항목 이름",fValue:"내용",fRole:"직함 · 회사",fPeriod:"기간",fDesc:"한 일 · 설명",fTitle:"이름 · 제목",fSum:"한 줄 소개",
+footNote:"정진호 대표 프로필 관리자 · 내부 전용. 고친 내용은 이 기기 저장소에만 남습니다.",
+updated:"2026. 12. 14. 제작",
+b_name:"이름",b_birth:"생년월일",b_email:"이메일",b_phone:"연락처",b_org:"소속 · 직함",b_edu:"학력",b_mbti:"MBTI",
+manTitle:"사용 설명서 · Q&A",manSub:"3단계 사용법과 자주 묻는 질문",manStepH:"3단계 간단 사용법",manQH:"자주 묻는 질문",
+m1:"섹션을 눌러 펼치고, 고칠 항목의 [수정]을 누릅니다.",
+m2:"칸을 고친 뒤 [저장]을 누르면 그 자리에서 저장됩니다. [＋ 항목 추가]와 [삭제]도 같은 방식입니다.",
+m3:"맨 아래 [복사 · 백업]에서 노션·카톡용 텍스트로 복사하거나 JSON 파일로 보관합니다.",
+q1:"고친 내용은 어디에 저장되나요?",
+a1:"이 화면의 저장소(이 기기)에만 남습니다. 서버로 보내지 않으며, 같은 계정으로 이 미니앱을 열면 그 값이 그대로 보입니다.",
+q2:"기기를 바꾸거나 잘못 지웠을 때는요?",
+a2:"[JSON 백업 저장]으로 파일을 내려받아 두고, 새 기기에서 [JSON 불러오기]로 그 파일을 고르면 됩니다. 처음 상태로 돌리려면 [노션 원본으로 초기화]를 누릅니다.",
+q3:"복사한 글은 어디에 붙이나요?",
+a3:"노션 페이지에 붙이면 제목·소제목·목록으로 정리되고, 카톡이나 메일에는 이력서 형태의 글로 붙습니다. 복사가 막히면 글 상자가 열리니 길게 눌러 복사합니다.",
+q4:"순서나 항목 이름도 바꿀 수 있나요?",
+a4:"[수정]에서 이름과 기간·설명을 직접 고칠 수 있습니다. 항목은 추가한 순서대로 보이며, 잘못 넣은 항목은 [삭제]로 지우고 다시 넣으면 됩니다."
+},
+"en":{
+ttl:"Profile Manager",
+sub:"Edit your profile on the phone and copy it whenever you need it",
+expandAll:"Expand all",expandAllOff:"Collapse all",fsLab:"Text size",langLab:"Language",
+s1:"Basic info",s1s:"Name · contact · affiliation",s2:"One-line intro",s2s:"Summary sentence",
+s3:"Career",s3s:"Company · period · what you did",s4:"Certificates · e-books",s4s:"Credentials and books",
+s5:"Skills · tools",s5s:"What you do well and what you use",certs:"Certificates",books:"E-books",
+edit:"Edit",add:"Add item",del:"Delete",save:"Save",cancel:"Cancel",
+emptySec:"No items yet.",added:"Item added.",deleted:"Deleted.",savedMsg:"Saved.",
+delAsk:"Delete this item? This cannot be undone.",resetAsk:"Reset to the original? Your edits will be lost.",
+toolsT:"Copy · Backup",toolsS:"Paste into Notion or KakaoTalk, keep a file, or restore.",
+copyBtn:"Copy text for Notion/KakaoTalk",backupBtn:"Save JSON backup",restoreBtn:"Load JSON",resetBtn:"Reset to Notion original",
+toolsNote:"Edits stay in this device's storage; copying and backup happen on this screen. The 010 number is for internal use only, never for public material.",
+copied:"Copied. Paste it into Notion or KakaoTalk.",copyFail:"Automatic copy was blocked. Press and hold the text to copy it.",
+copyPanelT:"Text to copy",copyBtn2:"Copy again",closeBtn:"Close",
+restored:"Loaded.",badFile:"This file is not a profile backup.",resetDone:"Restored the original.",
+fName:"Item name",fValue:"Content",fRole:"Role · company",fPeriod:"Period",fDesc:"What you did · note",fTitle:"Name · title",fSum:"One-line intro",
+footNote:"Profile Manager for Jinho Jung · internal use. Edits stay in this device's storage.",
+updated:"Made 2026. 12. 14.",
+b_name:"Name",b_birth:"Date of birth",b_email:"Email",b_phone:"Phone",b_org:"Affiliation · title",b_edu:"Education",b_mbti:"MBTI",
+manTitle:"User guide · Q&A",manSub:"Three steps and common questions",manStepH:"Three quick steps",manQH:"Common questions",
+m1:"Tap a section to open it, then tap Edit on the item you want to change.",
+m2:"Change the fields and tap Save; it is stored right away. Add item and Delete work the same way.",
+m3:"At the bottom, Copy · Backup copies text for Notion or KakaoTalk, or keeps a JSON file.",
+q1:"Where are my edits saved?",
+a1:"Only in this screen's storage on this device. Nothing is sent to a server, and the same account opening this mini-app sees the same values.",
+q2:"What if I change phones or delete something by mistake?",
+a2:"Save a JSON backup and pick that file with Load JSON on the new phone. To start over, tap Reset to Notion original.",
+q3:"Where do I paste the copied text?",
+a3:"In Notion it becomes headings and lists; in KakaoTalk or mail it reads as a resume. If copying is blocked, a text box opens: press and hold to copy.",
+q4:"Can I change the order or item names?",
+a4:"Edit lets you change names, periods and notes. Items appear in the order added; delete a wrong one and add it again."
+},
+"ja":{
+ttl:"代表プロフィール管理",
+sub:"スマホですぐ直し、必要なときにコピーして使う自分のプロフィール",
+expandAll:"すべて開く",expandAllOff:"すべて閉じる",fsLab:"文字サイズ",langLab:"言語",
+s1:"基本情報",s1s:"氏名・連絡先・所属",s2:"ひとこと紹介",s2s:"要約文",
+s3:"主な経歴",s3s:"会社・期間・担当",s4:"資格・電子書籍",s4s:"資格と著書",
+s5:"強み・ツール",s5s:"得意なことと使う道具",certs:"資格",books:"電子書籍",
+edit:"編集",add:"項目を追加",del:"削除",save:"保存",cancel:"キャンセル",
+emptySec:"まだ項目がありません。",added:"項目を追加しました。",deleted:"削除しました。",savedMsg:"保存しました。",
+delAsk:"この項目を削除しますか？元に戻せません。",resetAsk:"最初の状態に戻しますか？編集した内容は消えます。",
+toolsT:"コピー・バックアップ",toolsS:"Notion・カカオトークに貼る、ファイルで保管する、元に戻す。",
+copyBtn:"Notion/カカオ用テキストをコピー",backupBtn:"JSONバックアップを保存",restoreBtn:"JSONを読み込む",resetBtn:"Notion原本に戻す",
+toolsNote:"編集内容はこの端末の保存領域にだけ残ります。コピーとバックアップはこの画面で行います。010番号は内部用で、公開資料には使いません。",
+copied:"コピーしました。Notionやカカオトークに貼り付けてください。",copyFail:"自動コピーがブロックされました。文章を長押ししてコピーしてください。",
+copyPanelT:"コピーするテキスト",copyBtn2:"もう一度コピー",closeBtn:"閉じる",
+restored:"読み込みました。",badFile:"このファイルはプロフィールのバックアップではありません。",resetDone:"原本に戻しました。",
+fName:"項目名",fValue:"内容",fRole:"役職・会社",fPeriod:"期間",fDesc:"担当・説明",fTitle:"名称・タイトル",fSum:"ひとこと紹介",
+footNote:"チョン・ジノ代表プロフィール管理 · 内部用。編集内容はこの端末の保存領域にだけ残ります。",
+updated:"2026. 12. 14. 制作",
+b_name:"氏名",b_birth:"生年月日",b_email:"メール",b_phone:"連絡先",b_org:"所属・役職",b_edu:"学歴",b_mbti:"MBTI",
+manTitle:"使用説明書・Q&A",manSub:"3ステップの使い方とよくある質問",manStepH:"3ステップの使い方",manQH:"よくある質問",
+m1:"セクションを押して開き、直したい項目の[編集]を押します。",
+m2:"欄を直して[保存]を押すとその場で保存されます。[＋項目を追加]と[削除]も同じです。",
+m3:"一番下の[コピー・バックアップ]でNotion・カカオ用テキストをコピーするか、JSONファイルで保管します。",
+q1:"編集した内容はどこに保存されますか？",
+a1:"この画面の保存領域（この端末）にだけ残ります。サーバーには送りません。同じアカウントで開けば同じ値が見えます。",
+q2:"機種変更や誤って消したときは？",
+a2:"[JSONバックアップを保存]でファイルを残し、新しい端末で[JSONを読み込む]から選びます。最初に戻すなら[Notion原本に戻す]を押します。",
+q3:"コピーした文章はどこに貼りますか？",
+a3:"Notionに貼ると見出しと箇条書きになり、カカオトークやメールでは履歴書の文章になります。コピーできないときは文章欄が開くので長押しでコピーします。",
+q4:"順番や項目名も変えられますか？",
+a4:"[編集]で名前・期間・説明を直接直せます。項目は追加した順に並び、間違えた項目は[削除]して入れ直します。"
+},
+"zh":{
+ttl:"代表简介管理",
+sub:"在手机上随时修改，需要时一键复制的个人简介",
+expandAll:"全部展开",expandAllOff:"全部收起",fsLab:"字号",langLab:"语言",
+s1:"基本信息",s1s:"姓名·联系方式·所属",s2:"一句话介绍",s2s:"摘要句",
+s3:"主要经历",s3s:"公司·期间·做了什么",s4:"资格证书·电子书",s4s:"资格与著作",
+s5:"核心能力·工具",s5s:"擅长的事和使用的工具",certs:"资格证书",books:"电子书",
+edit:"修改",add:"添加项目",del:"删除",save:"保存",cancel:"取消",
+emptySec:"还没有项目。",added:"已添加项目。",deleted:"已删除。",savedMsg:"已保存。",
+delAsk:"要删除这个项目吗？无法恢复。",resetAsk:"要恢复到最初状态吗？修改的内容会消失。",
+toolsT:"复制·备份",toolsS:"粘贴到 Notion、KakaoTalk，或保存成文件、恢复。",
+copyBtn:"复制 Notion/KakaoTalk 用文本",backupBtn:"保存 JSON 备份",restoreBtn:"导入 JSON",resetBtn:"恢复到 Notion 原文",
+toolsNote:"修改只保存在本机存储中，复制和备份都在此画面完成。010 号码仅供内部使用，不用于公开资料。",
+copied:"已复制，请粘贴到 Notion 或 KakaoTalk。",copyFail:"自动复制被拦截，请长按文本复制。",
+copyPanelT:"要复制的文本",copyBtn2:"再次复制",closeBtn:"关闭",
+restored:"已导入。",badFile:"这不是简介备份文件。",resetDone:"已恢复到原文。",
+fName:"项目名称",fValue:"内容",fRole:"职位·公司",fPeriod:"期间",fDesc:"工作·说明",fTitle:"名称·标题",fSum:"一句话介绍",
+footNote:"郑镇浩代表简介管理 · 内部专用。修改只保存在本机存储中。",
+updated:"2026. 12. 14. 制作",
+b_name:"姓名",b_birth:"出生日期",b_email:"电子邮件",b_phone:"电话",b_org:"所属·职位",b_edu:"学历",b_mbti:"MBTI",
+manTitle:"使用说明·问答",manSub:"三步用法与常见问题",manStepH:"三步简易用法",manQH:"常见问题",
+m1:"点开分区，再点要修改项目的[修改]。",
+m2:"改好内容后点[保存]，就会当场保存。[＋添加项目]和[删除]也一样。",
+m3:"在最下面的[复制·备份]里复制 Notion、KakaoTalk 用文本，或保存成 JSON 文件。",
+q1:"修改的内容保存在哪里？",
+a1:"只保存在本画面的存储（本机）中，不会发送到服务器。用同一账号打开本小程序就能看到相同的值。",
+q2:"换手机或误删了怎么办？",
+a2:"用[保存 JSON 备份]保存文件，在新手机上用[导入 JSON]选择该文件。想回到最初，点[恢复到 Notion 原文]。",
+q3:"复制好的文字粘贴到哪里？",
+a3:"粘贴到 Notion 会成为标题和列表，粘到 KakaoTalk 或邮件就是履历形式的文字。复制被拦截时会打开文本框，长按复制即可。",
+q4:"顺序和项目名称也能改吗？",
+a4:"在[修改]里可以直接改名称、期间和说明。项目按添加顺序显示，填错的项目用[删除]去掉后重新添加即可。"
+},
+"zh-TW":{
+ttl:"代表簡介管理",
+sub:"在手機上隨時修改，需要時一鍵複製的個人簡介",
+expandAll:"全部展開",expandAllOff:"全部收合",fsLab:"字級",langLab:"語言",
+s1:"基本資訊",s1s:"姓名·聯絡方式·所屬",s2:"一句話介紹",s2s:"摘要句",
+s3:"主要經歷",s3s:"公司·期間·做了什麼",s4:"證照·電子書",s4s:"資格與著作",
+s5:"核心能力·工具",s5s:"擅長的事與使用的工具",certs:"證照",books:"電子書",
+edit:"修改",add:"新增項目",del:"刪除",save:"儲存",cancel:"取消",
+emptySec:"還沒有項目。",added:"已新增項目。",deleted:"已刪除。",savedMsg:"已儲存。",
+delAsk:"要刪除這個項目嗎？無法復原。",resetAsk:"要回到最初狀態嗎？修改的內容會消失。",
+toolsT:"複製·備份",toolsS:"貼到 Notion、KakaoTalk，或存成檔案、還原。",
+copyBtn:"複製 Notion/KakaoTalk 用文字",backupBtn:"儲存 JSON 備份",restoreBtn:"匯入 JSON",resetBtn:"還原為 Notion 原文",
+toolsNote:"修改只留在本機儲存空間，複製與備份都在這個畫面完成。010 號碼僅供內部使用，不用於公開資料。",
+copied:"已複製，請貼到 Notion 或 KakaoTalk。",copyFail:"自動複製被封鎖，請長按文字複製。",
+copyPanelT:"要複製的文字",copyBtn2:"再次複製",closeBtn:"關閉",
+restored:"已匯入。",badFile:"這不是簡介備份檔。",resetDone:"已還原為原文。",
+fName:"項目名稱",fValue:"內容",fRole:"職稱·公司",fPeriod:"期間",fDesc:"工作·說明",fTitle:"名稱·標題",fSum:"一句話介紹",
+footNote:"鄭鎮浩代表簡介管理 · 內部專用。修改只留在本機儲存空間。",
+updated:"2026. 12. 14. 製作",
+b_name:"姓名",b_birth:"出生日期",b_email:"電子郵件",b_phone:"電話",b_org:"所屬·職稱",b_edu:"學歷",b_mbti:"MBTI",
+manTitle:"使用說明·問答",manSub:"三步用法與常見問題",manStepH:"三步簡易用法",manQH:"常見問題",
+m1:"點開分區，再點要修改項目的[修改]。",
+m2:"改好內容後點[儲存]，就會當場儲存。[＋新增項目]和[刪除]也一樣。",
+m3:"在最下面的[複製·備份]複製 Notion、KakaoTalk 用文字，或存成 JSON 檔。",
+q1:"修改的內容儲存在哪裡？",
+a1:"只留在本畫面的儲存空間（本機），不會送到伺服器。用同一帳號開啟這個小程式就會看到相同的值。",
+q2:"換手機或誤刪了怎麼辦？",
+a2:"用[儲存 JSON 備份]留下檔案，在新手機用[匯入 JSON]選擇該檔。想回到最初，點[還原為 Notion 原文]。",
+q3:"複製的文字要貼到哪裡？",
+a3:"貼到 Notion 會變成標題與清單，貼到 KakaoTalk 或郵件就是履歷形式的文字。複製被阻擋時會開啟文字框，長按即可複製。",
+q4:"順序和項目名稱也能改嗎？",
+a4:"在[修改]裡可直接改名稱、期間與說明。項目依新增順序顯示，填錯的項目用[刪除]去掉再重新加入即可。"
+},
+
+"es":{
+ttl:"Gestor de perfil",
+sub:"Edita tu perfil en el móvil y cópialo cuando lo necesites",
+expandAll:"Abrir todo",expandAllOff:"Cerrar todo",fsLab:"Tamaño de letra",langLab:"Idioma",
+s1:"Datos básicos",s1s:"Nombre · contacto · afiliación",s2:"Presentación breve",s2s:"Frase resumen",
+s3:"Trayectoria",s3s:"Empresa · periodo · qué hizo",s4:"Títulos · e-books",s4s:"Credenciales y libros",
+s5:"Capacidades · herramientas",s5s:"En qué destaca y qué usa",certs:"Títulos",books:"E-books",
+edit:"Editar",add:"Añadir",del:"Eliminar",save:"Guardar",cancel:"Cancelar",
+emptySec:"Todavía no hay elementos.",added:"Elemento añadido.",deleted:"Eliminado.",savedMsg:"Guardado.",
+delAsk:"¿Eliminar este elemento? No se puede deshacer.",resetAsk:"¿Volver al original? Se perderán tus cambios.",
+toolsT:"Copiar · Copia de seguridad",toolsS:"Pega en Notion o KakaoTalk, guarda un archivo o restaura.",
+copyBtn:"Copiar texto para Notion/KakaoTalk",backupBtn:"Guardar copia JSON",restoreBtn:"Cargar JSON",resetBtn:"Restaurar original de Notion",
+toolsNote:"Los cambios quedan solo en el almacenamiento de este dispositivo; copiar y guardar se hace en esta pantalla. El número 010 es de uso interno, nunca para material público.",
+copied:"Copiado. Pégalo en Notion o KakaoTalk.",copyFail:"La copia automática está bloqueada. Mantén pulsado el texto para copiarlo.",
+copyPanelT:"Texto para copiar",copyBtn2:"Copiar otra vez",closeBtn:"Cerrar",
+restored:"Cargado.",badFile:"Este archivo no es una copia del perfil.",resetDone:"Original restaurado.",
+fName:"Nombre del elemento",fValue:"Contenido",fRole:"Cargo · empresa",fPeriod:"Periodo",fDesc:"Qué hizo · nota",fTitle:"Nombre · título",fSum:"Presentación breve",
+footNote:"Gestor de perfil de Jinho Jung · uso interno. Los cambios quedan solo en este dispositivo.",
+updated:"Creado el 2026. 12. 14.",
+b_name:"Nombre",b_birth:"Fecha de nacimiento",b_email:"Correo",b_phone:"Teléfono",b_org:"Afiliación · cargo",b_edu:"Formación",b_mbti:"MBTI",
+manTitle:"Guía de uso · Preguntas",manSub:"Tres pasos y preguntas frecuentes",manStepH:"Tres pasos",manQH:"Preguntas frecuentes",
+m1:"Abre una sección y pulsa Editar en el elemento que quieras cambiar.",
+m2:"Cambia los campos y pulsa Guardar: se guarda al instante. Añadir y Eliminar funcionan igual.",
+m3:"Abajo, Copiar · Copia de seguridad copia el texto para Notion o KakaoTalk o guarda un archivo JSON.",
+q1:"¿Dónde se guardan mis cambios?",
+a1:"Solo en el almacenamiento de esta pantalla, en este dispositivo. No se envía nada a un servidor y la misma cuenta ve los mismos valores.",
+q2:"¿Y si cambio de móvil o borro algo sin querer?",
+a2:"Guarda una copia JSON y elige ese archivo con Cargar JSON en el móvil nuevo. Para empezar de cero, pulsa Restaurar original de Notion.",
+q3:"¿Dónde pego el texto copiado?",
+a3:"En Notion se convierte en títulos y listas; en KakaoTalk o correo se lee como un currículum. Si la copia se bloquea, se abre un cuadro de texto: mantén pulsado para copiar.",
+q4:"¿Puedo cambiar el orden o los nombres?",
+a4:"Editar permite cambiar nombres, periodos y notas. Los elementos aparecen en el orden en que se añaden; borra el equivocado y añádelo de nuevo."
+},
+"fr":{
+ttl:"Gestion du profil",
+sub:"Modifiez votre profil sur le téléphone et copiez-le quand vous en avez besoin",
+expandAll:"Tout ouvrir",expandAllOff:"Tout fermer",fsLab:"Taille du texte",langLab:"Langue",
+s1:"Informations de base",s1s:"Nom · contact · affiliation",s2:"Présentation en une ligne",s2s:"Phrase de résumé",
+s3:"Parcours",s3s:"Entreprise · période · missions",s4:"Certifications · e-books",s4s:"Titres et livres",
+s5:"Compétences · outils",s5s:"Points forts et outils",certs:"Certifications",books:"E-books",
+edit:"Modifier",add:"Ajouter",del:"Supprimer",save:"Enregistrer",cancel:"Annuler",
+emptySec:"Aucun élément pour l'instant.",added:"Élément ajouté.",deleted:"Supprimé.",savedMsg:"Enregistré.",
+delAsk:"Supprimer cet élément ? Action irréversible.",resetAsk:"Revenir à l'original ? Vos modifications seront perdues.",
+toolsT:"Copier · Sauvegarde",toolsS:"Collez dans Notion ou KakaoTalk, gardez un fichier ou restaurez.",
+copyBtn:"Copier le texte pour Notion/KakaoTalk",backupBtn:"Enregistrer une sauvegarde JSON",restoreBtn:"Charger un JSON",resetBtn:"Revenir à l'original Notion",
+toolsNote:"Les modifications restent dans le stockage de cet appareil ; la copie et la sauvegarde se font sur cet écran. Le numéro 010 est réservé à l'usage interne, jamais aux documents publics.",
+copied:"Copié. Collez-le dans Notion ou KakaoTalk.",copyFail:"La copie automatique est bloquée. Appuyez longuement sur le texte pour le copier.",
+copyPanelT:"Texte à copier",copyBtn2:"Copier à nouveau",closeBtn:"Fermer",
+restored:"Chargé.",badFile:"Ce fichier n'est pas une sauvegarde de profil.",resetDone:"Original restauré.",
+fName:"Nom de l'élément",fValue:"Contenu",fRole:"Poste · entreprise",fPeriod:"Période",fDesc:"Missions · note",fTitle:"Nom · titre",fSum:"Présentation en une ligne",
+footNote:"Gestion du profil de Jinho Jung · usage interne. Les modifications restent sur cet appareil.",
+updated:"Créé le 2026. 12. 14.",
+b_name:"Nom",b_birth:"Date de naissance",b_email:"E-mail",b_phone:"Téléphone",b_org:"Affiliation · poste",b_edu:"Formation",b_mbti:"MBTI",
+manTitle:"Guide d'utilisation · FAQ",manSub:"Trois étapes et questions fréquentes",manStepH:"Trois étapes",manQH:"Questions fréquentes",
+m1:"Ouvrez une section puis appuyez sur Modifier pour l'élément à changer.",
+m2:"Modifiez les champs puis Enregistrer : c'est enregistré aussitôt. Ajouter et Supprimer fonctionnent pareil.",
+m3:"En bas, Copier · Sauvegarde copie le texte pour Notion ou KakaoTalk, ou conserve un fichier JSON.",
+q1:"Où sont enregistrées mes modifications ?",
+a1:"Uniquement dans le stockage de cet écran, sur cet appareil. Rien n'est envoyé à un serveur, et le même compte voit les mêmes valeurs.",
+q2:"Et si je change de téléphone ou supprime par erreur ?",
+a2:"Gardez une sauvegarde JSON puis choisissez ce fichier avec Charger un JSON. Pour repartir de zéro, appuyez sur Revenir à l'original Notion.",
+q3:"Où coller le texte copié ?",
+a3:"Dans Notion, il devient titres et listes ; dans KakaoTalk ou un e-mail, il se lit comme un CV. Si la copie est bloquée, une zone de texte s'ouvre : appuyez longuement pour copier.",
+q4:"Puis-je changer l'ordre ou les noms ?",
+a4:"Modifier permet de changer noms, périodes et notes. Les éléments s'affichent dans l'ordre d'ajout ; supprimez celui qui est faux et ajoutez-le à nouveau."
+},
+"de":{
+ttl:"Profilverwaltung",
+sub:"Profil am Handy bearbeiten und bei Bedarf kopieren",
+expandAll:"Alle öffnen",expandAllOff:"Alle schließen",fsLab:"Schriftgröße",langLab:"Sprache",
+s1:"Basisdaten",s1s:"Name · Kontakt · Zugehörigkeit",s2:"Kurzvorstellung",s2s:"Zusammenfassung",
+s3:"Werdegang",s3s:"Firma · Zeitraum · Aufgaben",s4:"Zertifikate · E-Books",s4s:"Qualifikationen und Bücher",
+s5:"Kompetenzen · Werkzeuge",s5s:"Stärken und eingesetzte Werkzeuge",certs:"Zertifikate",books:"E-Books",
+edit:"Bearbeiten",add:"Eintrag hinzufügen",del:"Löschen",save:"Speichern",cancel:"Abbrechen",
+emptySec:"Noch keine Einträge.",added:"Eintrag hinzugefügt.",deleted:"Gelöscht.",savedMsg:"Gespeichert.",
+delAsk:"Diesen Eintrag löschen? Das lässt sich nicht rückgängig machen.",resetAsk:"Auf den Originalstand zurücksetzen? Änderungen gehen verloren.",
+toolsT:"Kopieren · Sicherung",toolsS:"In Notion oder KakaoTalk einfügen, als Datei sichern oder wiederherstellen.",
+copyBtn:"Text für Notion/KakaoTalk kopieren",backupBtn:"JSON-Sicherung speichern",restoreBtn:"JSON laden",resetBtn:"Notion-Original wiederherstellen",
+toolsNote:"Änderungen bleiben nur im Speicher dieses Geräts; Kopieren und Sichern erfolgen auf diesem Bildschirm. Die 010-Nummer ist nur intern, nie für öffentliche Unterlagen.",
+copied:"Kopiert. In Notion oder KakaoTalk einfügen.",copyFail:"Automatisches Kopieren wurde blockiert. Text lange drücken zum Kopieren.",
+copyPanelT:"Zu kopierender Text",copyBtn2:"Erneut kopieren",closeBtn:"Schließen",
+restored:"Geladen.",badFile:"Diese Datei ist keine Profilsicherung.",resetDone:"Original wiederhergestellt.",
+fName:"Bezeichnung",fValue:"Inhalt",fRole:"Position · Firma",fPeriod:"Zeitraum",fDesc:"Aufgaben · Hinweis",fTitle:"Name · Titel",fSum:"Kurzvorstellung",
+footNote:"Profilverwaltung von Jinho Jung · nur intern. Änderungen bleiben im Speicher dieses Geräts.",
+updated:"Erstellt am 2026. 12. 14.",
+b_name:"Name",b_birth:"Geburtsdatum",b_email:"E-Mail",b_phone:"Telefon",b_org:"Zugehörigkeit · Position",b_edu:"Ausbildung",b_mbti:"MBTI",
+manTitle:"Anleitung · Fragen",manSub:"Drei Schritte und häufige Fragen",manStepH:"Drei Schritte",manQH:"Häufige Fragen",
+m1:"Abschnitt antippen, dann Bearbeiten beim gewünschten Eintrag wählen.",
+m2:"Felder ändern und Speichern antippen, sofort gespeichert. Hinzufügen und Löschen funktionieren genauso.",
+m3:"Unten kopiert Kopieren · Sicherung den Text für Notion oder KakaoTalk oder legt eine JSON-Datei ab.",
+q1:"Wo werden meine Änderungen gespeichert?",
+a1:"Nur im Speicher dieses Bildschirms auf diesem Gerät. Nichts geht an einen Server, und dasselbe Konto sieht dieselben Werte.",
+q2:"Was bei Gerätewechsel oder versehentlichem Löschen?",
+a2:"Eine JSON-Sicherung speichern und auf dem neuen Gerät mit JSON laden auswählen. Für einen Neustart Notion-Original wiederherstellen antippen.",
+q3:"Wohin kopiere ich den Text?",
+a3:"In Notion wird er zu Überschriften und Listen, in KakaoTalk oder Mail liest er sich wie ein Lebenslauf. Ist Kopieren blockiert, öffnet sich ein Textfeld, lange drücken zum Kopieren.",
+q4:"Kann ich Reihenfolge oder Namen ändern?",
+a4:"Unter Bearbeiten lassen sich Namen, Zeiträume und Hinweise ändern. Einträge erscheinen in der Reihenfolge des Hinzufügens; falsche löschen und neu hinzufügen."
+},
+"vi":{
+ttl:"Quản lý hồ sơ",
+sub:"Sửa hồ sơ ngay trên điện thoại và sao chép khi cần",
+expandAll:"Mở tất cả",expandAllOff:"Thu gọn tất cả",fsLab:"Cỡ chữ",langLab:"Ngôn ngữ",
+s1:"Thông tin cơ bản",s1s:"Tên · liên hệ · đơn vị",s2:"Giới thiệu một dòng",s2s:"Câu tóm tắt",
+s3:"Kinh nghiệm chính",s3s:"Công ty · thời gian · công việc",s4:"Chứng chỉ · sách điện tử",s4s:"Bằng cấp và sách",
+s5:"Năng lực · công cụ",s5s:"Điểm mạnh và công cụ dùng",certs:"Chứng chỉ",books:"Sách điện tử",
+edit:"Sửa",add:"Thêm mục",del:"Xóa",save:"Lưu",cancel:"Hủy",
+emptySec:"Chưa có mục nào.",added:"Đã thêm mục.",deleted:"Đã xóa.",savedMsg:"Đã lưu.",
+delAsk:"Xóa mục này? Không thể hoàn tác.",resetAsk:"Trở về bản gốc? Các thay đổi sẽ mất.",
+toolsT:"Sao chép · Sao lưu",toolsS:"Dán vào Notion hoặc KakaoTalk, lưu thành tệp hay khôi phục.",
+copyBtn:"Sao chép văn bản cho Notion/KakaoTalk",backupBtn:"Lưu bản sao JSON",restoreBtn:"Nạp JSON",resetBtn:"Khôi phục bản gốc Notion",
+toolsNote:"Thay đổi chỉ nằm trong bộ nhớ của máy này; sao chép và sao lưu làm trên màn hình này. Số 010 chỉ dùng nội bộ, không dùng cho tài liệu công khai.",
+copied:"Đã sao chép. Hãy dán vào Notion hoặc KakaoTalk.",copyFail:"Sao chép tự động bị chặn. Nhấn giữ văn bản để sao chép.",
+copyPanelT:"Văn bản để sao chép",copyBtn2:"Sao chép lại",closeBtn:"Đóng",
+restored:"Đã nạp.",badFile:"Tệp này không phải bản sao hồ sơ.",resetDone:"Đã khôi phục bản gốc.",
+fName:"Tên mục",fValue:"Nội dung",fRole:"Chức vụ · công ty",fPeriod:"Thời gian",fDesc:"Công việc · ghi chú",fTitle:"Tên · tiêu đề",fSum:"Giới thiệu một dòng",
+footNote:"Quản lý hồ sơ của Jinho Jung · dùng nội bộ. Thay đổi chỉ nằm trong bộ nhớ máy này.",
+updated:"Tạo ngày 2026. 12. 14.",
+b_name:"Họ tên",b_birth:"Ngày sinh",b_email:"Email",b_phone:"Điện thoại",b_org:"Đơn vị · chức vụ",b_edu:"Học vấn",b_mbti:"MBTI",
+manTitle:"Hướng dẫn · Hỏi đáp",manSub:"Ba bước và câu hỏi thường gặp",manStepH:"Ba bước nhanh",manQH:"Câu hỏi thường gặp",
+m1:"Nhấn vào một mục để mở, rồi nhấn Sửa ở dòng cần đổi.",
+m2:"Sửa các ô rồi nhấn Lưu là lưu ngay. Thêm mục và Xóa cũng như vậy.",
+m3:"Ở cuối trang, Sao chép · Sao lưu giúp sao chép văn bản cho Notion hoặc KakaoTalk hay giữ tệp JSON.",
+q1:"Thay đổi được lưu ở đâu?",
+a1:"Chỉ trong bộ nhớ của màn hình này trên máy này. Không gửi lên máy chủ, và cùng tài khoản sẽ thấy cùng giá trị.",
+q2:"Nếu đổi máy hoặc lỡ xóa thì sao?",
+a2:"Hãy lưu bản sao JSON rồi chọn tệp đó bằng Nạp JSON trên máy mới. Muốn làm lại từ đầu, nhấn Khôi phục bản gốc Notion.",
+q3:"Dán văn bản đã sao chép vào đâu?",
+a3:"Dán vào Notion thành tiêu đề và danh sách; vào KakaoTalk hay email thì đọc như lý lịch. Nếu bị chặn, ô văn bản mở ra, nhấn giữ để sao chép.",
+q4:"Có đổi được thứ tự hay tên mục không?",
+a4:"Sửa cho phép đổi tên, thời gian và ghi chú. Các mục hiện theo thứ tự thêm; xóa mục sai rồi thêm lại."
+},
+"th":{
+ttl:"จัดการโปรไฟล์",
+sub:"แก้โปรไฟล์บนมือถือได้ทันที และคัดลอกไปใช้เมื่อต้องการ",
+expandAll:"เปิดทั้งหมด",expandAllOff:"ปิดทั้งหมด",fsLab:"ขนาดตัวอักษร",langLab:"ภาษา",
+s1:"ข้อมูลพื้นฐาน",s1s:"ชื่อ · ช่องทางติดต่อ · สังกัด",s2:"แนะนำตัวหนึ่งบรรทัด",s2s:"ประโยคสรุป",
+s3:"ประสบการณ์หลัก",s3s:"บริษัท · ช่วงเวลา · งานที่ทำ",s4:"ใบรับรอง · อีบุ๊ก",s4s:"คุณวุฒิและหนังสือ",
+s5:"ความสามารถ · เครื่องมือ",s5s:"สิ่งที่ถนัดและเครื่องมือที่ใช้",certs:"ใบรับรอง",books:"อีบุ๊ก",
+edit:"แก้ไข",add:"เพิ่มรายการ",del:"ลบ",save:"บันทึก",cancel:"ยกเลิก",
+emptySec:"ยังไม่มีรายการ",added:"เพิ่มรายการแล้ว",deleted:"ลบแล้ว",savedMsg:"บันทึกแล้ว",
+delAsk:"ลบรายการนี้หรือไม่? กู้คืนไม่ได้",resetAsk:"กลับไปค่าเริ่มต้นหรือไม่? สิ่งที่แก้จะหายไป",
+toolsT:"คัดลอก · สำรอง",toolsS:"วางใน Notion หรือ KakaoTalk เก็บเป็นไฟล์ หรือกู้คืน",
+copyBtn:"คัดลอกข้อความสำหรับ Notion/KakaoTalk",backupBtn:"บันทึกไฟล์สำรอง JSON",restoreBtn:"โหลด JSON",resetBtn:"คืนค่า Notion ต้นฉบับ",
+toolsNote:"สิ่งที่แก้จะอยู่ในที่เก็บของเครื่องนี้เท่านั้น การคัดลอกและสำรองทำในหน้านี้ เบอร์ 010 ใช้ภายในเท่านั้น ไม่ใช้ในเอกสารสาธารณะ",
+copied:"คัดลอกแล้ว วางใน Notion หรือ KakaoTalk ได้เลย",copyFail:"การคัดลอกอัตโนมัติถูกบล็อก กดค้างที่ข้อความเพื่อคัดลอก",
+copyPanelT:"ข้อความที่จะคัดลอก",copyBtn2:"คัดลอกอีกครั้ง",closeBtn:"ปิด",
+restored:"โหลดแล้ว",badFile:"ไฟล์นี้ไม่ใช่ไฟล์สำรองโปรไฟล์",resetDone:"คืนค่าต้นฉบับแล้ว",
+fName:"ชื่อรายการ",fValue:"เนื้อหา",fRole:"ตำแหน่ง · บริษัท",fPeriod:"ช่วงเวลา",fDesc:"งานที่ทำ · หมายเหตุ",fTitle:"ชื่อ · หัวข้อ",fSum:"แนะนำตัวหนึ่งบรรทัด",
+footNote:"ตัวจัดการโปรไฟล์ของคุณจินโฮ · ใช้ภายในเท่านั้น สิ่งที่แก้อยู่ในที่เก็บของเครื่องนี้",
+updated:"สร้างเมื่อ 2026. 12. 14.",
+b_name:"ชื่อ",b_birth:"วันเกิด",b_email:"อีเมล",b_phone:"โทรศัพท์",b_org:"สังกัด · ตำแหน่ง",b_edu:"การศึกษา",b_mbti:"MBTI",
+manTitle:"คู่มือการใช้งาน · ถามตอบ",manSub:"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย",manStepH:"วิธีใช้ 3 ขั้น",manQH:"คำถามที่พบบ่อย",
+m1:"แตะที่หัวข้อเพื่อเปิด แล้วแตะ [แก้ไข] ที่รายการที่ต้องการเปลี่ยน",
+m2:"แก้ช่องต่าง ๆ แล้วแตะ [บันทึก] จะบันทึกทันที [＋ เพิ่มรายการ] และ [ลบ] ก็ทำแบบเดียวกัน",
+m3:"ด้านล่างสุด [คัดลอก · สำรอง] ใช้คัดลอกข้อความสำหรับ Notion หรือ KakaoTalk หรือเก็บเป็นไฟล์ JSON",
+q1:"สิ่งที่แก้ถูกเก็บไว้ที่ไหน?",
+a1:"อยู่ในที่เก็บของหน้านี้บนเครื่องนี้เท่านั้น ไม่ส่งไปเซิร์ฟเวอร์ และบัญชีเดียวกันจะเห็นค่าเดียวกัน",
+q2:"ถ้าเปลี่ยนเครื่องหรือเผลอลบต้องทำอย่างไร?",
+a2:"บันทึกไฟล์สำรอง JSON ไว้ แล้วเลือกไฟล์นั้นด้วย [โหลด JSON] บนเครื่องใหม่ ถ้าต้องการเริ่มใหม่ให้แตะ [คืนค่า Notion ต้นฉบับ]",
+q3:"ข้อความที่คัดลอกไปวางที่ไหน?",
+a3:"วางใน Notion จะกลายเป็นหัวข้อและรายการ ใน KakaoTalk หรืออีเมลจะอ่านเป็นรูปแบบประวัติย่อ ถ้าคัดลอกไม่ได้จะมีกล่องข้อความขึ้น กดค้างเพื่อคัดลอก",
+q4:"เปลี่ยนลำดับหรือชื่อรายการได้ไหม?",
+a4:"[แก้ไข] เปลี่ยนชื่อ ช่วงเวลา และคำอธิบายได้ รายการแสดงตามลำดับที่เพิ่ม ถ้าใส่ผิดให้ลบแล้วเพิ่มใหม่"
+},
+"id":{
+ttl:"Pengelola profil",
+sub:"Ubah profil langsung dari ponsel dan salin saat dibutuhkan",
+expandAll:"Buka semua",expandAllOff:"Tutup semua",fsLab:"Ukuran huruf",langLab:"Bahasa",
+s1:"Informasi dasar",s1s:"Nama · kontak · afiliasi",s2:"Perkenalan satu baris",s2s:"Kalimat ringkas",
+s3:"Pengalaman utama",s3s:"Perusahaan · periode · pekerjaan",s4:"Sertifikat · e-book",s4s:"Kualifikasi dan buku",
+s5:"Kompetensi · alat",s5s:"Keahlian dan alat yang dipakai",certs:"Sertifikat",books:"E-book",
+edit:"Ubah",add:"Tambah item",del:"Hapus",save:"Simpan",cancel:"Batal",
+emptySec:"Belum ada item.",added:"Item ditambahkan.",deleted:"Dihapus.",savedMsg:"Tersimpan.",
+delAsk:"Hapus item ini? Tidak bisa dibatalkan.",resetAsk:"Kembali ke aslinya? Perubahan akan hilang.",
+toolsT:"Salin · Cadangan",toolsS:"Tempel ke Notion atau KakaoTalk, simpan berkas, atau pulihkan.",
+copyBtn:"Salin teks untuk Notion/KakaoTalk",backupBtn:"Simpan cadangan JSON",restoreBtn:"Muat JSON",resetBtn:"Pulihkan asli Notion",
+toolsNote:"Perubahan hanya tersimpan di perangkat ini; salin dan cadangkan di layar ini. Nomor 010 hanya untuk internal, tidak untuk materi publik.",
+copied:"Tersalin. Tempel ke Notion atau KakaoTalk.",copyFail:"Salin otomatis diblokir. Tekan dan tahan teks untuk menyalin.",
+copyPanelT:"Teks untuk disalin",copyBtn2:"Salin lagi",closeBtn:"Tutup",
+restored:"Dimuat.",badFile:"Berkas ini bukan cadangan profil.",resetDone:"Asli dipulihkan.",
+fName:"Nama item",fValue:"Isi",fRole:"Jabatan · perusahaan",fPeriod:"Periode",fDesc:"Pekerjaan · catatan",fTitle:"Nama · judul",fSum:"Perkenalan satu baris",
+footNote:"Pengelola profil Jinho Jung · khusus internal. Perubahan hanya tersimpan di perangkat ini.",
+updated:"Dibuat 2026. 12. 14.",
+b_name:"Nama",b_birth:"Tanggal lahir",b_email:"Email",b_phone:"Telepon",b_org:"Afiliasi · jabatan",b_edu:"Pendidikan",b_mbti:"MBTI",
+manTitle:"Panduan · Tanya jawab",manSub:"Tiga langkah dan pertanyaan umum",manStepH:"Tiga langkah",manQH:"Pertanyaan umum",
+m1:"Ketuk bagian untuk membukanya, lalu ketuk Ubah pada item yang ingin diubah.",
+m2:"Ubah kolom lalu ketuk Simpan; langsung tersimpan. Tambah item dan Hapus juga sama.",
+m3:"Di paling bawah, Salin · Cadangan menyalin teks untuk Notion atau KakaoTalk atau menyimpan berkas JSON.",
+q1:"Di mana perubahan saya disimpan?",
+a1:"Hanya di penyimpanan layar ini pada perangkat ini. Tidak dikirim ke server, dan akun yang sama melihat nilai yang sama.",
+q2:"Bagaimana jika ganti ponsel atau salah hapus?",
+a2:"Simpan cadangan JSON lalu pilih berkas itu dengan Muat JSON di ponsel baru. Untuk mulai ulang, ketuk Pulihkan asli Notion.",
+q3:"Ke mana teks hasil salin ditempel?",
+a3:"Di Notion menjadi judul dan daftar; di KakaoTalk atau email terbaca seperti riwayat hidup. Jika salin diblokir, kotak teks terbuka: tekan dan tahan untuk menyalin.",
+q4:"Bisakah urutan atau nama item diubah?",
+a4:"Ubah memungkinkan mengganti nama, periode, dan catatan. Item tampil sesuai urutan ditambahkan; hapus yang salah lalu tambahkan lagi."
+},
+
+"pt":{
+ttl:"Gerenciador de perfil",
+sub:"Edite seu perfil no celular e copie quando precisar",
+expandAll:"Abrir tudo",expandAllOff:"Fechar tudo",fsLab:"Tamanho do texto",langLab:"Idioma",
+s1:"Informações básicas",s1s:"Nome · contato · vínculo",s2:"Apresentação em uma linha",s2s:"Frase resumo",
+s3:"Trajetória",s3s:"Empresa · período · o que fez",s4:"Certificados · e-books",s4s:"Qualificações e livros",
+s5:"Competências · ferramentas",s5s:"O que faz bem e o que usa",certs:"Certificados",books:"E-books",
+edit:"Editar",add:"Adicionar item",del:"Excluir",save:"Salvar",cancel:"Cancelar",
+emptySec:"Ainda não há itens.",added:"Item adicionado.",deleted:"Excluído.",savedMsg:"Salvo.",
+delAsk:"Excluir este item? Não é possível desfazer.",resetAsk:"Voltar ao original? Suas edições serão perdidas.",
+toolsT:"Copiar · Backup",toolsS:"Cole no Notion ou KakaoTalk, guarde um arquivo ou restaure.",
+copyBtn:"Copiar texto para Notion/KakaoTalk",backupBtn:"Salvar backup JSON",restoreBtn:"Carregar JSON",resetBtn:"Restaurar original do Notion",
+toolsNote:"As edições ficam apenas no armazenamento deste aparelho; copiar e fazer backup acontecem nesta tela. O número 010 é de uso interno, nunca para material público.",
+copied:"Copiado. Cole no Notion ou KakaoTalk.",copyFail:"A cópia automática foi bloqueada. Toque e segure o texto para copiar.",
+copyPanelT:"Texto para copiar",copyBtn2:"Copiar de novo",closeBtn:"Fechar",
+restored:"Carregado.",badFile:"Este arquivo não é um backup de perfil.",resetDone:"Original restaurado.",
+fName:"Nome do item",fValue:"Conteúdo",fRole:"Cargo · empresa",fPeriod:"Período",fDesc:"O que fez · nota",fTitle:"Nome · título",fSum:"Apresentação em uma linha",
+footNote:"Gerenciador de perfil de Jinho Jung · uso interno. As edições ficam neste aparelho.",
+updated:"Criado em 2026. 12. 14.",
+b_name:"Nome",b_birth:"Data de nascimento",b_email:"E-mail",b_phone:"Telefone",b_org:"Vínculo · cargo",b_edu:"Formação",b_mbti:"MBTI",
+manTitle:"Guia de uso · Perguntas",manSub:"Três passos e perguntas frequentes",manStepH:"Três passos",manQH:"Perguntas frequentes",
+m1:"Abra uma seção e toque em Editar no item que quer mudar.",
+m2:"Altere os campos e toque em Salvar: fica salvo na hora. Adicionar item e Excluir funcionam igual.",
+m3:"No fim da tela, Copiar · Backup copia o texto para Notion ou KakaoTalk ou guarda um arquivo JSON.",
+q1:"Onde minhas edições são salvas?",
+a1:"Somente no armazenamento desta tela neste aparelho. Nada é enviado a um servidor, e a mesma conta vê os mesmos valores.",
+q2:"E se eu trocar de celular ou apagar sem querer?",
+a2:"Salve um backup JSON e escolha esse arquivo com Carregar JSON no novo celular. Para recomeçar, toque em Restaurar original do Notion.",
+q3:"Onde colo o texto copiado?",
+a3:"No Notion vira títulos e listas; no KakaoTalk ou e-mail lê-se como um currículo. Se a cópia for bloqueada, abre uma caixa de texto: toque e segure para copiar.",
+q4:"Posso mudar a ordem ou os nomes?",
+a4:"Editar permite mudar nomes, períodos e notas. Os itens aparecem na ordem em que foram adicionados; exclua o errado e adicione de novo."
+},
+"it":{
+ttl:"Gestione profilo",
+sub:"Modifica il profilo dal telefono e copialo quando serve",
+expandAll:"Apri tutto",expandAllOff:"Chiudi tutto",fsLab:"Dimensione testo",langLab:"Lingua",
+s1:"Informazioni di base",s1s:"Nome · contatti · affiliazione",s2:"Presentazione in una riga",s2s:"Frase riassuntiva",
+s3:"Percorso",s3s:"Azienda · periodo · attività",s4:"Certificazioni · e-book",s4s:"Titoli e libri",
+s5:"Competenze · strumenti",s5s:"Punti di forza e strumenti",certs:"Certificazioni",books:"E-book",
+edit:"Modifica",add:"Aggiungi voce",del:"Elimina",save:"Salva",cancel:"Annulla",
+emptySec:"Nessuna voce per ora.",added:"Voce aggiunta.",deleted:"Eliminata.",savedMsg:"Salvato.",
+delAsk:"Eliminare questa voce? Non si può annullare.",resetAsk:"Tornare all'originale? Le modifiche andranno perse.",
+toolsT:"Copia · Backup",toolsS:"Incolla in Notion o KakaoTalk, conserva un file o ripristina.",
+copyBtn:"Copia testo per Notion/KakaoTalk",backupBtn:"Salva backup JSON",restoreBtn:"Carica JSON",resetBtn:"Ripristina originale Notion",
+toolsNote:"Le modifiche restano solo nella memoria di questo dispositivo; copia e backup avvengono in questa schermata. Il numero 010 è solo per uso interno, mai per materiali pubblici.",
+copied:"Copiato. Incollalo in Notion o KakaoTalk.",copyFail:"Copia automatica bloccata. Tieni premuto il testo per copiarlo.",
+copyPanelT:"Testo da copiare",copyBtn2:"Copia di nuovo",closeBtn:"Chiudi",
+restored:"Caricato.",badFile:"Questo file non è un backup del profilo.",resetDone:"Originale ripristinato.",
+fName:"Nome voce",fValue:"Contenuto",fRole:"Ruolo · azienda",fPeriod:"Periodo",fDesc:"Attività · nota",fTitle:"Nome · titolo",fSum:"Presentazione in una riga",
+footNote:"Gestione profilo di Jinho Jung · uso interno. Le modifiche restano su questo dispositivo.",
+updated:"Creato il 2026. 12. 14.",
+b_name:"Nome",b_birth:"Data di nascita",b_email:"Email",b_phone:"Telefono",b_org:"Affiliazione · ruolo",b_edu:"Formazione",b_mbti:"MBTI",
+manTitle:"Guida · Domande",manSub:"Tre passi e domande frequenti",manStepH:"Tre passi",manQH:"Domande frequenti",
+m1:"Apri una sezione e tocca Modifica sulla voce da cambiare.",
+m2:"Cambia i campi e tocca Salva: viene salvato subito. Aggiungi voce ed Elimina funzionano allo stesso modo.",
+m3:"In fondo, Copia · Backup copia il testo per Notion o KakaoTalk oppure conserva un file JSON.",
+q1:"Dove vengono salvate le modifiche?",
+a1:"Solo nella memoria di questa schermata su questo dispositivo. Nulla va a un server e lo stesso account vede gli stessi valori.",
+q2:"Se cambio telefono o cancello per errore?",
+a2:"Salva un backup JSON e scegli quel file con Carica JSON sul nuovo telefono. Per ricominciare, tocca Ripristina originale Notion.",
+q3:"Dove incollo il testo copiato?",
+a3:"In Notion diventa titoli ed elenchi; in KakaoTalk o email si legge come un curriculum. Se la copia è bloccata si apre un riquadro: tieni premuto per copiare.",
+q4:"Posso cambiare ordine o nomi?",
+a4:"Modifica permette di cambiare nomi, periodi e note. Le voci compaiono nell'ordine di inserimento; elimina quella sbagliata e reinseriscila."
+},
+"ru":{
+ttl:"Управление профилем",
+sub:"Правьте профиль с телефона и копируйте, когда нужно",
+expandAll:"Раскрыть всё",expandAllOff:"Свернуть всё",fsLab:"Размер текста",langLab:"Язык",
+s1:"Основные данные",s1s:"Имя · контакты · организация",s2:"Краткое представление",s2s:"Резюме одной фразой",
+s3:"Опыт работы",s3s:"Компания · период · задачи",s4:"Сертификаты · электронные книги",s4s:"Квалификация и книги",
+s5:"Компетенции · инструменты",s5s:"Сильные стороны и инструменты",certs:"Сертификаты",books:"Электронные книги",
+edit:"Изменить",add:"Добавить",del:"Удалить",save:"Сохранить",cancel:"Отмена",
+emptySec:"Пока нет записей.",added:"Запись добавлена.",deleted:"Удалено.",savedMsg:"Сохранено.",
+delAsk:"Удалить эту запись? Отменить будет нельзя.",resetAsk:"Вернуть исходное? Ваши правки исчезнут.",
+toolsT:"Копирование · Резервная копия",toolsS:"Вставьте в Notion или KakaoTalk, сохраните файл или восстановите.",
+copyBtn:"Копировать текст для Notion/KakaoTalk",backupBtn:"Сохранить копию JSON",restoreBtn:"Загрузить JSON",resetBtn:"Вернуть оригинал Notion",
+toolsNote:"Правки остаются только в памяти этого устройства; копирование и копия делаются на этом экране. Номер 010 только для внутреннего использования, не для публичных материалов.",
+copied:"Скопировано. Вставьте в Notion или KakaoTalk.",copyFail:"Автокопирование заблокировано. Нажмите и удерживайте текст, чтобы скопировать.",
+copyPanelT:"Текст для копирования",copyBtn2:"Копировать снова",closeBtn:"Закрыть",
+restored:"Загружено.",badFile:"Этот файл не является копией профиля.",resetDone:"Оригинал восстановлен.",
+fName:"Название",fValue:"Содержание",fRole:"Должность · компания",fPeriod:"Период",fDesc:"Задачи · примечание",fTitle:"Название · заголовок",fSum:"Краткое представление",
+footNote:"Управление профилем Чон Джинхо · только для внутреннего использования. Правки остаются на этом устройстве.",
+updated:"Создано 2026. 12. 14.",
+b_name:"Имя",b_birth:"Дата рождения",b_email:"Эл. почта",b_phone:"Телефон",b_org:"Организация · должность",b_edu:"Образование",b_mbti:"MBTI",
+manTitle:"Руководство · Вопросы",manSub:"Три шага и частые вопросы",manStepH:"Три шага",manQH:"Частые вопросы",
+m1:"Откройте раздел и нажмите Изменить у нужной записи.",
+m2:"Измените поля и нажмите Сохранить, сохранится сразу. Добавить и Удалить работают так же.",
+m3:"Внизу Копирование · Резервная копия копирует текст для Notion или KakaoTalk либо сохраняет файл JSON.",
+q1:"Где сохраняются правки?",
+a1:"Только в памяти этого экрана на этом устройстве. На сервер ничего не отправляется, и тот же аккаунт видит те же значения.",
+q2:"Что если сменить телефон или случайно удалить?",
+a2:"Сохраните резервную копию JSON и выберите этот файл через Загрузить JSON на новом телефоне. Чтобы начать заново, нажмите Вернуть оригинал Notion.",
+q3:"Куда вставлять скопированный текст?",
+a3:"В Notion он станет заголовками и списками, в KakaoTalk или письме читается как резюме. Если копирование заблокировано, откроется поле текста: нажмите и удерживайте, чтобы скопировать.",
+q4:"Можно менять порядок или названия?",
+a4:"В режиме Изменить можно менять названия, периоды и примечания. Записи идут в порядке добавления; ошибочную удалите и добавьте снова."
+},
+"ar":{
+ttl:"مدير الملف الشخصي",
+sub:"عدّل ملفك من الجوال وانسخه حين تحتاجه",
+expandAll:"فتح الكل",expandAllOff:"طي الكل",fsLab:"حجم الخط",langLab:"اللغة",
+s1:"المعلومات الأساسية",s1s:"الاسم · التواصل · الجهة",s2:"تعريف في سطر",s2s:"جملة موجزة",
+s3:"المسيرة المهنية",s3s:"الشركة · الفترة · العمل",s4:"الشهادات · الكتب الرقمية",s4s:"المؤهلات والكتب",
+s5:"القدرات · الأدوات",s5s:"ما تجيده والأدوات التي تستخدمها",certs:"الشهادات",books:"الكتب الرقمية",
+edit:"تعديل",add:"إضافة عنصر",del:"حذف",save:"حفظ",cancel:"إلغاء",
+emptySec:"لا توجد عناصر بعد.",added:"تمت إضافة العنصر.",deleted:"تم الحذف.",savedMsg:"تم الحفظ.",
+delAsk:"هل تريد حذف هذا العنصر؟ لا يمكن التراجع.",resetAsk:"العودة إلى الأصل؟ ستضيع تعديلاتك.",
+toolsT:"نسخ · نسخ احتياطي",toolsS:"الصق في Notion أو KakaoTalk، أو احفظ ملفًا، أو استعد.",
+copyBtn:"نسخ نص لـ Notion/KakaoTalk",backupBtn:"حفظ نسخة JSON",restoreBtn:"تحميل JSON",resetBtn:"استعادة أصل Notion",
+toolsNote:"تبقى التعديلات في تخزين هذا الجهاز فقط، والنسخ والحفظ يتمان في هذه الشاشة. الرقم 010 للاستخدام الداخلي فقط ولا يستخدم في المواد العامة.",
+copied:"تم النسخ. الصقه في Notion أو KakaoTalk.",copyFail:"تم منع النسخ التلقائي. اضغط مطولًا على النص للنسخ.",
+copyPanelT:"النص المطلوب نسخه",copyBtn2:"نسخ مرة أخرى",closeBtn:"إغلاق",
+restored:"تم التحميل.",badFile:"هذا الملف ليس نسخة احتياطية للملف الشخصي.",resetDone:"تمت استعادة الأصل.",
+fName:"اسم العنصر",fValue:"المحتوى",fRole:"المنصب · الشركة",fPeriod:"الفترة",fDesc:"العمل · ملاحظة",fTitle:"الاسم · العنوان",fSum:"تعريف في سطر",
+footNote:"مدير ملف تشونغ جينهو الشخصي · للاستخدام الداخلي. تبقى التعديلات في تخزين هذا الجهاز.",
+updated:"أُنشئ في 2026. 12. 14.",
+b_name:"الاسم",b_birth:"تاريخ الميلاد",b_email:"البريد الإلكتروني",b_phone:"الهاتف",b_org:"الجهة · المنصب",b_edu:"التعليم",b_mbti:"MBTI",
+manTitle:"دليل الاستخدام · أسئلة",manSub:"ثلاث خطوات وأسئلة شائعة",manStepH:"ثلاث خطوات",manQH:"أسئلة شائعة",
+m1:"اضغط على قسم لفتحه، ثم اضغط تعديل على العنصر الذي تريد تغييره.",
+m2:"عدّل الحقول واضغط حفظ ليُحفظ فورًا. إضافة عنصر وحذف يعملان بالطريقة نفسها.",
+m3:"في الأسفل ينسخ نسخ · نسخ احتياطي النص لـ Notion أو KakaoTalk أو يحفظ ملف JSON.",
+q1:"أين تُحفظ تعديلاتي؟",
+a1:"في تخزين هذه الشاشة على هذا الجهاز فقط. لا يُرسل شيء إلى خادم، والحساب نفسه يرى القيم نفسها.",
+q2:"ماذا لو غيّرت الجهاز أو حذفت شيئًا بالخطأ؟",
+a2:"احفظ نسخة JSON واختر ذلك الملف بـ تحميل JSON على الجهاز الجديد. للبدء من جديد اضغط استعادة أصل Notion.",
+q3:"أين ألصق النص المنسوخ؟",
+a3:"في Notion يصبح عناوين وقوائم، وفي KakaoTalk أو البريد يُقرأ كسيرة ذاتية. إن مُنع النسخ تُفتح خانة نص: اضغط مطولًا للنسخ.",
+q4:"هل يمكن تغيير الترتيب أو الأسماء؟",
+a4:"تعديل يتيح تغيير الأسماء والفترات والملاحظات. تظهر العناصر بترتيب الإضافة؛ احذف الخطأ وأضفه من جديد."
+},
+"hi":{
+ttl:"प्रोफ़ाइल प्रबंधक",
+sub:"फ़ोन से प्रोफ़ाइल सुधारें और ज़रूरत पर कॉपी करें",
+expandAll:"सब खोलें",expandAllOff:"सब बंद करें",fsLab:"अक्षर आकार",langLab:"भाषा",
+s1:"मूल जानकारी",s1s:"नाम · संपर्क · संस्था",s2:"एक पंक्ति परिचय",s2s:"सार वाक्य",
+s3:"मुख्य अनुभव",s3s:"कंपनी · अवधि · काम",s4:"प्रमाणपत्र · ई-पुस्तकें",s4s:"योग्यता और पुस्तकें",
+s5:"क्षमताएँ · उपकरण",s5s:"क्या अच्छा करते हैं और क्या उपयोग करते हैं",certs:"प्रमाणपत्र",books:"ई-पुस्तकें",
+edit:"बदलें",add:"आइटम जोड़ें",del:"हटाएँ",save:"सहेजें",cancel:"रद्द करें",
+emptySec:"अभी कोई आइटम नहीं।",added:"आइटम जोड़ा गया।",deleted:"हटा दिया गया।",savedMsg:"सहेजा गया।",
+delAsk:"यह आइटम हटाएँ? इसे वापस नहीं लाया जा सकता।",resetAsk:"मूल स्थिति पर लौटें? आपके बदलाव मिट जाएँगे।",
+toolsT:"कॉपी · बैकअप",toolsS:"Notion या KakaoTalk में चिपकाएँ, फ़ाइल रखें या बहाल करें।",
+copyBtn:"Notion/KakaoTalk के लिए पाठ कॉपी करें",backupBtn:"JSON बैकअप सहेजें",restoreBtn:"JSON लोड करें",resetBtn:"Notion मूल पर लौटाएँ",
+toolsNote:"बदलाव केवल इस डिवाइस के स्टोरेज में रहते हैं; कॉपी और बैकअप इसी स्क्रीन से होते हैं। 010 नंबर केवल आंतरिक उपयोग के लिए है, सार्वजनिक सामग्री में नहीं।",
+copied:"कॉपी हो गया। Notion या KakaoTalk में चिपकाएँ।",copyFail:"स्वचालित कॉपी रुकी है। पाठ को देर तक दबाकर कॉपी करें।",
+copyPanelT:"कॉपी करने का पाठ",copyBtn2:"फिर कॉपी करें",closeBtn:"बंद करें",
+restored:"लोड हो गया।",badFile:"यह फ़ाइल प्रोफ़ाइल बैकअप नहीं है।",resetDone:"मूल बहाल हो गया।",
+fName:"आइटम नाम",fValue:"सामग्री",fRole:"पद · कंपनी",fPeriod:"अवधि",fDesc:"काम · टिप्पणी",fTitle:"नाम · शीर्षक",fSum:"एक पंक्ति परिचय",
+footNote:"जिनहो जंग की प्रोफ़ाइल प्रबंधक · आंतरिक उपयोग। बदलाव इस डिवाइस पर ही रहते हैं।",
+updated:"2026. 12. 14. को बनाया",
+b_name:"नाम",b_birth:"जन्म तिथि",b_email:"ईमेल",b_phone:"फ़ोन",b_org:"संस्था · पद",b_edu:"शिक्षा",b_mbti:"MBTI",
+manTitle:"उपयोग गाइड · प्रश्न",manSub:"तीन चरण और सामान्य प्रश्न",manStepH:"तीन आसान चरण",manQH:"सामान्य प्रश्न",
+m1:"किसी भाग को दबाकर खोलें, फिर बदलने वाले आइटम पर बदलें दबाएँ।",
+m2:"खाने बदलकर सहेजें दबाएँ, तुरंत सहेजा जाता है। आइटम जोड़ें और हटाएँ भी ऐसे ही हैं।",
+m3:"सबसे नीचे कॉपी · बैकअप से Notion या KakaoTalk के लिए पाठ कॉपी करें या JSON फ़ाइल रखें।",
+q1:"मेरे बदलाव कहाँ सहेजे जाते हैं?",
+a1:"केवल इस स्क्रीन के स्टोरेज में, इस डिवाइस पर। सर्वर पर कुछ नहीं जाता, और वही खाता वही मान देखता है।",
+q2:"फ़ोन बदलें या गलती से मिट जाए तो?",
+a2:"JSON बैकअप सहेजें और नए फ़ोन पर JSON लोड करें से वह फ़ाइल चुनें। शुरू से करने के लिए Notion मूल पर लौटाएँ दबाएँ।",
+q3:"कॉपी किया पाठ कहाँ चिपकाएँ?",
+a3:"Notion में यह शीर्षक और सूचियाँ बनता है; KakaoTalk या ईमेल में बायोडाटा जैसा पढ़ा जाता है। कॉपी रुके तो पाठ-खाना खुलता है: देर तक दबाकर कॉपी करें।",
+q4:"क्रम या नाम बदल सकते हैं?",
+a4:"बदलें में नाम, अवधि और टिप्पणी सीधे बदल सकते हैं। आइटम जोड़े गए क्रम में दिखते हैं; गलत आइटम हटाकर फिर जोड़ें।"
+},
+"mn":{
+ttl:"Профайл удирдлага",
+sub:"Утсаас профайлаа засаж, хэрэгтэй үед хуулж ашиглана",
+expandAll:"Бүгдийг дэлгэх",expandAllOff:"Бүгдийг хураах",fsLab:"Үсгийн хэмжээ",langLab:"Хэл",
+s1:"Үндсэн мэдээлэл",s1s:"Нэр · холбоо барих · байгууллага",s2:"Нэг мөр танилцуулга",s2s:"Товч өгүүлбэр",
+s3:"Үндсэн туршлага",s3s:"Байгууллага · хугацаа · ажил",s4:"Гэрчилгээ · цахим ном",s4s:"Мэргэшил ба ном",
+s5:"Чадвар · хэрэгсэл",s5s:"Сайн хийдэг зүйл ба хэрэглэдэг хэрэгсэл",certs:"Гэрчилгээ",books:"Цахим ном",
+edit:"Засах",add:"Мөр нэмэх",del:"Устгах",save:"Хадгалах",cancel:"Болих",
+emptySec:"Одоогоор мөр байхгүй.",added:"Мөр нэмэгдлээ.",deleted:"Устгалаа.",savedMsg:"Хадгаллаа.",
+delAsk:"Энэ мөрийг устгах уу? Буцаах боломжгүй.",resetAsk:"Анхны байдалд буцаах уу? Засварууд чинь арилна.",
+toolsT:"Хуулах · Нөөц",toolsS:"Notion эсвэл KakaoTalk-д буулгах, файл болгож хадгалах эсвэл сэргээх.",
+copyBtn:"Notion/KakaoTalk-ийн текст хуулах",backupBtn:"JSON нөөц хадгалах",restoreBtn:"JSON ачаалах",resetBtn:"Notion эх хувилбарт буцаах",
+toolsNote:"Засвар зөвхөн энэ төхөөрөмжийн санд үлдэнэ; хуулах, нөөцлөх нь энэ дэлгэцээр хийгдэнэ. 010 дугаар зөвхөн дотоод хэрэглээний, олон нийтийн материалд биш.",
+copied:"Хууллаа. Notion эсвэл KakaoTalk-д буулгана уу.",copyFail:"Автомат хуулбар блоклогдлоо. Текстийг удаан дарж хуулна уу.",
+copyPanelT:"Хуулах текст",copyBtn2:"Дахин хуулах",closeBtn:"Хаах",
+restored:"Ачааллаа.",badFile:"Энэ файл профайлын нөөц биш.",resetDone:"Эх хувилбарт буцлаа.",
+fName:"Мөрийн нэр",fValue:"Агуулга",fRole:"Албан тушаал · байгууллага",fPeriod:"Хугацаа",fDesc:"Хийсэн ажил · тэмдэглэл",fTitle:"Нэр · гарчиг",fSum:"Нэг мөр танилцуулга",
+footNote:"Жиньху Жүнгийн профайл удирдлага · зөвхөн дотоод. Засвар энэ төхөөрөмжид үлдэнэ.",
+updated:"2026. 12. 14-нд хийсэн",
+b_name:"Нэр",b_birth:"Төрсөн өдөр",b_email:"Имэйл",b_phone:"Утас",b_org:"Байгууллага · албан тушаал",b_edu:"Боловсрол",b_mbti:"MBTI",
+manTitle:"Хэрэглэх заавар · Асуулт",manSub:"Гурван алхам ба түгээмэл асуулт",manStepH:"Гурван хялбар алхам",manQH:"Түгээмэл асуулт",
+m1:"Хэсгийг дарж дэлгээд, засах мөрнийхөө [Засах]-ыг дарна.",
+m2:"Талбарыг засаад [Хадгалах]-ыг дарахад шууд хадгалагдана. [＋ Мөр нэмэх], [Устгах] мөн адил.",
+m3:"Хамгийн доор [Хуулах · Нөөц] хэсгээс Notion, KakaoTalk-ийн текст хуулах эсвэл JSON файл хадгална.",
+q1:"Засвар хаана хадгалагдах вэ?",
+a1:"Зөвхөн энэ дэлгэцийн сан буюу энэ төхөөрөмжид үлдэнэ. Серверт илгээхгүй, ижил бүртгэлээр нээхэд ижил утга харагдана.",
+q2:"Утас солих эсвэл санамсаргүй устгавал?",
+a2:"[JSON нөөц хадгалах]-аар файл авч, шинэ утсан дээр [JSON ачаалах]-аар сонгоно. Эхнээс эхлэх бол [Notion эх хувилбарт буцаах]-ыг дарна.",
+q3:"Хуулсан текстийг хаана буулгах вэ?",
+a3:"Notion-д гарчиг, жагсаалт болно; KakaoTalk, имэйлд анкет хэлбэрээр уншигдана. Хуулах блоклогдвол текст хайрцаг нээгдэнэ, удаан дарж хуулна.",
+q4:"Дараалал, нэрийг сольж болох уу?",
+a4:"[Засах] дээр нэр, хугацаа, тайлбарыг шууд засна. Мөрүүд нэмсэн дарааллаар харагдана; буруу мөрийг устгаад дахин нэмнэ."
+}
+};
+
+var I18N_ADD={
+"ko":{ttl:"자기 소개", s1s:"이름 · 생년월일 · 소속", s3s:"회사 · 직함 · 업무", toolsS:"노션·카톡에 붙이거나, 파일로 보관하고 되돌립니다.", toolsNote:"고친 내용은 이 기기의 저장소에만 남습니다. 사진·파일도 마찬가지입니다.", toolsNoteExt:"입력한 내용은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.", footNote:"정진호 · 자기 소개", footNoteExt:"자기 소개 템플릿 · 피클 스튜디오", fDesc:"내용", fRole:"직함", fTitle:"제목", fTask:"업무", now:"현재", fStart:"시작 연도", fEnd:"끝나는 연도", saveFail:"저장 공간이 부족합니다. 사진이나 파일을 줄여 주세요.", birthY:"연", birthM:"월", birthD:"일", phoneHint:"숫자만 넣으면 -가 자동으로 붙습니다.", orgAdd:"소속 추가", fOrgName:"소속", eduAdd:"학력 추가", fSchool:"학교", fMajor:"전공", max5:"5개까지 넣을 수 있습니다.", mbtiHint:"영문만 넣어도 한글 별칭이 붙습니다. (예: ENTJ-A → 통솔자)", photoAdd:"사진 올리기", photoChange:"사진 바꾸기", photoRemove:"사진 지우기", photoQ:"프로필 사진을 지울까요?", photoDone:"사진을 올렸습니다.", photoGone:"사진을 지웠습니다.", photoBig:"사진을 읽지 못했습니다. 다른 사진으로 해 보세요.", certsImg:"자격증 사진", imgAdd:"사진 첨부", imgView:"사진 보기", bookFile:"첨부 파일", fileAdd:"파일 첨부", fileRemove:"파일 삭제", fileOpen:"파일 열기", urlLabel:"웹 링크(URL)", urlOpen:"바로 열기", urlHint:"https:// 로 시작하는 주소를 넣으세요.", fileBig:"파일이 너무 큽니다. 600KB까지 붙일 수 있습니다.", extReset:"내 정보로 새로 쓰기(초기화)", extResetQ:"예시 정보를 모두 지우고 내 정보를 새로 쓸까요? 지금 내용은 사라집니다.", extResetDone:"새로 쓸 준비가 되었습니다. 빈 칸에 내 정보를 넣어 주세요.", manSub:"사용법과 자주 묻는 질문", manStepH:"간단 사용법", m1:"히어로의 사진을 눌러 내 사진을 올립니다. 언제든 바꾸거나 지울 수 있습니다.", m2:"섹션을 펼치고 [수정]을 눌러 칸을 채웁니다. 생년월일과 경력 기간은 스크롤 박스로 고릅니다.", m4:"맨 아래 [복사 · 백업]에서 노션·카톡용 텍스트로 복사하거나 JSON 파일로 보관합니다.", m4ext:"맨 아래 [복사 · 백업]에서 JSON 파일로 보관하고, [내 정보로 새로 쓰기]로 내 정보를 채웁니다.", q1:"고친 내용은 어디에 저장되나요?", a1:"이 화면의 저장소(이 기기·브라우저)에만 남습니다. 서버로 보내지 않습니다.", q2:"사진을 올리면 아이콘도 바뀌나요?", a2:"네. 히어로 사진을 올리면 카드 아이콘이 그 사진으로 바뀌고, 웹 배포 화면에서는 브라우저 탭 아이콘까지 바뀝니다.", q3:"생년월일과 경력 기간은 어떻게 넣나요?", a3:"연·월·일 스크롤 박스에서 고르고, 경력은 시작 연도와 끝나는 연도(또는 현재)를 고릅니다.", q4:"MBTI는 영문만 넣어도 되나요?", a4:"네. ENTJ, infp, ENTJ-A처럼 영문만 넣으면 16유형 한글 별칭이 자동으로 붙습니다.", q5:"자격증 사진과 전자도서 파일은 어떻게 붙이나요?", a5:"[수정]에서 사진이나 파일을 고르면 미리보기와 함께 저장됩니다. 전자도서는 웹 링크(URL)를 넣어 [바로 열기]로 열 수도 있습니다.", q6:"기기를 바꾸거나 잘못 지웠을 때는요?", a6:"[JSON 백업 저장]으로 파일을 내려받아 두고, 새 기기에서 [JSON 불러오기]로 그 파일을 고르면 됩니다.", q7:"복사한 글은 어디에 붙이나요?", a7:"노션 페이지에 붙이면 제목·소제목·목록으로 정리되고, 카톡이나 메일에는 이력서 형태의 글로 붙습니다. 복사가 막히면 글 상자가 열리니 길게 눌러 복사합니다.", q7e:"예시 정보를 지우고 내 정보를 쓰려면요?", a7e:"맨 아래 [내 정보로 새로 쓰기(초기화)]를 누르면 예시 정보가 지워집니다. 빈 칸에 내 정보를 넣고 [저장]을 누르세요."},
+"en":{ttl:"Self-Introduction", s1s:"Name · Birth · Affiliation", s3s:"Company · Role · Work", toolsS:"Paste into Notion or a chat, keep a file, or restore one.", toolsNote:"Edits stay in this device's storage only — photos and files too.", toolsNoteExt:"What you enter is saved only in this browser. Nothing is sent to a server.", footNote:"JinHo Jung · Self-Introduction", footNoteExt:"Self-Introduction template · Pickle Studio", fDesc:"Content", fRole:"Role", fTitle:"Title", fTask:"Work", now:"Present", fStart:"Start year", fEnd:"End year", saveFail:"Not enough storage. Please use smaller photos or files.", birthY:"Year", birthM:"Month", birthD:"Day", phoneHint:"Type digits only — hyphens are added for you.", orgAdd:"Add affiliation", fOrgName:"Organisation", eduAdd:"Add education", fSchool:"School", fMajor:"Major", max5:"Up to 5 entries.", mbtiHint:"English letters only — the Korean nickname is added. (e.g. ENTJ-A → Commander)", photoAdd:"Add photo", photoChange:"Change photo", photoRemove:"Remove photo", photoQ:"Delete the profile photo?", photoDone:"Photo added.", photoGone:"Photo removed.", photoBig:"Couldn't read that photo. Try another one.", certsImg:"Certificate image", imgAdd:"Attach image", imgView:"View image", bookFile:"Attached file", fileAdd:"Attach file", fileRemove:"Remove file", fileOpen:"Open file", urlLabel:"Web link (URL)", urlOpen:"Open link", urlHint:"Enter an address starting with https://", fileBig:"File too large. Up to 600 KB can be attached.", extReset:"Start with my own info (reset)", extResetQ:"Clear the example and start with your own info? What is here now will be gone.", extResetDone:"Ready. Fill the empty fields with your own info.", manSub:"How to use it, and common questions", manStepH:"Quick guide", m1:"Tap the photo in the card to add your own. Change or remove it any time.", m2:"Open a section, tap Edit and fill the fields. Pick the birth date and periods from the scroll boxes.", m4:"At the bottom, [Copy · Backup] copies text for Notion or chat, or keeps a JSON file.", m4ext:"At the bottom, keep a JSON backup, and use [Start with my own info] to make it yours.", q1:"Where are my changes saved?", a1:"Only in this screen’s storage (this device or browser). Nothing is sent to a server.", q2:"Does my photo also become the icon?", a2:"Yes. The card icon becomes that photo, and on the web page the browser tab icon changes too.", q3:"How do I enter the birth date and periods?", a3:"Pick year, month and day from the scroll boxes; for careers choose a start year and an end year (or Present).", q4:"Can I type MBTI in English only?", a4:"Yes. ENTJ, infp or ENTJ-A gets the Korean nickname of all 16 types automatically.", q5:"How do I attach a certificate image or an e-book file?", a5:"In [Edit], pick the image or file — it is saved with a preview. For e-books you can also add a web link and open it with [Open link].", q6:"What if I change devices or delete something?", a6:"Save a file with [Save JSON backup], then pick it with [Load JSON] on the new device.", q7:"Where do I paste the copied text?", a7:"Pasted into Notion it becomes headings and lists; in a chat or mail it reads like a CV. If copying is blocked, a text box opens — press and hold to copy.", q7e:"How do I replace the example with my own info?", a7e:"Tap [Start with my own info (reset)] at the bottom to clear the example. Fill the empty fields and tap Save."},
+"ja":{ttl:"自己紹介", s1s:"名前・生年月日・所属", s3s:"会社・役職・業務", toolsS:"Notionやチャットに貼る、ファイルで保存・復元します。", toolsNote:"変更はこの端末の保存領域にだけ残ります（写真・ファイルも）。", toolsNoteExt:"入力内容はこのブラウザにだけ保存されます。サーバーには送りません。", footNote:"チョン・ジンホ · 自己紹介", footNoteExt:"自己紹介テンプレート · Pickle Studio", fDesc:"内容", fRole:"役職", fTitle:"タイトル", fTask:"業務", now:"現在", fStart:"開始年", fEnd:"終了年", saveFail:"保存領域が足りません。写真やファイルを小さくしてください。", birthY:"年", birthM:"月", birthD:"日", phoneHint:"数字だけ入れると - が自動で入ります。", orgAdd:"所属を追加", fOrgName:"所属", eduAdd:"学歴を追加", fSchool:"学校", fMajor:"専攻", max5:"5件まで追加できます。", mbtiHint:"英字だけでも韓国語の別名が付きます。（例：ENTJ-A → 統率者）", photoAdd:"写真を追加", photoChange:"写真を変更", photoRemove:"写真を削除", photoQ:"プロフィール写真を削除しますか？", photoDone:"写真を追加しました。", photoGone:"写真を削除しました。", photoBig:"写真を読み込めませんでした。別の写真でお試しください。", certsImg:"資格証の写真", imgAdd:"写真を添付", imgView:"写真を見る", bookFile:"添付ファイル", fileAdd:"ファイルを添付", fileRemove:"ファイルを削除", fileOpen:"ファイルを開く", urlLabel:"ウェブリンク(URL)", urlOpen:"すぐ開く", urlHint:"https:// で始まるアドレスを入れてください。", fileBig:"ファイルが大きすぎます。600KBまで添付できます。", extReset:"自分の情報で書き直す（初期化）", extResetQ:"例の情報を消して自分の情報で書き直しますか？今の内容は消えます。", extResetDone:"準備できました。空欄に自分の情報を入れてください。", manSub:"使い方とよくある質問", manStepH:"かんたん使い方", m1:"カードの写真を押して自分の写真を追加します。いつでも変更・削除できます。", m2:"セクションを開いて[編集]を押し、欄を埋めます。生年月日と期間はスクロールで選びます。", m4:"一番下の[コピー・バックアップ]でNotion・チャット用テキストにコピー、JSONで保存します。", m4ext:"一番下の[コピー・バックアップ]でJSON保存、[自分の情報で書き直す]で自分の情報を入れます。", q1:"変更はどこに保存されますか？", a1:"この画面の保存領域（端末・ブラウザ）にだけ残ります。サーバーには送りません。", q2:"写真を追加するとアイコンも変わりますか？", a2:"はい。カードのアイコンがその写真になり、ウェブ版ではブラウザタブのアイコンも変わります。", q3:"生年月日と期間はどう入れますか？", a3:"年・月・日をスクロールで選び、経歴は開始年と終了年（または現在）を選びます。", q4:"MBTIは英字だけでいいですか？", a4:"はい。ENTJ、infp、ENTJ-Aのように英字だけで16タイプの韓国語別名が付きます。", q5:"資格証の写真や電子書のファイルはどう付けますか？", a5:"[編集]で写真やファイルを選ぶとプレビュー付きで保存されます。電子書はURLを入れて[すぐ開く]でも開けます。", q6:"端末を変えたとき、消してしまったときは？", a6:"[JSONバックアップ保存]でファイルを保存し、新しい端末で[JSON読み込み]から選びます。", q7:"コピーした文はどこに貼りますか？", a7:"Notionに貼ると見出し・リストに整い、チャットやメールでは履歴書風の文になります。コピーが止められたらテキスト欄が開くので長押しでコピーします。", q7e:"例を消して自分の情報にするには？", a7e:"一番下の[自分の情報で書き直す（初期化）]を押すと例が消えます。空欄に入力して[保存]を押します。"},
+"zh":{ttl:"自我介绍", s1s:"姓名·出生日期·所属", s3s:"公司·职位·工作", toolsS:"粘贴到 Notion 或聊天，保存为文件或还原。", toolsNote:"修改只保存在本机存储（照片和文件也是）。", toolsNoteExt:"输入的内容只保存在此浏览器中，不会发送到服务器。", footNote:"JinHo Jung · 自我介绍", footNoteExt:"自我介绍模板 · Pickle Studio", fDesc:"内容", fRole:"职位", fTitle:"标题", fTask:"工作", now:"至今", fStart:"开始年份", fEnd:"结束年份", saveFail:"存储空间不足，请缩小照片或文件。", birthY:"年", birthM:"月", birthD:"日", phoneHint:"只输入数字，自动加“-”。", orgAdd:"添加所属", fOrgName:"所属", eduAdd:"添加学历", fSchool:"学校", fMajor:"专业", max5:"最多可填 5 项。", mbtiHint:"只输入英文字母即可自动附韩文别名。（例：ENTJ-A → 统率者）", photoAdd:"上传照片", photoChange:"更换照片", photoRemove:"删除照片", photoQ:"要删除头像照片吗？", photoDone:"照片已上传。", photoGone:"照片已删除。", photoBig:"无法读取该照片，请换一张。", certsImg:"证书照片", imgAdd:"附加照片", imgView:"查看照片", bookFile:"附件文件", fileAdd:"附加文件", fileRemove:"删除文件", fileOpen:"打开文件", urlLabel:"网页链接(URL)", urlOpen:"打开链接", urlHint:"请输入以 https:// 开头的地址。", fileBig:"文件太大，最多可附加 600KB。", extReset:"改用我的信息（初始化）", extResetQ:"要清除示例信息并改用你的信息吗？现有内容会消失。", extResetDone:"已准备好，请在空白处填写你的信息。", manSub:"使用方法和常见问题", manStepH:"简单用法", m1:"点击卡片上的照片上传自己的照片，随时可更换或删除。", m2:"展开分区，点[编辑]填写。出生日期和经历时间用滚动框选择。", m4:"在底部[复制·备份]中复制成 Notion·聊天用文本，或保存为 JSON 文件。", m4ext:"在底部[复制·备份]中保存 JSON 文件，用[改用我的信息]填写自己的内容。", q1:"修改保存在哪里？", a1:"只保存在本画面的存储（本机或浏览器）中，不会发送到服务器。", q2:"上传照片后图标也会变吗？", a2:"是。卡片图标会变成该照片，网页版连浏览器标签图标也会变。", q3:"出生日期和经历时间怎么填？", a3:"在年·月·日滚动框中选择；经历选择开始年份和结束年份（或至今）。", q4:"MBTI 只输入英文可以吗？", a4:"可以。输入 ENTJ、infp、ENTJ-A 等英文，会自动附上 16 型的韩文别名。", q5:"证书照片和电子书文件怎么附加？", a5:"在[编辑]中选择照片或文件，会连同预览一起保存。电子书还可填网页链接用[打开链接]打开。", q6:"换设备或误删了怎么办？", a6:"用[JSON 备份保存]下载文件，在新设备上用[JSON 导入]选择该文件即可。", q7:"复制的内容粘贴到哪里？", a7:"贴到 Notion 会成为标题和列表，贴到聊天或邮件则是简历形式的文字。若复制被阻止会打开文本框，长按复制即可。", q7e:"怎样清除示例并填写自己的信息？", a7e:"点底部的[改用我的信息（初始化）]即可清除示例。在空白处填写后点[保存]。"},
+"zh-TW":{ttl:"自我介紹", s1s:"姓名·出生日期·所屬", s3s:"公司·職稱·工作", toolsS:"貼到 Notion 或聊天，存成檔案或還原。", toolsNote:"修改只保存在本機儲存（照片與檔案也是）。", toolsNoteExt:"輸入的內容只保存在此瀏覽器，不會送到伺服器。", footNote:"JinHo Jung · 自我介紹", footNoteExt:"自我介紹範本 · Pickle Studio", fDesc:"內容", fRole:"職稱", fTitle:"標題", fTask:"工作", now:"至今", fStart:"開始年份", fEnd:"結束年份", saveFail:"儲存空間不足，請縮小照片或檔案。", birthY:"年", birthM:"月", birthD:"日", phoneHint:"只輸入數字，自動加「-」。", orgAdd:"新增所屬", fOrgName:"所屬", eduAdd:"新增學歷", fSchool:"學校", fMajor:"主修", max5:"最多可填 5 項。", mbtiHint:"只輸入英文字母即可自動附韓文別名。（例：ENTJ-A → 統率者）", photoAdd:"上傳照片", photoChange:"更換照片", photoRemove:"刪除照片", photoQ:"要刪除大頭照嗎？", photoDone:"照片已上傳。", photoGone:"照片已刪除。", photoBig:"無法讀取這張照片，請換一張。", certsImg:"證照照片", imgAdd:"附加照片", imgView:"查看照片", bookFile:"附件檔案", fileAdd:"附加檔案", fileRemove:"刪除檔案", fileOpen:"開啟檔案", urlLabel:"網頁連結(URL)", urlOpen:"開啟連結", urlHint:"請輸入以 https:// 開頭的網址。", fileBig:"檔案太大，最多可附加 600KB。", extReset:"改用我的資訊（初始化）", extResetQ:"要清除範例資訊並改用你的資訊嗎？現有內容會消失。", extResetDone:"已準備好，請在空白處填寫你的資訊。", manSub:"使用方法與常見問題", manStepH:"簡單用法", m1:"點卡片上的照片上傳自己的照片，隨時可更換或刪除。", m2:"展開分區，點[編輯]填寫。出生日期與經歷時間用捲動框選擇。", m4:"在底部[複製·備份]中複製成 Notion·聊天用文字，或存成 JSON 檔。", m4ext:"在底部[複製·備份]中存成 JSON，並用[改用我的資訊]填入自己的內容。", q1:"修改儲存在哪裡？", a1:"只保存在本畫面的儲存（本機或瀏覽器），不會送到伺服器。", q2:"上傳照片後圖示也會變嗎？", a2:"是。卡片圖示會變成該照片，網頁版連瀏覽器分頁圖示也會變。", q3:"出生日期與經歷時間怎麼填？", a3:"在年·月·日捲動框中選擇；經歷選開始年份與結束年份（或至今）。", q4:"MBTI 只輸入英文可以嗎？", a4:"可以。輸入 ENTJ、infp、ENTJ-A 等英文，會自動附上 16 型的韓文別名。", q5:"證照照片和電子書檔案怎麼附加？", a5:"在[編輯]中選擇照片或檔案，會連同預覽一起儲存。電子書還可填網頁連結用[開啟連結]開啟。", q6:"換裝置或誤刪了怎麼辦？", a6:"用[JSON 備份儲存]下載檔案，在新裝置上用[JSON 匯入]選擇該檔即可。", q7:"複製的內容貼到哪裡？", a7:"貼到 Notion 會成為標題與清單，貼到聊天或郵件則是履歷形式的文字。若複製被阻擋會開啟文字框，長按複製即可。", q7e:"怎樣清除範例並填寫自己的資訊？", a7e:"點底部的[改用我的資訊（初始化）]即可清除範例。在空白處填寫後點[儲存]。"},
+"es":{ttl:"Presentación", s1s:"Nombre · Nacimiento · Cargo", s3s:"Empresa · Cargo · Tareas", toolsS:"Pega en Notion o un chat, guarda un archivo o restáuralo.", toolsNote:"Los cambios solo quedan en este dispositivo (fotos y archivos).", toolsNoteExt:"Lo que escribes se guarda solo en este navegador. No se envía a un servidor.", footNote:"JinHo Jung · Presentación", footNoteExt:"Plantilla de presentación · Pickle Studio", fDesc:"Contenido", fRole:"Cargo", fTitle:"Título", fTask:"Tareas", now:"Actual", fStart:"Año de inicio", fEnd:"Año de fin", saveFail:"Sin espacio. Usa fotos o archivos más pequeños.", birthY:"Año", birthM:"Mes", birthD:"Día", phoneHint:"Escribe solo números; los guiones se añaden solos.", orgAdd:"Añadir afiliación", fOrgName:"Organización", eduAdd:"Añadir formación", fSchool:"Centro", fMajor:"Especialidad", max5:"Hasta 5 entradas.", mbtiHint:"Solo letras: se añade el apodo coreano. (p. ej. ENTJ-A → Comandante)", photoAdd:"Añadir foto", photoChange:"Cambiar foto", photoRemove:"Quitar foto", photoQ:"¿Quitar la foto de perfil?", photoDone:"Foto añadida.", photoGone:"Foto quitada.", photoBig:"No se pudo leer la foto. Prueba con otra.", certsImg:"Foto del título", imgAdd:"Adjuntar imagen", imgView:"Ver imagen", bookFile:"Archivo adjunto", fileAdd:"Adjuntar archivo", fileRemove:"Quitar archivo", fileOpen:"Abrir archivo", urlLabel:"Enlace web (URL)", urlOpen:"Abrir enlace", urlHint:"Escribe una dirección que empiece por https://", fileBig:"Archivo demasiado grande. Máximo 600 KB.", extReset:"Empezar con mis datos (reiniciar)", extResetQ:"¿Borrar el ejemplo y empezar con tus datos? Lo actual se perderá.", extResetDone:"Listo. Rellena los campos con tus datos.", manSub:"Cómo usarlo y preguntas frecuentes", manStepH:"Guía rápida", m1:"Toca la foto de la tarjeta para añadir la tuya. Cámbiala o quítala cuando quieras.", m2:"Abre una sección, toca Editar y completa. La fecha y los periodos se eligen en listas.", m4:"Abajo, [Copiar · Copia de seguridad] copia el texto para Notion o chat, o guarda un JSON.", m4ext:"Abajo guarda un JSON y usa [Empezar con mis datos] para poner los tuyos.", q1:"¿Dónde se guardan los cambios?", a1:"Solo en el almacenamiento de esta pantalla (dispositivo o navegador). No se envía nada.", q2:"¿La foto también se usa como icono?", a2:"Sí. El icono de la tarjeta será esa foto y, en la web, también el icono de la pestaña.", q3:"¿Cómo pongo la fecha y los periodos?", a3:"Elige año, mes y día en las listas; en la experiencia, año de inicio y de fin (o Actual).", q4:"¿Basta con escribir el MBTI en inglés?", a4:"Sí. ENTJ, infp o ENTJ-A reciben el apodo coreano de los 16 tipos.", q5:"¿Cómo adjunto una foto de título o un archivo de libro?", a5:"En [Editar], elige la imagen o el archivo: se guarda con vista previa. En libros también puedes añadir un enlace y abrirlo con [Abrir enlace].", q6:"¿Y si cambio de dispositivo o borro algo?", a6:"Guarda un archivo con [Guardar copia JSON] y elígelo con [Cargar JSON] en el nuevo dispositivo.", q7:"¿Dónde pego el texto copiado?", a7:"En Notion queda como títulos y listas; en un chat o correo se lee como un CV. Si se bloquea, se abre un cuadro de texto: mantén pulsado para copiar.", q7e:"¿Cómo sustituyo el ejemplo por mis datos?", a7e:"Pulsa [Empezar con mis datos (reiniciar)] abajo para borrar el ejemplo. Rellena y toca Guardar."},
+"fr":{ttl:"Présentation", s1s:"Nom · Naissance · Affiliation", s3s:"Société · Poste · Missions", toolsS:"Coller dans Notion ou un chat, garder un fichier, restaurer.", toolsNote:"Les modifications restent sur cet appareil (photos et fichiers).", toolsNoteExt:"Ce que vous saisissez reste dans ce navigateur. Rien n'est envoyé.", footNote:"JinHo Jung · Présentation", footNoteExt:"Modèle de présentation · Pickle Studio", fDesc:"Contenu", fRole:"Poste", fTitle:"Titre", fTask:"Missions", now:"Présent", fStart:"Année de début", fEnd:"Année de fin", saveFail:"Stockage insuffisant. Utilisez des fichiers plus légers.", birthY:"Année", birthM:"Mois", birthD:"Jour", phoneHint:"Tapez les chiffres, les tirets sont ajoutés.", orgAdd:"Ajouter une affiliation", fOrgName:"Organisation", eduAdd:"Ajouter une formation", fSchool:"Établissement", fMajor:"Spécialité", max5:"Jusqu'à 5 entrées.", mbtiHint:"Lettres seules : le surnom coréen est ajouté. (ex. ENTJ-A → Commandant)", photoAdd:"Ajouter une photo", photoChange:"Changer la photo", photoRemove:"Retirer la photo", photoQ:"Supprimer la photo de profil ?", photoDone:"Photo ajoutée.", photoGone:"Photo retirée.", photoBig:"Impossible de lire cette photo. Essayez-en une autre.", certsImg:"Photo du certificat", imgAdd:"Joindre une image", imgView:"Voir l'image", bookFile:"Fichier joint", fileAdd:"Joindre un fichier", fileRemove:"Retirer le fichier", fileOpen:"Ouvrir le fichier", urlLabel:"Lien web (URL)", urlOpen:"Ouvrir le lien", urlHint:"Saisissez une adresse commençant par https://", fileBig:"Fichier trop lourd. 600 Ko maximum.", extReset:"Repartir avec mes infos (réinitialiser)", extResetQ:"Effacer l’exemple et saisir vos infos ? Le contenu actuel sera perdu.", extResetDone:"Prêt. Remplissez les champs avec vos infos.", manSub:"Mode d’emploi et questions fréquentes", manStepH:"Guide rapide", m1:"Touchez la photo de la carte pour ajouter la vôtre. Modifiable à tout moment.", m2:"Ouvrez une section, touchez Modifier et remplissez. Dates choisies dans des listes.", m4:"En bas, [Copier · Sauvegarde] copie le texte pour Notion ou un chat, ou garde un JSON.", m4ext:"En bas, gardez un JSON et utilisez [Repartir avec mes infos] pour les vôtres.", q1:"Où sont enregistrées les modifications ?", a1:"Uniquement dans le stockage de cet écran (appareil ou navigateur). Rien n’est envoyé.", q2:"La photo devient-elle aussi l’icône ?", a2:"Oui. L’icône de la carte devient cette photo et, sur le web, celle de l’onglet aussi.", q3:"Comment saisir la date et les périodes ?", a3:"Choisissez année, mois, jour ; pour les postes, année de début et de fin (ou Présent).", q4:"Le MBTI en anglais suffit-il ?", a4:"Oui. ENTJ, infp ou ENTJ-A reçoivent le surnom coréen des 16 types.", q5:"Comment joindre une photo de certificat ou un fichier de livre ?", a5:"Dans [Modifier], choisissez l’image ou le fichier : il est enregistré avec un aperçu. Pour un livre, un lien web s’ouvre avec [Ouvrir le lien].", q6:"Et si je change d’appareil ou efface tout ?", a6:"Enregistrez avec [Sauver en JSON], puis choisissez ce fichier via [Charger un JSON].", q7:"Où coller le texte copié ?", a7:"Dans Notion : titres et listes ; dans un chat ou un mail, cela ressemble à un CV. Si la copie est bloquée, une zone de texte s’ouvre : appuyez longuement.", q7e:"Comment remplacer l’exemple par mes infos ?", a7e:"Touchez [Repartir avec mes infos (réinitialiser)] en bas pour effacer l’exemple. Remplissez puis Enregistrer."},
+"de":{ttl:"Über mich", s1s:"Name · Geburtstag · Zugehörigkeit", s3s:"Firma · Position · Aufgaben", toolsS:"In Notion oder Chat einfügen, Datei sichern, wiederherstellen.", toolsNote:"Änderungen bleiben nur auf diesem Gerät (auch Fotos und Dateien).", toolsNoteExt:"Eingaben werden nur in diesem Browser gespeichert. Nichts wird gesendet.", footNote:"JinHo Jung · Über mich", footNoteExt:"Vorlage „Über mich“ · Pickle Studio", fDesc:"Inhalt", fRole:"Position", fTitle:"Titel", fTask:"Aufgaben", now:"heute", fStart:"Startjahr", fEnd:"Endjahr", saveFail:"Speicher voll. Bitte kleinere Fotos oder Dateien verwenden.", birthY:"Jahr", birthM:"Monat", birthD:"Tag", phoneHint:"Nur Ziffern eingeben – Bindestriche kommen automatisch.", orgAdd:"Zugehörigkeit hinzufügen", fOrgName:"Organisation", eduAdd:"Ausbildung hinzufügen", fSchool:"Schule", fMajor:"Studienfach", max5:"Bis zu 5 Einträge.", mbtiHint:"Nur Buchstaben – der koreanische Beiname wird ergänzt. (z. B. ENTJ-A → Kommandeur)", photoAdd:"Foto hinzufügen", photoChange:"Foto ändern", photoRemove:"Foto entfernen", photoQ:"Profilfoto entfernen?", photoDone:"Foto hinzugefügt.", photoGone:"Foto entfernt.", photoBig:"Foto konnte nicht gelesen werden. Bitte eine andere wählen.", certsImg:"Zertifikatfoto", imgAdd:"Bild anhängen", imgView:"Bild ansehen", bookFile:"Angehängte Datei", fileAdd:"Datei anhängen", fileRemove:"Datei entfernen", fileOpen:"Datei öffnen", urlLabel:"Weblink (URL)", urlOpen:"Link öffnen", urlHint:"Adresse mit https:// eingeben.", fileBig:"Datei zu groß. Bis 600 KB möglich.", extReset:"Mit eigenen Daten beginnen (zurücksetzen)", extResetQ:"Beispiel löschen und eigene Daten eingeben? Bisheriges geht verloren.", extResetDone:"Bereit. Felder mit eigenen Daten füllen.", manSub:"Anleitung und häufige Fragen", manStepH:"Kurzanleitung", m1:"Tippe auf das Foto in der Karte, um dein eigenes hinzuzufügen. Jederzeit änderbar.", m2:"Abschnitt öffnen, Bearbeiten antippen, Felder füllen. Datum und Zeitraum per Auswahl.", m4:"Unten kopiert [Kopieren · Backup] Text für Notion oder Chat oder sichert eine JSON-Datei.", m4ext:"Unten JSON sichern und mit [Mit eigenen Daten beginnen] die eigenen Daten eintragen.", q1:"Wo werden Änderungen gespeichert?", a1:"Nur im Speicher dieser Ansicht (Gerät oder Browser). Nichts wird gesendet.", q2:"Wird das Foto auch zum Symbol?", a2:"Ja. Das Karten-Symbol wird dieses Foto, im Web auch das Tab-Symbol.", q3:"Wie trage ich Datum und Zeiträume ein?", a3:"Jahr, Monat, Tag auswählen; bei Stationen Start- und Endjahr (oder heute).", q4:"Reicht MBTI in englischen Buchstaben?", a4:"Ja. ENTJ, infp oder ENTJ-A erhalten den koreanischen Beinamen der 16 Typen.", q5:"Wie hänge ich Zertifikatfoto oder E-Book-Datei an?", a5:"Unter [Bearbeiten] Bild oder Datei wählen – mit Vorschau gespeichert. Bei Büchern öffnet ein Weblink mit [Link öffnen].", q6:"Und bei Gerätewechsel oder versehentlichem Löschen?", a6:"Mit [JSON-Backup speichern] sichern, am neuen Gerät über [JSON laden] wählen.", q7:"Wohin mit dem kopierten Text?", a7:"In Notion werden daraus Überschriften und Listen, in Chat oder Mail liest es sich wie ein Lebenslauf. Ist Kopieren blockiert, erscheint ein Textfeld – lange drücken.", q7e:"Wie ersetze ich das Beispiel durch eigene Daten?", a7e:"Unten [Mit eigenen Daten beginnen (zurücksetzen)] tippen, Beispiel wird gelöscht. Felder füllen, Speichern."},
+"vi":{ttl:"Giới thiệu", s1s:"Tên · Ngày sinh · Đơn vị", s3s:"Công ty · Chức vụ · Công việc", toolsS:"Dán vào Notion hay chat, lưu tệp hoặc khôi phục.", toolsNote:"Thay đổi chỉ lưu trên thiết bị này (cả ảnh và tệp).", toolsNoteExt:"Nội dung chỉ lưu trong trình duyệt này, không gửi lên máy chủ.", footNote:"JinHo Jung · Giới thiệu", footNoteExt:"Mẫu giới thiệu · Pickle Studio", fDesc:"Nội dung", fRole:"Chức vụ", fTitle:"Tiêu đề", fTask:"Công việc", now:"Hiện tại", fStart:"Năm bắt đầu", fEnd:"Năm kết thúc", saveFail:"Hết bộ nhớ. Dùng ảnh hoặc tệp nhỏ hơn.", birthY:"Năm", birthM:"Tháng", birthD:"Ngày", phoneHint:"Chỉ nhập số, dấu - tự thêm.", orgAdd:"Thêm đơn vị", fOrgName:"Đơn vị", eduAdd:"Thêm học vấn", fSchool:"Trường", fMajor:"Chuyên ngành", max5:"Tối đa 5 mục.", mbtiHint:"Chỉ chữ cái — biệt danh tiếng Hàn tự thêm. (VD: ENTJ-A → Tổng tư lệnh)", photoAdd:"Thêm ảnh", photoChange:"Đổi ảnh", photoRemove:"Xóa ảnh", photoQ:"Xóa ảnh đại diện?", photoDone:"Đã thêm ảnh.", photoGone:"Đã xóa ảnh.", photoBig:"Không đọc được ảnh. Thử ảnh khác.", certsImg:"Ảnh chứng chỉ", imgAdd:"Đính kèm ảnh", imgView:"Xem ảnh", bookFile:"Tệp đính kèm", fileAdd:"Đính kèm tệp", fileRemove:"Xóa tệp", fileOpen:"Mở tệp", urlLabel:"Liên kết web (URL)", urlOpen:"Mở liên kết", urlHint:"Nhập địa chỉ bắt đầu bằng https://", fileBig:"Tệp quá lớn. Tối đa 600KB.", extReset:"Bắt đầu với thông tin của tôi (đặt lại)", extResetQ:"Xóa ví dụ và nhập thông tin của bạn? Nội dung hiện tại sẽ mất.", extResetDone:"Sẵn sàng. Điền thông tin của bạn vào ô trống.", manSub:"Cách dùng và câu hỏi thường gặp", manStepH:"Hướng dẫn nhanh", m1:"Chạm ảnh trên thẻ để thêm ảnh của bạn. Đổi hoặc xóa bất cứ lúc nào.", m2:"Mở mục, nhấn Sửa và điền. Ngày sinh và thời gian chọn bằng hộp cuộn.", m4:"Ở cuối, [Sao chép · Sao lưu] sao chép văn bản cho Notion/chat hoặc lưu tệp JSON.", m4ext:"Ở cuối, lưu tệp JSON và dùng [Bắt đầu với thông tin của tôi] để điền thông tin của bạn.", q1:"Thay đổi được lưu ở đâu?", a1:"Chỉ trong bộ nhớ của màn hình này (thiết bị hoặc trình duyệt). Không gửi lên máy chủ.", q2:"Ảnh có thành biểu tượng không?", a2:"Có. Biểu tượng thẻ thành ảnh đó, trên web cả biểu tượng tab cũng đổi.", q3:"Nhập ngày sinh và thời gian thế nào?", a3:"Chọn năm, tháng, ngày; kinh nghiệm chọn năm bắt đầu và kết thúc (hoặc Hiện tại).", q4:"MBTI chỉ cần chữ tiếng Anh?", a4:"Được. ENTJ, infp, ENTJ-A sẽ tự có biệt danh tiếng Hàn của 16 kiểu.", q5:"Đính kèm ảnh chứng chỉ và tệp sách thế nào?", a5:"Trong [Sửa], chọn ảnh hoặc tệp — lưu kèm xem trước. Sách có thể thêm liên kết và mở bằng [Mở liên kết].", q6:"Nếu đổi thiết bị hoặc lỡ xóa thì sao?", a6:"Lưu tệp bằng [Lưu bản sao JSON] rồi chọn lại bằng [Tải JSON] trên máy mới.", q7:"Dán văn bản đã sao chép ở đâu?", a7:"Dán vào Notion thành tiêu đề và danh sách; trong chat hay mail đọc như CV. Nếu bị chặn sao chép, hộp văn bản mở ra — nhấn giữ để sao chép.", q7e:"Làm sao thay ví dụ bằng thông tin của tôi?", a7e:"Nhấn [Bắt đầu với thông tin của tôi (đặt lại)] ở cuối để xóa ví dụ. Điền vào ô trống rồi nhấn Lưu."},
+"th":{ttl:"แนะนำตัว", s1s:"ชื่อ · วันเกิด · สังกัด", s3s:"บริษัท · ตำแหน่ง · งาน", toolsS:"วางใน Notion หรือแชท เก็บเป็นไฟล์ หรือกู้คืน", toolsNote:"การแก้ไขเก็บไว้ในเครื่องนี้เท่านั้น (รวมรูปและไฟล์)", toolsNoteExt:"ข้อมูลที่กรอกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น ไม่ส่งไปเซิร์ฟเวอร์", footNote:"JinHo Jung · แนะนำตัว", footNoteExt:"แม่แบบแนะนำตัว · Pickle Studio", fDesc:"เนื้อหา", fRole:"ตำแหน่ง", fTitle:"ชื่อเรื่อง", fTask:"งาน", now:"ปัจจุบัน", fStart:"ปีเริ่ม", fEnd:"ปีสิ้นสุด", saveFail:"พื้นที่เก็บไม่พอ ลดขนาดรูปหรือไฟล์", birthY:"ปี", birthM:"เดือน", birthD:"วัน", phoneHint:"ใส่เฉพาะตัวเลข เครื่องหมาย - จะถูกเติมให้", orgAdd:"เพิ่มสังกัด", fOrgName:"สังกัด", eduAdd:"เพิ่มการศึกษา", fSchool:"สถาบัน", fMajor:"สาขา", max5:"ได้สูงสุด 5 รายการ", mbtiHint:"ใส่แค่ตัวอักษร ชื่อเล่นภาษาเกาหลีจะถูกเพิ่มให้ (เช่น ENTJ-A → ผู้บัญชาการ)", photoAdd:"เพิ่มรูป", photoChange:"เปลี่ยนรูป", photoRemove:"ลบรูป", photoQ:"ลบรูปโปรไฟล์หรือไม่", photoDone:"เพิ่มรูปแล้ว", photoGone:"ลบรูปแล้ว", photoBig:"อ่านรูปไม่ได้ ลองรูปอื่น", certsImg:"รูปใบรับรอง", imgAdd:"แนบรูป", imgView:"ดูรูป", bookFile:"ไฟล์แนบ", fileAdd:"แนบไฟล์", fileRemove:"ลบไฟล์", fileOpen:"เปิดไฟล์", urlLabel:"ลิงก์เว็บ (URL)", urlOpen:"เปิดลิงก์", urlHint:"ใส่ที่อยู่ที่เริ่มด้วย https://", fileBig:"ไฟล์ใหญ่เกินไป แนบได้ถึง 600KB", extReset:"เริ่มด้วยข้อมูลของฉัน (รีเซ็ต)", extResetQ:"ล้างตัวอย่างและใส่ข้อมูลของคุณหรือไม่ เนื้อหาปัจจุบันจะหายไป", extResetDone:"พร้อมแล้ว กรอกข้อมูลของคุณในช่องว่าง", manSub:"วิธีใช้และคำถามที่พบบ่อย", manStepH:"วิธีใช้แบบสั้น", m1:"แตะรูปบนการ์ดเพื่อเพิ่มรูปของคุณ เปลี่ยนหรือลบได้ทุกเมื่อ", m2:"เปิดส่วน กดแก้ไข แล้วกรอก วันเกิดและช่วงเวลาเลือกจากกล่องเลื่อน", m4:"ด้านล่าง [คัดลอก · สำรอง] คัดลอกข้อความสำหรับ Notion/แชท หรือเก็บเป็นไฟล์ JSON", m4ext:"ด้านล่างเก็บไฟล์ JSON และใช้ [เริ่มด้วยข้อมูลของฉัน] เพื่อใส่ข้อมูลของคุณ", q1:"การแก้ไขถูกเก็บไว้ที่ไหน", a1:"เก็บไว้ในที่เก็บของหน้านี้เท่านั้น (เครื่องหรือเบราว์เซอร์) ไม่ส่งไปเซิร์ฟเวอร์", q2:"รูปจะกลายเป็นไอคอนด้วยไหม", a2:"ใช่ ไอคอนการ์ดจะเปลี่ยนเป็นรูปนั้น และในเว็บไอคอนแท็บก็เปลี่ยนด้วย", q3:"ใส่วันเกิดและช่วงเวลาอย่างไร", a3:"เลือกปี เดือน วัน และช่วงเวลาเลือกปีเริ่มกับปีสิ้นสุด (หรือปัจจุบัน)", q4:"MBTI ใส่แค่ตัวอักษรอังกฤษได้ไหม", a4:"ได้ ENTJ, infp, ENTJ-A จะได้ชื่อเล่นภาษาเกาหลีของ 16 แบบ", q5:"แนบรูปใบรับรองและไฟล์อีบุ๊กอย่างไร", a5:"ใน [แก้ไข] เลือกรูปหรือไฟล์ จะบันทึกพร้อมตัวอย่าง หนังสือใส่ลิงก์แล้วเปิดด้วย [เปิดลิงก์] ได้", q6:"ถ้าเปลี่ยนเครื่องหรือลบพลาดทำอย่างไร", a6:"บันทึกไฟล์ด้วย [บันทึกสำรอง JSON] แล้วเลือกไฟล์ด้วย [โหลด JSON] บนเครื่องใหม่", q7:"วางข้อความที่คัดลอกไว้ที่ไหน", a7:"วางใน Notion จะเป็นหัวข้อและรายการ ในแชทหรือเมลอ่านเหมือนเรซูเม่ ถ้าคัดลอกไม่ได้จะมีกล่องข้อความ ให้กดค้างเพื่อคัดลอก", q7e:"จะลบตัวอย่างแล้วใส่ข้อมูลของฉันอย่างไร", a7e:"กด [เริ่มด้วยข้อมูลของฉัน (รีเซ็ต)] ด้านล่างเพื่อล้างตัวอย่าง กรอกช่องว่างแล้วกดบันทึก"},
+"id":{ttl:"Perkenalan", s1s:"Nama · Lahir · Afiliasi", s3s:"Perusahaan · Jabatan · Pekerjaan", toolsS:"Tempel ke Notion atau chat, simpan berkas, atau pulihkan.", toolsNote:"Perubahan hanya tersimpan di perangkat ini (termasuk foto dan berkas).", toolsNoteExt:"Isian hanya tersimpan di peramban ini, tidak dikirim ke server.", footNote:"JinHo Jung · Perkenalan", footNoteExt:"Templat perkenalan · Pickle Studio", fDesc:"Isi", fRole:"Jabatan", fTitle:"Judul", fTask:"Pekerjaan", now:"Sekarang", fStart:"Tahun mulai", fEnd:"Tahun selesai", saveFail:"Penyimpanan penuh. Pakai foto atau berkas lebih kecil.", birthY:"Tahun", birthM:"Bulan", birthD:"Tanggal", phoneHint:"Ketik angka saja, tanda - ditambahkan otomatis.", orgAdd:"Tambah afiliasi", fOrgName:"Afiliasi", eduAdd:"Tambah pendidikan", fSchool:"Sekolah", fMajor:"Jurusan", max5:"Maksimal 5 entri.", mbtiHint:"Cukup huruf — julukan Korea ditambahkan. (mis. ENTJ-A → Komandan)", photoAdd:"Tambah foto", photoChange:"Ganti foto", photoRemove:"Hapus foto", photoQ:"Hapus foto profil?", photoDone:"Foto ditambahkan.", photoGone:"Foto dihapus.", photoBig:"Foto tidak terbaca. Coba foto lain.", certsImg:"Foto sertifikat", imgAdd:"Lampirkan gambar", imgView:"Lihat gambar", bookFile:"Berkas terlampir", fileAdd:"Lampirkan berkas", fileRemove:"Hapus berkas", fileOpen:"Buka berkas", urlLabel:"Tautan web (URL)", urlOpen:"Buka tautan", urlHint:"Masukkan alamat yang diawali https://", fileBig:"Berkas terlalu besar. Maksimal 600 KB.", extReset:"Mulai dengan info saya (atur ulang)", extResetQ:"Hapus contoh dan isi info Anda? Isi sekarang akan hilang.", extResetDone:"Siap. Isi kolom kosong dengan info Anda.", manSub:"Cara pakai dan pertanyaan umum", manStepH:"Panduan singkat", m1:"Ketuk foto di kartu untuk menambah foto Anda. Ganti atau hapus kapan saja.", m2:"Buka bagian, ketuk Edit, isi kolom. Tanggal lahir dan periode dipilih dari kotak gulir.", m4:"Di bawah, [Salin · Cadangan] menyalin teks untuk Notion/chat atau menyimpan berkas JSON.", m4ext:"Di bawah simpan berkas JSON dan pakai [Mulai dengan info saya] untuk mengisi milik Anda.", q1:"Di mana perubahan disimpan?", a1:"Hanya di penyimpanan layar ini (perangkat atau peramban). Tidak dikirim ke server.", q2:"Apakah foto jadi ikon juga?", a2:"Ya. Ikon kartu menjadi foto itu, dan di web ikon tab juga berubah.", q3:"Bagaimana mengisi tanggal dan periode?", a3:"Pilih tahun, bulan, tanggal; pengalaman pilih tahun mulai dan selesai (atau Sekarang).", q4:"MBTI cukup huruf Inggris?", a4:"Ya. ENTJ, infp, ENTJ-A otomatis diberi julukan Korea 16 tipe.", q5:"Bagaimana melampirkan foto sertifikat dan berkas buku?", a5:"Di [Edit], pilih gambar atau berkas — tersimpan dengan pratinjau. Buku bisa diberi tautan dan dibuka dengan [Buka tautan].", q6:"Kalau ganti perangkat atau salah hapus?", a6:"Simpan berkas dengan [Simpan cadangan JSON], lalu pilih di perangkat baru dengan [Muat JSON].", q7:"Tempel teks yang disalin di mana?", a7:"Di Notion menjadi judul dan daftar; di chat atau email terbaca seperti CV. Jika penyalinan diblokir, kotak teks terbuka — tekan lama untuk menyalin.", q7e:"Bagaimana mengganti contoh dengan info saya?", a7e:"Ketuk [Mulai dengan info saya (atur ulang)] di bawah untuk menghapus contoh. Isi kolom lalu Simpan."},
+"pt":{ttl:"Apresentação", s1s:"Nome · Nascimento · Vínculo", s3s:"Empresa · Cargo · Atividades", toolsS:"Cole no Notion ou chat, guarde um arquivo, restaure.", toolsNote:"As mudanças ficam só neste dispositivo (fotos e arquivos).", toolsNoteExt:"O que você digita fica só neste navegador. Nada é enviado.", footNote:"JinHo Jung · Apresentação", footNoteExt:"Modelo de apresentação · Pickle Studio", fDesc:"Conteúdo", fRole:"Cargo", fTitle:"Título", fTask:"Atividades", now:"Atual", fStart:"Ano de início", fEnd:"Ano de fim", saveFail:"Sem espaço. Use fotos ou arquivos menores.", birthY:"Ano", birthM:"Mês", birthD:"Dia", phoneHint:"Digite só números; os hifens entram sozinhos.", orgAdd:"Adicionar vínculo", fOrgName:"Vínculo", eduAdd:"Adicionar formação", fSchool:"Instituição", fMajor:"Curso", max5:"Até 5 itens.", mbtiHint:"Só letras: o apelido coreano é incluído. (ex.: ENTJ-A → Comandante)", photoAdd:"Adicionar foto", photoChange:"Trocar foto", photoRemove:"Remover foto", photoQ:"Remover a foto de perfil?", photoDone:"Foto adicionada.", photoGone:"Foto removida.", photoBig:"Não foi possível ler a foto. Tente outra.", certsImg:"Foto do certificado", imgAdd:"Anexar imagem", imgView:"Ver imagem", bookFile:"Arquivo anexado", fileAdd:"Anexar arquivo", fileRemove:"Remover arquivo", fileOpen:"Abrir arquivo", urlLabel:"Link web (URL)", urlOpen:"Abrir link", urlHint:"Digite um endereço que comece com https://", fileBig:"Arquivo grande demais. Até 600 KB.", extReset:"Começar com meus dados (reiniciar)", extResetQ:"Limpar o exemplo e usar seus dados? O conteúdo atual será perdido.", extResetDone:"Pronto. Preencha os campos com seus dados.", manSub:"Como usar e perguntas frequentes", manStepH:"Guia rápido", m1:"Toque na foto do cartão para adicionar a sua. Troque ou remova quando quiser.", m2:"Abra a seção, toque Editar e preencha. Datas são escolhidas em caixas de rolagem.", m4:"No fim, [Copiar · Backup] copia o texto para Notion/chat ou guarda um JSON.", m4ext:"No fim guarde um JSON e use [Começar com meus dados] para os seus dados.", q1:"Onde as mudanças são salvas?", a1:"Só no armazenamento desta tela (dispositivo ou navegador). Nada é enviado.", q2:"A foto também vira ícone?", a2:"Sim. O ícone do cartão vira essa foto e, na web, o ícone da aba também.", q3:"Como preencho a data e os períodos?", a3:"Escolha ano, mês e dia; na experiência, ano de início e fim (ou Atual).", q4:"O MBTI basta em inglês?", a4:"Sim. ENTJ, infp ou ENTJ-A recebem o apelido coreano dos 16 tipos.", q5:"Como anexo foto de certificado e arquivo de livro?", a5:"Em [Editar], escolha a imagem ou o arquivo: salva com prévia. Livros podem ter link e abrir em [Abrir link].", q6:"E se eu trocar de dispositivo ou apagar algo?", a6:"Salve um arquivo em [Salvar backup JSON] e escolha-o em [Carregar JSON] no novo aparelho.", q7:"Onde colo o texto copiado?", a7:"No Notion vira títulos e listas; em chat ou e-mail lê-se como um CV. Se a cópia for bloqueada, abre uma caixa de texto — toque e segure.", q7e:"Como troco o exemplo pelos meus dados?", a7e:"Toque em [Começar com meus dados (reiniciar)] no fim para limpar o exemplo. Preencha e Salve."},
+"it":{ttl:"Presentazione", s1s:"Nome · Nascita · Affiliazione", s3s:"Azienda · Ruolo · Attività", toolsS:"Incolla in Notion o chat, salva un file, ripristina.", toolsNote:"Le modifiche restano solo su questo dispositivo (foto e file).", toolsNoteExt:"Ciò che inserisci resta solo in questo browser. Nulla viene inviato.", footNote:"JinHo Jung · Presentazione", footNoteExt:"Modello presentazione · Pickle Studio", fDesc:"Contenuto", fRole:"Ruolo", fTitle:"Titolo", fTask:"Attività", now:"Attuale", fStart:"Anno di inizio", fEnd:"Anno di fine", saveFail:"Spazio insufficiente. Usa foto o file più piccoli.", birthY:"Anno", birthM:"Mese", birthD:"Giorno", phoneHint:"Digita solo numeri: i trattini si aggiungono.", orgAdd:"Aggiungi affiliazione", fOrgName:"Affiliazione", eduAdd:"Aggiungi formazione", fSchool:"Istituto", fMajor:"Indirizzo", max5:"Fino a 5 voci.", mbtiHint:"Solo lettere: il soprannome coreano viene aggiunto. (es. ENTJ-A → Comandante)", photoAdd:"Aggiungi foto", photoChange:"Cambia foto", photoRemove:"Rimuovi foto", photoQ:"Rimuovere la foto profilo?", photoDone:"Foto aggiunta.", photoGone:"Foto rimossa.", photoBig:"Impossibile leggere la foto. Provane un'altra.", certsImg:"Foto del certificato", imgAdd:"Allega immagine", imgView:"Vedi immagine", bookFile:"File allegato", fileAdd:"Allega file", fileRemove:"Rimuovi file", fileOpen:"Apri file", urlLabel:"Link web (URL)", urlOpen:"Apri link", urlHint:"Inserisci un indirizzo che inizia con https://", fileBig:"File troppo grande. Massimo 600 KB.", extReset:"Ricomincia con i miei dati (azzera)", extResetQ:"Cancellare l'esempio e usare i tuoi dati? Il contenuto attuale andrà perso.", extResetDone:"Pronto. Compila i campi con i tuoi dati.", manSub:"Come si usa e domande frequenti", manStepH:"Guida rapida", m1:"Tocca la foto nella scheda per aggiungere la tua. Cambiala o rimuovila quando vuoi.", m2:"Apri la sezione, tocca Modifica e compila. Date scelte da caselle a scorrimento.", m4:"In fondo, [Copia · Backup] copia il testo per Notion/chat o salva un file JSON.", m4ext:"In fondo salva un JSON e usa [Ricomincia con i miei dati] per i tuoi dati.", q1:"Dove vengono salvate le modifiche?", a1:"Solo nella memoria di questa schermata (dispositivo o browser). Nulla viene inviato.", q2:"La foto diventa anche icona?", a2:"Sì. L’icona della scheda diventa quella foto e, sul web, anche quella della linguetta.", q3:"Come inserisco data e periodi?", a3:"Scegli anno, mese e giorno; per le esperienze anno di inizio e fine (o Attuale).", q4:"Basta il MBTI in inglese?", a4:"Sì. ENTJ, infp o ENTJ-A ricevono il soprannome coreano dei 16 tipi.", q5:"Come allego foto e file?", a5:"In [Modifica] scegli immagine o file: salvato con anteprima. Per i libri un link si apre con [Apri link].", q6:"Se cambio dispositivo o cancello?", a6:"Salva un file con [Salva backup JSON] e sceglilo con [Carica JSON] sul nuovo dispositivo.", q7:"Dove incollo il testo copiato?", a7:"In Notion diventano titoli ed elenchi; in chat o mail si legge come un CV. Se la copia è bloccata appare una casella: tieni premuto.", q7e:"Come sostituisco l’esempio con i miei dati?", a7e:"Tocca [Ricomincia con i miei dati (azzera)] in fondo per cancellare l’esempio. Compila e Salva."},
+"ru":{ttl:"О себе", s1s:"Имя · Дата рождения · Организация", s3s:"Компания · Должность · Работа", toolsS:"Вставить в Notion или чат, сохранить файл, восстановить.", toolsNote:"Изменения хранятся только на этом устройстве (фото и файлы).", toolsNoteExt:"Введённое хранится только в этом браузере. На сервер не отправляется.", footNote:"Чон Джин Хо · О себе", footNoteExt:"Шаблон «О себе» · Pickle Studio", fDesc:"Содержание", fRole:"Должность", fTitle:"Название", fTask:"Работа", now:"Сейчас", fStart:"Год начала", fEnd:"Год окончания", saveFail:"Недостаточно места. Используйте фото или файлы меньше.", birthY:"Год", birthM:"Месяц", birthD:"День", phoneHint:"Только цифры — дефисы добавятся сами.", orgAdd:"Добавить организацию", fOrgName:"Организация", eduAdd:"Добавить образование", fSchool:"Учебное заведение", fMajor:"Специальность", max5:"До 5 записей.", mbtiHint:"Только буквы — корейское прозвище добавится. (напр. ENTJ-A → Командир)", photoAdd:"Добавить фото", photoChange:"Сменить фото", photoRemove:"Удалить фото", photoQ:"Удалить фото профиля?", photoDone:"Фото добавлено.", photoGone:"Фото удалено.", photoBig:"Не удалось прочитать фото. Попробуйте другую.", certsImg:"Фото сертификата", imgAdd:"Прикрепить фото", imgView:"Открыть фото", bookFile:"Прикреплённый файл", fileAdd:"Прикрепить файл", fileRemove:"Удалить файл", fileOpen:"Открыть файл", urlLabel:"Веб-ссылка (URL)", urlOpen:"Открыть ссылку", urlHint:"Введите адрес, начиная с https://", fileBig:"Файл слишком большой. До 600 КБ.", extReset:"Начать со своих данных (сброс)", extResetQ:"Очистить пример и ввести свои данные? Текущее содержимое исчезнет.", extResetDone:"Готово. Заполните поля своими данными.", manSub:"Как пользоваться и частые вопросы", manStepH:"Краткая инструкция", m1:"Нажмите на фото в карточке, чтобы добавить своё. Менять и удалять можно в любой момент.", m2:"Откройте раздел, нажмите «Изменить» и заполните. Даты выбираются в списках.", m4:"Внизу [Копировать · Резервная копия] копирует текст для Notion или чата либо сохраняет JSON.", m4ext:"Внизу сохраните JSON и нажмите [Начать со своих данных], чтобы ввести свои.", q1:"Где сохраняются изменения?", a1:"Только в хранилище этого экрана (устройство или браузер). На сервер не отправляется.", q2:"Фото станет и значком?", a2:"Да. Значок карточки станет этим фото, а в веб-версии — и значок вкладки.", q3:"Как ввести дату и периоды?", a3:"Выберите год, месяц и день; для опыта — год начала и окончания (или Сейчас).", q4:"Достаточно MBTI латиницей?", a4:"Да. Для ENTJ, infp или ENTJ-A корейское прозвище всех 16 типов добавится само.", q5:"Как прикрепить фото сертификата или файл книги?", a5:"В [Изменить] выберите фото или файл — сохранится с предпросмотром. Для книги можно добавить ссылку и открыть её кнопкой [Открыть ссылку].", q6:"А если сменить устройство или удалить?", a6:"Сохраните файл кнопкой [Сохранить JSON] и выберите его кнопкой [Загрузить JSON] на новом устройстве.", q7:"Куда вставлять скопированный текст?", a7:"В Notion это заголовки и списки, в чате или письме — текст как резюме. Если копирование заблокировано, откроется поле — нажмите и удерживайте.", q7e:"Как заменить пример своими данными?", a7e:"Нажмите внизу [Начать со своих данных (сброс)], чтобы очистить пример. Заполните поля и нажмите «Сохранить»."},
+"ar":{ttl:"نبذة شخصية", s1s:"الاسم · الميلاد · الانتماء", s3s:"الشركة · المنصب · العمل", toolsS:"الصق في Notion أو الدردشة، واحفظ ملفًا أو استعده.", toolsNote:"تبقى التعديلات في تخزين هذا الجهاز فقط (الصور والملفات أيضًا).", toolsNoteExt:"ما تكتبه يُحفظ في هذا المتصفح فقط ولا يُرسل إلى خادم.", footNote:"جينهو جونغ · نبذة شخصية", footNoteExt:"قالب نبذة شخصية · Pickle Studio", fDesc:"المحتوى", fRole:"المنصب", fTitle:"العنوان", fTask:"العمل", now:"حتى الآن", fStart:"سنة البداية", fEnd:"سنة النهاية", saveFail:"المساحة غير كافية. استخدم صورًا أو ملفات أصغر.", birthY:"سنة", birthM:"شهر", birthD:"يوم", phoneHint:"أدخل الأرقام فقط وتُضاف الشرطات تلقائيًا.", orgAdd:"إضافة انتماء", fOrgName:"الانتماء", eduAdd:"إضافة تعليم", fSchool:"المدرسة", fMajor:"التخصص", max5:"حتى 5 عناصر.", mbtiHint:"الحروف فقط — يُضاف اللقب الكوري. (مثال: ENTJ-A → القائد)", photoAdd:"إضافة صورة", photoChange:"تغيير الصورة", photoRemove:"حذف الصورة", photoQ:"هل تريد حذف صورة الملف؟", photoDone:"تمت إضافة الصورة.", photoGone:"تم حذف الصورة.", photoBig:"تعذّرت قراءة الصورة. جرّب صورة أخرى.", certsImg:"صورة الشهادة", imgAdd:"إرفاق صورة", imgView:"عرض الصورة", bookFile:"ملف مرفق", fileAdd:"إرفاق ملف", fileRemove:"حذف الملف", fileOpen:"فتح الملف", urlLabel:"رابط الويب (URL)", urlOpen:"فتح الرابط", urlHint:"أدخل عنوانًا يبدأ بـ https://", fileBig:"الملف كبير جدًا. الحد 600 كيلوبايت.", extReset:"البدء ببياناتي (تصفير)", extResetQ:"هل تريد مسح المثال والبدء ببياناتك؟ سيضيع المحتوى الحالي.", extResetDone:"جاهز. املأ الحقول الفارغة ببياناتك.", manSub:"طريقة الاستخدام والأسئلة الشائعة", manStepH:"دليل سريع", m1:"اضغط الصورة في البطاقة لإضافة صورتك، ويمكنك تغييرها أو حذفها في أي وقت.", m2:"افتح القسم واضغط تعديل لملء الحقول. التاريخ والفترات تُختار من قوائم تمرير.", m4:"في الأسفل [نسخ · نسخة احتياطية] ينسخ النص إلى Notion أو الدردشة أو يحفظ ملف JSON.", m4ext:"في الأسفل احفظ ملف JSON واستخدم [البدء ببياناتي] لإدخال بياناتك.", q1:"أين تُحفظ التعديلات؟", a1:"في تخزين هذه الشاشة فقط (الجهاز أو المتصفح). لا يُرسل إلى خادم.", q2:"هل تصبح الصورة أيقونة أيضًا؟", a2:"نعم. تصبح أيقونة البطاقة تلك الصورة، وفي الويب تتغير أيقونة التبويب أيضًا.", q3:"كيف أدخل التاريخ والفترات؟", a3:"اختر السنة والشهر واليوم، وللخبرات سنة البداية والنهاية (أو حتى الآن).", q4:"هل يكفي إدخال MBTI بالإنجليزية؟", a4:"نعم. ENTJ أو infp أو ENTJ-A يأخذ اللقب الكوري للأنماط الـ16 تلقائيًا.", q5:"كيف أرفق صورة شهادة أو ملف كتاب؟", a5:"في [تعديل] اختر الصورة أو الملف ليُحفظ مع معاينة. وللكتب يمكن إضافة رابط ويُفتح بـ[فتح الرابط].", q6:"ماذا لو غيّرت الجهاز أو حذفت شيئًا؟", a6:"احفظ ملفًا بـ[حفظ نسخة JSON] ثم اختره بـ[تحميل JSON] على الجهاز الجديد.", q7:"أين ألصق النص المنسوخ؟", a7:"في Notion تصبح عناوين وقوائم، وفي الدردشة أو البريد تُقرأ كسيرة ذاتية. إن مُنع النسخ تُفتح خانة نص — اضغط مطوّلًا للنسخ.", q7e:"كيف أستبدل المثال ببياناتي؟", a7e:"اضغط [البدء ببياناتي (تصفير)] في الأسفل لمسح المثال. املأ الحقول ثم اضغط حفظ."},
+"hi":{ttl:"स्व-परिचय", s1s:"नाम · जन्म · संस्था", s3s:"कंपनी · पद · कार्य", toolsS:"Notion या चैट में चिपकाएँ, फ़ाइल सहेजें या बहाल करें।", toolsNote:"बदलाव केवल इस डिवाइस में रहते हैं (फ़ोटो और फ़ाइलें भी)।", toolsNoteExt:"जो लिखते हैं वह केवल इस ब्राउज़र में रहता है, सर्वर पर नहीं जाता।", footNote:"JinHo Jung · स्व-परिचय", footNoteExt:"स्व-परिचय टेम्पलेट · Pickle Studio", fDesc:"विवरण", fRole:"पद", fTitle:"शीर्षक", fTask:"कार्य", now:"वर्तमान", fStart:"आरंभ वर्ष", fEnd:"अंत वर्ष", saveFail:"संग्रहण भर गया। छोटी फ़ोटो या फ़ाइलें चुनें।", birthY:"वर्ष", birthM:"माह", birthD:"दिन", phoneHint:"केवल अंक लिखें, - स्वयं जुड़ जाएगा।", orgAdd:"संस्था जोड़ें", fOrgName:"संस्था", eduAdd:"शिक्षा जोड़ें", fSchool:"संस्थान", fMajor:"विषय", max5:"5 तक प्रविष्टियाँ।", mbtiHint:"केवल अक्षर — कोरियाई उपनाम जुड़ जाता है। (उदा. ENTJ-A → कमांडर)", photoAdd:"फ़ोटो जोड़ें", photoChange:"फ़ोटो बदलें", photoRemove:"फ़ोटो हटाएँ", photoQ:"प्रोफ़ाइल फ़ोटो हटाएँ?", photoDone:"फ़ोटो जोड़ी गई।", photoGone:"फ़ोटो हटाई गई।", photoBig:"फ़ोटो पढ़ी नहीं जा सकी। दूसरी आज़माएँ।", certsImg:"प्रमाणपत्र फ़ोटो", imgAdd:"फ़ोटो संलग्न करें", imgView:"फ़ोटो देखें", bookFile:"संलग्न फ़ाइल", fileAdd:"फ़ाइल संलग्न करें", fileRemove:"फ़ाइल हटाएँ", fileOpen:"फ़ाइल खोलें", urlLabel:"वेब लिंक (URL)", urlOpen:"लिंक खोलें", urlHint:"https:// से शुरू होने वाला पता लिखें।", fileBig:"फ़ाइल बहुत बड़ी है। 600KB तक संलग्न कर सकते हैं।", extReset:"अपनी जानकारी से शुरू करें (रीसेट)", extResetQ:"उदाहरण हटाकर अपनी जानकारी भरें? मौजूदा सामग्री चली जाएगी।", extResetDone:"तैयार। खाली खानों में अपनी जानकारी भरें।", manSub:"उपयोग और सामान्य प्रश्न", manStepH:"संक्षिप्त मार्गदर्शन", m1:"कार्ड की फ़ोटो दबाकर अपनी फ़ोटो जोड़ें। कभी भी बदलें या हटाएँ।", m2:"अनुभाग खोलें, संपादित दबाएँ और भरें। जन्मतिथि और अवधि स्क्रॉल बॉक्स से चुनें।", m4:"नीचे [कॉपी · बैकअप] Notion/चैट के लिए टेक्स्ट कॉपी करता है या JSON फ़ाइल रखता है।", m4ext:"नीचे JSON सहेजें और [अपनी जानकारी से शुरू करें] से अपनी जानकारी भरें।", q1:"बदलाव कहाँ सहेजे जाते हैं?", a1:"केवल इस स्क्रीन के स्टोरेज में (डिवाइस या ब्राउज़र)। सर्वर पर नहीं जाता।", q2:"फ़ोटो आइकन भी बनती है?", a2:"हाँ। कार्ड का आइकन वह फ़ोटो बन जाता है, वेब में टैब आइकन भी बदलता है।", q3:"जन्मतिथि और अवधि कैसे भरें?", a3:"वर्ष, माह, दिन चुनें; अनुभव के लिए आरंभ व अंत वर्ष (या वर्तमान) चुनें।", q4:"MBTI केवल अंग्रेज़ी में लिख सकते हैं?", a4:"हाँ। ENTJ, infp, ENTJ-A पर 16 प्रकार का कोरियाई उपनाम स्वयं जुड़ता है।", q5:"प्रमाणपत्र फ़ोटो और ई-पुस्तक फ़ाइल कैसे जोड़ें?", a5:"संपादित में फ़ोटो या फ़ाइल चुनें — पूर्वावलोकन के साथ सहेजी जाती है। किताब में लिंक जोड़कर [लिंक खोलें] से खोल सकते हैं।", q6:"डिवाइस बदले या गलती से मिटा दें तो?", a6:"[JSON बैकअप सहेजें] से फ़ाइल सहेजें और नए डिवाइस पर [JSON लोड करें] से चुनें।", q7:"कॉपी किया टेक्स्ट कहाँ चिपकाएँ?", a7:"Notion में शीर्षक व सूची बनती है, चैट या मेल में CV जैसी पढ़ी जाती है। कॉपी रुके तो टेक्स्ट बॉक्स खुलता है — देर तक दबाकर कॉपी करें।", q7e:"उदाहरण की जगह अपनी जानकारी कैसे भरें?", a7e:"नीचे [अपनी जानकारी से शुरू करें (रीसेट)] दबाएँ, उदाहरण मिट जाएगा। खाली खाने भरें और सहेजें।"},
+"mn":{ttl:"Танилцуулга", s1s:"Нэр · Төрсөн · Харьяалал", s3s:"Компани · Албан тушаал · Ажил", toolsS:"Notion эсвэл чатад буулгах, файлаар хадгалах, сэргээх.", toolsNote:"Өөрчлөлт зөвхөн энэ төхөөрөмжид хадгалагдана (зураг, файл ч мөн).", toolsNoteExt:"Оруулсан зүйл зөвхөн энэ хөтчид хадгалагдана. Сервер рүү илгээхгүй.", footNote:"Жин Хо Жун · Танилцуулга", footNoteExt:"Танилцуулгын загвар · Pickle Studio", fDesc:"Агуулга", fRole:"Албан тушаал", fTitle:"Гарчиг", fTask:"Ажил", now:"Одоо", fStart:"Эхлэх он", fEnd:"Дуусах он", saveFail:"Санах ой хүрэлцэхгүй. Жижиг зураг эсвэл файл сонгоно уу.", birthY:"Он", birthM:"Сар", birthD:"Өдөр", phoneHint:"Зөвхөн тоо бичнэ, - тэмдэг өөрөө нэмэгдэнэ.", orgAdd:"Харьяалал нэмэх", fOrgName:"Харьяалал", eduAdd:"Боловсрол нэмэх", fSchool:"Сургууль", fMajor:"Мэргэжил", max5:"Хамгийн ихдээ 5.", mbtiHint:"Зөвхөн үсэг бичнэ — солонгос хоч нэмэгдэнэ. (жишээ: ENTJ-A → Удирдагч)", photoAdd:"Зураг нэмэх", photoChange:"Зураг солих", photoRemove:"Зураг устгах", photoQ:"Профайл зургийг устгах уу?", photoDone:"Зураг нэмлээ.", photoGone:"Зураг устлаа.", photoBig:"Зургийг уншиж чадсангүй. Өөр зураг сонгоно уу.", certsImg:"Гэрчилгээний зураг", imgAdd:"Зураг хавсаргах", imgView:"Зураг үзэх", bookFile:"Хавсаргасан файл", fileAdd:"Файл хавсаргах", fileRemove:"Файл устгах", fileOpen:"Файл нээх", urlLabel:"Вэб холбоос (URL)", urlOpen:"Холбоос нээх", urlHint:"https:// -ээр эхэлсэн хаяг бичнэ үү.", fileBig:"Файл хэт том байна. 600KB хүртэл хавсаргана.", extReset:"Өөрийн мэдээлэлээр эхлэх (шинэчлэх)", extResetQ:"Жишээг устгаад өөрийн мэдээллээр эхлэх үү? Одоогийн агуулга арилна.", extResetDone:"Бэлэн боллоо. Хоосон нүдээ бөглөнө үү.", manSub:"Хэрэглэх арга ба түгээмэл асуулт", manStepH:"Товч заавар", m1:"Карт дээрх зургийг дарж өөрийн зургаа нэмнэ. Хүссэн үедээ сольж, устгаж болно.", m2:"Хэсгээ нээж, Засах дарж бөглөнө. Төрсөн өдөр, хугацааг гүйлгэх хайрцгаас сонгоно.", m4:"Доорх [Хуулах · Нөөцлөх] нь Notion/чатад зориулсан текстийг хуулж, эсвэл JSON файл хадгална.", m4ext:"Доор JSON хадгалж, [Өөрийн мэдээлэлээр эхлэх] товчоор өөрийн мэдээллээ бөглөнө.", q1:"Өөрчлөлт хаана хадгалагдах вэ?", a1:"Зөвхөн энэ дэлгэцийн санах ойд (төхөөрөмж эсвэл хөтөч). Сервер рүү илгээхгүй.", q2:"Зураг тэмдэг болох уу?", a2:"Тийм. Картын тэмдэг тэр зураг болж, вэб дээр табын тэмдэг ч өөрчлөгдөнө.", q3:"Төрсөн өдөр, хугацааг хэрхэн оруулах вэ?", a3:"Он, сар, өдрийг сонгоно; ажлын хугацаанд эхлэх, дуусах он (эсвэл Одоо)-ыг сонгоно.", q4:"MBTI-г зөвхөн англи үсгээр бичиж болох уу?", a4:"Тийм. ENTJ, infp, ENTJ-A гэх мэтээр бичихэд 16 төрлийн солонгос хоч автоматаар нэмэгдэнэ.", q5:"Гэрчилгээний зураг, цахим номын файлыг хэрхэн хавсаргах вэ?", a5:"Засах дээр зураг эсвэл файл сонгоход урьдчилан харахтай хадгалагдана. Номын вэб холбоосыг [Холбоос нээх]-ээр нээнэ.", q6:"Төхөөрөмж солих эсвэл санамсаргүй устгавал?", a6:"[JSON нөөц хадгалах]-аар файл хадгалаад, шинэ төхөөрөмж дээр [JSON ачаалах]-аар сонгоно.", q7:"Хуулсан текстийг хаана буулгах вэ?", a7:"Notion дээр гарчиг, жагсаалт болно; чат, мэйлд CV шиг уншигдана. Хуулах боломжгүй бол текст хайрцаг нээгдэнэ — удаан дарж хуулна.", q7e:"Жишээг өөрийн мэдээллээр хэрхэн солих вэ?", a7e:"Доорх [Өөрийн мэдээлэлээр эхлэх (шинэчлэх)] дарж жишээг устгана. Нүдээ бөглөөд Хадгалах дарна."},
+};
+(function(){Object.keys(I18N_ADD).forEach(function(l){if(!I18N[l])I18N[l]={};var d=I18N_ADD[l];for(var k in d){I18N[l][k]=d[k];}});})();
+
+(function(){
+'use strict';
+
+var LANGS=['ko','en','ja','zh','zh-TW','es','fr','de','vi','th','id','pt','it','ru','ar','hi','mn'];
+var LNAME={
+  ko:'한국어',en:'English (영어)',ja:'日本語 (일본어)',zh:'中文(简体) (중국어 간체)','zh-TW':'中文(繁體) (중국어 번체)',
+  es:'Español (스페인어)',fr:'Français (프랑스어)',de:'Deutsch (독일어)',vi:'Tiếng Việt (베트남어)',th:'ไทย (태국어)',
+  id:'Bahasa Indonesia (인도네시아어)',pt:'Português (포르투갈어)',it:'Italiano (이탈리아어)',ru:'Русский (러시아어)',
+  ar:'العربية (아랍어)',hi:'हिन्दी (힌디어)',mn:'Монгол (몽골어)'
+};
+
+/* ── 기본 데이터 ─────────────────────────────────── */
+var CY=new Date().getFullYear();
+var YEARS=[]; for(var yy=CY; yy>=1930; yy--) YEARS.push(String(yy));
+var DEFPHONE = EXT ? '010-0000-0000' : '';
+
+var MBTI={
+  ISTJ:'논리주의자',ISFJ:'수호자',INFJ:'옹호자',INTJ:'전략가',
+  ISTP:'재주꾼',ISFP:'예술가',INFP:'중재자',INTP:'사색가',
+  ESTP:'사업가',ESFP:'연예인',ENFP:'활동가',ENTP:'변론가',
+  ESTJ:'관리자',ESFJ:'외교관',ENFJ:'사회운동가',ENTJ:'통솔자'
+};
+
+var DEFAULT={
+  basics:[
+    {ki:'b_name',v:'정진호 (JinHo Jung)'},
+    {ki:'b_birth',v:'1962-11-20'},
+    {ki:'b_email',v:'jinhonet@gmail.com'},
+    {ki:'b_phone',v:DEFPHONE},
+    {ki:'b_org',list:[{n:'㈜엠파트너스',t:'대표'},{n:'피클 스튜디오',t:'대표'},{n:'Datoz㈜',t:'수석 컨설턴트'}]},
+    {ki:'b_edu',list:[{s:'성균관대학교',m:'경영학과'}]},
+    {ki:'b_mbti',v:'ENTJ-A'}
+  ],
+  summary:'대기업 10년, 글로벌 기업 1년, 벤처 기업 24년 경험. Notion 활용 비즈니스·정부지원사업·SNS 마케팅·AI 교육 및 컨설팅 전문가.',
+  careers:[
+    {c:'현대자동차㈜',r:'과장',y1:'1991',y2:'1999',d:'마케팅 조사/통계 분석, 제도 개선/신경영혁신, 신사업 기획/경영전략, 인재개발원 운영'},
+    {c:'푸르덴셜생명보험㈜',r:'LP',y1:'1999',y2:'2000',d:'라이프플래너'},
+    {c:'엠디에스플래닝㈜',r:'이사',y1:'2000',y2:'2001',d:'무선 LED 전광판 신사업 본부장, 전국 대리점/유통 시스템 구축'},
+    {c:'㈜엠파트너스',r:'대표',y1:'2001',y2:'현재',d:'Display System, Web Program/Solution/Contents 기획·개발, Notion ERP 컨설팅·구축'},
+    {c:'Datoz㈜',r:'수석 컨설턴트',y1:'2023',y2:'현재',d:'정부지원사업·중소기업 마케팅/경영 컨설팅\n스마트공장 MES/ERP'},
+    {c:'㈜푸름넷인재개발원',r:'원장 겸 CMO',y1:'',y2:'현재',d:''},
+    {c:'피클 스튜디오',r:'대표',y1:'2026',y2:'현재',d:'AI 교육 콘텐츠·1인 AI 스튜디오'}
+  ],
+  certs:[
+    {t:'AI데이터전문가',d:'인공지능데이터전문가'},
+    {t:'CS리더스전문가 1급',d:''},
+    {t:'부동산투자전문가 1급',d:''}
+  ],
+  books:[
+    {t:'『정부지원사업 100% 성공하기』',d:'공저'},
+    {t:'『AI로 사업계획서 쉽게 작성하기』',d:''},
+    {t:'『Prosalesmanship 8 steps』',d:''},
+    {t:'『Marketing 전략 수립 Tool Kit』',d:''}
+  ],
+  skills:[
+    {t:'Notion',d:'ERP·홈페이지·DB·템플릿 고급'},
+    {t:'Web 기획·개발',d:'HTML/CSS/JS/Node.js/MySQL'},
+    {t:'컨설팅',d:'사업계획서·경영전략·정부지원사업'},
+    {t:'SNS 마케팅',d:'유튜브·블로그·밴드 등'},
+    {t:'생성형 AI',d:'chatGPT, Gemini, Claude, Grok, 카나, 뤼튼 등'},
+    {t:'Agent AI',d:'muse, Pickle AI'}
+  ]
+};
+
+var EMPTY={
+  basics:[
+    {ki:'b_name',v:''},{ki:'b_birth',v:''},{ki:'b_email',v:''},{ki:'b_phone',v:''},
+    {ki:'b_org',list:[]},{ki:'b_edu',list:[]},{ki:'b_mbti',v:''}
+  ],
+  summary:'',careers:[],certs:[],books:[],skills:[]
+};
+
+var KEYS={basics:'pm.basics',summary:'pm.summary',careers:'pm.careers',certs:'pm.certs',books:'pm.books',skills:'pm.skills'};
+var KINDS=['basics','summary','careers','certs','books','skills'];
+var SECMAP={basics:'sec-basics',summary:'sec-summary',careers:'sec-careers',certs:'sec-certs',books:'sec-books',skills:'sec-skills'};
+var BORDER=['b_name','b_birth','b_email','b_phone','b_org','b_edu','b_mbti'];
+var PKEYS=['pm.photo'];
+
+var lang='ko';
+var D={};
+var photo='';
+var edit={};
+var confirmDel={};
+var pendingDoc=null;
+
+/* ── 유틸 ───────────────────────────────────────── */
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function t(k){
+  var d=I18N[lang];
+  if(d && d[k]!=null) return d[k];
+  return (I18N.ko && I18N.ko[k]!=null) ? I18N.ko[k] : k;
+}
+function esc(s){
+  return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function pad(n){ n=String(n); return n.length<2? '0'+n : n; }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+/* ── 전화번호 · 생년월일 · MBTI ─────────────────── */
+function fmtPhone(v){
+  var d=String(v||'').replace(/[^0-9]/g,'');
+  if(!d) return '';
+  if(d.indexOf('82')===0 && d.length>=11) d='0'+d.slice(2);
+  if(d.indexOf('02')===0){
+    if(d.length<=2) return d;
+    if(d.length<=5) return d.slice(0,2)+'-'+d.slice(2);
+    if(d.length<=9) return d.slice(0,2)+'-'+d.slice(2,5)+'-'+d.slice(5);
+    return d.slice(0,2)+'-'+d.slice(2,6)+'-'+d.slice(6);
+  }
+  if(d.length<=3) return d;
+  if(d.length<=6) return d.slice(0,3)+'-'+d.slice(3);
+  if(d.length===7) return d.slice(0,3)+'-'+d.slice(3);
+  if(d.length<=10) return d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
+  return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7,11)+(d.length>11?'-'+d.slice(11):'');
+}
+function parseBirth(v){
+  var d=String(v||'').replace(/[^0-9]/g,'');
+  if(d.length===8) return {y:d.slice(0,4),m:String(+d.slice(4,6)),d:String(+d.slice(6,8))};
+  return {y:'',m:'',d:''};
+}
+function birthISO(y,m,d){
+  if(!y) return '';
+  var out=y;
+  if(m) out+='-'+pad(m);
+  if(m && d) out+='-'+pad(d);
+  return out;
+}
+function fmtBirth(v){
+  var o=parseBirth(v);
+  if(!o.y) return String(v||'');
+  if(lang==='ko') return o.y+'년 '+(o.m? o.m+'월 ':'')+(o.d? o.d+'일':'');
+  return o.y+'.'+(o.m? ' '+o.m+'.':'')+(o.d? ' '+o.d+'.':'');
+}
+function mbtiRaw(v){
+  var s=String(v||'').trim();
+  var m=s.match(/^([EI][NS][TF][JP])(?:\s*-?\s*([AT]))?$/i);
+  if(!m) return s;
+  return m[1].toUpperCase()+(m[2]? '-'+m[2].toUpperCase():'');
+}
+function fmtMBTI(v){
+  var s=String(v||'').trim();
+  var m=s.match(/^([EI][NS][TF][JP])(?:\s*-?\s*([AT]))?$/i);
+  if(!m) return s;
+  var code=m[1].toUpperCase()+(m[2]? '-'+m[2].toUpperCase():'');
+  var nick=MBTI[m[1].toUpperCase()];
+  return nick? code+' ('+nick+')' : code;
+}
+function daysIn(y,m){ if(!y||!m) return 31; return new Date(+y, +m, 0).getDate(); }
+
+/* ── 저장 · 불러오기 ─────────────────────────────── */
+var CMIG={
+  '현대자동차㈜ 과장':['현대자동차㈜','과장'],
+  '푸르덴셜생명보험㈜ LP':['푸르덴셜생명보험㈜','LP'],
+  '엠디에스플래닝㈜ 이사':['엠디에스플래닝㈜','이사'],
+  '㈜엠파트너스 대표':['㈜엠파트너스','대표'],
+  'Datoz㈜ 수석 컨설턴트':['Datoz㈜','수석 컨설턴트'],
+  '㈜푸름넷인재개발원 원장 겸 CMO / 피클 스튜디오 대표':['㈜푸름넷인재개발원','원장 겸 CMO']
+};
+function splitNameRole(txt){
+  if(CMIG[txt]) return CMIG[txt];
+  var s=String(txt||'').trim();
+  var i=s.indexOf(' ');
+  if(i<0) return [s,''];
+  return [s.slice(0,i), s.slice(i+1)];
+}
+function migrateBasics(arr,fill){
+  var out=[];
+  (arr||[]).forEach(function(it){
+    if(!it || typeof it!=='object') return;
+    var ki=it.ki||'';
+    var o={ki:ki,k:it.k||'',v:it.v==null?'':String(it.v)};
+    if(ki==='b_birth'){ var p=parseBirth(o.v); o.v=birthISO(p.y,p.m,p.d)||o.v; }
+    if(ki==='b_email'){ o.v=o.v.split('/')[0].trim(); }
+    if(ki==='b_phone'){ o.v=fmtPhone(o.v); }
+    if(ki==='b_mbti'){ o.v=mbtiRaw(o.v); }
+    if(ki==='b_org'){
+      if(Array.isArray(it.list)) o.list=it.list;
+      else o.list=String(o.v||'').split('/').map(function(x){
+        var s=x.trim(); if(!s) return null;
+        var n=splitNameRole(s); return {n:n[0],t:n[1]};
+      }).filter(Boolean);
+      delete o.v;
+    }
+    if(ki==='b_edu'){
+      if(Array.isArray(it.list)) o.list=it.list;
+      else o.list=String(o.v||'').split('/').map(function(x){
+        var s=x.trim(); if(!s) return null;
+        var i=s.indexOf(' ');
+        return i<0? {s:s,m:''} : {s:s.slice(0,i),m:s.slice(i+1)};
+      }).filter(Boolean);
+      delete o.v;
+    }
+    out.push(o);
+  });
+  /* 표준 순서 유지 + 사용자 추가 항목은 뒤로 */
+  var std=[],rest=[];
+  out.forEach(function(o){ if(BORDER.indexOf(o.ki)>=0) std.push(o); else rest.push(o); });
+  std.sort(function(a,b){ return BORDER.indexOf(a.ki)-BORDER.indexOf(b.ki); });
+  if(fill){
+    BORDER.forEach(function(k){
+      if(!std.some(function(o){ return o.ki===k; })){
+        std.push(k==='b_org'||k==='b_edu'? {ki:k,k:'',list:[]} : {ki:k,k:'',v:''});
+      }
+    });
+    std.sort(function(a,b){ return BORDER.indexOf(a.ki)-BORDER.indexOf(b.ki); });
+  }
+  return std.concat(rest);
+}
+function migrateCareers(arr){
+  var out=[];
+  (arr||[]).forEach(function(it){
+    if(!it || typeof it!=='object') return;
+    if(it.c!=null || it.r!=null){
+      out.push({c:it.c||'',r:it.r||'',y1:it.y1||'',y2:it.y2||'',d:it.d||''});
+      return;
+    }
+    var pair=splitNameRole(it.t||'');
+    var p=String(it.p||'');
+    var y1='',y2='';
+    if(p.indexOf('~')>=0){ var s=p.split('~'); y1=(s[0]||'').trim(); y2=(s[1]||'').trim(); }
+    else if(/^\d{4}$/.test(p.trim())){ y1=p.trim(); }
+    else if(p) y2=p.trim();
+    out.push({c:pair[0],r:pair[1],y1:y1,y2:y2,d:it.d||''});
+    if(String(it.t||'').indexOf('피클 스튜디오')>=0){
+      var last=out[out.length-1];
+      var dd=last.d; last.d='';
+      out.push({c:'피클 스튜디오',r:'대표',y1:'2026',y2:'현재',d:dd||'AI 교육 콘텐츠·1인 AI 스튜디오'});
+    }
+  });
+  return out;
+}
+function loadAll(){
+  D={};
+  KINDS.forEach(function(kind){
+    var raw=lsGet(KEYS[kind]), val=null;
+    if(raw){ try{ val=JSON.parse(raw); }catch(e){ val=null; } }
+    if(val==null) val=clone(DEFAULT[kind]);
+    D[kind]=val;
+  });
+  if(typeof D.summary!=='string') D.summary=String(D.summary==null?'':D.summary);
+  KINDS.forEach(function(kind){ if(kind!=='summary' && !Array.isArray(D[kind])) D[kind]=[]; });
+  /* 저장된 값이 예전 형식이면 한 번에 옮긴다 (b_org/b_edu 가 v 문자열이면 예전 형식) */
+  var legacy=(D.basics||[]).some(function(it){
+    return it && (it.ki==='b_org'||it.ki==='b_edu') && !Array.isArray(it.list);
+  });
+  D.basics=migrateBasics(D.basics, legacy);
+  D.careers=migrateCareers(D.careers);
+  photo=lsGet(PKEYS[0])||'';
+}
+function saveKind(kind){ return lsSet(KEYS[kind], JSON.stringify(D[kind])); }
+function savePhoto(){
+  if(photo) return lsSet(PKEYS[0],photo);
+  lsDel(PKEYS[0]); return true;
+}
+
+/* ── 토스트 ─────────────────────────────────────── */
+var toastEl=null, toastTimer=0;
+function toast(msg){
+  if(!toastEl) toastEl=$('#toast');
+  if(!toastEl) return;
+  toastEl.textContent=msg;
+  toastEl.hidden=false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ toastEl.hidden=true; }, 2600);
+}
+
+/* ── 이미지 줄이기 ──────────────────────────────── */
+function shrink(file, max, quality, square, cb){
+  var fr=new FileReader();
+  fr.onerror=function(){ cb(null); };
+  fr.onload=function(){
+    var im=new Image();
+    im.onerror=function(){ cb(null); };
+    im.onload=function(){
+      try{
+        var w=im.width, h=im.height;
+        var sx=0, sy=0, sw=w, sh=h, cw, ch;
+        if(square){
+          var side=Math.min(w,h);
+          sx=Math.round((w-side)/2); sy=Math.round((h-side)/2); sw=sh=side;
+          cw=ch=Math.min(max,side);
+        }else{
+          var k=Math.min(1, max/Math.max(w,h));
+          cw=Math.max(1,Math.round(w*k)); ch=Math.max(1,Math.round(h*k));
+        }
+        var cv=document.createElement('canvas');
+        cv.width=cw; cv.height=ch;
+        var c=cv.getContext('2d');
+        c.fillStyle='#FFFFFF'; c.fillRect(0,0,cw,ch);
+        c.drawImage(im,sx,sy,sw,sh,0,0,cw,ch);
+        var url=cv.toDataURL('image/jpeg',quality||0.8);
+        cb(url && url.indexOf('data:image')===0? url : null);
+      }catch(e){ cb(null); }
+    };
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+/* ── 렌더 ───────────────────────────────────────── */
+function field(lab,ctrl){
+  return '<label class="f"><span class="f-l">'+esc(lab)+'</span>'+ctrl+'</label>';
+}
+function inp(f,v,ph,attrs){
+  return '<input class="inp" type="text" data-f="'+f+'" value="'+esc(v||'')+'" placeholder="'+esc(ph||'')+'" autocomplete="off" spellcheck="false" '+(attrs||'')+'/>';
+}
+function area(f,v){ return '<textarea class="inp" data-f="'+f+'">'+esc(v||'')+'</textarea>'; }
+function sel(f,opts,cur){
+  return '<select class="sel" data-f="'+f+'">'+opts.map(function(o){
+    return '<option value="'+esc(o[0])+'"'+(String(o[0])===String(cur)?' selected':'')+'>'+esc(o[1])+'</option>';
+  }).join('')+'</select>';
+}
+
+function basicsLabel(it){ return it.ki? t(it.ki) : (it.k||''); }
+function orgLine(o){ return [o.n,o.t].filter(Boolean).join(' '); }
+function eduLine(o){ return [o.s,o.m].filter(Boolean).join(' ' ); }
+function periodText(it){
+  var a=it.y1||'', b=it.y2||'';
+  if(!a && !b) return '';
+  if(b==='현재') return (a? a+' – ':'')+t('now');
+  if(!b) return a;
+  return a? a+' – '+b : b;
+}
+function basicsValue(it){
+  if(it.ki==='b_birth') return fmtBirth(it.v);
+  if(it.ki==='b_mbti') return fmtMBTI(it.v);
+  if(it.ki==='b_phone') return fmtPhone(it.v);
+  if(it.ki==='b_org') return (it.list||[]).map(orgLine).filter(Boolean).join('\n');
+  if(it.ki==='b_edu') return (it.list||[]).map(eduLine).filter(Boolean).join('\n');
+  return it.v==null?'':String(it.v);
+}
+
+function edBasics(draft){
+  var h='',ki=draft.ki||'';
+  if(ki==='b_org'){
+    var l1=(draft.list&&draft.list.length)? draft.list : [{n:'',t:''}];
+    h+='<div class="f"><span class="f-l">'+esc(t('fOrgName'))+' · '+esc(t('fRole'))+'</span><div class="rows">';
+    l1.forEach(function(r,i){
+      h+='<div class="row2">'
+        +'<input class="inp" data-lf="n" data-i="'+i+'" value="'+esc(r.n||'')+'" placeholder="'+esc(t('fOrgName'))+'" autocomplete="off" />'
+        +'<input class="inp" data-lf="t" data-i="'+i+'" value="'+esc(r.t||'')+'" placeholder="'+esc(t('fRole'))+'" autocomplete="off" />'
+        +'<button class="rowx" type="button" data-rowdel="'+i+'" aria-label="'+esc(t('del'))+'">×</button></div>';
+    });
+    h+='</div><button class="btn addrow" type="button" data-rowadd="1"'+(l1.length>=5?' disabled':'')+'>＋ '+esc(t('orgAdd'))+'</button>'
+      +'<p class="f-hint">'+esc(t('max5'))+'</p></div>';
+  }else if(ki==='b_edu'){
+    var l2=(draft.list&&draft.list.length)? draft.list : [{s:'',m:''}];
+    h+='<div class="f"><span class="f-l">'+esc(t('fSchool'))+' · '+esc(t('fMajor'))+'</span><div class="rows">';
+    l2.forEach(function(r,i){
+      h+='<div class="row2">'
+        +'<input class="inp" data-lf="s" data-i="'+i+'" value="'+esc(r.s||'')+'" placeholder="'+esc(t('fSchool'))+'" autocomplete="off" />'
+        +'<input class="inp" data-lf="m" data-i="'+i+'" value="'+esc(r.m||'')+'" placeholder="'+esc(t('fMajor'))+'" autocomplete="off" />'
+        +'<button class="rowx" type="button" data-rowdel="'+i+'" aria-label="'+esc(t('del'))+'">×</button></div>';
+    });
+    h+='</div><button class="btn addrow" type="button" data-rowadd="2"'+(l2.length>=5?' disabled':'')+'>＋ '+esc(t('eduAdd'))+'</button>'
+      +'<p class="f-hint">'+esc(t('max5'))+'</p></div>';
+  }else if(ki==='b_birth'){
+    var p=parseBirth(draft.v);
+    var ys=[['','—']].concat(YEARS.map(function(y){ return [y,y]; }));
+    var ms=[['','—']].concat(Array.apply(null,{length:12}).map(function(_,i){ return [String(i+1),String(i+1)]; }));
+    var dn=daysIn(p.y,p.m);
+    var ds=[['','—']].concat(Array.apply(null,{length:dn}).map(function(_,i){ return [String(i+1),String(i+1)]; }));
+    h+='<div class="f"><span class="f-l">'+esc(t('b_birth'))+'</span><div class="date3">'
+      +sel('by',ys,p.y)+sel('bm',ms,p.m)+sel('bd',ds,p.d)
+      +'</div><div class="date3">'
+      +'<span class="f-hint">'+esc(t('birthY'))+'</span><span class="f-hint">'+esc(t('birthM'))+'</span><span class="f-hint">'+esc(t('birthD'))+'</span>'
+      +'</div></div>';
+  }else if(ki==='b_phone'){
+    h+=field(t('b_phone'), inp('v',fmtPhone(draft.v),'010-0000-0000','inputmode="tel"'));
+    h+='<p class="f-hint">'+esc(t('phoneHint'))+'</p>';
+  }else if(ki==='b_mbti'){
+    h+=field(t('b_mbti'), inp('v',mbtiRaw(draft.v),'ENTJ-A'));
+    h+='<p class="f-hint" id="mbtiPre">'+esc(fmtMBTI(draft.v)||'—')+'</p>';
+    h+='<p class="f-hint">'+esc(t('mbtiHint'))+'</p>';
+  }else{
+    if(!ki) h+=field(t('fName'), inp('k',draft.k));
+    h+=field(t('fValue'), area('v',draft.v));
+  }
+  return h;
+}
+function edCareer(draft){
+  var h='';
+  h+=field(t('fOrgName'), inp('c',draft.c,t('fOrgName')));
+  h+=field(t('fRole'), inp('r',draft.r,t('fRole')));
+  var ys=[['','—']].concat(YEARS.map(function(y){ return [y,y]; }));
+  var es=[['','—']].concat(YEARS.map(function(y){ return [y,y]; })).concat([['현재',t('now')]]);
+  h+='<div class="f"><span class="f-l">'+esc(t('fPeriod'))+'</span><div class="period2">'
+    +'<div class="f">'+sel('y1',ys,draft.y1)+'<span class="f-hint">'+esc(t('fStart'))+'</span></div>'
+    +'<div class="f">'+sel('y2',es,draft.y2)+'<span class="f-hint">'+esc(t('fEnd'))+'</span></div>'
+    +'</div></div>';
+  h+=field(t('fTask'), area('d',draft.d));
+  return h;
+}
+function attachBox(slot,draft){
+  var h='<div class="f"><span class="f-l">'+esc(slot==='img'? t('certsImg') : t('bookFile'))+'</span><div class="attach">';
+  if(slot==='img'){
+    h+='<div class="attach-top">'
+      +'<button class="mini" type="button" data-pick="img">'+(draft.img? '🖼 '+esc(t('photoChange')) : '📷 '+esc(t('imgAdd')))+'</button>'
+      +(draft.img? '<button class="mini del" type="button" data-clear="img">'+esc(t('photoRemove'))+'</button>':'')
+      +'</div>';
+    if(draft.img) h+='<img class="thumb" src="'+draft.img+'" alt="" />';
+  }else{
+    h+='<div class="attach-top">'
+      +'<button class="mini" type="button" data-pick="file">'+(draft.file? '📎 '+esc(t('photoChange')) : '📎 '+esc(t('fileAdd')))+'</button>'
+      +(draft.file? '<button class="mini del" type="button" data-clear="file">'+esc(t('fileRemove'))+'</button>':'')
+      +'<span class="attach-name'+(draft.file?'':' muted')+'">'+esc(draft.file? draft.file.name : '—')+'</span>'
+      +'</div>';
+  }
+  h+='</div></div>';
+  return h;
+}
+function edHTML(kind,draft){
+  var h='<div class="ed">';
+  if(kind==='basics') h+=edBasics(draft);
+  else if(kind==='careers') h+=edCareer(draft);
+  else if(kind==='certs'){ h+=field(t('b_name'), inp('t',draft.t,t('b_name'))); h+=field(t('fDesc'), area('d',draft.d)); h+=attachBox('img',draft); }
+  else if(kind==='books'){
+    h+=field(t('fTitle'), inp('t',draft.t,t('fTitle')));
+    h+=field(t('fDesc'), area('d',draft.d));
+    h+=attachBox('file',draft);
+    h+=field(t('urlLabel'), inp('url',draft.url,'https://…','inputmode="url"'));
+    h+='<p class="f-hint">'+esc(t('urlHint'))+'</p>';
+  }
+  else { h+=field(t('fTitle'), inp('t',draft.t)); h+=field(t('fDesc'), area('d',draft.d)); }
+  h+='<div class="ed-acts">'
+    +'<button class="btn primary" type="button" data-act="save" data-s="'+kind+'">'+esc(t('save'))+'</button>'
+    +'<button class="btn ghost" type="button" data-act="cancel" data-s="'+kind+'">'+esc(t('cancel'))+'</button>'
+    +'</div></div>';
+  return h;
+}
+function viewHTML(kind,item,i){
+  var h='';
+  if(kind==='basics'){
+    var v=basicsValue(item);
+    h+='<span class="it-k">'+esc(basicsLabel(item))+'</span>';
+    h+='<p class="it-v">'+(v? esc(v) : '<span class="muted-dash">—</span>')+'</p>';
+  }else if(kind==='careers'){
+    h+='<p class="it-t">'+esc(item.c||'')+'</p>';
+    if(item.r) h+='<p class="it-r">'+esc(item.r)+'</p>';
+    var pt=periodText(item);
+    if(pt) h+='<p class="it-p">'+esc(pt)+'</p>';
+    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+  }else if(kind==='certs'){
+    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
+    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    if(item.img){
+      h+='<img class="itemthumb" src="'+item.img+'" alt="" />';
+      h+='<div class="acts"><button class="mini" type="button" data-view="img" data-s="certs" data-i="'+i+'">🔍 '+esc(t('imgView'))+'</button></div>';
+    }
+  }else if(kind==='books'){
+    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
+    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    var acts='';
+    if(item.file && item.file.data){
+      acts+='<a class="mini go" download="'+esc(item.file.name||'file')+'" href="'+item.file.data+'">📎 '+esc(t('fileOpen'))+'</a>';
+    }
+    if(item.url && /^https?:\/\//i.test(item.url)){
+      acts+='<a class="mini go" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(t('urlOpen'))+'</a>';
+    }
+    if(item.file && item.file.name) h+='<p class="fileline"><span class="nm">'+esc(item.file.name)+'</span></p>';
+    if(acts) h+='<div class="acts" style="justify-content:flex-start">'+acts+'</div>';
+  }else{
+    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
+    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+  }
+  h+='<div class="acts">'
+    +'<button class="mini" type="button" data-act="edit" data-s="'+kind+'" data-i="'+i+'">'+esc(t('edit'))+'</button>'
+    +'<button class="mini del" type="button" data-act="del" data-s="'+kind+'" data-i="'+i+'">'+esc(t('del'))+'</button>'
+    +'</div>';
+  return h;
+}
+function askHTML(kind,i){
+  return '<div class="it"><div class="it-in"><div class="ask"><p>'+esc(t('delAsk'))+'</p><div class="ed-acts">'
+    +'<button class="btn primary" type="button" data-act="delok" data-s="'+kind+'" data-i="'+i+'">'+esc(t('del'))+'</button>'
+    +'<button class="btn ghost" type="button" data-act="delno" data-s="'+kind+'" data-i="'+i+'">'+esc(t('cancel'))+'</button>'
+    +'</div></div></div></div>';
+}
+
+function renderSec(kind){
+  var host=document.getElementById('l-'+kind);
+  if(!host) return;
+  if(kind==='summary'){
+    var st=edit.summary;
+    if(st) host.innerHTML='<div class="it"><div class="it-in">'+edHTML('summary', st.draft)+'</div></div>';
+    else host.innerHTML='<p class="sum">'+esc(D.summary||'')+'</p>'
+      +'<div class="acts"><button class="mini" type="button" data-act="edit" data-s="summary">'+esc(t('edit'))+'</button></div>';
+    autoGrow();
+    return;
+  }
+  var arr=D[kind]||[];
+  var out='', e=edit[kind];
+  if(!arr.length && !e) out='<p class="empty">'+esc(t('emptySec'))+'</p>';
+  for(var i=0;i<arr.length;i++){
+    if(confirmDel[kind+':'+i]){ out+=askHTML(kind,i); continue; }
+    if(e && e.mode==='edit' && e.i===i){
+      out+='<div class="it"><div class="it-in">'+edHTML(kind,e.draft)+'</div></div>';
+    }else{
+      out+='<div class="it"><div class="it-in">'+viewHTML(kind,arr[i],i)+'</div></div>';
+    }
+  }
+  if(e && e.mode==='add') out+='<div class="it"><div class="it-in">'+edHTML(kind,e.draft)+'</div></div>';
+  host.innerHTML=out;
+  autoGrow();
+}
+function renderCounts(){
+  var set=function(id,n){ var el=document.getElementById(id); if(el) el.textContent=String(n); };
+  set('c-basics',(D.basics||[]).length);
+  set('c-summary',D.summary?1:0);
+  set('c-careers',(D.careers||[]).length);
+  set('c-certs',(D.certs||[]).length);
+  set('c-books',(D.books||[]).length);
+  set('c-creds',(D.certs||[]).length+(D.books||[]).length);
+  set('c-skills',(D.skills||[]).length);
+}
+function renderStats(){
+  var el=$('#idStats'); if(!el) return;
+  var items=[
+    [t('s3'),(D.careers||[]).length],
+    [t('certs'),(D.certs||[]).length],
+    [t('books'),(D.books||[]).length],
+    [t('s5'),(D.skills||[]).length]
+  ];
+  el.innerHTML=items.map(function(it){
+    return '<span class="st">'+esc(it[0])+' <b>'+it[1]+'</b></span>';
+  }).join('<span class="dot" aria-hidden="true"></span>');
+}
+function findBasic(ki){
+  var out=null;
+  (D.basics||[]).forEach(function(b){ if(b.ki===ki) out=b; });
+  return out;
+}
+function renderHero(){
+  var nm=findBasic('b_name'), org=findBasic('b_org');
+  var nameEl=$('#heroName'), subEl=$('#heroSub');
+  if(nameEl) nameEl.textContent=(nm&&nm.v)? nm.v : t('ttl');
+  var first='';
+  if(org && org.list){
+    var l=org.list.map(orgLine).filter(Boolean);
+    first=l.length? l[0] : '';
+  }
+  if(subEl){ subEl.textContent=first; subEl.hidden=!first; }
+  var img=$('#avaImg'), ph=$('#avaPh'), lbl=$('#photoLbl'), del=$('#photoDelBtn');
+  if(img){
+    if(photo){ img.src=photo; img.hidden=false; if(ph) ph.hidden=true; }
+    else{ img.hidden=true; img.removeAttribute('src'); if(ph) ph.hidden=false; }
+  }
+  if(lbl) lbl.setAttribute('data-i18n', photo? 'photoChange':'photoAdd');
+  if(lbl) lbl.textContent=t(photo? 'photoChange':'photoAdd');
+  if(del) del.hidden=!photo;
+  syncFavicon();
+}
+function syncFavicon(){
+  if(!EXT) return;
+  var f=$('#favIcon'), a=$('#favTouch');
+  if(f) f.href = photo || 'assets/profile-icon-32.png';
+  if(a) a.href = photo || 'assets/profile-icon-180.png';
+}
+function renderAll(){
+  KINDS.forEach(renderSec);
+  renderCounts();
+  renderStats();
+  renderHero();
+  autoGrow();
+  syncExpand();
+}
+
+/* 입력 칸이 내용만큼 늘어나게 */
+function autoGrow(){
+  $$('textarea.inp').forEach(function(ta){
+    ta.style.height='auto';
+    var h=Math.max(58, Math.min(260, ta.scrollHeight+2));
+    ta.style.height=h+'px';
+  });
+}
+
+/* ── 토글 ───────────────────────────────────────── */
+function setOpen(box,open){
+  if(!box) return;
+  box.classList.toggle('open',!!open);
+  var h=box.querySelector('.tg-head,.stg-head');
+  if(h) h.setAttribute('aria-expanded', open?'true':'false');
+}
+function allToggles(){ return $$('.tg, .subtg'); }
+function syncExpand(){
+  var btn=$('#expandAll'); if(!btn) return;
+  var closed=allToggles().some(function(b){ return !b.classList.contains('open'); });
+  btn.setAttribute('aria-pressed', closed?'false':'true');
+  btn.textContent=closed? t('expandAll') : t('expandAllOff');
+}
+function openSection(kind){
+  var el=document.getElementById(SECMAP[kind]); if(!el) return;
+  var par=el.parentNode;
+  while(par && par!==document.body){
+    if(par.classList && (par.classList.contains('tg')||par.classList.contains('subtg'))) setOpen(par,true);
+    par=par.parentNode;
+  }
+}
+
+/* ── 편집 ───────────────────────────────────────── */
+function openEdit(kind,i){
+  delete confirmDel[kind+':'+i];
+  if(kind==='summary'){ edit.summary={mode:'edit',draft:D.summary||''}; renderSec('summary'); return; }
+  if(!D[kind] || !D[kind][i]) return;
+  edit[kind]={mode:'edit',i:i,draft:clone(D[kind][i])};
+  if(kind==='basics' && !edit[kind].draft.ki) edit[kind].draft.ki='';
+  renderSec(kind);
+}
+function openAdd(kind){
+  var blank={
+    basics:{ki:'',k:'',v:''},
+    careers:{c:'',r:'',y1:'',y2:'',d:''},
+    certs:{t:'',d:'',img:''},
+    books:{t:'',d:'',url:'',file:null},
+    skills:{t:'',d:''}
+  }[kind];
+  if(!blank) return;
+  edit[kind]={mode:'add',draft:blank};
+  openSection(kind);
+  renderSec(kind);
+  var host=document.getElementById('l-'+kind);
+  var first=host? host.querySelector('[data-f],[data-lf]'):null;
+  if(first && first.focus) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 40);
+  syncJump();
+}
+function collect(box,dropEmpty){
+  var out={}, map={};
+  $$('[data-lf]',box).forEach(function(el){
+    var i=el.getAttribute('data-i'), f=el.getAttribute('data-lf');
+    map[i]=map[i]||{}; map[i][f]=el.value.trim();
+  });
+  var keys=Object.keys(map);
+  if(keys.length){
+    var rows=keys.sort(function(a,b){ return (+a)-(+b); }).map(function(k){ return map[k]; });
+    if(dropEmpty!==false) rows=rows.filter(function(r){ return ((r.n||'')+(r.t||'')+(r.s||'')+(r.m||''))!==''; });
+    out.list=rows;
+  }
+  $$('[data-f]',box).forEach(function(el){ out[el.getAttribute('data-f')]=el.value; });
+  return out;
+}
+function captureEdits(){
+  Object.keys(edit).forEach(function(kind){
+    var st=edit[kind]; if(!st) return;
+    var host=document.getElementById('l-'+kind); if(!host) return;
+    var box=host.querySelector('.ed'); if(!box) return;
+    var vals=collect(box,false);
+    if(kind==='summary'){ st.draft=vals.summary||''; return; }
+    if(vals.list) st.draft.list=vals.list;
+    ['v','k','c','r','y1','y2','d','t','url','by','bm','bd'].forEach(function(f){
+      if(vals[f]!=null) st.draft[f]=vals[f];
+    });
+  });
+}
+function buildBasicsItem(draft,vals){
+  var ki=draft.ki||'';
+  var it={ki:ki,k:draft.k||'',v:''};
+  if(ki==='b_birth'){
+    it.v=birthISO(vals.by||'',vals.bm||'',vals.bd||'');
+  }else if(ki==='b_mbti'){
+    it.v=mbtiRaw(vals.v);
+  }else if(ki==='b_phone'){
+    it.v=fmtPhone(vals.v);
+  }else if(ki==='b_org'||ki==='b_edu'){
+    it.list=vals.list||[];
+  }else{
+    it.v=vals.v||'';
+    if(!ki) it.k=vals.k||'';
+  }
+  if(!ki) delete it.ki;
+  return it;
+}
+function commit(kind,btn){
+  var st=edit[kind]; if(!st) return;
+  var box=btn.closest('.it');
+  var vals=box? collect(box) : {};
+  var mode=st.mode;
+  if(kind==='summary'){
+    D.summary=vals.summary||'';
+    saveKind('summary'); delete edit.summary; renderAll();
+    toast(t('savedMsg'));
+    return;
+  }
+  var item;
+  if(kind==='basics') item=buildBasicsItem(st.draft,vals);
+  else if(kind==='careers') item={c:vals.c||'',r:vals.r||'',y1:vals.y1||'',y2:vals.y2||'',d:vals.d||''};
+  else if(kind==='certs') item={t:vals.t||'',d:vals.d||'',img:st.draft.img||''};
+  else if(kind==='books') item={t:vals.t||'',d:vals.d||'',url:(vals.url||'').trim(),file:st.draft.file||null};
+  else item={t:vals.t||'',d:vals.d||''};
+  if(mode==='add') D[kind].push(item);
+  else D[kind][st.i]=item;
+  var ok=saveKind(kind);
+  delete edit[kind];
+  renderAll();
+  if(ok) toast(mode==='add'? t('added') : t('savedMsg'));
+  else toast(t('saveFail'));
+}
+
+/* ── 복사 · 백업 ────────────────────────────────── */
+function copyText(){
+  var nm=findBasic('b_name');
+  var o=['# '+((nm&&nm.v)||t('ttl')),''];
+  if((D.basics||[]).length){
+    o.push('## '+t('s1'),'');
+    (D.basics||[]).forEach(function(b){
+      var v=basicsValue(b);
+      if(!v) return;
+      o.push('- **'+basicsLabel(b)+'**: '+v.replace(/\n/g,' / '));
+    });
+    o.push('');
+  }
+  if(D.summary){ o.push('## '+t('s2'),'',D.summary,''); }
+  if((D.careers||[]).length){
+    o.push('## '+t('s3'),'');
+    D.careers.forEach(function(c,i){
+      var head=[c.c,c.r].filter(Boolean).join(' · ');
+      var pt=periodText(c);
+      o.push((i+1)+'. **'+head+'**'+(pt? ' — '+pt:''));
+      if(c.d) o.push('   '+String(c.d).replace(/\n/g,'\n   '));
+    });
+    o.push('');
+  }
+  if((D.certs||[]).length){
+    o.push('## '+t('certs'),'');
+    D.certs.forEach(function(it){ o.push('- **'+(it.t||'')+'**'+(it.d? ' — '+it.d:'')); });
+    o.push('');
+  }
+  if((D.books||[]).length){
+    o.push('## '+t('books'),'');
+    D.books.forEach(function(it){
+      var line='- **'+(it.t||'')+'**'+(it.d? ' — '+it.d:'');
+      if(it.url) line+=' · '+it.url;
+      o.push(line);
+    });
+    o.push('');
+  }
+  if((D.skills||[]).length){
+    o.push('## '+t('s5'),'');
+    D.skills.forEach(function(it){ o.push('- **'+(it.t||'')+'**'+(it.d? ' — '+it.d:'')); });
+    o.push('');
+  }
+  o.push('---',t('updated'));
+  return o.join('\n');
+}
+function legacyCopy(txt){
+  var ta=document.createElement('textarea');
+  ta.value=txt; ta.setAttribute('readonly','');
+  ta.style.position='fixed'; ta.style.top='-1200px'; ta.style.left='0';
+  document.body.appendChild(ta);
+  var ok=false;
+  try{ ta.select(); ta.setSelectionRange(0,txt.length); ok=document.execCommand('copy'); }catch(e){ ok=false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function openSheet(txt){
+  var sh=$('#copySheet'); if(!sh) return;
+  var ta=$('#copyArea'); if(ta) ta.value=txt;
+  sh.hidden=false;
+  setTimeout(function(){
+    if(!ta) return;
+    try{ ta.focus(); ta.setSelectionRange(0, txt.length); ta.scrollTop=0; }catch(e){}
+  }, 60);
+}
+function closeSheet(){ var sh=$('#copySheet'); if(sh) sh.hidden=true; }
+function tryCopy(txt, ok, fail){
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      var p=navigator.clipboard.writeText(txt);
+      if(p && p.then){ p.then(ok, fail); return; }
+    }
+  }catch(e){}
+  fail();
+}
+function doCopy(){
+  var txt=copyText();
+  tryCopy(txt, function(){ toast(t('copied')); }, function(){
+    if(legacyCopy(txt)) toast(t('copied')); else openSheet(txt);
+  });
+}
+function stamp(){
+  var d=new Date(), p=function(n){ return (n<10?'0':'')+n; };
+  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+}
+function packData(){
+  return {basics:D.basics,summary:D.summary,careers:D.careers,certs:D.certs,books:D.books,skills:D.skills,photo:photo};
+}
+function backup(){
+  var payload={_app:'profile-manager',app:'👤 자기 소개',version:2,savedAt:new Date().toISOString(),data:packData()};
+  var txt=JSON.stringify(payload,null,2);
+  var a=document.createElement('a'), url='';
+  try{
+    var blob=new Blob([txt],{type:'application/json'});
+    url=URL.createObjectURL(blob);
+    a.href=url;
+  }catch(e){
+    a.href='data:application/json;charset=utf-8,'+encodeURIComponent(txt);
+  }
+  a.download='profile-backup-'+stamp()+'.json';
+  a.rel='noopener';
+  a.style.display='none';
+  document.body.appendChild(a);
+  try{ a.click(); }catch(e){}
+  setTimeout(function(){
+    if(a.parentNode) a.parentNode.removeChild(a);
+    if(url) URL.revokeObjectURL(url);
+  }, 800);
+  toast(t('savedMsg'));
+}
+function restoreFile(file){
+  if(!file) return;
+  var r=new FileReader();
+  r.onload=function(){
+    var ok=false;
+    try{
+      var o=JSON.parse(String(r.result||''));
+      var d=(o && o.data)? o.data : o;
+      if(d && Array.isArray(d.basics) && Array.isArray(d.careers)){
+        KINDS.forEach(function(kind){
+          if(kind==='summary'){ if(typeof d.summary==='string') D.summary=d.summary; else if(Array.isArray(d.summary)) D.summary=d.summary.join('\n'); }
+          else if(Array.isArray(d[kind])) D[kind]=d[kind];
+        });
+        D.basics=migrateBasics(D.basics, true);
+        D.careers=migrateCareers(D.careers);
+        if(typeof d.photo==='string') photo=d.photo;
+        ok=true;
+      }
+    }catch(e){ ok=false; }
+    if(ok){ KINDS.forEach(saveKind); savePhoto(); edit={}; confirmDel={}; renderAll(); toast(t('restored')); }
+    else toast(t('badFile'));
+  };
+  r.onerror=function(){ toast(t('badFile')); };
+  r.readAsText(file);
+}
+function showAsk(hostId, question, okLabel, onOk){
+  var host=document.getElementById(hostId); if(!host) return;
+  host.innerHTML='<div class="ask reset"><p>'+esc(question)+'</p><div class="ed-acts">'
+    +'<button class="btn primary" type="button" data-ask="ok">'+esc(okLabel)+'</button>'
+    +'<button class="btn ghost" type="button" data-ask="no">'+esc(t('cancel'))+'</button>'
+    +'</div></div>';
+  host.onclick=function(e){
+    var b=e.target.closest('[data-ask]'); if(!b) return;
+    var v=b.getAttribute('data-ask');
+    host.innerHTML=''; host.onclick=null;
+    if(v==='ok') onOk();
+  };
+}
+
+/* ── 사진 ───────────────────────────────────────── */
+function pickPhoto(){ var el=$('#photoIn'); if(el) el.click(); }
+function setPhoto(url){
+  photo=url||'';
+  if(!savePhoto()){ toast(t('saveFail')); return; }
+  renderHero();
+  toast(photo? t('photoDone') : t('photoGone'));
+}
+
+/* ── 언어 · 글씨 ────────────────────────────────── */
+function applyLang(next){
+  if(!I18N[next]) next='ko';
+  lang=next;
+  var html=document.documentElement;
+  html.lang=(lang==='zh-TW')?'zh-Hant':lang;
+  html.dir=(lang==='ar')?'rtl':'ltr';
+  $$('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(I18N[lang] && I18N[lang][k]!=null) el.textContent=I18N[lang][k];
+    else if(I18N.ko[k]!=null) el.textContent=I18N.ko[k];
+  });
+  $$('[data-i18n-aria]').forEach(function(el){
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
+  var sel=$('#langSel'); if(sel) sel.value=lang;
+  lsSet('pm.lang',lang);
+  document.title='👤 '+t('ttl');
+  renderAll();
+  syncJump();
+}
+var FS=[16,17,18,20,22,24];
+function applyFs(px){
+  if(FS.indexOf(px)<0) px=17;
+  document.documentElement.style.fontSize=px+'px';
+  var v=$('#fsVal'); if(v) v.textContent=String(px);
+  $$('[data-fs]').forEach(function(b){
+    var d=parseInt(b.getAttribute('data-fs'),10);
+    b.disabled = d<0 ? (px<=FS[0]) : (px>=FS[FS.length-1]);
+  });
+  lsSet('pm.fs',String(px));
+  autoGrow();
+  syncJump();
+}
+function buildLangSelect(){
+  var sel=$('#langSel'); if(!sel) return;
+  LANGS.forEach(function(l){
+    var o=document.createElement('option');
+    o.value=l; o.textContent=LNAME[l]||l;
+    sel.appendChild(o);
+  });
+  sel.addEventListener('change', function(){
+    captureEdits();
+    applyLang(sel.value);
+  });
+}
+
+/* ── 상하 이동 (표준 v2) ────────────────────────── */
+function scrollRoot(){ return document.scrollingElement || document.documentElement; }
+function maxScroll(){
+  var d=scrollRoot();
+  return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
+}
+var jumpRaf=0, topBtn=null, botBtn=null;
+function syncJump(){
+  if(!topBtn||!botBtn) return;
+  var d=scrollRoot(), max=maxScroll();
+  topBtn.disabled = d.scrollTop <= 2;
+  botBtn.disabled = d.scrollTop >= max - 2;
+}
+function scrollDocTo(target){
+  var d=scrollRoot(), max=maxScroll();
+  var to=Math.max(0, Math.min(Math.round(target), max));
+  var from=d.scrollTop;
+  if(jumpRaf){ if(window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf=0; }
+  var reduce=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if(reduce || Math.abs(to-from)<3){ d.scrollTop=to; syncJump(); return; }
+  var prevSB=d.style.scrollBehavior;
+  d.style.scrollBehavior='auto';
+  var dur=Math.min(460, 200+Math.abs(to-from)*0.04), t0=0;
+  function step(ts){
+    if(!t0) t0=ts;
+    var p=Math.min(1,(ts-t0)/dur);
+    var e=p<0.5 ? 2*p*p : 1-Math.pow(-2*p+2,2)/2;
+    d.scrollTop=Math.max(0, Math.min(max, from+(to-from)*e));
+    if(p<1){ jumpRaf=requestAnimationFrame(step); return; }
+    jumpRaf=0;
+    d.style.scrollBehavior=prevSB;
+    d.scrollTop=to;
+    if(d.scrollTop>max) d.scrollTop=max;
+    syncJump();
+  }
+  jumpRaf=requestAnimationFrame(step);
+}
+
+/* ── 모드 정리 (내부용 ↔ 외부 배포용) ───────────── */
+function applyMode(){
+  var keep = EXT? 'ext' : 'int';
+  $$('[data-only]').forEach(function(el){
+    if(el.getAttribute('data-only')!==keep){ if(el.parentNode) el.parentNode.removeChild(el); }
+  });
+  if(EXT){
+    var m4=$('#m4step .man-tx'); if(m4) m4.setAttribute('data-i18n','m4ext');
+    var note=$('#toolsNote'); if(note) note.setAttribute('data-i18n','toolsNoteExt');
+    var who=$('.foot .who'); if(who) who.setAttribute('data-i18n','footNoteExt');
+  }
+}
+
+/* ── 초기화 ─────────────────────────────────────── */
+function init(){
+  topBtn=$('#topBtn'); botBtn=$('#botBtn');
+  applyMode();
+  loadAll();
+  buildLangSelect();
+
+  /* 토글 */
+  $$('.tg-head, .stg-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box=btn.closest('.tg, .subtg');
+      var open=!box.classList.contains('open');
+      setOpen(box,open);
+      if(!open){
+        $$('.subtg.open',box).forEach(function(s){ setOpen(s,false); });
+      }
+      syncExpand(); syncJump();
+    });
+  });
+
+  var exp=$('#expandAll');
+  if(exp) exp.addEventListener('click', function(){
+    var anyClosed=allToggles().some(function(b){ return !b.classList.contains('open'); });
+    allToggles().forEach(function(b){ setOpen(b,anyClosed); });
+    syncExpand(); syncJump();
+  });
+
+  /* 항목 편집 · 행 추가/삭제 · 첨부 · 사진 보기 */
+  var main=$('#main');
+  if(main){
+    main.addEventListener('click', function(e){
+      var b=e.target.closest('button[data-act]');
+      if(b){
+        var act=b.getAttribute('data-act'), kind=b.getAttribute('data-s');
+        var i=parseInt(b.getAttribute('data-i'),10);
+        if(act==='edit') openEdit(kind,i);
+        else if(act==='del'){ confirmDel[kind+':'+i]=true; renderSec(kind); }
+        else if(act==='delok'){
+          if(D[kind] && D[kind][i]!=null){ D[kind].splice(i,1); saveKind(kind); }
+          delete confirmDel[kind+':'+i];
+          renderAll(); toast(t('deleted'));
+        }
+        else if(act==='delno'){ delete confirmDel[kind+':'+i]; renderSec(kind); }
+        else if(act==='save') commit(kind,b);
+        else if(act==='cancel'){ delete edit[kind]; renderSec(kind); }
+        syncJump();
+        return;
+      }
+      var ad=e.target.closest('button[data-add]');
+      if(ad){ openAdd(ad.getAttribute('data-add')); return; }
+      var ra=e.target.closest('button[data-rowadd]');
+      if(ra){
+        captureEdits();
+        var d=edit.basics&&edit.basics.draft; if(!d) return;
+        if(!d.list) d.list=[];
+        if(d.list.length<5){
+          d.list.push(d.ki==='b_edu'? {s:'',m:''} : {n:'',t:''});
+          renderSec('basics');
+        }
+        return;
+      }
+      var rd=e.target.closest('button[data-rowdel]');
+      if(rd){
+        captureEdits();
+        var d2=edit.basics&&edit.basics.draft; if(!d2) return;
+        var idx=parseInt(rd.getAttribute('data-rowdel'),10);
+        if(d2.list){ d2.list.splice(idx,1); if(!d2.list.length) d2.list=[d2.ki==='b_edu'? {s:'',m:''} : {n:'',t:''}]; }
+        renderSec('basics');
+        return;
+      }
+      var pk=e.target.closest('button[data-pick]');
+      if(pk){
+        var which=pk.getAttribute('data-pick');
+        var kb=which==='img'? 'certs':'books';
+        var dr=edit[kb]&&edit[kb].draft; if(!dr) return;
+        pendingDoc={kind:kb,draft:dr,slot:which};
+        var input=$(which==='img'? '#imgIn' : '#docIn');
+        if(input) input.click();
+        return;
+      }
+      var cl=e.target.closest('button[data-clear]');
+      if(cl){
+        var w2=cl.getAttribute('data-clear');
+        var k3=w2==='img'? 'certs':'books';
+        var d3=edit[k3]&&edit[k3].draft; if(!d3) return;
+        captureEdits();
+        if(w2==='img') d3.img=''; else d3.file=null;
+        renderSec(k3);
+        return;
+      }
+      var vw=e.target.closest('button[data-view]');
+      if(vw){
+        var k4=vw.getAttribute('data-s'), i4=parseInt(vw.getAttribute('data-i'),10);
+        var it=D[k4] && D[k4][i4];
+        if(it && it.img){
+          var vs=$('#viewSheet'), vi=$('#viewImg');
+          if(vi) vi.src=it.img;
+          if(vs) vs.hidden=false;
+        }
+        return;
+      }
+    });
+    main.addEventListener('input', function(e){
+      if(e.target && e.target.tagName==='TEXTAREA') autoGrow();
+      if(e.target && e.target.getAttribute('data-f')==='v' && edit.basics && edit.basics.draft.ki==='b_mbti'){
+        var pre=$('#mbtiPre'); if(pre) pre.textContent=fmtMBTI(e.target.value)||'—';
+      }
+    });
+    main.addEventListener('change', function(e){
+      var el=e.target;
+      if(!el || !el.getAttribute) return;
+      var f=el.getAttribute('data-f');
+      if(f==='by'||f==='bm'){
+        var box=el.closest('.ed'); if(!box) return;
+        var d=edit.basics&&edit.basics.draft; if(!d) return;
+        var y=box.querySelector('[data-f="by"]').value, m=box.querySelector('[data-f="bm"]').value;
+        var daySel=box.querySelector('[data-f="bd"]');
+        var cur=daySel? daySel.value:'';
+        var n=daysIn(y,m);
+        var html='<option value="">—</option>';
+        for(var i=1;i<=n;i++) html+='<option value="'+i+'">'+i+'</option>';
+        if(daySel){ daySel.innerHTML=html; daySel.value=(+cur<=n? cur:''); }
+      }
+    });
+  }
+
+  /* 사진 */
+  var pb=$('#photoBtn'), ab=$('#avaBtn'), pdel=$('#photoDelBtn'), pin=$('#photoIn');
+  if(pb) pb.addEventListener('click', pickPhoto);
+  if(ab) ab.addEventListener('click', pickPhoto);
+  if(pdel) pdel.addEventListener('click', function(){
+    showAsk('photoAsk', t('photoQ'), t('photoRemove'), function(){ setPhoto(''); });
+  });
+  if(pin) pin.addEventListener('change', function(){
+    var f=pin.files && pin.files[0];
+    try{ pin.value=''; }catch(e){}
+    if(!f) return;
+    shrink(f, 480, 0.85, true, function(url){
+      if(url) setPhoto(url); else toast(t('photoBig'));
+    });
+  });
+
+  /* 자격증 사진 */
+  var iin=$('#imgIn');
+  if(iin) iin.addEventListener('change', function(){
+    var f=iin.files && iin.files[0];
+    try{ iin.value=''; }catch(e){}
+    if(!f || !pendingDoc) return;
+    var target=pendingDoc;
+    shrink(f, 720, 0.78, false, function(url){
+      if(!url){ toast(t('photoBig')); return; }
+      captureEdits();
+      target.draft.img=url;
+      renderSec(target.kind);
+    });
+  });
+
+  /* 전자도서 파일 */
+  var din=$('#docIn');
+  if(din) din.addEventListener('change', function(){
+    var f=din.files && din.files[0];
+    try{ din.value=''; }catch(e){}
+    if(!f || !pendingDoc) return;
+    var target=pendingDoc;
+    if(f.size > 600*1024){ toast(t('fileBig')); return; }
+    var r=new FileReader();
+    r.onload=function(){
+      captureEdits();
+      target.draft.file={name:f.name,type:f.type||'',data:String(r.result||'')};
+      renderSec(target.kind);
+      toast(t('savedMsg'));
+    };
+    r.onerror=function(){ toast(t('badFile')); };
+    r.readAsDataURL(f);
+  });
+
+  /* 도구 */
+  var cb=$('#copyBtn'); if(cb) cb.addEventListener('click', doCopy);
+  var bb=$('#backupBtn'); if(bb) bb.addEventListener('click', backup);
+  var fi=$('#fileIn');
+  if(fi) fi.addEventListener('change', function(){
+    var f=fi.files && fi.files[0];
+    restoreFile(f);
+    try{ fi.value=''; }catch(e){}
+  });
+  var rb=$('#resetBtn');
+  if(rb) rb.addEventListener('click', function(){
+    showAsk('resetAsk', t('resetAsk'), t('resetBtn'), function(){
+      D=clone(DEFAULT); photo=''; edit={}; confirmDel={};
+      KINDS.forEach(saveKind); savePhoto();
+      renderAll(); toast(t('resetDone')); syncJump();
+    });
+  });
+  var xb=$('#extResetBtn');
+  if(xb) xb.addEventListener('click', function(){
+    showAsk('extAsk', t('extResetQ'), t('extReset'), function(){
+      D=clone(EMPTY); photo=''; edit={}; confirmDel={};
+      KINDS.forEach(saveKind); savePhoto();
+      renderAll(); toast(t('extResetDone')); syncJump();
+      window.scrollTo(0,0);
+    });
+  });
+
+  /* 복사 시트 · 사진 보기 시트 */
+  var cc=$('#copyClose'); if(cc) cc.addEventListener('click', closeSheet);
+  var ca=$('#copyAgain'); if(ca) ca.addEventListener('click', function(){
+    var ta=$('#copyArea'); var txt=ta? ta.value : copyText();
+    tryCopy(txt, function(){ toast(t('copied')); closeSheet(); }, function(){
+      if(legacyCopy(txt)){ toast(t('copied')); closeSheet(); }
+      else if(ta){ try{ ta.focus(); ta.setSelectionRange(0,txt.length); }catch(e){} }
+    });
+  });
+  var sh=$('#copySheet');
+  if(sh) sh.addEventListener('click', function(e){ if(e.target===sh) closeSheet(); });
+  var vc=$('#viewClose'); if(vc) vc.addEventListener('click', function(){ var vs=$('#viewSheet'); if(vs) vs.hidden=true; });
+  var vs2=$('#viewSheet');
+  if(vs2) vs2.addEventListener('click', function(e){ if(e.target===vs2) vs2.hidden=true; });
+
+  /* 설명서 */
+  var man=$('.man');
+  if(man){
+    var mh=$('.man-head',man), mp=$('.man-panel',man);
+    if(mh && mp) mh.addEventListener('click', function(){
+      var open=man.getAttribute('data-open')!=='1';
+      man.setAttribute('data-open', open?'1':'0');
+      mh.setAttribute('aria-expanded', open?'true':'false');
+      mp.hidden=!open;
+      syncJump();
+    });
+  }
+
+  /* 상하 이동 */
+  if(topBtn) topBtn.addEventListener('click', function(){ scrollDocTo(0); });
+  if(botBtn) botBtn.addEventListener('click', function(){ scrollDocTo(maxScroll()); });
+  window.addEventListener('scroll', syncJump, { passive:true });
+  window.addEventListener('resize', syncJump);
+  if(window.ResizeObserver) new ResizeObserver(function(){ syncJump(); }).observe(document.body);
+
+  /* 글씨 크기 */
+  $$('[data-fs]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var cur=parseInt(lsGet('pm.fs')||'17',10);
+      var idx=FS.indexOf(cur); if(idx<0) idx=FS.indexOf(17);
+      var next=idx + parseInt(b.getAttribute('data-fs'),10);
+      next=Math.max(0,Math.min(FS.length-1,next));
+      applyFs(FS[next]);
+    });
+  });
+
+  var savedLang=lsGet('pm.lang');
+  var savedFs=parseInt(lsGet('pm.fs')||'17',10);
+  applyFs(isNaN(savedFs)?17:savedFs);
+  applyLang((savedLang && I18N[savedLang])? savedLang : 'ko');
+  syncJump();
+  setTimeout(syncJump, 260);
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
+</script>
+</body>
+</html>
