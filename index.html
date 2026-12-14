@@ -678,6 +678,8 @@
   .nav-ebook:focus-visible { background: #cf4f1a; border-color: #cf4f1a; color: #fff; }
   .eb-sec { padding: 0 0 6px; }
   .eb-banner {
+    position: relative;
+    overflow: hidden;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -746,6 +748,46 @@
     .eb-title { font-size: 18px; }
     .eb-go { justify-self: stretch; text-align: center; padding: 13px 16px; }
   }
+  /* 배너 위 슬로건 + 은은한 빛 스절 */
+  .eb-banner > * { position: relative; z-index: 1; }
+  .eb-slogan {
+    display: block;
+    margin: 0 0 7px;
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #ffd166;
+    text-shadow: 0 0 12px rgba(255, 186, 74, 0.45);
+  }
+  .eb-banner::after {
+    content: "";
+    position: absolute;
+    top: -55%;
+    left: -40%;
+    width: 30%;
+    height: 210%;
+    background: linear-gradient(102deg,
+      rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.06) 40%,
+      rgba(255, 236, 200, 0.24) 50%, rgba(255, 255, 255, 0.06) 60%, rgba(255, 255, 255, 0) 100%);
+    transform: rotate(7deg);
+    pointer-events: none;
+    z-index: 0;
+    animation: ebBannerSweep 10s linear infinite;
+  }
+  @keyframes ebBannerSweep {
+    0%   { left: -40%; opacity: 0; }
+    12%  { left: -40%; opacity: 1; }
+    62%  { left: 118%; opacity: 1; }
+    70%  { left: 118%; opacity: 0; }
+    100% { left: 118%; opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .eb-banner::after { animation: none; }
+  }
+  @media (max-width: 700px) {
+    .eb-slogan { font-size: 13.5px; margin-bottom: 6px; }
+  }
 
   @media (max-width: 600px) {
     .topbar-inner { padding: 7px 12px; }
@@ -809,6 +851,7 @@
     <a class="eb-banner" id="ebook-entry" href="ebook.html">
       <span class="eb-badge" data-i18n="eb.tag">📘 전자책 사전 예약 접수 중</span>
       <span class="eb-txt">
+        <span class="eb-slogan">Think and imagine.</span>
         <span class="eb-title" data-i18n="eb.title">코딩 1도 몰라도 AI 비서로 내 가게 웹·앱 하루 만에 만들기</span>
         <span class="eb-desc" data-i18n="eb.desc">실제로 만들어 배포한 도구 4종을 그대로 따라 만드는 실전 가이드. 비서에게 말하듯 시키면 내 가게 소개 페이지가 오늘 저녁에 열립니다.</span>
         <span class="eb-price" data-i18n="eb.price">얼리버드 최대 34% 할인 · 19,000원부터</span>
