@@ -86,6 +86,7 @@
     margin: 0 auto;
     padding: 14px 20px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -467,7 +468,7 @@
     font-size: 13px;
     border-top: 1px solid var(--line);
   }
-  .nav-links { display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
   .nav-free {
     font-size: 13.5px;
     font-weight: 700;
@@ -693,6 +694,7 @@
   <div class="nav">
     <a class="brand" href="#"><img class="brand-mark" src="assets/pickle-studio-icon.png" alt="피클 스튜디오 공식 아이콘" width="30" height="30"><span class="brand-text" data-i18n="nav.brand">피클 <span>스튜디오</span></span></a>
     <span class="nav-links">
+      <a class="nav-free" href="profile.html" data-i18n="nav.profile">대표 소개</a>
       <a class="nav-free nav-picks" href="picks.html" data-i18n="pick.nav">🛒 공동구매</a>
       <a class="nav-free nav-tools" href="tools.html" data-i18n="tool.nav">도구함</a>
       <a class="nav-free" href="#free" data-i18n="nav.free">무료 체크리스트</a>
@@ -1120,6 +1122,7 @@
       "brand.line": "AI 비서 피클 활용 전문 스튜디오",
       "nav.cta": "상담 문의",
       "nav.free": "무료 체크리스트",
+      "nav.profile": "대표 소개",
       "pick.nav": "🛒 공동구매",
       "pick.title": "소상공인 추천 장비·꿀템",
       "pick.sub": "매장과 1인 사무실에서 반복되는 손을 줄여 주는 도구를 네 갈래로 정리했습니다. 가격 대신 고르는 기준과 연계 회차를 적었습니다.",
@@ -1260,6 +1263,7 @@
       "brand.line": "A studio specializing in putting the Pickle AI assistant to work",
       "nav.cta": "Get in touch",
       "nav.free": "Free checklist",
+      "nav.profile": "About the founder",
       "pick.nav": "🛒 Group buying",
       "pick.title": "Gear picks for small businesses",
       "pick.sub": "Tools that take repeated hand-work out of the counter and the one-person desk, sorted into four groups. Each card says what to check before buying and which episode it came from.",
@@ -1400,6 +1404,7 @@
       "brand.line": "AI アシスタント「ピクル」活用専門スタジオ",
       "nav.cta": "お問い合わせ",
       "nav.free": "無料チェックリスト",
+      "nav.profile": "代表紹介",
       "pick.nav": "🛒 共同購入",
       "pick.title": "中小事業者のためのおすすめ道具・便利グッズ",
       "pick.sub": "店のレジとひとり仕事の机でくり返される手間を減らす道具を、四つに分けて整理しました。価格の代わりに選ぶ基準と関連エピソードを載せています。",
@@ -1540,6 +1545,7 @@
       "brand.line": "专注运用 AI 助理 Pickle 的专业工作室",
       "nav.cta": "预约咨询",
       "nav.free": "免费清单",
+      "nav.profile": "代表介绍",
       "pick.nav": "🛒 拼团购",
       "pick.title": "小微企业与一人公司推荐好物",
       "pick.sub": "把收银台和一人办公桌前反复出现的手工活交给工具，分成四类整理。每张卡片写的是选购要点与相关期数，而不是价格。",

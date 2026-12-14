@@ -447,7 +447,7 @@ textarea.inp{resize:vertical;min-height:58px;white-space:pre-wrap}
         </button>
         <div class="id-txt">
           <h1 class="ttl" id="heroName">정진호 (JinHo Jung)</h1>
-          <p class="sub" id="heroSub">㈜엠파트너스 대표</p>
+          <p class="sub" id="heroSub">Pickle Studio 대표</p>
         </div>
       </div>
       <div class="id-photo">
@@ -1295,7 +1295,7 @@ var DEFAULT={
     {ki:'b_birth',v:'1962-11-20'},
     {ki:'b_email',v:'jinhonet@gmail.com'},
     {ki:'b_phone',v:DEFPHONE},
-    {ki:'b_org',list:[{n:'㈜엠파트너스',t:'대표'},{n:'피클 스튜디오',t:'대표'},{n:'Datoz㈜',t:'수석 컨설턴트'}]},
+    {ki:'b_org',list:[{n:'Pickle Studio',t:'대표'},{n:'Datoz㈜',t:'수석 컨설턴트'}]},
     {ki:'b_edu',list:[{s:'성균관대학교',m:'경영학과'}]},
     {ki:'b_mbti',v:'ENTJ-A'}
   ],
@@ -1501,6 +1501,30 @@ function migrateCareers(arr){
   });
   return out;
 }
+/* ── 대표 직함 정리 ───────────────────────────────
+   최우선 직함은 언제나 'Pickle Studio 대표'. 예전 저장값(pm.basics·pm.summary)에
+   남아 있는 ㈜엠파트너스 표기는 읽어 들일 때 옮긴다. */
+var BRAND_T={n:'Pickle Studio',t:'대표'};
+var MPRE=/엠파트너스|mpartners/i;
+var PSRE=/피클\s*스튜디오|pickle\s*studio/i;
+function normalizeBasics(arr){
+  (arr||[]).forEach(function(it){
+    if(!it || it.ki!=='b_org') return;
+    var src=Array.isArray(it.list)? it.list : [];
+    if(!src.length) return;
+    var list=src.filter(function(o){
+      if(!o) return false;
+      var txt=String(o.n||'')+' '+String(o.t||'');
+      return !MPRE.test(txt) && !PSRE.test(txt);
+    });
+    list.unshift({n:BRAND_T.n,t:BRAND_T.t});
+    it.list=list;
+  });
+  return arr;
+}
+function normalizeSummary(s){
+  return String(s==null?'':s).replace(/㈜?\s*엠파트너스\s*대표/g,'Pickle Studio 대표');
+}
 function loadAll(){
   D={};
   KINDS.forEach(function(kind){
@@ -1517,6 +1541,8 @@ function loadAll(){
   });
   D.basics=migrateBasics(D.basics, legacy);
   D.careers=migrateCareers(D.careers);
+  D.basics=normalizeBasics(D.basics);
+  D.summary=normalizeSummary(D.summary);
   photo=lsGet(PKEYS[0])||'';
 }
 function saveKind(kind){ return lsSet(KEYS[kind], JSON.stringify(D[kind])); }
@@ -2091,6 +2117,8 @@ function restoreFile(file){
         });
         D.basics=migrateBasics(D.basics, true);
         D.careers=migrateCareers(D.careers);
+        D.basics=normalizeBasics(D.basics);
+        D.summary=normalizeSummary(D.summary);
         if(typeof d.photo==='string') photo=d.photo;
         ok=true;
       }
