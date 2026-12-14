@@ -695,6 +695,82 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
 .pair-big .pb-t{min-width:0}
 .pairline{margin:10px 0 0;font-size:.76rem}
 .pairline .pair-a{border-bottom:1px solid rgba(5,150,105,.3);color:var(--accent);font-weight:800}
+/* man:start */
+
+/* ══ 📖 사용 설명서 · Q&A (2026-12-14) ══════════════════════════
+   각 화면 맨 아래 접이식(기본 닫힘) 안내. 앱 색과 부딪히지 않는 종이색 팔레트. */
+.man{
+  --man-paper:#FBF9F4; --man-card:#FFFFFF; --man-line:#E7E1D4; --man-line2:#D9D1BF;
+  --man-ink:#2B2A27; --man-body:#4A4740; --man-muted:#726D62; --man-soft:#F4F0E7;
+  --man-mark:#8A6D3B; --man-mark-soft:#F6EFDF;
+  box-sizing:border-box;margin:16px 0 0;border:1.5px solid var(--man-line);border-radius:20px;
+  background:var(--man-card);overflow:hidden;
+  box-shadow:0 8px 20px -18px rgba(43,42,39,.5);
+  font-family:inherit;
+}
+.man *{box-sizing:border-box}
+.man-wrap{padding:0 16px 2px}
+.man ol,.man ul{list-style:none;margin:0;padding:0}
+.man p{margin:0}
+.man-head{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:11px 13px;margin:0;border:0;background:none;
+  font:inherit;color:var(--man-ink);text-align:start;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.man-head:active{background:var(--man-soft)}
+.man-head:focus-visible{outline:2px solid var(--man-line2);outline-offset:-2px}
+.man-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:1rem;line-height:1;background:var(--man-mark-soft);border:1px solid var(--man-line);
+}
+.man-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.man-t{font-size:.82rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--man-ink);word-break:keep-all}
+.man-s{
+  font-size:.685rem;font-weight:600;color:var(--man-muted);line-height:1.35;
+  white-space:normal;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.man-chev{flex:0 0 auto;width:20px;height:20px;color:var(--man-muted);transition:transform .18s ease}
+.man-chev svg{width:100%;height:100%;display:block}
+.man[data-open="1"] .man-chev{transform:rotate(180deg)}
+.man-panel{padding:0 13px 14px;border-top:1px solid var(--man-line)}
+.man-panel[hidden]{display:none !important}
+.man-h{
+  margin:13px 0 0;font-size:.675rem;font-weight:800;letter-spacing:.04em;
+  color:var(--man-muted);text-transform:uppercase;
+}
+.man-steps{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.man-step{
+  display:flex;align-items:flex-start;gap:8px;
+  border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px;
+}
+.man-no{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;font-size:.66rem;font-weight:800;line-height:1;
+  background:var(--man-mark);color:#FFFFFF;
+}
+.man-tx{flex:1 1 auto;min-width:0;font-size:.755rem;font-weight:600;line-height:1.6;color:var(--man-body);word-break:keep-all}
+.man-qas{margin:8px 0 0;display:flex;flex-direction:column;gap:7px}
+.man-qa{
+  border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px;
+}
+.man-q{
+  display:flex;align-items:flex-start;gap:6px;
+  font-size:.755rem;font-weight:800;line-height:1.5;color:var(--man-ink);word-break:keep-all;
+}
+.man-qmk{
+  flex:0 0 auto;width:15px;height:15px;border-radius:5px;display:grid;place-items:center;
+  font-size:.6rem;font-weight:800;line-height:1;background:var(--man-mark-soft);color:var(--man-mark);
+  margin-top:1px;
+}
+.man-a{
+  margin:5px 0 0;padding-inline-start:21px;
+  font-size:.72rem;font-weight:600;line-height:1.65;color:var(--man-body);word-break:keep-all;
+}
+[dir="rtl"] .man-tx,[dir="rtl"] .man-q,[dir="rtl"] .man-a{text-align:right}
+
+/* man:end */
 </style>
 </head>
 <body>
@@ -1163,6 +1239,45 @@ html:lang(de) .today .tpaid,html:lang(de) .today .tdue{font-size:.94rem}
     </a>
   </section>
 
+<!-- man:start income -->
+    <section class="man" data-man="income" data-open="0" aria-labelledby="wmanPanel-incomeT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-income">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="wmanPanel-incomeT" data-i18n="manTitle">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="wmanPanel-income" hidden>
+        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="income_s1">매출전표 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="income_s2">결제수단과 입금 여부를 고르면 부가세와 미수금이 자동으로 계산됩니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="income_s3">기간별 통계를 보고, 필요하면 CSV로 내려받아 세무·정산에 씁니다.</span></li>
+        </ol>
+        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div class="man-qas">
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q1">사진으로 넣으면 자동으로 채워지나요?</span></p>
+            <p class="man-a" data-i18n="income_a1">전표 사진을 읽어 품목과 금액을 채워 줍니다. 값이 틀리면 저장 전에 고쳐 주세요.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q2">반품이나 취소는 어떻게 넣나요?</span></p>
+            <p class="man-a" data-i18n="income_a2">마이너스 금액으로 넣으면 매출에서 빠집니다. 입금 완료·미수금도 한 번에 바꿀 수 있습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
+            <p class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></p>
+            <p class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- man:end income -->
   <section class="related" aria-label="함께 쓰면 좋은 도구">
     <span class="rel-t">함께 쓰면 좋은 피클 스튜디오 도구</span>
     <div class="rel-links">
@@ -4619,7 +4734,9 @@ var I18N = {
  dVat:'НӨАТ',
  kindNote:'Буцаалт, цуцлалтыг сөрөг борлуулалт гэж бүртгэж, цэвэр борлуулалтаас автоматаар хасна.'
 }
-};
+}/* mani18n:start */
+;(function(){var M={"ko":{"manTitle":"사용 설명서 · Q&A","manSub":"3단계 사용법과 자주 묻는 질문","manStepH":"3단계 간단 사용법","manQH":"자주 묻는 질문","manQSave":"넣은 값은 어디에 저장되나요?","manASave":"서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.","wManQBak":"브라우저 기록을 지우면 입력한 값도 사라지나요?","wManABak":"이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.","income_s1":"매출전표 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.","income_s2":"결제수단과 입금 여부를 고르면 부가세와 미수금이 자동으로 계산됩니다.","income_s3":"기간별 통계를 보고, 필요하면 CSV로 내려받아 세무·정산에 씁니다.","income_q1":"사진으로 넣으면 자동으로 채워지나요?","income_a1":"전표 사진을 읽어 품목과 금액을 채워 줍니다. 값이 틀리면 저장 전에 고쳐 주세요.","income_q2":"반품이나 취소는 어떻게 넣나요?","income_a2":"마이너스 금액으로 넣으면 매출에서 빠집니다. 입금 완료·미수금도 한 번에 바꿀 수 있습니다."},"en":{"manTitle":"User guide · Q&A","manSub":"Three steps and the questions people ask most","manStepH":"Three simple steps","manQH":"Frequently asked","manQSave":"Where is what I enter saved?","manASave":"In this device's browser only, not on a server. There is no login, and nothing leaves the device.","wManQBak":"Does clearing my browser data erase what I entered?","wManABak":"This screen has no automatic backup. Clearing browser data erases your entries too, so keep important records with the screen's CSV export or in a note.","income_s1":"Choose a sales receipt photo, or tap \"Enter by hand\" and type the item and amount.","income_s2":"Choose the payment method and whether it was paid, and VAT and unpaid amounts are calculated for you.","income_s3":"Check the period statistics, and download CSV when you need it for tax or settlement.","income_q1":"Does a photo fill the form automatically?","income_a1":"It reads the receipt and fills in the item and amount. Correct anything wrong before saving.","income_q2":"How do I record a return or cancellation?","income_a2":"Enter a negative amount and it comes off sales. You can also switch paid and unpaid in one tap."},"ja":{"manTitle":"使い方ガイド · Q&A","manSub":"3ステップの使い方とよくある質問","manStepH":"3ステップかんたん使い方","manQH":"よくある質問","manQSave":"入力した値はどこに保存されますか？","manASave":"サーバーではなく、この端末のブラウザにだけ保存されます。ログインも不要で、外に出ることはありません。","wManQBak":"ブラウザの履歴を消すと入力した値も消えますか？","wManABak":"この画面には自動バックアップがありません。ブラウザのデータを消すと入力した値も消えるため、大切な記録は画面の書き出し(CSV)やメモに残してください。","income_s1":"売上伝票の写真を選ぶか、「手入力」で品目と金額を入れます。","income_s2":"支払方法と入金の有無を選ぶと、消費税と未収金が自動で計算されます。","income_s3":"期間ごとの統計を見て、必要ならCSVで書き出して税務・精算に使います。","income_q1":"写真を入れれば自動で入力されますか？","income_a1":"伝票の写真を読み取って品目と金額を入れます。違っていれば保存前に直してください。","income_q2":"返品や取消はどう入れますか？","income_a2":"マイナス金額で入れると売上から差し引かれます。入金済み・未収も一度に切り替えられます。"},"zh":{"manTitle":"使用说明 · Q&A","manSub":"三步上手与常见问题","manStepH":"三步简单用法","manQH":"常见问题","manQSave":"填写的内容保存在哪里？","manASave":"只保存在这台设备的浏览器里，不在服务器上。无需登录，也不会外传。","wManQBak":"清除浏览器记录后，填写的内容会消失吗？","wManABak":"本页面没有自动备份。清除浏览器数据会把填写的内容一起清掉，重要记录请用页面的导出(CSV)或另行记下。","income_s1":"选择销售小票照片，或用“手动输入”填写品名和金额。","income_s2":"选择支付方式和是否到账，会自动算出增值税和未收款。","income_s3":"查看按期间的统计，需要时导出 CSV 用于报税和结算。","income_q1":"上传照片会自动填写吗？","income_a1":"会读取小票并填入品名和金额。如有错误，请在保存前修改。","income_q2":"退货或取消怎么记？","income_a2":"填负数金额就会从销售额中扣除。到账和未收也可以一键切换。"},"zh-TW":{"manTitle":"使用說明 · Q&A","manSub":"三步上手與常見問題","manStepH":"三步簡單用法","manQH":"常見問題","manQSave":"填寫的內容保存在哪裡？","manASave":"只保存在這台裝置的瀏覽器裡，不在伺服器上。無需登入，也不會外傳。","wManQBak":"清除瀏覽器記錄後，填寫的內容會消失嗎？","wManABak":"本頁面沒有自動備份。清除瀏覽器資料會把填寫的內容一起清掉，重要記錄請用頁面的匯出(CSV)或另行記下。","income_s1":"選擇銷售傳票照片，或用「手動輸入」填寫品項和金額。","income_s2":"選擇付款方式和是否入帳，會自動算出營業稅和未收款。","income_s3":"查看各期間統計，需要時匯出 CSV 用於稅務和結算。","income_q1":"上傳照片會自動填寫嗎？","income_a1":"會讀取傳票並填入品項和金額。如有錯誤，請在儲存前修改。","income_q2":"退貨或取消怎麼記？","income_a2":"填負數金額就會從銷售額中扣除。入帳和未收也可以一鍵切換。"},"es":{"manTitle":"Guía de uso · Preguntas","manSub":"Tres pasos y las dudas más frecuentes","manStepH":"Tres pasos sencillos","manQH":"Preguntas frecuentes","manQSave":"¿Dónde se guarda lo que escribo?","manASave":"Solo en el navegador de este dispositivo, no en un servidor. Sin registro y sin salir del dispositivo.","wManQBak":"Si borro los datos del navegador, ¿se pierde lo que escribí?","wManABak":"Esta pantalla no tiene copia automática. Si borras los datos del navegador se borra lo escrito, así que guarda lo importante con la exportación CSV o en una nota.","income_s1":"Elige una foto del ticket, o usa «Introducir a mano» y escribe el artículo y el importe.","income_s2":"Elige el medio de pago y si está cobrado, y el IVA y lo pendiente se calculan solos.","income_s3":"Revisa las estadísticas por periodo y descarga el CSV cuando lo necesites para impuestos o liquidaciones.","income_q1":"¿La foto rellena el formulario sola?","income_a1":"Lee el ticket y rellena artículo e importe. Corrige lo que esté mal antes de guardar.","income_q2":"¿Cómo registro una devolución o cancelación?","income_a2":"Con un importe negativo se descuenta de las ventas. También puedes cambiar cobrado y pendiente con un toque."},"fr":{"manTitle":"Guide d'utilisation · Questions","manSub":"Trois étapes et les questions les plus fréquentes","manStepH":"Trois étapes simples","manQH":"Questions fréquentes","manQSave":"Où sont enregistrées mes saisies ?","manASave":"Uniquement dans le navigateur de cet appareil, pas sur un serveur. Sans compte, et rien ne sort de l'appareil.","wManQBak":"Si j'efface les données du navigateur, mes saisies disparaissent-elles ?","wManABak":"Cet écran n'a pas de sauvegarde automatique. Effacer les données du navigateur efface aussi vos saisies : gardez l'essentiel avec l'export CSV ou dans une note.","income_s1":"Choisissez une photo du ticket, ou « Saisie manuelle » pour l'article et le montant.","income_s2":"Choisissez le moyen de paiement et si c'est encaissé : TVA et impayés se calculent seuls.","income_s3":"Consultez les statistiques par période et téléchargez le CSV pour la TVA ou le bilan.","income_q1":"La photo remplit-elle le formulaire ?","income_a1":"Elle lit le ticket et remplit l'article et le montant. Corrigez avant d'enregistrer.","income_q2":"Comment noter un retour ou une annulation ?","income_a2":"Un montant négatif se déduit des ventes. Encaissé et impayé se changent d'un geste."},"de":{"manTitle":"Bedienungsanleitung · Q&A","manSub":"Drei Schritte und die häufigsten Fragen","manStepH":"Drei einfache Schritte","manQH":"Häufige Fragen","manQSave":"Wo werden meine Eingaben gespeichert?","manASave":"Nur im Browser dieses Geräts, nicht auf einem Server. Ohne Anmeldung, und nichts verlässt das Gerät.","wManQBak":"Verschwinden meine Eingaben, wenn ich Browserdaten lösche?","wManABak":"Diese Seite hat keine automatische Sicherung. Beim Löschen der Browserdaten verschwinden auch die Eingaben. Wichtiges daher über den CSV-Export oder als Notiz festhalten.","income_s1":"Wähle ein Foto des Kassenbons oder tippe auf „Manuell eingeben“ und trage Artikel und Betrag ein.","income_s2":"Wähle Zahlungsart und ob bezahlt: MwSt. und offene Beträge werden berechnet.","income_s3":"Sieh dir die Zeitraumstatistik an und lade bei Bedarf CSV für Steuer oder Abrechnung.","income_q1":"Füllt ein Foto das Formular automatisch?","income_a1":"Es liest den Bon und trägt Artikel und Betrag ein. Falsches vor dem Speichern korrigieren.","income_q2":"Wie erfasse ich Rücksendung oder Storno?","income_a2":"Ein negativer Betrag wird vom Umsatz abgezogen. Bezahlt und offen lassen sich mit einem Tippen umstellen."},"vi":{"manTitle":"Hướng dẫn sử dụng · Hỏi đáp","manSub":"Ba bước dùng và các câu hỏi thường gặp","manStepH":"Ba bước đơn giản","manQH":"Câu hỏi thường gặp","manQSave":"Dữ liệu tôi nhập được lưu ở đâu?","manASave":"Chỉ trong trình duyệt của thiết bị này, không lên máy chủ. Không cần đăng nhập và không gửi ra ngoài.","wManQBak":"Xoá dữ liệu trình duyệt có mất phần đã nhập không?","wManABak":"Trang này không có sao lưu tự động. Xoá dữ liệu trình duyệt sẽ mất cả phần đã nhập, nên hãy giữ ghi chép quan trọng bằng xuất CSV hoặc ghi chú riêng.","income_s1":"Chọn ảnh hoá đơn bán hàng, hoặc «Nhập tay» để ghi mặt hàng và số tiền.","income_s2":"Chọn cách thanh toán và đã thu hay chưa, thuế VAT và tiền chưa thu được tính tự động.","income_s3":"Xem thống kê theo kỳ và xuất CSV khi cần cho thuế hoặc quyết toán.","income_q1":"Đưa ảnh vào có tự điền không?","income_a1":"Ứng dụng đọc hoá đơn và điền mặt hàng, số tiền. Sai thì sửa trước khi lưu.","income_q2":"Trả hàng hoặc huỷ thì ghi thế nào?","income_a2":"Nhập số âm thì bị trừ khỏi doanh thu. Cũng có thể đổi đã thu và chưa thu bằng một chạm."},"th":{"manTitle":"คู่มือใช้งาน · ถาม-ตอบ","manSub":"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย","manStepH":"วิธีใช้ 3 ขั้น","manQH":"คำถามที่พบบ่อย","manQSave":"ข้อมูลที่กรอกถูกเก็บไว้ที่ไหน?","manASave":"เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ไม่ต้องล็อกอิน และไม่ส่งออกไปข้างนอก","wManQBak":"ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลที่กรอกจะหายไหม?","wManABak":"หน้านี้ไม่มีการสำรองอัตโนมัติ การล้างข้อมูลเบราว์เซอร์จะลบข้อมูลที่กรอกด้วย จึงควรเก็บบันทึกสำคัญด้วยการส่งออก CSV หรือจดไว้ที่อื่น","income_s1":"เลือกภาพใบเสร็จขาย หรือ «กรอกเอง» เพื่อใส่รายการและจำนวนเงิน","income_s2":"เลือกช่องทางชำระและสถานะรับเงิน ระบบคำนวณภาษีมูลค่าเพิ่มและยอดค้างรับให้","income_s3":"ดูสถิติตามช่วงเวลา และส่งออก CSV เมื่อต้องใช้ยื่นภาษีหรือกระทบยอด","income_q1":"ใส่ภาพแล้วกรอกให้อัตโนมัติไหม?","income_a1":"ระบบอ่านใบเสร็จแล้วใส่รายการและจำนวนเงินให้ ถ้าผิดให้แก้ก่อนบันทึก","income_q2":"คืนสินค้าหรือยกเลิกบันทึกอย่างไร?","income_a2":"ใส่จำนวนเงินติดลบจะถูกหักจากยอดขาย และสลับรับเงินแล้ว/ค้างรับได้ในครั้งเดียว"},"id":{"manTitle":"Panduan pemakaian · Tanya jawab","manSub":"Tiga langkah dan pertanyaan yang paling sering muncul","manStepH":"Tiga langkah singkat","manQH":"Pertanyaan umum","manQSave":"Data yang saya isi disimpan di mana?","manASave":"Hanya di browser perangkat ini, bukan di server. Tanpa login, dan tidak keluar dari perangkat.","wManQBak":"Kalau data browser dihapus, isian saya ikut hilang?","wManABak":"Layar ini tidak punya cadangan otomatis. Menghapus data browser ikut menghapus isian, jadi simpan catatan penting lewat ekspor CSV atau catatan terpisah.","income_s1":"Pilih foto struk penjualan, atau ketuk «Isi manual» untuk mengetik barang dan jumlah.","income_s2":"Pilih cara bayar dan status lunas, PPN dan piutang dihitung otomatis.","income_s3":"Lihat statistik per periode, dan unduh CSV bila perlu untuk pajak atau rekonsiliasi.","income_q1":"Kalau pakai foto, terisi otomatis?","income_a1":"Sistem membaca struk lalu mengisi barang dan jumlah. Perbaiki bila ada yang salah sebelum menyimpan.","income_q2":"Bagaimana mencatat retur atau pembatalan?","income_a2":"Isi jumlah minus maka dipotong dari penjualan. Status lunas dan piutang juga bisa diubah sekali ketuk."},"pt":{"manTitle":"Guia de uso · Perguntas","manSub":"Três passos e as dúvidas mais comuns","manStepH":"Três passos simples","manQH":"Perguntas frequentes","manQSave":"Onde ficam os dados que eu preencho?","manASave":"Só no navegador deste aparelho, não em um servidor. Sem login e nada sai do aparelho.","wManQBak":"Se eu limpar os dados do navegador, o que preenchi some?","wManABak":"Esta tela não tem backup automático. Limpar os dados do navegador apaga também o que foi preenchido, então guarde o que importa na exportação CSV ou em uma nota.","income_s1":"Escolha a foto do comprovante ou use «Digitar à mão» para informar item e valor.","income_s2":"Escolha a forma de pagamento e se foi recebido: o IVA e os valores em aberto são calculados.","income_s3":"Veja as estatísticas por período e baixe o CSV quando precisar para imposto ou fechamento.","income_q1":"A foto preenche sozinha?","income_a1":"Ela lê o comprovante e preenche item e valor. Corrija o que estiver errado antes de salvar.","income_q2":"Como registro devolução ou cancelamento?","income_a2":"Informe um valor negativo e ele sai das vendas. Também dá para alternar recebido e em aberto num toque."},"it":{"manTitle":"Guida all'uso · Domande","manSub":"Tre passi e le domande più frequenti","manStepH":"Tre passi semplici","manQH":"Domande frequenti","manQSave":"Dove vengono salvati i dati che inserisco?","manASave":"Solo nel browser di questo dispositivo, non su un server. Senza accesso e senza uscire dal dispositivo.","wManQBak":"Se cancello i dati del browser, spariscono anche i dati inseriti?","wManABak":"Questa schermata non ha backup automatico. Cancellare i dati del browser cancella anche gli inserimenti: conserva ciò che conta con l'esportazione CSV o in una nota.","income_s1":"Scegli la foto dello scontrino oppure «Inserisci a mano» per articolo e importo.","income_s2":"Scegli il metodo di pagamento e se è incassato: IVA e insoluti si calcolano da soli.","income_s3":"Guarda le statistiche per periodo e scarica il CSV quando serve per tasse o chiusure.","income_q1":"La foto compila da sola?","income_a1":"Legge lo scontrino e compila articolo e importo. Correggi prima di salvare.","income_q2":"Come registro un reso o un annullamento?","income_a2":"Con un importo negativo viene tolto dalle vendite. Incassato e insoluto si cambiano con un tocco."},"ru":{"manTitle":"Руководство · Вопросы","manSub":"Три шага и частые вопросы","manStepH":"Три простых шага","manQH":"Частые вопросы","manQSave":"Где сохраняются введённые данные?","manASave":"Только в браузере этого устройства, не на сервере. Без входа, и ничего не уходит наружу.","wManQBak":"Если очистить данные браузера, введённое пропадёт?","wManABak":"На этом экране нет автосохранения. Очистка данных браузера удалит и введённое, поэтому важное дублируйте через экспорт CSV или в заметках.","income_s1":"Выберите фото чека или нажмите «Ввести вручную» и укажите позицию и сумму.","income_s2":"Выберите способ оплаты и признак поступления — НДС и долг посчитаются сами.","income_s3":"Смотрите статистику по периодам и выгружайте CSV для налогов или сверки.","income_q1":"Фото заполняет форму автоматически?","income_a1":"Оно распознаёт чек и вписывает позицию и сумму. Исправьте ошибки до сохранения.","income_q2":"Как учесть возврат или отмену?","income_a2":"Отрицательная сумма вычитается из продаж. Признак оплаты и долг меняются одним нажатием."},"ar":{"manTitle":"دليل الاستخدام · أسئلة وأجوبة","manSub":"ثلاث خطوات والأسئلة الأكثر شيوعًا","manStepH":"ثلاث خطوات بسيطة","manQH":"أسئلة شائعة","manQSave":"أين تُحفظ البيانات التي أُدخلها؟","manASave":"في متصفح هذا الجهاز فقط، وليس على خادم. بلا تسجيل دخول، ولا شيء يخرج من الجهاز.","wManQBak":"إذا مسحت بيانات المتصفح، هل تُمسح البيانات التي أدخلتها؟","wManABak":"لا يوجد نسخ احتياطي تلقائي في هذه الشاشة. مسح بيانات المتصفح يمسح ما أدخلته أيضًا، لذا احفظ المهم بتصدير CSV أو في ملاحظة.","income_s1":"اختر صورة إيصال البيع، أو «إدخال يدوي» لكتابة الصنف والمبلغ.","income_s2":"اختر طريقة الدفع وهل تم التحصيل، وتُحسب ضريبة القيمة المضافة والمبالغ غير المحصلة تلقائيًا.","income_s3":"راجع الإحصاءات حسب الفترة، وصدّر CSV عند الحاجة للضريبة أو التسوية.","income_q1":"هل تملأ الصورة النموذج تلقائيًا؟","income_a1":"تقرأ الإيصال وتكتب الصنف والمبلغ. صحّح أي خطأ قبل الحفظ.","income_q2":"كيف أسجل إرجاعًا أو إلغاءً؟","income_a2":"أدخل مبلغًا سالبًا فيُخصم من المبيعات. ويمكن تبديل التحصيل وعدمه بلمسة."},"hi":{"manTitle":"उपयोग गाइड · सवाल-जवाब","manSub":"तीन कदम और सबसे आम सवाल","manStepH":"तीन आसान कदम","manQH":"आम सवाल","manQSave":"मैं जो भरता हूँ वह कहाँ सेव होता है?","manASave":"सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं। कोई लॉगिन नहीं और कुछ बाहर नहीं जाता।","wManQBak":"ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी चला जाएगा?","wManABak":"इस स्क्रीन में ऑटो बैकअप नहीं है। ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी मिट जाएगा, इसलिए ज़रूरी रिकॉर्ड CSV एक्सपोर्ट या अलग नोट में रखें।","income_s1":"बिक्री रसीद की फ़ोटो चुनें, या «हाथ से भरें» में वस्तु और रकम लिखें।","income_s2":"भुगतान का तरीका और पैसा मिला या नहीं चुनें, वैट और बाकी रकम अपने आप जुड़ जाती है।","income_s3":"अवधि के आँकड़े देखें और कर या मिलान के लिए ज़रूरत पर CSV डाउनलोड करें।","income_q1":"फ़ोटो से फ़ॉर्म अपने आप भर जाता है?","income_a1":"वह रसीद पढ़कर वस्तु और रकम भर देता है। गलत हो तो सेव करने से पहले ठीक करें।","income_q2":"वापसी या रद्द कैसे दर्ज करें?","income_a2":"माइनस रकम डालने पर वह बिक्री से घट जाती है। मिला/बाकी एक टैप में बदल सकते हैं।"},"mn":{"manTitle":"Хэрэглэх заавар · Асуулт хариулт","manSub":"Гурван алхам ба түгээмэл асуултууд","manStepH":"Гурван энгийн алхам","manQH":"Түгээмэл асуулт","manQSave":"Бичсэн мэдээлэл хаана хадгалагдах вэ?","manASave":"Зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана, серверт биш. Нэвтрэх шаардлагагүй бөгөөд гадагш гарахгүй.","wManQBak":"Хөтчийн өгөгдөл устгавал бичсэн зүйл ч устах уу?","wManABak":"Энэ дэлгэц автоматаар нөөцлөхгүй. Хөтчийн өгөгдөл устгахад бичсэн зүйл ч устана. Тиймээс чухал бүртгэлээ CSV экспорт эсвэл тэмдэглэлээр тусад нь хадгална уу.","income_s1":"Борлуулалтын баримтын зураг сонгох, эсвэл «Гараар оруулах»-аар бараа, дүнг бичнэ.","income_s2":"Төлбөрийн хэлбэр, мөнгө орсон эсэхийг сонгоход НӨАТ, авах үлдэгдэл автоматаар бодогдоно.","income_s3":"Хугацааны статистикийг хараад, татвар, тооцоонд хэрэгтэй үед CSV татаж авна.","income_q1":"Зураг оруулахад автоматаар бөглөгдөх үү?","income_a1":"Баримтыг уншиж бараа, дүнг бөглөнө. Буруу бол хадгалахаас өмнө засаарай.","income_q2":"Буцаалт, цуцлалтыг хэрхэн бүртгэх вэ?","income_a2":"Хасах дүн оруулбал борлуулалтаас хасагдана. Мөнгө орсон, авах үлдэгдлийг нэг товчоор сольж болно."}};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
+/* mani18n:end */;
 /* ══ 수입일기 · 앱 로직 ══════════════════════════════════════ */
 (function(){
 'use strict';
@@ -6070,5 +6187,33 @@ else init();
 })();
 
 </script>
+<!-- manjs:start -->
+<script>
+/* 📖 사용 설명서 · Q&A 토글 (2026-12-14) */
+(function(){
+  function bind(){
+    var heads = document.querySelectorAll('.man-head');
+    for(var i = 0; i < heads.length; i++){
+      (function(h){
+        if(h.getAttribute('data-man-bound')) return;
+        h.setAttribute('data-man-bound', '1');
+        h.addEventListener('click', function(){
+          var id = h.getAttribute('aria-controls');
+          var p = id ? document.getElementById(id) : null;
+          var open = h.getAttribute('aria-expanded') === 'true';
+          h.setAttribute('aria-expanded', open ? 'false' : 'true');
+          var box = h.parentNode;
+          while(box && box.className && String(box.className).indexOf('man') < 0) box = box.parentNode;
+          if(box && box.setAttribute) box.setAttribute('data-open', open ? '0' : '1');
+          if(p) p.hidden = open;
+        });
+      })(heads[i]);
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+<!-- manjs:end -->
 </body>
 </html>

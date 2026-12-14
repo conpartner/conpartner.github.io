@@ -634,6 +634,82 @@ textarea.inp{resize:vertical;min-height:62px}
 @media (prefers-reduced-motion: reduce){
   *{transition:none !important;animation:none !important}
 }
+/* man:start */
+
+/* ══ 📖 사용 설명서 · Q&A (2026-12-14) ══════════════════════════
+   각 화면 맨 아래 접이식(기본 닫힘) 안내. 앱 색과 부딪히지 않는 종이색 팔레트. */
+.man{
+  --man-paper:#FBF9F4; --man-card:#FFFFFF; --man-line:#E7E1D4; --man-line2:#D9D1BF;
+  --man-ink:#2B2A27; --man-body:#4A4740; --man-muted:#726D62; --man-soft:#F4F0E7;
+  --man-mark:#8A6D3B; --man-mark-soft:#F6EFDF;
+  box-sizing:border-box;margin:16px 0 0;border:1.5px solid var(--man-line);border-radius:20px;
+  background:var(--man-card);overflow:hidden;
+  box-shadow:0 8px 20px -18px rgba(43,42,39,.5);
+  font-family:inherit;
+}
+.man *{box-sizing:border-box}
+.man-wrap{padding:0 16px 2px}
+.man ol,.man ul{list-style:none;margin:0;padding:0}
+.man p{margin:0}
+.man-head{
+  width:100%;display:flex;align-items:center;gap:10px;
+  padding:11px 13px;margin:0;border:0;background:none;
+  font:inherit;color:var(--man-ink);text-align:start;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.man-head:active{background:var(--man-soft)}
+.man-head:focus-visible{outline:2px solid var(--man-line2);outline-offset:-2px}
+.man-badge{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  font-size:1rem;line-height:1;background:var(--man-mark-soft);border:1px solid var(--man-line);
+}
+.man-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.man-t{font-size:.82rem;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--man-ink);word-break:keep-all}
+.man-s{
+  font-size:.685rem;font-weight:600;color:var(--man-muted);line-height:1.35;
+  white-space:normal;word-break:keep-all;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.man-chev{flex:0 0 auto;width:20px;height:20px;color:var(--man-muted);transition:transform .18s ease}
+.man-chev svg{width:100%;height:100%;display:block}
+.man[data-open="1"] .man-chev{transform:rotate(180deg)}
+.man-panel{padding:0 13px 14px;border-top:1px solid var(--man-line)}
+.man-panel[hidden]{display:none !important}
+.man-h{
+  margin:13px 0 0;font-size:.675rem;font-weight:800;letter-spacing:.04em;
+  color:var(--man-muted);text-transform:uppercase;
+}
+.man-steps{margin:8px 0 0;display:flex;flex-direction:column;gap:6px}
+.man-step{
+  display:flex;align-items:flex-start;gap:8px;
+  border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px;
+}
+.man-no{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+  display:grid;place-items:center;font-size:.66rem;font-weight:800;line-height:1;
+  background:var(--man-mark);color:#FFFFFF;
+}
+.man-tx{flex:1 1 auto;min-width:0;font-size:.755rem;font-weight:600;line-height:1.6;color:var(--man-body);word-break:keep-all}
+.man-qas{margin:8px 0 0;display:flex;flex-direction:column;gap:7px}
+.man-qa{
+  border:1px solid var(--man-line);border-radius:14px;background:var(--man-paper);padding:9px 10px;
+}
+.man-q{
+  display:flex;align-items:flex-start;gap:6px;
+  font-size:.755rem;font-weight:800;line-height:1.5;color:var(--man-ink);word-break:keep-all;
+}
+.man-qmk{
+  flex:0 0 auto;width:15px;height:15px;border-radius:5px;display:grid;place-items:center;
+  font-size:.6rem;font-weight:800;line-height:1;background:var(--man-mark-soft);color:var(--man-mark);
+  margin-top:1px;
+}
+.man-a{
+  margin:5px 0 0;padding-inline-start:21px;
+  font-size:.72rem;font-weight:600;line-height:1.65;color:var(--man-body);word-break:keep-all;
+}
+[dir="rtl"] .man-tx,[dir="rtl"] .man-q,[dir="rtl"] .man-a{text-align:right}
+
+/* man:end */
 </style>
 </head>
 <body>
@@ -1078,6 +1154,45 @@ textarea.inp{resize:vertical;min-height:62px}
     </a>
   </section>
 
+<!-- man:start expense -->
+    <section class="man" data-man="expense" data-open="0" aria-labelledby="wmanPanel-expenseT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-expense">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="wmanPanel-expenseT" data-i18n="manTitle">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="wmanPanel-expense" hidden>
+        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="expense_s1">영수증 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="expense_s2">결제수단을 고르면 카드·현금 지출로 나뉘어 쌓입니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="expense_s3">기간별 합계와 품목별 통계를 보고, 필요하면 CSV로 내려받습니다.</span></li>
+        </ol>
+        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div class="man-qas">
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q1">해외 결제도 넣을 수 있나요?</span></p>
+            <p class="man-a" data-i18n="expense_a1">네. 환율을 새로 고쳐 원화로 바꿔 기록할 수 있습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="expense_q2">사진 인식이 잘 안 됩니다.</span></p>
+            <p class="man-a" data-i18n="expense_a2">밝은 곳에서 영수증 전체가 보이게 찍어 주세요. 안 되면 수기 입력으로 넣으면 됩니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
+            <p class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></p>
+            <p class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- man:end expense -->
   <section class="related" aria-label="함께 쓰면 좋은 도구">
     <span class="rel-t">함께 쓰면 좋은 피클 스튜디오 도구</span>
     <div class="rel-links">
@@ -2276,7 +2391,9 @@ fYt:'Юүтүб @AI-shortcontents',
 fHome:'Вэбсайт',
 footNote:'Зардлын өдрийн тэмдэглэл · Нэг хүний бизнес, жижиг дэлгүүрийн өдөр тутмын зардлын бүртгэл. Оруулсан утгыг серверт илгээхгүй, энэ дэлгэцийн санд л үлдээнэ.'
 }
-};
+}/* mani18n:start */
+;(function(){var M={"ko":{"manTitle":"사용 설명서 · Q&A","manSub":"3단계 사용법과 자주 묻는 질문","manStepH":"3단계 간단 사용법","manQH":"자주 묻는 질문","manQSave":"넣은 값은 어디에 저장되나요?","manASave":"서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.","wManQBak":"브라우저 기록을 지우면 입력한 값도 사라지나요?","wManABak":"이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.","expense_s1":"영수증 사진을 고르거나 「수기 입력」으로 품목과 금액을 넣습니다.","expense_s2":"결제수단을 고르면 카드·현금 지출로 나뉘어 쌓입니다.","expense_s3":"기간별 합계와 품목별 통계를 보고, 필요하면 CSV로 내려받습니다.","expense_q1":"해외 결제도 넣을 수 있나요?","expense_a1":"네. 환율을 새로 고쳐 원화로 바꿔 기록할 수 있습니다.","expense_q2":"사진 인식이 잘 안 됩니다.","expense_a2":"밝은 곳에서 영수증 전체가 보이게 찍어 주세요. 안 되면 수기 입력으로 넣으면 됩니다."},"en":{"manTitle":"User guide · Q&A","manSub":"Three steps and the questions people ask most","manStepH":"Three simple steps","manQH":"Frequently asked","manQSave":"Where is what I enter saved?","manASave":"In this device's browser only, not on a server. There is no login, and nothing leaves the device.","wManQBak":"Does clearing my browser data erase what I entered?","wManABak":"This screen has no automatic backup. Clearing browser data erases your entries too, so keep important records with the screen's CSV export or in a note.","expense_s1":"Choose a receipt photo, or tap \"Enter by hand\" and type the item and amount.","expense_s2":"Choose the payment method and expenses are kept apart as card or cash.","expense_s3":"Check totals by period and by item, and download CSV when you need it.","expense_q1":"Can I record payments made abroad?","expense_a1":"Yes. Refresh the exchange rate to convert it to won and record it.","expense_q2":"The photo is not being recognised.","expense_a2":"Take the photo in a bright place with the whole receipt in view. If it still fails, enter it by hand."},"ja":{"manTitle":"使い方ガイド · Q&A","manSub":"3ステップの使い方とよくある質問","manStepH":"3ステップかんたん使い方","manQH":"よくある質問","manQSave":"入力した値はどこに保存されますか？","manASave":"サーバーではなく、この端末のブラウザにだけ保存されます。ログインも不要で、外に出ることはありません。","wManQBak":"ブラウザの履歴を消すと入力した値も消えますか？","wManABak":"この画面には自動バックアップがありません。ブラウザのデータを消すと入力した値も消えるため、大切な記録は画面の書き出し(CSV)やメモに残してください。","expense_s1":"レシートの写真を選ぶか、「手入力」で品目と金額を入れます。","expense_s2":"支払方法を選ぶと、カード・現金の支出に分かれてたまります。","expense_s3":"期間ごとの合計と品目別の統計を見て、必要ならCSVで書き出します。","expense_q1":"海外での支払いも入れられますか？","expense_a1":"はい。為替レートを更新してウォンに換算して記録できます。","expense_q2":"写真の読み取りがうまくいきません。","expense_a2":"明るい場所でレシート全体が入るように撮ってください。だめなら手入力で構いません。"},"zh":{"manTitle":"使用说明 · Q&A","manSub":"三步上手与常见问题","manStepH":"三步简单用法","manQH":"常见问题","manQSave":"填写的内容保存在哪里？","manASave":"只保存在这台设备的浏览器里，不在服务器上。无需登录，也不会外传。","wManQBak":"清除浏览器记录后，填写的内容会消失吗？","wManABak":"本页面没有自动备份。清除浏览器数据会把填写的内容一起清掉，重要记录请用页面的导出(CSV)或另行记下。","expense_s1":"选择收据照片，或用“手动输入”填写品名和金额。","expense_s2":"选择支付方式后，会分成刷卡和现金支出累积。","expense_s3":"查看按期间合计和按品名统计，需要时导出 CSV。","expense_q1":"海外支付也能记嗎？","expense_a1":"可以。刷新汇率后换算成韩元记录即可。","expense_q2":"照片识别不太好。","expense_a2":"请在光线充足处把整张收据拍进去。还不行就用手动输入。"},"zh-TW":{"manTitle":"使用說明 · Q&A","manSub":"三步上手與常見問題","manStepH":"三步簡單用法","manQH":"常見問題","manQSave":"填寫的內容保存在哪裡？","manASave":"只保存在這台裝置的瀏覽器裡，不在伺服器上。無需登入，也不會外傳。","wManQBak":"清除瀏覽器記錄後，填寫的內容會消失嗎？","wManABak":"本頁面沒有自動備份。清除瀏覽器資料會把填寫的內容一起清掉，重要記錄請用頁面的匯出(CSV)或另行記下。","expense_s1":"選擇收據照片，或用「手動輸入」填寫品項和金額。","expense_s2":"選擇付款方式後，會分成刷卡和現金支出累積。","expense_s3":"查看各期間合計和品項統計，需要時匯出 CSV。","expense_q1":"海外付款也能記嗎？","expense_a1":"可以。重新整理匯率後換算成韓元記錄即可。","expense_q2":"照片辨識不太順。","expense_a2":"請在光線充足處把整張收據拍進去。還是不行就用手動輸入。"},"es":{"manTitle":"Guía de uso · Preguntas","manSub":"Tres pasos y las dudas más frecuentes","manStepH":"Tres pasos sencillos","manQH":"Preguntas frecuentes","manQSave":"¿Dónde se guarda lo que escribo?","manASave":"Solo en el navegador de este dispositivo, no en un servidor. Sin registro y sin salir del dispositivo.","wManQBak":"Si borro los datos del navegador, ¿se pierde lo que escribí?","wManABak":"Esta pantalla no tiene copia automática. Si borras los datos del navegador se borra lo escrito, así que guarda lo importante con la exportación CSV o en una nota.","expense_s1":"Elige una foto del recibo, o usa «Introducir a mano» y escribe el artículo y el importe.","expense_s2":"Elige el medio de pago y los gastos se separan en tarjeta o efectivo.","expense_s3":"Revisa totales por periodo y por artículo, y descarga el CSV si lo necesitas.","expense_q1":"¿Se pueden registrar pagos en el extranjero?","expense_a1":"Sí. Actualiza el tipo de cambio para pasarlo a wones y registrarlo.","expense_q2":"La foto no se reconoce bien.","expense_a2":"Haz la foto con luz y el recibo entero a la vista. Si falla, introdúcelo a mano."},"fr":{"manTitle":"Guide d'utilisation · Questions","manSub":"Trois étapes et les questions les plus fréquentes","manStepH":"Trois étapes simples","manQH":"Questions fréquentes","manQSave":"Où sont enregistrées mes saisies ?","manASave":"Uniquement dans le navigateur de cet appareil, pas sur un serveur. Sans compte, et rien ne sort de l'appareil.","wManQBak":"Si j'efface les données du navigateur, mes saisies disparaissent-elles ?","wManABak":"Cet écran n'a pas de sauvegarde automatique. Effacer les données du navigateur efface aussi vos saisies : gardez l'essentiel avec l'export CSV ou dans une note.","expense_s1":"Choisissez une photo du reçu, ou « Saisie manuelle » pour l'article et le montant.","expense_s2":"Choisissez le moyen de paiement : les dépenses se séparent en carte ou espèces.","expense_s3":"Consultez les totaux par période et par article, et téléchargez le CSV au besoin.","expense_q1":"Peut-on noter des paiements à l'étranger ?","expense_a1":"Oui. Actualisez le taux de change pour convertir en wons et l'enregistrer.","expense_q2":"La photo n'est pas bien reconnue.","expense_a2":"Prenez la photo dans un endroit lumineux, reçu entier. Sinon, saisissez à la main."},"de":{"manTitle":"Bedienungsanleitung · Q&A","manSub":"Drei Schritte und die häufigsten Fragen","manStepH":"Drei einfache Schritte","manQH":"Häufige Fragen","manQSave":"Wo werden meine Eingaben gespeichert?","manASave":"Nur im Browser dieses Geräts, nicht auf einem Server. Ohne Anmeldung, und nichts verlässt das Gerät.","wManQBak":"Verschwinden meine Eingaben, wenn ich Browserdaten lösche?","wManABak":"Diese Seite hat keine automatische Sicherung. Beim Löschen der Browserdaten verschwinden auch die Eingaben. Wichtiges daher über den CSV-Export oder als Notiz festhalten.","expense_s1":"Wähle ein Foto des Belegs oder tippe auf „Manuell eingeben“ und trage Artikel und Betrag ein.","expense_s2":"Wähle die Zahlungsart: Ausgaben werden als Karte oder Bar getrennt geführt.","expense_s3":"Sieh dir Summen je Zeitraum und Artikel an und lade bei Bedarf CSV.","expense_q1":"Kann ich Zahlungen im Ausland erfassen?","expense_a1":"Ja. Aktualisiere den Wechselkurs, um in Won umzurechnen und zu speichern.","expense_q2":"Das Foto wird schlecht erkannt.","expense_a2":"Fotografiere bei gutem Licht den ganzen Beleg. Sonst trage es manuell ein."},"vi":{"manTitle":"Hướng dẫn sử dụng · Hỏi đáp","manSub":"Ba bước dùng và các câu hỏi thường gặp","manStepH":"Ba bước đơn giản","manQH":"Câu hỏi thường gặp","manQSave":"Dữ liệu tôi nhập được lưu ở đâu?","manASave":"Chỉ trong trình duyệt của thiết bị này, không lên máy chủ. Không cần đăng nhập và không gửi ra ngoài.","wManQBak":"Xoá dữ liệu trình duyệt có mất phần đã nhập không?","wManABak":"Trang này không có sao lưu tự động. Xoá dữ liệu trình duyệt sẽ mất cả phần đã nhập, nên hãy giữ ghi chép quan trọng bằng xuất CSV hoặc ghi chú riêng.","expense_s1":"Chọn ảnh biên lai, hoặc «Nhập tay» để ghi mặt hàng và số tiền.","expense_s2":"Chọn cách thanh toán, chi tiêu sẽ tách thành thẻ hoặc tiền mặt.","expense_s3":"Xem tổng theo kỳ và theo mặt hàng, xuất CSV khi cần.","expense_q1":"Có ghi được thanh toán ở nước ngoài không?","expense_a1":"Có. Cập nhật tỷ giá để đổi sang won rồi ghi lại.","expense_q2":"Nhận diện ảnh không tốt.","expense_a2":"Chụp ở nơi đủ sáng và thấy toàn bộ biên lai. Không được thì nhập tay."},"th":{"manTitle":"คู่มือใช้งาน · ถาม-ตอบ","manSub":"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย","manStepH":"วิธีใช้ 3 ขั้น","manQH":"คำถามที่พบบ่อย","manQSave":"ข้อมูลที่กรอกถูกเก็บไว้ที่ไหน?","manASave":"เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ไม่ต้องล็อกอิน และไม่ส่งออกไปข้างนอก","wManQBak":"ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลที่กรอกจะหายไหม?","wManABak":"หน้านี้ไม่มีการสำรองอัตโนมัติ การล้างข้อมูลเบราว์เซอร์จะลบข้อมูลที่กรอกด้วย จึงควรเก็บบันทึกสำคัญด้วยการส่งออก CSV หรือจดไว้ที่อื่น","expense_s1":"เลือกภาพใบเสร็จ หรือ «กรอกเอง» เพื่อใส่รายการและจำนวนเงิน","expense_s2":"เลือกช่องทางชำระ ค่าใช้จ่ายจะแยกเป็นบัตรหรือเงินสด","expense_s3":"ดูยอดรวมตามช่วงเวลาและตามรายการ และส่งออก CSV เมื่อต้องการ","expense_q1":"บันทึกจ่ายต่างประเทศได้ไหม?","expense_a1":"ได้ รีเฟรชอัตราแลกเปลี่ยนเพื่อแปลงเป็นวอนแล้วบันทึก","expense_q2":"อ่านภาพไม่ค่อยได้","expense_a2":"ถ่ายในที่สว่างให้เห็นใบเสร็จทั้งใบ ถ้ายังไม่ได้ให้กรอกเอง"},"id":{"manTitle":"Panduan pemakaian · Tanya jawab","manSub":"Tiga langkah dan pertanyaan yang paling sering muncul","manStepH":"Tiga langkah singkat","manQH":"Pertanyaan umum","manQSave":"Data yang saya isi disimpan di mana?","manASave":"Hanya di browser perangkat ini, bukan di server. Tanpa login, dan tidak keluar dari perangkat.","wManQBak":"Kalau data browser dihapus, isian saya ikut hilang?","wManABak":"Layar ini tidak punya cadangan otomatis. Menghapus data browser ikut menghapus isian, jadi simpan catatan penting lewat ekspor CSV atau catatan terpisah.","expense_s1":"Pilih foto struk, atau ketuk «Isi manual» untuk mengetik barang dan jumlah.","expense_s2":"Pilih cara bayar, pengeluaran dipisah menjadi kartu atau tunai.","expense_s3":"Lihat total per periode dan per barang, unduh CSV bila perlu.","expense_q1":"Bisa mencatat pembayaran di luar negeri?","expense_a1":"Bisa. Segarkan kurs untuk mengubahnya ke won lalu catat.","expense_q2":"Foto tidak terbaca dengan baik.","expense_a2":"Foto di tempat terang dengan seluruh struk terlihat. Bila tetap gagal, isi manual."},"pt":{"manTitle":"Guia de uso · Perguntas","manSub":"Três passos e as dúvidas mais comuns","manStepH":"Três passos simples","manQH":"Perguntas frequentes","manQSave":"Onde ficam os dados que eu preencho?","manASave":"Só no navegador deste aparelho, não em um servidor. Sem login e nada sai do aparelho.","wManQBak":"Se eu limpar os dados do navegador, o que preenchi some?","wManABak":"Esta tela não tem backup automático. Limpar os dados do navegador apaga também o que foi preenchido, então guarde o que importa na exportação CSV ou em uma nota.","expense_s1":"Escolha a foto do recibo ou use «Digitar à mão» para informar item e valor.","expense_s2":"Escolha a forma de pagamento e as despesas se separam entre cartão e dinheiro.","expense_s3":"Veja totais por período e por item, e baixe o CSV quando precisar.","expense_q1":"Dá para registrar pagamentos no exterior?","expense_a1":"Sim. Atualize o câmbio para converter em won e registrar.","expense_q2":"A foto não é reconhecida bem.","expense_a2":"Fotografe em local claro com o recibo inteiro. Se não der, digite à mão."},"it":{"manTitle":"Guida all'uso · Domande","manSub":"Tre passi e le domande più frequenti","manStepH":"Tre passi semplici","manQH":"Domande frequenti","manQSave":"Dove vengono salvati i dati che inserisco?","manASave":"Solo nel browser di questo dispositivo, non su un server. Senza accesso e senza uscire dal dispositivo.","wManQBak":"Se cancello i dati del browser, spariscono anche i dati inseriti?","wManABak":"Questa schermata non ha backup automatico. Cancellare i dati del browser cancella anche gli inserimenti: conserva ciò che conta con l'esportazione CSV o in una nota.","expense_s1":"Scegli la foto dello scontrino oppure «Inserisci a mano» per articolo e importo.","expense_s2":"Scegli il metodo di pagamento: le spese si dividono tra carta e contanti.","expense_s3":"Guarda i totali per periodo e per articolo e scarica il CSV se serve.","expense_q1":"Si possono registrare pagamenti all'estero?","expense_a1":"Sì. Aggiorna il cambio per convertirli in won e registrarli.","expense_q2":"La foto non viene riconosciuta bene.","expense_a2":"Scatta con buona luce e tutto lo scontrino visibile. Se non funziona, inserisci a mano."},"ru":{"manTitle":"Руководство · Вопросы","manSub":"Три шага и частые вопросы","manStepH":"Три простых шага","manQH":"Частые вопросы","manQSave":"Где сохраняются введённые данные?","manASave":"Только в браузере этого устройства, не на сервере. Без входа, и ничего не уходит наружу.","wManQBak":"Если очистить данные браузера, введённое пропадёт?","wManABak":"На этом экране нет автосохранения. Очистка данных браузера удалит и введённое, поэтому важное дублируйте через экспорт CSV или в заметках.","expense_s1":"Выберите фото чека или нажмите «Ввести вручную» и укажите позицию и сумму.","expense_s2":"Выберите способ оплаты — расходы разделятся на карту и наличные.","expense_s3":"Смотрите итоги по периодам и позициям, при необходимости выгружайте CSV.","expense_q1":"Можно записывать платежи за границей?","expense_a1":"Да. Обновите курс, чтобы пересчитать в воны и записать.","expense_q2":"Фото плохо распознаётся.","expense_a2":"Снимите при хорошем свете, чтобы чек был виден целиком. Если не выходит — введите вручную."},"ar":{"manTitle":"دليل الاستخدام · أسئلة وأجوبة","manSub":"ثلاث خطوات والأسئلة الأكثر شيوعًا","manStepH":"ثلاث خطوات بسيطة","manQH":"أسئلة شائعة","manQSave":"أين تُحفظ البيانات التي أُدخلها؟","manASave":"في متصفح هذا الجهاز فقط، وليس على خادم. بلا تسجيل دخول، ولا شيء يخرج من الجهاز.","wManQBak":"إذا مسحت بيانات المتصفح، هل تُمسح البيانات التي أدخلتها؟","wManABak":"لا يوجد نسخ احتياطي تلقائي في هذه الشاشة. مسح بيانات المتصفح يمسح ما أدخلته أيضًا، لذا احفظ المهم بتصدير CSV أو في ملاحظة.","expense_s1":"اختر صورة الإيصال، أو «إدخال يدوي» لكتابة الصنف والمبلغ.","expense_s2":"اختر طريقة الدفع، فتُفصل المصروفات بين البطاقة والنقد.","expense_s3":"راجع الإجماليات حسب الفترة والصنف، وصدّر CSV عند الحاجة.","expense_q1":"هل يمكن تسجيل مدفوعات من الخارج؟","expense_a1":"نعم. حدّث سعر الصرف لتحويلها إلى الوون ثم سجّلها.","expense_q2":"الصورة لا تُقرأ جيدًا.","expense_a2":"صوّر في مكان مضيء مع ظهور الإيصال كاملًا. وإن لم ينجح، أدخله يدويًا."},"hi":{"manTitle":"उपयोग गाइड · सवाल-जवाब","manSub":"तीन कदम और सबसे आम सवाल","manStepH":"तीन आसान कदम","manQH":"आम सवाल","manQSave":"मैं जो भरता हूँ वह कहाँ सेव होता है?","manASave":"सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं। कोई लॉगिन नहीं और कुछ बाहर नहीं जाता।","wManQBak":"ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी चला जाएगा?","wManABak":"इस स्क्रीन में ऑटो बैकअप नहीं है। ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी मिट जाएगा, इसलिए ज़रूरी रिकॉर्ड CSV एक्सपोर्ट या अलग नोट में रखें।","expense_s1":"रसीद की फ़ोटो चुनें, या «हाथ से भरें» में वस्तु और रकम लिखें।","expense_s2":"भुगतान का तरीका चुनें, खर्च कार्ड और नकद में अलग-अलग जुड़ते हैं।","expense_s3":"अवधि और वस्तु के हिसाब से कुल देखें, ज़रूरत पर CSV डाउनलोड करें।","expense_q1":"विदेश में किया भुगतान भी दर्ज हो सकता है?","expense_a1":"हाँ। विनिमय दर ताज़ा करके वॉन में बदलकर दर्ज करें।","expense_q2":"फ़ोटो ठीक से नहीं पढ़ी जाती।","expense_a2":"रोशनी में पूरी रसीद दिखते हुए फ़ोटो लें। न हो तो हाथ से भर दें।"},"mn":{"manTitle":"Хэрэглэх заавар · Асуулт хариулт","manSub":"Гурван алхам ба түгээмэл асуултууд","manStepH":"Гурван энгийн алхам","manQH":"Түгээмэл асуулт","manQSave":"Бичсэн мэдээлэл хаана хадгалагдах вэ?","manASave":"Зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана, серверт биш. Нэвтрэх шаардлагагүй бөгөөд гадагш гарахгүй.","wManQBak":"Хөтчийн өгөгдөл устгавал бичсэн зүйл ч устах уу?","wManABak":"Энэ дэлгэц автоматаар нөөцлөхгүй. Хөтчийн өгөгдөл устгахад бичсэн зүйл ч устана. Тиймээс чухал бүртгэлээ CSV экспорт эсвэл тэмдэглэлээр тусад нь хадгална уу.","expense_s1":"Баримтын зураг сонгох, эсвэл «Гараар оруулах»-аар бараа, дүнг бичнэ.","expense_s2":"Төлбөрийн хэлбэрийг сонгоход зарлага карт, бэлнээр тусдаа бүртгэгдэнэ.","expense_s3":"Хугацаа, бараагаар нийт дүнг хараад, хэрэгтэй үед CSV татаж авна.","expense_q1":"Гадаад төлбөрийг бүртгэж болох уу?","expense_a1":"Болно. Ханшийг шинэчлээд воноор хөрвүүлэн бүртгэнэ.","expense_q2":"Зургийг сайн танихгүй байна.","expense_a2":"Гэрэлтэй газарт бүх баримт харагдахаар зураг авна. Болохгүй бол гараар оруулна."}};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
+/* mani18n:end */;
 
 /* ── 추가 문구 (CSV 내보내기 · 홈 화면 추가 안내) ───────── */
 var I18N_EXTRA = {
@@ -3939,5 +4056,33 @@ else init();
 })();
 
 </script>
+<!-- manjs:start -->
+<script>
+/* 📖 사용 설명서 · Q&A 토글 (2026-12-14) */
+(function(){
+  function bind(){
+    var heads = document.querySelectorAll('.man-head');
+    for(var i = 0; i < heads.length; i++){
+      (function(h){
+        if(h.getAttribute('data-man-bound')) return;
+        h.setAttribute('data-man-bound', '1');
+        h.addEventListener('click', function(){
+          var id = h.getAttribute('aria-controls');
+          var p = id ? document.getElementById(id) : null;
+          var open = h.getAttribute('aria-expanded') === 'true';
+          h.setAttribute('aria-expanded', open ? 'false' : 'true');
+          var box = h.parentNode;
+          while(box && box.className && String(box.className).indexOf('man') < 0) box = box.parentNode;
+          if(box && box.setAttribute) box.setAttribute('data-open', open ? '0' : '1');
+          if(p) p.hidden = open;
+        });
+      })(heads[i]);
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
+})();
+</script>
+<!-- manjs:end -->
 </body>
 </html>
