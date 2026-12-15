@@ -500,42 +500,38 @@ html:lang(ru) .pos{font-size:1.1rem}
 </style>
 <style id="ctrlbar-std-2026-12-15">
 /* ══════════════════════════════════════════════════════════════════
-   상단 컨트롤바 표준 v2 — 2026-12-15 대표 지시
-   ①  컨트롤박스 높이 42px → 37px (약 12% 축소)
-   ②  바탕 대비 고대비 색 (다크 잉크 바탕 + 흰 글씨, 호버·활성 구분)
-   ③  토글 · 가−/가+ · 언어 선택 글자 크기 13px 통일, 굵게(800)
-   ④  본문을 스크롤해도 화면 상단 고정(sticky)
-   (바 전체 높이는 유지 → 바 아래에 붙는 내부 막대 위치가 어긋나지 않음)
+   상단 컨트롤바 표준 v3 — 2026-12-15 대표 지시(2차)
+   ①  바 블록의 바탕 = 이 페이지/앱 메인부(body) 배경과 같은 색 · 불투명
+       (스크롤한 본문이 비치지 않도록 transparent 금지)
+   ②  컨트롤박스(모두 펼치기 · 가−/가+ · 언어)만 다크 잉크 #0B1220 + 흰 글씨
+   ③  알약 높이 37px · 글자 13px/800 · 화면 상단 고정(sticky top:0)
    ══════════════════════════════════════════════════════════════════ */
 :root{
   --cb-h:0px;
-  --cb-bg:#0B1220;
-  --cb-line:rgba(255,255,255,.34);
-  --cb-fill:rgba(255,255,255,.12);
-  --cb-fill-hi:rgba(255,255,255,.26);
+  --cb-bar:#F8FAFC;      /* ← 이 페이지 메인부(body) 배경색과 동일 */
+  --cb-ink-bg:#0B1220;
   --cb-ink:#FFFFFF;
-  --cb-ink-sub:#E7EEF9;
+  --cb-hair:rgba(15,23,42,.10);
   --cb-fs:13px;
 }
 html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 
-/* ④ 상단 고정 · 불투명 바탕(본문 비침 방지) */
+/* ① 바 블록 = 메인부와 같은 불투명 바탕 (컨트롤박스를 뺀 나머지 영역) */
 .topbar,.std-top,.page > .ctrls{
   position:sticky !important;top:0 !important;z-index:120 !important;
-  background:var(--cb-bg) !important;
-  border-bottom:1px solid rgba(255,255,255,.16) !important;
-  box-shadow:0 2px 10px rgba(2,6,23,.28) !important;
+  background-color:var(--cb-bar) !important;
+  background-image:none !important;
+  border-bottom:1px solid var(--cb-hair) !important;
+  box-shadow:none !important;
   -webkit-backdrop-filter:none !important;backdrop-filter:none !important;
 }
 .page > .ctrls{padding-top:2px !important;padding-bottom:4px !important;}
 
-/* ① 37px 규격 (42px 대비 12% 축소) */
+/* ③ 규격: 높이 37px · 글자 13px/800 */
 .ctrls > *,.std-ctrls > *{
   height:37px !important;min-height:37px !important;max-height:37px !important;
   margin-top:2.5px !important;margin-bottom:2.5px !important;
 }
-
-/* ③ 글자 크기 13px 통일 + 굵게 */
 .ctrls .pill,.ctrls .fsb,.ctrls .fsv,.ctrls .langsel,
 .std-ctrls .std-pill,.std-ctrls .std-fsb,.std-ctrls .std-fsv,.std-ctrls .std-sel{
   font-size:min(var(--cb-fs),3.35vw) !important;
@@ -546,13 +542,13 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 }
 .ctrls .fsb i,.std-ctrls .std-fsb i{font-size:min(11px,2.9vw) !important;}
 
-/* ② 고대비 색 */
+/* ② 컨트롤박스만 대비 색 (다크 잉크 + 흰 글씨) */
 .ctrls .pill,.ctrls .fsgrp,.ctrls .langsel,
 .std-ctrls .std-pill,.std-ctrls .std-fs,.std-ctrls .std-sel{
-  background-color:var(--cb-fill) !important;
-  border:1px solid var(--cb-line) !important;
+  background-color:var(--cb-ink-bg) !important;
+  border:1px solid var(--cb-ink-bg) !important;
   color:var(--cb-ink) !important;
-  box-shadow:none !important;
+  box-shadow:0 1px 2px rgba(2,6,23,.12) !important;
 }
 .ctrls .pill{padding:0 4px !important;}
 .ctrls .pill .ell,.std-ctrls .std-pill .std-ell{color:inherit !important;}
@@ -561,7 +557,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   padding:0 2px !important;border:0 !important;background:transparent !important;
   color:var(--cb-ink) !important;
 }
-.ctrls .fsv,.std-ctrls .std-fsv{color:var(--cb-ink-sub) !important;}
+.ctrls .fsv,.std-ctrls .std-fsv{color:var(--cb-ink) !important;}
 .ctrls .langsel,.std-ctrls .std-sel{
   padding:0 16px 0 6px !important;
   background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
@@ -572,19 +568,19 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 }
 .ctrls .langsel option,.std-ctrls .std-sel option{color:#0B1220 !important;background:#FFFFFF !important;}
 
-/* 활성 · 호버 구분 */
-.ctrls .pill:hover,.ctrls .fsb:hover,.std-ctrls .std-pill:hover,.std-ctrls .std-fsb:hover{
-  background-color:var(--cb-fill-hi) !important;border-radius:999px;
+/* 호버 · 눌림 구분 */
+.ctrls .pill:hover,.std-ctrls .std-pill:hover{
+  background-color:#1B2942 !important;border-color:#1B2942 !important;color:#FFFFFF !important;
 }
-.ctrls .pill:active,.std-ctrls .std-pill:active{
-  background-color:#FFFFFF !important;border-color:#FFFFFF !important;color:#0B1220 !important;
-}
+.ctrls .fsb:hover,.std-ctrls .std-fsb:hover{background-color:rgba(255,255,255,.16) !important;border-radius:999px;}
+.ctrls .pill:active,.std-ctrls .std-pill:active,
 .ctrls .pill[aria-pressed="true"],.std-ctrls .std-pill[aria-pressed="true"]{
-  background-color:#FFFFFF !important;border-color:#FFFFFF !important;color:#0B1220 !important;
+  background-color:#FFFFFF !important;border-color:#0B1220 !important;color:#0B1220 !important;
 }
 .ctrls .pill[aria-pressed="true"] .ell,.std-ctrls .std-pill[aria-pressed="true"] .std-ell{color:#0B1220 !important;}
+.ctrls .fsb:active{background-color:rgba(255,255,255,.26) !important;}
 
-/* 컨트롤바 바로 밑에 붙는 내부 고정 막대가 바에 가리지 않도록 */
+/* 바 바로 밑에 붙는 내부 고정 막대가 바에 가리지 않도록 */
 .fs-bar{top:var(--cb-h) !important;padding-top:7px !important;}
 .tabbar{top:var(--cb-h) !important;}
 #mn-app .mn-tabbar,#mn-app .mn-fs-bar{top:var(--cb-h) !important;}
