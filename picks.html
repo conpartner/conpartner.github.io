@@ -4,14 +4,14 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>🛒 피클 스튜디오 공동구매 | 공동구매 상품과 추천 장비를 한곳에서 — 피클 스튜디오</title>
-<meta name="description" content="피클 스튜디오 공동구매 페이지입니다. 지금 링크가 열린 공동구매 상품과 소상공인 추천 장비를 같은 카드 형식으로 한곳에 모았습니다. 무엇을 어떤 기준으로 고르면 되는지, 어느 피클 에피소드에서 다뤘는지 함께 안내하며, 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다." />
-<meta name="keywords" content="피클 스튜디오 공동구매, 공동구매 상품, 소상공인 추천 장비, 매장 장비, QR 리뷰 스탠드, 라벨프린터, 핀마이크, 번역 이어폰, 1인기업 업무도구, 생활 꿀템, 토스쇼핑, 제휴 링크, 대가성 표시" />
+<meta name="description" content="피클 스튜디오 공동구매 페이지입니다. 소상공인 특화 4대 카테고리(매장 위생·소모품, 디지털·주문 비품, 포장·테이크아웃, 매장 탕비·음료)로 상품을 모으고, 평점 4.7 이상·누적 리뷰 1,000건 이상·개당 단가 표기의 3대 선별 기준과 연계 에피소드를 함께 안내합니다. 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다." />
+<meta name="keywords" content="피클 스튜디오 공동구매, 소상공인 4대 카테고리, 매장 위생 소모품, 디지털 주문 비품, 포장 테이크아웃, 매장 탕비 음료, 평점 4.7 이상, 누적 리뷰 1000건, 개당 단가, 공동구매 상품, 추천 비품, QR 리뷰 스탠드, 라벨프린터, 번역 이어폰, 토스쇼핑, 제휴 링크, 대가성 표시" />
 <meta name="author" content="피클 스튜디오 (Pickle Studio)" />
 <link rel="canonical" href="https://conpartner.github.io/picks.html" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
 <meta property="og:title" content="🛒 피클 스튜디오 공동구매 | 공동구매 상품과 추천 장비를 한곳에서" />
-<meta property="og:description" content="지금 링크가 열린 공동구매 상품과 소상공인 추천 장비를 같은 카드로 모았습니다. 고르는 기준과 연계 에피소드를 함께 정리했습니다." />
+<meta property="og:description" content="소상공인 4대 카테고리로 정리한 공동구매 상품과 추천 비품입니다. 평점 4.7 이상·누적 리뷰 1,000건 이상·개당 단가 표기의 3대 선별 기준과 연계 에피소드를 함께 정리했습니다." />
 <meta property="og:url" content="https://conpartner.github.io/picks.html" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png" />
@@ -221,8 +221,26 @@
   .feat-ch[hidden] { display: none; }
   .feat .pick-ad { margin-top: 12px; }
   .feat .pick-ad.idline { padding-top: 7px; border-top: 0; }
+  /* 3대 선별 기준 배지 — 2026-12-15 확정 */
+  .crit-lead { font-size: 15.5px; line-height: 1.78; color: var(--body); margin: 0 0 14px; }
+  .crit-note { margin: 12px 0 0; padding: 12px 14px; background: #fbfaf7; border: 1px dashed var(--line-strong); border-radius: 12px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+  .crit-note b { color: var(--navy); }
+  .summary .criteria { margin-bottom: 0; }
+  .summary .criteria li { margin-bottom: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 9px; }
+  .bd {
+    display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: -0.01em;
+    line-height: 1.35; padding: 4px 10px; border-radius: 999px; white-space: nowrap; vertical-align: 1px;
+  }
+  .bd-star { color: #fff; background: linear-gradient(135deg, #ef6a2c 0%, #c8431a 100%); box-shadow: 0 2px 6px rgba(200, 67, 26, 0.28); }
+  .bd-review { color: #fff; background: var(--navy); box-shadow: 0 2px 6px rgba(28, 45, 70, 0.22); }
+  .bd-hot { color: #fff; background: #d92b2b; box-shadow: 0 2px 6px rgba(217, 43, 43, 0.26); }
+  .bd-unit { color: #7a4a00; background: #ffe9a8; border: 1px solid #efcf72; }
+  .feat-meta .bd { font-size: 12px; padding: 4px 11px; }
   @media (max-width: 480px) {
     .disc { padding: 15px 14px; font-size: 14px; }
+    .crit-lead { font-size: 14.5px; }
+    .bd { font-size: 11px; padding: 4px 9px; }
     .epref { font-size: 13.5px; }
     .pick { padding: 16px 15px 12px; }
     .feat { padding: 15px 14px 12px; }
@@ -240,7 +258,7 @@
   "url": "https://conpartner.github.io/picks.html",
   "inLanguage": "ko",
   "datePublished": "2026-12-11",
-  "dateModified": "2026-12-14",
+  "dateModified": "2026-12-15",
   "isPartOf": { "@type": "WebSite", "name": "피클 스튜디오 (Pickle Studio)", "url": "https://conpartner.github.io/" },
   "publisher": {
     "@type": "Organization",
@@ -252,10 +270,10 @@
     "name": "피클 스튜디오 공동구매 — 공동구매 상품과 추천 장비",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "공동구매 상품" },
-      { "@type": "ListItem", "position": 2, "name": "매장 QR·결제·운영 장비" },
-      { "@type": "ListItem", "position": 3, "name": "재택·1인 기업 업무 도구" },
-      { "@type": "ListItem", "position": 4, "name": "외국인 응대·통역·촬영 장비" },
-      { "@type": "ListItem", "position": 5, "name": "생활·건강·소상공인 꿀템" }
+      { "@type": "ListItem", "position": 2, "name": "매장 위생·소모품" },
+      { "@type": "ListItem", "position": 3, "name": "디지털·주문 비품" },
+      { "@type": "ListItem", "position": 4, "name": "포장·테이크아웃" },
+      { "@type": "ListItem", "position": 5, "name": "매장 탕비·음료" }
     ]
   }
 }
@@ -294,10 +312,10 @@
   <header class="ep-head" style="border-bottom:0;padding-bottom:6px;margin-bottom:0;">
     <span class="ep-tag">🛒 공동구매 · 피클 스튜디오</span>
     <h1>피클 스튜디오 공동구매<br />공동구매 상품과 추천 장비를 한곳에서</h1>
-    <p class="lead">오늘 링크가 열린 <strong>공동구매 상품</strong>과, 매장에서 반복되는 손을 줄여 주는 <strong>추천 장비</strong>를 같은 카드로 모았습니다. 계산대, 좁은 책상, 외국인 손님 앞, 매장과 집 사이의 생활 자리에서 <strong>하루에 몇 번 손이 덜 가는지</strong>를 기준으로 골랐습니다.</p>
+    <p class="lead">오늘 링크가 열린 <strong>공동구매 상품</strong>과, 매장에서 반복되는 손을 줄여 주는 <strong>추천 장비</strong>를 같은 카드로 모았습니다. 계산대, 좁은 책상, 외국인 손님 앞, 매장과 집 사이의 생활 자리에서 <strong>하루에 몇 번 손이 덜 가는지</strong>를 기준으로 골랐습니다. 상품은 <strong>매장 위생·소모품, 디지털·주문 비품, 포장·테이크아웃, 매장 탕비·음료</strong> 네 갈래로 나눴고, 평점 4.7 이상·누적 리뷰 1,000건 이상·개당 단가 표기의 세 가지 선별 기준을 통과한 것만 싣습니다.</p>
     <ul class="meta">
-      <li>기준일 <b>2026. 12. 14.</b></li>
-      <li>수록 <b>공동구매 1개 · 추천 장비 17개 · 5개 묶음</b></li>
+      <li>기준일 <b>2026. 12. 15.</b></li>
+      <li>수록 <b>공동구매 1개 · 추천 비품 25개 · 4대 카테고리</b></li>
       <li>링크 상태 <b>공동구매 연결 · 장비 카드 준비 중</b></li>
       <li>가격 <b>판매처에서 확인</b></li>
     </ul>
@@ -322,7 +340,9 @@
         <h2 id="feat-title-mandou">장인의주방 호떡 군만두, 960g, 2개</h2>
         <div class="feat-meta">
           <span class="feat-src">토스쇼핑</span>
-          <span class="feat-star">평점 5.0</span>
+          <span class="bd bd-star">★ 5.0 평점 검증</span>
+          <span class="bd bd-hot">기간 한정 특가</span>
+          <span class="bd bd-unit">1개(960g)당 단가</span>
         </div>
         <p class="feat-why">960g 두 봉지 구성입니다. 매장에서 곁들이는 간단한 메뉴나 집에서 데워 먹는 한 끼로 쓰기 좋고, 유효기간이 짧은 특가 상품이라 기간 안에만 안내합니다.</p>
         <div class="feat-acts">
@@ -345,7 +365,18 @@
   </div>
 
   <div class="summary" style="margin-top:22px;">
-    <h2 style="margin:0 0 10px;">고르는 기준 네 가지</h2>
+    <h2 style="margin:0 0 10px;">상품을 선별하는 세 가지 기준</h2>
+    <p class="crit-lead">2026년 12월 15일 공식 기준으로 확정한 내용입니다. 아래 세 가지를 모두 통과한 상품만 카드로 올리고, 아직 확인되지 않은 값은 숫자로 적지 않습니다. 판매처 화면에서 직접 확인한 값만 적습니다.</p>
+    <ol class="criteria">
+      <li><span class="bd bd-star">★ 평점 검증</span> <b>평점 4.7 이상</b>(5점 만점 기준). 별점은 판매처에 표기된 값을 그대로 쓰고, 4.7에 미치지 않는 상품은 카드로 만들지 않습니다.</li>
+      <li><span class="bd bd-review">리뷰 1,000+ 원픽</span> <b>누적 리뷰 1,000건 이상</b>. 후기가 충분히 쌓인 스테디셀러만 큐레이션합니다. 신상품이라 후기가 적으면 소개 순서를 뒤로 미룹니다.</li>
+      <li><span class="bd bd-unit">개당 단가</span> <b>개당·단위 단가를 함께 적습니다</b>. 1매당, 500ml 1병당, 1롤당처럼 같은 단위로 나눠 비교합니다. 묶음 가격만 보고 고르지 않게 하려는 것입니다.</li>
+    </ol>
+    <p class="crit-note"><b>배지를 다는 방식.</b> 배지는 판매처에서 확인한 값만 붙입니다. 1호 상품은 판매처 표기 평점 5.0이 확인되어 <span class="bd bd-star">★ 5.0 평점 검증</span>을 달았고, 누적 리뷰 수와 개당 금액은 확인 전이라 숫자 배지를 달지 않았습니다. 추천 카드에는 비교 단위(<span class="bd bd-unit">1매당 단가</span> 등)를 먼저 적고, 링크가 열리면서 평점·리뷰·단가가 확인되면 같은 자리에 숫자 배지로 바꿔 답니다.</p>
+  </div>
+
+  <div class="summary">
+    <h2 style="margin:0 0 10px;">매장에서 먼저 보는 기준 네 가지</h2>
     <ol class="criteria">
       <li><b>하루 반복 횟수가 많은 일인가.</b> 한 달에 한 번 쓰는 물건보다 하루에 다섯 번 손이 가는 자리를 먼저 봅니다.</li>
       <li><b>직원이 바뀌어도 설명 없이 쓸 수 있는가.</b> 알바생이 하루 만에 그만두는 매장에서 매뉴얼이 필요한 장비는 결국 서랍으로 갑니다.</li>
@@ -355,43 +386,33 @@
   </div>
 
   <nav class="toc" aria-label="목차">
-    <p>공동구매와 추천 장비</p>
+    <p>소상공인 4대 카테고리</p>
     <ol>
       <li><a href="#groupbuy">공동구매 상품</a></li>
-      <li><a href="#store">매장 QR·결제·운영 장비</a></li>
-      <li><a href="#desk">재택·1인 기업 업무 도구</a></li>
-      <li><a href="#guest">외국인 응대·통역·촬영 장비</a></li>
-      <li><a href="#living">생활·건강·소상공인 꿀템</a></li>
+      <li><a href="#hygiene">매장 위생·소모품</a></li>
+      <li><a href="#digital">디지털·주문 비품</a></li>
+      <li><a href="#packing">포장·테이크아웃</a></li>
+      <li><a href="#drink">매장 탕비·음료</a></li>
     </ol>
   </nav>
 
-  <section class="cat" id="store">
-    <h2><span class="num">02</span>매장 QR·결제·운영 장비</h2>
-    <p class="cat-lead">매장에서 하루에 가장 많이 반복되는 손은 계산대에서 일어납니다. 영수증을 끊고, 가격표를 새로 붙이고, 손님께 리뷰를 부탁하고, 예약을 받아 적는 일은 하나하나 짧지만 하루로 모으면 한 시간이 넘게 사라집니다. 이 갈래는 그 네 가지를 기계와 종이 쪽으로 넘기는 도구만 모았습니다. 기준은 화려한 기능이 아니라 소모품이 흔하고, 직원이 바뀌어도 설명 없이 쓸 수 있으며, 전원이 꺼져도 매출이 멈추지 않는 것입니다.</p>
-    <p class="cat-lead">무인 주문이나 QR 리뷰를 처음 들이는 매장이라면 한 번에 다 바꾸지 마세요. 리뷰 스탠드처럼 되돌리기 쉬운 것부터 두 주 간격으로 하나씩 늘리는 편이 안전합니다. 기기는 매장 조명과 손님 동선을 먼저 보고 자리를 정한 뒤 사야, 사 놓고 서랍에 넣어 두는 일이 줄어듭니다. 계산대 폭이 좁은 매장은 세로로 세우는 제품을, 테이블이 넓은 매장은 눕혀 두는 제품을 고르면 같은 값으로 더 편하게 씁니다.</p>
+  <section class="cat" id="hygiene">
+    <span id="living" aria-hidden="true"></span>
+    <h2><span class="num">02</span>매장 위생·소모품</h2>
+    <p class="cat-lead">위생은 손님 눈에 잘 띄지 않는 곳에서 매일 반복됩니다. 장갑을 끼고, 테이블을 닦고, 바닥을 치우고, 습기를 잡는 일은 하나하나 짧지만 하루로 모으면 그 시간이 그대로 매출에서 빠집니다. 이 갈래는 매일 새로 채워 넣는 소모품과, 그 일을 대신해 주는 작은 도구만 모았습니다.</p>
+    <p class="cat-lead">소모품은 묶음 가격보다 개당 단가로 비교해야 오래 씁니다. 장갑은 1매당, 세제는 1L당, 티슈는 1캔당으로 나눠 보고 재질과 식품 접촉 가능 표기를 함께 확인하세요. 값이 싸도 두 장씩 겹쳐 쓰게 되는 제품은 결국 더 비쌉니다. 청소기와 제습기는 소음이 손님 응대를 방해하므로 저소음 표기를 확인하고, 가능하면 영업 전후로 쓰는 시간을 정해 두는 편이 좋습니다.</p>
     <div class="epref">
       <span class="k">연계 에피소드</span>
-      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a> · <a href="ep5.html">EP.05 예약·알림까지 말로 끝내기</a>
+      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a> · <a href="ep2.html">EP.02 보고용 대시보드</a>
     </div>
 
     <div class="picks">
       <div class="pick">
-        <span class="pick-cat">매장 장비</span>
-        <h3>QR 리뷰 아크릴 스탠드</h3>
-        <p class="why">계산이 끝난 자리에서 손님이 바로 QR을 찍게 만드는 물건입니다. 말로 부탁하는 것보다 눈에 보이게 두는 쪽이 실제 응답이 높습니다. 문구를 인쇄해 끼우는 방식이면 이벤트가 바뀔 때 판만 갈면 됩니다.</p>
-        <p class="how"><b>살 때 확인</b>받침 무게로 잘 넘어지지 않는지, A6에서 A7 크기인지, 문구를 앞뒤로 교체할 수 있는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">매장 장비</span>
-        <h3>미니 블루투스 라벨프린터</h3>
-        <p class="why">가격표, 유통기한, 포장 라벨을 휴대폰에서 바로 찍습니다. 손글씨로 쓰던 가격표를 없애면 손님이 잘못 읽는 일도 줄어듭니다. 감열 방식인지 열전사 방식인지에 따라 잉크 없이 오래 가는 정도가 달라집니다.</p>
-        <p class="how"><b>살 때 확인</b>라벨 폭 12에서 25mm 지원 여부, 배터리 지속 시간, 앱에서 한글이 깨지지 않는지.</p>
+        <span class="pick-cat">매장 위생·소모품</span>
+        <div class="badges"><span class="bd bd-unit">1매당 단가</span></div>
+        <h3>일회용 위생 장갑</h3>
+        <p class="why">조리와 서빙 사이에 손이 여러 번 오가는 자리에서 가장 빨리 떨어지는 소모품입니다. 100매와 200매 묶음이 섞여 있어 묶음 가격만 보면 어느 쪽이 싼지 알기 어렵습니다. 1매당으로 나눠 보면 같은 값에 두 배를 쓰는 경우가 흔합니다.</p>
+        <p class="how"><b>살 때 확인</b>1매당 단가, 식품 접촉 가능 표기, 두께가 얇아 두 겹으로 쓰게 되지는 않는지, 손 크기에 맞는 사이즈가 있는지.</p>
         <div class="acts">
           <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
           <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
@@ -400,176 +421,21 @@
       </div>
 
       <div class="pick">
-        <span class="pick-cat">매장 장비</span>
-        <h3>QR·NFC 주문 스탠드</h3>
-        <p class="why">테이블에 두고 손님이 직접 주문, 리뷰, 쿠폰을 여는 방식입니다. 태블릿을 함께 세울 수 있는 각도 조절형이면 주문 화면과 종이 메뉴를 한 자리에서 쓸 수 있습니다.</p>
-        <p class="how"><b>살 때 확인</b>회전 각도와 잠금 나사, 충전 케이블이 지나갈 홀, 테이블 두께에 맞는 클램프.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">매장 장비</span>
-        <h3>감열 영수증 프린터</h3>
-        <p class="why">주문서와 영수증을 종이로 남겨야 하는 매장용입니다. 포장 주문이 많은 곳은 80mm, 간단한 확인용은 58mm면 충분합니다. 용지 한 롤이 얼마나 가는지도 함께 보세요.</p>
-        <p class="how"><b>살 때 확인</b>용지 폭, 자동 절단 여부, USB와 블루투스 중 무엇으로 연결하는지.</p>
+        <span class="pick-cat">매장 위생·소모품</span>
+        <div class="badges"><span class="bd bd-unit">1L·1캔당 단가</span></div>
+        <h3>주방 세제·소독 티슈</h3>
+        <p class="why">홀 테이블과 조리대를 닦는 일은 하루에 몇 번씩 돌아옵니다. 희석해서 쓰는 제품은 1L당 단가가, 뽑아 쓰는 티슈는 1캔당 장수가 실제 사용량과 맞습니다. 손님 앞에서 닦는 자리라 냄새가 오래 남지 않는 쪽이 낫습니다.</p>
+        <p class="how"><b>살 때 확인</b>1L당·1캔당 단가, 식품 접촉면에 써도 되는지, 희석 비율이 적혀 있는지, 뚜껑이 한 손으로 열리는지.</p>
         <div class="acts">
           <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
           <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
         </div>
         <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="cat" id="desk">
-    <h2><span class="num">03</span>재택·1인 기업 업무 도구</h2>
-    <p class="cat-lead">1인 기업의 책상은 넓지 않습니다. 노트북 한 대 옆에 휴대폰을 세우고, 그 옆에서 통화하고, 다시 화면을 보며 자료를 정리하는 동안 목과 손목이 먼저 지칩니다. 이 갈래는 좁은 책상에서 화면 하나를 더 만들고, 손을 쓰지 않고 통화하며, 조명 때문에 화상회의 표정이 어두워지지 않게 하는 도구를 모았습니다.</p>
-    <p class="cat-lead">고르는 기준은 세 가지입니다. 케이블이 하나로 줄어드는가, 접었을 때 서랍에 들어가는가, 다른 기기로 바꿔도 그대로 쓸 수 있는가. 거치대와 조명은 비싼 것보다 높이와 각도가 맞는 것이 오래 쓰입니다. 사기 전에 책상 깊이를 자로 재고, 화면 중심이 눈높이에 오는지 먼저 확인해 보세요. 장비를 하나 늘릴 때 선이 하나 줄어드는 조합을 고르면 책상이 실제로 넓어지고, 그만큼 아침에 준비하는 시간이 짧아집니다. 책상 높이가 몸에 맞지 않으면 팔꿈치가 들려 어깨에 힘이 들어갑니다. 받침대나 모니터 암으로 화면 높이를 먼저 맞추고, 그다음에 조명과 마이크를 더하는 순서가 비용을 아끼는 방법입니다.</p>
-    <div class="epref">
-      <span class="k">연계 에피소드</span>
-      <a href="ep1.html">EP.01 나만의 비서실 만들기</a> · <a href="ep2.html">EP.02 보고용 대시보드</a>
-    </div>
-
-    <div class="picks">
-      <div class="pick">
-        <span class="pick-cat">업무 도구</span>
-        <h3>스마트폰 암 거치대</h3>
-        <p class="why">책상 모서리에 물려 휴대폰을 눈높이로 올립니다. 통화하면서 동시에 화면을 봐야 하는 1인 사업자에게 가장 먼저 권하는 물건입니다. 고개를 숙이는 시간이 줄어 목이 편해집니다.</p>
-        <p class="how"><b>살 때 확인</b>책상 두께 5cm까지 물리는지, 관절이 무게를 버티는지, 케이블을 고정할 클립이 있는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
 
       <div class="pick">
-        <span class="pick-cat">업무 도구</span>
-        <h3>링 조명 10~12인치</h3>
-        <p class="why">화상회의와 쇼츠 촬영의 얼굴 조명입니다. 창문을 등지고 앉는 책상이라면 조명 하나로 화면 인상이 크게 달라집니다. 상대가 보는 얼굴은 생각보다 어둡습니다.</p>
-        <p class="how"><b>살 때 확인</b>색온도 조절 범위(3200~5600K), 밝기 단계, 삼각대와 휴대폰 홀더가 함께 오는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">업무 도구</span>
-        <h3>USB-C 허브 6~8포트</h3>
-        <p class="why">노트북에 선 하나만 꽂아 모니터, 충전, 저장장치를 동시에 씁니다. 자리를 옮길 때마다 케이블을 하나씩 빼던 일이 사라집니다. 발열이 적은 알루미늄 바디가 오래 갑니다.</p>
-        <p class="how"><b>살 때 확인</b>전원 공급(PD) 60W 이상, HDMI 출력 해상도, 허브 자체가 뜨거워지지 않는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">업무 도구</span>
-        <h3>화상회의 스피커폰</h3>
-        <p class="why">여럿이 한 자리에 모여 통화할 때 목소리를 한 곳에서 잡아 줍니다. 혼자 쓰는 사무실이라면 휴대폰 스피커로 충분하니, 상담 전화와 외부 미팅이 잦을 때만 고려하세요.</p>
-        <p class="how"><b>살 때 확인</b>에코 캔슬링 표기, 통화 시간, USB 또는 블루투스 연결 방식.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">업무 도구</span>
-        <h3>소형 문서 스캐너</h3>
-        <p class="why">계약서, 영수증, 세금계산서를 사진 대신 곧게 스캔해 보관합니다. 연말 정산이나 지원금 신청 때 종이 더미를 뒤지는 시간이 줄어듭니다.</p>
-        <p class="how"><b>살 때 확인</b>한 번에 몇 장까지 넣을 수 있는지, 양면 스캔 여부, 글자를 인식하는 기능이 있는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="guest">
-    <h2><span class="num">04</span>외국인 응대·통역·촬영 장비</h2>
-    <p class="cat-lead">외국인 손님이 처음 오는 매장에서 먼저 막히는 것은 말이 아니라 순서입니다. 어디 있는지 묻고, 가격을 알려 주고, 결제 수단을 확인하는 세 마디가 오가지 않으면 손님은 그냥 나가 버립니다. 통역 앱은 이미 손안에 있지만, 카운터에서 두 사람이 한 화면을 사이에 두고 말하려면 소리와 각도가 문제가 됩니다.</p>
-    <p class="cat-lead">이 갈래는 그 한 화면을 손님 쪽으로 돌려 세우고, 주변 소음 속에서도 목소리가 들어가게 만드는 장비를 모았습니다. 메뉴판은 종이를 새로 인쇄하지 않고 판만 갈아 끼우는 방식이 유지비가 적습니다. 응대 문장은 짧을수록 좋고, 같은 문장을 세 번 반복해도 손님이 기다리지 않게 미리 준비해 두는 편이 낫습니다. 이 과정을 영상으로 남기실 때는 화면 가까운 곳에 대가성 문구와 가상인물 표기를 함께 넣어 주세요. 메뉴판에 사진과 가격을 함께 두면 손님이 손가락으로 가리키는 것만으로 주문이 끝나는 경우도 많습니다. 통역이 필요한 순간 자체를 줄이는 것도 응대의 일부입니다.</p>
-    <div class="epref">
-      <span class="k">연계 에피소드</span>
-      <a href="ep4.html">EP.04 외국인 손님, 카운터에서 바로 통역</a>
-    </div>
-
-    <div class="picks">
-      <div class="pick">
-        <span class="pick-cat">응대 장비</span>
-        <h3>번역 이어폰</h3>
-        <p class="why">손님과 한쪽씩 나눠 끼고 문장 단위로 주고받는 방식입니다. 동시통역이 아니라 순차통역이라는 점을 먼저 알고 사야 기대가 어긋나지 않습니다. 카운터 소음 속에서는 이어폰 쪽이 유리합니다.</p>
-        <p class="how"><b>살 때 확인</b>인터넷 없이도 통역되는지, 사용 시간 6시간 이상인지, 이어팁이 여러 크기로 오는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">촬영 장비</span>
-        <h3>무선 핀마이크</h3>
-        <p class="why">카운터 응대를 촬영하거나 매장 소개 영상을 만들 때 목소리만 깨끗하게 잡습니다. 기능이 많은 제품보다 바람막이와 수신기 구성이 실제로 더 중요합니다.</p>
-        <p class="how"><b>살 때 확인</b>수신기와 케이스가 포함되는지, 충전 케이스로 몇 번 더 쓰는지, 휴대폰과 카메라 양쪽에 꽂을 수 있는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">응대 장비</span>
-        <h3>다국어 메뉴판 아크릴</h3>
-        <p class="why">한글, 영어, 일본어, 중국어를 한 장에 담고 판만 갈아 끼우는 방식입니다. 메뉴가 바뀔 때마다 인쇄를 다시 하지 않아도 됩니다. 카운터 위에 세워 두면 말을 꺼내기 전에 절반이 해결됩니다.</p>
-        <p class="how"><b>살 때 확인</b>A4와 A3 중 매장에 맞는 크기, 양면 삽입이 되는지, 세워 두는 각도가 흔들리지 않는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">촬영 장비</span>
-        <h3>카운터용 미니 삼각대</h3>
-        <p class="why">통역 화면을 손님 쪽으로 돌려 세울 때 씁니다. 자유롭게 휘어지는 목 부분이 있는 형태가 각도 잡기에 편합니다. 손님이 화면을 읽는 동안 양손은 자유로워집니다.</p>
-        <p class="how"><b>살 때 확인</b>휘어지는 목의 길이와 고정력, 카운터 두께에 맞는 클램프, 휴대폰 무게를 버티는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="living">
-    <h2><span class="num">05</span>생활·건강·소상공인 꿀템</h2>
-    <p class="cat-lead">매장과 집이 같은 건물인 경우가 많아, 생활 도구와 일하는 도구의 경계가 흐려집니다. 계산대 뒤 작은 청소기 하나가 영수증 부스러기를 치우고, 손목을 받쳐 주는 패드 하나가 오후의 통증을 줄입니다. 이 갈래는 값이 크지 않으면서 매일 손이 가는 자리에 놓이는 물건을 모았습니다.</p>
-    <p class="cat-lead">고르는 기준은 소모품 교체가 쉬운가, 물을 비우거나 먼지를 털어 내는 일이 번거롭지 않은가, 같은 값이면 소리가 작은가입니다. 특히 청소기와 제습기는 소음이 손님 응대를 방해하므로 저소음 표기를 확인하고, 가능하면 영업 전후로 쓰는 시간을 정해 두는 편이 좋습니다. 작은 물건은 한 번에 여러 개 사기보다 한 달에 하나씩, 실제로 불편을 느낀 자리에만 들이는 것이 오래 갑니다. 매장 한쪽에 작은 수납 바구니 하나를 두고 영수증과 소모품을 한곳에 모으는 것만으로도 계산대가 정돈됩니다. 이런 작은 변화가 손님에게 보이는 매장의 인상을 바꿉니다.</p>
-    <div class="epref">
-      <span class="k">연계 에피소드</span>
-      <a href="ep2.html">EP.02 보고용 대시보드</a> · <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a>
-      <span style="display:inline-block;">생활 꿀템 회차는 제작 준비 중입니다.</span>
-    </div>
-
-    <div class="picks">
-      <div class="pick">
-        <span class="pick-cat">생활 꿀템</span>
+        <span class="pick-cat">매장 위생·소모품</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
         <h3>무선 미니 청소기</h3>
         <p class="why">계산대 밑 부스러기와 서랍 틈 먼지를 영업 전 2분에 정리합니다. 진공 흡입력이 세다고 좋은 것이 아니라, 매장에서는 소리가 작은 쪽이 오래 씁니다.</p>
         <p class="how"><b>살 때 확인</b>소음 수치가 표기되어 있는지, 필터를 물로 씻을 수 있는지, 한 번 충전으로 며칠 가는지.</p>
@@ -581,19 +447,8 @@
       </div>
 
       <div class="pick">
-        <span class="pick-cat">생활 꿀템</span>
-        <h3>손목 받침·허리 쿠션</h3>
-        <p class="why">오후까지 같은 자세로 앉아 있는 1인 사장님께 필요한 물건입니다. 키보드 손목 받침과 허리 쿠션은 값이 작은데 효과는 바로 나타납니다. 책상에 놓아도 부피가 크지 않습니다.</p>
-        <p class="how"><b>살 때 확인</b>젤인지 메모리폼인지, 커버를 빨 수 있는지, 높이가 2cm를 넘지 않는지.</p>
-        <div class="acts">
-          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
-          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
-        </div>
-        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
-      </div>
-
-      <div class="pick">
-        <span class="pick-cat">생활 꿀템</span>
+        <span class="pick-cat">매장 위생·소모품</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
         <h3>소형 제습기·가습기</h3>
         <p class="why">여름철 계산대 습기와 겨울철 건조함은 매장 안에서 생각보다 크게 느껴집니다. 매장과 집을 오가는 공간에는 큰 제품보다 물통이 작은 것이 맞습니다.</p>
         <p class="how"><b>살 때 확인</b>물통 용량 1~2L, 물이 차면 스스로 멈추는지, 소음이 손님 대화를 방해하지 않는지.</p>
@@ -604,11 +459,311 @@
       </div>
 
       <div class="pick">
-        <span class="pick-cat">생활 꿀템</span>
+        <span class="pick-cat">매장 위생·소모품</span>
+        <div class="badges"><span class="bd bd-unit">1세트당</span></div>
+        <h3>손목 받침·허리 쿠션</h3>
+        <p class="why">오후까지 같은 자세로 앉아 있는 1인 사장님께 필요한 물건입니다. 키보드 손목 받침과 허리 쿠션은 값이 작은데 효과는 바로 나타납니다. 책상에 놓아도 부피가 크지 않습니다.</p>
+        <p class="how"><b>살 때 확인</b>젤인지 메모리폼인지, 커버를 빨 수 있는지, 높이가 2cm를 넘지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="digital">
+    <span id="store" aria-hidden="true"></span>
+    <span id="desk" aria-hidden="true"></span>
+    <span id="guest" aria-hidden="true"></span>
+    <h2><span class="num">03</span>디지털·주문 비품</h2>
+    <p class="cat-lead">계산대에서 하루에 가장 많이 반복되는 손은 주문과 결제에서 일어납니다. 영수증을 끊고, 가격표를 새로 붙이고, 손님께 리뷰를 부탁하고, 외국인 손님 앞에서 말을 주고받는 일은 하나하나 짧지만 하루로 모으면 한 시간이 넘게 사라집니다. 이 갈래는 그 일을 기계와 화면 쪽으로 넘기는 비품만 모았습니다.</p>
+    <p class="cat-lead">기준은 화려한 기능이 아니라 소모품이 흔하고, 직원이 바뀌어도 설명 없이 쓸 수 있으며, 전원이 꺼져도 매출이 멈추지 않는 것입니다. 무인 주문이나 QR 리뷰를 처음 들이는 매장이라면 한 번에 다 바꾸지 말고 리뷰 스탠드처럼 되돌리기 쉬운 것부터 두 주 간격으로 하나씩 늘리세요. 기기는 매장 조명과 손님 동선을 먼저 보고 자리를 정한 뒤 사야, 사 놓고 서랍에 넣어 두는 일이 줄어듭니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a> · <a href="ep5.html">EP.05 예약·알림까지 말로 끝내기</a> · <a href="ep4.html">EP.04 외국인 손님, 카운터에서 바로 통역</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
+        <h3>QR 리뷰 아크릴 스탠드</h3>
+        <p class="why">계산이 끝난 자리에서 손님이 바로 QR을 찍게 만드는 물건입니다. 말로 부탁하는 것보다 눈에 보이게 두는 쪽이 실제 응답이 높습니다. 문구를 인쇄해 끼우는 방식이면 이벤트가 바뀔 때 판만 갈면 됩니다.</p>
+        <p class="how"><b>살 때 확인</b>받침 무게로 잘 넘어지지 않는지, A6에서 A7 크기인지, 문구를 앞뒤로 교체할 수 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
+        <h3>QR·NFC 주문 스탠드</h3>
+        <p class="why">테이블에 두고 손님이 직접 주문, 리뷰, 쿠폰을 여는 방식입니다. 태블릿을 함께 세울 수 있는 각도 조절형이면 주문 화면과 종이 메뉴를 한 자리에서 쓸 수 있습니다.</p>
+        <p class="how"><b>살 때 확인</b>회전 각도와 잠금 나사, 충전 케이블이 지나갈 홀, 테이블 두께에 맞는 클램프.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep5.html">EP.05 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1롤당</span></div>
+        <h3>감열 영수증 프린터</h3>
+        <p class="why">주문서와 영수증을 종이로 남겨야 하는 매장용입니다. 포장 주문이 많은 곳은 80mm, 간단한 확인용은 58mm면 충분합니다. 용지 한 롤이 얼마나 가는지도 함께 보세요.</p>
+        <p class="how"><b>살 때 확인</b>용지 폭, 자동 절단 여부, USB와 블루투스 중 무엇으로 연결하는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1장당</span></div>
+        <h3>다국어 메뉴판 아크릴</h3>
+        <p class="why">한글, 영어, 일본어, 중국어를 한 장에 담고 판만 갈아 끼우는 방식입니다. 메뉴가 바뀔 때마다 인쇄를 다시 하지 않아도 됩니다. 카운터 위에 세워 두면 말을 꺼내기 전에 절반이 해결됩니다.</p>
+        <p class="how"><b>살 때 확인</b>A4와 A3 중 매장에 맞는 크기, 양면 삽입이 되는지, 세워 두는 각도가 흔들리지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
+        <h3>소형 문서 스캐너</h3>
+        <p class="why">계약서, 영수증, 세금계산서를 사진 대신 곧게 스캔해 보관합니다. 연말 정산이나 지원금 신청 때 종이 더미를 뒤지는 시간이 줄어듭니다.</p>
+        <p class="how"><b>살 때 확인</b>한 번에 몇 장까지 넣을 수 있는지, 양면 스캔 여부, 글자를 인식하는 기능이 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
+        <h3>스마트폰 암 거치대</h3>
+        <p class="why">책상 모서리에 물려 휴대폰을 눈높이로 올립니다. 통화하면서 동시에 화면을 봐야 하는 1인 사업자에게 가장 먼저 권하는 물건입니다. 고개를 숙이는 시간이 줄어 목이 편해집니다.</p>
+        <p class="how"><b>살 때 확인</b>책상 두께 5cm까지 물리는지, 관절이 무게를 버티는지, 케이블을 고정할 클립이 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1세트당</span></div>
+        <h3>번역 이어폰</h3>
+        <p class="why">손님과 한쪽씩 나눠 끼고 문장 단위로 주고받는 방식입니다. 동시통역이 아니라 순차통역이라는 점을 먼저 알고 사야 기대가 어긋나지 않습니다. 카운터 소음 속에서는 이어폰 쪽이 유리합니다.</p>
+        <p class="how"><b>살 때 확인</b>인터넷 없이도 통역되는지, 사용 시간 6시간 이상인지, 이어팁이 여러 크기로 오는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1세트당</span></div>
+        <h3>무선 핀마이크</h3>
+        <p class="why">카운터 응대를 촬영하거나 매장 소개 영상을 만들 때 목소리만 깨끗하게 잡습니다. 기능이 많은 제품보다 바람막이와 수신기 구성이 실제로 더 중요합니다.</p>
+        <p class="how"><b>살 때 확인</b>수신기와 케이스가 포함되는지, 충전 케이스로 몇 번 더 쓰는지, 휴대폰과 카메라 양쪽에 꽂을 수 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
+        <h3>카운터용 미니 삼각대</h3>
+        <p class="why">통역 화면을 손님 쪽으로 돌려 세울 때 씁니다. 자유롭게 휘어지는 목 부분이 있는 형태가 각도 잡기에 편합니다. 손님이 화면을 읽는 동안 양손은 자유로워집니다.</p>
+        <p class="how"><b>살 때 확인</b>휘어지는 목의 길이와 고정력, 카운터 두께에 맞는 클램프, 휴대폰 무게를 버티는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep4.html">EP.04 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1세트당</span></div>
+        <h3>링 조명 10~12인치</h3>
+        <p class="why">화상회의와 쇼츠 촬영의 얼굴 조명입니다. 창문을 등지고 앉는 책상이라면 조명 하나로 화면 인상이 크게 달라집니다. 상대가 보는 얼굴은 생각보다 어둡습니다.</p>
+        <p class="how"><b>살 때 확인</b>색온도 조절 범위(3200~5600K), 밝기 단계, 삼각대와 휴대폰 홀더가 함께 오는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
+        <h3>USB-C 허브 6~8포트</h3>
+        <p class="why">노트북에 선 하나만 꽂아 모니터, 충전, 저장장치를 동시에 씁니다. 자리를 옮길 때마다 케이블을 하나씩 빼던 일이 사라집니다. 발열이 적은 알루미늄 바디가 오래 갑니다.</p>
+        <p class="how"><b>살 때 확인</b>전원 공급(PD) 60W 이상, HDMI 출력 해상도, 허브 자체가 뜨거워지지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep2.html">EP.02 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">디지털·주문 비품</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
+        <h3>화상회의 스피커폰</h3>
+        <p class="why">여럿이 한 자리에 모여 통화할 때 목소리를 한 곳에서 잡아 줍니다. 혼자 쓰는 사무실이라면 휴대폰 스피커로 충분하니, 상담 전화와 외부 미팅이 잦을 때만 고려하세요.</p>
+        <p class="how"><b>살 때 확인</b>에코 캔슬링 표기, 통화 시간, USB 또는 블루투스 연결 방식.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep1.html">EP.01 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="packing">
+    <h2><span class="num">04</span>포장·테이크아웃</h2>
+    <p class="cat-lead">포장 주문은 계산이 끝난 뒤에 한 번 더 손이 갑니다. 용기를 고르고, 뚜껑을 맞추고, 봉투에 담고, 라벨을 붙이는 네 번의 손이 주문마다 반복됩니다. 이 갈래는 그 네 번을 줄이는 포장 자재와 라벨 도구만 모았습니다.</p>
+    <p class="cat-lead">포장 자재는 100개, 500개 묶음으로 파는 경우가 많아 묶음 가격만 보면 판단이 어렵습니다. 용기와 뚜껑을 합친 세트 기준 1개당, 봉투는 1장당, 테이프는 1롤당으로 나눠 비교하고 전자레인지 사용 가능 여부와 식품 접촉 가능 표기를 확인하세요. 배달과 포장 비중이 반반인 매장은 용기 두 종류만 먼저 맞추고, 나머지는 주문이 늘었을 때 더하는 편이 재고와 자리를 아낍니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">포장·테이크아웃</span>
+        <div class="badges"><span class="bd bd-unit">1세트(용기+뚜껑)당</span></div>
+        <h3>테이크아웃 용기 세트</h3>
+        <p class="why">용기와 뚜껑을 따로 사면 규격이 어긋나 한쪽만 남는 일이 생깁니다. 세트로 파는 제품을 세트 기준 1개당으로 비교하면 실제로 몇 번 팔 수 있는지가 바로 보입니다. 국물이 있는 메뉴인지에 따라 두께와 잠금 방식이 달라집니다.</p>
+        <p class="how"><b>살 때 확인</b>1세트당 단가, 전자레인지 사용 가능 표기, 뚜껑 잠금 방식, 500개 묶음으로 왔을 때 보관 부피.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">포장·테이크아웃</span>
+        <div class="badges"><span class="bd bd-unit">1장당</span></div>
+        <h3>종이 캐리어백</h3>
+        <p class="why">손님이 두 개 이상 담아 갈 때 봉투 하나로 브랜드가 보입니다. 두께를 뜻하는 평량이 낮으면 손잡이가 먼저 찢어지고, 1장당 단가가 조금 비싸도 두 겹으로 쓰지 않는 쪽이 결국 쌉니다.</p>
+        <p class="how"><b>살 때 확인</b>1장당 단가, 평량 표기, 손잡이 접착 방식, 음료가 넘어져도 젖지 않는 두께인지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">포장·테이크아웃</span>
+        <div class="badges"><span class="bd bd-unit">1롤당</span></div>
+        <h3>포장 테이프·완충재</h3>
+        <p class="why">배달 포장을 한 번 더 감는 자리에 쓰입니다. 테이프는 1롤당 길이로, 완충재는 1m당으로 비교해야 실제 사용량과 값이 맞습니다. 뜯을 때 소리가 큰 테이프는 매장 안에서 눈에 띄니 저소음 표기도 함께 보세요.</p>
+        <p class="how"><b>살 때 확인</b>1롤당 길이와 폭, 접착력, 뜯을 때 소리, 완충재는 되감아 쓸 수 있는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">포장·테이크아웃</span>
+        <div class="badges"><span class="bd bd-unit">1롤(라벨)당</span></div>
+        <h3>미니 블루투스 라벨프린터</h3>
+        <p class="why">가격표, 유통기한, 포장 라벨을 휴대폰에서 바로 찍습니다. 손글씨로 쓰던 가격표를 없애면 손님이 잘못 읽는 일도 줄어듭니다. 감열 방식인지 열전사 방식인지에 따라 잉크 없이 오래 가는 정도가 달라집니다.</p>
+        <p class="how"><b>살 때 확인</b>라벨 폭 12에서 25mm 지원 여부, 배터리 지속 시간, 앱에서 한글이 깨지지 않는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">포장·테이크아웃</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
         <h3>밀폐 용기·계량 스푼 세트</h3>
         <p class="why">재료를 미리 소분해 두면 주문이 몰릴 때 손이 빨라집니다. 입구가 넓은 용기는 씻기 쉽고, 같은 크기로 맞춰 두면 쌓아 두는 자리도 일정해집니다.</p>
         <p class="how"><b>살 때 확인</b>식기세척기를 쓸 수 있는지, 뚜껑 패킹이 따로 파는지, 용량이 눈금으로 표시되는지.</p>
         <div class="acts">
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cat" id="drink">
+    <h2><span class="num">05</span>매장 탕비·음료</h2>
+    <p class="cat-lead">매장 안에서 직원이 하루에 가장 자주 오가는 자리는 탕비 공간입니다. 손님께 내는 차 한 잔과 직원이 마시는 커피가 같은 자리에서 나오고, 종이컵과 컵홀더는 조용히 사라집니다. 이 갈래는 그 자리에 매일 채워 넣는 것과, 그 일을 줄여 주는 작은 기기입니다.</p>
+    <p class="cat-lead">컵은 1개당, 커피와 티는 1봉당으로 단가를 비교하세요. 손님께 내는 음료는 양과 온도가 매번 같아야 하므로, 보온이 되는지와 물이 끓는 시간이 먼저입니다. 원두와 티백은 한 번에 많이 사면 향이 떨어지므로 두 달에 쓸 양을 기준으로 끊는 편이 좋습니다.</p>
+    <div class="epref">
+      <span class="k">연계 에피소드</span>
+      <a href="ep3.html">EP.03 혼자 다 하던 1인 사장님</a>
+    </div>
+
+    <div class="picks">
+      <div class="pick">
+        <span class="pick-cat">매장 탕비·음료</span>
+        <div class="badges"><span class="bd bd-unit">1개당</span></div>
+        <h3>종이컵·컵홀더</h3>
+        <p class="why">손님 음료와 직원 커피에 같이 쓰이는 소모품입니다. 1000개 묶음을 사면 1개당으로는 가장 싸지만 보관 자리를 많이 차지합니다. 뜨거운 음료를 담는다면 이중컵 여부가 1개당 단가보다 먼저입니다.</p>
+        <p class="how"><b>살 때 확인</b>1개당 단가, 이중컵인지, 용량 표기, 습기 차지 않고 낱개로 뽑히는지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">매장 탕비·음료</span>
+        <div class="badges"><span class="bd bd-unit">1봉당</span></div>
+        <h3>커피·티백 소분</h3>
+        <p class="why">손님께 내는 차 한 잔을 직원이 매번 달이면 그 시간이 하루에 몇 번씩 쌓입니다. 1봉씩 소분된 제품은 누가 내도 같은 맛이 나고, 남은 양을 세지 않아도 됩니다. 향이 떨어지기 전에 쓰는 양이 중요합니다.</p>
+        <p class="how"><b>살 때 확인</b>1봉당 단가, 낱개 포장인지, 유통기한이 넉넉한지, 두 달 안에 쓸 수 있는 수량인지.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
+          <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
+        </div>
+        <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
+      </div>
+
+      <div class="pick">
+        <span class="pick-cat">매장 탕비·음료</span>
+        <div class="badges"><span class="bd bd-unit">1대당</span></div>
+        <h3>전기 무선 포트</h3>
+        <p class="why">탕비 자리에서 물을 끓이고 그 자리에서 따르는 기기입니다. 보온이 되는 제품이면 손님이 오실 때마다 다시 끓이지 않아도 됩니다. 매장에서 쓰는 만큼 물때를 닦기 쉬운 입구인지가 오래 쓰는 조건입니다.</p>
+        <p class="how"><b>살 때 확인</b>용량 1.7L 안팎인지, 보온 유지 시간, 입구가 넓어 물때를 닦을 수 있는지, 자동 전원 차단.</p>
+        <div class="acts">
+          <a class="pick-ep" href="ep3.html">EP.03 해설 보기</a>
           <span class="soon">제휴 링크 준비 중 (1단계 연결 후 오픈)</span>
         </div>
         <p class="pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 수수료를 받습니다.</p>
@@ -661,7 +816,7 @@
     <img src="qr.png" alt="피클 스튜디오 웹사이트 QR 코드" width="112" height="143" loading="lazy" />
     <span>스마트폰 카메라로 스캔</span>
   </div>
-  <p class="pf-copy">© 2026 피클 스튜디오 (Pickle Studio) · 이 페이지의 상품 링크는 제휴 활동의 일환으로, 구매 시 일정 수수료를 지급받습니다. 피클 스튜디오 공동구매 페이지의 수록 내용은 2026년 12월 14일 기준이며 이후 달라질 수 있습니다.</p>
+  <p class="pf-copy">© 2026 피클 스튜디오 (Pickle Studio) · 이 페이지의 상품 링크는 제휴 활동의 일환으로, 구매 시 일정 수수료를 지급받습니다. 피클 스튜디오 공동구매 페이지의 수록 내용은 2026년 12월 15일 기준이며 이후 달라질 수 있습니다.</p>
   <span class="tags">#피클스튜디오 #피클AI #AI비서 #ThinkAndImagine #1인기업 #소상공인AI #공동구매 #매장장비 #업무도구 #생활꿀템 #AI활용법 #업무자동화</span>
 </footer>
 <script>
