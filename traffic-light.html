@@ -763,6 +763,42 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
 }
 /* inui:end */
 </style>
+<style id="input-standard">
+/* ══════════════════════════════════════════════════════════════
+   입력 커서 · 텍스트 선택(복사) 표준 — 전 미니앱 공통
+   1) 모든 입력칸에 커서 색을 직접 지정한다 (브라우저 기본값 방치 금지)
+      라이트: #92400E — 흰 입력칸에서 대비 7:1 이상인 포인트 컬러의 깊은 톤
+   2) 입력칸과 본문은 user-select:text + iOS 선택/복사 말풍선 허용
+      (부모에 user-select:none이 있어도 입력칸에서는 그대로 선택·복사된다)
+   3) 포커스 링은 또렷하게 — 지금 어디에 쓰는지 한눈에 보이게
+   4) 입력 중에는 DOM을 다시 만들지 않는다 (커서·선택이 끊기고 말풍선이 늦어진다)
+   ══════════════════════════════════════════════════════════════ */
+:root{
+  --caret-ink:#92400E;          /* 입력 커서 */
+  --caret-ring:#B45309;          /* 포커스 링 */
+  --sel-bg:rgba(180,83,9,.24);               /* 선택(드래그·복사) 영역 */
+}
+input, textarea, select,
+[contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]{
+  caret-color: var(--caret-ink) !important;
+  -webkit-user-select: text; user-select: text;
+  -webkit-touch-callout: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body{ -webkit-user-select: text; user-select: text; }
+input::selection, textarea::selection,
+[contenteditable=""]::selection, [contenteditable="true"]::selection,
+[contenteditable="plaintext-only"]::selection{
+  background: var(--sel-bg); color: var(--ink, inherit);
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible,
+[contenteditable=""]:focus-visible, [contenteditable="true"]:focus-visible,
+[contenteditable="plaintext-only"]:focus-visible{
+  outline: 2px solid var(--caret-ring);
+  outline-offset: 1px;
+}
+</style>
 </head>
 <body>
 <div class="page">
