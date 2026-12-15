@@ -2727,37 +2727,14 @@ body{
 .tkapp .jump{display:none !important}
 #tl-app .tl-jump,#mr-app .mr-jump,#inc-app .inc-jump,#exp-app .exp-jump{display:none !important}
 
-/* tl: 앱 자체 상단바는 '모두 펼치기'만 남기고 도구함 상단바에 맡긴다 */
-#tl-app .tl-topbar{position:static;display:flex;align-items:center;justify-content:flex-end;
-  gap:8px;background:transparent;border:0;box-shadow:none;padding:0;margin:14px 0 2px;min-height:0}
-#tl-app .tl-topbar .tl-brand{display:none !important}
-#tl-app .tl-topbar .tl-ctrls{display:flex;justify-content:flex-end;gap:6px;width:auto;max-width:none}
-#tl-app .tl-topbar .tl-ctrls > .tl-fsgrp,
-#tl-app .tl-topbar .tl-ctrls > .tl-langsel{display:none !important}
+/* tl/mr/inc/exp: 앱 자체 상단바는 도구함 상단바로 합친다.
+   '모두 펼치기/모두 접기' 토글은 도구함 상단바 첫 칸(#tkExpandAll)이 그대로 눌러 준다 (2026-12-15) */
+#tl-app .tl-topbar,#mr-app .mr-topbar,#inc-app .inc-topbar,#exp-app .exp-topbar{display:none !important}
 
-/* mr: 앱 자체 상단바는 '모두 펼치기'만 남기고 도구함 상단바에 맡긴다 */
-#mr-app .mr-topbar{position:static;display:flex;align-items:center;justify-content:flex-end;
-  gap:8px;background:transparent;border:0;box-shadow:none;padding:0;margin:14px 0 2px;min-height:0}
-#mr-app .mr-topbar .mr-brand{display:none !important}
-#mr-app .mr-topbar .mr-ctrls{display:flex;justify-content:flex-end;gap:6px;width:auto;max-width:none}
-#mr-app .mr-topbar .mr-ctrls > .mr-fsgrp,
-#mr-app .mr-topbar .mr-ctrls > .mr-langsel{display:none !important}
-
-/* inc: 앱 자체 상단바는 '모두 펼치기'만 남기고 도구함 상단바에 맡긴다 */
-#inc-app .inc-topbar{position:static;display:flex;align-items:center;justify-content:flex-end;
-  gap:8px;background:transparent;border:0;box-shadow:none;padding:0;margin:14px 0 2px;min-height:0}
-#inc-app .inc-topbar .inc-brand{display:none !important}
-#inc-app .inc-topbar .inc-ctrls{display:flex;justify-content:flex-end;gap:6px;width:auto;max-width:none}
-#inc-app .inc-topbar .inc-ctrls > .inc-fsgrp,
-#inc-app .inc-topbar .inc-ctrls > .inc-langsel{display:none !important}
-
-/* exp: 앱 자체 상단바는 '모두 펼치기'만 남기고 도구함 상단바에 맡긴다 */
-#exp-app .exp-topbar{position:static;display:flex;align-items:center;justify-content:flex-end;
-  gap:8px;background:transparent;border:0;box-shadow:none;padding:0;margin:14px 0 2px;min-height:0}
-#exp-app .exp-topbar .exp-brand{display:none !important}
-#exp-app .exp-topbar .exp-ctrls{display:flex;justify-content:flex-end;gap:6px;width:auto;max-width:none}
-#exp-app .exp-topbar .exp-ctrls > .exp-fsgrp,
-#exp-app .exp-topbar .exp-ctrls > .exp-langsel{display:none !important}
+/* 도구함 상단바 첫 칸 = 지금 연 도구의 '모두 펼치기/모두 접기' 토글.
+   토글이 없는 도구·폴더 화면에서는 첫 칸을 비우고 글씨·언어 두 칸만 채운다 */
+.ctrls > .pill[hidden]{display:none !important}
+.ctrls.tk-no-toggle{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 /* ══ 입력·UI 6대 규칙 (2026-12-14) ═════════════════════════════════
    4) 입력 커서는 앱 포인트 컬러, 포커스는 선명한 링 + 부드러운 글로우
@@ -2820,7 +2797,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
   <span class="brand">🧰 PICKLE STUDIO</span>
   <div class="ctrls">
     <a class="pill" href="profile.html" data-i18n="profileNav">대표 소개</a>
-    <button class="pill" id="homeBtn" type="button" data-back aria-label="도구함"><span class="ell" data-i18n="toolbox">도구함</span></button>
+    <button class="pill" id="tkExpandAll" type="button" aria-pressed="false" hidden><span class="ell" id="tkExpandAllT">모두 펼치기</span></button>
     <div class="fsgrp" role="group" aria-label="글씨 크기">
       <button class="fsb" type="button" data-fs="-1" aria-label="가−">가<i>−</i></button>
       <span class="fsv" id="fsVal">17</span>
@@ -6158,6 +6135,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
       s.hidden = s.getAttribute("data-screen") !== id;
     });
     document.documentElement.setAttribute("data-view", id ? "tool" : "home");
+    try{ syncTkToggle(); }catch(e){}
     if(!opts.keepScroll){
       try{ window.scrollTo({ top:0, left:0, behavior:"auto" }); }
       catch(e){ window.scrollTo(0,0); }
@@ -6199,6 +6177,47 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
     var h = (location.hash || "").replace("#", "");
     showScreen(screenIds().indexOf(h) >= 0 ? h : null);
   });
+
+  /* ── 도구함 상단바 첫 칸: 지금 연 도구의 '모두 펼치기/모두 접기' 토글 ──
+     도구마다 라벨과 상태가 달라서, 지금 열린 화면의 토글 버튼을 찾아 눌러 주고
+     라벨·aria-pressed를 그대로 따라간다 (펼치기/접기, 언어 변경 모두 반영) */
+  var TOGGLE_SEL = "#tl-expandAll, #mr-expandAll, #inc-expandAll, #exp-expandAll";
+  var tkToggle = $("#tkExpandAll"), tkToggleT = $("#tkExpandAllT");
+  function activeToolToggle(){
+    var list = $$("[data-screen]"), s = null;
+    for(var i=0;i<list.length;i++){ if(!list[i].hidden){ s = list[i]; break; } }
+    return s ? s.querySelector(TOGGLE_SEL) : null;
+  }
+  function syncTkToggle(){
+    if(!tkToggle || !tkToggleT) return;
+    var box = tkToggle.parentNode, btn = activeToolToggle();
+    if(!btn){
+      tkToggle.hidden = true;
+      if(box) box.classList.add("tk-no-toggle");
+      return;
+    }
+    tkToggle.hidden = false;
+    if(box) box.classList.remove("tk-no-toggle");
+    var label = String(btn.textContent || "").replace(/\s+/g, " ").trim();
+    if(label && tkToggleT.textContent !== label) tkToggleT.textContent = label;
+    var pressed = btn.getAttribute("aria-pressed") === "true" ? "true" : "false";
+    if(tkToggle.getAttribute("aria-pressed") !== pressed) tkToggle.setAttribute("aria-pressed", pressed);
+  }
+  if(tkToggle){
+    tkToggle.addEventListener("click", function(){
+      var btn = activeToolToggle();
+      if(!btn) return;
+      btn.click();
+      syncTkToggle();
+    });
+    if(window.MutationObserver){
+      var tkMo = new MutationObserver(function(){ syncTkToggle(); });
+      $$(TOGGLE_SEL).forEach(function(b){
+        tkMo.observe(b, { childList:true, subtree:true, characterData:true, attributes:true, attributeFilter:["aria-pressed"] });
+      });
+    }
+    syncTkToggle();
+  }
 
   /* ── 색과 종류 ─────────────────────────────── */
   var THEMES = [
