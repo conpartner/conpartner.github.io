@@ -1083,6 +1083,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible,
               <button class="exbtn" id="csvBtn" type="button" aria-describedby="csvHint">
                 <i class="ex-ic" aria-hidden="true">📥</i><span data-i18n="csvBtn">엑셀(CSV) 내보내기</span>
               </button>
+              <button class="exbtn" id="jsonBackupBtn" type="button">
+                <i class="ex-ic" aria-hidden="true">🗂️</i><span data-i18n="jsonBackupBtn">JSON 백업</span>
+              </button>
+              <label class="exbtn" id="jsonImportBtn" for="jsonFile">
+                <i class="ex-ic" aria-hidden="true">📂</i><span data-i18n="jsonImportBtn">JSON 가져오기</span>
+              </label>
+              <input type="file" id="jsonFile" accept=".json,application/json" style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;clip:rect(0 0 0 0);overflow:hidden">
               <span class="ex-note" id="csvHint" data-i18n="csvHint">위에서 고른 기간과 조건 그대로, 엑셀에서 바로 열리는 파일로 내려받습니다.</span>
             </div>
 
@@ -5277,6 +5284,188 @@ function exportCsv(){
   toast(t('csvDone', { n: rows.length }));
 }
 
+/* ── JSON 백업 · 원터치 가져오기 (2026-12-15) ─────────────── */
+(function(){var M={
+ko:{jsonBackupBtn:'JSON 백업',jsonImportBtn:'JSON 가져오기',jsonDone:'{n}건을 백업했습니다',jsonImpDone:'{n}건을 불러왔습니다',jsonImpNone:'가져올 기록이 없습니다',jsonImpFail:'JSON 파일을 읽지 못했습니다',jsonEmpty:'백업할 기록이 없습니다'},
+en:{jsonBackupBtn:'JSON backup',jsonImportBtn:'Import JSON',jsonDone:'Backed up {n} entries',jsonImpDone:'Imported {n} entries',jsonImpNone:'No records to import',jsonImpFail:'Could not read the JSON file',jsonEmpty:'No records to back up'},
+ja:{jsonBackupBtn:'JSONバックアップ',jsonImportBtn:'JSON読み込み',jsonDone:'{n}件をバックアップしました',jsonImpDone:'{n}件を読み込みました',jsonImpNone:'読み込む記録がありません',jsonImpFail:'JSONファイルを読み込めませんでした',jsonEmpty:'バックアップする記録がありません'},
+zh:{jsonBackupBtn:'JSON 备份',jsonImportBtn:'导入 JSON',jsonDone:'已备份 {n} 条',jsonImpDone:'已导入 {n} 条',jsonImpNone:'没有可导入的记录',jsonImpFail:'无法读取 JSON 文件',jsonEmpty:'没有可备份的记录'},
+'zh-TW':{jsonBackupBtn:'JSON 備份',jsonImportBtn:'匯入 JSON',jsonDone:'已備份 {n} 筆',jsonImpDone:'已匯入 {n} 筆',jsonImpNone:'沒有可匯入的紀錄',jsonImpFail:'無法讀取 JSON 檔',jsonEmpty:'沒有可備份的紀錄'},
+es:{jsonBackupBtn:'Copia JSON',jsonImportBtn:'Importar JSON',jsonDone:'Se copiaron {n} registros',jsonImpDone:'Se importaron {n} registros',jsonImpNone:'No hay registros para importar',jsonImpFail:'No se pudo leer el archivo JSON',jsonEmpty:'No hay registros para copiar'},
+fr:{jsonBackupBtn:'Sauvegarde JSON',jsonImportBtn:'Importer un JSON',jsonDone:'{n} écritures sauvegardées',jsonImpDone:'{n} écritures importées',jsonImpNone:'Aucune écriture à importer',jsonImpFail:'Impossible de lire le fichier JSON',jsonEmpty:'Aucune écriture à sauvegarder'},
+de:{jsonBackupBtn:'JSON-Sicherung',jsonImportBtn:'JSON importieren',jsonDone:'{n} Einträge gesichert',jsonImpDone:'{n} Einträge importiert',jsonImpNone:'Keine Einträge zum Importieren',jsonImpFail:'JSON-Datei konnte nicht gelesen werden',jsonEmpty:'Keine Einträge zum Sichern'},
+vi:{jsonBackupBtn:'Sao lưu JSON',jsonImportBtn:'Nhập JSON',jsonDone:'Đã sao lưu {n} mục',jsonImpDone:'Đã nhập {n} mục',jsonImpNone:'Không có mục để nhập',jsonImpFail:'Không đọc được tệp JSON',jsonEmpty:'Không có mục để sao lưu'},
+th:{jsonBackupBtn:'สำรองข้อมูล JSON',jsonImportBtn:'นำเข้า JSON',jsonDone:'สำรองแล้ว {n} รายการ',jsonImpDone:'นำเข้าแล้ว {n} รายการ',jsonImpNone:'ไม่มีรายการที่จะนำเข้า',jsonImpFail:'อ่านไฟล์ JSON ไม่ได้',jsonEmpty:'ไม่มีรายการที่จะสำรอง'},
+id:{jsonBackupBtn:'Cadangan JSON',jsonImportBtn:'Impor JSON',jsonDone:'{n} catatan dicadangkan',jsonImpDone:'{n} catatan diimpor',jsonImpNone:'Tidak ada catatan untuk diimpor',jsonImpFail:'File JSON tidak bisa dibaca',jsonEmpty:'Tidak ada catatan untuk dicadangkan'},
+pt:{jsonBackupBtn:'Backup JSON',jsonImportBtn:'Importar JSON',jsonDone:'{n} registros salvos',jsonImpDone:'{n} registros importados',jsonImpNone:'Nenhum registro para importar',jsonImpFail:'Não foi possível ler o arquivo JSON',jsonEmpty:'Nenhum registro para backup'},
+it:{jsonBackupBtn:'Backup JSON',jsonImportBtn:'Importa JSON',jsonDone:'Salvate {n} voci',jsonImpDone:'Importate {n} voci',jsonImpNone:'Nessuna voce da importare',jsonImpFail:'Impossibile leggere il file JSON',jsonEmpty:'Nessuna voce da salvare'},
+ru:{jsonBackupBtn:'Копия JSON',jsonImportBtn:'Импорт JSON',jsonDone:'Сохранено записей: {n}',jsonImpDone:'Импортировано записей: {n}',jsonImpNone:'Нет записей для импорта',jsonImpFail:'Не удалось прочитать файл JSON',jsonEmpty:'Нет записей для копии'},
+ar:{jsonBackupBtn:'نسخة احتياطية JSON',jsonImportBtn:'استيراد JSON',jsonDone:'تم نسخ {n} سجلًا',jsonImpDone:'تم استيراد {n} سجلًا',jsonImpNone:'لا توجد سجلات للاستيراد',jsonImpFail:'تعذّر قراءة ملف JSON',jsonEmpty:'لا توجد سجلات للنسخ'},
+hi:{jsonBackupBtn:'JSON बैकअप',jsonImportBtn:'JSON आयात',jsonDone:'{n} प्रविष्टियाँ बैकअप हुईं',jsonImpDone:'{n} प्रविष्टियाँ आयात हुईं',jsonImpNone:'आयात करने के लिए कोई प्रविष्टि नहीं',jsonImpFail:'JSON फ़ाइल पढ़ी नहीं जा सकी',jsonEmpty:'बैकअप के लिए कोई प्रविष्टि नहीं'},
+mn:{jsonBackupBtn:'JSON нөөц',jsonImportBtn:'JSON импорт',jsonDone:'{n} бичлэг нөөцлөв',jsonImpDone:'{n} бичлэг импортлов',jsonImpNone:'Импортлох бичлэг байхгүй',jsonImpFail:'JSON файлыг уншиж чадсангүй',jsonEmpty:'Нөөцлөх бичлэг байхгүй'}
+};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
+var JOPEN = '';   /* 도구함 안에서 가져오면 그 화면으로 넘긴다 */
+function jIsArr(v){ return Object.prototype.toString.call(v) === '[object Array]'; }
+function jB64ToText(s){
+  var b = String(s || '').replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');
+  if(!b) return '';
+  while(b.length % 4) b += '=';
+  var bin = '';
+  try{ bin = atob(b); }catch(e){ return ''; }
+  var bytes = new Uint8Array(bin.length), i;
+  for(i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i) & 255;
+  if(typeof TextDecoder !== 'undefined'){
+    try{ return new TextDecoder('utf-8').decode(bytes); }catch(e){}
+  }
+  var esc = '';
+  for(i = 0; i < bytes.length; i++) esc += '%' + ('0' + bytes[i].toString(16)).slice(-2);
+  try{ return decodeURIComponent(esc); }catch(e){ return ''; }
+}
+function jTextToB64(s){
+  var str = String(s == null ? '' : s), bin = '', i;
+  if(typeof TextEncoder !== 'undefined'){
+    var bytes = new TextEncoder().encode(str);
+    for(i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  }else{
+    bin = unescape(encodeURIComponent(str));
+  }
+  try{ return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }catch(e){ return ''; }
+}
+/* 배열 · {exp:[...], inc:[...]} · {records:[...]} · 낱개 기록 모두 받는다 */
+function jRecList(data){
+  if(!data) return [];
+  if(jIsArr(data)) return data;
+  if(typeof data !== 'object') return [];
+  var mine = String(LS_REC || 'exp:').replace(':', '');
+  if(jIsArr(data[mine])) return data[mine];
+  var keys = ['records', 'items', 'rows', 'list', 'data'];
+  for(var i = 0; i < keys.length; i++){
+    if(jIsArr(data[keys[i]])) return data[keys[i]];
+  }
+  if(data.records && typeof data.records === 'object'){
+    var out = [];
+    for(var k in data.records){
+      if(Object.prototype.hasOwnProperty.call(data.records, k)) out.push(data.records[k]);
+    }
+    return out;
+  }
+  if(data.id) return [data];
+  return [];
+}
+/* 기존 기록은 그대로 두고 같은 id 만 최신으로 덮어쓴다 */
+function jSaveList(list){
+  var n = 0, now = Date.now(), i;
+  list = list || [];
+  for(i = 0; i < list.length; i++){
+    var r = list[i];
+    if(!r || typeof r !== 'object' || jIsArr(r)) continue;
+    var rec = {}, k;
+    for(k in r){ if(Object.prototype.hasOwnProperty.call(r, k)) rec[k] = r[k]; }
+    rec.id = String(rec.id == null ? '' : rec.id).trim() || newId();
+    if(!rec.date) rec.date = todayISO();
+    if(!(Number(rec.ts) > 0)) rec.ts = now;
+    rec.upd = now;
+    if(saveRec(rec)) n++;
+  }
+  return n;
+}
+/* 개인 기록이 주소창에 남지 않도록 해시를 곧바로 지운다 */
+function jClearHash(){
+  try{ history.replaceState(null, '', location.pathname + location.search); return; }catch(e){}
+  try{ if(String(location.hash || '').indexOf('#import=') === 0) location.hash = ''; }catch(e){}
+}
+function jApplyImport(list){
+  var n = 0;
+  try{ n = jSaveList(list); }catch(e){ n = 0; }
+  jClearHash();
+  if(n){ records = loadRecords(); renderAll(); }
+  return n;
+}
+/* 다른 일기 몫의 묶음({exp} 를 수입일기에서 받은 경우 등)인지 본다 */
+function jTargetsOther(data){
+  if(!data || typeof data !== 'object' || jIsArr(data)) return false;
+  var mine = String(LS_REC || 'exp:').replace(':', '');
+  var other = (mine === 'exp') ? 'inc' : 'exp';
+  if(typeof data.kind === 'string' && data.kind && data.kind !== mine) return true;
+  if(jIsArr(data[mine]) || jIsArr(data.records)) return false;
+  if(data.id) return false;
+  return jIsArr(data[other]);
+}
+function jTakeImport(){
+  var h = String(location.hash || '');
+  if(h.indexOf('#import=') !== 0) return;
+  var raw = h.slice(8);
+  if(!raw){ jClearHash(); return; }
+  var data = null, ok = false;
+  try{ data = JSON.parse(jB64ToText(raw)); ok = true; }catch(e){ ok = false; }
+  if(!ok){ jClearHash(); toast(t('jsonImpFail')); return; }
+  /* 그 일기 몫이 아니면 해시를 남겨 두고 넘긴다(도구함에서 다른 화면이 이어받는다) */
+  if(jTargetsOther(data)){
+    if(JOPEN) return;
+    jClearHash(); toast(t('jsonImpNone')); return;
+  }
+  var n = jApplyImport(jRecList(data));
+  if(JOPEN){ try{ if(window.TKOPEN) window.TKOPEN(JOPEN); }catch(e){} }
+  if(!n){ toast(t('jsonImpNone')); return; }
+  toast(t('jsonImpDone', { n: n }));
+}
+function jExportJson(){
+  var rows = records.slice().sort(function(a, b){
+    var d = String(b.date || '').localeCompare(String(a.date || ''));
+    if(d) return d;
+    return (Number(b.ts) || 0) - (Number(a.ts) || 0);
+  });
+  if(!rows.length){ toast(t('jsonEmpty')); return; }
+  var payload = {
+    app: t('appName'),
+    kind: String(LS_REC || '').replace(':', ''),
+    v: 1,
+    exported: new Date().toISOString(),
+    count: rows.length,
+    records: rows
+  };
+  var json = '';
+  try{ json = JSON.stringify(payload); }catch(e){ toast(t('jsonImpFail')); return; }
+  var name = t('appName').replace(/[\\\/:*?"<>|]/g, '') + '_' + todayISO() + '.json';
+  try{
+    var blob = new Blob([json], { type:'application/json;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a); }, 4000);
+  }catch(e){ toast(t('jsonImpFail')); return; }
+  toast(t('jsonDone', { n: rows.length }));
+}
+function jImportText(txt){
+  var ok = false, n = 0;
+  try{ n = jApplyImport(jRecList(JSON.parse(String(txt == null ? '' : txt)))); ok = true; }catch(e){ ok = false; }
+  if(!ok){ toast(t('jsonImpFail')); return; }
+  if(!n){ toast(t('jsonImpNone')); return; }
+  toast(t('jsonImpDone', { n: n }));
+}
+function jImportFile(file){
+  if(!file) return;
+  try{
+    var fr = new FileReader();
+    fr.onload = function(){ jImportText(fr.result); };
+    fr.onerror = function(){ toast(t('jsonImpFail')); };
+    fr.readAsText(file, 'utf-8');
+  }catch(e){ toast(t('jsonImpFail')); }
+}
+function jBind(){
+  var b = $('jsonBackupBtn'), f = $('jsonFile');
+  if(b) b.addEventListener('click', jExportJson);
+  if(f) f.addEventListener('change', function(){
+    var file = (f.files && f.files[0]) || null;
+    jImportFile(file);
+    try{ f.value = ''; }catch(e){}
+  });
+}
+/* ─────────────────────────────────────────────────────────── */
+
+
 /* ── 전체 렌더 ───────────────────────────────────────────── */
 function renderAll(){
   updateToday();
@@ -5462,6 +5651,7 @@ function bind(){
   });
   // 엑셀(CSV) 내보내기
   $('csvBtn').addEventListener('click', exportCsv);
+  jBind();
   // 스마트폰 홈 화면 추가 안내 (접이식)
   $('hsToggle').addEventListener('click', function(){
     var open = $('hsBody').hidden;
@@ -5541,6 +5731,8 @@ function init(){
   renderAll();
   renderExpandAll();
   syncJump();
+
+  jTakeImport();
 }
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
 else init();
