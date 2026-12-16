@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>소상공인 전용 도구함 | 시안 메이커·미니 ERP·지원금·쇼츠 스튜디오 — 피클 스튜디오</title>
 <meta name="description" content="로그인 없이 바로 쓰는 소상공인 도구함. 가게 이름과 문구만 넣으면 가로 현수막·세로 배너·매장 메뉴판 시안이 만들어지고, 매출·지출을 적으면 오늘 순이익과 월 손익이 정리되며, 소상공인·중장년 지원금과 정부 혜택 22건을 대상·분야·지역으로 찾고, 쇼츠 기획안까지 한 장으로 정리합니다. 모두 무료이며 입력한 값은 브라우저에만 남습니다.">
-<meta name="keywords" content="소상공인 도구함, 배너 만들기, 현수막 시안, 메뉴판 디자인, 마진 계산기, 손익분기 계산, 소상공인 미니 ERP, 매출 장부, 지원금, 정부 혜택, 쇼츠 기획, 자영업 도구, 피클스튜디오, 무료 디자인 도구">
+<meta name="keywords" content="소상공인 도구함, 배너 만들기, 현수막 시안, 메뉴판 디자인, 마진 계산기, 단위 원가 계산기, 1개당 원가, 손익분기 계산, 소상공인 미니 ERP, 매출 장부, 지원금, 정부 혜택, 쇼츠 기획, 자영업 도구, 피클스튜디오, 무료 디자인 도구">
 <meta name="author" content="피클 스튜디오 (Pickle Studio)">
 <link rel="canonical" href="https://conpartner.github.io/tools.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
 <meta property="og:title" content="소상공인 전용 도구함 | 시안·장부·지원금·쇼츠 기획">
-<meta property="og:description" content="가게 이름만 넣으면 인쇄용 시안이 나오는 3분 메이커, 매일 쓰는 미니 ERP, 마진 계산기, 지원금 20선, 쇼츠 스튜디오를 한 페이지에서. 설치도 로그인도 없습니다.">
+<meta property="og:description" content="가게 이름만 넣으면 인쇄용 시안이 나오는 3분 메이커, 매일 쓰는 미니 ERP, 마진·단위 원가 계산기, 지원금 20선, 쇼츠 스튜디오를 한 페이지에서. 설치도 로그인도 없습니다.">
 <meta property="og:url" content="https://conpartner.github.io/tools.html">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
@@ -34,12 +34,13 @@
       "operatingSystem": "웹 브라우저",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
-      "description": "가로 현수막·세로 배너·매장 메뉴판 시안을 만드는 3분 메이커, 매일 매출·지출을 적는 소상공인 미니 ERP, 마진·손익분기 계산기, 지원금·정부혜택 22건 찾기, 쇼츠 제작 스튜디오를 한 페이지에 담은 무료 도구 모음입니다.",
+      "description": "가로 현수막·세로 배너·매장 메뉴판 시안을 만드는 3분 메이커, 매일 매출·지출을 적는 소상공인 미니 ERP, 마진·손익분기 계산기, 단위 원가 계산기, 지원금·정부혜택 22건 찾기, 쇼츠 제작 스튜디오를 한 페이지에 담은 무료 도구 모음입니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "배너·메뉴판·현수막 3분 시안 메이커 (PNG 저장, 인쇄)",
         "소상공인 미니 ERP (일일 매출·지출, 월간 손익, 재고·단골 메모)",
         "간편 마진·손익분기 계산기",
+        "단위 원가 계산기 (재료 단위 환산·1개당 원가·마진·손익분기)",
         "지원금·정부혜택 22건 대상·분야·지역 필터",
         "쇼츠 제작 스튜디오 (기획안·해시태그 4세트·복사·파일 저장)",
         "무료 15분 진단 연결"
@@ -2877,6 +2878,196 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 .tabbar{top:var(--cb-h) !important;}
 #mn-app .mn-tabbar,#mn-app .mn-fs-bar{top:var(--cb-h) !important;}
 </style>
+<style id="ucalc-css">
+/* ══ 단위 원가 계산기 (2026-12-16) ═══════════════════════════
+   .uc-* 만 쓴다. 기존 도구(t1·t3·erp·shorts)의 클래스·키는 건드리지 않는다. */
+#uc-screen .screen-in{max-width:720px}
+.uc-wrap{display:grid;gap:13px;min-width:0}
+.uc-wrap *{min-width:0}
+
+/* 인라인 머리: 지금 값 요약 */
+.uc-peek{
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+  background:var(--brand-navy);color:#fff;border-radius:16px;
+  padding:3px 6px;font-size:.78rem;font-weight:800;min-height:44px;
+}
+.uc-peek .pc{
+  flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:6px 2px;border-radius:11px;min-width:0;
+}
+.uc-peek .pc span{font-size:.66rem;font-weight:700;color:#A9B7CE;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.uc-peek .pc b{font-family:var(--mono);font-size:.94rem;font-weight:800;color:#fff;white-space:nowrap}
+.uc-peek .pc b.loss{color:#FF9C8A}
+.uc-peek .pc.accent{background:rgba(255,255,255,.10)}
+
+/* 프리셋 · 품목 이름 */
+.uc-preset{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 15px}
+.uc-lab{display:block;font-size:.74rem;font-weight:800;color:var(--muted);letter-spacing:.02em;margin:0 0 8px}
+.uc-chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.uc-chip{
+  border:1px solid var(--line2);background:var(--card2);color:var(--ink);
+  border-radius:999px;padding:7px 11px;font-size:.76rem;font-weight:800;
+  font-family:inherit;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.uc-chip:active{transform:scale(.97)}
+.uc-chip[aria-pressed="true"]{
+  background:var(--grad-orange);border-color:transparent;color:#231303;
+  box-shadow:0 4px 12px rgba(255,122,45,.28);
+}
+.uc-name{display:block}
+.uc-name input{font-weight:700}
+.uc-note{margin:8px 0 0;font-size:.72rem;line-height:1.6;color:var(--muted)}
+.uc-note b{color:var(--body);font-weight:700}
+
+/* 3단계 접이식 */
+.uc-step{
+  border:1px solid var(--line);border-radius:20px;background:var(--card);
+  overflow:hidden;
+}
+.uc-step>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+  padding:13px 14px;min-height:52px;background:var(--paper);
+  font-size:.9rem;font-weight:800;color:var(--ink);line-height:1.3;
+  -webkit-tap-highlight-color:transparent;
+}
+.uc-step>summary::-webkit-details-marker{display:none}
+.uc-step>summary::marker{content:""}
+.uc-no{
+  flex:0 0 auto;width:25px;height:25px;border-radius:9px;
+  display:grid;place-items:center;background:var(--brand-navy);color:#fff;
+  font-family:var(--mono);font-size:.78rem;font-weight:800;
+}
+.uc-st{flex:1 1 auto;min-width:0}
+.uc-chev{flex:0 0 auto;display:grid;place-items:center;width:18px;height:18px;color:var(--muted);transition:transform .16s ease}
+.uc-chev svg{width:13px;height:13px;display:block}
+.uc-step[open]>summary .uc-chev{transform:rotate(180deg)}
+.uc-step[open]>summary{border-bottom:1px solid var(--line)}
+.uc-body{padding:13px 14px 15px}
+
+/* 재료 행 */
+.uc-rows{display:grid;gap:10px}
+.uc-row{border:1px solid var(--line);border-radius:15px;background:var(--paper);padding:10px 11px}
+.uc-row-h{display:flex;align-items:center;gap:7px;margin:0 0 8px}
+.uc-rn{
+  flex:0 0 auto;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-2);
+  font-family:var(--mono);font-size:.68rem;font-weight:800;
+}
+.uc-row-h input{flex:1 1 auto;padding:8px 10px;font-size:.87rem;font-weight:700;border-radius:10px}
+.uc-del{
+  flex:0 0 auto;width:30px;height:30px;border-radius:10px;border:1px solid var(--line2);
+  background:var(--card);color:var(--muted);font-size:.95rem;font-weight:800;
+  line-height:1;cursor:pointer;display:grid;place-items:center;font-family:inherit;
+}
+.uc-del:active{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.uc-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.uc-f{display:block}
+.uc-f>span{display:block;font-size:.68rem;font-weight:800;color:var(--muted);margin:0 0 4px}
+.uc-f input,.uc-f select{padding:8px 9px;font-size:.85rem;border-radius:10px;font-weight:700}
+.uc-q{display:flex;gap:4px}
+.uc-q input{flex:1 1 auto;text-align:right}
+.uc-q select{flex:0 0 auto;width:62px;padding:8px 4px;text-align:center;text-align-last:center;background-position:calc(100% - 11px) calc(50% + 1px),calc(100% - 6px) calc(50% + 1px);padding-right:18px}
+.uc-rowcost{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin:8px 0 0;padding:7px 9px;border-radius:10px;
+  background:var(--card);border:1px dashed var(--line2);
+  font-size:.71rem;font-weight:800;color:var(--muted);
+}
+.uc-rowcost b{font-family:var(--mono);font-size:.86rem;font-weight:800;color:var(--ink)}
+.uc-rowcost.bad{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.uc-rowcost.bad b{color:var(--warn)}
+.uc-add{
+  width:100%;margin:10px 0 0;padding:10px;border-radius:12px;
+  border:1px dashed var(--accent-line);background:var(--accent-soft);
+  color:var(--accent-2);font-size:.83rem;font-weight:800;font-family:inherit;cursor:pointer;
+}
+.uc-sum{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  margin:10px 0 0;padding:9px 11px;border-radius:12px;background:var(--soft);
+  font-size:.75rem;font-weight:800;color:var(--body);
+}
+.uc-sum b{font-family:var(--mono);font-size:.95rem;font-weight:800;color:var(--ink)}
+
+/* 2·3단계 입력 */
+.uc-grid{display:grid;gap:11px}
+.uc-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.uc-f em{font-style:normal;font-weight:700;color:var(--muted);font-size:.66rem;margin-left:6px}
+.uc-costcell{align-self:end}
+
+/* 결과 — 영수증 */
+.uc-receipt{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:20px;padding:16px 15px 14px;
+  box-shadow:0 10px 26px -20px rgba(15,23,42,.7);
+}
+.uc-rhead{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 0 10px;border-bottom:1px dashed var(--line2);
+  font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--muted);
+}
+.uc-rhead b{font-size:.62rem;letter-spacing:.1em;color:var(--accent-2)}
+.uc-bigwrap{padding:12px 0 10px;border-bottom:1px dashed var(--line2)}
+.uc-bigwrap .k{display:block;font-size:.76rem;font-weight:800;color:var(--muted);margin:0 0 3px}
+.uc-big{display:flex;align-items:baseline;gap:4px;font-family:var(--mono);color:var(--ink)}
+.uc-big span{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.uc-big i{font-style:normal;font-size:.86rem;font-weight:800;color:var(--muted)}
+.uc-big small{font-family:var(--font);font-size:.72rem;font-weight:800;color:var(--muted);margin-left:2px}
+.uc-rrow{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:9px 0;border-bottom:1px dashed var(--line2);font-size:.8rem;font-weight:700;color:var(--body);
+}
+.uc-rrow:last-of-type{border-bottom:0;padding-bottom:2px}
+.uc-rrow b{font-family:var(--mono);font-size:1.02rem;font-weight:800;color:var(--ink)}
+.uc-rrow b.loss{color:var(--warn)}
+.uc-rrow b.small{font-size:.86rem}
+.uc-rrow b em{font-family:var(--font);font-style:normal;font-size:.7rem;font-weight:800;color:var(--muted);margin-left:2px}
+.uc-barname{font-size:.72rem;font-weight:800;color:var(--muted);margin:12px 0 0}
+.uc-bar{display:flex;height:13px;border-radius:999px;overflow:hidden;background:var(--soft);margin:7px 0 9px;border:1px solid var(--line)}
+.uc-bar span{display:block;height:100%}
+.uc-bar span+span{box-shadow:inset 1px 0 0 rgba(255,255,255,.85)}
+.uc-bar .s1{background:#EA580C}
+.uc-bar .s2{background:#F59E0B}
+.uc-bar .s3{background:#0EA5A4}
+.uc-bar .s4{background:#64748B}
+.uc-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 10px;margin:0}
+.uc-legend div{display:flex;align-items:baseline;gap:6px;font-size:.72rem;font-weight:700;color:var(--body)}
+.uc-legend i{flex:0 0 auto;width:8px;height:8px;border-radius:3px;display:block;margin-top:2px}
+.uc-legend b{margin-left:auto;font-family:var(--mono);font-size:.74rem;font-weight:800;color:var(--ink);white-space:nowrap}
+.uc-line{margin:12px 0 0;font-size:.79rem;line-height:1.66;color:var(--body)}
+.uc-line b{color:var(--ink);font-weight:800}
+
+/* 저장 · 목록 */
+.uc-save{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 15px}
+.uc-savebtns{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0 0}
+.uc-savebtns .btn{flex:1 1 auto;padding:11px 12px;font-size:.84rem}
+.uc-msg{margin:9px 0 0;font-size:.75rem;font-weight:700;color:var(--ok);min-height:1em}
+.uc-msg.warn{color:var(--warn)}
+.uc-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.uc-list li{
+  display:flex;align-items:center;gap:9px;padding:10px 11px;
+  border:1px solid var(--line);border-radius:14px;background:var(--paper);
+}
+.uc-li-t{flex:1 1 auto;min-width:0}
+.uc-li-t b{display:block;font-size:.83rem;font-weight:800;color:var(--ink);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uc-li-t span{display:block;font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--muted);margin-top:2px}
+.uc-li-b{
+  flex:0 0 auto;border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  border-radius:10px;padding:7px 9px;font-size:.71rem;font-weight:800;font-family:inherit;cursor:pointer;
+  line-height:1.2;white-space:nowrap;
+}
+.uc-li-b:active{background:var(--soft)}
+.uc-li-b.del{color:var(--muted)}
+.uc-li-b.del[data-armed="1"]{background:var(--warn);border-color:var(--warn);color:#fff}
+.uc-emptybox{
+  margin:12px 0 0;padding:14px;border:1px dashed var(--line2);border-radius:14px;
+  font-size:.77rem;line-height:1.6;color:var(--muted);text-align:center;
+}
+@media (max-width:359px){
+  .uc-grid.two{grid-template-columns:minmax(0,1fr)}
+  .uc-big span{font-size:1.7rem}
+}
+</style>
 </head>
 <body>
 
@@ -3032,6 +3223,19 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
               </svg>
             </span>
             <span class="appname" data-i18n="app4">마진 계산기</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="appitem" data-open="uc">
+            <span class="appicon ic-d">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.2" fill="#fff"/>
+                <circle cx="12" cy="8.9" r="1.5" fill="#000" opacity=".45"/>
+                <rect x="7.4" y="11.2" width="9.2" height="1.6" rx=".8" fill="#000" opacity=".30"/>
+                <circle cx="12" cy="15.1" r="1.5" fill="#000" opacity=".45"/>
+              </svg>
+            </span>
+            <span class="appname" data-i18n="ucApp">단위 원가 계산기</span>
           </button>
         </li>
         <li>
@@ -3907,6 +4111,196 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   </div>
 </section>
 
+<section class="screen" id="uc-screen" data-screen="uc" hidden>
+  <div class="toolbar">
+    <button type="button" class="backbtn" data-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="toolbox">도구함</span>
+    </button>
+    <span class="tb-title" data-i18n="ucApp">단위 원가 계산기</span>
+  </div>
+  <div class="screen-in">
+    <div class="tool-head">
+      <span class="tool-badge ic-d" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="4.2" fill="#fff"/>
+          <circle cx="12" cy="8.9" r="1.5" fill="#000" opacity=".45"/>
+          <rect x="7.4" y="11.2" width="9.2" height="1.6" rx=".8" fill="#000" opacity=".30"/>
+          <circle cx="12" cy="15.1" r="1.5" fill="#000" opacity=".45"/>
+        </svg>
+      </span>
+      <div class="ht">
+        <h2 data-i18n="ucApp">단위 원가 계산기</h2>
+        <p data-i18n-html="ucIntro">사입 가격과 사용량만 넣으면 <b>1개당 실제 원가</b>와 <b>마진</b>, <b>손익분기 판매량</b>이 바로 나옵니다.</p>
+      </div>
+    </div>
+
+    <button type="button" id="uc-expandAll" aria-pressed="false" hidden><span id="uc-expandAllT" data-i18n="ucExpand">모두 펼치기</span></button>
+
+    <div class="uc-wrap">
+
+      <div class="uc-peek" id="ucPeek">
+        <div class="pc accent"><span data-i18n="ucRcost">1개당 실제 원가</span><b id="ucPeekCost">-</b></div>
+        <div class="pc"><span data-i18n="ucRprofit">개당 순이익</span><b id="ucPeekProfit">-</b></div>
+        <div class="pc"><span data-i18n="ucRmargin">마진율</span><b id="ucPeekMargin">-</b></div>
+      </div>
+
+      <div class="uc-preset">
+        <span class="uc-lab" data-i18n="ucPreset">업종 프리셋</span>
+        <div class="uc-chips" id="ucChips" role="group" aria-label="업종 프리셋">
+          <button type="button" class="uc-chip" data-uc-preset="tea" aria-pressed="false" data-i18n="ucPre1">생활약차·수제청</button>
+          <button type="button" class="uc-chip" data-uc-preset="cafe" aria-pressed="false" data-i18n="ucPre2">카페·음료</button>
+          <button type="button" class="uc-chip" data-uc-preset="bakery" aria-pressed="false" data-i18n="ucPre3">베이커리·반찬</button>
+          <button type="button" class="uc-chip" data-uc-preset="craft" aria-pressed="false" data-i18n="ucPre4">공방·핸드메이드</button>
+          <button type="button" class="uc-chip" data-uc-preset="retail" aria-pressed="false" data-i18n="ucPre5">도소매 소분</button>
+        </div>
+        <label class="uc-name uc-f">
+          <span><span data-i18n="ucItem">품목 이름</span></span>
+          <input type="text" id="ucName" autocomplete="off" data-i18n-ph="ucItemPh" placeholder="예: 쇼화차 티백 10입 세트">
+        </label>
+        <p class="uc-note"><span data-i18n="ucPresetHint">프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.</span><br><b data-i18n="ucRef">본점 판매가 예: 쌍화차 티백 10입 30,000원 · 볶음차 10,000원 · 잼 150ml 6,000원</b></p>
+      </div>
+
+      <details class="uc-step" id="ucStep1" open>
+        <summary>
+          <span class="uc-no" aria-hidden="true">1</span>
+          <span class="uc-st" data-i18n="ucS1">1단계 · 재료비 (단위 자동 환산)</span>
+          <span class="uc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+        </summary>
+        <div class="uc-body">
+          <p class="uc-note" style="margin:0 0 11px"><span data-i18n="ucS1n">사입 가격과 사입 수량을 넣고, 실제 쓴 만큼만 사용 수량에 적습니다. kg↔g, L↔ml는 자동으로 환산합니다.</span></p>
+          <div class="uc-rows" id="ucRows"></div>
+          <button type="button" class="uc-add" id="ucAddRow" data-i18n="ucAdd">＋ 재료 추가</button>
+          <p class="uc-sum"><span data-i18n="ucMatSum">재료비 합계(1배치)</span><b id="ucMatSum">0원</b></p>
+        </div>
+      </details>
+
+      <details class="uc-step" id="ucStep2">
+        <summary>
+          <span class="uc-no" aria-hidden="true">2</span>
+          <span class="uc-st" data-i18n="ucS2">2단계 · 배치 수량 &amp; 포장·부자재</span>
+          <span class="uc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+        </summary>
+        <div class="uc-body">
+          <div class="uc-grid two">
+            <label class="uc-f">
+              <span><span data-i18n="ucBatch">1회 생산 수량</span><em data-i18n="ucBatchEm">한 번에 만드는 개수</em></span>
+              <input type="text" inputmode="numeric" id="ucBatch" value="20">
+            </label>
+            <label class="uc-f">
+              <span><span data-i18n="ucPack">포장·용기·라벨</span><em>1개당 원</em></span>
+              <input type="text" inputmode="numeric" id="ucPack" value="0">
+            </label>
+          </div>
+          <div class="uc-grid" style="margin-top:11px">
+            <label class="uc-f">
+              <span><span data-i18n="ucLabor">작업시간·가스·전기</span><em>1배치, 원</em></span>
+              <input type="text" inputmode="numeric" id="ucLabor" value="0">
+            </label>
+          </div>
+          <p class="uc-note"><span data-i18n="ucS2n">작업시간·가스·전기는 1배치 비용으로 넣으면 생산 수량으로 나눠 개당에 반영합니다. 포장·부자재는 1개당 단가를 넣습니다.</span></p>
+        </div>
+      </details>
+
+      <details class="uc-step" id="ucStep3">
+        <summary>
+          <span class="uc-no" aria-hidden="true">3</span>
+          <span class="uc-st" data-i18n="ucS3">3단계 · 판매가 &amp; 수수료</span>
+          <span class="uc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+        </summary>
+        <div class="uc-body">
+          <div class="uc-grid two">
+            <label class="uc-f">
+              <span><span data-i18n="ucPrice">희망 판매가</span><em>원</em></span>
+              <input type="text" inputmode="numeric" id="ucPrice" value="0">
+            </label>
+            <label class="uc-f">
+              <span><span data-i18n="ucFee">카드·플랫폼 수수료</span><em>%</em></span>
+              <input type="text" inputmode="decimal" id="ucFee" value="0">
+            </label>
+          </div>
+          <div class="uc-grid" style="margin-top:11px">
+            <label class="uc-f">
+              <span><span data-i18n="ucFixed">월 고정비</span><em data-i18n="ucFixedEm">선택, 손익분기용</em></span>
+              <input type="text" inputmode="numeric" id="ucFixed" value="0">
+            </label>
+          </div>
+          <p class="uc-note"><span data-i18n="ucFixedNote">월 고정비를 넣으면 손익분기 판매량까지 계산합니다.</span></p>
+        </div>
+      </details>
+
+      <div class="uc-receipt" id="ucReceipt">
+        <div class="uc-rhead"><span data-i18n="ucRhead">1개당 원가 계산서</span><b>PICKLE STUDIO</b></div>
+        <div class="uc-bigwrap">
+          <span class="k" data-i18n="ucRcost">1개당 실제 원가</span>
+          <div class="uc-big"><span id="ucCost">0</span><i>원</i><small id="ucCostPct"></small></div>
+        </div>
+        <div class="uc-rrow"><span data-i18n="ucRprofit">개당 순이익</span><b id="ucProfit">0<em>원</em></b></div>
+        <div class="uc-rrow"><span data-i18n="ucRmargin">마진율</span><b id="ucMargin" class="small">0.0<em>%</em></b></div>
+        <div class="uc-rrow"><span data-i18n="ucRbep">손익분기 판매량</span><b id="ucBep" class="small">-</b></div>
+        <p class="uc-barname" data-i18n="ucBarT">1개당 원가 구성</p>
+        <div class="uc-bar" id="ucBar"><span class="s1" style="width:0%"></span><span class="s2" style="width:0%"></span><span class="s3" style="width:0%"></span><span class="s4" style="width:0%"></span></div>
+        <div class="uc-legend">
+          <div><i class="s1" style="background:#EA580C"></i><span data-i18n="ucSegMat">재료비</span><b id="ucSegMat">0원</b></div>
+          <div><i style="background:#F59E0B"></i><span data-i18n="ucSegPack">포장·부자재</span><b id="ucSegPack">0원</b></div>
+          <div><i style="background:#0EA5A4"></i><span data-i18n="ucSegLabor">작업·에너지</span><b id="ucSegLabor">0원</b></div>
+          <div><i style="background:#64748B"></i><span data-i18n="ucSegFee">수수료</span><b id="ucSegFee">0원</b></div>
+        </div>
+        <p class="uc-line" id="ucLine"></p>
+      </div>
+
+      <div class="uc-save">
+        <span class="uc-lab" data-i18n="ucSaveSec">저장 · 불러오기</span>
+        <div class="uc-savebtns">
+          <button type="button" class="btn btn-primary" id="ucSave" data-i18n="ucSave">이 품목 저장</button>
+          <button type="button" class="btn" id="ucReset" data-i18n="ucNew">새로 계산</button>
+        </div>
+        <p class="uc-msg" id="ucMsg" role="status" aria-live="polite"></p>
+        <span class="uc-lab" style="margin:13px 0 0" data-i18n="ucListT">저장한 품목</span>
+        <div id="ucListBox"></div>
+      </div>
+
+    </div>
+
+    <section class="man" data-man="uc" data-open="0" aria-labelledby="manPanel-ucT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel-uc">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="manPanel-ucT" data-i18n="manTitle">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="manPanel-uc" hidden>
+        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="uc_s1">업종 프리셋을 누르거나 품목 이름을 적고, 재료의 사입 가격·사입 수량·사용 수량을 넣습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="uc_s2">1회 생산 수량과 포장·부자재, 작업시간·가스·전기를 넣습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="uc_s3">희망 판매가와 수수료를 넣고 1개당 원가·마진·손익분기를 확인한 뒤 품목을 저장합니다.</span></li>
+        </ol>
+        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div class="man-qas">
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="uc_q1">단위는 어떻게 넣나요?</span></p>
+            <p class="man-a" data-i18n="uc_a1">사입은 1kg·1L·1개처럼 큰 단위로, 사용은 g·ml처럼 작은 단위로 넣어도 됩니다. 같은 종류(무게·부피·개수)면 자동으로 환산하고, 종류가 다르면 그 줄에 표시합니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="uc_q2">수수료도 원가에 들어가나요?</span></p>
+            <p class="man-a" data-i18n="uc_a2">네. 판매가에 붙는 카드·플랫폼 수수료를 1개당 원가에 더해, 실제로 손에 남는 금액을 보여 줍니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="uc_q3">저장한 품목은 어디에 남나요?</span></p>
+            <p class="man-a" data-i18n="uc_a3">이 기기 브라우저에 품목마다 따로 저장됩니다. 로그인 없이 쓰고, 홈 맨 아래 「데이터 백업 · 복구」로 파일(.json)에 내려받아 새 기기에서 불러올 수 있습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="btns" style="margin-top:16px">
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
+    </div>
+  </div>
+</section>
 <section class="screen" id="shorts" data-screen="shorts" hidden>
   <div class="toolbar">
     <button type="button" class="backbtn" data-back>
@@ -6268,7 +6662,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   /* ── 도구함 상단바 첫 칸: 지금 연 도구의 '모두 펼치기/모두 접기' 토글 ──
      도구마다 라벨과 상태가 달라서, 지금 열린 화면의 토글 버튼을 찾아 눌러 주고
      라벨·aria-pressed를 그대로 따라간다 (펼치기/접기, 언어 변경 모두 반영) */
-  var TOGGLE_SEL = "#tl-expandAll, #mr-expandAll, #inc-expandAll, #exp-expandAll";
+  var TOGGLE_SEL = "#tl-expandAll, #mr-expandAll, #inc-expandAll, #exp-expandAll, #uc-expandAll";
   var tkToggle = $("#tkExpandAll"), tkToggleT = $("#tkExpandAllT");
   function activeToolToggle(){
     var list = $$("[data-screen]"), s = null;
@@ -10564,6 +10958,1321 @@ ko:{
   ADD['hi']={profileNav:'संस्थापक परिचय'};
   ADD['mn']={profileNav:'Үүсгэн байгуулагч'};
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
+})();
+
+(function(){
+  var ADD={
+"ko": {
+"ucApp": "단위 원가 계산기",
+"ucIntro": "사입 가격과 사용량만 넣으면 <b>1개당 실제 원가</b>와 <b>마진</b>, <b>손익분기 판매량</b>이 바로 나옵니다.",
+"ucPreset": "업종 프리셋",
+"ucPre1": "생활약차·수제청",
+"ucPre2": "카페·음료",
+"ucPre3": "베이커리·반찬",
+"ucPre4": "공방·핸드메이드",
+"ucPre5": "도소매 소분",
+"ucPresetHint": "프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.",
+"ucRef": "본점 판매가 예: 쌍화차 티백 10입 30,000원 · 볶음차 10,000원 · 잼 150ml 6,000원",
+"ucItem": "품목 이름",
+"ucItemPh": "예: 쌍화차 티백 10입 세트",
+"ucS1": "1단계 · 재료비 (단위 자동 환산)",
+"ucS1n": "사입 가격과 사입 수량을 넣고, 실제 쓴 만큼만 사용 수량에 적습니다. kg↔g, L↔ml는 자동으로 환산합니다.",
+"ucColBuy": "사입 가격",
+"ucColBuyQ": "사입 수량",
+"ucColUse": "사용 수량",
+"ucColCost": "재료비",
+"ucRowPh": "재료명",
+"ucAdd": "＋ 재료 추가",
+"ucDel": "삭제",
+"ucMatSum": "재료비 합계(1배치)",
+"ucUnitBadShort": "단위·수량 확인",
+"ucS2": "2단계 · 배치 수량 & 포장·부자재",
+"ucBatch": "1회 생산 수량",
+"ucBatchEm": "한 번에 만드는 개수",
+"ucS2n": "작업시간·가스·전기는 1배치 비용으로 넣으면 생산 수량으로 나눠 개당에 반영합니다. 포장·부자재는 1개당 단가를 넣습니다.",
+"ucPack": "포장·용기·라벨",
+"ucLabor": "작업시간·가스·전기",
+"ucS3": "3단계 · 판매가 & 수수료",
+"ucPrice": "희망 판매가",
+"ucFee": "카드·플랫폼 수수료",
+"ucFixed": "월 고정비",
+"ucFixedEm": "선택, 손익분기용",
+"ucFixedNote": "월 고정비를 넣으면 손익분기 판매량까지 계산합니다.",
+"ucRhead": "1개당 원가 계산서",
+"ucRcost": "1개당 실제 원가",
+"ucRprofit": "개당 순이익",
+"ucRmargin": "마진율",
+"ucRbep": "손익분기 판매량",
+"ucBepNone": "월 고정비를 넣으면 나옵니다",
+"ucBepLoss": "이 가격이면 팔수록 손해",
+"ucBepUnit": "개/월",
+"ucBarT": "1개당 원가 구성",
+"ucSegMat": "재료비",
+"ucSegPack": "포장·부자재",
+"ucSegLabor": "작업·에너지",
+"ucSegFee": "수수료",
+"ucLineProfit": "한 개 팔면 {p}원이 남습니다.",
+"ucLineLoss": "한 개 팔 때마다 {p}원씩 손해입니다. 판매가를 올리거나 원가를 낮춰 보세요.",
+"ucLineBep": "월 고정비 {f}원을 넘으려면 한 달에 {n}개를 팔아야 합니다.",
+"ucSave": "이 품목 저장",
+"ucNew": "새로 계산",
+"ucSaved": "저장했습니다.",
+"ucNeedName": "품목 이름을 먼저 넣어 주세요.",
+"ucSaveFail": "저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.",
+"ucSaveSec": "저장 · 불러오기",
+"ucListT": "저장한 품목",
+"ucListEmpty": "저장한 품목이 없습니다. 위에서 계산한 뒤 「이 품목 저장」을 누르세요.",
+"ucLoad": "불러오기",
+"ucDelete": "삭제",
+"ucDeleteAsk": "정말 삭제",
+"ucExpand": "모두 펼치기",
+"ucCollapse": "모두 접기",
+"ucUea": "개",
+"ucUbtl": "병",
+"uc_s1": "업종 프리셋을 누르거나 품목 이름을 적고, 재료의 사입 가격·사입 수량·사용 수량을 넣습니다.",
+"uc_s2": "1회 생산 수량과 포장·부자재, 작업시간·가스·전기를 넣습니다.",
+"uc_s3": "희망 판매가와 수수료를 넣고 1개당 원가·마진·손익분기를 확인한 뒤 품목을 저장합니다.",
+"uc_q1": "단위는 어떻게 넣나요?",
+"uc_a1": "사입은 1kg·1L·1개처럼 큰 단위로, 사용은 g·ml처럼 작은 단위로 넣어도 됩니다. 같은 종류(무게·부피·개수)면 자동으로 환산하고, 종류가 다르면 그 줄에 표시합니다.",
+"uc_q2": "수수료도 원가에 들어가나요?",
+"uc_a2": "네. 판매가에 붙는 카드·플랫폼 수수료를 1개당 원가에 더해, 실제로 손에 남는 금액을 보여 줍니다.",
+"uc_q3": "저장한 품목은 어디에 남나요?",
+"uc_a3": "이 기기 브라우저에 품목마다 따로 저장됩니다. 로그인 없이 쓰고, 홈 맨 아래 「데이터 백업 · 복구」로 파일(.json)에 내려받아 새 기기에서 불러올 수 있습니다."
+},
+"en": {
+"ucApp": "Unit cost calculator",
+"ucIntro": "Enter purchase prices and usage and you get the <b>true cost per unit</b>, the <b>margin</b> and the <b>break-even volume</b> at once.",
+"ucPreset": "Industry preset",
+"ucPre1": "Herbal tea · syrup",
+"ucPre2": "Café · drinks",
+"ucPre3": "Bakery · side dish",
+"ucPre4": "Craft · handmade",
+"ucPre5": "Retail · repacking",
+"ucPresetHint": "Tap a preset to fill in example numbers, then change only the numbers to match your shop.",
+"ucRef": "Shop prices for reference: Ssanghwa tea bags (10) 30,000원 · roasted tea 10,000원 · jam 150ml 6,000원",
+"ucItem": "Product name",
+"ucItemPh": "e.g. Ssanghwa tea bags, 10 per set",
+"ucS1": "Step 1 · Ingredients (auto unit conversion)",
+"ucS1n": "Enter the purchase price and purchase quantity, then only what you actually used. kg↔g and L↔ml convert automatically.",
+"ucColBuy": "Purchase price",
+"ucColBuyQ": "Purchase qty",
+"ucColUse": "Used qty",
+"ucColCost": "Ingredient cost",
+"ucRowPh": "Ingredient",
+"ucAdd": "＋ Add ingredient",
+"ucDel": "Delete",
+"ucMatSum": "Ingredient total (per batch)",
+"ucUnitBadShort": "Check unit/qty",
+"ucS2": "Step 2 · Batch size & packaging",
+"ucBatch": "Batch quantity",
+"ucBatchEm": "units per batch",
+"ucS2n": "Enter labour, gas and electricity as a cost per batch; it is split by the batch quantity. Packaging is a price per unit.",
+"ucPack": "Packaging · container · label",
+"ucLabor": "Labour · gas · electricity",
+"ucS3": "Step 3 · Price & fees",
+"ucPrice": "Selling price",
+"ucFee": "Card · platform fee",
+"ucFixed": "Monthly fixed cost",
+"ucFixedEm": "optional, for break-even",
+"ucFixedNote": "Add a monthly fixed cost to get the break-even volume as well.",
+"ucRhead": "Cost per unit",
+"ucRcost": "True cost per unit",
+"ucRprofit": "Profit per unit",
+"ucRmargin": "Margin",
+"ucRbep": "Break-even volume",
+"ucBepNone": "Add a monthly fixed cost",
+"ucBepLoss": "At this price you lose money",
+"ucBepUnit": "/month",
+"ucBarT": "Cost per unit breakdown",
+"ucSegMat": "Ingredients",
+"ucSegPack": "Packaging",
+"ucSegLabor": "Labour · energy",
+"ucSegFee": "Fees",
+"ucLineProfit": "You keep {p}원 on every unit sold.",
+"ucLineLoss": "You lose {p}원 on every unit sold. Raise the price or cut the cost.",
+"ucLineBep": "To cover {f}원 a month, sell {n} units a month.",
+"ucSave": "Save this product",
+"ucNew": "Start over",
+"ucSaved": "Saved.",
+"ucNeedName": "Please enter a product name first.",
+"ucSaveFail": "Could not save. Please check your browser storage.",
+"ucSaveSec": "Save · load",
+"ucListT": "Saved products",
+"ucListEmpty": "No saved products yet. Calculate above, then tap “Save this product”.",
+"ucLoad": "Load",
+"ucDelete": "Delete",
+"ucDeleteAsk": "Really delete",
+"ucExpand": "Expand all",
+"ucCollapse": "Collapse all",
+"ucUea": "ea",
+"ucUbtl": "bottle",
+"uc_s1": "Tap an industry preset or type a product name, then enter each ingredient’s purchase price, purchase quantity and used quantity.",
+"uc_s2": "Enter the batch quantity, packaging, and labour, gas and electricity.",
+"uc_s3": "Enter your price and fees, check the cost, margin and break-even, then save the product.",
+"uc_q1": "How do I enter units?",
+"uc_a1": "You can buy in big units (1kg, 1L, 1 piece) and use small ones (g, ml). The same kind (weight, volume, count) converts automatically; a mismatch is flagged on that row.",
+"uc_q2": "Are fees included in the cost?",
+"uc_a2": "Yes. Card and platform fees are added to the cost per unit, so you see what actually stays with you.",
+"uc_q3": "Where are saved products kept?",
+"uc_a3": "In this device’s browser, one entry per product. No login needed. Use “Data backup · restore” at the bottom of the home screen to export a .json file and load it on a new device."
+},
+"ja": {
+"ucApp": "単位原価の計算",
+"ucIntro": "仕入れ価格と使用量を入れるだけで、<b>1個あたりの実際の原価</b>と<b>利益率</b>、<b>損益分岐の販売数</b>がすぐ出ます。",
+"ucPreset": "業種プリセット",
+"ucPre1": "健康茶・手作りシロップ",
+"ucPre2": "カフェ・飲料",
+"ucPre3": "ベーカリー・おかず",
+"ucPre4": "工房・ハンドメイド",
+"ucPre5": "小売・小分け",
+"ucPresetHint": "プリセットを押すと例の数字が入ります。数字だけをお店に合わせて変えてください。",
+"ucRef": "本店の販売価格の例：双和茶ティーバッグ10個入 30,000원・焙煎茶 10,000원・ジャム150ml 6,000원",
+"ucItem": "商品名",
+"ucItemPh": "例：双和茶ティーバッグ10個入セット",
+"ucS1": "ステップ1・材料費（単位を自動換算）",
+"ucS1n": "仕入れ価格と仕入れ数量を入れ、実際に使った分だけ使用数量に書きます。kg↔g、L↔mlは自動で換算します。",
+"ucColBuy": "仕入れ価格",
+"ucColBuyQ": "仕入れ数量",
+"ucColUse": "使用数量",
+"ucColCost": "材料費",
+"ucRowPh": "材料名",
+"ucAdd": "＋ 材料を追加",
+"ucDel": "削除",
+"ucMatSum": "材料費合計（1バッチ）",
+"ucUnitBadShort": "単位・数量を確認",
+"ucS2": "ステップ2・バッチ数量と包材",
+"ucBatch": "1回の生産数量",
+"ucBatchEm": "一度に作る個数",
+"ucS2n": "作業時間・ガス・電気は1バッチの費用で入れると生産数量で割って1個あたりに反映します。包材は1個あたりの単価を入れます。",
+"ucPack": "包装・容器・ラベル",
+"ucLabor": "作業時間・ガス・電気",
+"ucS3": "ステップ3・販売価格と手数料",
+"ucPrice": "希望販売価格",
+"ucFee": "カード・平台手数料",
+"ucFixed": "月の固定費",
+"ucFixedEm": "任意、損益分岐用",
+"ucFixedNote": "月の固定費を入れると損益分岐の販売数まで計算します。",
+"ucRhead": "1個あたり原価計算書",
+"ucRcost": "1個あたり実際の原価",
+"ucRprofit": "1個あたり純利益",
+"ucRmargin": "利益率",
+"ucRbep": "損益分岐の販売数",
+"ucBepNone": "月の固定費を入れると出ます",
+"ucBepLoss": "この価格では売るほど損",
+"ucBepUnit": "個/月",
+"ucBarT": "1個あたり原価の内訳",
+"ucSegMat": "材料費",
+"ucSegPack": "包装・包材",
+"ucSegLabor": "作業・エネルギー",
+"ucSegFee": "手数料",
+"ucLineProfit": "1個売れると{p}원が残ります。",
+"ucLineLoss": "1個売るたびに{p}원の損です。販売価格を上げるか原価を下げてください。",
+"ucLineBep": "月の固定費{f}원を超えるには、1か月に{n}個売る必要があります。",
+"ucSave": "この商品を保存",
+"ucNew": "新しく計算",
+"ucSaved": "保存しました。",
+"ucNeedName": "先に商品名を入れてください。",
+"ucSaveFail": "保存できませんでした。ブラウザの保存容量を確認してください。",
+"ucSaveSec": "保存・読み込み",
+"ucListT": "保存した商品",
+"ucListEmpty": "保存した商品はまだありません。上で計算して「この商品を保存」を押してください。",
+"ucLoad": "読み込み",
+"ucDelete": "削除",
+"ucDeleteAsk": "本当に削除",
+"ucExpand": "すべて開く",
+"ucCollapse": "すべて閉じる",
+"ucUea": "個",
+"ucUbtl": "本",
+"uc_s1": "業種プリセットを押すか商品名を書き、材料の仕入れ価格・仕入れ数量・使用数量を入れます。",
+"uc_s2": "1回の生産数量と包材、作業時間・ガス・電気を入れます。",
+"uc_s3": "希望販売価格と手数料を入れ、原価・利益率・損益分岐を見てから商品を保存します。",
+"uc_q1": "単位はどう入れるのですか？",
+"uc_a1": "仕入れは1kg・1L・1個のような大きい単位、使用はg・mlのような小さい単位でも大丈夫です。同じ種類（重さ・体積・個数）なら自動で換算し、種類が違う場合はその行に表示します。",
+"uc_q2": "手数料も原価に入りますか？",
+"uc_a2": "はい。販売価格にかかるカード・プラットフォーム手数料を1個あたりの原価に足して、実際に手元に残る金額を出します。",
+"uc_q3": "保存した商品はどこに残りますか？",
+"uc_a3": "この端末のブラウザに商品ごとに保存されます。ログインは不要です。ホームの一番下「データのバックアップ・復元」で.jsonファイルに書き出し、新しい端末で読み込めます。"
+},
+"zh": {
+"ucApp": "单位成本计算器",
+"ucIntro": "只要输入进货价和用量，就能立刻算出<b>每件实际成本</b>、<b>利润率</b>和<b>盈亏平衡销量</b>。",
+"ucPreset": "行业预设",
+"ucPre1": "养生茶·手工糖浆",
+"ucPre2": "咖啡·饮品",
+"ucPre3": "烘焙·小菜",
+"ucPre4": "工坊·手作",
+"ucPre5": "零售·分装",
+"ucPresetHint": "点击预设即填入示例数字，只需把数字改成你店里的实际值。",
+"ucRef": "本店售价示例：双和茶茶包10入 30,000원 · 烘焙茶 10,000원 · 果酱150ml 6,000원",
+"ucItem": "品名",
+"ucItemPh": "例：双和茶茶包10入套装",
+"ucS1": "第1步 · 原料成本（自动换算单位）",
+"ucS1n": "输入进货价和进货数量，再按实际用量填写使用数量。kg↔g、L↔ml会自动换算。",
+"ucColBuy": "进货价",
+"ucColBuyQ": "进货数量",
+"ucColUse": "使用数量",
+"ucColCost": "原料成本",
+"ucRowPh": "原料名",
+"ucAdd": "＋ 添加原料",
+"ucDel": "删除",
+"ucMatSum": "原料成本合计（每批）",
+"ucUnitBadShort": "请核对单位·数量",
+"ucS2": "第2步 · 批量数量与包装",
+"ucBatch": "每次生产数量",
+"ucBatchEm": "一次做多少件",
+"ucS2n": "工时·燃气·电费按每批费用填写，会按生产数量分摊到每件。包装按每件单价填写。",
+"ucPack": "包装·容器·标签",
+"ucLabor": "工时·燃气·电费",
+"ucS3": "第3步 · 售价与手续费",
+"ucPrice": "期望售价",
+"ucFee": "刷卡·平台手续费",
+"ucFixed": "月固定费用",
+"ucFixedEm": "可选，用于盈亏平衡",
+"ucFixedNote": "填写月固定费用后，会一并算出盈亏平衡销量。",
+"ucRhead": "每件成本结算单",
+"ucRcost": "每件实际成本",
+"ucRprofit": "每件净利",
+"ucRmargin": "利润率",
+"ucRbep": "盈亏平衡销量",
+"ucBepNone": "填写月固定费用后显示",
+"ucBepLoss": "按此价格越卖越亏",
+"ucBepUnit": "件/月",
+"ucBarT": "每件成本构成",
+"ucSegMat": "原料成本",
+"ucSegPack": "包装·耗材",
+"ucSegLabor": "工时·能耗",
+"ucSegFee": "手续费",
+"ucLineProfit": "每卖一件可留{p}원。",
+"ucLineLoss": "每卖一件亏损{p}원。请提高售价或降低成本。",
+"ucLineBep": "要超过每月固定费用{f}원，一个月需卖出{n}件。",
+"ucSave": "保存这个品项",
+"ucNew": "重新计算",
+"ucSaved": "已保存。",
+"ucNeedName": "请先填写品名。",
+"ucSaveFail": "保存失败，请检查浏览器存储空间。",
+"ucSaveSec": "保存 · 载入",
+"ucListT": "已保存的品项",
+"ucListEmpty": "还没有保存的品项。请在上方计算后点「保存这个品项」。",
+"ucLoad": "载入",
+"ucDelete": "删除",
+"ucDeleteAsk": "确认删除",
+"ucExpand": "全部展开",
+"ucCollapse": "全部收起",
+"ucUea": "个",
+"ucUbtl": "瓶",
+"uc_s1": "点行业预设或填写品名，再输入原料的进货价、进货数量和使用数量。",
+"uc_s2": "填写每次生产数量、包装耗材，以及工时·燃气·电费。",
+"uc_s3": "填写期望售价和手续费，查看每件成本·利润率·盈亏平衡后保存品项。",
+"uc_q1": "单位怎么填？",
+"uc_a1": "进货可填1kg、1L、1个这样的大单位，使用可填g、ml这样的小单位。同类（重量·体积·个数）会自动换算，类型不同会在该行提示。",
+"uc_q2": "手续费也算进成本吗？",
+"uc_a2": "是的。售价产生的刷卡·平台手续费会计入每件成本，因此显示的是真正留在手里的金额。",
+"uc_q3": "保存的品项存在哪里？",
+"uc_a3": "保存在本机浏览器里，每个品项一条记录，无需登录。可在首页最下方「数据备份·恢复」导出.json文件，再在新设备载入。"
+},
+"zh-TW": {
+"ucApp": "單位成本計算器",
+"ucIntro": "只要輸入進貨價與用量，就能立刻算出<b>每件實際成本</b>、<b>利潤率</b>與<b>損益兩平銷量</b>。",
+"ucPreset": "行業預設",
+"ucPre1": "養生茶·手作糖漿",
+"ucPre2": "咖啡·飲品",
+"ucPre3": "烘焙·小菜",
+"ucPre4": "工坊·手作",
+"ucPre5": "零售·分裝",
+"ucPresetHint": "點一下預設就會填入範例數字，只要把數字改成店裡的實際值即可。",
+"ucRef": "本店售價範例：雙和茶茶包10入 30,000원 · 烘焙茶 10,000원 · 果醬150ml 6,000원",
+"ucItem": "品名",
+"ucItemPh": "例：雙和茶茶包10入組",
+"ucS1": "第1步 · 原料成本（自動換算單位）",
+"ucS1n": "輸入進貨價與進貨數量，再依實際用量填寫使用數量。kg↔g、L↔ml會自動換算。",
+"ucColBuy": "進貨價",
+"ucColBuyQ": "進貨數量",
+"ucColUse": "使用數量",
+"ucColCost": "原料成本",
+"ucRowPh": "原料名",
+"ucAdd": "＋ 新增原料",
+"ucDel": "刪除",
+"ucMatSum": "原料成本合計（每批）",
+"ucUnitBadShort": "請確認單位·數量",
+"ucS2": "第2步 · 批量數量與包裝",
+"ucBatch": "每次生產數量",
+"ucBatchEm": "一次做多少件",
+"ucS2n": "工時·瓦斯·電費以每批費用填寫，會依生產數量分攤到每件。包裝以每件單價填寫。",
+"ucPack": "包裝·容器·標籤",
+"ucLabor": "工時·瓦斯·電費",
+"ucS3": "第3步 · 售價與手續費",
+"ucPrice": "期望售價",
+"ucFee": "刷卡·平台手續費",
+"ucFixed": "月固定費用",
+"ucFixedEm": "選填，用於損益兩平",
+"ucFixedNote": "填入月固定費用後，會一併算出損益兩平銷量。",
+"ucRhead": "每件成本結算單",
+"ucRcost": "每件實際成本",
+"ucRprofit": "每件淨利",
+"ucRmargin": "利潤率",
+"ucRbep": "損益兩平銷量",
+"ucBepNone": "填入月固定費用後顯示",
+"ucBepLoss": "依此價格越賣越虧",
+"ucBepUnit": "件/月",
+"ucBarT": "每件成本結構",
+"ucSegMat": "原料成本",
+"ucSegPack": "包裝·耗材",
+"ucSegLabor": "工時·能源",
+"ucSegFee": "手續費",
+"ucLineProfit": "每賣一件可留下{p}원。",
+"ucLineLoss": "每賣一件虧損{p}원。請提高售價或降低成本。",
+"ucLineBep": "要超過每月固定費用{f}원，一個月需賣出{n}件。",
+"ucSave": "儲存這個品項",
+"ucNew": "重新計算",
+"ucSaved": "已儲存。",
+"ucNeedName": "請先填寫品名。",
+"ucSaveFail": "儲存失敗，請檢查瀏覽器儲存空間。",
+"ucSaveSec": "儲存 · 載入",
+"ucListT": "已儲存的品項",
+"ucListEmpty": "還沒有儲存的品項。請在上方計算後按「儲存這個品項」。",
+"ucLoad": "載入",
+"ucDelete": "刪除",
+"ucDeleteAsk": "確定刪除",
+"ucExpand": "全部展開",
+"ucCollapse": "全部收合",
+"ucUea": "個",
+"ucUbtl": "瓶",
+"uc_s1": "點行業預設或填寫品名，再輸入原料的進貨價、進貨數量與使用數量。",
+"uc_s2": "填寫每次生產數量、包裝耗材，以及工時·瓦斯·電費。",
+"uc_s3": "填寫期望售價與手續費，查看每件成本·利潤率·損益兩平後儲存品項。",
+"uc_q1": "單位要怎麼填？",
+"uc_a1": "進貨可填1kg、1L、1個這樣的大單位，使用可填g、ml這樣的小單位。同類（重量·體積·個數）會自動換算，類型不同會在該列提示。",
+"uc_q2": "手續費也算進成本嗎？",
+"uc_a2": "是。售價產生的刷卡·平台手續費會計入每件成本，因此顯示的是真正留在手上的金額。",
+"uc_q3": "儲存的品項在哪裡？",
+"uc_a3": "存在本機瀏覽器，每個品項一筆記錄，免登入。可在首頁最下方「資料備份·復原」匯出.json檔，再到新裝置載入。"
+},
+"es": {
+"ucApp": "Calculadora de coste unitario",
+"ucIntro": "Con el precio de compra y la cantidad usada obtienes al instante el <b>coste real por unidad</b>, el <b>margen</b> y el <b>punto de equilibrio</b>.",
+"ucPreset": "Preajuste por sector",
+"ucPre1": "Té herbal · sirope",
+"ucPre2": "Café · bebidas",
+"ucPre3": "Panadería · guarnición",
+"ucPre4": "Taller · artesanía",
+"ucPre5": "Comercio · reenvasado",
+"ucPresetHint": "Toca un preajuste para rellenar cifras de ejemplo y cambia solo los números por los de tu tienda.",
+"ucRef": "Precios de referencia de la tienda: té Ssanghwa en bolsitas (10) 30,000원 · té tostado 10,000원 · mermelada 150 ml 6,000원",
+"ucItem": "Nombre del producto",
+"ucItemPh": "Ej.: té Ssanghwa, 10 bolsitas",
+"ucS1": "Paso 1 · Ingredientes (conversión automática)",
+"ucS1n": "Pon el precio y la cantidad de compra y, en cantidad usada, solo lo que gastaste. kg↔g y L↔ml se convierten solos.",
+"ucColBuy": "Precio de compra",
+"ucColBuyQ": "Cant. comprada",
+"ucColUse": "Cant. usada",
+"ucColCost": "Coste del ingrediente",
+"ucRowPh": "Ingrediente",
+"ucAdd": "＋ Añadir ingrediente",
+"ucDel": "Borrar",
+"ucMatSum": "Total de ingredientes (por lote)",
+"ucUnitBadShort": "Revisa unidad/cantidad",
+"ucS2": "Paso 2 · Tamaño del lote y envase",
+"ucBatch": "Cantidad por lote",
+"ucBatchEm": "unidades por lote",
+"ucS2n": "Pon mano de obra, gas y luz como coste por lote: se reparte entre las unidades. El envase es un precio por unidad.",
+"ucPack": "Envase · recipiente · etiqueta",
+"ucLabor": "Mano de obra · gas · luz",
+"ucS3": "Paso 3 · Precio y comisiones",
+"ucPrice": "Precio de venta",
+"ucFee": "Comisión de tarjeta · plataforma",
+"ucFixed": "Coste fijo mensual",
+"ucFixedEm": "opcional, para el equilibrio",
+"ucFixedNote": "Si añades el coste fijo mensual también calculamos el punto de equilibrio.",
+"ucRhead": "Coste por unidad",
+"ucRcost": "Coste real por unidad",
+"ucRprofit": "Beneficio por unidad",
+"ucRmargin": "Margen",
+"ucRbep": "Punto de equilibrio",
+"ucBepNone": "Añade un coste fijo mensual",
+"ucBepLoss": "A este precio pierdes dinero",
+"ucBepUnit": "ud./mes",
+"ucBarT": "Composición del coste unitario",
+"ucSegMat": "Ingredientes",
+"ucSegPack": "Envase",
+"ucSegLabor": "Mano de obra · energía",
+"ucSegFee": "Comisiones",
+"ucLineProfit": "Ganas {p}원 por unidad vendida.",
+"ucLineLoss": "Pierdes {p}원 por cada unidad vendida. Sube el precio o baja el coste.",
+"ucLineBep": "Para cubrir {f}원 al mes, vende {n} unidades al mes.",
+"ucSave": "Guardar este producto",
+"ucNew": "Empezar de nuevo",
+"ucSaved": "Guardado.",
+"ucNeedName": "Escribe primero el nombre del producto.",
+"ucSaveFail": "No se pudo guardar. Revisa el almacenamiento del navegador.",
+"ucSaveSec": "Guardar · cargar",
+"ucListT": "Productos guardados",
+"ucListEmpty": "Aún no hay productos guardados. Calcula arriba y pulsa «Guardar este producto».",
+"ucLoad": "Cargar",
+"ucDelete": "Borrar",
+"ucDeleteAsk": "¿Borrar?",
+"ucExpand": "Abrir todo",
+"ucCollapse": "Cerrar todo",
+"ucUea": "ud.",
+"ucUbtl": "botella",
+"uc_s1": "Toca un preajuste o escribe el nombre y pon el precio de compra, la cantidad comprada y la usada de cada ingrediente.",
+"uc_s2": "Pon la cantidad por lote, el envase y la mano de obra, el gas y la luz.",
+"uc_s3": "Pon el precio y las comisiones, revisa coste, margen y equilibrio, y guarda el producto.",
+"uc_q1": "¿Cómo pongo las unidades?",
+"uc_a1": "Puedes comprar en unidades grandes (1 kg, 1 L, 1 pieza) y usar pequeñas (g, ml). Si son del mismo tipo (peso, volumen, unidades) se convierten solas; si no coinciden, se avisa en esa fila.",
+"uc_q2": "¿Las comisiones entran en el coste?",
+"uc_a2": "Sí. Las comisiones de tarjeta y plataforma se suman al coste por unidad, así ves lo que de verdad te queda.",
+"uc_q3": "¿Dónde se guardan los productos?",
+"uc_a3": "En el navegador de este dispositivo, uno por producto y sin registro. Usa «Copia de seguridad · restaurar» al final del inicio para exportar un .json y cargarlo en otro dispositivo."
+},
+"fr": {
+"ucApp": "Calcul du coût unitaire",
+"ucIntro": "Indiquez le prix d’achat et la quantité utilisée pour obtenir aussitôt le <b>coût réel par unité</b>, la <b>marge</b> et le <b>seuil de rentabilité</b>.",
+"ucPreset": "Préréglage par métier",
+"ucPre1": "Thé herbal · sirop",
+"ucPre2": "Café · boissons",
+"ucPre3": "Boulangerie · accompagnement",
+"ucPre4": "Atelier · fait main",
+"ucPre5": "Commerce · reconditionnement",
+"ucPresetHint": "Touchez un préréglage pour remplir des chiffres d’exemple, puis changez seulement les chiffres.",
+"ucRef": "Prix de référence de la boutique : thé Ssanghwa 10 sachets 30,000원 · thé torréfié 10,000원 · confiture 150 ml 6,000원",
+"ucItem": "Nom du produit",
+"ucItemPh": "Ex. : thé Ssanghwa, 10 sachets",
+"ucS1": "Étape 1 · Ingrédients (conversion automatique)",
+"ucS1n": "Indiquez le prix et la quantité d’achat, puis seulement la quantité réellement utilisée. kg↔g et L↔ml se convertissent seuls.",
+"ucColBuy": "Prix d’achat",
+"ucColBuyQ": "Qté achetée",
+"ucColUse": "Qté utilisée",
+"ucColCost": "Coût de l’ingrédient",
+"ucRowPh": "Ingrédient",
+"ucAdd": "＋ Ajouter un ingrédient",
+"ucDel": "Supprimer",
+"ucMatSum": "Total ingrédients (par lot)",
+"ucUnitBadShort": "Vérifiez unité/qté",
+"ucS2": "Étape 2 · Taille du lot et emballage",
+"ucBatch": "Quantité par lot",
+"ucBatchEm": "unités par lot",
+"ucS2n": "Indiquez main-d’œuvre, gaz et électricité en coût par lot : ils sont répartis sur les unités. L’emballage est un prix par unité.",
+"ucPack": "Emballage · contenant · étiquette",
+"ucLabor": "Main-d’œuvre · gaz · électricité",
+"ucS3": "Étape 3 · Prix et commissions",
+"ucPrice": "Prix de vente",
+"ucFee": "Commission carte · plateforme",
+"ucFixed": "Charges fixes mensuelles",
+"ucFixedEm": "facultatif, seuil de rentabilité",
+"ucFixedNote": "Avec les charges fixes, nous calculons aussi le seuil de rentabilité.",
+"ucRhead": "Coût par unité",
+"ucRcost": "Coût réel par unité",
+"ucRprofit": "Bénéfice par unité",
+"ucRmargin": "Marge",
+"ucRbep": "Seuil de rentabilité",
+"ucBepNone": "Ajoutez des charges fixes",
+"ucBepLoss": "À ce prix, vous perdez",
+"ucBepUnit": "u./mois",
+"ucBarT": "Structure du coût unitaire",
+"ucSegMat": "Ingrédients",
+"ucSegPack": "Emballage",
+"ucSegLabor": "Main-d’œuvre · énergie",
+"ucSegFee": "Commissions",
+"ucLineProfit": "Vous gardez {p}원 par unité vendue.",
+"ucLineLoss": "Vous perdez {p}원 par unité vendue. Augmentez le prix ou baissez le coût.",
+"ucLineBep": "Pour couvrir {f}원 par mois, vendez {n} unités par mois.",
+"ucSave": "Enregistrer ce produit",
+"ucNew": "Recommencer",
+"ucSaved": "Enregistré.",
+"ucNeedName": "Indiquez d’abord le nom du produit.",
+"ucSaveFail": "Échec de l’enregistrement. Vérifiez le stockage du navigateur.",
+"ucSaveSec": "Enregistrer · charger",
+"ucListT": "Produits enregistrés",
+"ucListEmpty": "Aucun produit enregistré. Calculez ci-dessus puis touchez « Enregistrer ce produit ».",
+"ucLoad": "Charger",
+"ucDelete": "Supprimer",
+"ucDeleteAsk": "Vraiment supprimer",
+"ucExpand": "Tout ouvrir",
+"ucCollapse": "Tout fermer",
+"ucUea": "u.",
+"ucUbtl": "flacon",
+"uc_s1": "Touchez un préréglage ou saisissez le nom, puis le prix d’achat, la quantité achetée et la quantité utilisée de chaque ingrédient.",
+"uc_s2": "Indiquez la quantité par lot, l’emballage et la main-d’œuvre, le gaz et l’électricité.",
+"uc_s3": "Indiquez le prix et les commissions, vérifiez coût, marge et seuil, puis enregistrez le produit.",
+"uc_q1": "Comment saisir les unités ?",
+"uc_a1": "Vous pouvez acheter en grande unité (1 kg, 1 L, 1 pièce) et utiliser en petite (g, ml). Même nature (poids, volume, pièces) : conversion automatique ; sinon un signal s’affiche sur la ligne.",
+"uc_q2": "Les commissions entrent-elles dans le coût ?",
+"uc_a2": "Oui. Les commissions carte et plateforme s’ajoutent au coût par unité : vous voyez ce qui vous reste vraiment.",
+"uc_q3": "Où sont gardés les produits enregistrés ?",
+"uc_a3": "Dans le navigateur de cet appareil, une entrée par produit, sans compte. Utilisez « Sauvegarde · restauration » en bas de l’accueil pour exporter un .json et le charger ailleurs."
+},
+"de": {
+"ucApp": "Stückkosten-Rechner",
+"ucIntro": "Einkaufspreis und Verbrauch eingeben – schon stehen <b>echte Kosten je Stück</b>, <b>Marge</b> und <b>Gewinnschwelle</b> da.",
+"ucPreset": "Branchen-Vorlage",
+"ucPre1": "Kräutertee · Sirup",
+"ucPre2": "Café · Getränke",
+"ucPre3": "Bäckerei · Beilage",
+"ucPre4": "Werkstatt · Handmade",
+"ucPre5": "Handel · Abpacken",
+"ucPresetHint": "Tippe eine Vorlage an, um Beispielzahlen zu füllen, und ändere nur die Zahlen für deinen Laden.",
+"ucRef": "Beispielpreise des Ladens: Ssanghwa-Tee 10 Beutel 30,000원 · Rösttee 10,000원 · Marmelade 150 ml 6,000원",
+"ucItem": "Produktname",
+"ucItemPh": "z. B. Ssanghwa-Tee, 10 Beutel",
+"ucS1": "Schritt 1 · Zutaten (automatische Umrechnung)",
+"ucS1n": "Einkaufspreis und Einkaufsmenge eintragen, dann nur den tatsächlichen Verbrauch. kg↔g und L↔ml rechnet die App selbst um.",
+"ucColBuy": "Einkaufspreis",
+"ucColBuyQ": "Einkaufsmenge",
+"ucColUse": "Verbrauch",
+"ucColCost": "Zutatenkosten",
+"ucRowPh": "Zutat",
+"ucAdd": "＋ Zutat hinzufügen",
+"ucDel": "Löschen",
+"ucMatSum": "Zutaten gesamt (pro Charge)",
+"ucUnitBadShort": "Einheit/Menge prüfen",
+"ucS2": "Schritt 2 · Chargengröße & Verpackung",
+"ucBatch": "Menge je Charge",
+"ucBatchEm": "Stück pro Charge",
+"ucS2n": "Arbeitszeit, Gas und Strom als Kosten je Charge eintragen – sie werden auf die Stückzahl verteilt. Verpackung ist ein Preis je Stück.",
+"ucPack": "Verpackung · Behälter · Etikett",
+"ucLabor": "Arbeitszeit · Gas · Strom",
+"ucS3": "Schritt 3 · Preis & Gebühren",
+"ucPrice": "Wunschpreis",
+"ucFee": "Karten- · Plattformgebühr",
+"ucFixed": "Monatliche Fixkosten",
+"ucFixedEm": "optional, für Gewinnschwelle",
+"ucFixedNote": "Mit Fixkosten wird auch die Gewinnschwelle berechnet.",
+"ucRhead": "Kosten je Stück",
+"ucRcost": "Echte Kosten je Stück",
+"ucRprofit": "Gewinn je Stück",
+"ucRmargin": "Marge",
+"ucRbep": "Gewinnschwelle",
+"ucBepNone": "Fixkosten eintragen",
+"ucBepLoss": "Bei diesem Preis verlierst du",
+"ucBepUnit": "Stk./Mon.",
+"ucBarT": "Zusammensetzung je Stück",
+"ucSegMat": "Zutaten",
+"ucSegPack": "Verpackung",
+"ucSegLabor": "Arbeit · Energie",
+"ucSegFee": "Gebühren",
+"ucLineProfit": "Je verkauftem Stück bleiben {p}원.",
+"ucLineLoss": "Je verkauftem Stück verlierst du {p}원. Preis erhöhen oder Kosten senken.",
+"ucLineBep": "Um {f}원 im Monat zu decken, verkaufe {n} Stück im Monat.",
+"ucSave": "Produkt speichern",
+"ucNew": "Neu rechnen",
+"ucSaved": "Gespeichert.",
+"ucNeedName": "Bitte zuerst einen Produktnamen eingeben.",
+"ucSaveFail": "Speichern fehlgeschlagen. Bitte Browserspeicher prüfen.",
+"ucSaveSec": "Speichern · laden",
+"ucListT": "Gespeicherte Produkte",
+"ucListEmpty": "Noch nichts gespeichert. Oben rechnen und dann «Produkt speichern» tippen.",
+"ucLoad": "Laden",
+"ucDelete": "Löschen",
+"ucDeleteAsk": "Wirklich löschen",
+"ucExpand": "Alles öffnen",
+"ucCollapse": "Alles schließen",
+"ucUea": "Stk.",
+"ucUbtl": "Flasche",
+"uc_s1": "Branchen-Vorlage antippen oder Namen schreiben, dann Einkaufspreis, Einkaufsmenge und Verbrauch je Zutat eintragen.",
+"uc_s2": "Menge je Charge, Verpackung sowie Arbeitszeit, Gas und Strom eintragen.",
+"uc_s3": "Preis und Gebühren eintragen, Kosten, Marge und Gewinnschwelle prüfen und das Produkt speichern.",
+"uc_q1": "Wie trage ich Einheiten ein?",
+"uc_a1": "Einkauf in großer Einheit (1 kg, 1 L, 1 Stück), Verbrauch in kleiner (g, ml) – das passt. Gleiche Art (Gewicht, Volumen, Stück) wird umgerechnet; bei Unterschied erscheint ein Hinweis in der Zeile.",
+"uc_q2": "Zählen Gebühren zu den Kosten?",
+"uc_a2": "Ja. Karten- und Plattformgebühren kommen zu den Stückkosten, damit du siehst, was wirklich übrig bleibt.",
+"uc_q3": "Wo bleiben gespeicherte Produkte?",
+"uc_a3": "Im Browser dieses Geräts, ein Eintrag je Produkt, ohne Anmeldung. Unter «Datensicherung · Wiederherstellen» unten auf der Startseite als .json exportieren und auf einem neuen Gerät laden."
+},
+"vi": {
+"ucApp": "Máy tính giá thành đơn vị",
+"ucIntro": "Chỉ cần nhập giá mua và lượng dùng, bạn có ngay <b>giá thành thực tế mỗi sản phẩm</b>, <b>biên lợi nhuận</b> và <b>sản lượng hòa vốn</b>.",
+"ucPreset": "Mẫu theo ngành",
+"ucPre1": "Trà thảo mộc · siro",
+"ucPre2": "Cà phê · đồ uống",
+"ucPre3": "Bánh · món phụ",
+"ucPre4": "Xưởng · thủ công",
+"ucPre5": "Bán lẻ · chia gói",
+"ucPresetHint": "Nhấn một mẫu để điền số ví dụ, rồi chỉ đổi số cho hợp cửa hàng.",
+"ucRef": "Giá bán tham khảo của cửa hàng: trà Ssanghwa 10 túi 30,000원 · trà rang 10,000원 · mứt 150ml 6,000원",
+"ucItem": "Tên sản phẩm",
+"ucItemPh": "Ví dụ: trà Ssanghwa 10 túi",
+"ucS1": "Bước 1 · Nguyên liệu (tự đổi đơn vị)",
+"ucS1n": "Nhập giá mua và số lượng mua, rồi chỉ ghi lượng thực dùng. kg↔g và L↔ml tự đổi.",
+"ucColBuy": "Giá mua",
+"ucColBuyQ": "Lượng mua",
+"ucColUse": "Lượng dùng",
+"ucColCost": "Chi phí nguyên liệu",
+"ucRowPh": "Nguyên liệu",
+"ucAdd": "＋ Thêm nguyên liệu",
+"ucDel": "Xóa",
+"ucMatSum": "Tổng nguyên liệu (mỗi mẻ)",
+"ucUnitBadShort": "Kiểm tra đơn vị/lượng",
+"ucS2": "Bước 2 · Số lượng mẻ & bao bì",
+"ucBatch": "Số lượng mỗi mẻ",
+"ucBatchEm": "số sản phẩm mỗi mẻ",
+"ucS2n": "Nhập công, gas, điện theo chi phí mỗi mẻ; sẽ chia đều cho số sản phẩm. Bao bì nhập giá mỗi sản phẩm.",
+"ucPack": "Bao bì · hộp · nhãn",
+"ucLabor": "Công · gas · điện",
+"ucS3": "Bước 3 · Giá bán & phí",
+"ucPrice": "Giá bán mong muốn",
+"ucFee": "Phí thẻ · sàn",
+"ucFixed": "Chi phí cố định tháng",
+"ucFixedEm": "tùy chọn, để tính hòa vốn",
+"ucFixedNote": "Nhập chi phí cố định tháng để tính cả sản lượng hòa vốn.",
+"ucRhead": "Bảng giá thành mỗi sản phẩm",
+"ucRcost": "Giá thành thực tế mỗi sản phẩm",
+"ucRprofit": "Lợi nhuận mỗi sản phẩm",
+"ucRmargin": "Biên lợi nhuận",
+"ucRbep": "Sản lượng hòa vốn",
+"ucBepNone": "Nhập chi phí cố định tháng",
+"ucBepLoss": "Với giá này càng bán càng lỗ",
+"ucBepUnit": "cái/tháng",
+"ucBarT": "Cơ cấu giá thành mỗi sản phẩm",
+"ucSegMat": "Nguyên liệu",
+"ucSegPack": "Bao bì",
+"ucSegLabor": "Công · năng lượng",
+"ucSegFee": "Phí",
+"ucLineProfit": "Mỗi sản phẩm bán ra còn lại {p}원.",
+"ucLineLoss": "Mỗi sản phẩm bán ra lỗ {p}원. Hãy tăng giá hoặc giảm chi phí.",
+"ucLineBep": "Để bù {f}원 mỗi tháng, cần bán {n} sản phẩm một tháng.",
+"ucSave": "Lưu sản phẩm này",
+"ucNew": "Tính lại từ đầu",
+"ucSaved": "Đã lưu.",
+"ucNeedName": "Hãy nhập tên sản phẩm trước.",
+"ucSaveFail": "Không lưu được. Hãy kiểm tra bộ nhớ trình duyệt.",
+"ucSaveSec": "Lưu · tải về",
+"ucListT": "Sản phẩm đã lưu",
+"ucListEmpty": "Chưa có sản phẩm nào. Hãy tính ở trên rồi nhấn “Lưu sản phẩm này”.",
+"ucLoad": "Tải về",
+"ucDelete": "Xóa",
+"ucDeleteAsk": "Xóa thật",
+"ucExpand": "Mở tất cả",
+"ucCollapse": "Đóng tất cả",
+"ucUea": "cái",
+"ucUbtl": "chai",
+"uc_s1": "Nhấn mẫu ngành hoặc ghi tên sản phẩm, rồi nhập giá mua, lượng mua và lượng dùng của từng nguyên liệu.",
+"uc_s2": "Nhập số lượng mỗi mẻ, bao bì, cùng công, gas, điện.",
+"uc_s3": "Nhập giá bán và phí, xem giá thành, biên lợi nhuận, hòa vốn rồi lưu sản phẩm.",
+"uc_q1": "Nhập đơn vị thế nào?",
+"uc_a1": "Mua theo đơn vị lớn (1kg, 1L, 1 cái) và dùng theo đơn vị nhỏ (g, ml) đều được. Cùng loại (khối lượng, thể tích, số lượng) tự đổi; khác loại sẽ báo ngay ở dòng đó.",
+"uc_q2": "Phí có nằm trong giá thành không?",
+"uc_a2": "Có. Phí thẻ và phí sàn tính trên giá bán được cộng vào giá thành mỗi sản phẩm, nên bạn thấy số thực sự còn lại.",
+"uc_q3": "Sản phẩm đã lưu ở đâu?",
+"uc_a3": "Trong trình duyệt của máy này, mỗi sản phẩm một mục, không cần đăng nhập. Dùng “Sao lưu · phục hồi dữ liệu” ở cuối trang chủ để xuất .json và tải sang máy mới."
+},
+"th": {
+"ucApp": "เครื่องคำนวณต้นทุนต่อหน่วย",
+"ucIntro": "ใส่ราคาซื้อและปริมาณที่ใช้ ก็เห็น<b>ต้นทุนจริงต่อชิ้น</b> <b>กำไร</b> และ<b>ยอดขายจุดคุ้มทุน</b>ทันที",
+"ucPreset": "ตัวอย่างตามประเภทร้าน",
+"ucPre1": "ชาสมุนไพร · น้ำเชื่อม",
+"ucPre2": "คาเฟ่ · เครื่องดื่ม",
+"ucPre3": "เบเกอรี · กับข้าว",
+"ucPre4": "งานแฮนด์เมด",
+"ucPre5": "ค้าปลีก · แบ่งบรรจุ",
+"ucPresetHint": "แตะตัวอย่างเพื่อเติมตัวเลข แล้วแก้เฉพาะตัวเลขให้ตรงกับร้านของคุณ",
+"ucRef": "ราคาขายตัวอย่างของร้าน: ชาซังฮวา 10 ถุง 30,000원 · ชาคั่ว 10,000원 · แยม 150 มล. 6,000원",
+"ucItem": "ชื่อสินค้า",
+"ucItemPh": "เช่น ชาซังฮวา 10 ถุง",
+"ucS1": "ขั้น 1 · วัตถุดิบ (แปลงหน่วยอัตโนมัติ)",
+"ucS1n": "ใส่ราคาซื้อและปริมาณที่ซื้อ แล้วใส่เฉพาะปริมาณที่ใช้จริง kg↔g และ L↔ml แปลงให้เอง",
+"ucColBuy": "ราคาซื้อ",
+"ucColBuyQ": "ปริมาณที่ซื้อ",
+"ucColUse": "ปริมาณที่ใช้",
+"ucColCost": "ค่าวัตถุดิบ",
+"ucRowPh": "ชื่อวัตถุดิบ",
+"ucAdd": "＋ เพิ่มวัตถุดิบ",
+"ucDel": "ลบ",
+"ucMatSum": "รวมค่าวัตถุดิบ (ต่อรอบ)",
+"ucUnitBadShort": "ตรวจหน่วย/ปริมาณ",
+"ucS2": "ขั้น 2 · ปริมาณต่อรอบและบรรจุภัณฑ์",
+"ucBatch": "จำนวนที่ผลิตต่อครั้ง",
+"ucBatchEm": "จำนวนชิ้นต่อรอบ",
+"ucS2n": "ใส่ค่าแรง แก๊ส ไฟฟ้าเป็นต้นทุนต่อรอบ แล้วหารตามจำนวนที่ผลิต บรรจุภัณฑ์ใส่ราคาต่อชิ้น",
+"ucPack": "บรรจุภัณฑ์ · ภาชนะ · ฉลาก",
+"ucLabor": "ค่าแรง · แก๊ส · ไฟฟ้า",
+"ucS3": "ขั้น 3 · ราคาขายและค่าธรรมเนียม",
+"ucPrice": "ราคาขายที่ต้องการ",
+"ucFee": "ค่าธรรมเนียมบัตร · แพลตฟอร์ม",
+"ucFixed": "ค่าใช้จ่ายคงที่ต่อเดือน",
+"ucFixedEm": "ไม่บังคับ สำหรับจุดคุ้มทุน",
+"ucFixedNote": "ใส่ค่าใช้จ่ายคงที่ต่อเดือนเพื่อคำนวณจุดคุ้มทุนด้วย",
+"ucRhead": "ใบคำนวณต้นทุนต่อชิ้น",
+"ucRcost": "ต้นทุนจริงต่อชิ้น",
+"ucRprofit": "กำไรต่อชิ้น",
+"ucRmargin": "อัตรากำไร",
+"ucRbep": "ยอดขายจุดคุ้มทุน",
+"ucBepNone": "ใส่ค่าใช้จ่ายคงที่ต่อเดือน",
+"ucBepLoss": "ราคานี้ยิ่งขายยิ่งขาดทุน",
+"ucBepUnit": "ชิ้น/เดือน",
+"ucBarT": "โครงสร้างต้นทุนต่อชิ้น",
+"ucSegMat": "วัตถุดิบ",
+"ucSegPack": "บรรจุภัณฑ์",
+"ucSegLabor": "ค่าแรง · พลังงาน",
+"ucSegFee": "ค่าธรรมเนียม",
+"ucLineProfit": "ขายได้หนึ่งชิ้นเหลือ {p}원",
+"ucLineLoss": "ขายหนึ่งชิ้นขาดทุน {p}원 ควรขึ้นราคาหรือลดต้นทุน",
+"ucLineBep": "เพื่อให้เกินค่าใช้จ่ายคงที่ {f}원 ต้องขายเดือนละ {n} ชิ้น",
+"ucSave": "บันทึกสินค้านี้",
+"ucNew": "เริ่มคำนวณใหม่",
+"ucSaved": "บันทึกแล้ว",
+"ucNeedName": "กรุณาใส่ชื่อสินค้าก่อน",
+"ucSaveFail": "บันทึกไม่สำเร็จ ตรวจสอบพื้นที่จัดเก็บของเบราว์เซอร์",
+"ucSaveSec": "บันทึก · โหลด",
+"ucListT": "สินค้าที่บันทึกไว้",
+"ucListEmpty": "ยังไม่มีสินค้าที่บันทึก คำนวณด้านบนแล้วกด “บันทึกสินค้านี้”",
+"ucLoad": "โหลด",
+"ucDelete": "ลบ",
+"ucDeleteAsk": "ยืนยันลบ",
+"ucExpand": "เปิดทั้งหมด",
+"ucCollapse": "ปิดทั้งหมด",
+"ucUea": "ชิ้น",
+"ucUbtl": "ขวด",
+"uc_s1": "แตะตัวอย่างประเภทร้านหรือพิมพ์ชื่อสินค้า แล้วใส่ราคาซื้อ ปริมาณที่ซื้อ และปริมาณที่ใช้ของวัตถุดิบแต่ละอย่าง",
+"uc_s2": "ใส่จำนวนที่ผลิตต่อครั้ง บรรจุภัณฑ์ และค่าแรง แก๊ส ไฟฟ้า",
+"uc_s3": "ใส่ราคาขายและค่าธรรมเนียม ดูต้นทุน อัตรากำไร จุดคุ้มทุน แล้วบันทึกสินค้า",
+"uc_q1": "ใส่หน่วยอย่างไร",
+"uc_a1": "ซื้อเป็นหน่วยใหญ่ (1kg, 1L, 1 ชิ้น) และใช้เป็นหน่วยเล็ก (g, ml) ได้ ถ้าเป็นชนิดเดียวกัน (น้ำหนัก ปริมาตร จำนวน) จะแปลงให้ ถ้าต่างชนิดจะแจ้งที่แถวนั้น",
+"uc_q2": "ค่าธรรมเนียมรวมในต้นทุนไหม",
+"uc_a2": "รวม ค่าธรรมเนียมบัตรและแพลตฟอร์มที่คิดจากราคาขายจะบวกเข้าต้นทุนต่อชิ้น ทำให้เห็นเงินที่เหลือจริง",
+"uc_q3": "สินค้าที่บันทึกเก็บไว้ที่ไหน",
+"uc_a3": "ในเบราว์เซอร์ของเครื่องนี้ สินค้าละหนึ่งรายการ ไม่ต้องล็อกอิน ใช้ “สำรอง · กู้คืนข้อมูล” ท้ายหน้าแรกเพื่อส่งออก .json แล้วโหลดในเครื่องใหม่"
+},
+"id": {
+"ucApp": "Kalkulator biaya per unit",
+"ucIntro": "Isi harga beli dan jumlah pakai, langsung muncul <b>biaya nyata per unit</b>, <b>margin</b>, dan <b>volume titik impas</b>.",
+"ucPreset": "Preset jenis usaha",
+"ucPre1": "Teh herbal · sirup",
+"ucPre2": "Kafe · minuman",
+"ucPre3": "Bakery · lauk",
+"ucPre4": "Workshop · handmade",
+"ucPre5": "Ritel · repack",
+"ucPresetHint": "Ketuk preset untuk mengisi contoh angka, lalu ubah angkanya sesuai toko Anda.",
+"ucRef": "Contoh harga toko: teh Ssanghwa 10 kantong 30,000원 · teh sangrai 10,000원 · selai 150ml 6,000원",
+"ucItem": "Nama produk",
+"ucItemPh": "mis. teh Ssanghwa 10 kantong",
+"ucS1": "Langkah 1 · Bahan (konversi satuan otomatis)",
+"ucS1n": "Isi harga beli dan jumlah beli, lalu hanya jumlah yang benar-benar dipakai. kg↔g dan L↔ml dikonversi otomatis.",
+"ucColBuy": "Harga beli",
+"ucColBuyQ": "Jumlah beli",
+"ucColUse": "Jumlah pakai",
+"ucColCost": "Biaya bahan",
+"ucRowPh": "Nama bahan",
+"ucAdd": "＋ Tambah bahan",
+"ucDel": "Hapus",
+"ucMatSum": "Total bahan (per batch)",
+"ucUnitBadShort": "Cek satuan/jumlah",
+"ucS2": "Langkah 2 · Jumlah batch & kemasan",
+"ucBatch": "Jumlah per produksi",
+"ucBatchEm": "unit per batch",
+"ucS2n": "Isi upah, gas, listrik sebagai biaya per batch; dibagi sesuai jumlah produksi. Kemasan diisi harga per unit.",
+"ucPack": "Kemasan · wadah · label",
+"ucLabor": "Upah · gas · listrik",
+"ucS3": "Langkah 3 · Harga & biaya platform",
+"ucPrice": "Harga jual",
+"ucFee": "Biaya kartu · platform",
+"ucFixed": "Biaya tetap bulanan",
+"ucFixedEm": "opsional, untuk titik impas",
+"ucFixedNote": "Isi biaya tetap bulanan untuk menghitung titik impas juga.",
+"ucRhead": "Rincian biaya per unit",
+"ucRcost": "Biaya nyata per unit",
+"ucRprofit": "Laba per unit",
+"ucRmargin": "Margin",
+"ucRbep": "Volume titik impas",
+"ucBepNone": "Isi biaya tetap bulanan",
+"ucBepLoss": "Harga ini makin rugi",
+"ucBepUnit": "unit/bln",
+"ucBarT": "Komposisi biaya per unit",
+"ucSegMat": "Bahan",
+"ucSegPack": "Kemasan",
+"ucSegLabor": "Upah · energi",
+"ucSegFee": "Biaya",
+"ucLineProfit": "Tiap unit terjual menyisakan {p}원.",
+"ucLineLoss": "Tiap unit terjual rugi {p}원. Naikkan harga atau turunkan biaya.",
+"ucLineBep": "Untuk menutup {f}원 per bulan, jual {n} unit per bulan.",
+"ucSave": "Simpan produk ini",
+"ucNew": "Hitung ulang",
+"ucSaved": "Tersimpan.",
+"ucNeedName": "Isi nama produk dulu.",
+"ucSaveFail": "Gagal menyimpan. Periksa penyimpanan browser.",
+"ucSaveSec": "Simpan · muat",
+"ucListT": "Produk tersimpan",
+"ucListEmpty": "Belum ada produk tersimpan. Hitung di atas lalu ketuk “Simpan produk ini”.",
+"ucLoad": "Muat",
+"ucDelete": "Hapus",
+"ucDeleteAsk": "Yakin hapus",
+"ucExpand": "Buka semua",
+"ucCollapse": "Tutup semua",
+"ucUea": "pcs",
+"ucUbtl": "botol",
+"uc_s1": "Ketuk preset usaha atau tulis nama produk, lalu isi harga beli, jumlah beli, dan jumlah pakai tiap bahan.",
+"uc_s2": "Isi jumlah per produksi, kemasan, serta upah, gas, listrik.",
+"uc_s3": "Isi harga jual dan biaya, cek biaya, margin, titik impas, lalu simpan produk.",
+"uc_q1": "Bagaimana mengisi satuan?",
+"uc_a1": "Beli dalam satuan besar (1kg, 1L, 1 buah) dan pakai dalam satuan kecil (g, ml) pun boleh. Jenis sama (berat, volume, jumlah) dikonversi otomatis; beda jenis ditandai di baris itu.",
+"uc_q2": "Apakah biaya platform masuk biaya?",
+"uc_a2": "Ya. Biaya kartu dan platform ditambahkan ke biaya per unit, jadi terlihat sisa uang yang sebenarnya.",
+"uc_q3": "Produk tersimpan di mana?",
+"uc_a3": "Di browser perangkat ini, satu entri per produk, tanpa login. Gunakan “Backup · pulihkan data” di bawah beranda untuk ekspor .json dan memuatnya di perangkat baru."
+},
+"pt": {
+"ucApp": "Calculadora de custo unitário",
+"ucIntro": "Com o preço de compra e a quantidade usada você vê na hora o <b>custo real por unidade</b>, a <b>margem</b> e o <b>ponto de equilíbrio</b>.",
+"ucPreset": "Predefinição por ramo",
+"ucPre1": "Chá de ervas · xarope",
+"ucPre2": "Café · bebidas",
+"ucPre3": "Padaria · acompanhamento",
+"ucPre4": "Ateliê · artesanal",
+"ucPre5": "Varejo · reembalo",
+"ucPresetHint": "Toque numa predefinição para preencher números de exemplo e mude só os números da sua loja.",
+"ucRef": "Preços de referência da loja: chá Ssanghwa 10 sachês 30,000원 · chá torrado 10,000원 · geleia 150 ml 6,000원",
+"ucItem": "Nome do produto",
+"ucItemPh": "ex.: chá Ssanghwa, 10 sachês",
+"ucS1": "Passo 1 · Ingredientes (conversão automática)",
+"ucS1n": "Informe o preço e a quantidade de compra e, na quantidade usada, só o que gastou. kg↔g e L↔ml convertem sozinhos.",
+"ucColBuy": "Preço de compra",
+"ucColBuyQ": "Qtd. comprada",
+"ucColUse": "Qtd. usada",
+"ucColCost": "Custo do ingrediente",
+"ucRowPh": "Ingrediente",
+"ucAdd": "＋ Adicionar ingrediente",
+"ucDel": "Excluir",
+"ucMatSum": "Total de ingredientes (por lote)",
+"ucUnitBadShort": "Confira unidade/qtd",
+"ucS2": "Passo 2 · Tamanho do lote e embalagem",
+"ucBatch": "Quantidade por lote",
+"ucBatchEm": "unidades por lote",
+"ucS2n": "Informe mão de obra, gás e luz como custo por lote: é dividido pelas unidades. A embalagem é preço por unidade.",
+"ucPack": "Embalagem · recipiente · rótulo",
+"ucLabor": "Mão de obra · gás · luz",
+"ucS3": "Passo 3 · Preço e taxas",
+"ucPrice": "Preço de venda",
+"ucFee": "Taxa de cartão · plataforma",
+"ucFixed": "Custo fixo mensal",
+"ucFixedEm": "opcional, para o equilíbrio",
+"ucFixedNote": "Com o custo fixo mensal também calculamos o ponto de equilíbrio.",
+"ucRhead": "Custo por unidade",
+"ucRcost": "Custo real por unidade",
+"ucRprofit": "Lucro por unidade",
+"ucRmargin": "Margem",
+"ucRbep": "Ponto de equilíbrio",
+"ucBepNone": "Informe o custo fixo mensal",
+"ucBepLoss": "Nesse preço você perde",
+"ucBepUnit": "un./mês",
+"ucBarT": "Composição do custo unitário",
+"ucSegMat": "Ingredientes",
+"ucSegPack": "Embalagem",
+"ucSegLabor": "Mão de obra · energia",
+"ucSegFee": "Taxas",
+"ucLineProfit": "Sobram {p}원 por unidade vendida.",
+"ucLineLoss": "Você perde {p}원 por unidade vendida. Aumente o preço ou reduza o custo.",
+"ucLineBep": "Para cobrir {f}원 por mês, venda {n} unidades por mês.",
+"ucSave": "Salvar este produto",
+"ucNew": "Recomeçar",
+"ucSaved": "Salvo.",
+"ucNeedName": "Informe primeiro o nome do produto.",
+"ucSaveFail": "Não foi possível salvar. Verifique o armazenamento do navegador.",
+"ucSaveSec": "Salvar · carregar",
+"ucListT": "Produtos salvos",
+"ucListEmpty": "Nenhum produto salvo. Calcule acima e toque em “Salvar este produto”.",
+"ucLoad": "Carregar",
+"ucDelete": "Excluir",
+"ucDeleteAsk": "Excluir mesmo",
+"ucExpand": "Abrir tudo",
+"ucCollapse": "Fechar tudo",
+"ucUea": "un.",
+"ucUbtl": "frasco",
+"uc_s1": "Toque numa predefinição ou escreva o nome e informe preço de compra, quantidade comprada e usada de cada ingrediente.",
+"uc_s2": "Informe a quantidade por lote, a embalagem e mão de obra, gás e luz.",
+"uc_s3": "Informe preço e taxas, confira custo, margem e equilíbrio e salve o produto.",
+"uc_q1": "Como informo as unidades?",
+"uc_a1": "Pode comprar em unidade grande (1 kg, 1 L, 1 peça) e usar em pequena (g, ml). Mesmo tipo (peso, volume, peças) converte sozinho; se diferir, aparece aviso na linha.",
+"uc_q2": "As taxas entram no custo?",
+"uc_a2": "Sim. As taxas de cartão e plataforma entram no custo por unidade, mostrando o que realmente fica com você.",
+"uc_q3": "Onde ficam os produtos salvos?",
+"uc_a3": "No navegador deste aparelho, um registro por produto, sem login. Use “Backup · restaurar” no fim da tela inicial para exportar .json e carregar em outro aparelho."
+},
+"it": {
+"ucApp": "Calcolo del costo unitario",
+"ucIntro": "Con prezzo d’acquisto e quantità usata vedi subito il <b>costo reale per unità</b>, il <b>margine</b> e il <b>punto di pareggio</b>.",
+"ucPreset": "Preset per settore",
+"ucPre1": "Tè alle erbe · sciroppo",
+"ucPre2": "Caffè · bevande",
+"ucPre3": "Forno · contorno",
+"ucPre4": "Laboratorio · handmade",
+"ucPre5": "Vendita · confezione",
+"ucPresetHint": "Tocca un preset per riempire numeri di esempio, poi cambia solo i numeri del tuo negozio.",
+"ucRef": "Prezzi di riferimento del negozio: tè Ssanghwa 10 bustine 30,000원 · tè tostato 10,000원 · marmellata 150 ml 6,000원",
+"ucItem": "Nome prodotto",
+"ucItemPh": "es. tè Ssanghwa 10 bustine",
+"ucS1": "Passo 1 · Ingredienti (conversione automatica)",
+"ucS1n": "Inserisci prezzo e quantità d’acquisto, poi solo la quantità usata. kg↔g e L↔ml si convertono da soli.",
+"ucColBuy": "Prezzo d’acquisto",
+"ucColBuyQ": "Q.tà acquistata",
+"ucColUse": "Q.tà usata",
+"ucColCost": "Costo ingrediente",
+"ucRowPh": "Ingrediente",
+"ucAdd": "＋ Aggiungi ingrediente",
+"ucDel": "Elimina",
+"ucMatSum": "Totale ingredienti (per lotto)",
+"ucUnitBadShort": "Controlla unità/qtà",
+"ucS2": "Passo 2 · Dimensione lotto e imballo",
+"ucBatch": "Quantità per lotto",
+"ucBatchEm": "pezzi per lotto",
+"ucS2n": "Inserisci manodopera, gas e luce come costo per lotto: si divide sui pezzi. L’imballo è un prezzo per pezzo.",
+"ucPack": "Imballo · contenitore · etichetta",
+"ucLabor": "Manodopera · gas · luce",
+"ucS3": "Passo 3 · Prezzo e commissioni",
+"ucPrice": "Prezzo di vendita",
+"ucFee": "Commissione carta · piattaforma",
+"ucFixed": "Costi fissi mensili",
+"ucFixedEm": "opzionale, per il pareggio",
+"ucFixedNote": "Con i costi fissi mensili calcoliamo anche il punto di pareggio.",
+"ucRhead": "Costo per pezzo",
+"ucRcost": "Costo reale per pezzo",
+"ucRprofit": "Utile per pezzo",
+"ucRmargin": "Margine",
+"ucRbep": "Punto di pareggio",
+"ucBepNone": "Inserisci i costi fissi",
+"ucBepLoss": "A questo prezzo perdi",
+"ucBepUnit": "pz/mese",
+"ucBarT": "Composizione del costo unitario",
+"ucSegMat": "Ingredienti",
+"ucSegPack": "Imballo",
+"ucSegLabor": "Manodopera · energia",
+"ucSegFee": "Commissioni",
+"ucLineProfit": "Ti restano {p}원 per pezzo venduto.",
+"ucLineLoss": "Perdi {p}원 per ogni pezzo venduto. Alza il prezzo o riduci il costo.",
+"ucLineBep": "Per coprire {f}원 al mese, vendi {n} pezzi al mese.",
+"ucSave": "Salva questo prodotto",
+"ucNew": "Ricomincia",
+"ucSaved": "Salvato.",
+"ucNeedName": "Inserisci prima il nome del prodotto.",
+"ucSaveFail": "Salvataggio non riuscito. Controlla lo spazio del browser.",
+"ucSaveSec": "Salva · carica",
+"ucListT": "Prodotti salvati",
+"ucListEmpty": "Nessun prodotto salvato. Calcola sopra e tocca “Salva questo prodotto”.",
+"ucLoad": "Carica",
+"ucDelete": "Elimina",
+"ucDeleteAsk": "Eliminare davvero",
+"ucExpand": "Apri tutto",
+"ucCollapse": "Chiudi tutto",
+"ucUea": "pz",
+"ucUbtl": "bottiglia",
+"uc_s1": "Tocca un preset o scrivi il nome, poi inserisci prezzo d’acquisto, quantità acquistata e usata di ogni ingrediente.",
+"uc_s2": "Inserisci quantità per lotto, imballo e manodopera, gas e luce.",
+"uc_s3": "Inserisci prezzo e commissioni, controlla costo, margine e pareggio, poi salva il prodotto.",
+"uc_q1": "Come inserisco le unità?",
+"uc_a1": "Puoi acquistare in unità grandi (1 kg, 1 L, 1 pezzo) e usare in piccole (g, ml). Stesso tipo (peso, volume, pezzi) si converte; se diverso, lo segnaliamo sulla riga.",
+"uc_q2": "Le commissioni entrano nel costo?",
+"uc_a2": "Sì. Le commissioni carta e piattaforma si sommano al costo per pezzo, così vedi quanto ti resta davvero.",
+"uc_q3": "Dove restano i prodotti salvati?",
+"uc_a3": "Nel browser di questo dispositivo, una voce per prodotto, senza accesso. Usa “Backup · ripristino” in fondo alla home per esportare un .json e caricarlo su un nuovo dispositivo."
+},
+"ru": {
+"ucApp": "Калькулятор себестоимости единицы",
+"ucIntro": "Введите цену закупки и расход — сразу видно <b>реальную себестоимость единицы</b>, <b>маржу</b> и <b>точку безубыточности</b>.",
+"ucPreset": "Шаблон по отрасли",
+"ucPre1": "Травяной чай · сироп",
+"ucPre2": "Кафе · напитки",
+"ucPre3": "Пекарня · гарнир",
+"ucPre4": "Мастерская · хендмейд",
+"ucPre5": "Торговля · фасовка",
+"ucPresetHint": "Нажмите шаблон, чтобы подставить примерные числа, и измените только цифры под свой магазин.",
+"ucRef": "Примерные цены магазина: чай Ссанхва 10 пакетиков 30,000원 · обжаренный чай 10,000원 · джем 150 мл 6,000원",
+"ucItem": "Название товара",
+"ucItemPh": "напр. чай Ссанхва, 10 пакетиков",
+"ucS1": "Шаг 1 · Сырьё (автопересчёт единиц)",
+"ucS1n": "Введите цену и количество закупки, а в расход — только то, что реально ушло. kg↔g и L↔ml пересчитываются сами.",
+"ucColBuy": "Цена закупки",
+"ucColBuyQ": "Кол-во закупки",
+"ucColUse": "Кол-во расхода",
+"ucColCost": "Стоимость сырья",
+"ucRowPh": "Сырьё",
+"ucAdd": "＋ Добавить сырьё",
+"ucDel": "Удалить",
+"ucMatSum": "Итого сырьё (на партию)",
+"ucUnitBadShort": "Проверьте единицы",
+"ucS2": "Шаг 2 · Размер партии и упаковка",
+"ucBatch": "Количество за партию",
+"ucBatchEm": "штук за партию",
+"ucS2n": "Работа, газ и электричество вводятся как расход на партию и делятся на количество. Упаковка — цена за штуку.",
+"ucPack": "Упаковка · тара · этикетка",
+"ucLabor": "Работа · газ · электричество",
+"ucS3": "Шаг 3 · Цена и комиссии",
+"ucPrice": "Желаемая цена",
+"ucFee": "Комиссия карты · платформы",
+"ucFixed": "Постоянные расходы в месяц",
+"ucFixedEm": "необязательно, для безубыточности",
+"ucFixedNote": "С постоянными расходами рассчитаем и точку безубыточности.",
+"ucRhead": "Себестоимость единицы",
+"ucRcost": "Реальная себестоимость единицы",
+"ucRprofit": "Прибыль с единицы",
+"ucRmargin": "Маржа",
+"ucRbep": "Точка безубыточности",
+"ucBepNone": "Введите постоянные расходы",
+"ucBepLoss": "При такой цене вы в убытке",
+"ucBepUnit": "шт/мес",
+"ucBarT": "Состав себестоимости единицы",
+"ucSegMat": "Сырьё",
+"ucSegPack": "Упаковка",
+"ucSegLabor": "Работа · энергия",
+"ucSegFee": "Комиссии",
+"ucLineProfit": "С каждой проданной единицы остаётся {p}원.",
+"ucLineLoss": "С каждой проданной единицы убыток {p}원. Поднимите цену или снизьте расход.",
+"ucLineBep": "Чтобы покрыть {f}원 в месяц, продавайте {n} единиц в месяц.",
+"ucSave": "Сохранить товар",
+"ucNew": "Начать заново",
+"ucSaved": "Сохранено.",
+"ucNeedName": "Сначала введите название товара.",
+"ucSaveFail": "Не удалось сохранить. Проверьте память браузера.",
+"ucSaveSec": "Сохранить · загрузить",
+"ucListT": "Сохранённые товары",
+"ucListEmpty": "Пока ничего нет. Посчитайте выше и нажмите «Сохранить товар».",
+"ucLoad": "Загрузить",
+"ucDelete": "Удалить",
+"ucDeleteAsk": "Точно удалить",
+"ucExpand": "Раскрыть всё",
+"ucCollapse": "Свернуть всё",
+"ucUea": "шт",
+"ucUbtl": "бут.",
+"uc_s1": "Нажмите шаблон отрасли или впишите название, затем укажите цену закупки, количество закупки и расхода для каждого сырья.",
+"uc_s2": "Укажите количество за партию, упаковку, работу, газ и электричество.",
+"uc_s3": "Введите цену и комиссии, проверьте себестоимость, маржу и безубыточность, затем сохраните товар.",
+"uc_q1": "Как вводить единицы?",
+"uc_a1": "Закупать можно в крупных единицах (1 kg, 1 L, 1 шт), расходовать в мелких (g, ml). Одинаковый тип (вес, объём, штуки) пересчитывается сам; разный — помечается в строке.",
+"uc_q2": "Комиссии входят в себестоимость?",
+"uc_a2": "Да. Комиссии карты и платформы прибавляются к себестоимости единицы, чтобы было видно, что реально остаётся.",
+"uc_q3": "Где хранятся сохранённые товары?",
+"uc_a3": "В браузере этого устройства, по записи на товар, без входа. Внизу главной есть «Резервная копия · восстановление» для выгрузки .json и загрузки на новом устройстве."
+},
+"ar": {
+"ucApp": "حاسبة تكلفة الوحدة",
+"ucIntro": "أدخل سعر الشراء والكمية المستخدمة لتظهر فورًا <b>التكلفة الحقيقية للوحدة</b> و<b>هامش الربح</b> و<b>حجم التعادل</b>.",
+"ucPreset": "نموذج حسب النشاط",
+"ucPre1": "شاي أعشاب · شراب",
+"ucPre2": "مقهى · مشروبات",
+"ucPre3": "مخبز · طبق جانبي",
+"ucPre4": "ورشة · صناعة يدوية",
+"ucPre5": "تجزئة · إعادة تعبئة",
+"ucPresetHint": "اضغط نموذجًا لتعبئة أرقام تجريبية، ثم غيّر الأرقام فقط بما يناسب متجرك.",
+"ucRef": "أسعار المتجر للاستدلال: شاي سانغوا 10 أكياس 30,000원 · شاي محمص 10,000원 · مربى 150 مل 6,000원",
+"ucItem": "اسم المنتج",
+"ucItemPh": "مثال: شاي سانغوا 10 أكياس",
+"ucS1": "الخطوة 1 · تكلفة المكونات (تحويل تلقائي للوحدات)",
+"ucS1n": "أدخل سعر الشراء وكمية الشراء، ثم اكتب الكمية المستخدمة فقط. تُحوَّل kg↔g و L↔ml تلقائيًا.",
+"ucColBuy": "سعر الشراء",
+"ucColBuyQ": "كمية الشراء",
+"ucColUse": "الكمية المستخدمة",
+"ucColCost": "تكلفة المكوّن",
+"ucRowPh": "اسم المكوّن",
+"ucAdd": "＋ إضافة مكوّن",
+"ucDel": "حذف",
+"ucMatSum": "إجمالي المكونات (للدفعة)",
+"ucUnitBadShort": "تحقق من الوحدة",
+"ucS2": "الخطوة 2 · كمية الدفعة والتغليف",
+"ucBatch": "كمية الإنتاج للدفعة",
+"ucBatchEm": "قطعة لكل دفعة",
+"ucS2n": "أدخل العمل والغاز والكهرباء كتكلفة للدفعة فتُقسم على الكمية. التغليف سعر لكل قطعة.",
+"ucPack": "تغليف · عبوة · ملصق",
+"ucLabor": "عمل · غاز · كهرباء",
+"ucS3": "الخطوة 3 · السعر والعمولات",
+"ucPrice": "سعر البيع المرغوب",
+"ucFee": "عمولة البطاقة · المنصة",
+"ucFixed": "التكاليف الثابتة الشهرية",
+"ucFixedEm": "اختياري، لحساب التعادل",
+"ucFixedNote": "أضف التكاليف الثابتة الشهرية ليُحسب حجم التعادل أيضًا.",
+"ucRhead": "تكلفة القطعة",
+"ucRcost": "التكلفة الحقيقية للوحدة",
+"ucRprofit": "الربح لكل وحدة",
+"ucRmargin": "هامش الربح",
+"ucRbep": "حجم التعادل",
+"ucBepNone": "أدخل التكاليف الثابتة الشهرية",
+"ucBepLoss": "بهذا السعر كل بيع خسارة",
+"ucBepUnit": "قطعة/شهر",
+"ucBarT": "تركيب تكلفة الوحدة",
+"ucSegMat": "المكونات",
+"ucSegPack": "التغليف",
+"ucSegLabor": "العمل · الطاقة",
+"ucSegFee": "العمولات",
+"ucLineProfit": "يبقى لك {p}원 عن كل وحدة تُباع.",
+"ucLineLoss": "تخسر {p}원 عن كل وحدة تُباع. ارفع السعر أو اخفض التكلفة.",
+"ucLineBep": "لتغطية {f}원 شهريًا، بِع {n} وحدة في الشهر.",
+"ucSave": "حفظ هذا المنتج",
+"ucNew": "البدء من جديد",
+"ucSaved": "تم الحفظ.",
+"ucNeedName": "أدخل اسم المنتج أولًا.",
+"ucSaveFail": "لم يتم الحفظ. تحقق من مساحة تخزين المتصفح.",
+"ucSaveSec": "حفظ · تحميل",
+"ucListT": "المنتجات المحفوظة",
+"ucListEmpty": "لا توجد منتجات محفوظة. احسب بالأعلى ثم اضغط «حفظ هذا المنتج».",
+"ucLoad": "تحميل",
+"ucDelete": "حذف",
+"ucDeleteAsk": "تأكيد الحذف",
+"ucExpand": "فتح الكل",
+"ucCollapse": "إغلاق الكل",
+"ucUea": "قطعة",
+"ucUbtl": "زجاجة",
+"uc_s1": "اضغط نموذج النشاط أو اكتب الاسم، ثم أدخل سعر الشراء وكمية الشراء والكمية المستخدمة لكل مكوّن.",
+"uc_s2": "أدخل كمية الإنتاج للدفعة والتغليف، والعمل والغاز والكهرباء.",
+"uc_s3": "أدخل السعر والعمولات، وراجع التكلفة والهامش والتعادل ثم احفظ المنتج.",
+"uc_q1": "كيف أُدخل الوحدات؟",
+"uc_a1": "يمكن الشراء بوحدات كبيرة (1kg، 1L، قطعة) والاستخدام بوحدات صغيرة (g، ml). النوع نفسه (وزن، حجم، عدد) يُحوَّل تلقائيًا، واختلاف النوع يظهر في السطر.",
+"uc_q2": "هل العمولات ضمن التكلفة؟",
+"uc_a2": "نعم. تُضاف عمولة البطاقة والمنصة إلى تكلفة الوحدة لترى ما يبقى فعليًا.",
+"uc_q3": "أين تُحفظ المنتجات؟",
+"uc_a3": "في متصفح هذا الجهاز، سجل لكل منتج، دون تسجيل دخول. استخدم «نسخ احتياطي · استعادة» أسفل الصفحة الرئيسية لتصدير ملف .json وتحميله على جهاز جديد."
+},
+"hi": {
+"ucApp": "प्रति इकाई लागत कैलकुलेटर",
+"ucIntro": "खरीद मूल्य और इस्तेमाल मात्रा भरें और तुरंत <b>प्रति इकाई असली लागत</b>, <b>मार्जिन</b> और <b>ब्रेक-ईवन बिक्री</b> देखें।",
+"ucPreset": "व्यवसाय प्रीसेट",
+"ucPre1": "हर्बल चाय · सिरप",
+"ucPre2": "कैफ़े · पेय",
+"ucPre3": "बेकरी · साइड डिश",
+"ucPre4": "कार्यशाला · हस्तनिर्मित",
+"ucPre5": "खुदरा · रीपैक",
+"ucPresetHint": "प्रीसेट दबाएँ तो उदाहरण के आँकड़े भर जाएँगे; सिर्फ़ अपनी दुकान के हिसाब से आँकड़े बदलें।",
+"ucRef": "दुकान के उदाहरण मूल्य: सांघवा चाय 10 बैग 30,000원 · भुनी चाय 10,000원 · जैम 150ml 6,000원",
+"ucItem": "उत्पाद का नाम",
+"ucItemPh": "जैसे: सांघवा चाय 10 बैग",
+"ucS1": "चरण 1 · सामग्री लागत (इकाई स्वतः बदलती है)",
+"ucS1n": "खरीद मूल्य और खरीद मात्रा भरें, फिर सिर्फ़ जितना इस्तेमाल हुआ वह मात्रा लिखें। kg↔g और L↔ml अपने आप बदल जाते हैं।",
+"ucColBuy": "खरीद मूल्य",
+"ucColBuyQ": "खरीद मात्रा",
+"ucColUse": "इस्तेमाल मात्रा",
+"ucColCost": "सामग्री लागत",
+"ucRowPh": "सामग्री का नाम",
+"ucAdd": "＋ सामग्री जोड़ें",
+"ucDel": "हटाएँ",
+"ucMatSum": "सामग्री कुल (प्रति बैच)",
+"ucUnitBadShort": "इकाई/मात्रा देखें",
+"ucS2": "चरण 2 · बैच मात्रा और पैकेजिंग",
+"ucBatch": "एक बार में उत्पादन",
+"ucBatchEm": "प्रति बैच इकाइयाँ",
+"ucS2n": "मज़दूरी, गैस, बिजली प्रति बैच लागत के रूप में भरें; बैच मात्रा से बँट जाती है। पैकेजिंग प्रति इकाई दाम है।",
+"ucPack": "पैकेजिंग · डिब्बा · लेबल",
+"ucLabor": "मज़दूरी · गैस · बिजली",
+"ucS3": "चरण 3 · बिक्री मूल्य और शुल्क",
+"ucPrice": "इच्छित बिक्री मूल्य",
+"ucFee": "कार्ड · प्लेटफ़ॉर्म शुल्क",
+"ucFixed": "मासिक स्थिर खर्च",
+"ucFixedEm": "वैकल्पिक, ब्रेक-ईवन के लिए",
+"ucFixedNote": "मासिक स्थिर खर्च भरें तो ब्रेक-ईवन बिक्री भी निकलेगी।",
+"ucRhead": "प्रति इकाई लागत पर्ची",
+"ucRcost": "प्रति इकाई असली लागत",
+"ucRprofit": "प्रति इकाई लाभ",
+"ucRmargin": "मार्जिन",
+"ucRbep": "ब्रेक-ईवन बिक्री",
+"ucBepNone": "मासिक स्थिर खर्च भरें",
+"ucBepLoss": "इस दाम पर जितना बेचेंगे उतना घाटा",
+"ucBepUnit": "इकाई/माह",
+"ucBarT": "प्रति इकाई लागत का ढाँचा",
+"ucSegMat": "सामग्री",
+"ucSegPack": "पैकेजिंग",
+"ucSegLabor": "मज़दूरी · ऊर्जा",
+"ucSegFee": "शुल्क",
+"ucLineProfit": "हर बिकी इकाई पर {p}원 बचता है।",
+"ucLineLoss": "हर बिकी इकाई पर {p}원 घाटा है। दाम बढ़ाएँ या लागत घटाएँ।",
+"ucLineBep": "महीने के {f}원 निकालने के लिए महीने में {n} इकाई बेचें।",
+"ucSave": "यह उत्पाद सहेजें",
+"ucNew": "नए सिरे से",
+"ucSaved": "सहेज लिया।",
+"ucNeedName": "पहले उत्पाद का नाम भरें।",
+"ucSaveFail": "सहेजा नहीं गया। ब्राउज़र की जगह देखें।",
+"ucSaveSec": "सहेजें · खोलें",
+"ucListT": "सहेजे उत्पाद",
+"ucListEmpty": "अभी कोई उत्पाद नहीं। ऊपर गणना करके «यह उत्पाद सहेजें» दबाएँ।",
+"ucLoad": "खोलें",
+"ucDelete": "हटाएँ",
+"ucDeleteAsk": "पक्का हटाएँ",
+"ucExpand": "सब खोलें",
+"ucCollapse": "सब बंद करें",
+"ucUea": "इकाई",
+"ucUbtl": "बोतल",
+"uc_s1": "व्यवसाय प्रीसेट दबाएँ या नाम लिखें, फिर हर सामग्री का खरीद मूल्य, खरीद मात्रा और इस्तेमाल मात्रा भरें।",
+"uc_s2": "प्रति बैच मात्रा, पैकेजिंग, और मज़दूरी, गैस, बिजली भरें।",
+"uc_s3": "बिक्री मूल्य और शुल्क भरें, लागत, मार्जिन, ब्रेक-ईवन देखें और उत्पाद सहेजें।",
+"uc_q1": "इकाइयाँ कैसे भरें?",
+"uc_a1": "खरीद बड़ी इकाई (1kg, 1L, 1 इकाई) में और इस्तेमाल छोटी इकाई (g, ml) में भी ठीक है। एक ही तरह (वज़न, आयतन, संख्या) हो तो अपने आप बदलता है; अलग होने पर उस पंक्ति में संकेत आता है।",
+"uc_q2": "क्या शुल्क भी लागत में है?",
+"uc_a2": "हाँ। कार्ड और प्लेटफ़ॉर्म शुल्क प्रति इकाई लागत में जुड़ता है, इसलिए असल में बचने वाली रकम दिखती है।",
+"uc_q3": "सहेजे उत्पाद कहाँ रहते हैं?",
+"uc_a3": "इस डिवाइस के ब्राउज़र में, हर उत्पाद एक प्रविष्टि, बिना लॉगिन। होम के नीचे «डेटा बैकअप · बहाली» से .json निकालकर नए डिवाइस में खोल सकते हैं।"
+},
+"mn": {
+"ucApp": "Нэгж өртгийн тооцоолуур",
+"ucIntro": "Худалдан авалтын үнэ, хэрэглээг оруулахад <b>нэгжийн бодит өртөг</b>, <b>ашиг</b>, <b>алдагдалгүй болох борлуулалт</b> шууд гарна.",
+"ucPreset": "Салбарын загвар",
+"ucPre1": "Ургамал цай · сироп",
+"ucPre2": "Кафе · ундаа",
+"ucPre3": "Талх · хачир",
+"ucPre4": "Цех · гар урлал",
+"ucPre5": "Жижиглэн · дахин савлагаа",
+"ucPresetHint": "Загвар дарж жишээ тоо оруулна, дараа нь дэлгүүртээ тааруулж зөвхөн тоог өөрчилнө.",
+"ucRef": "Дэлгүүрийн жишээ үнэ: Ссанхва цай 10 уут 30,000원 · шарсан цай 10,000원 · чанамал 150мл 6,000원",
+"ucItem": "Бүтээгдэхүүний нэр",
+"ucItemPh": "жишээ: Ссанхва цай 10 уут",
+"ucS1": "1-р шат · Түүхий эд (нэгж автоматаар хөрвөнө)",
+"ucS1n": "Худалдан авалтын үнэ, тоо хэмжээг оруулаад зөвхөн зарцуулсан хэмжээг бичнэ. kg↔g, L↔ml автоматаар хөрвөнө.",
+"ucColBuy": "Авалтын үнэ",
+"ucColBuyQ": "Авалтын тоо",
+"ucColUse": "Зарцуулсан тоо",
+"ucColCost": "Түүхий эдийн өртөг",
+"ucRowPh": "Түүхий эд",
+"ucAdd": "＋ Түүхий эд нэмэх",
+"ucDel": "Устгах",
+"ucMatSum": "Түүхий эдийн нийлбэр (1 багц)",
+"ucUnitBadShort": "Нэгж/тоо шалгах",
+"ucS2": "2-р шат · Багцын тоо ба сав баглаа",
+"ucBatch": "Нэг удаагийн үйлдвэрлэл",
+"ucBatchEm": "багцад ногдох ширхэг",
+"ucS2n": "Ажил, хий, цахилгааныг нэг багцын зардал болгон оруулбал үйлдвэрлэлийн тоонд хуваагдана. Сав баглаа нэгжийн үнээр орно.",
+"ucPack": "Сав · савлагаа · шошго",
+"ucLabor": "Ажил · хий · цахилгаан",
+"ucS3": "3-р шат · Үнэ ба шимтгэл",
+"ucPrice": "Хүсэх борлуулалтын үнэ",
+"ucFee": "Карт · платформын шимтгэл",
+"ucFixed": "Сарын тогтмол зардал",
+"ucFixedEm": "сонголтоор, алдагдалгүй болох",
+"ucFixedNote": "Сарын тогтмол зардлыг оруулбал алдагдалгүй болох борлуулалтыг ч тооцно.",
+"ucRhead": "Нэгжийн өртгийн хуудас",
+"ucRcost": "Нэгжийн бодит өртөг",
+"ucRprofit": "Нэгжийн ашиг",
+"ucRmargin": "Ашгийн хувь",
+"ucRbep": "Алдагдалгүй болох борлуулалт",
+"ucBepNone": "Сарын тогтмол зардал оруулна",
+"ucBepLoss": "Энэ үнээр зарах тусам алдагдана",
+"ucBepUnit": "ш/сар",
+"ucBarT": "Нэгжийн өртгийн бүтэц",
+"ucSegMat": "Түүхий эд",
+"ucSegPack": "Сав баглаа",
+"ucSegLabor": "Ажил · эрчим хүч",
+"ucSegFee": "Шимтгэл",
+"ucLineProfit": "Нэг ширхэг зарахад {p}원 үлдэнэ.",
+"ucLineLoss": "Нэг ширхэг зарахад {p}원 алдана. Үнээ өсгөх эсвэл өртгөө буулгана уу.",
+"ucLineBep": "Сард {f}원 нөхөхийн тулд сард {n} ширхэг зарах хэрэгтэй.",
+"ucSave": "Энэ бүтээгдэхүүнийг хадгалах",
+"ucNew": "Дахин эхлэх",
+"ucSaved": "Хадгаллаа.",
+"ucNeedName": "Эхлээд бүтээгдэхүүний нэрийг оруулна уу.",
+"ucSaveFail": "Хадгалж чадсангүй. Хөтчийн санах ойг шалгана уу.",
+"ucSaveSec": "Хадгалах · ачаалах",
+"ucListT": "Хадгалсан бүтээгдэхүүн",
+"ucListEmpty": "Хадгалсан бүтээгдэхүүн байхгүй. Дээр тооцоод «Энэ бүтээгдэхүүнийг хадгалах» дарна уу.",
+"ucLoad": "Ачаалах",
+"ucDelete": "Устгах",
+"ucDeleteAsk": "Үнэхээр устгах",
+"ucExpand": "Бүгдийг нээх",
+"ucCollapse": "Бүгдийг хаах",
+"ucUea": "ш",
+"ucUbtl": "шил",
+"uc_s1": "Салбарын загвар дарж эсвэл нэр бичээд түүхий эд бүрийн авалтын үнэ, авалтын тоо, зарцуулсан тоог оруулна.",
+"uc_s2": "Нэг удаагийн үйлдвэрлэлийн тоо, сав баглаа, ажил, хий, цахилгааныг оруулна.",
+"uc_s3": "Үнэ, шимтгэлээ оруулаад өртөг, ашиг, алдагдалгүй болохыг харж бүтээгдэхүүнээ хадгална.",
+"uc_q1": "Нэгжийг хэрхэн оруулах вэ?",
+"uc_a1": "Авалтыг том нэгжээр (1kg, 1L, 1ш), хэрэглээг жижиг нэгжээр (g, ml) оруулж болно. Ижил төрөл (жин, эзэлхүүн, тоо) автоматаар хөрвөнө; өөр төрөл бол тухайн мөрөнд тэмдэглэнэ.",
+"uc_q2": "Шимтгэл өртөгт ордог уу?",
+"uc_a2": "Тийм. Борлуулалтын үнэнд ногдох карт, платформын шимтгэл нэгжийн өртөгт нэмэгдэж, гарт үлдэх бодит мөнгийг харуулна.",
+"uc_q3": "Хадгалсан бүтээгдэхүүн хаана үлдэх вэ?",
+"uc_a3": "Энэ төхөөрөмжийн хөтчид бүтээгдэхүүн тус бүр нэг бичлэгээр, нэвтрэх шаардлагагүй. Нүүр хуудасны доорх «Өгөгдөл нөөцлөх · сэргээх»-ээр .json болгож шинэ төхөөрөмжид ачаалж болно."
+}
+};
+  for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
 })();
 
 (function(){
@@ -23800,6 +25509,673 @@ window.TKSH = {
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
+})();
+
+</script>
+<script id="ucalc-js">
+/* ══ 단위 원가 계산기 (2026-12-16 신설) ══════════════════════════════
+   · 기존 도구의 저장 키(tk.c.*, inc:, exp:, tl., mr.)와 화면은 건드리지 않는다.
+   · 저장 키: tk.uc.item.<id> (품목 1건 = 1키) / tk.uc.draft (작업 중 값)
+   · 입력 중에는 재료 행 DOM을 다시 만들지 않는다(커서·선택 유지).
+   ═════════════════════════════════════════════════════════════════ */
+(function(){
+"use strict";
+
+var K_ITEM = "tk.uc.item.";
+var K_DRAFT = "tk.uc.draft";
+var LS = window.localStorage;
+
+function $(s, r){ return (r || document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+function esc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+
+/* ── 문구 ────────────────────────────────────── */
+function t(k){
+  var G = window.I18N || null;
+  if(!G) return "";
+  var L = document.documentElement.getAttribute("lang") || "ko";
+  var d = G[L] || G.ko || null;
+  if(d && d[k] != null) return d[k];
+  if(G.ko && G.ko[k] != null) return G.ko[k];
+  return "";
+}
+function tp(k, map){
+  var s = t(k);
+  for(var key in map){ if(Object.prototype.hasOwnProperty.call(map, key)) s = s.split("{" + key + "}").join(map[key]); }
+  return s;
+}
+
+/* ── 숫자·금액 ───────────────────────────────── */
+function parseN(v){
+  var s = String(v == null ? "" : v).replace(/,/g, "").replace(/\s/g, "");
+  s = s.replace(/[^0-9.\-]/g, "");
+  var n = parseFloat(s);
+  return isFinite(n) ? n : 0;
+}
+function won(n){
+  if(!isFinite(n)) return "0";
+  var neg = n < 0;
+  var s = Math.round(Math.abs(n)).toLocaleString("ko-KR");
+  return (neg ? "−" : "") + s;
+}
+function fmtMoney(v){
+  var d = String(v == null ? "" : v).replace(/[^0-9]/g, "");
+  if(!d) return "";
+  return Number(d).toLocaleString("ko-KR");
+}
+function bindMoney(el){
+  if(!el || el.getAttribute("data-uc-money") === "1") return;
+  el.setAttribute("data-uc-money", "1");
+  el.addEventListener("input", function(){
+    var raw = el.value;
+    var caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    var before = raw.slice(0, caret).replace(/[^0-9]/g, "").length;
+    var f = fmtMoney(raw);
+    if(f === raw) return;
+    el.value = f;
+    var pos = 0, seen = 0;
+    while(pos < f.length && seen < before){
+      if(f.charAt(pos) >= "0" && f.charAt(pos) <= "9") seen++;
+      pos++;
+    }
+    try{ el.setSelectionRange(pos, pos); }catch(e){}
+  });
+}
+
+/* ── 단위 ────────────────────────────────────── */
+var UNITS = {
+  g:   { f:"mass", k:1 },
+  kg:  { f:"mass", k:1000 },
+  ml:  { f:"vol",  k:1 },
+  L:   { f:"vol",  k:1000 },
+  ea:  { f:"cnt",  k:1 },
+  btl: { f:"cnt",  k:1 }
+};
+var UNIT_ORDER = ["g", "kg", "ml", "L", "ea", "btl"];
+var UNIT_LABEL = { g:"g", kg:"kg", ml:"ml", L:"L", ea:"ucUea", btl:"ucUbtl" };
+
+/* ── 업종 프리셋 (본점 「달콤한 오후」 실제 판매가 기준) ── */
+var PRESETS = {
+  tea: {
+    name: "쌍화차 티백 10입 세트",
+    rows: [
+      { n:"쌍화차 원료(작약·계피)", bp:"40,000", bq:"1", bu:"kg", uq:"1000", uu:"g" },
+      { n:"건대추·생강 슬라이스", bp:"12,000", bq:"1", bu:"kg", uq:"100", uu:"g" },
+      { n:"티백 봉지", bp:"25,000", bq:"1000", bu:"ea", uq:"200", uu:"ea" }
+    ],
+    batch:"20", pack:"900", labor:"100,000", price:"30,000", fee:"3", fixed:"1,500,000"
+  },
+  cafe: {
+    name: "아메리카노 1잔 (테이크아웃)",
+    rows: [
+      { n:"원두", bp:"28,000", bq:"1", bu:"kg", uq:"20", uu:"g" }
+    ],
+    batch:"1", pack:"180", labor:"0", price:"3,500", fee:"2", fixed:"1,800,000"
+  },
+  bakery: {
+    name: "수제 딸기잼 150ml 1통",
+    rows: [
+      { n:"딸기", bp:"12,000", bq:"1", bu:"kg", uq:"700", uu:"g" },
+      { n:"설탕", bp:"1,800", bq:"1", bu:"kg", uq:"400", uu:"g" },
+      { n:"레몬", bp:"6,000", bq:"1", bu:"kg", uq:"60", uu:"g" }
+    ],
+    batch:"5", pack:"700", labor:"12,000", price:"6,000", fee:"0", fixed:"300,000"
+  },
+  craft: {
+    name: "수제 비누 1개",
+    rows: [
+      { n:"비누 베이스(MP)", bp:"9,000", bq:"1", bu:"kg", uq:"1800", uu:"g" },
+      { n:"에센셜오일", bp:"18,000", bq:"100", bu:"ml", uq:"20", uu:"ml" }
+    ],
+    batch:"20", pack:"300", labor:"30,000", price:"6,000", fee:"3", fixed:"200,000"
+  },
+  retail: {
+    name: "견과류 500g 소분 1봉",
+    rows: [
+      { n:"아몬드", bp:"12,000", bq:"1", bu:"kg", uq:"6000", uu:"g" },
+      { n:"호두", bp:"15,000", bq:"1", bu:"kg", uq:"4000", uu:"g" }
+    ],
+    batch:"20", pack:"400", labor:"10,000", price:"9,900", fee:"13", fixed:"400,000"
+  }
+};
+
+/* ── 상태 ────────────────────────────────────── */
+var state = {
+  preset: "", name: "",
+  rows: [],
+  batch: "1", pack: "", labor: "", price: "", fee: "", fixed: ""
+};
+
+function blankRow(){
+  return { n:"", bp:"", bq:"", bu:"kg", uq:"", uu:"g" };
+}
+
+function snapshot(){
+  syncRows();
+  return {
+    preset: state.preset, name: $("#ucName") ? $("#ucName").value : state.name,
+    rows: state.rows.map(function(r){ return { n:r.n, bp:r.bp, bq:r.bq, bu:r.bu, uq:r.uq, uu:r.uu }; }),
+    batch: $("#ucBatch") ? $("#ucBatch").value : state.batch,
+    pack:  $("#ucPack")  ? $("#ucPack").value  : state.pack,
+    labor: $("#ucLabor") ? $("#ucLabor").value : state.labor,
+    price: $("#ucPrice") ? $("#ucPrice").value : state.price,
+    fee:   $("#ucFee")   ? $("#ucFee").value   : state.fee,
+    fixed: $("#ucFixed") ? $("#ucFixed").value : state.fixed
+  };
+}
+
+/* ── 계산 ────────────────────────────────────── */
+function rowCalc(r){
+  var bp = parseN(r.bp), bq = parseN(r.bq), uq = parseN(r.uq);
+  var bu = UNITS[r.bu], uu = UNITS[r.uu];
+  if(uq > 0 && bq > 0 && bp > 0){
+    if(!bu || !uu || bu.f !== uu.f) return { cost:0, bad:true };
+    return { cost: bp * (uq * uu.k) / (bq * bu.k), bad:false };
+  }
+  if(uq > 0 && bq <= 0) return { cost:0, bad:true };
+  return { cost:0, bad:false };
+}
+
+function calcOf(s){
+  s = s || state;
+  var matBatch = 0, badRows = 0;
+  var rows = s.rows || [];
+  for(var i = 0; i < rows.length; i++){
+    var c = rowCalc(rows[i]);
+    matBatch += c.cost || 0;
+    if(c.bad) badRows++;
+  }
+  var batchRaw = parseN(s.batch);
+  var batch = batchRaw >= 1 ? batchRaw : 1;
+  var pack = parseN(s.pack);
+  var labor = parseN(s.labor);
+  var price = parseN(s.price);
+  var fee = parseN(s.fee);
+  var fixed = parseN(s.fixed);
+
+  var matU = matBatch / batch;
+  var packU = pack;
+  var laborU = labor / batch;
+  var feeU = price * fee / 100;
+  var unit = matU + packU + laborU + feeU;
+  var profit = price - unit;
+  var margin = price > 0 ? (profit / price * 100) : 0;
+  var bep = (fixed > 0 && profit > 0) ? Math.ceil(fixed / profit) : null;
+
+  return {
+    matBatch: matBatch, badRows: badRows, batch: batch, batchBad: !(batchRaw >= 1),
+    matU: matU, packU: packU, laborU: laborU, feeU: feeU,
+    unit: unit, profit: profit, margin: margin, bep: bep, fixed: fixed, price: price
+  };
+}
+function compute(){ return calcOf(state); }
+
+/* ── 그리기 ──────────────────────────────────── */
+function unitText(u){
+  var lab = UNIT_LABEL[u] || u;
+  return lab.indexOf("uc") === 0 ? t(lab) : lab;
+}
+function unitOptions(sel){
+  return UNIT_ORDER.map(function(u){
+    return '<option value="' + u + '"' + (u === sel ? " selected" : "") + ">" + esc(unitText(u)) + "</option>";
+  }).join("");
+}
+
+function renderRows(){
+  var box = $("#ucRows");
+  if(!box) return;
+  if(!state.rows.length) state.rows = [blankRow()];
+  var html = "";
+  state.rows.forEach(function(r, i){
+    var bad = rowCalc(r).bad;
+    html +=
+      '<div class="uc-row" data-idx="' + i + '">' +
+        '<div class="uc-row-h">' +
+          '<span class="uc-rn" aria-hidden="true">' + (i + 1) + "</span>" +
+          '<input type="text" class="uc-n" autocomplete="off" value="' + esc(r.n) + '" placeholder="' + esc(t("ucRowPh")) + '">' +
+          '<button type="button" class="uc-del" aria-label="' + esc(t("ucDel")) + '">✕</button>' +
+        "</div>" +
+        '<div class="uc-g2">' +
+          '<label class="uc-f"><span>' + esc(t("ucColBuy")) + "</span>" +
+            '<input type="text" inputmode="numeric" class="uc-bp" value="' + esc(fmtMoney(r.bp)) + '" placeholder="0"></label>' +
+          '<label class="uc-f"><span>' + esc(t("ucColBuyQ")) + "</span>" +
+            '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-bq" value="' + esc(r.bq) + '" placeholder="1">' +
+            '<select class="uc-bu" aria-label="' + esc(t("ucColBuyQ")) + '">' + unitOptions(r.bu) + "</select></div></label>" +
+        "</div>" +
+        '<div class="uc-g2" style="margin-top:7px">' +
+          '<label class="uc-f"><span>' + esc(t("ucColUse")) + "</span>" +
+            '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-uq" value="' + esc(r.uq) + '" placeholder="0">' +
+            '<select class="uc-uu" aria-label="' + esc(t("ucColUse")) + '">' + unitOptions(r.uu) + "</select></div></label>" +
+          '<div class="uc-f uc-costcell">' +
+            '<div class="uc-rowcost' + (bad ? " bad" : "") + '" style="margin:0;padding:9px 10px">' +
+              "<span>" + esc(bad ? t("ucUnitBadShort") : t("ucColCost")) + "</span>" +
+              "<b>" + (bad ? "—" : esc(won(rowCalc(r).cost)) + "원") + "</b>" +
+            "</div></div>" +
+        "</div>" +
+      "</div>";
+  });
+  box.innerHTML = html;
+  $$(".uc-bp", box).forEach(bindMoney);
+}
+
+function paint(){
+  var c = compute();
+
+  /* 재료 행별 재료비 */
+  $$(".uc-row").forEach(function(el){
+    var i = parseInt(el.getAttribute("data-idx"), 10);
+    var r = state.rows[i];
+    var cell = $(".uc-rowcost", el);
+    if(!r || !cell) return;
+    var rc = rowCalc(r);
+    var b = $("b", cell);
+    var s = $("span", cell);
+    cell.classList.toggle("bad", !!rc.bad);
+    if(s) s.textContent = rc.bad ? t("ucUnitBadShort") : t("ucColCost");
+    if(b) b.innerHTML = rc.bad ? "—" : esc(won(rc.cost)) + "원";
+  });
+
+  var sumEl = $("#ucMatSum");
+  if(sumEl) sumEl.textContent = won(c.matBatch) + "원";
+
+  /* 상단 요약 */
+  var pc = $("#ucPeekCost"), pp = $("#ucPeekProfit"), pm = $("#ucPeekMargin");
+  if(pc) pc.textContent = won(c.unit) + "원";
+  if(pp){
+    pp.textContent = won(c.profit) + "원";
+    pp.classList.toggle("loss", c.profit < 0);
+  }
+  if(pm) pm.textContent = c.price > 0 ? c.margin.toFixed(1) + "%" : "0.0%";
+
+  /* 영수증 */
+  var costEl = $("#ucCost");
+  if(costEl) costEl.textContent = won(c.unit);
+  var pctEl = $("#ucCostPct");
+  if(pctEl) pctEl.textContent = c.price > 0 ? "(" + (c.unit / c.price * 100).toFixed(1) + "%)" : "";
+  var prEl = $("#ucProfit");
+  if(prEl){
+    prEl.innerHTML = esc(won(c.profit)) + "<em>원</em>";
+    prEl.classList.toggle("loss", c.profit < 0);
+  }
+  var mgEl = $("#ucMargin");
+  if(mgEl) mgEl.innerHTML = (c.price > 0 ? c.margin.toFixed(1) : "0.0") + "<em>%</em>";
+  var bepEl = $("#ucBep");
+  if(bepEl){
+    if(c.bep === null){
+      bepEl.textContent = (c.profit < 0 && c.price > 0) ? t("ucBepLoss") : t("ucBepNone");
+      bepEl.classList.add("small");
+    }else{
+      bepEl.innerHTML = esc(won(c.bep)) + "<em>" + esc(t("ucBepUnit")) + "</em>";
+    }
+  }
+
+  /* 원가 구성 막대 */
+  var segs = [c.matU, c.packU, c.laborU, c.feeU];
+  var tot = c.unit > 0 ? c.unit : 0;
+  var bar = $("#ucBar");
+  if(bar){
+    var spans = $$("span", bar);
+    for(var i = 0; i < spans.length; i++){
+      var w = tot > 0 ? Math.max(0, segs[i] / tot * 100) : 0;
+      spans[i].style.width = (w > 0 ? w.toFixed(2) : "0") + "%";
+    }
+  }
+  var ids = ["#ucSegMat", "#ucSegPack", "#ucSegLabor", "#ucSegFee"];
+  for(var j = 0; j < ids.length; j++){
+    var e = $(ids[j]);
+    if(e) e.textContent = won(segs[j]) + "원";
+  }
+
+  /* 한 줄 설명 */
+  var line = $("#ucLine");
+  if(line){
+    if(c.price <= 0 && c.unit <= 0){
+      line.innerHTML = "";
+    }else if(c.profit < 0){
+      line.innerHTML = esc(tp("ucLineLoss", { p: won(-c.profit) }));
+    }else{
+      var txt = esc(tp("ucLineProfit", { p: won(c.profit) }));
+      if(c.bep !== null) txt += " " + esc(tp("ucLineBep", { f: won(c.fixed), n: won(c.bep) }));
+      line.innerHTML = txt;
+    }
+  }
+
+  /* 프리셋 선택 표시 */
+  $$("[data-uc-preset]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-uc-preset") === state.preset ? "true" : "false");
+  });
+}
+
+/* ── 상태 ↔ 화면 ─────────────────────────────── */
+function syncRows(){
+  var box = $("#ucRows");
+  if(!box) return;
+  state.rows = $$(".uc-row", box).map(function(el){
+    return {
+      n: $(".uc-n", el) ? $(".uc-n", el).value : "",
+      bp: $(".uc-bp", el) ? $(".uc-bp", el).value : "",
+      bq: $(".uc-bq", el) ? $(".uc-bq", el).value : "",
+      bu: $(".uc-bu", el) ? $(".uc-bu", el).value : "kg",
+      uq: $(".uc-uq", el) ? $(".uc-uq", el).value : "",
+      uu: $(".uc-uu", el) ? $(".uc-uu", el).value : "g"
+    };
+  });
+}
+
+function applyState(st, keepPreset){
+  if(!st) return;
+  state.preset = keepPreset ? state.preset : (st.preset || "");
+  state.rows = (st.rows && st.rows.length) ? st.rows.map(function(r){
+    return { n:r.n || "", bp:r.bp || "", bq:r.bq == null ? "" : String(r.bq), bu:r.bu || "kg", uq:r.uq == null ? "" : String(r.uq), uu:r.uu || "g" };
+  }) : [blankRow()];
+  state.batch = st.batch == null ? "1" : String(st.batch);
+  state.pack  = st.pack  == null ? "" : st.pack;
+  state.labor = st.labor == null ? "" : st.labor;
+  state.price = st.price == null ? "" : st.price;
+  state.fee   = st.fee   == null ? "" : String(st.fee);
+  state.fixed = st.fixed == null ? "" : st.fixed;
+
+  var nm = $("#ucName"); if(nm) nm.value = st.name || "";
+  var bt = $("#ucBatch"); if(bt) bt.value = state.batch;
+  var pk = $("#ucPack"); if(pk) pk.value = fmtMoney(state.pack);
+  var lb = $("#ucLabor"); if(lb) lb.value = fmtMoney(state.labor);
+  var pr = $("#ucPrice"); if(pr) pr.value = fmtMoney(state.price);
+  var fe = $("#ucFee"); if(fe) fe.value = state.fee;
+  var fx = $("#ucFixed"); if(fx) fx.value = fmtMoney(state.fixed);
+
+  renderRows();
+  paint();
+}
+
+function loadPreset(key){
+  var p = PRESETS[key];
+  if(!p) return;
+  applyState({
+    name: p.name, rows: p.rows, batch: p.batch, pack: p.pack,
+    labor: p.labor, price: p.price, fee: p.fee, fixed: p.fixed
+  }, false);
+  state.preset = key;
+  paint();
+  saveDraft();
+}
+
+/* ── 저장한 품목 ─────────────────────────────── */
+function items(){
+  var out = [];
+  try{
+    for(var i = 0; i < LS.length; i++){
+      var k = LS.key(i);
+      if(!k || k.indexOf(K_ITEM) !== 0) continue;
+      var raw = LS.getItem(k);
+      if(!raw) continue;
+      try{
+        var o = JSON.parse(raw);
+        if(o && o.id) out.push(o);
+      }catch(e){}
+    }
+  }catch(e){}
+  out.sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+  return out;
+}
+
+function renderList(){
+  var box = $("#ucListBox");
+  if(!box) return;
+  var list = items();
+  if(!list.length){
+    box.innerHTML = '<p class="uc-emptybox">' + esc(t("ucListEmpty")) + "</p>";
+    return;
+  }
+  var html = '<ul class="uc-list">';
+  list.forEach(function(o){
+    var st = o.st || {};
+    var c = computeOf(st);
+    html +=
+      "<li>" +
+        '<span class="uc-li-t"><b>' + esc(o.name || "") + "</b>" +
+        "<span>" + esc(won(c.unit)) + "원 · " + (c.price > 0 ? c.margin.toFixed(1) : "0.0") + "%</span></span>" +
+        '<button type="button" class="uc-li-b" data-uc-load="' + esc(o.id) + '">' + esc(t("ucLoad")) + "</button>" +
+        '<button type="button" class="uc-li-b del" data-uc-del="' + esc(o.id) + '">' + esc(t("ucDelete")) + "</button>" +
+      "</li>";
+  });
+  html += "</ul>";
+  box.innerHTML = html;
+}
+
+/* 저장된 값으로 미리보기 숫자 계산 */
+function computeOf(st){ return calcOf(st || {}); }
+
+function msg(text, warn){
+  var el = $("#ucMsg");
+  if(!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("warn", !!warn);
+  if(msg.timer) clearTimeout(msg.timer);
+  msg.timer = setTimeout(function(){ el.textContent = ""; }, 3200);
+}
+
+/* ── 임시 저장 ───────────────────────────────── */
+var draftTimer = 0;
+function saveDraft(){
+  if(draftTimer) clearTimeout(draftTimer);
+  draftTimer = setTimeout(function(){
+    draftTimer = 0;
+    try{ LS.setItem(K_DRAFT, JSON.stringify(snapshot())); }catch(e){}
+  }, 260);
+}
+
+/* ── 펼치기/접기 ─────────────────────────────── */
+function steps(){ return $$("#uc-screen details.uc-step"); }
+function allOpen(){
+  var s = steps();
+  for(var i = 0; i < s.length; i++){ if(!s[i].open) return false; }
+  return s.length > 0;
+}
+function syncToggle(){
+  var box = $("#uc-expandAll"), lab = $("#uc-expandAllT");
+  if(!box || !lab) return;
+  var open = allOpen();
+  var txt = t(open ? "ucCollapse" : "ucExpand");
+  if(lab.textContent !== txt) lab.textContent = txt;
+  box.setAttribute("aria-pressed", open ? "true" : "false");
+}
+
+/* ── 시작 ────────────────────────────────────── */
+function boot(){
+  if(!$("#uc-screen")) return;
+
+  /* 화면에 붙은 기본 입력칸 */
+  ["#ucPack", "#ucLabor", "#ucPrice", "#ucFixed"].forEach(function(s){ bindMoney($(s)); });
+
+  /* 프리셋 */
+  $$("[data-uc-preset]").forEach(function(b){
+    b.addEventListener("click", function(){
+      loadPreset(b.getAttribute("data-uc-preset"));
+      msg("");
+    });
+  });
+
+  /* 재료 행: 위임 */
+  var rowsEl = $("#ucRows");
+  if(rowsEl){
+    rowsEl.addEventListener("input", function(ev){
+      var el = ev.target;
+      if(!el) return;
+      if(el.classList && (el.classList.contains("uc-uq") || el.classList.contains("uc-bq"))){
+        el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      }
+      syncRows();
+      paint();
+      saveDraft();
+    });
+    rowsEl.addEventListener("change", function(ev){
+      var el = ev.target;
+      if(el && el.tagName === "SELECT"){ syncRows(); paint(); saveDraft(); }
+    });
+    rowsEl.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest(".uc-del") : null;
+      if(!btn) return;
+      var row = btn.closest(".uc-row");
+      var idx = row ? parseInt(row.getAttribute("data-idx"), 10) : -1;
+      if(idx < 0) return;
+      syncRows();
+      state.rows.splice(idx, 1);
+      if(!state.rows.length) state.rows = [blankRow()];
+      renderRows();
+      paint();
+      saveDraft();
+    });
+  }
+
+  var add = $("#ucAddRow");
+  if(add){
+    add.addEventListener("click", function(){
+      syncRows();
+      state.rows.push(blankRow());
+      renderRows();
+      paint();
+      saveDraft();
+      var last = $$(".uc-row").pop();
+      if(last){ var inp = $(".uc-n", last); if(inp) try{ inp.focus({ preventScroll:false }); }catch(e){} }
+    });
+  }
+
+  /* 나머지 입력 */
+  [["#ucName",""],["#ucBatch","batch"],["#ucPack","pack"],["#ucLabor","labor"],
+   ["#ucPrice","price"],["#ucFee","fee"],["#ucFixed","fixed"]].forEach(function(pair){
+    var el = $(pair[0]);
+    if(!el) return;
+    el.addEventListener("input", function(){
+      if(pair[1]) state[pair[1]] = el.value;
+      if(pair[1] === "fee") el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      paint();
+      saveDraft();
+    });
+  });
+
+  /* 저장 · 새로 계산 · 목록 */
+  var saveBtn = $("#ucSave");
+  if(saveBtn){
+    saveBtn.addEventListener("click", function(){
+      var name = ($("#ucName") ? $("#ucName").value : "").trim();
+      if(!name){ msg(t("ucNeedName"), true); return; }
+      syncRows();
+      var o = { id: String(Date.now()), name: name, at: Date.now(), st: snapshot() };
+      try{ LS.setItem(K_ITEM + o.id, JSON.stringify(o)); }catch(e){ msg(t("ucSaveFail"), true); return; }
+      renderList();
+      msg(t("ucSaved"), false);
+    });
+  }
+  var resetBtn = $("#ucReset");
+  if(resetBtn){
+    resetBtn.addEventListener("click", function(){
+      applyState({ name:"", rows:[blankRow()], batch:"1", pack:"", labor:"", price:"", fee:"", fixed:"" }, false);
+      state.preset = "";
+      paint();
+      saveDraft();
+      msg("");
+    });
+  }
+  var listBox = $("#ucListBox");
+  if(listBox){
+    listBox.addEventListener("click", function(ev){
+      var el = ev.target;
+      if(!el || !el.closest) return;
+      var loadB = el.closest("[data-uc-load]");
+      if(loadB){
+        var id = loadB.getAttribute("data-uc-load");
+        var raw = null;
+        try{ raw = LS.getItem(K_ITEM + id); }catch(e){}
+        if(!raw) return;
+        try{
+          var o = JSON.parse(raw);
+          if(o && o.st){
+            applyState(o.st, false);
+            var nm = $("#ucName"); if(nm) nm.value = o.name || "";
+            paint();
+            saveDraft();
+            msg("");
+            var scr = $("#uc-screen");
+            if(scr) window.scrollTo({ top: 0, behavior: "auto" });
+          }
+        }catch(e){}
+        return;
+      }
+      var delB = el.closest("[data-uc-del]");
+      if(delB){
+        var did = delB.getAttribute("data-uc-del");
+        if(delB.getAttribute("data-armed") !== "1"){
+          delB.setAttribute("data-armed", "1");
+          delB.textContent = t("ucDeleteAsk");
+          setTimeout(function(){
+            if(delB && delB.getAttribute("data-armed") === "1"){
+              delB.removeAttribute("data-armed");
+              delB.textContent = t("ucDelete");
+            }
+          }, 3000);
+          return;
+        }
+        try{ LS.removeItem(K_ITEM + did); }catch(e){}
+        renderList();
+        msg("");
+      }
+    });
+  }
+
+  /* 모두 펼치기/접기 */
+  var toggle = $("#uc-expandAll");
+  if(toggle){
+    toggle.addEventListener("click", function(){
+      var open = allOpen();
+      steps().forEach(function(d){ d.open = !open; });
+      syncToggle();
+    });
+    steps().forEach(function(d){
+      d.addEventListener("toggle", function(){ syncToggle(); });
+    });
+  }
+
+  /* 처음 값: 임시 저장 → 없으면 생활약차 프리셋 */
+  var restored = false;
+  try{
+    var d = LS.getItem(K_DRAFT);
+    if(d){
+      var st = JSON.parse(d);
+      if(st && (st.rows && st.rows.length)){
+        applyState(st, false);
+        restored = true;
+      }
+    }
+  }catch(e){}
+  if(!restored) loadPreset("tea");
+
+  renderList();
+  syncToggle();
+  paint();
+
+  /* 언어 바뀌면 동적 문구 다시 */
+  window.TKAPP = window.TKAPP || {};
+  window.TKAPP.uc = {
+    setLang: function(){
+      var ph = $("#ucName");
+      if(ph) ph.placeholder = t("ucItemPh");
+      $$(".uc-q select").forEach(function(s){
+        $$("option", s).forEach(function(o){ o.textContent = unitText(o.value); });
+      });
+      renderRows();
+      paint();
+      renderList();
+      syncToggle();
+    }
+  };
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
 })();
 
 </script>
