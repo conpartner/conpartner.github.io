@@ -3000,6 +3000,13 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 }
 .uc-del:active{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
 .uc-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+/* 사입 묶음 — 1개 규격 × 사입 개수 자동 합계 */
+.uc-packsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;margin:8px 0 0;padding:6px 9px;border-radius:9px;background:var(--soft);border:1px solid var(--line);font-size:.7rem;font-weight:800;color:var(--muted);overflow-wrap:anywhere}
+.uc-packsum b{font-family:var(--mono);font-size:.82rem;font-weight:800;color:var(--ink)}
+.uc-packsum b i{font-family:var(--font);font-style:normal;font-size:.7rem;font-weight:800;color:var(--muted)}
+.uc-packsum em{font-style:normal;font-weight:800;color:var(--body)}
+.uc-usehint{grid-column:1 / -1;margin:2px 0 0;font-size:.68rem;line-height:1.5;font-weight:700;color:var(--muted);overflow-wrap:anywhere}
+.uc-pc{text-align:right}
 .uc-f{display:block}
 .uc-f>span{display:block;font-size:.68rem;font-weight:800;color:var(--muted);margin:0 0 4px}
 .uc-f input,.uc-f select{padding:8px 9px;font-size:.85rem;border-radius:10px;font-weight:700}
@@ -4372,7 +4379,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <p class="uc-recent-empty" id="ucRecentEmpty" hidden>아직 기억한 품목이 없습니다. 품목 이름을 넣고 저장하면 여기에 쌓입니다.</p>
           <p class="uc-recent-hint" id="ucRecentHint">누르면 그때 넣은 값 전체를 불러옵니다.</p>
         </div>
-        <p class="uc-note"><span data-i18n="ucPresetHint">프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.</span><br><b data-cat="prod" data-i18n="ucRef">사과잼 예: 사과 15kg 45,000원 · 설탕 15kg 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병</b><b data-cat="dist" data-i18n="ucRefD">유통 예: 1박스 24개 48,000원 + 입고 3,000원 → 개당 매입 2,125원, 포장·택배 2,900원, 플랫폼 13%</b></p>
+        <p class="uc-note"><span data-i18n="ucPresetHint">프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.</span><br><b data-cat="prod" data-i18n="ucRef">사과잼 예: 사과 15kg 45,000원 · 설탕 3kg×5포 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병</b><b data-cat="dist" data-i18n="ucRefD">유통 예: 1박스 24개 48,000원 + 입고 3,000원 → 개당 매입 2,125원, 포장·택배 2,900원, 플랫폼 13%</b></p>
       </div>
 
       <details class="uc-step" id="ucStep1" data-cat="prod" open>
@@ -4383,7 +4390,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <span class="uc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
         </summary>
         <div class="uc-body">
-          <p class="uc-note" style="margin:0 0 11px"><span data-i18n="ucS1n">이번 작업에 쓴 재료를 모두 적습니다. 사입가로 계산하거나, 단위가 기억나지 않으면 금액만 바로 넣으세요. kg↔g, L↔ml는 자동 환산합니다.</span></p>
+          <p class="uc-note" style="margin:0 0 11px"><span data-i18n="ucS1n">이번 작업에 쓴 재료를 모두 적습니다. 1개 규격과 사입 개수, 1개 단가를 넣으면 총 사입가·총 사입량이 자동으로 계산됩니다. 단위가 기억나지 않으면 금액만 바로 넣으세요. kg↔g, L↔ml는 자동 환산합니다.</span></p>
           <div class="uc-rows" id="ucRows"></div>
           <button type="button" class="uc-add" id="ucAddRow" data-i18n="ucAdd">＋ 재료 추가</button>
           <p class="uc-total"><span data-i18n="ucMatSum">이번 작업 총 재료비</span><b id="ucMatSum">0<i>원</i></b></p>
@@ -11404,29 +11411,6 @@ ko:{
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
-
-(function(){
-  var ADD={};
-  ADD['ko']={profileNav:'대표 소개'};
-  ADD['en']={profileNav:'Founder'};
-  ADD['ja']={profileNav:'代表紹介'};
-  ADD['zh']={profileNav:'代表介绍'};
-  ADD['zh-TW']={profileNav:'代表介紹'};
-  ADD['es']={profileNav:'Fundador'};
-  ADD['fr']={profileNav:'Le fondateur'};
-  ADD['de']={profileNav:'Gründer'};
-  ADD['vi']={profileNav:'Người sáng lập'};
-  ADD['th']={profileNav:'ผู้ก่อตั้ง'};
-  ADD['id']={profileNav:'Pendiri'};
-  ADD['pt']={profileNav:'Fundador'};
-  ADD['it']={profileNav:'Fondatore'};
-  ADD['ru']={profileNav:'Основатель'};
-  ADD['ar']={profileNav:'المؤسس'};
-  ADD['hi']={profileNav:'संस्थापक परिचय'};
-  ADD['mn']={profileNav:'Үүсгэн байгуулагч'};
-  for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
-})();
-
 (function(){
   var ADD={
  "ko": {
@@ -11444,15 +11428,19 @@ ko:{
   "ucPre4": "공방·핸드메이드",
   "ucPre5": "도소매·온라인 유통",
   "ucPresetHint": "프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.",
-  "ucRef": "사과잼 예: 사과 15kg 45,000원 · 설탕 15kg 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병",
+  "ucRef": "사과잼 예: 사과 15kg 45,000원 · 설탕 3kg×5포 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병",
   "ucItem": "품목 이름",
   "ucItemPh": "예: 수제 사과잼 (150ml 병)",
   "ucS1": "1단계 · 이번 작업 총 재료비",
-  "ucS1n": "이번 작업에 쓴 재료를 모두 적습니다. 사입가로 계산하거나, 단위가 기억나지 않으면 금액만 바로 넣으세요. kg↔g, L↔ml는 자동 환산합니다.",
+  "ucS1n": "이번 작업에 쓴 재료를 모두 적습니다. 1개 규격과 사입 개수, 1개 단가를 넣으면 총 사입가·총 사입량이 자동으로 계산됩니다. 단위가 기억나지 않으면 금액만 바로 넣으세요. kg↔g, L↔ml는 자동 환산합니다.",
   "ucRtUnit": "사입가로 계산",
   "ucRtAmt": "금액 바로 입력",
-  "ucColBuy": "사입 가격",
-  "ucColBuyQ": "사입 수량",
+  "ucColBuy": "1개 단가",
+  "ucColBuyQ": "1개 규격",
+  "ucColPackN": "사입 개수",
+  "ucPackTotal": "총 사입",
+  "ucPackQty": "(총 {q})",
+  "ucUseCalc": "{p}원 ÷ {q} × {u} = {c}원",
   "ucColUse": "사용 수량",
   "ucColCost": "재료비",
   "ucRowPh": "재료명 (예: 사과)",
@@ -11621,15 +11609,19 @@ ko:{
   "ucPre4": "Craft · handmade",
   "ucPre5": "Retail · online seller",
   "ucPresetHint": "Tap a preset to fill in example numbers, then change them to suit your shop.",
-  "ucRef": "Apple jam example: apples 15kg 45,000 · sugar 15kg 21,000 · other 8,000 → 12,750ml ÷ 150ml = 85 jars",
+  "ucRef": "Apple jam example: apples 15kg 45,000 · sugar 3kg×5 packs 21,000 · other 8,000 → 12,750ml ÷ 150ml = 85 jars",
   "ucItem": "Item name",
   "ucItemPh": "e.g. Homemade apple jam (150ml jar)",
   "ucS1": "Step 1 · Total material cost for this batch",
-  "ucS1n": "List every material used in this batch. Work from the purchase price, or if you cannot recall the units, enter just the amount spent. kg↔g and L↔ml convert automatically.",
+  "ucS1n": "List every material used in this batch. Enter the pack size, the number of packs and the price per pack, and the purchase total and total quantity are worked out for you. If you cannot recall the units, enter just the amount spent. kg↔g and L↔ml convert automatically.",
   "ucRtUnit": "From purchase price",
   "ucRtAmt": "Amount only",
-  "ucColBuy": "Purchase price",
-  "ucColBuyQ": "Purchase quantity",
+  "ucColBuy": "Price per pack",
+  "ucColBuyQ": "Pack size",
+  "ucColPackN": "Packs",
+  "ucPackTotal": "Purchase total",
+  "ucPackQty": "(total {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} won",
   "ucColUse": "Used",
   "ucColCost": "Material cost",
   "ucRowPh": "Material (e.g. apples)",
@@ -11798,15 +11790,19 @@ ko:{
   "ucPre4": "工房・ハンドメイド",
   "ucPre5": "小売・ネット販売",
   "ucPresetHint": "プリセットを押すと例の数字が入ります。数字だけお店に合わせて変えてください。",
-  "ucRef": "りんごジャム例: りんご15kg 45,000・砂糖15kg 21,000・その他8,000 → 12,750ml ÷ 150ml = 85本",
+  "ucRef": "りんごジャム例: りんご15kg 45,000・砂糖3kg×5袋 21,000・その他8,000 → 12,750ml ÷ 150ml = 85本",
   "ucItem": "品目名",
   "ucItemPh": "例: 手作りりんごジャム（150ml瓶）",
   "ucS1": "ステップ1 · 今回の作業の材料費合計",
-  "ucS1n": "今回の作業で使った材料をすべて書きます。仕入れ価格から計算するか、単位が思い出せないときは金額だけ入れてください。kg↔g、L↔mlは自動換算します。",
+  "ucS1n": "今回の作業で使った材料をすべて書きます。1個の規格・入り数・1個あたり単価を入れると、仕入れ合計と総量が自動で計算されます。単位が思い出せないときは金額だけ入れてください。kg↔g、L↔mlは自動換算します。",
   "ucRtUnit": "仕入れ価格から計算",
   "ucRtAmt": "金額だけ入力",
-  "ucColBuy": "仕入れ価格",
-  "ucColBuyQ": "仕入れ数量",
+  "ucColBuy": "1個あたり単価",
+  "ucColBuyQ": "1個の規格",
+  "ucColPackN": "入り数",
+  "ucPackTotal": "仕入れ合計",
+  "ucPackQty": "（合計 {q}）",
+  "ucUseCalc": "{p}円 ÷ {q} × {u} = {c}円",
   "ucColUse": "使用数量",
   "ucColCost": "材料費",
   "ucRowPh": "材料名（例: りんご）",
@@ -11975,15 +11971,19 @@ ko:{
   "ucPre4": "手作工坊",
   "ucPre5": "零售·网络销售",
   "ucPresetHint": "点预设会填入示例数字，只要把数字改成店里的实际值即可。",
-  "ucRef": "苹果果酱示例：苹果15kg 45,000·白糖15kg 21,000·其他辅料8,000 → 12,750ml ÷ 150ml = 85瓶",
+  "ucRef": "苹果果酱示例：苹果15kg 45,000·白糖3kg×5袋 21,000·其他辅料8,000 → 12,750ml ÷ 150ml = 85瓶",
   "ucItem": "品项名称",
   "ucItemPh": "例：手工苹果果酱（150ml 瓶）",
   "ucS1": "第1步 · 本次作业材料费合计",
-  "ucS1n": "把这次作业用到的材料全部写下来。可按进货价计算，若记不清单位，只填金额即可。kg↔g、L↔ml会自动换算。",
+  "ucS1n": "把这次作业用到的材料全部写下来。填入单个规格、进货个数和单个单价，进货合计与总量会自动算出。若记不清单位，只填金额即可。kg↔g、L↔ml会自动换算。",
   "ucRtUnit": "按进货价计算",
   "ucRtAmt": "只填金额",
-  "ucColBuy": "进货价",
-  "ucColBuyQ": "进货量",
+  "ucColBuy": "单个单价",
+  "ucColBuyQ": "单个规格",
+  "ucColPackN": "进货个数",
+  "ucPackTotal": "进货合计",
+  "ucPackQty": "（共 {q}）",
+  "ucUseCalc": "{p}元 ÷ {q} × {u} = {c}元",
   "ucColUse": "使用量",
   "ucColCost": "材料费",
   "ucRowPh": "材料名（例：苹果）",
@@ -12152,15 +12152,19 @@ ko:{
   "ucPre4": "手作工坊",
   "ucPre5": "零售·網路銷售",
   "ucPresetHint": "點預設會填入範例數字，只要把數字改成店裡實際值即可。",
-  "ucRef": "蘋果果醬範例：蘋果15kg 45,000·白糖15kg 21,000·其他輔料8,000 → 12,750ml ÷ 150ml = 85瓶",
+  "ucRef": "蘋果果醬範例：蘋果15kg 45,000·白糖3kg×5袋 21,000·其他輔料8,000 → 12,750ml ÷ 150ml = 85瓶",
   "ucItem": "品項名稱",
   "ucItemPh": "例：手作蘋果果醬（150ml 瓶）",
   "ucS1": "第1步 · 本次作業材料費合計",
-  "ucS1n": "把這次作業用到的材料全部寫下來。可按進貨價計算，若記不清單位，只填金額即可。kg↔g、L↔ml會自動換算。",
+  "ucS1n": "把這次作業用到的材料全部寫下來。填入單個規格、進貨個數和單個單價，進貨合計與總量會自動算出。若記不清單位，只填金額即可。kg↔g、L↔ml會自動換算。",
   "ucRtUnit": "按進貨價計算",
   "ucRtAmt": "只填金額",
-  "ucColBuy": "進貨價",
-  "ucColBuyQ": "進貨量",
+  "ucColBuy": "單個單價",
+  "ucColBuyQ": "單個規格",
+  "ucColPackN": "進貨個數",
+  "ucPackTotal": "進貨合計",
+  "ucPackQty": "（共 {q}）",
+  "ucUseCalc": "{p}元 ÷ {q} × {u} = {c}元",
   "ucColUse": "使用量",
   "ucColCost": "材料費",
   "ucRowPh": "材料名（例：蘋果）",
@@ -12329,15 +12333,19 @@ ko:{
   "ucPre4": "Taller · artesanía",
   "ucPre5": "Minorista · venta online",
   "ucPresetHint": "Toca un preajuste para rellenar cifras de ejemplo y cámbialas por las de tu negocio.",
-  "ucRef": "Ejemplo de mermelada de manzana: manzanas 15kg 45.000 · azúcar 15kg 21.000 · otros 8.000 → 12,750ml ÷ 150ml = 85 frascos",
+  "ucRef": "Ejemplo de mermelada de manzana: manzanas 15kg 45.000 · azúcar 3kg×5 21.000 · otros 8.000 → 12,750ml ÷ 150ml = 85 frascos",
   "ucItem": "Nombre del artículo",
   "ucItemPh": "Ej.: Mermelada de manzana casera (frasco 150ml)",
   "ucS1": "Paso 1 · Coste total de materiales de esta tanda",
-  "ucS1n": "Anota todos los materiales usados en esta tanda. Calcula desde el precio de compra o, si no recuerdas las unidades, escribe solo el importe gastado. kg↔g y L↔ml se convierten solos.",
+  "ucS1n": "Anota todos los materiales usados en esta tanda. Con el tamaño del envase, el número de envases y el precio por unidad se calculan solos el total de compra y la cantidad total. Si no recuerdas las unidades, escribe solo el importe. kg↔g y L↔ml se convierten solos.",
   "ucRtUnit": "Desde precio de compra",
   "ucRtAmt": "Solo importe",
-  "ucColBuy": "Precio de compra",
-  "ucColBuyQ": "Cantidad comprada",
+  "ucColBuy": "Precio por unidad",
+  "ucColBuyQ": "Tamaño del envase",
+  "ucColPackN": "Nº de envases",
+  "ucPackTotal": "Total de compra",
+  "ucPackQty": "(total {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} wones",
   "ucColUse": "Usado",
   "ucColCost": "Coste del material",
   "ucRowPh": "Material (ej.: manzanas)",
@@ -12506,15 +12514,19 @@ ko:{
   "ucPre4": "Atelier · fait main",
   "ucPre5": "Détail · vente en ligne",
   "ucPresetHint": "Touchez un préréglage pour remplir des chiffres d'exemple, puis adaptez-les à votre boutique.",
-  "ucRef": "Exemple confiture de pommes : pommes 15kg 45 000 · sucre 15kg 21 000 · autres 8 000 → 12 750ml ÷ 150ml = 85 pots",
+  "ucRef": "Exemple confiture de pommes : pommes 15kg 45 000 · sucre 3kg×5 21 000 · autres 8 000 → 12 750ml ÷ 150ml = 85 pots",
   "ucItem": "Nom de l'article",
   "ucItemPh": "Ex. : Confiture de pommes maison (pot 150ml)",
   "ucS1": "Étape 1 · Coût total des matières du lot",
-  "ucS1n": "Notez toutes les matières utilisées pour ce lot. Partez du prix d'achat ou, si vous ne vous souvenez pas des unités, saisissez seulement le montant dépensé. kg↔g et L↔ml se convertissent seuls.",
+  "ucS1n": "Notez tous les ingrédients de cette fournée. Avec le format du paquet, le nombre de paquets et le prix à l'unité, le total d'achat et la quantité totale se calculent seuls. Si vous ne vous souvenez pas des unités, saisissez seulement le montant. kg↔g et L↔ml se convertissent automatiquement.",
   "ucRtUnit": "D'après le prix d'achat",
   "ucRtAmt": "Montant seul",
-  "ucColBuy": "Prix d'achat",
-  "ucColBuyQ": "Quantité achetée",
+  "ucColBuy": "Prix à l'unité",
+  "ucColBuyQ": "Format du paquet",
+  "ucColPackN": "Nombre de paquets",
+  "ucPackTotal": "Total d'achat",
+  "ucPackQty": "(total {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} wons",
   "ucColUse": "Utilisé",
   "ucColCost": "Coût matière",
   "ucRowPh": "Matière (ex. : pommes)",
@@ -12683,15 +12695,19 @@ ko:{
   "ucPre4": "Werkstatt · Handarbeit",
   "ucPre5": "Einzelhandel · Online",
   "ucPresetHint": "Tippe eine Vorlage an, um Beispielzahlen zu füllen, und ändere sie auf deinen Betrieb.",
-  "ucRef": "Apfelmarmelade: Äpfel 15kg 45.000 · Zucker 15kg 21.000 · Sonstiges 8.000 → 12.750ml ÷ 150ml = 85 Gläser",
+  "ucRef": "Apfelmarmelade: Äpfel 15kg 45.000 · Zucker 3kg×5 21.000 · Sonstiges 8.000 → 12.750ml ÷ 150ml = 85 Gläser",
   "ucItem": "Artikelname",
   "ucItemPh": "z. B. Hausgemachte Apfelmarmelade (150ml Glas)",
   "ucS1": "Schritt 1 · Materialkosten dieser Charge",
-  "ucS1n": "Trage alle Materialien dieser Charge ein. Rechne vom Einkaufspreis oder gib nur den Betrag ein, wenn du die Einheiten nicht mehr weißt. kg↔g und L↔ml rechnen automatisch um.",
+  "ucS1n": "Alle Zutaten dieser Charge eintragen. Mit Packungsgröße, Anzahl der Packungen und Preis pro Stück werden Einkaufssumme und Gesamtmenge automatisch berechnet. Wenn du die Einheiten nicht weißt, trage nur den Betrag ein. kg↔g und L↔ml werden automatisch umgerechnet.",
   "ucRtUnit": "Aus Einkaufspreis",
   "ucRtAmt": "Nur Betrag",
-  "ucColBuy": "Einkaufspreis",
-  "ucColBuyQ": "Einkaufsmenge",
+  "ucColBuy": "Preis pro Stück",
+  "ucColBuyQ": "Packungsgröße",
+  "ucColPackN": "Anzahl Packungen",
+  "ucPackTotal": "Einkauf gesamt",
+  "ucPackQty": "(gesamt {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} Won",
   "ucColUse": "Verbraucht",
   "ucColCost": "Materialkosten",
   "ucRowPh": "Material (z. B. Äpfel)",
@@ -12860,15 +12876,19 @@ ko:{
   "ucPre4": "Xưởng · thủ công",
   "ucPre5": "Bán lẻ · bán online",
   "ucPresetHint": "Nhấn một mẫu để điền số ví dụ, rồi đổi theo cửa hàng của bạn.",
-  "ucRef": "Ví dụ mứt táo: táo 15kg 45.000 · đường 15kg 21.000 · phụ liệu 8.000 → 12.750ml ÷ 150ml = 85 hủ",
+  "ucRef": "Ví dụ mứt táo: táo 15kg 45.000 · đường 3kg×5 21.000 · phụ liệu 8.000 → 12.750ml ÷ 150ml = 85 hủ",
   "ucItem": "Tên mặt hàng",
   "ucItemPh": "VD: Mứt táo thủ công (hủ 150ml)",
   "ucS1": "Bước 1 · Tổng chi phí nguyên liệu mẻ này",
-  "ucS1n": "Ghi tất cả nguyên liệu đã dùng trong mẻ này. Tính từ giá nhập, hoặc nếu không nhớ đơn vị thì chỉ nhập số tiền đã chi. kg↔g và L↔ml tự quy đổi.",
+  "ucS1n": "Ghi mọi nguyên liệu dùng cho mẻ này. Nhập quy cách 1 gói, số gói và đơn giá mỗi gói là tổng tiền nhập và tổng lượng tự tính. Nếu không nhớ đơn vị, chỉ cần nhập số tiền. kg↔g, L↔ml tự đổi.",
   "ucRtUnit": "Tính từ giá nhập",
   "ucRtAmt": "Chỉ nhập số tiền",
-  "ucColBuy": "Giá nhập",
-  "ucColBuyQ": "Lượng nhập",
+  "ucColBuy": "Đơn giá mỗi gói",
+  "ucColBuyQ": "Quy cách 1 gói",
+  "ucColPackN": "Số gói nhập",
+  "ucPackTotal": "Tổng nhập",
+  "ucPackQty": "(tổng {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} won",
   "ucColUse": "Đã dùng",
   "ucColCost": "Chi phí nguyên liệu",
   "ucRowPh": "Nguyên liệu (VD: táo)",
@@ -13037,15 +13057,19 @@ ko:{
   "ucPre4": "งานคราฟต์·แฮนด์เมด",
   "ucPre5": "ค้าปลีก·ขายออนไลน์",
   "ucPresetHint": "กดตัวอย่างเพื่อใส่ตัวเลขตัวอย่าง แล้วแก้ให้ตรงกับร้านของคุณ",
-  "ucRef": "ตัวอย่างแยมแอปเปิล: แอปเปิล 15กก. 45,000 · น้ำตาล 15กก. 21,000 · อื่น ๆ 8,000 → 12,750มล. ÷ 150มล. = 85 ขวด",
+  "ucRef": "ตัวอย่างแยมแอปเปิล: แอปเปิล 15กก. 45,000 · น้ำตาล 3กก.×5 21,000 · อื่น ๆ 8,000 → 12,750มล. ÷ 150มล. = 85 ขวด",
   "ucItem": "ชื่อสินค้า",
   "ucItemPh": "เช่น แยมแอปเปิลทำมือ (ขวด 150มล.)",
   "ucS1": "ขั้นที่ 1 · ค่าวัตถุดิบรวมของรอบนี้",
-  "ucS1n": "เขียนวัตถุดิบทั้งหมดที่ใช้ในรอบนี้ คิดจากราคาซื้อ หรือถ้าจำหน่วยไม่ได้ก็ใส่แค่จำนวนเงินที่จ่ายไป kg↔g และ L↔ml แปลงให้อัตโนมัติ",
+  "ucS1n": "บันทึกวัตถุดิบทั้งหมดที่ใช้ในรอบนี้ ใส่ขนาดต่อชิ้น จำนวนที่ซื้อ และราคาต่อชิ้น แล้วยอดซื้อรวมกับปริมาณรวมจะถูกคำนวณให้ ถ้านึกหน่วยไม่ออก ใส่แค่จำนวนเงินก็ได้ กก.↔ก. และ ล.↔มล. แปลงให้อัตโนมัติ",
   "ucRtUnit": "คิดจากราคาซื้อ",
   "ucRtAmt": "ใส่แค่จำนวนเงิน",
-  "ucColBuy": "ราคาซื้อ",
-  "ucColBuyQ": "ปริมาณที่ซื้อ",
+  "ucColBuy": "ราคาต่อชิ้น",
+  "ucColBuyQ": "ขนาดต่อชิ้น",
+  "ucColPackN": "จำนวนที่ซื้อ",
+  "ucPackTotal": "ยอดซื้อรวม",
+  "ucPackQty": "(รวม {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} วอน",
   "ucColUse": "ใช้ไป",
   "ucColCost": "ค่าวัตถุดิบ",
   "ucRowPh": "ชื่อวัตถุดิบ (เช่น แอปเปิล)",
@@ -13214,15 +13238,19 @@ ko:{
   "ucPre4": "Kerajinan · handmade",
   "ucPre5": "Eceran · jual online",
   "ucPresetHint": "Ketuk preset untuk mengisi angka contoh, lalu ubah sesuai toko Anda.",
-  "ucRef": "Contoh selai apel: apel 15kg 45.000 · gula 15kg 21.000 · lain 8.000 → 12.750ml ÷ 150ml = 85 botol",
+  "ucRef": "Contoh selai apel: apel 15kg 45.000 · gula 3kg×5 21.000 · lain 8.000 → 12.750ml ÷ 150ml = 85 botol",
   "ucItem": "Nama produk",
   "ucItemPh": "mis. Selai apel buatan sendiri (botol 150ml)",
   "ucS1": "Langkah 1 · Total biaya bahan sekali produksi",
-  "ucS1n": "Tulis semua bahan yang dipakai. Hitung dari harga beli, atau jika lupa satuannya masukkan saja jumlah uangnya. kg↔g dan L↔ml dikonversi otomatis.",
+  "ucS1n": "Catat semua bahan untuk sekali produksi. Isi ukuran per kemasan, jumlah kemasan, dan harga satuan, lalu total beli dan total jumlah dihitung otomatis. Kalau lupa satuannya, cukup isi nominalnya. kg↔g dan L↔ml dikonversi otomatis.",
   "ucRtUnit": "Dari harga beli",
   "ucRtAmt": "Hanya jumlah uang",
-  "ucColBuy": "Harga beli",
-  "ucColBuyQ": "Jumlah beli",
+  "ucColBuy": "Harga per kemasan",
+  "ucColBuyQ": "Ukuran per kemasan",
+  "ucColPackN": "Jumlah kemasan",
+  "ucPackTotal": "Total beli",
+  "ucPackQty": "(total {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} won",
   "ucColUse": "Terpakai",
   "ucColCost": "Biaya bahan",
   "ucRowPh": "Nama bahan (mis. apel)",
@@ -13391,15 +13419,19 @@ ko:{
   "ucPre4": "Ateliê · artesanal",
   "ucPre5": "Varejo · venda online",
   "ucPresetHint": "Toque numa predefinição para preencher números de exemplo e ajuste ao seu negócio.",
-  "ucRef": "Exemplo geleia de maçã: maçãs 15kg 45.000 · açúcar 15kg 21.000 · outros 8.000 → 12.750ml ÷ 150ml = 85 potes",
+  "ucRef": "Exemplo geleia de maçã: maçãs 15kg 45.000 · açúcar 3kg×5 21.000 · outros 8.000 → 12.750ml ÷ 150ml = 85 potes",
   "ucItem": "Nome do item",
   "ucItemPh": "ex.: Geleia de maçã caseira (pote 150ml)",
   "ucS1": "Passo 1 · Custo total de materiais desta fornada",
-  "ucS1n": "Liste todos os materiais usados nesta fornada. Calcule pelo preço de compra ou, se não lembrar as unidades, informe só o valor gasto. kg↔g e L↔ml convertem sozinhos.",
+  "ucS1n": "Anote todos os ingredientes desta fornada. Com o tamanho da embalagem, o número de embalagens e o preço por unidade, o total da compra e a quantidade total são calculados sozinhos. Se não lembrar das unidades, informe só o valor. kg↔g e L↔ml convertem automaticamente.",
   "ucRtUnit": "Pelo preço de compra",
   "ucRtAmt": "Só o valor",
-  "ucColBuy": "Preço de compra",
-  "ucColBuyQ": "Quantidade comprada",
+  "ucColBuy": "Preço por unidade",
+  "ucColBuyQ": "Tamanho da embalagem",
+  "ucColPackN": "Nº de embalagens",
+  "ucPackTotal": "Total da compra",
+  "ucPackQty": "(total {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} won",
   "ucColUse": "Usado",
   "ucColCost": "Custo do material",
   "ucRowPh": "Material (ex.: maçãs)",
@@ -13568,15 +13600,19 @@ ko:{
   "ucPre4": "Laboratorio · artigianato",
   "ucPre5": "Vendita al dettaglio · online",
   "ucPresetHint": "Tocca un preset per riempire numeri di esempio e adattali al tuo negozio.",
-  "ucRef": "Esempio confettura di mele: mele 15kg 45.000 · zucchero 15kg 21.000 · altro 8.000 → 12.750ml ÷ 150ml = 85 vasetti",
+  "ucRef": "Esempio confettura di mele: mele 15kg 45.000 · zucchero 3kg×5 21.000 · altro 8.000 → 12.750ml ÷ 150ml = 85 vasetti",
   "ucItem": "Nome articolo",
   "ucItemPh": "es. Confettura di mele fatta in casa (vasetto 150ml)",
   "ucS1": "Passo 1 · Costo totale materiali di questa infornata",
-  "ucS1n": "Elenca tutti i materiali usati. Calcola dal prezzo d'acquisto o, se non ricordi le unità, inserisci solo l'importo speso. kg↔g e L↔ml si convertono da soli.",
+  "ucS1n": "Annota tutti gli ingredienti di questa infornata. Con formato della confezione, numero di confezioni e prezzo per pezzo, il totale acquisto e la quantità totale si calcolano da soli. Se non ricordi le unità, inserisci solo l'importo. kg↔g e L↔ml si convertono automaticamente.",
   "ucRtUnit": "Dal prezzo d'acquisto",
   "ucRtAmt": "Solo importo",
-  "ucColBuy": "Prezzo d'acquisto",
-  "ucColBuyQ": "Quantità acquistata",
+  "ucColBuy": "Prezzo per pezzo",
+  "ucColBuyQ": "Formato della confezione",
+  "ucColPackN": "N. confezioni",
+  "ucPackTotal": "Totale acquisto",
+  "ucPackQty": "(totale {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} won",
   "ucColUse": "Usato",
   "ucColCost": "Costo materiale",
   "ucRowPh": "Materiale (es. mele)",
@@ -13745,15 +13781,19 @@ ko:{
   "ucPre4": "Мастерская · ручная работа",
   "ucPre5": "Розница · продажи онлайн",
   "ucPresetHint": "Нажмите шаблон, чтобы подставить примерные числа, и замените их на свои.",
-  "ucRef": "Пример варенья из яблок: яблоки 15кг 45 000 · сахар 15кг 21 000 · прочее 8 000 → 12 750мл ÷ 150мл = 85 банок",
+  "ucRef": "Пример варенья из яблок: яблоки 15кг 45 000 · сахар 3кг×5 21 000 · прочее 8 000 → 12 750мл ÷ 150мл = 85 банок",
   "ucItem": "Название позиции",
   "ucItemPh": "напр. Домашнее яблочное варенье (банка 150мл)",
   "ucS1": "Шаг 1 · Общие затраты на материалы партии",
-  "ucS1n": "Перечислите все материалы этой партии. Считайте от цены закупки или, если не помните единицы, впишите только потраченную сумму. кг↔г и л↔мл переводятся сами.",
+  "ucS1n": "Запишите все ингредиенты этой партии. Укажите размер упаковки, количество упаковок и цену за упаковку — сумма закупки и общее количество посчитаются сами. Если не помните единицы, введите только сумму. кг↔г и л↔мл переводятся автоматически.",
   "ucRtUnit": "От цены закупки",
   "ucRtAmt": "Только сумма",
-  "ucColBuy": "Цена закупки",
-  "ucColBuyQ": "Количество закупки",
+  "ucColBuy": "Цена за упаковку",
+  "ucColBuyQ": "Размер упаковки",
+  "ucColPackN": "Кол-во упаковок",
+  "ucPackTotal": "Итого закупка",
+  "ucPackQty": "(всего {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} вон",
   "ucColUse": "Израсходовано",
   "ucColCost": "Затраты на материал",
   "ucRowPh": "Материал (напр. яблоки)",
@@ -13922,15 +13962,19 @@ ko:{
   "ucPre4": "ورشة · عمل يدوي",
   "ucPre5": "بيع تجزئة · بيع عبر الإنترنت",
   "ucPresetHint": "اضغط نموذجًا لتعبئة أرقام مثال ثم عدّلها حسب متجرك.",
-  "ucRef": "مثال مربى التفاح: تفاح 15كغم 45,000 · سكر 15كغم 21,000 · أخرى 8,000 → 12,750مل ÷ 150مل = 85 مرطبانًا",
+  "ucRef": "مثال مربى التفاح: تفاح 15كغم 45,000 · سكر 3كغم×5 21,000 · أخرى 8,000 → 12,750مل ÷ 150مل = 85 مرطبانًا",
   "ucItem": "اسم الصنف",
   "ucItemPh": "مثال: مربى تفاح منزلي (مرطبان 150مل)",
   "ucS1": "الخطوة 1 · إجمالي تكلفة مواد هذه الدفعة",
-  "ucS1n": "اكتب كل المواد المستخدمة في هذه الدفعة. احسب من سعر الشراء، أو إن لم تتذكر الوحدات فأدخل المبلغ المصروف فقط. تُحوَّل كغم↔غرام و لتر↔مل تلقائيًا.",
+  "ucS1n": "اكتب كل المكونات المستخدمة في هذه الدفعة. عند إدخال حجم العبوة وعدد العبوات وسعر العبوة يُحسب إجمالي الشراء والكمية الإجمالية تلقائيًا. إن لم تتذكر الوحدات فأدخل المبلغ فقط. تُحوَّل كغم↔غم ولتر↔مل تلقائيًا.",
   "ucRtUnit": "من سعر الشراء",
   "ucRtAmt": "المبلغ فقط",
-  "ucColBuy": "سعر الشراء",
-  "ucColBuyQ": "كمية الشراء",
+  "ucColBuy": "سعر العبوة",
+  "ucColBuyQ": "حجم العبوة",
+  "ucColPackN": "عدد العبوات",
+  "ucPackTotal": "إجمالي الشراء",
+  "ucPackQty": "(الإجمالي {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} وون",
   "ucColUse": "المستخدم",
   "ucColCost": "تكلفة المادة",
   "ucRowPh": "اسم المادة (مثال: تفاح)",
@@ -14099,15 +14143,19 @@ ko:{
   "ucPre4": "कारीगरी · हस्तनिर्मित",
   "ucPre5": "खुदरा · ऑनलाइन बिक्री",
   "ucPresetHint": "प्रीसेट दबाकर उदाहरण संख्याएँ भरें, फिर अपनी दुकान के अनुसार बदलें।",
-  "ucRef": "सेब जैम उदाहरण: सेब 15किग्रा 45,000 · चीनी 15किग्रा 21,000 · अन्य 8,000 → 12,750मिली ÷ 150मिली = 85 बोतल",
+  "ucRef": "सेब जैम उदाहरण: सेब 15किग्रा 45,000 · चीनी 3किग्रा×5 21,000 · अन्य 8,000 → 12,750मिली ÷ 150मिली = 85 बोतल",
   "ucItem": "वस्तु का नाम",
   "ucItemPh": "जैसे घर का सेब जैम (150मिली बोतल)",
   "ucS1": "चरण 1 · इस बैच की कुल सामग्री लागत",
-  "ucS1n": "इस बैच में लगी सारी सामग्री लिखें। खरीद मूल्य से गणना करें, या इकाई याद न हो तो सिर्फ़ खर्च की रकम भरें। किग्रा↔ग्राम और लीटर↔मिली अपने आप बदलते हैं।",
+  "ucS1n": "इस बैच में लगी सभी सामग्री लिखें। पैक का आकार, पैक की संख्या और प्रति पैक दाम डालने पर कुल खरीद और कुल मात्रा अपने आप निकल आते हैं। इकाइयाँ याद न हों तो सिर्फ़ रकम डालें। किग्रा↔ग्राम और लीटर↔मिली अपने आप बदल जाते हैं।",
   "ucRtUnit": "खरीद मूल्य से",
   "ucRtAmt": "सिर्फ़ रकम",
-  "ucColBuy": "खरीद मूल्य",
-  "ucColBuyQ": "खरीद मात्रा",
+  "ucColBuy": "प्रति पैक दाम",
+  "ucColBuyQ": "पैक का आकार",
+  "ucColPackN": "पैक की संख्या",
+  "ucPackTotal": "कुल खरीद",
+  "ucPackQty": "(कुल {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} वॉन",
   "ucColUse": "इस्तेमाल",
   "ucColCost": "सामग्री लागत",
   "ucRowPh": "सामग्री (जैसे सेब)",
@@ -14276,15 +14324,19 @@ ko:{
   "ucPre4": "Урлан · гар урлал",
   "ucPre5": "Жижиглэн · онлайнаар борлуулалт",
   "ucPresetHint": "Загвар дарж жишээ тоо оруулна, дараа нь дэлгүүртээ тааруулж солино уу.",
-  "ucRef": "Алимны чанамалын жишээ: алим 15кг 45,000 · элсэн чихэр 15кг 21,000 · бусад 8,000 → 12,750мл ÷ 150мл = 85 шил",
+  "ucRef": "Алимны чанамалын жишээ: алим 15кг 45,000 · элсэн чихэр 3кг×5 21,000 · бусад 8,000 → 12,750мл ÷ 150мл = 85 шил",
   "ucItem": "Бүтээгдэхүүний нэр",
   "ucItemPh": "жишээ: Гэрийн алимны чанамал (150мл шил)",
   "ucS1": "1-р шат · Энэ удаагийн нийт түүхий эдийн зардал",
-  "ucS1n": "Энэ удаад хэрэглэсэн бүх түүхий эдээ бичнэ. Худалдан авалтын үнээр бодох, нэгж санахгүй бол зөвхөн зарцуулсан мөнгийг оруулна. кг↔г, л↔мл автоматаар хөрвөнө.",
+  "ucS1n": "Энэ удаагийн ажилд хэрэглэсэн бүх түүхий эдээ бичнэ үү. Нэгжийн хэмжээ, багцын тоо, нэгж үнийг оруулбал нийт авалт болон нийт хэмжээ автоматаар бодогдоно. Нэгж санахгүй бол зөвхөн дүнг оруулна уу. кг↔г, л↔мл автоматаар хөрвөнө.",
   "ucRtUnit": "Авалтын үнээр",
   "ucRtAmt": "Зөвхөн мөнгөн дүн",
-  "ucColBuy": "Авалтын үнэ",
-  "ucColBuyQ": "Авалтын хэмжээ",
+  "ucColBuy": "Нэгж үнэ",
+  "ucColBuyQ": "Нэгжийн хэмжээ",
+  "ucColPackN": "Багцын тоо",
+  "ucPackTotal": "Нийт худалдан авалт",
+  "ucPackQty": "(нийт {q})",
+  "ucUseCalc": "{p} ÷ {q} × {u} = {c} вон",
   "ucColUse": "Хэрэглэсэн",
   "ucColCost": "Түүхий эдийн зардал",
   "ucRowPh": "Түүхий эд (жишээ: алим)",
@@ -14446,6 +14498,29 @@ ko:{
 (function(){
   var MAP=[["ko", "마진 계산기", "마진·원가 계산기"], ["en", "margin calculator", "margin and cost calculator"], ["ja", "マージン計算機", "マージン・原価計算機"], ["zh", "毛利计算器", "毛利·成本计算器"], ["zh-TW", "毛利計算器", "毛利·成本計算器"], ["es", "calculadora de margen", "calculadora de margen y costes"], ["fr", "calculateur de marge", "calculateur de marge et de coûts"], ["de", "Margenrechner", "Margen- und Kostenrechner"], ["vi", "máy tính biên lợi nhuận", "máy tính biên lợi nhuận và giá thành"], ["th", "เครื่องคิดกำไร", "เครื่องคิดกำไรและต้นทุน"], ["id", "kalkulator margin", "kalkulator margin dan biaya"], ["pt", "calculadora de margem", "calculadora de margem e custos"], ["it", "calcolatore di margine", "calcolatore di margine e costi"], ["ru", "калькулятор маржи", "калькулятор маржи и себестоимости"], ["ar", "حاسبة الهامش", "حاسبة الهامش والتكلفة"], ["hi", "मार्जिन कैलकुलेटर", "मार्जिन और लागत कैलकुलेटर"], ["mn", "ашгийн тооцоолуур", "ашиг, өртгийн тооцоолуур"]];
   for(var i=0;i<MAP.length;i++){ var L=MAP[i][0]; if(!window.I18N||!I18N[L]||!I18N[L].home_s1) continue; I18N[L].home_s1=String(I18N[L].home_s1).split(MAP[i][1]).join(MAP[i][2]); }
+})();
+
+
+(function(){
+  var ADD={};
+  ADD['ko']={profileNav:'대표 소개'};
+  ADD['en']={profileNav:'Founder'};
+  ADD['ja']={profileNav:'代表紹介'};
+  ADD['zh']={profileNav:'代表介绍'};
+  ADD['zh-TW']={profileNav:'代表介紹'};
+  ADD['es']={profileNav:'Fundador'};
+  ADD['fr']={profileNav:'Le fondateur'};
+  ADD['de']={profileNav:'Gründer'};
+  ADD['vi']={profileNav:'Người sáng lập'};
+  ADD['th']={profileNav:'ผู้ก่อตั้ง'};
+  ADD['id']={profileNav:'Pendiri'};
+  ADD['pt']={profileNav:'Fundador'};
+  ADD['it']={profileNav:'Fondatore'};
+  ADD['ru']={profileNav:'Основатель'};
+  ADD['ar']={profileNav:'المؤسس'};
+  ADD['hi']={profileNav:'संस्थापक परिचय'};
+  ADD['mn']={profileNav:'Үүсгэн байгуулагч'};
+  for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
 (function(){
@@ -27791,7 +27866,7 @@ var PRESETS = {
     name:"수제 사과잼 (150ml 병)",
     rows:[
       { n:"사과", bp:"45,000", bq:"15", bu:"kg", uq:"15000", uu:"g", all:1, type:"unit" },
-      { n:"백설탕 3kg×5포", bp:"21,000", bq:"15", bu:"kg", uq:"15000", uu:"g", all:1, type:"unit" },
+      { n:"백설탕 3kg×5포", bp:"4,200", bq:"3", pc:"5", bu:"kg", uq:"15000", uu:"g", all:1, type:"unit" },
       { n:"레몬즙·기타 부재료", amt:"8,000", type:"amt" }
     ],
     totVol:"12,750", volUnit:"ml", unitVol:"150", qty:"85", qtyUnit:"btl",
@@ -27853,7 +27928,7 @@ var state = {
   buyVat: 0, vatType: "simple"
 };
 
-function blankRow(){ return { n:"", type:"unit", bp:"", bq:"", bu:"kg", uq:"", uu:"g", all:0, amt:"", vat:0 }; }
+function blankRow(){ return { n:"", type:"unit", bp:"", bq:"", pc:"1", bu:"kg", uq:"", uu:"g", all:0, amt:"", vat:0 }; }
 
 /* v1 저장값(batch·labor) → v2 구조 */
 function migrate(st){
@@ -27898,6 +27973,8 @@ function migrate(st){
       type: r.type === "amt" ? "amt" : "unit",
       bp: r.bp == null ? "" : String(r.bp),
       bq: r.bq == null ? "" : String(r.bq),
+      /* 사입 개수 — 예전 저장값(buyPrice·buyQty만 있던 행)은 1로 읽어 계산이 그대로다 */
+      pc: r.pc == null || String(r.pc).trim() === "" ? "1" : String(r.pc),
       bu: r.bu || "kg",
       uq: r.uq == null ? "" : String(r.uq),
       uu: r.uu || "g",
@@ -27921,7 +27998,7 @@ function snapshot(){
     name: value("#ucName", state.name),
     mode: state.mode, qtyMode: state.qtyMode,
     rows: state.rows.map(function(r){
-      return { n:r.n, type:r.type, bp:r.bp, bq:r.bq, bu:r.bu, uq:r.uq, uu:r.uu, all:r.all, amt:r.amt, vat:r.vat ? 1 : 0 };
+      return { n:r.n, type:r.type, bp:r.bp, bq:r.bq, pc:r.pc, bu:r.bu, uq:r.uq, uu:r.uu, all:r.all, amt:r.amt, vat:r.vat ? 1 : 0 };
     }),
     qty: value("#ucQty", state.qty),
     qtyUnit: value("#ucQtyUnit", state.qtyUnit),
@@ -27951,22 +28028,35 @@ function snapshot(){
 }
 
 /* ── 계산 ────────────────────────────────────── */
+/* 사입 개수 — 비었거나 0·음수·NaN이면 1로 본다(예전 저장값에 없던 값도 1) */
+function packN(r){
+  var pc = parseN(r && r.pc);
+  return isFinite(pc) && pc > 0 ? pc : 1;
+}
+/* 1개 단가 × 사입 개수 = 총 사입가 / 1개 규격 × 사입 개수 = 총 사입량 */
+function rowPack(r){
+  var pc = packN(r);
+  var bp = parseN(r.bp), bq = parseN(r.bq);
+  return { packN: pc, tot: bp > 0 ? bp * pc : 0, totQty: bq > 0 ? bq * pc : 0 };
+}
 function rowCalc(r){
-  if(!r) return { cost:0, bad:false };
+  if(!r) return { cost:0, bad:false, packN:1, tot:0, totQty:0 };
   var vatK = r.vat ? VAT_RATE : 1;   /* 부가세 별도면 10% 더한다 */
   if(r.type === "amt"){
     var amt = parseN(r.amt);
-    return { cost: amt > 0 ? amt * vatK : 0, bad:false };
+    return { cost: amt > 0 ? amt * vatK : 0, bad:false, packN:1, tot: amt > 0 ? amt : 0, totQty:0 };
   }
-  var bp = parseN(r.bp), bq = parseN(r.bq), uq = parseN(r.uq);
-  if(r.all){ return { cost: bp > 0 ? bp * vatK : 0, bad:false }; }
+  var uq = parseN(r.uq), P = rowPack(r);
+  var bp = parseN(r.bp), bq = parseN(r.bq);
   var bu = UNITS[r.bu], uu = UNITS[r.uu];
+  if(r.all){ return { cost: P.tot > 0 ? P.tot * vatK : 0, bad:false, packN:P.packN, tot:P.tot, totQty:P.totQty }; }
   if(uq > 0 && bq > 0 && bp > 0){
-    if(!bu || !uu || bu.f !== uu.f) return { cost:0, bad:true };
-    return { cost: bp * (uq * uu.k) / (bq * bu.k) * vatK, bad:false };
+    if(!bu || !uu || bu.f !== uu.f) return { cost:0, bad:true, packN:P.packN, tot:P.tot, totQty:P.totQty };
+    /* (총 사입가 ÷ 총 사입량) × 사용 수량 */
+    return { cost: P.tot * (uq * uu.k) / (P.totQty * bu.k) * vatK, bad:false, packN:P.packN, tot:P.tot, totQty:P.totQty };
   }
-  if(uq > 0 && bq <= 0) return { cost:0, bad:true };
-  return { cost:0, bad:false };
+  if(uq > 0 && bq <= 0) return { cost:0, bad:true, packN:P.packN, tot:P.tot, totQty:P.totQty };
+  return { cost:0, bad:false, packN:P.packN, tot:P.tot, totQty:P.totQty };
 }
 
 /* ── 로스율 (폐기·불량·증발) ─────────────────── */
@@ -28153,6 +28243,7 @@ function syncCat(firstOpen){
       name: nm,
       buyPrice: isAmt ? "" : ($(".uc-bp", rowEl) ? $(".uc-bp", rowEl).value : ""),
       buyQty: isAmt ? "" : ($(".uc-bq", rowEl) ? $(".uc-bq", rowEl).value : ""),
+      packCount: isAmt ? "" : ($(".uc-pc", rowEl) ? $(".uc-pc", rowEl).value : "1"),
       buyUnit: isAmt ? "" : ($(".uc-bu", rowEl) ? $(".uc-bu", rowEl).value : ""),
       directAmount: isAmt ? ($(".uc-amt", rowEl) ? $(".uc-amt", rowEl).value : "") : "",
       mode: isAmt ? "amt" : "unit",
@@ -28214,7 +28305,12 @@ function syncCat(firstOpen){
     ingList.forEach(function(it, i){
       var meta = "";
       if(it.mode === "amt") meta = it.directAmount || "";
-      else meta = [it.buyPrice, String(it.buyQty || "") + String(it.buyUnit || "")].filter(function(x){ return x; }).join(" · ");
+      else {
+        var q = String(it.buyQty || "") + String(it.buyUnit || "");
+        var pcx = Math.max(1, Number(String(it.packCount || "1").replace(/[^0-9.]/g, "")) || 1);
+        var price = String(it.buyPrice || "").trim();
+        meta = [price ? price + (pcx > 1 ? " × " + pcx : "") : "", q].filter(function(x){ return x; }).join(" · ");
+      }
       html += '<button type="button" class="uc-rec" data-uc-ing-pick="' + i + '">' +
         '<span class="uc-rec-n">' + esc(it.name) + '</span>' +
         (meta ? '<span class="uc-rec-m">' + esc(meta) + '</span>' : '') + '</button>';
@@ -28266,7 +28362,7 @@ function syncCat(firstOpen){
     r.n = it.name;
     r.type = it.mode === "amt" ? "amt" : "unit";
     if(r.type === "amt"){ r.amt = it.directAmount || ""; }
-    else { r.bp = it.buyPrice || ""; r.bq = it.buyQty || ""; r.bu = it.buyUnit || "kg"; }
+    else { r.bp = it.buyPrice || ""; r.bq = it.buyQty || ""; r.pc = it.packCount || "1"; r.bu = it.buyUnit || "kg"; }
     r.vat = it.vatExtra ? 1 : 0;
     closeIng();
     renderRows();
@@ -28299,7 +28395,8 @@ function syncCat(firstOpen){
       var el = ev.target;
       if(!el || !el.classList) return;
       var hit = el.classList.contains("uc-n") || el.classList.contains("uc-bp") ||
-                el.classList.contains("uc-bq") || el.classList.contains("uc-bu") ||
+                el.classList.contains("uc-bq") || el.classList.contains("uc-pc") ||
+                el.classList.contains("uc-bu") ||
                 el.classList.contains("uc-amt") || el.classList.contains("uc-vat");
       if(!hit) return;
       var row = el.closest ? el.closest(".uc-row") : null;
@@ -28319,6 +28416,27 @@ function syncCat(firstOpen){
       if(nx){ try{ nx.focus(); }catch(e){} }
     });
   })();
+
+/* 사입 합계 한 줄 — 총 사입 15,000원 (총 9kg) */
+function packSumHtml(r){
+  var rc = rowCalc(r);
+  var q = num(rc.totQty) + unitText(r.bu || "kg");
+  return '<span>' + esc(t("ucPackTotal")) + "</span>" +
+    "<b>" + esc(won(rc.tot)) + "<i>원</i></b>" +
+    "<em>" + esc(tp("ucPackQty", { q: q })) + "</em>";
+}
+/* 일부만 쓸 때 환산식 — 15,000원 ÷ 9kg × 4.5kg = 7,500원 */
+function useHintText(r){
+  var rc = rowCalc(r);
+  if(r.type === "amt" || r.all || rc.bad) return "";
+  if(!(rc.tot > 0 && rc.totQty > 0)) return "";
+  var uq = parseN(r.uq);
+  if(!(uq > 0)) return "";
+  return tp("ucUseCalc", {
+    p: won(rc.tot), q: num(rc.totQty) + unitText(r.bu),
+    u: num(uq) + unitText(r.uu), c: won(rc.cost)
+  });
+}
 
 function renderRows(){
   var box = $("#ucRows");
@@ -28341,19 +28459,24 @@ function renderRows(){
           '<button type="button" class="uc-sbtn" data-uc-rt="amt" aria-pressed="' + (isAmt ? "true" : "false") + '">' + esc(t("ucRtAmt")) + "</button>" +
         "</div>" +
         '<div data-w="unit"' + (isAmt ? " hidden" : "") + ">" +
-          '<div class="uc-g2">' +
+          /* 1) 단위(1개 규격) → 2) 단가 → 3) 사입 개수 순서 */
+          '<label class="uc-f"><span>' + esc(t("ucColBuyQ")) + "</span>" +
+            '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-bq" value="' + esc(r.bq) + '" placeholder="3">' +
+            '<select class="uc-bu" aria-label="' + esc(t("ucColBuyQ")) + '">' + unitOptions(r.bu) + "</select></div></label>" +
+          '<div class="uc-g2" style="margin-top:7px">' +
             '<label class="uc-f"><span>' + esc(t("ucColBuy")) + "</span>" +
-              '<input type="text" inputmode="numeric" class="uc-bp" value="' + esc(fmtMoney(r.bp)) + '" placeholder="0"></label>' +
-            '<label class="uc-f"><span>' + esc(t("ucColBuyQ")) + "</span>" +
-              '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-bq" value="' + esc(r.bq) + '" placeholder="1">' +
-              '<select class="uc-bu" aria-label="' + esc(t("ucColBuyQ")) + '">' + unitOptions(r.bu) + "</select></div></label>" +
+              '<input type="text" inputmode="numeric" class="uc-bp" value="' + esc(fmtMoney(r.bp)) + '" placeholder="5,000"></label>' +
+            '<label class="uc-f"><span>' + esc(t("ucColPackN")) + "</span>" +
+              '<div class="uc-q"><input type="text" inputmode="numeric" class="uc-pc" value="' + esc(r.pc == null || r.pc === "" ? "1" : r.pc) + '" placeholder="1"></div></label>' +
           "</div>" +
+          '<p class="uc-packsum">' + packSumHtml(r) + "</p>" +
           '<label class="uc-chk"><input type="checkbox" class="uc-all"' + (r.all ? " checked" : "") + '><span>' + esc(t("ucAll")) +
             ' <em>' + esc(t("ucAllHint")) + "</em></span></label>" +
           '<div class="uc-g2" data-use="1" style="margin-top:7px"' + (r.all ? " hidden" : "") + ">" +
             '<label class="uc-f"><span>' + esc(t("ucColUse")) + "</span>" +
               '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-uq" value="' + esc(r.uq) + '" placeholder="0">' +
               '<select class="uc-uu" aria-label="' + esc(t("ucColUse")) + '">' + unitOptions(r.uu) + "</select></div></label>" +
+            '<p class="uc-usehint" hidden></p>' +
           "</div>" +
         "</div>" +
         '<div data-w="amt"' + (isAmt ? "" : " hidden") + ">" +
@@ -28393,6 +28516,14 @@ function paint(){
     cell.classList.toggle("bad", !!rc.bad);
     if(s) s.textContent = rc.bad ? t("ucUnitBadShort") : t("ucColCost");
     if(b) b.innerHTML = rc.bad ? "—" : esc(won(rc.cost)) + "원";
+    var ps = $(".uc-packsum", el);
+    if(ps) ps.innerHTML = packSumHtml(r);
+    var uh = $(".uc-usehint", el);
+    if(uh){
+      var ht = useHintText(r);
+      uh.hidden = !ht;
+      if(ht) uh.textContent = ht;
+    }
     el.setAttribute("data-all", r.all ? "1" : "0");
     el.setAttribute("data-type", r.type === "amt" ? "amt" : "unit");
   });
@@ -28653,6 +28784,7 @@ function syncRows(){
       type: isAmt ? "amt" : "unit",
       bp: $(".uc-bp", el) ? $(".uc-bp", el).value : "",
       bq: $(".uc-bq", el) ? $(".uc-bq", el).value : "",
+      pc: $(".uc-pc", el) ? $(".uc-pc", el).value : "1",
       bu: $(".uc-bu", el) ? $(".uc-bu", el).value : "kg",
       uq: $(".uc-uq", el) ? $(".uc-uq", el).value : "",
       uu: $(".uc-uu", el) ? $(".uc-uu", el).value : "g",
@@ -28863,6 +28995,9 @@ function boot(){
       if(!el) return;
       if(el.classList && (el.classList.contains("uc-uq") || el.classList.contains("uc-bq"))){
         el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      }
+      if(el.classList && el.classList.contains("uc-pc")){
+        el.value = el.value.replace(/[^0-9]/g, "");
       }
       syncRows();
       paint();
