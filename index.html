@@ -285,6 +285,12 @@
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 16px;
   }
+  @media (min-width: 980px) {
+    .org-cols { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .org-col { padding: 18px 16px; }
+    .org-col h3 { font-size: 16px; }
+    .org-col ul { font-size: 13.5px; padding-left: 16px; }
+  }
   .org-col {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(255,255,255,0.14);
@@ -1213,9 +1219,9 @@
         <div class="org-col">
           <h3 data-i18n="o5.title">5. 웰빙사업부</h3>
           <ul>
-            <li data-i18n="o5.a"><strong>좋아하는 일을 수익으로</strong>: 대표가 좋아하는 일을 5팀이 나눠 맡습니다</li>
-            <li data-i18n="o5.b"><strong>창작·음악</strong>: 소설 → 웹툰·영화 시나리오·AI 영화, 화음 학습·작곡</li>
-            <li data-i18n="o5.c"><strong>취미·공간·고정 수익</strong>: 취미 실전 교본·앱, 살고 싶은 공간 설계, 생활약차 가맹</li>
+            <li data-i18n="o5.a"><strong>좋아하는 일 → 수익</strong>: 좋아하는 일을 5팀이 나눠 맡습니다</li>
+            <li data-i18n="o5.b"><strong>창작·음악</strong>: 소설·웹툰·영화, 화음 학습·작곡</li>
+            <li data-i18n="o5.c"><strong>취미·공간·고정 수익</strong>: 취미 교본·앱, 살고 싶은 공간 설계, 생활약차 가맹</li>
           </ul>
         </div>
       </div>
@@ -1400,9 +1406,9 @@
       "o4.c": "<strong>데이터사업팀</strong>: 유료 리포트·상권분석",
       "o4.d": "<strong>DB관리팀</strong>: 전사 시트·DB 설계·보안",
       "o5.title": "5. 웰빙사업부",
-      "o5.a": "<strong>좋아하는 일을 수익으로</strong>: 대표가 좋아하는 일을 5팀이 나눠 맡습니다",
-      "o5.b": "<strong>창작·음악</strong>: 소설 → 웹툰·영화 시나리오·AI 영화, 화음 학습·작곡",
-      "o5.c": "<strong>취미·공간·고정 수익</strong>: 취미 실전 교본·앱, 살고 싶은 공간 설계, 생활약차 가맹",
+      "o5.a": "<strong>좋아하는 일 → 수익</strong>: 좋아하는 일을 5팀이 나눠 맡습니다",
+      "o5.b": "<strong>창작·음악</strong>: 소설·웹툰·영화, 화음 학습·작곡",
+      "o5.c": "<strong>취미·공간·고정 수익</strong>: 취미 교본·앱, 살고 싶은 공간 설계, 생활약차 가맹",
       "faq.title": "자주 묻는 질문",
       "faq.q1": "컴퓨터나 코딩을 전혀 몰라도 가능한가요?",
       "faq.a1": "네! 타자를 치기보다 스마트폰에서 말로 지시하고 확인하는 방식이라, 누구나 자기 업종에 맞게 바로 쓰실 수 있습니다.",
@@ -1551,9 +1557,9 @@
       "o4.c": "<strong>Data products team</strong>: paid reports and market analysis",
       "o4.d": "<strong>Database team</strong>: company-wide sheets and databases, security",
       "o5.title": "5. Wellbeing Business",
-      "o5.a": "<strong>Favourite work into income</strong>: five teams each take on something I love doing",
-      "o5.b": "<strong>Creation &amp; music</strong>: novel → webtoon, film script, AI film; chord study and songwriting",
-      "o5.c": "<strong>Hobbies, space, recurring income</strong>: hobby handbooks and apps, designing the home I want to live in, a herbal-tea franchise",
+      "o5.a": "<strong>Favourite work → income</strong>: five teams each take on something I love",
+      "o5.b": "<strong>Creation &amp; music</strong>: novels, webtoons, film, chord study, songwriting",
+      "o5.c": "<strong>Hobbies, space, recurring income</strong>: hobby handbooks and apps, the home I want, a herbal-tea franchise",
       "faq.title": "Frequently asked questions",
       "faq.q1": "Do I need to know computers or coding?",
       "faq.a1": "Not at all. You give instructions by speaking to your phone and review the results, rather than typing code, so anyone can put it to work in their own line of business right away.",
@@ -1702,9 +1708,9 @@
       "o4.c": "<strong>データ事業チーム</strong>：有料レポート・商圏分析",
       "o4.d": "<strong>DB管理チーム</strong>：全社シート・DBの設計とセキュリティ",
       "o5.title": "5. ウェルビーイング事業部",
-      "o5.a": "<strong>好きなことを収益に</strong>：代表の好きなことを5チームで分担します",
-      "o5.b": "<strong>創作・音楽</strong>：小説 → ウェブトゥーン・映画脚本・AI映画、和音の学習・作曲",
-      "o5.c": "<strong>趣味・空間・固定収益</strong>：趣味の実践教本・アプリ、住みたい空間の設計、生活薬茶の加盟店",
+      "o5.a": "<strong>好きなこと → 収益</strong>：好きなことを5チームで分担します",
+      "o5.b": "<strong>創作・音楽</strong>：小説・ウェブトゥーン・映画、和音学習・作曲",
+      "o5.c": "<strong>趣味・空間・固定収益</strong>：趣味の教本・アプリ、住みたい空間設計、生活薬茶の加盟店",
       "faq.title": "よくあるご質問",
       "faq.q1": "パソコンやプログラミングの知識がなくても大丈夫ですか？",
       "faq.a1": "はい。キーボードで入力するのではなく、スマートフォンに話しかけて指示し、結果を確認する方式ですので、どなたでもご自身の業種に合わせてすぐに使い始められます。",
@@ -1853,9 +1859,9 @@
       "o4.c": "<strong>数据产品团队</strong>：付费报告与商圈分析",
       "o4.d": "<strong>数据库管理团队</strong>：全公司表格与数据库的设计与安全",
       "o5.title": "5. 乐活事业部",
-      "o5.a": "<strong>把喜欢的事变成收入</strong>：由 5 个团队分担代表喜欢做的事",
-      "o5.b": "<strong>创作与音乐</strong>：小说 → 网络漫画、电影剧本、AI 电影，和声学习与作曲",
-      "o5.c": "<strong>兴趣、空间与固定收入</strong>：兴趣实战教程与应用、想居住的空间设计、生活药茶加盟店",
+      "o5.a": "<strong>喜欢的事 → 收入</strong>：由 5 个团队分担喜欢做的事",
+      "o5.b": "<strong>创作与音乐</strong>：小说、网络漫画、电影，和声学习与作曲",
+      "o5.c": "<strong>兴趣、空间与固定收入</strong>：兴趣教程与应用、想居住的空间设计、生活药茶加盟店",
       "faq.title": "常见问题",
       "faq.q1": "完全不懂电脑或编程也可以吗？",
       "faq.a1": "可以。您不必敲键盘写代码，只要对着手机说话下指令、查看结果即可，任何人都能按自己所在的行业马上用起来。",
