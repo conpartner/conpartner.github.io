@@ -33969,8 +33969,8 @@ function riskSignals(d){
   var b = d.brand, out = [];
   if(b.dir === 0){ out.push({ lv:"w", t: t("fcSigDir0"), d: t("fcSigDir0D") }); }
   else { out.push({ lv:"ok", t: tp("fcSigDirN", { n: String(b.dir) }), d: t("fcSigDirND") }); }
-  if(b.trend[2] < b.trend[0]){ out.push({ lv:"w", t: t("fcSigDown"), d: tp("fcSigDownD", { a: String(b.trend[0]), b: String(b.trend[2]) }) }); }
-  else { out.push({ lv:"ok", t: t("fcSigUp"), d: tp("fcSigUpD", { a: String(b.trend[0]), b: String(b.trend[2]) }) }); }
+  if(b.trend[2] < b.trend[0]){ out.push({ lv:"w", t: t("fcSigDown"), d: tp("fcSigDownD", { a: fmt(b.trend[0]), b: fmt(b.trend[2]) }) }); }
+  else { out.push({ lv:"ok", t: t("fcSigUp"), d: tp("fcSigUpD", { a: fmt(b.trend[0]), b: fmt(b.trend[2]) }) }); }
   if(d.gap >= 1.55){ out.push({ lv:"w", t: tp("fcSigGapW", { g: d.gap.toFixed(1) }), d: t("fcSigGapWD") }); }
   else { out.push({ lv:"ok", t: tp("fcSigGapW", { g: d.gap.toFixed(1) }), d: t("fcSigGapOD") }); }
   return out;
