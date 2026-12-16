@@ -167,6 +167,7 @@ select.inp{
 .total .t-d{font-size:.82rem;color:var(--body);margin-top:6px}
 .total .t-d b{color:var(--red)}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+@media (max-width:599px){ .mini .m:nth-child(3){grid-column:1 / -1} }
 @media (min-width:600px){ .mini{grid-template-columns:repeat(3,1fr)} }
 .mini .m{background:var(--soft);border-radius:11px;padding:9px 10px}
 .mini .m b{display:block;font-size:1.02rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
@@ -206,8 +207,8 @@ select.inp{
 .sup p.m{font-size:.8rem;color:var(--body);margin-top:5px}
 .sup .amt{font-size:1.16rem;font-weight:900;color:#14532D;font-variant-numeric:tabular-nums;margin-top:6px}
 .sup .amt small{font-size:.7rem;font-weight:800;color:var(--muted);margin-left:3px}
-.sup ul{margin:7px 0 0;padding-left:17px;font-size:.76rem;color:var(--body)}
-.sup ul li{margin:2px 0}
+.sup ul{margin:7px 0 0;padding-left:0;list-style:none;font-size:.76rem;color:var(--body)}
+.sup ul li{margin:3px 0;padding-left:8px;border-left:2px solid var(--amber)}
 .savings{
   margin-top:12px;border:1px dashed rgba(31,122,61,.45);border-radius:13px;padding:12px;background:#F6FBF7;font-size:.84rem;
 }

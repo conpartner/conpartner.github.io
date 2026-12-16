@@ -182,6 +182,25 @@ select.inp{
 .risk li{display:flex;gap:7px;font-size:.82rem;background:var(--amber-bg);color:#6B4A08;border-radius:9px;padding:7px 9px;line-height:1.45}
 .risk li.ok{background:var(--green-bg);color:#0B4F49}
 .risk li em{font-style:normal;font-weight:900;flex:0 0 auto}
+/* ── 비교 (카드형) ─────────────────────── */
+.cmp{display:grid;gap:8px;margin-top:4px}
+.cmp-r{border:1px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff}
+.cmp-r.sel{border-color:rgba(29,78,216,.42);background:linear-gradient(180deg,#F5F9FF,#fff);box-shadow:0 1px 3px rgba(29,78,216,.08)}
+.cmp-b{display:flex;align-items:center;gap:7px;min-width:0}
+.cmp-b b{font-size:.95rem;color:var(--ink);font-weight:900;letter-spacing:-.01em}
+.cmp-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:7px;font-size:.74rem;color:var(--muted)}
+.cmp-m span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px dotted var(--line);padding-top:4px;min-width:0}
+.cmp-m b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (min-width:760px){
+  .cmp-r{display:flex;align-items:center;gap:16px;padding:10px 14px}
+  .cmp-b{flex:0 0 170px}
+  .cmp-m{flex:1;grid-template-columns:repeat(5,1fr);margin-top:0;gap:0 10px}
+  .cmp-m span{flex-direction:column;align-items:flex-start;border-top:0;padding-top:0;gap:1px}
+  .cmp-m b{font-size:.84rem;text-align:left;white-space:normal}
+}
+.scroll-hint{display:none;font-size:.72rem;color:var(--muted);margin-top:6px}
+@media (max-width:560px){ .scroll-hint{display:block} }
+
 .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:10px}
 table.data{font-size:.78rem;min-width:560px}
 table.data th,table.data td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -207,6 +226,7 @@ table.data tr:last-child td{border-bottom:0}
   content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
   border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg);
 }
+ul{list-style:none;padding-left:0}
 .chk-item .ct{min-width:0}
 .chk-item b{display:block;font-size:.88rem;color:var(--ink);font-weight:800;line-height:1.4}
 .chk-item span{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
@@ -367,6 +387,7 @@ footer p + p{margin-top:5px}
           <tbody id="dataBody"></tbody>
         </table>
       </div>
+      <p class="scroll-hint">표는 손가락으로 옆으로 밀면 전체 열이 보입니다.</p>
       <p class="pnote" style="margin-top:8px">단위 만원 · 하단/상단은 같은 브랜드 가맹점의 하위·상위 구간을 뜻하는 샘플 표현입니다.</p>
     </section>
 
@@ -780,25 +801,23 @@ if (typeof module !== "undefined" && module.exports){
 
     $("resultHint").textContent = d.regionKey + " · 샘플 데이터 기준";
 
-    /* 비교 표 */
+    /* 비교 카드 */
     var set = compareSet(state.id, brand.cat, 4);
+    var pyLabel = Number.isInteger(pyeong) ? pyeong : pyeong.toFixed(1);
     var rows = set.map(function(b){
       var dd = derive(b, state.region, pyeong);
-      return '<tr class="' + (b.id === state.id ? "sel" : "") + '">' +
-        '<td>' + b.brand + '</td>' +
-        '<td><span class="tag">' + b.cat + '</span></td>' +
-        '<td class="num">' + fmt(dd.stores.fr) + '</td>' +
-        '<td class="num">' + fmt(dd.stores.dir) + '</td>' +
-        '<td class="num">' + fmt(dd.avg[0]) + ' ~ ' + fmt(dd.avg[1]) + '</td>' +
-        '<td class="num">' + fmt(dd.area[0]) + ' ~ ' + fmt(dd.area[1]) + '</td>' +
-        '<td class="num">' + fmt(dd.estAnnual[0]) + ' ~ ' + fmt(dd.estAnnual[1]) + '</td>' +
-      '</tr>';
+      return '<div class="cmp-r' + (b.id === state.id ? " sel" : "") + '">' +
+        '<div class="cmp-b"><b>' + b.brand + '</b><span class="tag">' + b.cat + '</span></div>' +
+        '<div class="cmp-m">' +
+          '<span>가맹점<b>' + fmt(dd.stores.fr) + '</b></span>' +
+          '<span>직영점<b>' + fmt(dd.stores.dir) + '</b></span>' +
+          '<span>' + d.regionKey + ' 연매출<b>' + fmt(dd.avg[0]) + ' ~ ' + fmt(dd.avg[1]) + '</b></span>' +
+          '<span>3.3㎡당<b>' + fmt(dd.area[0]) + ' ~ ' + fmt(dd.area[1]) + '</b></span>' +
+          '<span>' + pyLabel + '평 환산<b>' + fmt(dd.estAnnual[0]) + ' ~ ' + fmt(dd.estAnnual[1]) + '</b></span>' +
+        '</div></div>';
     }).join("");
-    $("compareBody").innerHTML =
-      '<div class="tbl-wrap"><table class="data"><thead><tr>' +
-      '<th>브랜드</th><th>업종</th><th>가맹점</th><th>직영점</th>' +
-      '<th>' + d.regionKey + ' 연매출(만원)</th><th>3.3㎡당(만원)</th><th>' + (Number.isInteger(pyeong)?pyeong:pyeong.toFixed(1)) + '평 환산(만원)</th>' +
-      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+    $("compareBody").innerHTML = '<div class="cmp">' + rows + '</div>' +
+      '<p class="pnote" style="margin-top:8px">단위 만원 · 연매출과 3.3㎡당 값은 샘플 데이터입니다.</p>';
 
     syncChips();
   }
@@ -970,7 +989,7 @@ if (typeof module !== "undefined" && module.exports){
     var bodyTxt = document.getElementById("resultBody").textContent;
     add("결과에 NaN/undefined 없음", bodyTxt.indexOf("NaN") < 0 && bodyTxt.indexOf("undefined") < 0);
     add("결과에 브랜드명 표시", bodyTxt.indexOf("데일리커피") >= 0);
-    var compareRows = document.querySelectorAll("#compareBody tbody tr").length;
+    var compareRows = document.querySelectorAll("#compareBody .cmp-r").length;
     add("비교 표 행 렌더", compareRows >= 2, compareRows + "행");
     var dataRows = document.querySelectorAll("#dataBody tr").length;
     add("데이터 표 8행", dataRows === 8, dataRows + "행");
