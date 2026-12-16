@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>생활약차 가맹·샵인샵 상담 | 달콤한오후 · 꽃다지맘 × 피클 스튜디오</title>
+<meta name="description" content="15년 수제 생활약차 달콤한오후 · 꽃다지맘과 피클 스튜디오의 파트너십 안내. 실제 입점 사례(카페 마농코히 Tea Club, Misty 수제차)의 메뉴판, 본점 판매가, 샵인샵 물품공급과 단독 공방·찻집 두 가지 트랙, 상담 신청서를 한 페이지에 담았습니다.">
+<meta name="keywords" content="생활약차, 달콤한오후, 꽃다지맘, 샵인샵, 가맹 상담, Tea Club, 마농코히, 수제차, 수제청, 전통다과, 공방 클래스, 피클 스튜디오">
+<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<meta name="theme-color" content="#FAF7F1">
+<link rel="canonical" href="https://conpartner.github.io/franchise.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
+<meta property="og:title" content="생활약차 가맹·샵인샵 상담 | 달콤한오후 · 꽃다지맘 × 피클 스튜디오">
+<meta property="og:description" content="커피 대신 매일 마시는 건강한 한 잔. 실제 입점 메뉴판과 본점 판매가로 안내하는 생활약차 샵인샵·단독 공방 파트너십.">
+<meta property="og:url" content="https://conpartner.github.io/franchise.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://conpartner.github.io/assets/life-tea/hero-store.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   생활약차 가맹·샵인샵 상담 페이지 — 피클 스튜디오 웹 표준
+   · 메인 바탕(종이 톤) + 상단 컨트롤박스만 다크 잉크 #0B1220
+   · 알약 높이 37px · 글자 13px/800 · 화면 상단 고정(sticky)
+   · 노션 스타일 접이식 카드 · 글머리 기호 없음
+   ══════════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#FAF7F1;
+  --card:#FFFFFF;
+  --ink:#16233B;
+  --navy:#1C2D46;
+  --body:#33405A;
+  --muted:#6B7382;
+  --line:rgba(22,35,59,.10);
+  --line2:rgba(22,35,59,.18);
+  --accent:#E85D22;
+  --accent-soft:#FFF1E9;
+  --leaf:#2E6B4F;
+  --leaf-soft:#EDF4EF;
+  --gold:#B7791F;
+  --gold-soft:#FBF3E6;
+  --cb-bar:#FAF7F1;      /* = 메인부(body) 배경과 동일 */
+  --cb-ink-bg:#0B1220;
+  --cb-h:0px;
+  --r:20px;
+  --shadow:0 10px 26px rgba(22,35,59,.06), 0 1px 3px rgba(22,35,59,.05);
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","Helvetica Neue",Arial,"Liberation Sans",system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  font-size:17px;
+  -webkit-text-size-adjust:100%;
+  background:var(--paper);
+  color-scheme:light;
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(var(--cb-h) + 10px);
+}
+body{
+  margin:0;
+  padding:0;
+  background:var(--paper);
+  color:var(--body);
+  font-family:var(--font);
+  font-size:1rem;
+  line-height:1.66;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+strong,b{color:var(--ink);font-weight:800}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,93,34,.32)}
+a:active{opacity:.72}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.page{max-width:920px;margin:0 auto;padding:0 14px 44px}
+@media (min-width:760px){ .page{padding:0 22px 56px} }
+
+/* ── 상단 컨트롤바 표준 ─────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:120;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  background-color:var(--cb-bar);
+  border-bottom:1px solid var(--line);
+  padding:8px 0 7px;
+  margin:0 -14px 0;
+  padding-left:14px;padding-right:14px;
+}
+@media (min-width:560px){
+  .topbar{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
+}
+.brand{
+  display:inline-flex;align-items:center;gap:6px;justify-self:start;min-width:0;max-width:100%;
+  font-size:min(.62rem,3vw);font-weight:800;letter-spacing:.06em;
+  color:var(--leaf);background:var(--leaf-soft);
+  border:1px solid rgba(46,107,79,.24);border-radius:999px;
+  padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > *{
+  min-width:0;width:100%;height:37px;min-height:37px;max-height:37px;
+  border-radius:999px;
+  background-color:var(--cb-ink-bg);
+  border:1px solid var(--cb-ink-bg);
+  color:#FFFFFF;
+  box-shadow:0 1px 2px rgba(2,6,23,.12);
+}
+@media (min-width:560px){ .ctrls{justify-self:end;max-width:430px;width:100%} }
+.pill{
+  display:flex;align-items:center;justify-content:center;
+  padding:0 4px;font-size:min(13px,3.35vw);font-weight:800;
+  cursor:pointer;line-height:1.1;white-space:nowrap;overflow:hidden;font-family:inherit;
+}
+.pill span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.pill:hover{background-color:#1B2942 !important;border-color:#1B2942 !important}
+.pill[aria-pressed="true"]{background-color:#FFFFFF !important;border-color:#0B1220 !important;color:#0B1220 !important}
+.fsgrp{display:flex;align-items:center;justify-content:center;padding:0 2px;overflow:hidden}
+.fsb{
+  flex:0 0 auto;border:0 !important;background:transparent !important;box-shadow:none !important;
+  height:31px;min-height:31px;padding:0 3px;display:inline-flex;align-items:center;justify-content:center;
+  font-family:inherit;font-size:min(13px,3.35vw);font-weight:800;color:#FFFFFF;cursor:pointer;line-height:1;
+  white-space:nowrap;
+}
+.fsb i{font-style:normal;font-size:min(11px,2.9vw);padding-left:1px}
+.fsb:hover{background-color:rgba(255,255,255,.16) !important;border-radius:999px}
+.fsb:disabled{opacity:.34;cursor:default}
+.fsv{
+  flex:0 0 auto;min-width:2.5em;text-align:center;font-size:min(11px,2.9vw);font-weight:800;
+  color:#FFFFFF;font-variant-numeric:tabular-nums;direction:ltr;
+}
+.langsel{
+  appearance:none;-webkit-appearance:none;
+  padding:0 16px 0 6px;text-align:center;text-align-last:center;
+  font-family:inherit;font-size:min(12px,3.1vw);font-weight:800;
+  cursor:pointer;text-overflow:ellipsis;white-space:nowrap;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center;background-size:9px 9px;
+}
+.langsel option{color:#0B1220;background:#FFFFFF}
+
+/* ── 히어로 ─────────────────────────────────────────────────── */
+.hero{
+  margin:12px 0 0;padding:18px 16px 16px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FDF8F0 100%);
+  border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;max-width:100%;
+  font-size:min(.66rem,3vw);font-weight:800;letter-spacing:.1em;color:var(--accent);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.kicker i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+h1{
+  margin:8px 0 0;color:var(--ink);
+  font-size:clamp(1.7rem,7.4vw,2.35rem);line-height:1.16;letter-spacing:-.03em;font-weight:800;
+}
+.hero-sub{margin:8px 0 0;font-size:1.02rem;font-weight:800;color:var(--leaf);letter-spacing:-.01em}
+.lead{margin:10px 0 0;font-size:.9rem;line-height:1.7;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.chip{
+  display:inline-block;font-size:.7rem;font-weight:700;color:var(--navy);
+  background:#fff;border:1px solid var(--line2);border-radius:999px;padding:4px 10px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-width:0;gap:6px;
+  border-radius:12px;padding:11px 15px;font-size:.84rem;font-weight:800;line-height:1.3;
+  border:1px solid transparent;text-align:center;font-family:inherit;
+}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);border-bottom-color:var(--accent)}
+.btn-primary:active{background:#cf4f1a}
+.btn-ghost{background:#fff;color:var(--navy);border-color:var(--line2)}
+.btn-ghost:active{color:var(--accent);border-color:var(--accent)}
+.btn-small{padding:9px 13px;font-size:.8rem}
+.photo{margin:14px 0 0}
+.photo img{
+  display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);
+  background:#F1EDE4;
+}
+.hero .photo img{aspect-ratio:16/10;object-fit:cover;object-position:center 38%}
+@media (min-width:760px){ .hero .photo img{aspect-ratio:16/8.2} }
+.photo figcaption{margin:6px 0 0;font-size:.72rem;line-height:1.5;color:var(--muted)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 0}
+@media (min-width:560px){ .facts{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0}
+.fact b{display:block;font-size:1.16rem;line-height:1.2;color:var(--accent);letter-spacing:-.02em}
+.fact span{display:block;margin:3px 0 0;font-size:.68rem;line-height:1.4;color:var(--muted)}
+.hero-note{margin:10px 0 0;font-size:.7rem;line-height:1.55;color:var(--muted)}
+
+/* ── 접이식 카드(노션 스타일) ───────────────────────────────── */
+.main{display:grid;gap:10px;margin:12px 0 0}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);overflow:hidden;min-width:0;
+}
+.tg-head{
+  width:100%;display:flex;align-items:center;gap:10px;text-align:left;
+  background:transparent;border:0;padding:14px;cursor:pointer;min-width:0;font-family:inherit;
+}
+.tg-idx{
+  flex:0 0 auto;font-size:.64rem;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border:1px solid rgba(232,93,34,.22);border-radius:7px;
+  padding:3px 6px;line-height:1.2;font-variant-numeric:tabular-nums;
+}
+.tg-t{flex:1 1 auto;min-width:0;font-size:.98rem;font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:-.01em}
+.chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease}
+.card.open > .tg-head .chev{transform:rotate(180deg)}
+.tg-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s ease, visibility 0s linear .26s}
+.card.open > .tg-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .26s ease, visibility 0s linear 0s}
+.tg-in{overflow:hidden;min-height:0}
+.tg-pad{padding:0 14px 16px}
+
+/* ── 본문 요소 ─────────────────────────────────────────────── */
+.sub{margin:16px 0 8px;font-size:.86rem;font-weight:800;color:var(--leaf);letter-spacing:.01em}
+.sub:first-child{margin-top:2px}
+.txt{margin:0 0 10px;font-size:.88rem;line-height:1.72}
+.txt:last-child{margin-bottom:0}
+.note{
+  margin:12px 0 0;padding:12px 13px;border:1px solid var(--line2);border-radius:14px;
+  background:#F8FAFC;font-size:.78rem;line-height:1.62;color:var(--muted);
+}
+.note b{color:var(--navy)}
+.note.warm{background:#FFF8F1;border-color:rgba(232,93,34,.28)}
+.note.warm b{color:#A8400E}
+.note.leaf{background:var(--leaf-soft);border-color:rgba(46,107,79,.24)}
+.note.leaf b{color:var(--leaf)}
+.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+.photos figure{margin:0;min-width:0}
+.photos img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid var(--line);background:#F1EDE4}
+.photos figure.crop img{aspect-ratio:4/3;object-fit:cover;object-position:center}
+.photos figcaption{margin:5px 0 0;font-size:.7rem;line-height:1.45;color:var(--muted)}
+.photos .wide{grid-column:1 / -1}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem;line-height:1.55;min-width:0}
+.tbl caption{caption-side:top;text-align:left;font-size:.74rem;line-height:1.5;color:var(--muted);padding:0 0 7px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+.tbl thead th{background:#F7F3EA;color:var(--navy);font-weight:800;font-size:.78rem;white-space:nowrap}
+.tbl tbody th{background:#FCFAF5;color:var(--navy);font-weight:800;white-space:nowrap;width:1%}
+.tbl td.num{text-align:right;white-space:nowrap;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tracks{display:grid;gap:10px;margin:12px 0 0}
+@media (min-width:700px){ .tracks{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.track{border:1px solid var(--line2);border-radius:16px;padding:14px;min-width:0}
+.track.a{background:var(--leaf-soft);border-color:rgba(46,107,79,.3)}
+.track.b{background:var(--gold-soft);border-color:rgba(183,121,31,.3)}
+.track h3{margin:8px 0 0;font-size:.96rem;line-height:1.4;color:var(--ink)}
+.track .tagline{display:inline-block;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px}
+.track.a .tagline{background:#fff;color:var(--leaf);border:1px solid rgba(46,107,79,.3)}
+.track.b .tagline{background:#fff;color:var(--gold);border:1px solid rgba(183,121,31,.3)}
+.track p{margin:8px 0 0;font-size:.8rem;line-height:1.66}
+.track .who{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.track .starter{margin:9px 0 0;padding:9px 11px;border:1px dashed rgba(46,107,79,.5);border-radius:11px;background:#fff;font-size:.79rem;font-weight:800;color:var(--leaf);line-height:1.6}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
+@media (min-width:620px){ .products{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (min-width:880px){ .products{grid-template-columns:repeat(5,minmax(0,1fr))} }
+.products figure{margin:0;background:#FCFAF5;border:1px solid var(--line);border-radius:14px;padding:8px;min-width:0}
+.products img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+.products figcaption{margin:5px 0 0;font-size:.68rem;line-height:1.4;color:var(--muted);text-align:center}
+.partners{display:grid;gap:8px;margin:10px 0 0}
+@media (min-width:620px){ .partners{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.partner{border:1px solid var(--line);border-radius:14px;background:#FCFAF5;padding:11px 13px;min-width:0}
+.partner b{display:block;font-size:.88rem;line-height:1.4;color:var(--ink)}
+.partner span{display:block;margin:3px 0 0;font-size:.76rem;line-height:1.55;color:var(--muted)}
+.steps{list-style:none;margin:12px 0 0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 16px 42px;margin:0 0 0 14px;border-left:2px solid var(--line)}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li::before{
+  counter-increment:st;content:counter(st);
+  position:absolute;left:-15px;top:-1px;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:.8rem;font-weight:800;line-height:28px;text-align:center;
+}
+.steps h4{margin:0 0 3px;font-size:.88rem;color:var(--ink)}
+.steps p{margin:0;font-size:.8rem;line-height:1.62;color:var(--body)}
+.faq{display:grid;gap:8px;margin:12px 0 0}
+.faq details{border:1px solid var(--line);border-radius:14px;background:#FCFAF5;overflow:hidden}
+.faq details[open]{background:#fff;border-color:var(--line2)}
+.faq summary{
+  list-style:none;cursor:pointer;position:relative;padding:13px 40px 13px 14px;
+  font-size:.86rem;font-weight:800;color:var(--ink);line-height:1.5;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:15px;top:10px;font-size:1.2rem;font-weight:700;color:var(--accent);line-height:1.4}
+.faq details[open] summary::after{content:"−"}
+.faq .a{padding:0 14px 14px;font-size:.8rem;line-height:1.7;color:var(--muted)}
+.faq .a p{margin:0 0 8px}
+.faq .a p:last-child{margin-bottom:0}
+.faq .a b{color:var(--navy)}
+
+/* ── 상담 신청 폼 ──────────────────────────────────────────── */
+.apply{
+  margin:12px 0 0;padding:18px 15px 16px;border-radius:22px;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FBF6EC 100%);
+  border:2px solid rgba(232,93,34,.32);box-shadow:var(--shadow);
+  scroll-margin-top:calc(var(--cb-h) + 12px);
+}
+.apply h2{margin:0;font-size:1.16rem;line-height:1.35;color:var(--ink);letter-spacing:-.02em}
+.apply .ap-lead{margin:8px 0 0;font-size:.84rem;line-height:1.65;color:var(--body)}
+.form{display:grid;gap:12px;margin:14px 0 0}
+.field{min-width:0}
+.field > label{display:block;margin:0 0 6px;font-size:.82rem;font-weight:800;color:var(--ink)}
+.field .hint{font-weight:700;font-size:.72rem;color:var(--muted)}
+.field .req{color:var(--accent)}
+input[type="text"],input[type="tel"],input[type="email"],textarea,select{
+  width:100%;max-width:100%;font-family:inherit;font-size:.9rem;line-height:1.5;
+  color:var(--ink);background:#fff;
+  border:1px solid var(--line2);border-radius:12px;padding:11px 12px;
+}
+textarea{min-height:112px;resize:vertical}
+::placeholder{color:#9AA1AE}
+.radios{display:grid;gap:8px}
+.radio{
+  display:flex;gap:9px;align-items:flex-start;
+  border:1px solid var(--line2);border-radius:12px;background:#fff;padding:10px 12px;cursor:pointer;
+}
+.radio input{margin:3px 0 0;flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent)}
+.radio span{display:block;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.4}
+.radio small{display:block;margin:2px 0 0;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.45}
+.radio:has(input:checked){border-color:var(--accent);background:#FFF7F0}
+.consent{display:flex;gap:9px;align-items:flex-start}
+.consent input{margin:3px 0 0;flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent)}
+.consent span{font-size:.76rem;line-height:1.6;color:var(--muted)}
+.consent b{color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+.actions .btn{flex:1 1 190px}
+.status{margin:0;min-height:1.4em;font-size:.78rem;font-weight:800;line-height:1.5;color:var(--leaf)}
+.status.err{color:#B42318}
+.apply-note{margin:12px 0 0;font-size:.72rem;line-height:1.6;color:var(--muted)}
+
+/* ── 하단 ─────────────────────────────────────────────────── */
+.guide{margin:14px 0 0;padding:16px 15px;border-radius:18px;background:#F3EFE6;border:1px solid var(--line)}
+.guide h2{margin:0 0 8px;font-size:.92rem;color:var(--navy)}
+.guide p{margin:0 0 8px;font-size:.78rem;line-height:1.66;color:var(--body)}
+.guide p:last-child{margin-bottom:0}
+.site-foot{margin:22px 0 0;text-align:center;font-size:.72rem;line-height:1.7;color:var(--muted)}
+.site-foot .links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:8px 0 0}
+.site-foot .links a{color:var(--navy);border-bottom:1px solid rgba(28,45,70,.24);font-weight:700}
+.site-foot .slogan{margin:8px 0 0;font-family:"Noto Serif KR",Georgia,"Times New Roman",serif;letter-spacing:.2em;font-size:.7rem;color:var(--muted)}
+.skip{position:absolute;left:-9999px}
+.toast{
+  position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(12px);
+  z-index:200;max-width:calc(100% - 32px);
+  background:#0B1220;color:#fff;border-radius:999px;padding:10px 18px;
+  font-size:.78rem;font-weight:700;line-height:1.4;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .18s ease, transform .18s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<style id="caret-standard">
+/* ── 입력 커서 · 텍스트 선택(복사) 표준 ─────────────────────── */
+:root{
+  --caret-ink:#9A3412;
+  --caret-ring:#9A3412;
+  --sel-bg:rgba(232,93,34,.24);
+}
+input, textarea, select,
+[contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"]{
+  caret-color: var(--caret-ink) !important;
+  -webkit-user-select: text; user-select: text;
+  -webkit-touch-callout: default;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body{ -webkit-user-select: text; user-select: text; }
+input::selection, textarea::selection,
+[contenteditable=""]::selection, [contenteditable="true"]::selection,
+[contenteditable="plaintext-only"]::selection{ background: var(--sel-bg); color: inherit; }
+input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px solid var(--caret-ring); outline-offset: 1px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">상담 신청서로 바로 가기</a>
+<div class="page">
+
+  <!-- ── 상단 컨트롤바 ─────────────────────────────────────── -->
+  <div class="topbar">
+    <span class="brand" data-i18n="top.brand">🍵 생활약차 파트너십 · PICKLE STUDIO</span>
+    <div class="ctrls">
+      <button class="pill" id="expandAll" type="button" aria-pressed="true" data-i18n-aria="top.expand" aria-label="모두 접기">
+        <span id="expandAllT" data-i18n="top.collapse">모두 접기</span>
+      </button>
+      <div class="fsgrp" role="group" data-i18n-aria="top.fsLab" aria-label="글씨 크기">
+        <button class="fsb" id="fsDown" type="button" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal" aria-live="polite">100%</span>
+        <button class="fsb" id="fsUp" type="button" aria-label="가+">가<i>+</i></button>
+      </div>
+      <select class="langsel" id="langSel" data-i18n-aria="top.langLab" aria-label="언어">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ── 히어로 ───────────────────────────────────────────── -->
+  <header class="hero">
+    <p class="kicker"><i></i><span data-i18n="hero.kicker">PARTNERSHIP · 달콤한오후 × 피클 스튜디오</span></p>
+    <h1 data-i18n="hero.h1">커피 대신 매일 마시는 건강한 한 잔</h1>
+    <p class="hero-sub" data-i18n="hero.sub">달콤한오후 · 꽃다지맘 생활약차 파트너십</p>
+    <p class="lead" data-i18n="hero.lead">15년 동안 수제로 만들어 온 생활약차를, 동네 카페와 찻집에서 함께 팔 수 있도록 정리했습니다. 실제 입점 매장의 메뉴판과 본점 판매가를 그대로 공개하고, 상담은 아래 신청서로 받습니다.</p>
+    <div class="chips">
+      <span class="chip" data-i18n="hero.chip1">무카페인 생활약차</span>
+      <span class="chip" data-i18n="hero.chip2">수제 잼·청·식초</span>
+      <span class="chip" data-i18n="hero.chip3">전통 다과</span>
+      <span class="chip" data-i18n="hero.chip4">공방 클래스</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#apply" data-i18n="hero.cta1">가맹·샵인샵 상담 신청</a>
+      <a class="btn btn-ghost" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener" data-i18n="hero.cta2">카카오톡 채널</a>
+      <a class="btn btn-ghost" href="mailto:jinhonet@gmail.com?subject=%5B%EC%83%9D%ED%99%9C%EC%95%BD%EC%B0%A8%20%EC%83%81%EB%8B%B4%5D" data-i18n="hero.cta3">이메일 문의</a>
+    </div>
+    <figure class="photo">
+      <img src="assets/life-tea/hero-store.jpg" width="1170" height="860" alt="달콤한오후 · 꽃다지맘 생활약차 본점 매장 외관" fetchpriority="high" decoding="async">
+      <figcaption data-i18n="hero.imgcap">본점 매장 외관 — 경기 부천시 원종동 (달콤한오후 · 꽃다지맘 생활약차)</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b data-i18n="hero.f1v">15년</b><span data-i18n="hero.f1">매일 만드는 수제 생활약차</span></div>
+      <div class="fact"><b data-i18n="hero.f2v">2가지</b><span data-i18n="hero.f2">샵인샵 · 단독 공방 트랙</span></div>
+      <div class="fact"><b data-i18n="hero.f3v">4,000~6,000원</b><span data-i18n="hero.f3">본점 생활약차 한 잔</span></div>
+      <div class="fact"><b data-i18n="hero.f4v">6,000~7,000원</b><span data-i18n="hero.f4">입점 매장 수제약차 판매가</span></div>
+    </div>
+    <p class="hero-note" data-i18n="hero.note">표시 가격은 2026년 12월 기준 본점과 입점 매장의 실제 판매가입니다. 이 페이지에는 예상 매출·예상 수익을 기재하지 않습니다.</p>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ── 1. 브랜드 스토리 ───────────────────────────────── -->
+    <section class="card open" id="story">
+      <button class="tg-head" type="button" aria-expanded="true" aria-controls="story-b">
+        <span class="tg-idx">01</span>
+        <span class="tg-t" data-i18n="s1.title">브랜드 스토리 — 15년, 매일 만들어 온 생활약차</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="story-b"><div class="tg-in"><div class="tg-pad">
+        <h3 class="sub" data-i18n="s1.sub1">생활약차란</h3>
+        <p class="txt" data-i18n="s1.p1">건강 증진이나 치료를 목적으로 진하게 달여 마시는 전통 한방차와 달리, 생활약차는 카페인 음료나 맹물 대신 매일 편하게 마시는 건강 음료입니다. 달콤한오후 · 꽃다지맘은 2011년부터 15년 동안, 생활 속에서 쉽게 구할 수 있는 식재료로 이 차를 만들어 왔습니다.</p>
+        <h3 class="sub" data-i18n="s1.sub2">직접 만드는 것</h3>
+        <p class="txt" data-i18n="s1.p2">차, 잼, 청, 식초, 전통 다과를 모두 수제로 만듭니다. 매장에서 바로 마시는 음료와 집에 가져가는 병·봉투 제품을 같은 공방에서 만듭니다. 매장에서 쓰는 재료와 판매하는 제품이 같다는 뜻입니다.</p>
+        <h3 class="sub" data-i18n="s1.sub3">공방 클래스</h3>
+        <p class="txt" data-i18n="s1.p3">공방 전문 찻집으로 생활약차, 수제 잼, 수제 청, 수제 식초, 전통 다과 다섯 과정의 클래스를 운영하고 각 과정 단과반도 엽니다. 파트너 매장에는 이 클래스 과정을 그대로 안내할 수 있습니다.</p>
+        <div class="photos">
+          <figure class="crop">
+            <img src="assets/life-tea/brand-drawing.jpg" width="840" height="579" alt="달콤한오후 매장을 그린 수채화" loading="lazy" decoding="async">
+            <figcaption data-i18n="s1.cap1">매장을 그린 수채화 (작가 석민경, 2023)</figcaption>
+          </figure>
+          <figure class="crop">
+            <img src="assets/life-tea/store-interior.jpg" width="900" height="1200" alt="본점 매장 안 수제차 진열 선반" loading="lazy" decoding="async">
+            <figcaption data-i18n="s1.cap2">매장 안 — 수제차와 병 제품 진열</figcaption>
+          </figure>
+          <figure class="wide">
+            <img src="assets/life-tea/tea-bottles.jpg" width="900" height="674" alt="수제청 병 제품 다섯 종" loading="lazy" decoding="async">
+            <figcaption data-i18n="s1.cap3">수제청 — 딸기, 사과, 귤, 석류, 패션후르츠</figcaption>
+          </figure>
+        </div>
+        <p class="note" data-i18n="s1.note">사진은 본점(경기 부천시 원종동) 매장과 제품을 직접 촬영한 것입니다.</p>
+      </div></div></div>
+    </section>
+
+    <!-- ── 2. 실제 입점 사례 ──────────────────────────────── -->
+    <section class="card open" id="case">
+      <button class="tg-head" type="button" aria-expanded="true" aria-controls="case-b">
+        <span class="tg-idx">02</span>
+        <span class="tg-t" data-i18n="s2.title">실제 입점 사례 — 마농코히 · Misty 수제차 · 커피말고 Tea · 커피향기</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="case-b"><div class="tg-in"><div class="tg-pad">
+        <h3 class="sub" data-i18n="s2.sub1">카페 마농코히 — 부천 까치울역 인근</h3>
+        <p class="txt" data-i18n="s2.p1">카페 마농코히는 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더했습니다. 겨울 시즌에는 수제건강약차를 6,000~7,000원, 수제청 음료를 HOT 6,500원 · ICE 7,000원에 팔고 있습니다. 메뉴판에는 원료와 그 효능을 적은 설명을 함께 붙였습니다.</p>
+        <div class="photos">
+          <figure class="wide">
+            <img src="assets/life-tea/partner-winter.jpg" width="1000" height="1000" alt="카페 마농코히 겨울 시즌 한정 메뉴판" loading="lazy" decoding="async">
+            <figcaption data-i18n="s2.cap1">카페 마농코히 겨울 시즌 한정 메뉴판 (실제 촬영)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/partner-teaclub.jpg" width="860" height="1147" alt="카페마농코히 Tea Club 메뉴판과 수제차 병" loading="lazy" decoding="async">
+            <figcaption data-i18n="s2.cap2">카페마농코히 Tea Club 메뉴판과 수제차 병</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/partner-misty.jpg" width="860" height="1147" alt="Misty 수제차 메뉴판" loading="lazy" decoding="async">
+            <figcaption data-i18n="s2.cap3">제휴 찻집에서 쓰인 Misty 수제차 메뉴판</figcaption>
+          </figure>
+        </div>
+        <div class="table-scroll">
+          <table class="tbl">
+            <caption data-i18n="s2.tblcap">카페 마농코히 겨울 시즌 한정 메뉴판에 적힌 실제 판매가 (2026년 11월 촬영)</caption>
+            <thead><tr><th data-i18n="s2.th1">메뉴</th><th data-i18n="s2.th2">내용</th><th style="text-align:right" data-i18n="s2.th3">판매가</th></tr></thead>
+            <tbody>
+              <tr><th>카모마일</th><td data-i18n="s2.r1d">수제건강약차</td><td class="num">6,000원</td></tr>
+              <tr><th>당귀상화차</th><td data-i18n="s2.r2d">진피, 황기, 여주를 넣은 차</td><td class="num">6,000원</td></tr>
+              <tr><th>감기차</th><td data-i18n="s2.r3d">배, 도라지, 생강</td><td class="num">6,000원</td></tr>
+              <tr><th>건강생약차</th><td data-i18n="s2.r4d">주문 즉시 끓여 드리는 차 (15~20분 소요)</td><td class="num">7,000원</td></tr>
+              <tr><th>석류차</th><td data-i18n="s2.r5d">수제청 · HOT / ICE</td><td class="num">6,500 / 7,000원</td></tr>
+              <tr><th>레몬생강차</th><td data-i18n="s2.r6d">수제청 · HOT / ICE</td><td class="num">6,500 / 7,000원</td></tr>
+              <tr><th>감귤차</th><td data-i18n="s2.r7d">수제청 · HOT / ICE</td><td class="num">6,500 / 7,000원</td></tr>
+              <tr><th>쑥고구마 라떼</th><td data-i18n="s2.r8d">수제건강약차 응용 메뉴</td><td class="num">6,500원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s2.sub2">Misty 수제차 — 제휴 찻집 메뉴 구성</h3>
+        <p class="txt" data-i18n="s2.p2">제휴 찻집에서 실제로 쓰인 Misty 수제차 메뉴판입니다. 티백과 청으로 만들 수 있는 차를 4,000~6,000원대에 팔고, 원료와 효능을 메뉴 이름 옆에 적었습니다.</p>
+        <div class="table-scroll">
+          <table class="tbl">
+            <caption data-i18n="s2.tbl2cap">Misty 수제차 메뉴판의 실제 판매가</caption>
+            <thead><tr><th data-i18n="s2.th1">메뉴</th><th data-i18n="s2.th4">원료</th><th style="text-align:right" data-i18n="s2.th3">판매가</th></tr></thead>
+            <tbody>
+              <tr><th>수제대추차</th><td data-i18n="s2.m1d">계절 메뉴</td><td class="num">6,000원</td></tr>
+              <tr><th>상화차</th><td data-i18n="s2.m2d">상화</td><td class="num">6,000원</td></tr>
+              <tr><th>감기차</th><td data-i18n="s2.m3d">생강과 감기 관리에 좋은 원료</td><td class="num">5,000원</td></tr>
+              <tr><th>우엉차</th><td data-i18n="s2.m4d">우엉</td><td class="num">4,000원</td></tr>
+              <tr><th>쑥우엉차</th><td data-i18n="s2.m5d">쑥, 우엉</td><td class="num">4,500원</td></tr>
+              <tr><th>골피차</th><td data-i18n="s2.m6d">골피</td><td class="num">4,000원</td></tr>
+              <tr><th>비트차</th><td data-i18n="s2.m7d">비트</td><td class="num">4,000원</td></tr>
+              <tr><th>작두콩차</th><td data-i18n="s2.m8d">작두콩</td><td class="num">4,000원</td></tr>
+              <tr><th>미인차</th><td data-i18n="s2.m9d">골피, 연잎</td><td class="num">4,500원</td></tr>
+              <tr><th>달콤한오후차</th><td data-i18n="s2.m10d">골피, 우엉, 시나몬</td><td class="num">5,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s2.sub3">샵인샵에서 통한 이유 — 다시 우려 마시는 천연 티백</h3>
+        <p class="txt" data-i18n="s2.p3">마농코히 메뉴판에는 "다 마신 차는 뜨거운 물을 부어서 다시 우려 마실 수 있는 천연 티백 포장"이라고 적혀 있습니다. 한 잔을 시켜도 두 번 우려 마시는 경험이 남고, 매장은 원료를 그대로 보여 줄 수 있습니다. 티백과 청을 같은 공방에서 만들어 보내므로, 매장에서는 데우고 따르는 일만 하면 됩니다.</p>
+        <h3 class="sub" data-i18n="s2.sub4">샵인샵 입점·제휴 파트너</h3>
+        <p class="txt" data-i18n="s2.p4">지금까지 샵인샵과 제휴로 생활약차를 함께 판매하고 있는 매장입니다.</p>
+        <div class="partners">
+          <div class="partner"><b>카페 마농코히</b><span data-i18n="s2.pad1">부천 까치울역 인근 · Tea Club 코너 운영, 겨울 시즌 수제건강약차 6,000~7,000원</span></div>
+          <div class="partner"><b>Misty 수제차</b><span data-i18n="s2.pad2">제휴 찻집에서 운영 중인 수제차 메뉴, 한 잔 4,000~6,000원대</span></div>
+          <div class="partner"><b>커피말고 Tea</b><span data-i18n="s2.pad3">샵인샵 입점 제휴 매장</span></div>
+          <div class="partner"><b>커피향기</b><span data-i18n="s2.pad4">샵인샵 입점 제휴 매장</span></div>
+        </div>
+        <p class="note" data-i18n="s2.note2">파트너 매장의 상세 메뉴와 사진은 상담에서 더 보여 드립니다. 매장 사정에 따라 운영 메뉴는 달라질 수 있습니다.</p>
+        <p class="note" data-i18n="s2.note">사진과 표시 가격은 실제 입점 매장의 메뉴판을 촬영한 것이며, 값은 해당 매장이 정한 판매가입니다. 본점 판매가는 아래 상품 안내에서 따로 적었습니다.</p>
+      </div></div></div>
+    </section>
+    <!-- ── 3. 두 가지 트랙 ─────────────────────────────────── -->
+    <section class="card open" id="tracks">
+      <button class="tg-head" type="button" aria-expanded="true" aria-controls="tracks-b">
+        <span class="tg-idx">03</span>
+        <span class="tg-t" data-i18n="s3.title">두 가지 파트너십 트랙 — 물품공급 샵인샵 / 단독 공방·찻집</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="tracks-b"><div class="tg-in"><div class="tg-pad">
+        <p class="txt" data-i18n="s3.lead">성격이 다른 두 가지입니다. 가맹 계약이 아닌 물품 공급 제휴와, 가맹사업법 절차를 거치는 단독 개설을 섞지 않고 따로 적었습니다.</p>
+        <div class="tracks">
+          <div class="track a">
+            <span class="tagline" data-i18n="s3.a.tag">지금 바로 상담 가능</span>
+            <h3 data-i18n="s3.a.h">Track A · 물품공급 샵인샵 (Tea 코너)</h3>
+            <p data-i18n="s3.a.p">기존 카페·매장의 메뉴 한 칸에 Tea 코너를 더합니다. 인테리어를 바꾸지 않고 티백, 청, 다과를 공급받아 팝니다. 가맹 계약이나 가맹비가 아니라 물품 공급과 판매 제휴이며, 상담 후 수량과 조건을 정해 바로 시작할 수 있습니다.</p>
+            <p class="starter" data-i18n="s3.a.starter">전 품목을 한꺼번에 들이지 않습니다. 잘 나가는 시그니처 3~5종 스타터 팩으로 시작하고, 판매를 보며 품목을 늘려 갑니다.</p>
+            <p class="who" data-i18n="s3.a.who">이런 매장에 맞습니다 — 커피를 이미 팔고 있고, 무카페인 음료를 찾는 손님이 있는 매장. 전기포트와 컵만 있으면 됩니다.</p>
+          </div>
+          <div class="track b">
+            <span class="tagline" data-i18n="s3.b.tag">절차 안내 후 개설</span>
+            <h3 data-i18n="s3.b.h">Track B · 단독 생활약차 공방·찻집</h3>
+            <p data-i18n="s3.b.p">브랜드를 걸고 단독 매장을 여는 방식입니다. 음료 판매, 병·봉투 제품 판매, 공방 클래스 세 가지 접점을 함께 운영합니다. 다만 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집과 계약을 할 수 있으므로, 지금은 상담 접수와 절차 안내 단계입니다.</p>
+            <p class="who" data-i18n="s3.b.who">이런 분께 맞습니다 — 매장을 새로 열 계획이 있고, 공방 클래스까지 직접 운영하려는 분.</p>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="tbl">
+            <caption data-i18n="s3.tblcap">두 트랙의 차이</caption>
+            <thead><tr><th data-i18n="s3.th1">구분</th><th data-i18n="s3.th2">Track A 샵인샵</th><th data-i18n="s3.th3">Track B 단독 개설</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s3.k1">계약 성격</th><td data-i18n="s3.v1a">물품 공급·판매 제휴 (가맹 아님)</td><td data-i18n="s3.v1b">가맹 계약 (가맹사업법 적용)</td></tr>
+              <tr><th data-i18n="s3.k2">공간</th><td data-i18n="s3.v2a">기존 매장 일부에 Tea 코너</td><td data-i18n="s3.v2b">독립 매장</td></tr>
+              <tr><th data-i18n="s3.k3">인테리어</th><td data-i18n="s3.v3a">그대로 사용</td><td data-i18n="s3.v3b">매장 구성 필요</td></tr>
+              <tr><th data-i18n="s3.k4">시작 시점</th><td data-i18n="s3.v4a">상담 후 바로</td><td data-i18n="s3.v4b">정보공개서 등록 등 절차 완료 후</td></tr>
+              <tr><th data-i18n="s3.k5">브랜드 표기</th><td data-i18n="s3.v5a">매장 이름 + Tea Club (마농코히 사례)</td><td data-i18n="s3.v5b">가맹 계약에서 정함</td></tr>
+              <tr><th data-i18n="s3.k6">제공 범위</th><td data-i18n="s3.v6a">티백·청·다과 공급 (시그니처 3~5종 스타터부터), 메뉴 구성 안내</td><td data-i18n="s3.v6b">제품·레시피·클래스 과정, 상호 사용</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note warm" data-i18n="s3.note">Track B는 가맹사업법상 정보공개서 등록 전에는 가맹금을 받거나 가맹 계약을 체결하지 않습니다. 등록이 끝나면 이 페이지에서 다시 안내드립니다.</p>
+      </div></div></div>
+    </section>
+
+    <!-- ── 4. 대표 상품과 가격 ─────────────────────────────── -->
+    <section class="card open" id="products">
+      <button class="tg-head" type="button" aria-expanded="true" aria-controls="products-b">
+        <span class="tg-idx">04</span>
+        <span class="tg-t" data-i18n="s4.title">대표 상품과 본점 판매가</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="products-b"><div class="tg-in"><div class="tg-pad">
+        <p class="txt" data-i18n="s4.lead">본점 메뉴판(2026년 10월 21일)과 제품 목록에 적힌 실제 판매가입니다. 파트너 매장은 이 제품을 공급받아 자기 매장 가격으로 팔 수 있습니다.</p>
+        <div class="products">
+          <figure>
+            <img src="assets/life-tea/product-tea.webp" width="560" height="560" alt="볶음차 봉투 제품" loading="lazy" decoding="async">
+            <figcaption data-i18n="s4.p1c">볶음차</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/product-teabag.webp" width="560" height="560" alt="덖음 티백 봉투 제품" loading="lazy" decoding="async">
+            <figcaption data-i18n="s4.p2c">덖음 티백</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/product-ssanghwa.webp" width="560" height="560" alt="상화자 티백 봉투 제품" loading="lazy" decoding="async">
+            <figcaption data-i18n="s4.p3c">상화자 티백</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/product-yuzu.webp" width="560" height="824" alt="귤청 병 제품" loading="lazy" decoding="async">
+            <figcaption data-i18n="s4.p4c">귤청</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/life-tea/product-set.webp" width="640" height="621" alt="약과와 오란다 선물 세트" loading="lazy" decoding="async">
+            <figcaption data-i18n="s4.p5c">약과·오란다 세트</figcaption>
+          </figure>
+        </div>
+        <h3 class="sub" data-i18n="s4.sub1">차 (티백·봉투)</h3>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th data-i18n="s4.th1">제품</th><th data-i18n="s4.th2">구성</th><th style="text-align:right" data-i18n="s4.th3">본점 판매가</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s4.t1n">볶음차</th><td data-i18n="s4.t1d">작두콩, 비트, 쑥, 우엉, 골피, 연잎, 케모마일 중 선택</td><td class="num">10,000원</td></tr>
+              <tr><th data-i18n="s4.t2n">덖음 티백</th><td data-i18n="s4.t2d">12개 + 1개</td><td class="num">15,000원</td></tr>
+              <tr><th data-i18n="s4.t3n">상화자 티백</th><td data-i18n="s4.t3d">10개</td><td class="num">30,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s4.sub2">잼 (150ml)</h3>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th data-i18n="s4.th1">제품</th><th data-i18n="s4.th3" style="text-align:right">본점 판매가</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s4.j1">딸기, 사과, 귤</th><td class="num">6,000원</td></tr>
+              <tr><th data-i18n="s4.j2">트리플베리, 애플시나몬, 무화과</th><td class="num">7,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s4.sub3">청 · 식초 (500ml)</h3>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th data-i18n="s4.th1">제품</th><th data-i18n="s4.th3" style="text-align:right">본점 판매가</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s4.c1">귤, 청귤, 패션후르츠, 석류, 레몬, 딸기, 애플시나몬 청</th><td class="num">15,000원</td></tr>
+              <tr><th data-i18n="s4.c2">레몬생강청</th><td class="num">20,000원</td></tr>
+              <tr><th data-i18n="s4.c3">레몬, 사과, 자두 식초</th><td class="num">15,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s4.sub4">전통 다과 · 선물세트</h3>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th data-i18n="s4.th1">제품</th><th data-i18n="s4.th2">구성</th><th style="text-align:right" data-i18n="s4.th3">본점 판매가</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s4.d1n">약과 세트</th><td data-i18n="s4.d1d">8개 + 1개</td><td class="num">10,000원</td></tr>
+              <tr><th data-i18n="s4.d2n">오란다 세트</th><td data-i18n="s4.d2d">6종 1세트</td><td class="num">10,000원</td></tr>
+              <tr><th data-i18n="s4.d3n">약과 · 오란다 낱개</th><td data-i18n="s4.d3d">매장 판매</td><td class="num">각 1,500원</td></tr>
+              <tr><th data-i18n="s4.d4n">상화차 세트</th><td data-i18n="s4.d4d">선물 포장</td><td class="num">30,000원</td></tr>
+              <tr><th data-i18n="s4.d5n">약차 티백 세트</th><td data-i18n="s4.d5d">선물 포장</td><td class="num">15,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="sub" data-i18n="s4.sub5">매장에서 한 잔 (본점 생활약차 메뉴)</h3>
+        <div class="table-scroll">
+          <table class="tbl">
+            <thead><tr><th data-i18n="s4.th4">메뉴 묶음</th><th data-i18n="s4.th5">해당 메뉴</th><th style="text-align:right" data-i18n="s4.th3">본점 판매가</th></tr></thead>
+            <tbody>
+              <tr><th data-i18n="s4.m1n">기본</th><td data-i18n="s4.m1d">연잎차, 골피차, 비트차, 우엉차, 쑥차, 작두콩차</td><td class="num">4,000원</td></tr>
+              <tr><th data-i18n="s4.m2n">혼합</th><td data-i18n="s4.m2d">미인차, 쑥우엉차, 우엉골피차, 비트시나몬차, 여주돼지감자차</td><td class="num">4,500원</td></tr>
+              <tr><th data-i18n="s4.m3n">대표</th><td data-i18n="s4.m3d">달콤한오후, 감기차, ABC차, 메리골드, 케모마일</td><td class="num">5,000원</td></tr>
+              <tr><th data-i18n="s4.m4n">특선</th><td data-i18n="s4.m4d">백화차</td><td class="num">6,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" data-i18n="s4.note">표시 가격은 본점 판매가이고, 입점 매장의 판매가는 그 매장이 정합니다. 사입 조건, 최소 수량, 배송은 상담에서 안내합니다. 매장 메뉴판에는 모든 차가 선물 포장 가능하다고 적혀 있습니다.</p>
+      </div></div></div>
+    </section>
+
+    <!-- ── 5. 피클 스튜디오 지원 ───────────────────────────── -->
+    <section class="card open" id="support">
+      <button class="tg-head" type="button" aria-expanded="true" aria-controls="support-b">
+        <span class="tg-idx">05</span>
+        <span class="tg-t" data-i18n="s5.title">피클 스튜디오 AI 비서 지원 — 가맹점 도구함</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="support-b"><div class="tg-in"><div class="tg-pad">
+        <p class="txt" data-i18n="s5.p1">입점·가맹 매장에는 피클 스튜디오의 소상공인 전용 도구함을 기본으로 열어 드립니다. 지출일기와 수입일기로 장부를 정리하고, 메뉴판·배너·홍보 문안을 말로 시켜 만드는 도구들입니다.</p>
+        <p class="txt" data-i18n="s5.p2">제품 공급은 본점이, 매장 운영 도구와 홍보는 피클 스튜디오가 맡습니다. 상담 창구가 하나라서, 매장을 열고 운영하는 데 필요한 것을 한 번에 안내받으실 수 있습니다.</p>
+        <div class="tracks">
+          <div class="track a">
+            <h3 data-i18n="s5.a.h">지출일기 · 수입일기</h3>
+            <p data-i18n="s5.a.p">하루 장부를 말로 정리하고, 월 합계와 고정비를 한 화면에서 봅니다. 종이 장부를 옮겨 적는 일을 줄입니다.</p>
+          </div>
+          <div class="track a">
+            <h3 data-i18n="s5.b.h">소상공인 도구함</h3>
+            <p data-i18n="s5.b.p">메뉴판, 배너, 홍보 문안, 손님 응대 문구를 만드는 도구를 모아 둔 화면입니다. 외주 없이 매장에서 바로 씁니다.</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-ghost btn-small" href="tools.html" data-i18n="s5.cta1">도구함 열어 보기</a>
+          <a class="btn btn-ghost btn-small" href="expense-diary.html" data-i18n="s5.cta2">지출일기 보기</a>
+        </div>
+        <p class="note leaf" data-i18n="s5.note">도구함은 피클 스튜디오가 운영하며, 이용 조건은 도구함 화면에 적힌 그대로입니다.</p>
+      </div></div></div>
+    </section>
+
+    <!-- ── 6. 진행 절차 ────────────────────────────────────── -->
+    <section class="card" id="steps">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="steps-b">
+        <span class="tg-idx">06</span>
+        <span class="tg-t" data-i18n="s6.title">상담 진행 절차</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="steps-b"><div class="tg-in"><div class="tg-pad">
+        <ol class="steps">
+          <li>
+            <h4 data-i18n="s6.s1h">상담 신청서 접수</h4>
+            <p data-i18n="s6.s1p">아래 신청서나 이메일, 카카오톡으로 보내 주세요. 이름, 지역, 희망 형태, 연락처만 있으면 됩니다.</p>
+          </li>
+          <li>
+            <h4 data-i18n="s6.s2h">상담</h4>
+            <p data-i18n="s6.s2p">트랙과 매장 상황을 확인합니다. 샵인샵은 메뉴 구성과 공급 조건을, 단독 개설은 절차와 준비 사항을 안내합니다.</p>
+          </li>
+          <li>
+            <h4 data-i18n="s6.s3h">조건 확인</h4>
+            <p data-i18n="s6.s3p">수량과 납품, 가격 조건을 글로 정리해 보내 드립니다. 단독 개설은 정보공개서 등록 등 법적 절차를 먼저 확인합니다.</p>
+          </li>
+          <li>
+            <h4 data-i18n="s6.s4h">시작</h4>
+            <p data-i18n="s6.s4p">샵인샵은 첫 납품과 메뉴 안내로, 단독 개설은 절차가 끝난 뒤 매장 준비로 이어집니다.</p>
+          </li>
+        </ol>
+      </div></div></div>
+    </section>
+
+    <!-- ── 7. 자주 묻는 질문 ───────────────────────────────── -->
+    <section class="card" id="faq">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="faq-b">
+        <span class="tg-idx">07</span>
+        <span class="tg-t" data-i18n="s7.title">자주 묻는 질문</span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="faq-b"><div class="tg-in"><div class="tg-pad">
+        <div class="faq">
+          <details><summary data-i18n="s7.q1">커피 머신만 있는데 차를 팔 수 있나요?</summary><div class="a"><p data-i18n="s7.a1">네. 티백과 청은 전기포트와 컵만 있으면 됩니다. 마농코히도 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더해 수제건강약차와 수제청 음료를 함께 팔고 있습니다.</p></div></details>
+          <details><summary data-i18n="s7.q2">카페인이 없는 차인가요?</summary><div class="a"><p data-i18n="s7.a2">생활약차는 카페인 음료 대신 매일 편하게 마시도록 만든 건강 음료입니다. 원료마다 성질이 달라, 제품별 카페인 유무는 상품 목록에서 확인해 안내드립니다.</p></div></details>
+          <details><summary data-i18n="s7.q3">최소 주문 수량이 있나요?</summary><div class="a"><p data-i18n="s7.a3">품목마다 다릅니다. 상담에서 매장 규모와 판매 계획을 확인한 뒤 수량과 공급 조건을 정합니다.</p></div></details>
+          <details><summary data-i18n="s7.q4">지금 바로 가맹 계약을 할 수 있나요?</summary><div class="a"><p data-i18n="s7.a4">Track A(물품 공급 샵인샵)는 상담 후 바로 시작할 수 있습니다. Track B(단독 개설)는 가맹사업법에 따른 정보공개서 등록 등 절차를 마친 뒤에 모집과 계약이 가능하며, 절차가 끝나기 전에는 가맹금을 받지 않습니다.</p></div></details>
+          <details><summary data-i18n="s7.q5">예상 매출을 알려 주시나요?</summary><div class="a"><p data-i18n="s7.a5">이 페이지와 상담에서는 예상 매출이나 예상 수익을 제시하지 않습니다. 가맹사업법 제9조는 허위·과장된 정보 제공을 금지하고 있고, 매출은 상권과 운영에 따라 달라지기 때문입니다. 대신 실제 판매가와 실제 입점 사례를 그대로 보여 드립니다.</p></div></details>
+          <details><summary data-i18n="s7.q6">본점에 방문할 수 있나요?</summary><div class="a"><p data-i18n="s7.a6">상담에서 방문 일정을 정합니다. 본점은 경기 부천시 원종동에 있고, 자세한 방문 주소는 상담 후 안내드립니다.</p></div></details>
+        </div>
+        <p class="note" data-i18n="s7.note">여기에 없는 질문은 신청서 문의사항에 적어 주시면 상담에서 답해 드립니다.</p>
+      </div></div></div>
+    </section>
+  </main>
+
+  <!-- ── 상담 신청서 ───────────────────────────────────────── -->
+  <section class="apply" id="apply" aria-labelledby="apply-h">
+    <h2 id="apply-h" data-i18n="ap.h">가맹·샵인샵 상담 신청</h2>
+    <p class="ap-lead" data-i18n="ap.lead">아래 다섯 칸만 채워 주시면 됩니다. 보내 주신 내용은 상담에만 사용하고, 상담이 끝나면 파기합니다.</p>
+    <form class="form" id="applyForm" novalidate>
+      <div class="field">
+        <label for="fName"><span data-i18n="ap.name">이름</span> <span class="req">*</span></label>
+        <input id="fName" name="name" type="text" autocomplete="name" data-i18n-ph="ap.namePh" placeholder="홍길동" required>
+      </div>
+      <div class="field">
+        <label for="fArea"><span data-i18n="ap.area">지역</span> <span class="req">*</span></label>
+        <input id="fArea" name="area" type="text" autocomplete="address-level2" data-i18n-ph="ap.areaPh" placeholder="예: 부천 원종동, 서울 구로" required>
+      </div>
+      <div class="field">
+        <label id="typeLabel"><span data-i18n="ap.type">희망 형태</span> <span class="req">*</span></label>
+        <div class="radios" role="radiogroup" aria-labelledby="typeLabel">
+          <label class="radio">
+            <input type="radio" name="type" value="shop" id="tShop">
+            <span><span data-i18n="ap.typeA">샵인샵 · 물품공급 (Tea 코너)</span>
+              <small data-i18n="ap.typeAd">기존 매장에 차 코너를 더합니다. 상담 후 바로 시작할 수 있습니다.</small></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="type" value="single" id="tSingle">
+            <span><span data-i18n="ap.typeB">단독 공방·찻집 (절차 안내)</span>
+              <small data-i18n="ap.typeBd">정보공개서 등록 등 절차를 안내받고 준비합니다.</small></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="type" value="tbd" id="tTbd">
+            <span><span data-i18n="ap.typeC">아직 고민 중</span>
+              <small data-i18n="ap.typeCd">두 가지를 비교해 보고 정하고 싶습니다.</small></span>
+          </label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fContact"><span data-i18n="ap.contact">연락처</span> <span class="req">*</span></label>
+        <input id="fContact" name="contact" type="text" autocomplete="tel" inputmode="tel" data-i18n-ph="ap.contactPh" placeholder="010-0000-0000 또는 이메일" required>
+        <p class="hint" data-i18n="ap.contactHint">전화를 받기 어려우시면 이메일만 적어 주셔도 됩니다.</p>
+      </div>
+      <div class="field">
+        <label for="fMsg" data-i18n="ap.msg">문의사항</label>
+        <textarea id="fMsg" name="message" data-i18n-ph="ap.msgPh" placeholder="매장 상황, 궁금한 점을 자유롭게 적어 주세요."></textarea>
+      </div>
+      <div class="consent">
+        <input type="checkbox" id="fAgree" name="agree">
+        <label for="fAgree"><span data-i18n="ap.agree">상담을 위해 이름, 지역, 연락처, 문의 내용을 수집·이용하는 데 동의합니다. 상담이 끝나면 파기합니다.</span></label>
+      </div>
+      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" data-i18n="ap.submit">이메일로 상담 신청</button>
+        <button class="btn btn-ghost" type="button" id="copyBtn" data-i18n="ap.copy">내용 복사</button>
+        <a class="btn btn-ghost" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener" data-i18n="ap.kakao">카카오톡으로 상담</a>
+      </div>
+    </form>
+    <p class="apply-note" data-i18n="ap.note">신청서는 메일 앱을 열어 jinhonet@gmail.com 으로 보냅니다. 메일 앱이 열리지 않으면 내용 복사를 눌러 카카오톡 채널이나 이메일로 붙여 넣어 주세요.</p>
+  </section>
+
+  <!-- ── 안내 · 유의 사항 ─────────────────────────────────── -->
+  <section class="guide">
+    <h2 data-i18n="gd.h">알아 두실 점</h2>
+    <p data-i18n="gd.p1">이 페이지의 가격과 사례는 2026년 12월 기준 실제 자료입니다. 예상 매출이나 예상 수익은 기재하지 않습니다.</p>
+    <p data-i18n="gd.p2">단독 공방·찻집(Track B)은 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집하며, 절차 전에는 가맹금을 받지 않습니다.</p>
+    <p data-i18n="gd.p3">상담은 피클 스튜디오가 접수하고, 달콤한오후 · 꽃다지맘 본점과 함께 안내합니다. 제품 공급은 본점이, 매장 운영 도구는 피클 스튜디오가 맡습니다.</p>
+  </section>
+
+  <footer class="site-foot">
+    <p data-i18n="ft.copy">© 2026 피클 스튜디오 (Pickle Studio) · 달콤한오후 · 꽃다지맘 생활약차 파트너십 안내</p>
+    <div class="links">
+      <a href="./" data-i18n="ft.home">피클 스튜디오 홈</a>
+      <a href="tools.html" data-i18n="ft.tools">소상공인 도구함</a>
+      <a href="mediakit.html" data-i18n="ft.media">미디어킷</a>
+      <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a>
+      <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener" data-i18n="ft.kakao">카카오톡 채널</a>
+    </div>
+    <p class="slogan">Think and imagine.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  "use strict";
+
+  /* ── 원문(한국어) 보관 → 언어를 되돌릴 때 그대로 복원 ───────── */
+  var KO = {}, KOPH = {}, KOARIA = {};
+  var nodes = document.querySelectorAll("[data-i18n]");
+  for (var i = 0; i < nodes.length; i++) { KO[nodes[i].getAttribute("data-i18n")] = nodes[i].textContent; }
+  nodes = document.querySelectorAll("[data-i18n-ph]");
+  for (i = 0; i < nodes.length; i++) { KOPH[nodes[i].getAttribute("data-i18n-ph")] = nodes[i].getAttribute("placeholder") || ""; }
+  nodes = document.querySelectorAll("[data-i18n-aria]");
+  for (i = 0; i < nodes.length; i++) { KOARIA[nodes[i].getAttribute("data-i18n-aria")] = nodes[i].getAttribute("aria-label") || ""; }
+
+  /* ── 번역 사전 ─────────────────────────────────────────── */
+  var I18N = {
+    en: {
+      "top.brand": "🍵 LIFE TEA PARTNERSHIP · PICKLE STUDIO",
+      "top.collapse": "Collapse all", "top.expand": "Expand all",
+      "top.fsLab": "Text size", "top.langLab": "Language",
+      "hero.kicker": "PARTNERSHIP · 달콤한오후 × Pickle Studio",
+      "hero.h1": "A healthy cup, every day instead of coffee",
+      "hero.sub": "달콤한오후 · 꽃다지맘 living tea partnership",
+      "hero.lead": "This tea has been made by hand for fifteen years. Here is how a neighbourhood café or tea house can sell it too: we publish the real menu boards of partner shops and the head shop's real prices, and take enquiries through the form below.",
+      "hero.chip1": "Caffeine-free living tea", "hero.chip2": "Handmade jam, syrup, vinegar",
+      "hero.chip3": "Traditional sweets", "hero.chip4": "Workshop classes",
+      "hero.cta1": "Partnership consultation", "hero.cta2": "KakaoTalk channel", "hero.cta3": "Email us",
+      "hero.imgcap": "The head shop — Wonjong-dong, Bucheon (달콤한오후 · 꽃다지맘)",
+      "hero.f1v": "15 yrs", "hero.f1": "Living tea made by hand every day",
+      "hero.f2v": "2 tracks", "hero.f2": "Shop-in-shop or single shop",
+      "hero.f3v": "KRW 4,000–6,000", "hero.f3": "A cup at the head shop",
+      "hero.f4v": "KRW 6,000–7,000", "hero.f4": "Tea sold in a partner café",
+      "hero.note": "Prices shown are the actual prices at the head shop and partner shops as of December 2026. This page gives no expected sales or profit figures.",
+
+      "s1.title": "Brand story — fifteen years of living tea, made every day",
+      "s1.sub1": "What living tea is",
+      "s1.p1": "Traditional herbal decoctions are brewed strong for health or treatment. Living tea is different: a healthy drink to have every day in place of coffee or plain water. Since 2011, 달콤한오후 · 꽃다지맘 has made it from ingredients anyone can find close to home.",
+      "s1.sub2": "Everything is made here",
+      "s1.p2": "Tea, jam, syrup, vinegar and traditional sweets are all made by hand. The drinks served in the shop and the bottles and pouches sold to take home come out of the same workshop, so the ingredients on the menu are the ingredients in the product.",
+      "s1.sub3": "Workshop classes",
+      "s1.p3": "As a tea house with its own workshop, the shop runs five class tracks — living tea, handmade jam, syrup, vinegar and traditional sweets — plus single-subject classes for each. A partner shop can offer these classes as they are.",
+      "s1.cap1": "Watercolour of the shop (artist Seok Min-gyeong, 2023)",
+      "s1.cap2": "Inside the shop — tea and bottled products",
+      "s1.cap3": "Handmade syrups — strawberry, apple, tangerine, pomegranate, passion fruit",
+      "s1.note": "Photos were taken at the head shop in Wonjong-dong, Bucheon.",
+
+      "s2.title": "Already selling — 마농코히 · Misty handmade tea · 커피말고 Tea · 커피향기",
+      "s2.sub1": "Café 마농코히 — near Kkachiwol Station, Bucheon",
+      "s2.p1": "Café 마농코히 kept its coffee menu and added a Tea Club corner. In winter it sells handmade health teas at KRW 6,000–7,000 and handmade syrup drinks at KRW 6,500 hot and 7,000 iced. Each item on the board carries a short note on its ingredients and what they are good for.",
+      "s2.cap1": "Café 마농코히 winter menu board (photographed)",
+      "s2.cap2": "The 카페마농코히 Tea Club board and jars of handmade tea",
+      "s2.cap3": "The Misty handmade tea board used in a partner tea house",
+      "s2.tblcap": "Prices exactly as printed on the winter menu board at Café 마농코히 (photographed November 2026)",
+      "s2.th1": "Item", "s2.th2": "Details", "s2.th3": "Price",
+      "s2.r1d": "Handmade health tea", "s2.r2d": "Dried tangerine peel, astragalus, bitter melon",
+      "s2.r3d": "Pear, balloon flower root, ginger", "s2.r4d": "Brewed to order, takes 15–20 minutes",
+      "s2.r5d": "Handmade syrup · hot / iced", "s2.r6d": "Handmade syrup · hot / iced",
+      "s2.r7d": "Handmade syrup · hot / iced", "s2.r8d": "Mugwort and sweet potato latte",
+      "s2.sub2": "Misty handmade tea — the menu a partner tea house runs",
+      "s2.p2": "This is the Misty handmade tea board actually used in a partner tea house: teas made from tea bags and syrup, sold at KRW 4,000–6,000 with the ingredients and benefits written beside each name.",
+      "s2.tbl2cap": "Prices as printed on the Misty handmade tea board", "s2.th4": "Ingredients",
+      "s2.m1d": "Seasonal", "s2.m2d": "Sanghwa", "s2.m3d": "Ginger and ingredients used for colds",
+      "s2.m4d": "Burdock", "s2.m5d": "Mugwort, burdock", "s2.m6d": "Mulberry root bark",
+      "s2.m7d": "Beetroot", "s2.m8d": "Sword bean", "s2.m9d": "Mulberry root bark, lotus leaf",
+      "s2.m10d": "Mulberry root bark, burdock, cinnamon",
+      "s2.sub3": "Why it works in a shop-in-shop — a tea bag you can brew again",
+      "s2.p3": "The 마농코히 board says it plainly: a natural tea bag you can brew once more by pouring hot water over it. One order leaves the guest a second cup, and the shop can show the ingredients as they are. The tea bags and syrups come from the same workshop, so the shop only heats and pours.",
+      "s2.sub4": "Shop-in-shop and partner shops",
+      "s2.p4": "These are the shops that now sell living tea through a shop-in-shop or partnership arrangement.",
+      "s2.pad1": "Near Kkachiwol Station, Bucheon · Tea Club corner, handmade health teas at KRW 6,000–7,000 in winter",
+      "s2.pad2": "A handmade tea menu run in a partner tea house, KRW 4,000–6,000 a cup",
+      "s2.pad3": "Shop-in-shop partner shop",
+      "s2.pad4": "Shop-in-shop partner shop",
+      "s2.note2": "More detail and photos of each partner are shown in the consultation. Menus may change with each shop's circumstances.",
+      "s2.note": "Photos and prices are from real partner menu boards; those prices are set by that shop. The head shop's own prices are in the product section below.",
+
+      "s3.title": "Two partnership tracks — supply shop-in-shop, or a single workshop",
+      "s3.lead": "These two differ in kind. A product-supply partnership, which is not a franchise, and a single-store opening, which follows the Franchise Business Act, are written separately rather than mixed together.",
+      "s3.a.tag": "Can start now", "s3.a.h": "Track A · Supply shop-in-shop (Tea corner)",
+      "s3.a.p": "Add a tea corner to a menu you already run. No renovation: we supply tea bags, syrup and sweets, and you sell them. This is supply and resale, not a franchise, so there is no franchise fee. Quantities and terms are agreed after a consultation, and you can start straight away.",
+      "s3.a.starter": "You do not take on the whole catalogue at once. Start with a starter pack of three to five fast-moving signature items, then add more as they sell.",
+      "s3.a.who": "Good for a shop already selling coffee whose guests ask for something without caffeine. An electric kettle and cups are enough.",
+      "s3.b.tag": "Opens after legal steps", "s3.b.h": "Track B · Single living-tea workshop and tea house",
+      "s3.b.p": "A single store under the brand, run on three fronts: drinks, bottled and pouched products, and workshop classes. Recruitment and contracts can begin only after the legal steps under the Franchise Business Act, including registering the disclosure document, so at this stage we take enquiries and explain the process.",
+      "s3.b.who": "Good for someone planning a new shop who also wants to run the classes personally.",
+      "s3.tblcap": "How the two tracks differ",
+      "s3.th1": "Item", "s3.th2": "Track A shop-in-shop", "s3.th3": "Track B single shop",
+      "s3.k1": "Type of contract", "s3.v1a": "Supply and resale (not a franchise)", "s3.v1b": "Franchise agreement (Franchise Business Act applies)",
+      "s3.k2": "Space", "s3.v2a": "A tea corner inside your shop", "s3.v2b": "A separate shop",
+      "s3.k3": "Renovation", "s3.v3a": "None needed", "s3.v3b": "Shop fit-out needed",
+      "s3.k4": "When it starts", "s3.v4a": "Right after consultation", "s3.v4b": "After the disclosure document and other steps",
+      "s3.k5": "Branding", "s3.v5a": "Your shop name + Tea Club (as at 마농코히)", "s3.v5b": "Set in the franchise agreement",
+      "s3.k6": "What we provide", "s3.v6a": "Tea bags, syrup, sweets (starting with a 3–5 item starter pack), menu guidance", "s3.v6b": "Products, recipes, class programme, brand use",
+      "s3.note": "Under the Franchise Business Act, Track B takes no franchise fee and signs no franchise agreement before the disclosure document is registered. This page will be updated once registration is complete.",
+
+      "s4.title": "Main products and head-shop prices",
+      "s4.lead": "These are the real prices printed on the head shop's menu board (21 October 2026) and product list. A partner shop buys these products and sets its own selling price.",
+      "s4.p1c": "Roasted tea", "s4.p2c": "Roasted tea bags", "s4.p3c": "Sanghwaja tea bags",
+      "s4.p4c": "Tangerine syrup", "s4.p5c": "Yakgwa and oranda set",
+      "s4.sub1": "Tea (bags and pouches)", "s4.th1": "Product", "s4.th2": "Contents", "s4.th3": "Head-shop price",
+      "s4.t1n": "Roasted tea", "s4.t1d": "Choose sword bean, beetroot, mugwort, burdock, mulberry root bark, lotus leaf or chamomile",
+      "s4.t2n": "Roasted tea bags", "s4.t2d": "12 + 1", "s4.t3n": "Sanghwaja tea bags", "s4.t3d": "10 bags",
+      "s4.sub2": "Jam (150 ml)", "s4.j1": "Strawberry, apple, tangerine", "s4.j2": "Triple berry, apple cinnamon, fig",
+      "s4.sub3": "Syrup and vinegar (500 ml)",
+      "s4.c1": "Tangerine, green tangerine, passion fruit, pomegranate, lemon, strawberry, apple cinnamon syrup",
+      "s4.c2": "Lemon-ginger syrup", "s4.c3": "Lemon, apple, plum vinegar",
+      "s4.sub4": "Traditional sweets and gift sets",
+      "s4.d1n": "Yakgwa set", "s4.d1d": "8 + 1", "s4.d2n": "Oranda set", "s4.d2d": "Six kinds, one set",
+      "s4.d3n": "Yakgwa and oranda, single", "s4.d3d": "Sold in store", "s4.d4n": "Sanghwa tea set", "s4.d4d": "Gift wrapped",
+      "s4.d5n": "Tea bag gift set", "s4.d5d": "Gift wrapped",
+      "s4.sub5": "By the cup in the shop (head-shop living tea menu)", "s4.th4": "Group", "s4.th5": "Items",
+      "s4.m1n": "Base", "s4.m1d": "Lotus leaf, mulberry root bark, beetroot, burdock, mugwort, sword bean",
+      "s4.m2n": "Blends", "s4.m2d": "Miin, mugwort-burdock, burdock-mulberry, beetroot-cinnamon, bitter melon and finger root",
+      "s4.m3n": "Signature", "s4.m3d": "달콤한오후, cold tea, ABC, marigold, chamomile",
+      "s4.m4n": "Special", "s4.m4d": "Baekhwa tea",
+      "s4.note": "Prices shown are the head shop's; each partner shop sets its own. Wholesale terms, minimum quantities and delivery are discussed in the consultation. The shop's menu notes that every tea can be gift wrapped.",
+
+      "s5.title": "Pickle Studio assistant support — a toolkit for partner shops",
+      "s5.p1": "Partner and franchise shops get Pickle Studio's small-business toolkit as standard: an expense diary and an income diary for the books, and tools that make menu boards, banners and promotional copy from a spoken request.",
+      "s5.p2": "The head shop supplies the products; Pickle Studio handles the shop's operating tools and promotion. One enquiry window covers what you need to open and run the shop.",
+      "s5.a.h": "Expense diary · income diary", "s5.a.p": "Keep the day's books by speaking and see monthly totals and fixed costs on one screen, with less copying from a paper ledger.",
+      "s5.b.h": "Small-business toolkit", "s5.b.p": "One screen with tools for menu boards, banners, promotional copy and guest replies, used in the shop without outsourcing.",
+      "s5.cta1": "Open the toolkit", "s5.cta2": "See the expense diary",
+      "s5.note": "The toolkit is run by Pickle Studio, and its conditions are those shown on the toolkit screen.",
+
+      "s6.title": "How a consultation runs",
+      "s6.s1h": "Send the form", "s6.s1p": "Use the form below, or email or KakaoTalk. A name, an area, a preferred track and a contact are enough.",
+      "s6.s2h": "Consultation", "s6.s2p": "We check the track and your shop. For shop-in-shop: the menu structure and supply terms. For a single shop: the process and what to prepare.",
+      "s6.s3h": "Terms in writing", "s6.s3p": "Quantities, delivery and price terms are written down and sent to you. For a single shop we check the disclosure document and other legal steps first.",
+      "s6.s4h": "Start", "s6.s4p": "Shop-in-shop begins with the first delivery and menu guidance; a single shop moves on once the legal steps are complete.",
+
+      "s7.title": "Questions",
+      "s7.q1": "We only have a coffee machine — can we sell tea?",
+      "s7.a1": "Yes. Tea bags and syrup need only an electric kettle and cups. 마농코히 kept its coffee menu and added a Tea Club corner, selling handmade health teas and syrup drinks alongside.",
+      "s7.q2": "Is the tea caffeine-free?",
+      "s7.a2": "Living tea is made as a healthy drink to have every day instead of caffeine drinks. Ingredients differ, so we check each product and tell you whether it contains caffeine.",
+      "s7.q3": "Is there a minimum order?",
+      "s7.a3": "It differs by item. After the consultation, quantities and supply terms are set from your shop size and plan.",
+      "s7.q4": "Can we sign a franchise agreement now?",
+      "s7.a4": "Track A (supply shop-in-shop) can start right after the consultation. Track B (single shop) can recruit and sign only after the disclosure document and other steps under the Franchise Business Act are complete; no franchise fee is taken before that.",
+      "s7.q5": "Do you give expected sales figures?",
+      "s7.a5": "Neither this page nor the consultation gives expected sales or profit. Article 9 of the Franchise Business Act prohibits false or exaggerated information, and sales depend on the area and on how the shop is run. Instead we show real prices and a real partner shop.",
+      "s7.q6": "Can we visit the head shop?",
+      "s7.a6": "A visit is arranged during the consultation. The shop is in Wonjong-dong, Bucheon; the exact address is given after the consultation.",
+      "s7.note": "Anything not answered here can go in the message field, and we will answer it in the consultation.",
+
+      "ap.h": "Partnership consultation request",
+      "ap.lead": "Five fields are enough. What you send is used for the consultation only and destroyed when it ends.",
+      "ap.name": "Name", "ap.namePh": "Your name", "ap.area": "Area", "ap.areaPh": "e.g. Wonjong-dong Bucheon, Guro Seoul",
+      "ap.type": "Preferred type",
+      "ap.typeA": "Shop-in-shop · supply (Tea corner)", "ap.typeAd": "Add a tea corner to your shop. Can start after a consultation.",
+      "ap.typeB": "Single workshop · tea house (process first)", "ap.typeBd": "We explain the disclosure document and other steps.",
+      "ap.typeC": "Still deciding", "ap.typeCd": "I want to compare the two first.",
+      "ap.contact": "Contact", "ap.contactPh": "Phone or email", "ap.contactHint": "If calls are difficult, an email address alone is fine.",
+      "ap.msg": "Message", "ap.msgPh": "Your shop, and what you would like to know.",
+      "ap.agree": "I agree that my name, area, contact and message are collected and used for this consultation, and destroyed afterwards.",
+      "ap.submit": "Send by email", "ap.copy": "Copy the text", "ap.kakao": "Chat on KakaoTalk",
+      "ap.note": "The form opens your mail app addressed to jinhonet@gmail.com. If it does not open, press Copy the text and paste it into KakaoTalk or an email.",
+
+      "gd.h": "Please note",
+      "gd.p1": "The prices and cases on this page are real material as of December 2026. No expected sales or profit figures are given.",
+      "gd.p2": "The single workshop and tea house (Track B) is recruited only after the legal steps under the Franchise Business Act, including registering the disclosure document; no franchise fee is taken before that.",
+      "gd.p3": "Enquiries are received by Pickle Studio and answered together with the 달콤한오후 · 꽃다지맘 head shop. The head shop supplies the products; Pickle Studio handles the shop's operating tools.",
+      "ft.copy": "© 2026 Pickle Studio · 달콤한오후 · 꽃다지맘 living tea partnership",
+      "ft.home": "Pickle Studio home", "ft.tools": "Small-business toolkit", "ft.media": "Media kit", "ft.kakao": "KakaoTalk channel"
+    },
+
+    ja: {
+      "top.brand": "🍵 生活薬茶パートナーシップ · PICKLE STUDIO",
+      "top.collapse": "すべて閉じる", "top.expand": "すべて開く",
+      "top.fsLab": "文字サイズ", "top.langLab": "言語",
+      "hero.kicker": "PARTNERSHIP · 달콤한오후 × ピクルスタジオ",
+      "hero.h1": "コーヒーの代わりに、毎日飲む健康的な一杯",
+      "hero.sub": "달콤한오후 · 꽃다지맘 生活薬茶パートナーシップ",
+      "hero.lead": "15年間手作りでつくってきた生活薬茶を、街のカフェや茶房でも扱えるようにまとめました。実際に出店している店のメニュー表と本店の販売価格をそのまま公開し、ご相談は下の申込書で承ります。",
+      "hero.chip1": "ノンカフェインの生活薬茶", "hero.chip2": "手作りジャム・シロップ・酢",
+      "hero.chip3": "伝統菓子", "hero.chip4": "工房クラス",
+      "hero.cta1": "提携・ショップインショップ相談", "hero.cta2": "カカオトーク", "hero.cta3": "メールで問い合わせ",
+      "hero.imgcap": "本店の外観 — 京畿道富川市ウォンジョンドン（달콤한오후 · 꽃다지맘）",
+      "hero.f1v": "15年", "hero.f1": "毎日つくる手作り生活薬茶",
+      "hero.f2v": "2つ", "hero.f2": "ショップインショップ／単独開業",
+      "hero.f3v": "4,000〜6,000ウォン", "hero.f3": "本店の生活薬茶一杯",
+      "hero.f4v": "6,000〜7,000ウォン", "hero.f4": "提携店の手作り薬茶販売価格",
+      "hero.note": "表示価格は2026年12月時点の本店および提携店の実際の販売価格です。このページには予想売上・予想収益を記載していません。",
+
+      "s1.title": "ブランドストーリー — 15年、毎日つくってきた生活薬茶",
+      "s1.sub1": "生活薬茶とは",
+      "s1.p1": "健康増進や治療のために濃く煎じて飲む伝統的な韓方茶とは違い、生活薬茶はカフェイン飲料や水の代わりに毎日気軽に飲む健康飲料です。달콤한오후 · 꽃다지맘 は2011年から15年間、身近な食材でこの茶をつくってきました。",
+      "s1.sub2": "すべて手作り",
+      "s1.p2": "茶、ジャム、シロップ、酢、伝統菓子をすべて手作りしています。店で飲む飲料と持ち帰る瓶・袋の商品を同じ工房でつくります。店で使う材料と売る商品が同じ、ということです。",
+      "s1.sub3": "工房クラス",
+      "s1.p3": "工房を併設した茶房として、生活薬茶・手作りジャム・シロップ・酢・伝統菓子の5コースを運営し、各コースの単発クラスも開いています。提携店はこのクラスをそのまま案内できます。",
+      "s1.cap1": "店を描いた水彩画（作家 ソク・ミョンギョン、2023）",
+      "s1.cap2": "店内 — 手作り茶と瓶商品の陳列",
+      "s1.cap3": "手作りシロップ — いちご、りんご、みかん、ざくろ、パッションフルーツ",
+      "s1.note": "写真は本店（京畿道富川市ウォンジョンドン）の店と商品を撮影したものです。",
+
+      "s2.title": "実際の導入事例 — 마농코히・Misty 手作り茶・커피말고 Tea・커피향기",
+      "s2.sub1": "カフェ 마농코히 — 富川カッチウル駅の近く",
+      "s2.p1": "カフェ 마농코히 は既存のコーヒーメニューをそのままに、Tea Clubコーナーを加えました。冬のシーズンは手作り健康薬茶を6,000〜7,000ウォン、手作りシロップ飲料をHOT 6,500ウォン・ICE 7,000ウォンで販売しています。メニュー表には材料と効能を書いた説明を添えています。",
+      "s2.cap1": "カフェ 마농코히 冬の期間限定メニュー表（実写）",
+      "s2.cap2": "카페마농코히 Tea Clubのメニュー表と手作り茶の瓶",
+      "s2.cap3": "提携茶房で使われた Misty 手作り茶のメニュー表",
+      "s2.tblcap": "カフェ 마농코히 冬メニュー表に書かれた実際の販売価格（2026年11月撮影）",
+      "s2.th1": "メニュー", "s2.th2": "内容", "s2.th3": "販売価格",
+      "s2.r1d": "手作り健康薬茶", "s2.r2d": "陳皮・黄耆・ゴーヤ入り",
+      "s2.r3d": "梨・桔梗・生姜", "s2.r4d": "注文後いれたて（15〜20分）",
+      "s2.r5d": "手作りシロップ · HOT / ICE", "s2.r6d": "手作りシロップ · HOT / ICE",
+      "s2.r7d": "手作りシロップ · HOT / ICE", "s2.r8d": "よもぎさつまいもラテ",
+      "s2.sub2": "Misty 手作り茶 — 提携茶房のメニュー構成",
+      "s2.p2": "提携茶房で実際に使われた Misty 手作り茶のメニュー表です。ティーバッグとシロップでつくれる茶を4,000〜6,000ウォン台で販売し、材料と効能を名前の横に書いています。",
+      "s2.tbl2cap": "Misty 手作り茶メニュー表の実際の販売価格", "s2.th4": "材料",
+      "s2.m1d": "季節限定", "s2.m2d": "サンファ", "s2.m3d": "生姜とかぜ対策の材料",
+      "s2.m4d": "ごぼう", "s2.m5d": "よもぎ、ごぼう", "s2.m6d": "クワの根皮",
+      "s2.m7d": "ビート", "s2.m8d": "ナタマメ", "s2.m9d": "クワの根皮、蓮の葉",
+      "s2.m10d": "クワの根皮、ごぼう、シナモン",
+      "s2.sub3": "ショップインショップで成果が出た理由 — 二度いれられる天然ティーバッグ",
+      "s2.p3": "마농코히 のメニュー表には「飲み終わった茶は熱いお湯を注いで再度いれられます（天然ティーバッグ）」と書かれています。一杯の注文でも二度楽しめる体験が残り、店は材料をそのまま見せられます。ティーバッグとシロップを同じ工房でつくって送るので、店は温めて注ぐだけです。",
+      "s2.sub4": "ショップインショップ・提携パートナー",
+      "s2.p4": "現在ショップインショップや提携で生活薬茶を一緒に販売している店です。",
+      "s2.pad1": "富川カッチウル駅の近く · Tea Clubコーナー運営、冬は手作り健康薬茶6,000〜7,000ウォン",
+      "s2.pad2": "提携茶房で運営中の手作り茶メニュー、一杯4,000〜6,000ウォン台",
+      "s2.pad3": "ショップインショップ提携店",
+      "s2.pad4": "ショップインショップ提携店",
+      "s2.note2": "パートナー店の詳しいメニューと写真は相談でお見せします。店の事情によりメニューは変わることがあります。",
+      "s2.note": "写真と価格は実際の提携店のメニュー表を撮影したもので、価格はその店が決めた販売価格です。本店の販売価格は下の商品案内に記載しています。",
+
+      "s3.title": "2つのパートナーシップ — 物販ショップインショップ／単独工房・茶房",
+      "s3.lead": "性格の異なる2つです。フランチャイズ契約ではない物販提携と、フランチャイズ法の手続きを経る単独開業を、混ぜずに分けて書きました。",
+      "s3.a.tag": "すぐ相談可能", "s3.a.h": "Track A · 物販ショップインショップ（Teaコーナー）",
+      "s3.a.p": "既存カフェ・店舗のメニューの一角にTeaコーナーを足します。改装せずにティーバッグ・シロップ・菓子を仕入れて売ります。フランチャイズ契約でも加盟金でもなく物販・販売提携で、相談後に数量と条件を決めてすぐ始められます。",
+      "s3.a.starter": "全品目をまとめて導入するのではなく、回転の良いシグネチャー3〜5種のスターターパックで始め、売れ行きを見て品目を増やします。",
+      "s3.a.who": "すでにコーヒーを売っていて、ノンカフェインを探すお客様がいる店に向きます。電気ケトルとカップだけで足ります。",
+      "s3.b.tag": "手続き案内のうえ開業", "s3.b.h": "Track B · 単独の生活薬茶工房・茶房",
+      "s3.b.p": "ブランドを掲げて単独店を開く方式です。飲料販売、瓶・袋商品の販売、工房クラスの3つの接点を一緒に運営します。ただしフランチャイズ法に基づく情報公開書の登録など法的手続きを終えたうえで募集・契約できるため、今は相談受付と手続き案内の段階です。",
+      "s3.b.who": "新しく店を開く予定があり、工房クラスも自分で運営したい方に向きます。",
+      "s3.tblcap": "2つの違い",
+      "s3.th1": "項目", "s3.th2": "Track A ショップインショップ", "s3.th3": "Track B 単独開業",
+      "s3.k1": "契約の性格", "s3.v1a": "物販・販売提携（フランチャイズではない）", "s3.v1b": "フランチャイズ契約（フランチャイズ法適用）",
+      "s3.k2": "場所", "s3.v2a": "既存店の一部にTeaコーナー", "s3.v2b": "独立した店舗",
+      "s3.k3": "改装", "s3.v3a": "そのまま", "s3.v3b": "店舗づくりが必要",
+      "s3.k4": "開始時期", "s3.v4a": "相談後すぐ", "s3.v4b": "情報公開書の登録など手続き完了後",
+      "s3.k5": "ブランド表記", "s3.v5a": "店名 + Tea Club（마농코히 事例）", "s3.v5b": "フランチャイズ契約で定める",
+      "s3.k6": "提供範囲", "s3.v6a": "ティーバッグ・シロップ・菓子の供給（シグネチャー3〜5種のスターターから）、メニュー構成案内", "s3.v6b": "商品・レシピ・クラス課程、商標使用",
+      "s3.note": "Track Bはフランチャイズ法上、情報公開書の登録前には加盟金を受け取らず、フランチャイズ契約も締結しません。登録が終わり次第このページで改めて案内します。",
+
+      "s4.title": "代表商品と本店販売価格",
+      "s4.lead": "本店メニュー表（2026年10月21日）と商品リストに書かれた実際の販売価格です。提携店はこの商品を仕入れて自店の価格で販売できます。",
+      "s4.p1c": "炒り茶", "s4.p2c": "炒りティーバッグ", "s4.p3c": "サンファジャティーバッグ",
+      "s4.p4c": "みかんシロップ", "s4.p5c": "薬菓・オランダセット",
+      "s4.sub1": "茶（ティーバッグ・袋）", "s4.th1": "商品", "s4.th2": "内容", "s4.th3": "本店販売価格",
+      "s4.t1n": "炒り茶", "s4.t1d": "ナタマメ、ビート、よもぎ、ごぼう、クワの根皮、蓮の葉、カモミールから選択",
+      "s4.t2n": "炒りティーバッグ", "s4.t2d": "12個 + 1個", "s4.t3n": "サンファジャティーバッグ", "s4.t3d": "10個",
+      "s4.sub2": "ジャム（150ml）", "s4.j1": "いちご、りんご、みかん", "s4.j2": "トリプルベリー、アップルシナモン、いちじく",
+      "s4.sub3": "シロップ・酢（500ml）",
+      "s4.c1": "みかん、青みかん、パッションフルーツ、ざくろ、レモン、いちご、アップルシナモンのシロップ",
+      "s4.c2": "レモン生姜シロップ", "s4.c3": "レモン、りんご、すももの酢",
+      "s4.sub4": "伝統菓子・ギフトセット",
+      "s4.d1n": "薬菓セット", "s4.d1d": "8個 + 1個", "s4.d2n": "オランダセット", "s4.d2d": "6種1セット",
+      "s4.d3n": "薬菓・オランダ単品", "s4.d3d": "店頭販売", "s4.d4n": "サンファ茶セット", "s4.d4d": "ギフト包装",
+      "s4.d5n": "薬茶ティーバッグセット", "s4.d5d": "ギフト包装",
+      "s4.sub5": "店内で一杯（本店の生活薬茶メニュー）", "s4.th4": "区分", "s4.th5": "該当メニュー",
+      "s4.m1n": "基本", "s4.m1d": "蓮の葉茶、クワの根皮茶、ビート茶、ごぼう茶、よもぎ茶、ナタマメ茶",
+      "s4.m2n": "混ぜ茶", "s4.m2d": "美人茶、よもぎごぼう茶、ごぼうクワ茶、ビートシナモン茶、ゴーヤ菊芋茶",
+      "s4.m3n": "代表", "s4.m3d": "달콤한오후、かぜ茶、ABC茶、マリーゴールド、カモミール",
+      "s4.m4n": "特選", "s4.m4d": "白花茶",
+      "s4.note": "表示価格は本店の販売価格で、提携店の販売価格はその店が決めます。仕入れ条件・最小数量・配送は相談で案内します。店内メニュー表には、すべての茶がギフト包装可能と書かれています。",
+
+      "s5.title": "ピクルスタジオAIアシスタント支援 — 提携店ツールボックス",
+      "s5.p1": "提携・加盟店にはピクルスタジオの小規模事業者向けツールボックスを標準でご用意します。支出日記と収入日記で帳簿を整理し、メニュー表・バナー・告知文を話しかけてつくる道具です。",
+      "s5.p2": "商品供給は本店が、店の運営ツールと告知はピクルスタジオが担当します。相談窓口が一つなので、店を開いて運営するのに必要なことをまとめて案内できます。",
+      "s5.a.h": "支出日記・収入日記", "s5.a.p": "1日の帳簿を話して整理し、月合計と固定費を1画面で見ます。紙の帳簿を写す手間を減らします。",
+      "s5.b.h": "小規模事業者ツールボックス", "s5.b.p": "メニュー表、バナー、告知文、お客様対応の文面をつくる道具をまとめた画面です。外注せず店ですぐ使えます。",
+      "s5.cta1": "ツールボックスを開く", "s5.cta2": "支出日記を見る",
+      "s5.note": "ツールボックスはピクルスタジオが運営し、利用条件はツールボックスの画面に書かれたとおりです。",
+
+      "s6.title": "相談の流れ",
+      "s6.s1h": "申込書の受付", "s6.s1p": "下の申込書、またはメール・カカオトークで送ってください。お名前、地域、希望形態、連絡先だけで足ります。",
+      "s6.s2h": "相談", "s6.s2p": "トラックと店の状況を確認します。ショップインショップはメニュー構成と供給条件、単独開業は手続きと準備事項を案内します。",
+      "s6.s3h": "条件の確認", "s6.s3p": "数量・納品・価格の条件を文書でまとめてお送りします。単独開業は情報公開書の登録など法的手続きを先に確認します。",
+      "s6.s4h": "開始", "s6.s4p": "ショップインショップは初回納品とメニュー案内で、単独開業は手続き完了後に店舗準備へ進みます。",
+
+      "s7.title": "よくある質問",
+      "s7.q1": "コーヒーマシンしかありませんが茶を売れますか",
+      "s7.a1": "はい。ティーバッグとシロップは電気ケトルとカップだけで足ります。마농코히 も既存のコーヒーメニューをそのままにTea Clubコーナーを足し、手作り健康薬茶とシロップ飲料を一緒に売っています。",
+      "s7.q2": "カフェインは入っていませんか",
+      "s7.a2": "生活薬茶はカフェイン飲料の代わりに毎日気軽に飲む健康飲料としてつくっています。材料ごとに性質が違うため、商品ごとのカフェインの有無は商品リストで確認して案内します。",
+      "s7.q3": "最低注文数はありますか",
+      "s7.a3": "品目ごとに異なります。相談で店の規模と販売計画を確認したうえで数量と供給条件を決めます。",
+      "s7.q4": "今すぐフランチャイズ契約できますか",
+      "s7.a4": "Track A（物販ショップインショップ）は相談後すぐ始められます。Track B（単独開業）はフランチャイズ法に基づく情報公開書の登録など手続きを終えてから募集・契約が可能で、手続き完了前には加盟金を受け取りません。",
+      "s7.q5": "予想売上を教えてもらえますか",
+      "s7.a5": "このページでも相談でも予想売上・予想収益は示しません。フランチャイズ法第9条は虚偽・誇張した情報提供を禁じており、売上は商圏と運営によって変わるためです。代わりに実際の販売価格と実際の導入事例をそのままお見せします。",
+      "s7.q6": "本店を訪問できますか",
+      "s7.a6": "相談で訪問日程を決めます。本店は京畿道富川市ウォンジョンドンにあり、詳しい住所は相談後に案内します。",
+      "s7.note": "ここにない質問は申込書の問い合わせ欄にお書きください。相談でお答えします。",
+
+      "ap.h": "提携・ショップインショップ相談申込",
+      "ap.lead": "下の5項目だけご記入ください。お送りいただいた内容は相談のみに使い、終了後に破棄します。",
+      "ap.name": "お名前", "ap.namePh": "お名前をご記入ください", "ap.area": "地域", "ap.areaPh": "例：富川ウォンジョンドン、ソウル九老",
+      "ap.type": "希望形態",
+      "ap.typeA": "ショップインショップ · 物販（Teaコーナー）", "ap.typeAd": "既存店に茶コーナーを足します。相談後すぐ始められます。",
+      "ap.typeB": "単独工房・茶房（手続き案内）", "ap.typeBd": "情報公開書の登録などの手続きを案内します。",
+      "ap.typeC": "まだ検討中", "ap.typeCd": "2つを比べてから決めたい。",
+      "ap.contact": "連絡先", "ap.contactPh": "電話番号またはメール", "ap.contactHint": "電話が難しい場合はメールだけでも結構です。",
+      "ap.msg": "お問い合わせ", "ap.msgPh": "店の状況や気になる点を自由にお書きください。",
+      "ap.agree": "相談のために氏名・地域・連絡先・お問い合わせ内容を収集・利用することに同意します。相談終了後に破棄します。",
+      "ap.submit": "メールで申し込む", "ap.copy": "内容をコピー", "ap.kakao": "カカオトークで相談",
+      "ap.note": "申込書はメールアプリを開き、jinhonet@gmail.com 宛てに送ります。開かない場合は「内容をコピー」を押して、カカオトークかメールに貼り付けてください。",
+
+      "gd.h": "ご注意",
+      "gd.p1": "このページの価格と事例は2026年12月時点の実際の資料です。予想売上・予想収益は記載していません。",
+      "gd.p2": "単独工房・茶房（Track B）はフランチャイズ法に基づく情報公開書の登録など法的手続きを終えてから募集し、手続き前には加盟金を受け取りません。",
+      "gd.p3": "相談はピクルスタジオが受け付け、달콤한오후 · 꽃다지맘 本店とともに案内します。商品供給は本店が、店の運営ツールはピクルスタジオが担当します。",
+      "ft.copy": "© 2026 ピクルスタジオ · 달콤한오후 · 꽃다지맘 生活薬茶パートナーシップ",
+      "ft.home": "ピクルスタジオ ホーム", "ft.tools": "小規模事業者ツールボックス", "ft.media": "メディアキット", "ft.kakao": "カカオトーク"
+    },
+
+    zh: {
+      "top.brand": "🍵 生活药茶合作 · PICKLE STUDIO",
+      "top.collapse": "全部收起", "top.expand": "全部展开",
+      "top.fsLab": "字号", "top.langLab": "语言",
+      "hero.kicker": "PARTNERSHIP · 달콤한오후 × Pickle Studio",
+      "hero.h1": "用一杯健康的茶，替代每天那杯咖啡",
+      "hero.sub": "달콤한오후 · 꽃다지맘 生活药茶合作",
+      "hero.lead": "15 年手工制作的生活药茶，整理成街边咖啡馆和茶馆也能一起销售的方案。我们把实际入驻门店的菜单和总店真实售价原样公开，咨询请填写下方申请表。",
+      "hero.chip1": "无咖啡因生活药茶", "hero.chip2": "手工果酱·糖浆·醋",
+      "hero.chip3": "传统茶点", "hero.chip4": "工坊课程",
+      "hero.cta1": "合作·店中店咨询", "hero.cta2": "KakaoTalk 频道", "hero.cta3": "邮件咨询",
+      "hero.imgcap": "总店外观 — 京畿道富川市元宗洞（달콤한오후 · 꽃다지맘）",
+      "hero.f1v": "15 年", "hero.f1": "每天手工制作的生活药茶",
+      "hero.f2v": "2 条", "hero.f2": "店中店／独立开店路线",
+      "hero.f3v": "4,000~6,000韩元", "hero.f3": "总店一杯生活药茶",
+      "hero.f4v": "6,000~7,000韩元", "hero.f4": "入驻门店手作药茶售价",
+      "hero.note": "标注价格为 2026 年 12 月总店与入驻门店的真实售价。本页不列任何预计营业额或预计收益。",
+
+      "s1.title": "品牌故事 — 15 年，每天制作的生活药茶",
+      "s1.sub1": "什么是生活药茶",
+      "s1.p1": "传统韩方茶为保健或治疗而浓煎饮用，生活药茶不同：它是代替咖啡因饮料或白水、每天轻松饮用的健康饮品。달콤한오후 · 꽃다지맘 从 2011 年起 15 年，用身边容易取得的食材制作这种茶。",
+      "s1.sub2": "全部手工制作",
+      "s1.p2": "茶、果酱、糖浆、醋、传统茶点全部手工制作。店里饮用的饮料与带走的瓶装、袋装产品出自同一个工坊，店里使用的原料就是产品里的原料。",
+      "s1.sub3": "工坊课程",
+      "s1.p3": "作为带工坊的茶馆，开设生活药茶、手工果酱、糖浆、醋、传统茶点五个课程，也开各课程的单科班。合作门店可以直接介绍这些课程。",
+      "s1.cap1": "店铺水彩画（画家 石敏京，2023）",
+      "s1.cap2": "店内 — 手作茶与瓶装产品陈列",
+      "s1.cap3": "手工糖浆 — 草莓、苹果、橘子、石榴、百香果",
+      "s1.note": "照片拍摄于总店（京畿道富川市元宗洞）与产品。",
+
+      "s2.title": "实际入驻案例 — 마농코히 · Misty 手作茶 · 커피말고 Tea · 커피향기",
+      "s2.sub1": "咖啡店 마농코히 — 富川 까치울 站附近",
+      "s2.p1": "咖啡店 마농코히 保留原有咖啡菜单，增加 Tea Club 一角。冬季手作健康药茶售价 6,000~7,000 韩元，手作糖浆饮料热饮 6,500、冰饮 7,000 韩元。菜单上每款都附有原料与功效说明。",
+      "s2.cap1": "咖啡店 마농코히 冬季限定菜单（实拍）",
+      "s2.cap2": "카페마농코히 Tea Club 菜单与手作茶瓶",
+      "s2.cap3": "合作茶馆使用的 Misty 手作茶菜单",
+      "s2.tblcap": "咖啡店 마농코히 冬季菜单上的真实售价（2026 年 11 月拍摄）",
+      "s2.th1": "菜单", "s2.th2": "内容", "s2.th3": "售价",
+      "s2.r1d": "手作健康药茶", "s2.r2d": "陈皮、黄芪、苦瓜",
+      "s2.r3d": "梨、桔梗、生姜", "s2.r4d": "下单后现煮（15~20 分钟）",
+      "s2.r5d": "手作糖浆 · 热／冰", "s2.r6d": "手作糖浆 · 热／冰",
+      "s2.r7d": "手作糖浆 · 热／冰", "s2.r8d": "艾草红薯拿铁",
+      "s2.sub2": "Misty 手作茶 — 合作茶馆的菜单结构",
+      "s2.p2": "这是合作茶馆实际使用的 Misty 手作茶菜单：用茶包和糖浆制作的茶售价 4,000~6,000 韩元，名称旁标出原料与功效。",
+      "s2.tbl2cap": "Misty 手作茶菜单上的真实售价", "s2.th4": "原料",
+      "s2.m1d": "季节限定", "s2.m2d": "桑花", "s2.m3d": "生姜与应对感冒的材料",
+      "s2.m4d": "牛蒡", "s2.m5d": "艾草、牛蒡", "s2.m6d": "桑白皮",
+      "s2.m7d": "甜菜", "s2.m8d": "刀豆", "s2.m9d": "桑白皮、荷叶",
+      "s2.m10d": "桑白皮、牛蒡、肉桂",
+      "s2.sub3": "店中店为何有效 — 可二次冲泡的天然茶包",
+      "s2.p3": "마농코히 的菜单上写着：喝完的茶倒入热水可以再次冲泡（天然茶包）。点一杯也能有第二次体验，门店还能把原料原样展示出来。茶包与糖浆由同一工坊制作配送，门店只需加热与倒出。",
+      "s2.sub4": "店中店与合作伙伴",
+      "s2.p4": "这些是目前通过店中店或合作方式一起销售生活药茶的门店。",
+      "s2.pad1": "富川 까치울 站附近 · 运营 Tea Club 一角，冬季手作健康药茶 6,000~7,000 韩元",
+      "s2.pad2": "合作茶馆在售的手作茶菜单，一杯 4,000~6,000 韩元",
+      "s2.pad3": "店中店合作门店",
+      "s2.pad4": "店中店合作门店",
+      "s2.note2": "合作伙伴的详细菜单与照片将在咨询中展示。菜单可能随门店情况调整。",
+      "s2.note": "照片与价格为实际合作门店菜单的拍摄内容，价格由该门店自行制定。总店售价列在下方商品说明中。",
+
+      "s3.title": "两种合作路线 — 供货店中店／独立工坊·茶馆",
+      "s3.lead": "两者性质不同。不是加盟合约的供货合作，与依《加盟事业法》办理手续的独立开店，分开说明，不混在一起。",
+      "s3.a.tag": "现在即可咨询", "s3.a.h": "路线 A · 供货店中店（Tea 一角）",
+      "s3.a.p": "在现有咖啡店、门店的菜单中增加 Tea 一角。不改装修，由我们供应茶包、糖浆、茶点，门店自行销售。这是供货与销售合作，不是加盟合约，也没有加盟费；咨询后确定数量与条件即可开始。",
+      "s3.a.starter": "不必一次引入全部品项：先用周转较快的招牌 3~5 种入门包开始，之后按销售情况扩充。",
+      "s3.a.who": "适合已经在卖咖啡、有客人在找无咖啡因饮品的门店。只需电热水壶和杯子。",
+      "s3.b.tag": "手续说明后开设", "s3.b.h": "路线 B · 独立生活药茶工坊·茶馆",
+      "s3.b.p": "以品牌开设独立门店，同时经营饮料、瓶装袋装产品与工坊课程三个环节。但依《加盟事业法》须先完成信息披露书（정보공개서）登记等法律程序，之后才能招募与签约，因此目前是受理咨询与说明手续的阶段。",
+      "s3.b.who": "适合计划新开门店、并且想亲自经营工坊课程的人。",
+      "s3.tblcap": "两条路线的差异",
+      "s3.th1": "项目", "s3.th2": "路线 A 店中店", "s3.th3": "路线 B 独立开店",
+      "s3.k1": "合约性质", "s3.v1a": "供货·销售合作（非加盟）", "s3.v1b": "加盟合约（适用《加盟事业法》）",
+      "s3.k2": "空间", "s3.v2a": "现有门店内的 Tea 一角", "s3.v2b": "独立门店",
+      "s3.k3": "装修", "s3.v3a": "无需改动", "s3.v3b": "需要门店布置",
+      "s3.k4": "开始时间", "s3.v4a": "咨询后即可", "s3.v4b": "信息披露书登记等手续完成后",
+      "s3.k5": "品牌标注", "s3.v5a": "门店名 + Tea Club（마농코히 案例）", "s3.v5b": "由加盟合约约定",
+      "s3.k6": "提供范围", "s3.v6a": "茶包·糖浆·茶点供应（从招牌 3~5 种入门包开始），菜单结构说明", "s3.v6b": "产品·配方·课程体系，品牌使用",
+      "s3.note": "路线 B 依《加盟事业法》，在信息披露书登记前不收取加盟金，也不签订加盟合约。登记完成后会在本页再次说明。",
+
+      "s4.title": "代表产品与总店售价",
+      "s4.lead": "这是总店菜单（2026 年 10 月 21 日）与产品清单上的真实售价。合作门店进货后可自行定价销售。",
+      "s4.p1c": "炒茶", "s4.p2c": "炒制茶包", "s4.p3c": "桑花子茶包",
+      "s4.p4c": "橘子糖浆", "s4.p5c": "药果·奥兰达礼盒",
+      "s4.sub1": "茶（茶包·袋装）", "s4.th1": "产品", "s4.th2": "内容", "s4.th3": "总店售价",
+      "s4.t1n": "炒茶", "s4.t1d": "可选刀豆、甜菜、艾草、牛蒡、桑白皮、荷叶、洋甘菊",
+      "s4.t2n": "炒制茶包", "s4.t2d": "12 个 + 1 个", "s4.t3n": "桑花子茶包", "s4.t3d": "10 个",
+      "s4.sub2": "果酱（150ml）", "s4.j1": "草莓、苹果、橘子", "s4.j2": "三重浆果、苹果肉桂、无花果",
+      "s4.sub3": "糖浆·醋（500ml）",
+      "s4.c1": "橘子、青橘、百香果、石榴、柠檬、草莓、苹果肉桂糖浆",
+      "s4.c2": "柠檬生姜糖浆", "s4.c3": "柠檬、苹果、李子醋",
+      "s4.sub4": "传统茶点·礼盒",
+      "s4.d1n": "药果礼盒", "s4.d1d": "8 个 + 1 个", "s4.d2n": "奥兰达礼盒", "s4.d2d": "6 种 1 盒",
+      "s4.d3n": "药果·奥兰达单卖", "s4.d3d": "门店销售", "s4.d4n": "桑花茶礼盒", "s4.d4d": "礼品包装",
+      "s4.d5n": "药茶茶包礼盒", "s4.d5d": "礼品包装",
+      "s4.sub5": "店内一杯（总店生活药茶菜单）", "s4.th4": "分类", "s4.th5": "对应菜单",
+      "s4.m1n": "基础", "s4.m1d": "荷叶茶、桑白皮茶、甜菜茶、牛蒡茶、艾草茶、刀豆茶",
+      "s4.m2n": "混合", "s4.m2d": "美人茶、艾草牛蒡茶、牛蒡桑白茶、甜菜肉桂茶、苦瓜菊芋茶",
+      "s4.m3n": "代表", "s4.m3d": "달콤한오후、感冒茶、ABC 茶、金盏花、洋甘菊",
+      "s4.m4n": "特选", "s4.m4d": "白花茶",
+      "s4.note": "标注价格为总店售价，入驻门店的售价由该门店决定。进货条件、最小数量与配送在咨询中说明。门店菜单注明所有茶均可礼品包装。",
+
+      "s5.title": "Pickle Studio AI 助理支持 — 合作门店工具箱",
+      "s5.p1": "入驻与加盟门店可默认开通 Pickle Studio 的小微商户工具箱：用支出日记和收入日记整理账目，用一句话生成菜单、横幅和宣传文案。",
+      "s5.p2": "产品由总店供货，门店运营工具与宣传由 Pickle Studio 负责。咨询窗口只有一个，开店与经营所需一次说明。",
+      "s5.a.h": "支出日记 · 收入日记", "s5.a.p": "用说话整理当天账目，一屏查看月度合计与固定支出，减少从纸本抄写。",
+      "s5.b.h": "小微商户工具箱", "s5.b.p": "集中了菜单、横幅、宣传文案、顾客应答文本的制作工具，门店直接使用，无需外包。",
+      "s5.cta1": "打开工具箱", "s5.cta2": "查看支出日记",
+      "s5.note": "工具箱由 Pickle Studio 运营，使用条件以工具箱页面所载为准。",
+
+      "s6.title": "咨询流程",
+      "s6.s1h": "提交申请表", "s6.s1p": "使用下方申请表，或通过邮件、KakaoTalk 发来。只需姓名、地区、希望形态与联系方式。",
+      "s6.s2h": "咨询", "s6.s2p": "确认路线与门店情况。店中店说明菜单结构与供货条件，独立开店说明手续与准备事项。",
+      "s6.s3h": "确认条件", "s6.s3p": "将数量、配送与价格条件书面整理后发送。独立开店先确认信息披露书登记等法律手续。",
+      "s6.s4h": "开始", "s6.s4p": "店中店以首次配送与菜单说明开始；独立开店在手续完成后进入门店准备。",
+
+      "s7.title": "常见问题",
+      "s7.q1": "只有咖啡机，也能卖茶吗？",
+      "s7.a1": "可以。茶包与糖浆只需电热水壶和杯子。마농코히 也是保留咖啡菜单、增加 Tea Club 一角，同时销售手作健康药茶与糖浆饮料。",
+      "s7.q2": "茶里没有咖啡因吗？",
+      "s7.a2": "生活药茶是代替咖啡因饮料、每天轻松饮用的健康饮品。原料性质各异，各产品的咖啡因情况我们会在产品清单中确认后说明。",
+      "s7.q3": "有最小订货量吗？",
+      "s7.a3": "各品类不同。咨询中确认门店规模与销售计划后，再定数量与供货条件。",
+      "s7.q4": "现在可以签加盟合约吗？",
+      "s7.a4": "路线 A（供货店中店）咨询后即可开始。路线 B（独立开店）须先完成《加盟事业法》规定的信息披露书登记等手续，之后才能招募与签约，手续完成前不收取加盟金。",
+      "s7.q5": "会告知预计营业额吗？",
+      "s7.a5": "本页与咨询都不提供预计营业额或预计收益。《加盟事业法》第 9 条禁止提供虚假或夸大信息，营业额也取决于商圈与经营方式。我们改为原样展示真实售价与实际入驻案例。",
+      "s7.q6": "可以到总店参观吗？",
+      "s7.a6": "参观日程在咨询中约定。总店位于京畿道富川市元宗洞，具体地址在咨询后告知。",
+      "s7.note": "这里没有的问题，请在申请表的问题栏写下，我们会在咨询中回答。",
+
+      "ap.h": "合作·店中店咨询申请",
+      "ap.lead": "只需填写下面五项。所填内容仅用于咨询，结束后销毁。",
+      "ap.name": "姓名", "ap.namePh": "请填写姓名", "ap.area": "地区", "ap.areaPh": "例：富川元宗洞、首尔九老",
+      "ap.type": "希望形态",
+      "ap.typeA": "店中店 · 供货（Tea 一角）", "ap.typeAd": "在现有门店增加茶一角，咨询后即可开始。",
+      "ap.typeB": "独立工坊·茶馆（手续说明）", "ap.typeBd": "说明信息披露书登记等手续。",
+      "ap.typeC": "还在考虑", "ap.typeCd": "想先比较两者再决定。",
+      "ap.contact": "联系方式", "ap.contactPh": "电话或邮箱", "ap.contactHint": "不方便接电话时，只留邮箱也可以。",
+      "ap.msg": "咨询内容", "ap.msgPh": "门店情况与想了解的问题，请随意填写。",
+      "ap.agree": "同意为咨询收集并使用姓名、地区、联系方式与咨询内容，结束后销毁。",
+      "ap.submit": "通过邮件申请", "ap.copy": "复制内容", "ap.kakao": "用 KakaoTalk 咨询",
+      "ap.note": "申请表会打开邮件应用，发往 jinhonet@gmail.com。若未打开，请点“复制内容”，粘贴到 KakaoTalk 或邮件中发送。",
+
+      "gd.h": "请留意",
+      "gd.p1": "本页价格与案例为 2026 年 12 月的真实资料，不列预计营业额或预计收益。",
+      "gd.p2": "独立工坊·茶馆（路线 B）须先完成《加盟事业法》规定的信息披露书登记等法律手续后再招募，手续完成前不收取加盟金。",
+      "gd.p3": "咨询由 Pickle Studio 受理，并与 달콤한오후 · 꽃다지맘 总店共同说明。产品由总店供货，门店运营工具由 Pickle Studio 负责。",
+      "ft.copy": "© 2026 Pickle Studio · 달콤한오후 · 꽃다지맘 生活药茶合作",
+      "ft.home": "Pickle Studio 首页", "ft.tools": "小微商户工具箱", "ft.media": "媒体资料", "ft.kakao": "KakaoTalk 频道"
+    }
+  };
+
+  /* ── 화면 문구(언어별) ──────────────────────────────────── */
+  var UI = {
+    ko: {
+      docTitle: "생활약차 가맹·샵인샵 상담 | 달콤한오후 · 꽃다지맘 × 피클 스튜디오",
+      needName: "이름을 적어 주세요.", needArea: "지역을 적어 주세요.", needType: "희망 형태를 골라 주세요.",
+      needContact: "연락처를 적어 주세요.", needAgree: "개인정보 수집·이용에 동의해 주세요.",
+      mailOpen: "메일 앱이 열립니다. 열리지 않으면 '내용 복사'를 눌러 주세요.",
+      copied: "복사했습니다. 메일이나 카카오톡에 붙여 넣어 주세요.",
+      copyFail: "복사가 되지 않았습니다. 신청서 내용을 직접 선택해 복사해 주세요.",
+      expanded: "모두 펼쳤습니다", collapsed: "모두 접었습니다",
+      subject: "[가맹·샵인샵 상담]", lbName: "이름", lbArea: "지역", lbType: "희망 형태",
+      lbContact: "연락처", lbMsg: "문의사항", lbDate: "신청일",
+      typeShop: "샵인샵 · 물품공급 (Tea 코너)", typeSingle: "단독 공방·찻집 (절차 안내)", typeTbd: "아직 고민 중"
+    },
+    en: {
+      docTitle: "Living tea partnership consultation | 달콤한오후 · 꽃다지맘 × Pickle Studio",
+      needName: "Please enter your name.", needArea: "Please enter your area.", needType: "Please choose a preferred type.",
+      needContact: "Please enter a phone number or email.", needAgree: "Please agree to the collection and use of your information.",
+      mailOpen: "Your mail app is opening. If it does not, press Copy the text.",
+      copied: "Copied. Paste it into an email or KakaoTalk.",
+      copyFail: "Copy failed. Please select the text and copy it yourself.",
+      expanded: "All sections expanded", collapsed: "All sections collapsed",
+      subject: "[Partnership enquiry]", lbName: "Name", lbArea: "Area", lbType: "Type",
+      lbContact: "Contact", lbMsg: "Message", lbDate: "Date",
+      typeShop: "Shop-in-shop · supply (Tea corner)", typeSingle: "Single workshop · tea house (process first)", typeTbd: "Still deciding"
+    },
+    ja: {
+      docTitle: "生活薬茶パートナーシップ相談 | 달콤한오후 · 꽃다지맘 × ピクルスタジオ",
+      needName: "お名前をご記入ください。", needArea: "地域をご記入ください。", needType: "希望形態をお選びください。",
+      needContact: "連絡先をご記入ください。", needAgree: "個人情報の収集・利用に同意してください。",
+      mailOpen: "メールアプリが開きます。開かない場合は「内容をコピー」を押してください。",
+      copied: "コピーしました。メールかカカオトークに貼り付けてください。",
+      copyFail: "コピーできませんでした。内容を選択してコピーしてください。",
+      expanded: "すべて開きました", collapsed: "すべて閉じました",
+      subject: "[提携・店中店相談]", lbName: "お名前", lbArea: "地域", lbType: "希望形態",
+      lbContact: "連絡先", lbMsg: "お問い合わせ", lbDate: "申込日",
+      typeShop: "ショップインショップ · 物販（Teaコーナー）", typeSingle: "単独工房・茶房（手続き案内）", typeTbd: "まだ検討中"
+    },
+    zh: {
+      docTitle: "生活药茶合作咨询 | 달콤한오후 · 꽃다지맘 × Pickle Studio",
+      needName: "请填写姓名。", needArea: "请填写地区。", needType: "请选择希望形态。",
+      needContact: "请填写联系方式。", needAgree: "请同意个人信息的收集与使用。",
+      mailOpen: "正在打开邮件应用。若未打开，请点“复制内容”。",
+      copied: "已复制。请粘贴到邮件或 KakaoTalk。",
+      copyFail: "复制失败。请自行选择内容复制。",
+      expanded: "已全部展开", collapsed: "已全部收起",
+      subject: "[合作·店中店咨询]", lbName: "姓名", lbArea: "地区", lbType: "希望形态",
+      lbContact: "联系方式", lbMsg: "咨询内容", lbDate: "申请日",
+      typeShop: "店中店 · 供货（Tea 一角）", typeSingle: "独立工坊·茶馆（手续说明）", typeTbd: "还在考虑"
+    }
+  };
+
+  /* ── 상태 ──────────────────────────────────────────────── */
+  var FS_STEPS = [88, 100, 112, 124, 136], BASE = 17, fsIdx = 1;
+  var lang = "ko";
+  var html = document.documentElement;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function read(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+
+  /* ── 언어 ──────────────────────────────────────────────── */
+  function applyLang(next) {
+    lang = (next === "en" || next === "ja" || next === "zh") ? next : "ko";
+    var dict = I18N[lang], ui = UI[lang];
+
+    document.title = ui.docTitle;
+    $$("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      var v = (dict && dict[k]) || KO[k];
+      if (v != null) el.textContent = v;
+    });
+    $$("[data-i18n-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      var v = (dict && dict[k]) || KOPH[k];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-aria");
+      var v = (dict && dict[k]) || KOARIA[k];
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+    html.lang = (lang === "zh") ? "zh-Hans" : lang;
+    $("#langSel").value = lang;
+    renderExpand(false);
+    setStatus("", false);
+    store("lifeTea.lang", lang);
+  }
+
+  /* ── 글씨 크기 ─────────────────────────────────────────── */
+  function applyFs(idx, persist) {
+    fsIdx = Math.max(0, Math.min(FS_STEPS.length - 1, idx));
+    html.style.fontSize = (BASE * FS_STEPS[fsIdx] / 100).toFixed(2) + "px";
+    $("#fsVal").textContent = FS_STEPS[fsIdx] + "%";
+    $("#fsDown").disabled = fsIdx === 0;
+    $("#fsUp").disabled = fsIdx === FS_STEPS.length - 1;
+    if (persist) store("lifeTea.fs", String(fsIdx));
+  }
+
+  /* ── 접이식 카드 ───────────────────────────────────────── */
+  function cards() { return $$(".card"); }
+  function allOpen() {
+    var c = cards();
+    for (var i = 0; i < c.length; i++) { if (!c[i].classList.contains("open")) return false; }
+    return true;
+  }
+  var EXPAND_LABEL = {
+    ko: { open: "모두 펼치기", close: "모두 접기" },
+    en: { open: "Expand all", close: "Collapse all" },
+    ja: { open: "すべて開く", close: "すべて閉じる" },
+    zh: { open: "全部展开", close: "全部收起" }
+  };
+  function renderExpand(announce) {
+    var open = allOpen(), btn = $("#expandAll"), label = $("#expandAllT");
+    var L = EXPAND_LABEL[lang] || EXPAND_LABEL.ko;
+    btn.setAttribute("aria-pressed", open ? "true" : "false");
+    label.textContent = open ? L.close : L.open;
+    btn.setAttribute("aria-label", open ? L.close : L.open);
+    if (announce) toast(UI[lang][open ? "collapsed" : "expanded"]);
+  }
+  function setAll(open) {
+    cards().forEach(function (c) {
+      c.classList.toggle("open", open);
+      var h = c.querySelector(".tg-head");
+      if (h) h.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    renderExpand(true);
+  }
+
+  /* ── 토스트 · 상태 문구 ────────────────────────────────── */
+  var toastEl, toastTimer;
+  function toast(msg) {
+    toastEl = toastEl || $("#toast");
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+  }
+  function setStatus(msg, isErr) {
+    var el = $("#formStatus");
+    el.textContent = msg || "";
+    el.classList.toggle("err", !!isErr);
+  }
+
+  /* ── 신청 내용 만들기 ──────────────────────────────────── */
+  function typeLabel() {
+    var sel = document.querySelector('input[name="type"]:checked');
+    var ui = UI[lang];
+    if (!sel) return "";
+    if (sel.value === "shop") return ui.typeShop;
+    if (sel.value === "single") return ui.typeSingle;
+    return ui.typeTbd;
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  }
+  function buildInquiry() {
+    var ui = UI[lang];
+    var name = ($("#fName").value || "").trim();
+    var area = ($("#fArea").value || "").trim();
+    var contact = ($("#fContact").value || "").trim();
+    var msg = ($("#fMsg").value || "").trim();
+    var tl = typeLabel();
+    var subject = ui.subject + " " + (name || "-") + " / " + (area || "-") + " / " + (tl || "-");
+    var body = [
+      ui.lbName + ": " + name,
+      ui.lbArea + ": " + area,
+      ui.lbType + ": " + tl,
+      ui.lbContact + ": " + contact,
+      ui.lbDate + ": " + today(),
+      "",
+      ui.lbMsg + ":",
+      msg
+    ].join("\n");
+    return { subject: subject, body: body, name: name, area: area, contact: contact, type: tl };
+  }
+  function mailtoHref(m) {
+    return "mailto:jinhonet@gmail.com?subject=" + encodeURIComponent(m.subject) + "&body=" + encodeURIComponent(m.body);
+  }
+  function valid() {
+    var ui = UI[lang];
+    if (!$("#fName").value.trim()) { setStatus(ui.needName, true); $("#fName").focus(); return false; }
+    if (!$("#fArea").value.trim()) { setStatus(ui.needArea, true); $("#fArea").focus(); return false; }
+    if (!document.querySelector('input[name="type"]:checked')) { setStatus(ui.needType, true); $("#tShop").focus(); return false; }
+    if (!$("#fContact").value.trim()) { setStatus(ui.needContact, true); $("#fContact").focus(); return false; }
+    if (!$("#fAgree").checked) { setStatus(ui.needAgree, true); $("#fAgree").focus(); return false; }
+    return true;
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { setStatus(UI[lang].copied, false); toast(UI[lang].copied); },
+        function () { legacyCopy(text); });
+    } else { legacyCopy(text); }
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.left = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    setStatus(ok ? UI[lang].copied : UI[lang].copyFail, !ok);
+    if (ok) toast(UI[lang].copied);
+  }
+
+  /* ── 이벤트 ────────────────────────────────────────────── */
+  $("#expandAll").addEventListener("click", function () { setAll(!allOpen()); });
+  $("#fsDown").addEventListener("click", function () { applyFs(fsIdx - 1, true); });
+  $("#fsUp").addEventListener("click", function () { applyFs(fsIdx + 1, true); });
+  $("#langSel").addEventListener("change", function (e) { applyLang(e.target.value); });
+
+  cards().forEach(function (c) {
+    var head = c.querySelector(".tg-head");
+    if (!head) return;
+    head.addEventListener("click", function () {
+      var open = !c.classList.contains("open");
+      c.classList.toggle("open", open);
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      renderExpand(false);
+    });
+  });
+
+  $("#applyForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!valid()) return;
+    var m = buildInquiry();
+    setStatus(UI[lang].mailOpen, false);
+    window.location.href = mailtoHref(m);
+  });
+  $("#copyBtn").addEventListener("click", function () {
+    if (!valid()) return;
+    var m = buildInquiry();
+    copyText(m.subject + "\n\n" + m.body);
+  });
+  $("#fAgree").addEventListener("change", function () { if (this.checked && $("#formStatus").classList.contains("err")) setStatus("", false); });
+
+  /* ── 첫 화면 ───────────────────────────────────────────── */
+  applyFs(parseInt(read("lifeTea.fs", "1"), 10) || 1, false);
+  applyLang(read("lifeTea.lang", "ko"));
+  renderExpand(false);
+
+  /* 검수용 노출 (화면에는 영향 없음) */
+  window.__lifeTea = {
+    buildInquiry: buildInquiry,
+    mailtoHref: mailtoHref,
+    applyLang: applyLang,
+    applyFs: applyFs,
+    setAll: setAll,
+    allOpen: allOpen,
+    getLang: function () { return lang; }
+  };
+})();
+</script>
+</body>
+</html>
