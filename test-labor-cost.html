@@ -726,7 +726,7 @@ if (typeof module !== "undefined" && module.exports){
       return '<div class="sup ' + cls + '">' +
         '<div class="sup-h"><b>' + s.name + '</b><span class="badge ' + (s.status === "ok" ? "ok" : (s.status === "mid" ? "mid" : "no")) + '">' + s.statusLabel + '</span></div>' +
         '<p class="m" style="font-size:.74rem;color:var(--muted)">' + s.org + '</p>' +
-        (s.monthly > 0 ? '<p class="amt">월 ' + W(s.monthly) + '원<small>' + c.input.people + '명 합계</small></p>' : '') +
+        (s.monthly > 0 ? '<p class="amt">월 ' + W(s.monthly) + '원' + (c.input.people > 1 ? '<small>' + c.input.people + '명 합계</small>' : '<small>1인 기준</small>') + '</p>' : '') +
         '<p class="m">' + s.desc + '</p>' +
         '<p class="m"><b>' + s.detail + '</b></p>' +
         (s.reasons.length ? '<ul>' + s.reasons.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
