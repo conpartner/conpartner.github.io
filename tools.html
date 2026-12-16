@@ -4218,7 +4218,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       </span>
       <div class="ht">
         <h2 data-i18n="ucApp">단위 원가 계산기</h2>
-        <p data-i18n-html="ucIntro">이번 작업에 든 <b>재료비 전체</b>와 <b>총 생산량</b>만 넣으면 <b>1개당 제조원가</b>와 <b>개당 순이익</b>이 바로 나옵니다.</p>
+        <p data-i18n-html="ucIntro">이번 작업에 든 <b>재료비 전체</b>와 <b>총 생산량</b>, 또는 <b>사입 금액</b>과 <b>수량</b>만 넣으면 <b>1개당 원가</b>와 <b>개당 순이익</b>이 바로 나옵니다.</p>
       </div>
     </div>
 
@@ -4277,7 +4277,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <span><span data-i18n="ucItem">품목 이름</span></span>
           <input type="text" id="ucName" autocomplete="off" data-i18n-ph="ucItemPh" placeholder="예: 수제 사과잼 (150ml 병)">
         </label>
-        <p class="uc-note"><span data-i18n="ucPresetHint">프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.</span><br><b data-i18n="ucRef">사과잼 예: 사과 15kg 45,000원 · 설탕 15kg 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병</b></p>
+        <p class="uc-note"><span data-i18n="ucPresetHint">프리셋을 누르면 예시 숫자가 채워집니다. 숫자만 가게에 맞게 바꾸세요.</span><br><b data-cat="prod" data-i18n="ucRef">사과잼 예: 사과 15kg 45,000원 · 설탕 15kg 21,000원 · 부재료 8,000원 → 12,750ml ÷ 150ml = 85병</b><b data-cat="dist" data-i18n="ucRefD">유통 예: 1박스 24개 48,000원 + 입고 3,000원 → 개당 매입 2,125원, 포장·택배 2,900원, 플랫폼 13%</b></p>
       </div>
 
       <details class="uc-step" id="ucStep1" data-cat="prod" open>
@@ -11241,7 +11241,7 @@ ko:{
   var ADD={
  "ko": {
   "ucApp": "단위 원가 계산기",
-  "ucIntro": "이번 작업에 든 <b>재료비 전체</b>와 <b>총 생산량</b>만 넣으면 <b>1개당 제조원가</b>와 <b>개당 순이익</b>이 바로 나옵니다.",
+  "ucIntro": "이번 작업에 든 <b>재료비 전체</b>와 <b>총 생산량</b>, 또는 <b>사입 금액</b>과 <b>수량</b>만 넣으면 <b>1개당 원가</b>와 <b>개당 순이익</b>이 바로 나옵니다.",
   "ucMode": "만드는 방식",
   "ucMB": "한 번에 여러 개 생산",
   "ucMBs": "잼·약차·반찬·공방",
@@ -11342,6 +11342,7 @@ ko:{
   "uc_a3": "네. 직접 생산에서 「1개씩 바로 제조」를 고르면 이번 작업 수량이 1개로 계산됩니다. 카페·음료에 맞습니다.",
   "uc_q4": "저장한 품목은 어디에 남나요?",
   "uc_a4": "이 기기 브라우저에 품목마다 따로 저장됩니다. 로그인 없이 쓰고, 홈 맨 아래 「데이터 백업 · 복구」로 파일(.json)에 내려받아 새 기기에서 불러올 수 있습니다.",
+  "ucRefD": "유통 예: 1박스 24개 48,000원 + 입고 3,000원 → 개당 매입 2,125원, 포장·택배 2,900원, 플랫폼 13%",
   "ucCat": "업종 구분",
   "ucCatP": "직접 생산",
   "ucCatPs": "제조·음식·공방",
@@ -11377,7 +11378,7 @@ ko:{
  },
  "en": {
   "ucApp": "Unit cost calculator",
-  "ucIntro": "Enter <b>all material costs</b> for this batch and the <b>total quantity made</b>, and the <b>cost per unit</b> and <b>profit per unit</b> come out right away.",
+  "ucIntro": "Enter <b>all material costs</b> and the <b>total quantity</b>, or the <b>purchase amount</b> and <b>quantity</b>, and the <b>cost per unit</b> and <b>profit per unit</b> appear right away.",
   "ucMode": "How you make it",
   "ucMB": "Many at once",
   "ucMBs": "Jam, tea, side dishes, crafts",
@@ -11478,6 +11479,7 @@ ko:{
   "uc_a3": "Yes. In making, choose “One at a time” and this batch counts as 1 unit, which suits cafés and drinks.",
   "uc_q4": "Where are saved items kept?",
   "uc_a4": "Each item is saved separately in this device's browser. There is no login, and you can download a .json file under “Data backup & restore” at the bottom of the home screen and load it on a new device.",
+  "ucRefD": "Reselling example: 1 box of 24 for 48,000 + 3,000 inbound → 2,125 per unit, packing and courier 2,900, platform 13%",
   "ucCat": "Business type",
   "ucCatP": "Making in-house",
   "ucCatPs": "Food, crafts, workshop",
@@ -11513,7 +11515,7 @@ ko:{
  },
  "ja": {
   "ucApp": "単位原価計算機",
-  "ucIntro": "この作業にかかった<b>材料費全体</b>と<b>総生産量</b>を入れるだけで、<b>1個あたり製造原価</b>と<b>1個あたり利益</b>がすぐ出ます。",
+  "ucIntro": "今回の作業の<b>材料費全体</b>と<b>総生産量</b>、または<b>仕入金額</b>と<b>数量</b>を入れるだけで<b>1個あたり原価</b>と<b>1個あたり利益</b>がすぐ出ます。",
   "ucMode": "作り方",
   "ucMB": "まとめて何個も生産",
   "ucMBs": "ジャム・薬茶・惣菜・工房",
@@ -11614,6 +11616,7 @@ ko:{
   "uc_a3": "はい。自社製造で「1個ずつすぐ製造」を選ぶと今回の数量が1個で計算されます。カフェ・ドリンク向けです。",
   "uc_q4": "保存した品目はどこに残りますか？",
   "uc_a4": "この端末のブラウザに品目ごとに保存されます。ログイン不要で、ホーム最下部の「データのバックアップ・復元」から.jsonファイルに保存して新しい端末で読み込めます。",
+  "ucRefD": "仕入れ例: 1箱24個 48,000 + 入荷 3,000 → 1個あたり仕入れ 2,125、梱包・宅配 2,900、プラットフォーム13%",
   "ucCat": "業種の区分",
   "ucCatP": "自社製造",
   "ucCatPs": "製造・食品・工房",
@@ -11649,7 +11652,7 @@ ko:{
  },
  "zh": {
   "ucApp": "单位成本计算器",
-  "ucIntro": "只需填入这次作业的<b>全部材料费</b>和<b>总生产量</b>，就能立刻得出<b>每个制造成本</b>和<b>每个净利</b>。",
+  "ucIntro": "只需填入这次的<b>全部材料费</b>和<b>总生产量</b>，或<b>进货金额</b>和<b>数量</b>，就能立刻得出<b>每个成本</b>和<b>每个净利</b>。",
   "ucMode": "制作方式",
   "ucMB": "一次生产多个",
   "ucMBs": "果酱·药茶·小菜·手作",
@@ -11750,6 +11753,7 @@ ko:{
   "uc_a3": "可以。在自主生产中选择「一个一个现做」，本次数量按1个计算，适合咖啡与饮品。",
   "uc_q4": "保存的品项在哪里？",
   "uc_a4": "按品项分别保存在这台设备的浏览器里。无需登录，也可在首页最下方“数据备份·恢复”下载 .json 文件，在新设备导入。",
+  "ucRefD": "进货示例：1箱24个 48,000 + 入库 3,000 → 每个进货 2,125、包装·快递 2,900、平台13%",
   "ucCat": "行业区分",
   "ucCatP": "自主生产",
   "ucCatPs": "制造·食品·手作",
@@ -11785,7 +11789,7 @@ ko:{
  },
  "zh-TW": {
   "ucApp": "單位成本計算器",
-  "ucIntro": "只要填入這次作業的<b>全部材料費</b>和<b>總生產量</b>，就能立刻得出<b>每個製造成本</b>與<b>每個淨利</b>。",
+  "ucIntro": "只要填入這次的<b>全部材料費</b>和<b>總生產量</b>，或<b>進貨金額</b>和<b>數量</b>，就能立刻得出<b>每個成本</b>與<b>每個淨利</b>。",
   "ucMode": "製作方式",
   "ucMB": "一次生產多個",
   "ucMBs": "果醬·藥茶·小菜·手作",
@@ -11886,6 +11890,7 @@ ko:{
   "uc_a3": "可以。在自主生產中選擇「一個一個現做」，本次數量以1個計算，適合咖啡與飲品。",
   "uc_q4": "儲存的品項在哪裡？",
   "uc_a4": "按品項分別保存在這台裝置的瀏覽器裡。無需登入，也可在首頁最下方「資料備份·還原」下載 .json 檔，在新裝置匯入。",
+  "ucRefD": "進貨範例：1箱24個 48,000 + 入庫 3,000 → 每個進貨 2,125、包裝·快遞 2,900、平台13%",
   "ucCat": "行業區分",
   "ucCatP": "自主生產",
   "ucCatPs": "製造·食品·手作",
@@ -11921,7 +11926,7 @@ ko:{
  },
  "es": {
   "ucApp": "Calculadora de coste unitario",
-  "ucIntro": "Escribe el <b>coste total de materiales</b> de esta tanda y la <b>cantidad total producida</b>, y verás al momento el <b>coste por unidad</b> y el <b>beneficio por unidad</b>.",
+  "ucIntro": "Escribe el <b>coste total de materiales</b> y la <b>cantidad total</b>, o el <b>importe de compra</b> y la <b>cantidad</b>, y verás el <b>coste por unidad</b> y el <b>beneficio por unidad</b>.",
   "ucMode": "Cómo lo elaboras",
   "ucMB": "Varios de una vez",
   "ucMBs": "Mermelada, infusiones, guisos, taller",
@@ -12022,6 +12027,7 @@ ko:{
   "uc_a3": "Sí. En fabricación, elige «De uno en uno» y esta tanda cuenta como 1 unidad. Ideal para cafetería y bebidas.",
   "uc_q4": "¿Dónde se guardan los artículos?",
   "uc_a4": "Cada artículo se guarda en el navegador de este dispositivo. Sin registro, y puedes descargar un archivo .json en «Copia de seguridad» al final del inicio para cargarlo en otro dispositivo.",
+  "ucRefD": "Ejemplo de reventa: 1 caja de 24 por 48.000 + 3.000 de porte → 2.125 por unidad, embalaje y envío 2.900, plataforma 13%",
   "ucCat": "Tipo de negocio",
   "ucCatP": "Fabricación propia",
   "ucCatPs": "Comida, artesanía, taller",
@@ -12057,7 +12063,7 @@ ko:{
  },
  "fr": {
   "ucApp": "Calculateur de coût unitaire",
-  "ucIntro": "Indiquez le <b>coût total des matières</b> de ce lot et la <b>quantité totale produite</b> : le <b>coût de fabrication par unité</b> et le <b>bénéfice par unité</b> s'affichent aussitôt.",
+  "ucIntro": "Indiquez le <b>coût total des matières</b> et la <b>quantité totale</b>, ou le <b>montant d'achat</b> et la <b>quantité</b> : le <b>coût par unité</b> et le <b>bénéfice par unité</b> s'affichent.",
   "ucMode": "Mode de fabrication",
   "ucMB": "Plusieurs à la fois",
   "ucMBs": "Confiture, infusions, plats, atelier",
@@ -12158,6 +12164,7 @@ ko:{
   "uc_a3": "Oui. En fabrication, choisissez « Un par un » : ce lot compte pour 1 unité. Idéal pour cafés et boissons.",
   "uc_q4": "Où sont gardés les articles enregistrés ?",
   "uc_a4": "Chaque article est enregistré dans le navigateur de cet appareil. Sans compte, et vous pouvez télécharger un fichier .json via « Sauvegarde » en bas de l'accueil pour le charger ailleurs.",
+  "ucRefD": "Exemple revente : 1 carton de 24 à 48 000 + 3 000 de port → 2 125 par unité, emballage et port 2 900, plateforme 13 %",
   "ucCat": "Type d'activité",
   "ucCatP": "Fabrication maison",
   "ucCatPs": "Alimentaire, artisanat, atelier",
@@ -12193,7 +12200,7 @@ ko:{
  },
  "de": {
   "ucApp": "Stückkostenrechner",
-  "ucIntro": "Gib die <b>gesamten Materialkosten</b> dieser Charge und die <b>Gesamtmenge</b> ein — <b>Herstellkosten pro Stück</b> und <b>Gewinn pro Stück</b> erscheinen sofort.",
+  "ucIntro": "Gib die <b>gesamten Materialkosten</b> und die <b>Gesamtmenge</b> oder den <b>Einkaufsbetrag</b> und die <b>Menge</b> ein — <b>Kosten pro Stück</b> und <b>Gewinn pro Stück</b> erscheinen sofort.",
   "ucMode": "Herstellungsart",
   "ucMB": "Mehrere auf einmal",
   "ucMBs": "Marmelade, Tee, Beilagen, Werkstatt",
@@ -12294,6 +12301,7 @@ ko:{
   "uc_a3": "Ja. Wähle bei Eigenproduktion „Eines nach dem anderen“ — die Charge zählt als 1 Stück. Passt für Café und Getränke.",
   "uc_q4": "Wo liegen gespeicherte Artikel?",
   "uc_a4": "Jeder Artikel liegt im Browser dieses Geräts. Ohne Anmeldung; unter «Datensicherung» unten auf der Startseite lädst du eine .json-Datei herunter und lädst sie auf einem neuen Gerät.",
+  "ucRefD": "Wiederverkauf: 1 Karton mit 24 für 48.000 + 3.000 Anlieferung → 2.125 pro Stück, Verpackung und Versand 2.900, Plattform 13 %",
   "ucCat": "Geschäftsart",
   "ucCatP": "Eigenproduktion",
   "ucCatPs": "Lebensmittel, Handwerk, Werkstatt",
@@ -12329,7 +12337,7 @@ ko:{
  },
  "vi": {
   "ucApp": "Máy tính giá thành đơn vị",
-  "ucIntro": "Chỉ cần nhập <b>toàn bộ chi phí nguyên liệu</b> của mẻ này và <b>tổng sản lượng</b>, bạn sẽ thấy ngay <b>giá thành mỗi sản phẩm</b> và <b>lợi nhuận mỗi sản phẩm</b>.",
+  "ucIntro": "Nhập <b>toàn bộ chi phí nguyên liệu</b> và <b>tổng sản lượng</b>, hoặc <b>tiền nhập</b> và <b>số lượng</b>, là thấy ngay <b>giá thành mỗi cái</b> và <b>lợi nhuận mỗi cái</b>.",
   "ucMode": "Cách làm",
   "ucMB": "Làm nhiều cái một lần",
   "ucMBs": "Mứt, trà, đồ nguội, thủ công",
@@ -12430,6 +12438,7 @@ ko:{
   "uc_a3": "Được. Ở mục tự sản xuất, chọn «Làm từng cái» thì mẻ này tính là 1 cái. Phù hợp cà phê, đồ uống.",
   "uc_q4": "Mặt hàng đã lưu ở đâu?",
   "uc_a4": "Mỗi mặt hàng lưu riêng trong trình duyệt máy này. Không cần đăng nhập, có thể tải tệp .json ở «Sao lưu» cuối trang chủ để mở trên máy mới.",
+  "ucRefD": "Ví dụ nhập hàng: 1 thùng 24 cái 48.000 + 3.000 vận chuyển → 2.125 mỗi cái, đóng gói·gửi 2.900, sàn 13%",
   "ucCat": "Loại hình",
   "ucCatP": "Tự sản xuất",
   "ucCatPs": "Thực phẩm, thủ công, xưởng",
@@ -12465,7 +12474,7 @@ ko:{
  },
  "th": {
   "ucApp": "เครื่องคิดต้นทุนต่อหน่วย",
-  "ucIntro": "ใส่<b>ค่าวัตถุดิบทั้งหมด</b>ของรอบนี้และ<b>ปริมาณผลผลิตรวม</b> ก็เห็น<b>ต้นทุนต่อชิ้น</b>และ<b>กำไรต่อชิ้น</b>ทันที",
+  "ucIntro": "ใส่<b>ค่าวัตถุดิบทั้งหมด</b>กับ<b>ปริมาณผลผลิตรวม</b> หรือ<b>ยอดรับมา</b>กับ<b>จำนวน</b> ก็เห็น<b>ต้นทุนต่อชิ้น</b>และ<b>กำไรต่อชิ้น</b>ทันที",
   "ucMode": "วิธีทำ",
   "ucMB": "ทำหลายชิ้นพร้อมกัน",
   "ucMBs": "แยม·ชาสมุนไพร·กับข้าว·งานคราฟต์",
@@ -12566,6 +12575,7 @@ ko:{
   "uc_a3": "ได้ ในโหมดผลิตเองเลือก «ทำทีละชิ้น» รอบนี้จะคิดเป็น 1 ชิ้น เหมาะกับคาเฟ่และเครื่องดื่ม",
   "uc_q4": "สินค้าที่บันทึกอยู่ที่ไหน?",
   "uc_a4": "เก็บแยกตามสินค้าในเบราว์เซอร์ของเครื่องนี้ ไม่ต้องล็อกอิน และดาวน์โหลดไฟล์ .json ที่ «สำรองข้อมูล» ล่างหน้าหลักไปเปิดในเครื่องใหม่ได้",
+  "ucRefD": "ตัวอย่างรับมาขาย: 1 ลัง 24 ชิ้น 48,000 + ค่าขนส่งเข้า 3,000 → ชิ้นละ 2,125, บรรจุ·ส่ง 2,900, แพลตฟอร์ม 13%",
   "ucCat": "ประเภทกิจการ",
   "ucCatP": "ผลิตเอง",
   "ucCatPs": "อาหาร งานฝีมือ โรงงาน",
@@ -12601,7 +12611,7 @@ ko:{
  },
  "id": {
   "ucApp": "Kalkulator biaya satuan",
-  "ucIntro": "Masukkan <b>seluruh biaya bahan</b> untuk sekali produksi dan <b>total hasil produksi</b>, lalu <b>biaya produksi per unit</b> dan <b>laba per unit</b> langsung muncul.",
+  "ucIntro": "Masukkan <b>seluruh biaya bahan</b> dan <b>total hasil</b>, atau <b>nilai beli</b> dan <b>jumlah</b>, dan <b>biaya per unit</b> serta <b>laba per unit</b> langsung muncul.",
   "ucMode": "Cara membuat",
   "ucMB": "Banyak sekaligus",
   "ucMBs": "Selai, teh, lauk, kerajinan",
@@ -12702,6 +12712,7 @@ ko:{
   "uc_a3": "Bisa. Di produksi, pilih «Satu per satu» dan hasilnya dihitung 1 unit. Cocok untuk kafe dan minuman.",
   "uc_q4": "Produk tersimpan ada di mana?",
   "uc_a4": "Tersimpan per produk di browser perangkat ini. Tanpa login, dan Anda bisa mengunduh berkas .json di «Cadangan data» paling bawah beranda untuk dibuka di perangkat baru.",
+  "ucRefD": "Contoh jual lagi: 1 kardus 24 unit 48.000 + 3.000 ongkir masuk → 2.125 per unit, kemasan·kirim 2.900, platform 13%",
   "ucCat": "Jenis usaha",
   "ucCatP": "Produksi sendiri",
   "ucCatPs": "Makanan, kerajinan, workshop",
@@ -12737,7 +12748,7 @@ ko:{
  },
  "pt": {
   "ucApp": "Calculadora de custo unitário",
-  "ucIntro": "Informe o <b>custo total de materiais</b> desta fornada e a <b>quantidade total produzida</b> e veja na hora o <b>custo por unidade</b> e o <b>lucro por unidade</b>.",
+  "ucIntro": "Informe o <b>custo total de materiais</b> e a <b>quantidade total</b>, ou o <b>valor de compra</b> e a <b>quantidade</b>, e veja o <b>custo por unidade</b> e o <b>lucro por unidade</b>.",
   "ucMode": "Como você faz",
   "ucMB": "Vários de uma vez",
   "ucMBs": "Geleia, chás, acompanhamentos, ateliê",
@@ -12838,6 +12849,7 @@ ko:{
   "uc_a3": "Sim. Em produção, escolha «Um de cada vez» e a fornada conta como 1 unidade. Ideal para café e bebidas.",
   "uc_q4": "Onde ficam os itens salvos?",
   "uc_a4": "Cada item fica no navegador deste aparelho. Sem login, e você pode baixar um arquivo .json em «Backup» no fim do início para abrir em outro aparelho.",
+  "ucRefD": "Exemplo de revenda: 1 caixa com 24 por 48.000 + 3.000 de frete → 2.125 por unidade, embalagem e envio 2.900, plataforma 13%",
   "ucCat": "Tipo de negócio",
   "ucCatP": "Produção própria",
   "ucCatPs": "Comida, artesanato, ateliê",
@@ -12873,7 +12885,7 @@ ko:{
  },
  "it": {
   "ucApp": "Calcolatore costo unitario",
-  "ucIntro": "Inserisci il <b>costo totale dei materiali</b> di questa infornata e la <b>quantità totale prodotta</b>: vedi subito il <b>costo per unità</b> e il <b>guadagno per unità</b>.",
+  "ucIntro": "Inserisci il <b>costo totale dei materiali</b> e la <b>quantità totale</b>, oppure l'<b>importo d'acquisto</b> e la <b>quantità</b>: vedi il <b>costo per unità</b> e il <b>guadagno per unità</b>.",
   "ucMode": "Come produci",
   "ucMB": "Più pezzi insieme",
   "ucMBs": "Confetture, tisane, piatti, laboratorio",
@@ -12974,6 +12986,7 @@ ko:{
   "uc_a3": "Sì. In produzione scegli «Uno alla volta» e la infornata conta come 1 unità. Adatto a caffè e bevande.",
   "uc_q4": "Dove restano gli articoli salvati?",
   "uc_a4": "Ogni articolo resta nel browser di questo dispositivo. Senza login; puoi scaricare un file .json da «Backup» in fondo alla home e aprirlo su un altro dispositivo.",
+  "ucRefD": "Esempio rivendita: 1 cartone da 24 a 48.000 + 3.000 di trasporto → 2.125 per unità, imballaggio e spedizione 2.900, piattaforma 13%",
   "ucCat": "Tipo di attività",
   "ucCatP": "Produzione propria",
   "ucCatPs": "Cibo, artigianato, laboratorio",
@@ -13009,7 +13022,7 @@ ko:{
  },
  "ru": {
   "ucApp": "Калькулятор себестоимости единицы",
-  "ucIntro": "Введите <b>все затраты на материалы</b> этой партии и <b>общий объём выпуска</b> — сразу увидите <b>себестоимость единицы</b> и <b>прибыль с единицы</b>.",
+  "ucIntro": "Введите <b>все затраты на материалы</b> и <b>объём</b> либо <b>сумму закупки</b> и <b>количество</b> — сразу увидите <b>себестоимость единицы</b> и <b>прибыль с единицы</b>.",
   "ucMode": "Как вы готовите",
   "ucMB": "Сразу много",
   "ucMBs": "Варенье, чаи, закуски, мастерская",
@@ -13110,6 +13123,7 @@ ko:{
   "uc_a3": "Да. В производстве выберите «По одной» — партия считается как 1 единица. Подходит кофейням и напиткам.",
   "uc_q4": "Где хранятся сохранённые позиции?",
   "uc_a4": "Каждая позиция хранится в браузере этого устройства. Без входа; можно скачать файл .json в разделе «Резервная копия» внизу главной и открыть на новом устройстве.",
+  "ucRefD": "Пример перепродажи: 1 коробка 24 шт. за 48 000 + 3 000 доставка → 2 125 за штуку, упаковка и отправка 2 900, платформа 13 %",
   "ucCat": "Тип бизнеса",
   "ucCatP": "Своё производство",
   "ucCatPs": "Еда, ремесло, мастерская",
@@ -13145,7 +13159,7 @@ ko:{
  },
  "ar": {
   "ucApp": "حاسبة تكلفة الوحدة",
-  "ucIntro": "أدخل <b>إجمالي تكلفة المواد</b> لهذه الدفعة و<b>إجمالي الكمية المنتجة</b> ليظهر فورًا <b>تكلفة التصنيع للوحدة</b> و<b>ربح الوحدة</b>.",
+  "ucIntro": "أدخل <b>إجمالي تكلفة المواد</b> و<b>إجمالي الكمية</b>، أو <b>مبلغ الشراء</b> و<b>الكمية</b>، لتظهر <b>تكلفة الوحدة</b> و<b>ربح الوحدة</b> فورًا.",
   "ucMode": "طريقة الصنع",
   "ucMB": "عدة وحدات معًا",
   "ucMBs": "مربى، شاي، أطباق، ورشة",
@@ -13246,6 +13260,7 @@ ko:{
   "uc_a3": "نعم. في الإنتاج اختر «واحدة تلو الأخرى» لتُحسب الدفعة وحدة واحدة. مناسب للمقاهي والمشروبات.",
   "uc_q4": "أين تُحفظ الأصناف؟",
   "uc_a4": "كل صنف في متصفح هذا الجهاز. بلا تسجيل دخول، ويمكن تنزيل ملف .json من «نسخ احتياطي» أسفل الصفحة الرئيسية وفتحه على جهاز جديد.",
+  "ucRefD": "مثال إعادة البيع: كرتون 24 حبة بـ48,000 + 3,000 شحن وصول → 2,125 للوحدة، تغليف وشحن 2,900، منصة 13%",
   "ucCat": "نوع النشاط",
   "ucCatP": "إنتاج ذاتي",
   "ucCatPs": "طعام، حِرف، ورشة",
@@ -13281,7 +13296,7 @@ ko:{
  },
  "hi": {
   "ucApp": "इकाई लागत कैलकुलेटर",
-  "ucIntro": "इस बैच की <b>पूरी सामग्री लागत</b> और <b>कुल उत्पादन</b> भरें और <b>प्रति इकाई लागत</b> तथा <b>प्रति इकाई मुनाफ़ा</b> तुरंत दिखेगा।",
+  "ucIntro": "इस काम की <b>पूरी सामग्री लागत</b> और <b>कुल उत्पादन</b>, या <b>खरीद रकम</b> और <b>संख्या</b> भरें और <b>प्रति इकाई लागत</b> तथा <b>प्रति इकाई मुनाफ़ा</b> तुरंत दिखेगा।",
   "ucMode": "बनाने का तरीका",
   "ucMB": "एक साथ कई",
   "ucMBs": "जैम, चाय, साइड डिश, कारीगरी",
@@ -13382,6 +13397,7 @@ ko:{
   "uc_a3": "हाँ। उत्पादन में «एक-एक करके» चुनें, यह बैच 1 इकाई गिना जाएगा। कैफ़े और पेय के लिए उपयुक्त।",
   "uc_q4": "सहेजी वस्तुएँ कहाँ रहती हैं?",
   "uc_a4": "हर वस्तु इस डिवाइस के ब्राउज़र में अलग सहेजी जाती है। लॉगिन नहीं चाहिए, और होम के नीचे «डेटा बैकअप» से .json फ़ाइल डाउनलोड कर नए डिवाइस में खोल सकते हैं।",
+  "ucRefD": "खरीद-बिक्री उदाहरण: 1 कार्टन 24 नग 48,000 + 3,000 आवक → प्रति इकाई 2,125, पैकिंग व कूरियर 2,900, प्लेटफ़ॉर्म 13%",
   "ucCat": "व्यवसाय का प्रकार",
   "ucCatP": "अपना उत्पादन",
   "ucCatPs": "खाना, कारीगरी, कारखाना",
@@ -13417,7 +13433,7 @@ ko:{
  },
  "mn": {
   "ucApp": "Нэгж өртгийн тооцоолуур",
-  "ucIntro": "Энэ удаагийн <b>нийт түүхий эдийн зардал</b> ба <b>нийт үйлдвэрлэл</b>-ийг оруулахад <b>нэг ширхэгийн өртөг</b> болон <b>нэг ширхэгийн ашиг</b> шууд гарна.",
+  "ucIntro": "Энэ ажлын <b>нийт түүхий эдийн зардал</b> ба <b>нийт үйлдвэрлэл</b>, эсвэл <b>худалдан авалтын дүн</b> ба <b>тоо хэмжээ</b>-г оруулахад <b>нэгжийн өртөг</b>, <b>нэгжийн ашиг</b> шууд гарна.",
   "ucMode": "Хийх арга",
   "ucMB": "Олноор нь",
   "ucMBs": "Жимсний чанамал, цай, хачир, урлан",
@@ -13518,6 +13534,7 @@ ko:{
   "uc_a3": "Тийм. Үйлдвэрлэлд «Нэг нэгээр» сонгоход багц 1 нэгжээр бодогдоно. Кафе, ундаанд тохиромжтой.",
   "uc_q4": "Хадгалсан бүтээгдэхүүн хаана байх вэ?",
   "uc_a4": "Бүтээгдэхүүн бүр энэ төхөөрөмжийн хөтчид тусдаа хадгалагдана. Нэвтрэх шаардлагагүй бөгөөд нүүр хуудасны доод «Өгөгдлийн нөөц»-өөс .json файл татаж шинэ төхөөрөмжид нээж болно.",
+  "ucRefD": "Дахин борлуулалтын жишээ: 1 хайрцаг 24 ш 48,000 + 3,000 хүргэлт → нэгжид 2,125, сав баглаа·хүргэлт 2,900, платформ 13%",
   "ucCat": "Үйл ажиллагааны төрөл",
   "ucCatP": "Өөрийн үйлдвэрлэл",
   "ucCatPs": "Хоол, гар урлал, цех",
