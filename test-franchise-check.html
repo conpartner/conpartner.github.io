@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="ko" data-mode="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프랜차이즈·창업 정보공개서 팩트체크 (테스트) — 피클 스튜디오</title>
+<meta name="description" content="브랜드명·지역·매장 평수만 넣으면 가맹점·직영점 수, 지역별 연평균 매출 범위, 3.3㎡당 평균 매출과 계약 전 서면 체크리스트를 한 화면에서 확인합니다. 샘플 데이터로 동작을 확인하는 테스트 버전입니다.">
+<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F4F7FB">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+:root{
+  --paper:#F4F7FB;
+  --paper-2:#E8EEF7;
+  --card:#FFFFFF;
+  --soft:#EEF3FA;
+  --ink:#0D1B33;
+  --body:#33445F;
+  --muted:#64748B;
+  --line:rgba(22,52,96,.14);
+  --line-2:rgba(22,52,96,.26);
+  --accent:#1D4ED8;
+  --accent-soft:#E4EDFF;
+  --green:#0F766E;
+  --green-bg:#DDF3EF;
+  --amber:#A16207;
+  --amber-bg:#FDF2CF;
+  --red:#B42318;
+  --red-bg:#FEE4E2;
+  --shadow:0 10px 26px rgba(16,42,88,.08), 0 1px 3px rgba(16,42,88,.06);
+  --r:18px;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --cb-h:0px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{font-size:17px;-webkit-text-size-adjust:100%;background:var(--paper);scroll-padding-top:calc(var(--cb-h) + 10px)}
+body{
+  margin:0;background:var(--paper);color:var(--body);font-family:var(--font);
+  font-size:1rem;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.35)}
+a:active{opacity:.7}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ── 사이트 바 ─────────────────────────── */
+.sitebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 14px;font-size:.78rem;border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.sitebar .sb-brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.sitebar nav{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.sitebar nav a{font-weight:700;color:var(--body);border-bottom:0;font-size:.78rem}
+.sitebar nav a:active{color:var(--accent)}
+
+/* ── 상단 컨트롤바 (4규격: 37px · 13px/800 · #0B1220 · sticky, 바 바탕 = 메인 배경) ── */
+.topbar{
+  position:sticky;top:0;z-index:120;
+  display:flex;align-items:center;gap:8px;flex-wrap:nowrap;
+  padding:4px 12px;background-color:var(--paper);
+  border-bottom:1px solid rgba(15,23,42,.10);
+}
+.topbar .brand{
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ctrls{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+.ctrls > *{height:37px;min-height:37px;max-height:37px}
+.pill,.fsgrp,.ico{
+  background-color:#0B1220;border:1px solid #0B1220;color:#fff;
+  border-radius:999px;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(2,6,23,.12);
+  font-size:13px;font-weight:800;line-height:1;letter-spacing:-.01em;
+}
+.pill{padding:0 12px;cursor:pointer;white-space:nowrap}
+.pill:active{background:#fff;color:#0B1220;border-color:#0B1220}
+.fsgrp{gap:2px;padding:0 4px}
+.fsb{
+  height:31px;min-height:31px;max-height:31px;background:transparent;border:0;color:#fff;
+  font-size:13px;font-weight:800;padding:0 2px;cursor:pointer;line-height:1;
+}
+.fsb i{font-size:11px;font-style:normal}
+.fsb:active{background:rgba(255,255,255,.26);border-radius:999px}
+.fsv{color:#fff;font-size:13px;font-weight:800;min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.ico{width:37px;padding:0;cursor:pointer}
+.ico:active{background:#fff;color:#0B1220}
+@media (max-width:420px){ .topbar .brand{font-size:.66rem;letter-spacing:.05em} .pill{padding:0 9px} }
+
+/* ── 레이아웃 ─────────────────────────── */
+.page{max-width:980px;margin:0 auto;padding:0 12px 40px}
+.hero{padding:22px 6px 8px}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.68rem;font-weight:800;letter-spacing:.10em;color:var(--accent);
+  background:var(--accent-soft);border-radius:999px;padding:4px 10px;
+}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+h1{font-size:clamp(1.42rem,5.6vw,2.05rem);margin:10px 0 6px;font-weight:900}
+.hero .tagline{font-size:.94rem;color:var(--body);max-width:44em}
+.hero .goal{
+  margin-top:12px;font-size:.84rem;color:var(--body);background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--accent);
+  border-radius:10px;padding:9px 12px;
+}
+.hero .goal b{color:var(--ink);margin-right:6px}
+
+.notice{
+  margin:14px 0 0;border:1px solid #E8C88B;background:#FFF9EA;border-radius:14px;
+  padding:11px 13px;font-size:.82rem;color:#6B4A08;
+}
+.notice b{color:#7A4E00}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:15px 14px;margin:14px 0 0;
+}
+@media (min-width:560px){ .card{padding:19px 20px} }
+.card-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.card-h h2{font-size:1.03rem;font-weight:900}
+.card-h .hint{margin-left:auto;font-size:.7rem;color:var(--muted);font-weight:700}
+.sub{font-size:.8rem;color:var(--muted);margin:-4px 0 10px}
+
+/* ── 입력 ─────────────────────────────── */
+.grid-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-in .wide{grid-column:1 / -1}
+@media (min-width:700px){ .grid-in{grid-template-columns:1.4fr 1fr 1fr .9fr} .grid-in .wide{grid-column:auto} }
+.f-l{display:block;font-size:.7rem;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+.inp{
+  width:100%;border:1px solid var(--line-2);background:var(--soft);border-radius:11px;
+  padding:11px 12px;color:var(--ink);font-size:1rem;font-family:inherit;
+  -webkit-appearance:none;appearance:none;min-width:0;
+}
+.inp:focus{background:#fff;border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+select.inp{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%2333445F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:10px;padding-right:28px;
+}
+.btnrow{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1px solid #0B1220;background:#0B1220;color:#fff;border-radius:11px;
+  padding:11px 16px;font-size:.92rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.btn:active{background:#fff;color:#0B1220}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:active{background:var(--soft)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.chip{
+  border:1px solid var(--line-2);background:#fff;border-radius:999px;padding:6px 11px;
+  font-size:.76rem;font-weight:800;color:var(--body);cursor:pointer;font-family:inherit;
+}
+.chip[aria-pressed="true"],.chip:active{background:#0B1220;color:#fff;border-color:#0B1220}
+
+/* ── 결과 ─────────────────────────────── */
+.result{display:grid;gap:11px}
+@media (min-width:720px){ .result{grid-template-columns:1fr 1fr} }
+.rbox{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fff}
+.rbox.lead{background:linear-gradient(180deg,#F7FAFF,#fff);border-color:rgba(29,78,216,.28)}
+.r-t{font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--muted);margin:0 0 6px}
+.brand-name{font-size:1.5rem;font-weight:900;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.brand-sub{font-size:.82rem;color:var(--muted);margin-top:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:11px}
+.stat{background:var(--soft);border-radius:10px;padding:8px 9px}
+.stat b{display:block;font-size:1.16rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.stat span{font-size:.68rem;color:var(--muted);font-weight:700}
+.big{font-size:1.42rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:.72rem;font-weight:800;color:var(--muted);margin-left:3px}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;padding:3px 0;border-top:1px dashed var(--line)}
+.kv:first-of-type{border-top:0}
+.kv b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.bar{position:relative;height:12px;border-radius:999px;background:var(--paper-2);margin:12px 0 20px}
+.bar .fill{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#BFD3FF,#3B6FE0)}
+.bar .mk{position:absolute;top:-3px;width:3px;height:18px;border-radius:2px;background:#0B1220}
+.bar .lb{position:absolute;top:19px;font-size:.64rem;font-weight:800;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.risk{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.risk li{display:flex;gap:7px;font-size:.82rem;background:var(--amber-bg);color:#6B4A08;border-radius:9px;padding:7px 9px;line-height:1.45}
+.risk li.ok{background:var(--green-bg);color:#0B4F49}
+.risk li em{font-style:normal;font-weight:900;flex:0 0 auto}
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+table.data{font-size:.78rem;min-width:560px}
+table.data th,table.data td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+table.data thead th{background:var(--soft);color:var(--ink);font-weight:800;font-size:.72rem;letter-spacing:.02em;position:sticky;top:0}
+table.data td.num{text-align:right;font-variant-numeric:tabular-nums}
+table.data tr.sel td{background:#EFF5FF;font-weight:800;color:var(--ink)}
+table.data tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-size:.66rem;font-weight:800;border-radius:6px;padding:2px 6px;background:var(--paper-2);color:var(--body)}
+.tag.g{background:var(--green-bg);color:#0B4F49}
+.tag.a{background:var(--amber-bg);color:#6B4A08}
+.nodata{border:1px dashed var(--line-2);border-radius:12px;padding:13px;background:#FFFDF6;font-size:.85rem;color:#5B4A18}
+
+/* ── 체크리스트 ───────────────────────── */
+.chk{display:grid;gap:2px}
+.chk-item{display:flex;gap:10px;align-items:flex-start;padding:9px 2px;border-top:1px dashed var(--line);cursor:pointer}
+.chk-item:first-child{border-top:0}
+.chk-item input{
+  -webkit-appearance:none;appearance:none;flex:0 0 auto;width:22px;height:22px;margin:2px 0 0;
+  border:1.5px solid var(--line-2);border-radius:6px;background:#fff;cursor:pointer;position:relative;
+}
+.chk-item input:checked{background:var(--accent);border-color:var(--accent)}
+.chk-item input:checked::after{
+  content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;
+  border:solid #fff;border-width:0 2.2px 2.2px 0;transform:rotate(42deg);
+}
+.chk-item .ct{min-width:0}
+.chk-item b{display:block;font-size:.88rem;color:var(--ink);font-weight:800;line-height:1.4}
+.chk-item span{display:block;font-size:.74rem;color:var(--muted);margin-top:2px}
+.chk-item input:checked + .ct b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.progress{height:8px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#3B6FE0,#0B1220);width:0;transition:width .25s ease}
+.pnote{font-size:.78rem;color:var(--muted)}
+.pnote b{color:var(--ink)}
+
+/* ── 노션 스타일 토글 ─────────────────── */
+.tg{border-top:1px dashed var(--line)}
+.tg:first-child{border-top:0}
+.tg-head{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;
+  padding:11px 2px;cursor:pointer;font-family:inherit;
+}
+.tg-t{font-size:.9rem;font-weight:800;color:var(--ink);min-width:0}
+.tg-meta{margin-left:auto;font-size:.7rem;color:var(--muted);text-align:right;min-width:0}
+.chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease}
+.tg.open .chev{transform:rotate(180deg)}
+.tg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.tg.open .tg-body{grid-template-rows:1fr}
+.tg-in{overflow:hidden;min-height:0}
+.tg-pad{padding:2px 2px 14px;font-size:.86rem}
+.tg-pad p + p{margin-top:8px}
+.tg-pad ul{margin:6px 0 0;padding-left:18px}
+.tg-pad li{margin:3px 0}
+.tg-pad h4{font-size:.86rem;margin:12px 0 4px}
+.tg-pad h4:first-child{margin-top:0}
+.tg-pad table{margin-top:8px;font-size:.76rem}
+.tg-pad table th,.tg-pad table td{padding:6px 8px;border:1px solid var(--line);text-align:left}
+.tg-pad table th{background:var(--soft);color:var(--ink);font-weight:800}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);border-radius:4px;padding:1px 4px;color:#123}
+
+/* ── 푸터 ─────────────────────────────── */
+footer{margin:24px 0 0;padding:18px 6px 0;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+footer .fbrand{font-weight:800;color:var(--body)}
+footer p + p{margin-top:5px}
+.toplink{
+  position:fixed;right:12px;bottom:14px;z-index:90;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:1rem;font-weight:900;
+  box-shadow:var(--shadow);cursor:pointer;display:none;
+}
+.toplink.on{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sitebar">
+    <span class="sb-brand">피클 스튜디오</span>
+    <nav aria-label="피클 스튜디오 페이지">
+      <a href="index.html">홈</a>
+      <a href="tools.html">소상공인 도구함</a>
+      <a href="expense-diary.html">지출일기</a>
+      <a href="franchise.html">가맹 상담</a>
+    </nav>
+  </div>
+
+  <div class="topbar" id="topbar">
+    <span class="brand">🧪 TEST LAB · FRANCHISE</span>
+    <div class="ctrls">
+      <button class="pill" id="expandAll" type="button" aria-pressed="false">모두 펼치기</button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" id="fsDown" type="button" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" id="fsUp" type="button" aria-label="가+">가<i>+</i></button>
+      </div>
+      <button class="ico" id="printBtn" type="button" aria-label="인쇄하기" title="인쇄하기">⎙</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <span class="kicker"><i></i>FRANCHISE FACT CHECK · TEST</span>
+    <h1>프랜차이즈 · 창업 정보공개서 팩트체크</h1>
+    <p class="tagline">브랜드명과 지역, 매장 평수만 넣으면 가맹점·직영점 수, 지역별 연평균 매출 범위, 면적(3.3㎡)당 평균 매출을 한 화면에서 비교합니다. 계약 전에 서면으로 받아야 할 것도 같이 점검합니다.</p>
+    <p class="goal"><b>목표</b><span>영업 말에 기대어 계약하기 전에, 숫자와 서류로 한 번 더 확인하기</span></p>
+    <div class="notice">
+      <b>테스트 버전입니다.</b> 여기 보이는 브랜드는 도구 동작을 확인하기 위한 <b>샘플(가상) 8종</b>이고 매출 수치도 실제 브랜드의 값이 아닙니다. 실제 계약 전에는 공정거래위원회 가맹사업정보제공시스템(<a href="https://franchise.ftc.go.kr" target="_blank" rel="noopener">franchise.ftc.go.kr</a>)에서 해당 브랜드의 <b>정보공개서 원문</b>을 반드시 확인하세요.
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="searchCard">
+      <div class="card-h">
+        <h2>1. 브랜드 · 지역 · 평수 넣기</h2>
+        <span class="hint">입력하면 바로 계산됩니다</span>
+      </div>
+      <div class="grid-in">
+        <div class="wide">
+          <label class="f-l" for="q">브랜드명 또는 업종</label>
+          <input class="inp" id="q" type="search" list="brandList" placeholder="예) 데일리커피, 치킨, 약차" autocomplete="off" enterkeyhint="search">
+          <datalist id="brandList"></datalist>
+        </div>
+        <div>
+          <label class="f-l" for="cat">업종</label>
+          <select class="inp" id="cat">
+            <option value="">전체 업종</option>
+          </select>
+        </div>
+        <div>
+          <label class="f-l" for="region">지역</label>
+          <select class="inp" id="region"></select>
+        </div>
+        <div>
+          <label class="f-l" for="pyeong">내 매장 평수</label>
+          <input class="inp" id="pyeong" type="number" inputmode="decimal" min="3" max="200" step="0.5" value="15">
+        </div>
+      </div>
+      <div class="chips" id="quickChips" aria-label="빠른 선택"></div>
+      <div class="btnrow">
+        <button class="btn" id="runBtn" type="button">3초 비교하기</button>
+        <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <div class="card-h">
+        <h2>2. 비교 결과</h2>
+        <span class="hint" id="resultHint">샘플 데이터 기준</span>
+      </div>
+      <div id="resultBody" class="result" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="compareCard">
+      <div class="card-h">
+        <h2>3. 같은 업종과 나란히 비교</h2>
+        <span class="hint">선택한 브랜드 강조</span>
+      </div>
+      <div id="compareBody"></div>
+    </section>
+
+    <section class="card" id="checkCard">
+      <div class="card-h">
+        <h2>4. 계약 전 서면 체크리스트</h2>
+        <span class="hint" id="chkCount">0 / 8</span>
+      </div>
+      <p class="sub">말로 들은 내용은 서면이 아닙니다. 아래 8가지를 서면으로 받아 두면 나중에 다투지 않습니다.</p>
+      <div class="progress" aria-hidden="true"><i id="chkBar"></i></div>
+      <div class="chk" id="chkList"></div>
+      <p class="pnote" id="chkNote"></p>
+    </section>
+
+    <section class="card" id="dataCard">
+      <div class="card-h">
+        <h2>5. 내장 샘플 데이터 8종</h2>
+        <span class="hint">전국 기준 · 만원</span>
+      </div>
+      <p class="sub">아래는 화면 동작을 확인하기 위한 가상 브랜드의 샘플 값입니다. 공정위 정보공개서의 실제 값이 아닙니다.</p>
+      <div class="tbl-wrap">
+        <table class="data" id="dataTable">
+          <thead>
+            <tr>
+              <th>브랜드</th><th>업종</th><th>가맹점</th><th>직영점</th>
+              <th>연평균 매출 하단</th><th>연평균 매출 상단</th><th>3.3㎡당 연매출</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody"></tbody>
+        </table>
+      </div>
+      <p class="pnote" style="margin-top:8px">단위 만원 · 하단/상단은 같은 브랜드 가맹점의 하위·상위 구간을 뜻하는 샘플 표현입니다.</p>
+    </section>
+
+    <section class="card" id="guideCard">
+      <div class="card-h"><h2>6. 안내와 자주 묻는 질문</h2></div>
+
+      <div class="tg" data-sec="g1">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g1">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">이 화면이 보여 주는 숫자</span>
+        </button>
+        <div class="tg-body" id="sec-g1"><div class="tg-in"><div class="tg-pad">
+          <p>선택한 브랜드의 규모(가맹점·직영점), 해당 지역의 연평균 매출 범위, 3.3㎡당 연매출을 한 번에 계산합니다.</p>
+          <p>지역을 바꾸면 지역 계수만큼 매출 범위가 다시 계산되고, 평수를 바꾸면 면적당 매출에 내 평수를 곱해 내 매장 기준 추정 연매출을 보여 줍니다. 추정값은 참고용이며 매출을 보장하지 않습니다.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="g2">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g2">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">숫자의 출처와 한계</span>
+        </button>
+        <div class="tg-body" id="sec-g2"><div class="tg-in"><div class="tg-pad">
+          <p><b>지금 보이는 수치는 샘플입니다.</b> 브랜드 8종과 매출 값은 화면과 계산 로직을 확인하기 위해 만든 가상 데이터이며, 어느 실제 가맹본부의 정보공개서 값도 아닙니다.</p>
+          <p>실제 서비스에서는 아래 두 공공데이터를 연결해 같은 화면을 그대로 씁니다. 공정위 데이터는 정보공개서를 기반으로 하므로, 브랜드명을 넣으면 등록된 가맹본부의 최근 사업연도 값이 내려옵니다. 다만 공개되는 값은 대부분 <b>범위(하단값·상단값)</b>이며, 지점별 실제 매출은 공개되지 않습니다.</p>
+          <p>따라서 이 화면의 숫자는 “계약 검토의 출발점”이고, 최종 확인은 정보공개서 원문과 인근 가맹점 현황 문서로 해야 합니다.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="g3">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g3">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">연동할 공공데이터 API 명세</span>
+          <span class="tg-meta">3종</span>
+        </button>
+        <div class="tg-body" id="sec-g3"><div class="tg-in"><div class="tg-pad">
+          <p>같은 화면을 실제 데이터로 채울 때 쓰는 API와, 화면 항목이 어느 필드에서 오는지 정리했습니다.</p>
+          <h4>공정위 페어데이터 · 브랜드별 가맹점/직영점 집계 및 평균매출 (15143710)</h4>
+          <table>
+            <tr><th>화면 항목</th><th>API 필드</th></tr>
+            <tr><td>브랜드명 / 가맹본부</td><td><code>brandNm</code> / <code>jnghdqrtrsNm</code></td></tr>
+            <tr><td>기준 연도 / 회계년도</td><td><code>jngBizYr</code> / <code>acntYr</code></td></tr>
+            <tr><td>가맹점 · 직영점 · 전체</td><td><code>frchCnt</code> · <code>drctStorCnt</code> · <code>allStorCnt</code></td></tr>
+            <tr><td>지역 연평균 매출 범위</td><td><code>avgSlsAmtRngLwVal</code> · <code>avgSlsAmtRngUpVal</code></td></tr>
+            <tr><td>상위·하위 가맹점 매출 범위</td><td><code>upLmtYrAvgSlsRngLwVal</code> · <code>upLmtYrAvgSlsRngUpVal</code> · <code>lwLmtYrAvgSlsRngLwVal</code> · <code>lwLmtYrAvgSlsRngUpVal</code></td></tr>
+            <tr><td>3.3㎡당 매출 범위</td><td><code>areaUnitAvgSlsLwVal</code> · <code>areaUnitAvgSlsUpVal</code></td></tr>
+            <tr><td>심사 상태</td><td><code>frchInfoPblcnSrvySttusNm</code></td></tr>
+          </table>
+          <h4>공정위 페어데이터 · 브랜드 지역별 가맹점 평균 매출액 (15143709)</h4>
+          <p>가맹점 단위 값으로, <code>가맹점지역명</code> · <code>직전사업년도매출금액5분위값</code> · <code>가맹점면적범위값</code> · <code>면적단위매출금액5분위값</code>을 받아 지역 분포와 면적 구간별 비교에 씁니다. 개별 가맹점은 가명 처리된 주소와 계약일자로만 표시됩니다.</p>
+          <h4>소상공인시장진흥공단 · 상가(상권)정보 (15012005)</h4>
+          <p>같은 상권에 경쟁 점포가 몇 곳인지 볼 때 씁니다. <code>bizesNm</code> · <code>indsMclsNm</code> · <code>indsSclsNm</code> · <code>signguNm</code> · <code>adongNm</code> · <code>lon</code> · <code>lat</code> 필드로 업종·행정동·반경 조회가 가능합니다.</p>
+          <p>세 API 모두 공공데이터포털에서 활용신청 후 발급받은 인증키가 필요합니다. 이 테스트 화면은 키 없이 동작하도록 샘플 데이터를 내장했습니다.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="g4">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g4">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">계약 전에 확인할 가맹사업법 조항</span>
+        </button>
+        <div class="tg-body" id="sec-g4"><div class="tg-in"><div class="tg-pad">
+          <table>
+            <tr><th>확인할 것</th><th>근거</th></tr>
+            <tr><td>정보공개서 등록번호와 원문</td><td>가맹사업법 제6조의3</td></tr>
+            <tr><td>정보공개서·인근 가맹점 현황 문서를 받은 날부터 14일(변호사·가맹거래사 자문 시 7일) 지나야 계약·가맹금 수령</td><td>제7조</td></tr>
+            <tr><td>예상매출액은 말이 아니라 서면, 산출 근거도 열람</td><td>제9조</td></tr>
+            <tr><td>영업지역(반경·행정동)의 계약서 기재, 갱신 시 합의, 영업지역 안 추가 출점 금지</td><td>제12조의4</td></tr>
+            <tr><td>가맹금은 예치기관 예치</td><td>제6조의5</td></tr>
+          </table>
+          <p>이 화면은 법률 자문이 아닙니다. 계약서 검토는 가맹거래사나 변호사에게 맡기세요.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="g5">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g5">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">자주 묻는 질문</span>
+          <span class="tg-meta">5개</span>
+        </button>
+        <div class="tg-body" id="sec-g5"><div class="tg-in"><div class="tg-pad">
+          <h4>샘플에 없는 브랜드를 넣으면 왜 결과가 안 나오나요</h4>
+          <p>지금은 샘플 8종만 내장되어 있습니다. 실제 서비스에서는 공정위 API를 조회해 등록된 브랜드라면 결과가 나옵니다. 지금은 업종 이름으로 검색하면 같은 업종 샘플과 함께 대략의 범위를 볼 수 있습니다.</p>
+          <h4>연평균 매출이 실제 우리 가게 매출인가요</h4>
+          <p>아닙니다. 정보공개서에 공개되는 값은 가맹점들의 범위 값입니다. 같은 브랜드라도 상권과 면적에 따라 차이가 커서, 내 매장의 예상 매출로 그대로 쓸 수 없습니다.</p>
+          <h4>직영점 수는 왜 보나요</h4>
+          <p>직영점이 있으면 본부가 직접 매장을 운영해 본 것입니다. 직영점이 0이면 본부의 매장 운영 경험을 서면으로 확인하세요. 정보공개서 등록 요건에도 직영점 운영 실적이 걸려 있습니다.</p>
+          <h4>3.3㎡당 매출은 어떻게 쓰나요</h4>
+          <p>면적이 다른 매장끼리 비교할 때 씁니다. 내 평수를 곱하면 내 면적 기준의 대략적인 연매출 규모를 가늠할 수 있습니다.</p>
+          <h4>숫자가 좋게 나오면 계약해도 되나요</h4>
+          <p>아닙니다. 이 화면은 계약 전에 물어볼 것을 정리해 주는 도구입니다. 정보공개서 원문, 인근 가맹점 현황 문서, 예상매출액 산출 근거를 받고 14일을 둔 뒤에 판단하세요.</p>
+        </div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fbrand">피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
+    <p>테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></p>
+    <p>이 화면의 수치는 샘플이며, 실제 정보공개서 확인을 대신하지 않습니다.</p>
+  </footer>
+</div>
+
+<button class="toplink" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+/* ==LOGIC-START== */
+"use strict";
+
+var REGIONS = [
+  { k:"전국", mul:1.00, share:1.00 },
+  { k:"서울", mul:1.18, share:0.28 },
+  { k:"경기·인천", mul:1.02, share:0.30 },
+  { k:"부산·울산·경남", mul:0.94, share:0.14 },
+  { k:"대구·경북", mul:0.90, share:0.08 },
+  { k:"광주·전라", mul:0.88, share:0.08 },
+  { k:"대전·충청", mul:0.92, share:0.08 },
+  { k:"강원·제주", mul:0.84, share:0.04 }
+];
+
+/* 샘플 브랜드 8종 (가상). 단위: 매출 = 만원/년, 면적당 = 만원/3.3㎡/년 */
+var BRANDS = [
+  {
+    id:"daily", brand:"데일리커피", hq:"샘플에프앤비", cat:"저가커피",
+    review:"승인(샘플)", fr:1120, dir:14, trend:[1010, 1075, 1120],
+    avg:[21000, 31500], up:[33000, 44500], lw:[12500, 18200], area:[700, 1150]
+  },
+  {
+    id:"morning", brand:"모닝콜커피", hq:"모닝콜커피랩", cat:"저가커피",
+    review:"승인(샘플)", fr:640, dir:6, trend:[612, 645, 640],
+    avg:[19800, 28900], up:[30000, 39000], lw:[11800, 16200], area:[660, 1040]
+  },
+  {
+    id:"basak", brand:"바삭한치킨", hq:"바삭에프씨", cat:"치킨",
+    review:"승인(샘플)", fr:890, dir:22, trend:[905, 902, 890],
+    avg:[27800, 46900], up:[51000, 66000], lw:[16200, 23900], area:[950, 1620]
+  },
+  {
+    id:"yetnal", brand:"옛날통닭", hq:"옛날통닭본가", cat:"치킨",
+    review:"승인(샘플)", fr:310, dir:0, trend:[338, 322, 310],
+    avg:[24600, 41800], up:[44000, 59000], lw:[14800, 21500], area:[880, 1480]
+  },
+  {
+    id:"gimbap", brand:"김밥한줄", hq:"한줄푸드", cat:"분식",
+    review:"승인(샘플)", fr:1450, dir:8, trend:[1380, 1425, 1450],
+    avg:[18400, 27300], up:[28500, 36500], lw:[11200, 15400], area:[520, 880]
+  },
+  {
+    id:"morningbread", brand:"아침빵집", hq:"아침베이커리", cat:"베이커리",
+    review:"승인(샘플)", fr:260, dir:4, trend:[241, 252, 260],
+    avg:[30500, 49800], up:[53000, 71500], lw:[17800, 25600], area:[820, 1340]
+  },
+  {
+    id:"dadam", brand:"생활약차 다담", hq:"다담공방", cat:"생활약차",
+    review:"승인(샘플)", fr:42, dir:2, trend:[31, 37, 42],
+    avg:[16800, 28400], up:[29800, 37200], lw:[10400, 13900], area:[610, 1020]
+  },
+  {
+    id:"un24", brand:"24시 무인마트", hq:"나이스리테일", cat:"편의점·무인",
+    review:"승인(샘플)", fr:520, dir:3, trend:[470, 505, 520],
+    avg:[35200, 58400], up:[62000, 78000], lw:[20100, 28900], area:[1200, 1880]
+  }
+];
+
+function round10(v){ return Math.round(v / 10) * 10; }
+
+function regionOf(key){
+  for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].k === key) return REGIONS[i]; }
+  return REGIONS[0];
+}
+
+function brandOf(id){
+  for(var i=0;i<BRANDS.length;i++){ if(BRANDS[i].id === id) return BRANDS[i]; }
+  return null;
+}
+
+/* 선택한 브랜드 + 지역 → 화면에 필요한 값 전부 */
+function derive(brand, regionKey, pyeong){
+  var r = regionOf(regionKey);
+  var m = r.mul;
+  var isAll = (r.k === "전국");
+  var fr = isAll ? brand.fr : Math.round(brand.fr * r.share);
+  var dir = isAll ? brand.dir : Math.round(brand.dir * r.share);
+  var avg = [round10(brand.avg[0]*m), round10(brand.avg[1]*m)];
+  var up  = [round10(brand.up[0]*m),  round10(brand.up[1]*m)];
+  var lw  = [round10(brand.lw[0]*m),  round10(brand.lw[1]*m)];
+  var area = [round10(brand.area[0]*m), round10(brand.area[1]*m)];
+  if(avg[0] > avg[1]) avg = [avg[1], avg[0]];
+  if(up[0] > up[1]) up = [up[1], up[0]];
+  if(lw[0] > lw[1]) lw = [lw[1], lw[0]];
+  var py = (typeof pyeong === "number" && pyeong > 0) ? pyeong : 0;
+  var estAnnual = [Math.round(area[0]*py), Math.round(area[1]*py)];
+  return {
+    brand: brand, region: r, regionKey: r.k,
+    stores: { fr: fr, dir: dir, all: fr + dir },
+    avg: avg, up: up, lw: lw, area: area,
+    pyeong: py,
+    estAnnual: estAnnual,
+    estMonthly: [Math.round(estAnnual[0]/12), Math.round(estAnnual[1]/12)],
+    gap: avg[0] > 0 ? (avg[1]/avg[0]) : 0
+  };
+}
+
+/* 검색어 → 브랜드 (이름 완전/부분, 업종명) */
+function searchBrands(query, cat){
+  var q = (query || "").trim().toLowerCase();
+  var out = BRANDS.filter(function(b){
+    var catOk = !cat || b.cat === cat;
+    if(!catOk) return false;
+    if(!q) return true;
+    return b.brand.toLowerCase().indexOf(q) >= 0
+        || b.hq.toLowerCase().indexOf(q) >= 0
+        || b.cat.toLowerCase().indexOf(q) >= 0;
+  });
+  /* 정확히 일치하는 브랜드를 앞으로 */
+  out.sort(function(a,b){
+    var ax = a.brand.toLowerCase() === q ? 0 : 1;
+    var bx = b.brand.toLowerCase() === q ? 0 : 1;
+    if(ax !== bx) return ax - bx;
+    return b.fr - a.fr;
+  });
+  return out;
+}
+
+/* 위험 신호 */
+function riskSignals(d){
+  var b = d.brand, out = [];
+  if(b.dir === 0){
+    out.push({lv:"w", t:"직영점 0곳", d:"본부가 직접 매장을 운영한 기록이 없습니다. 매장 운영 경험과 교육 내용을 서면으로 확인하세요."});
+  } else {
+    out.push({lv:"ok", t:"직영점 " + b.dir + "곳", d:"본부가 직접 운영하는 매장이 있어 운영 노하우를 확인할 수 있습니다."});
+  }
+  if(b.trend[2] < b.trend[0]){
+    out.push({lv:"w", t:"최근 3년 가맹점 순감", d:b.trend[0] + "곳에서 " + b.trend[2] + "곳으로 줄었습니다(샘플). 해지·명의변경 사유를 물어보세요."});
+  } else {
+    out.push({lv:"ok", t:"최근 3년 가맹점 순증", d:b.trend[0] + "곳에서 " + b.trend[2] + "곳으로 늘었습니다(샘플)."});
+  }
+  if(d.gap >= 1.55){
+    out.push({lv:"w", t:"매출 편차 " + d.gap.toFixed(1) + "배", d:"같은 브랜드 안에서도 상·하위 가맹점 매출 차이가 큽니다. 내 상권이 어느 쪽인지 따져야 합니다."});
+  } else {
+    out.push({lv:"ok", t:"매출 편차 " + d.gap.toFixed(1) + "배", d:"상·하위 가맹점 매출 격차가 상대적으로 작은 편입니다(샘플 기준)."});
+  }
+  return out;
+}
+
+/* 비교 대상: 선택 브랜드 + 같은 업종 최대 3곳 */
+function compareSet(selectedId, cat, limit){
+  var sel = brandOf(selectedId);
+  if(!sel) return [];
+  var same = BRANDS.filter(function(b){ return b.cat === sel.cat && b.id !== sel.id; });
+  same.sort(function(a,b){ return b.fr - a.fr; });
+  var list = [sel].concat(same.slice(0, Math.max(1, (limit||3) - 1)));
+  /* 선택한 브랜드가 업종 1개뿐이면 인접 업종으로 채움 */
+  if(list.length < 2){
+    var others = BRANDS.filter(function(b){ return b.id !== sel.id; })
+      .sort(function(a,b){ return b.fr - a.fr; });
+    while(list.length < 3 && others.length){ list.push(others.shift()); }
+  }
+  return list;
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { REGIONS:REGIONS, BRANDS:BRANDS, derive:derive, searchBrands:searchBrands,
+    riskSignals:riskSignals, compareSet:compareSet, round10:round10 };
+}
+/* ==LOGIC-END== */
+
+/* ───────────── 화면 ───────────── */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var fmt = function(n){ return Number(n).toLocaleString("ko-KR"); };
+  var state = { id:"daily", region:"전국", pyeong:15, q:"", cat:"" };
+
+  /* 브랜드 목록 · 업종 · 지역 채우기 */
+  var bl = $("brandList");
+  BRANDS.forEach(function(b){
+    var o = document.createElement("option");
+    o.value = b.brand;
+    o.label = b.cat;
+    bl.appendChild(o);
+  });
+  var cats = [];
+  BRANDS.forEach(function(b){ if(cats.indexOf(b.cat) < 0) cats.push(b.cat); });
+  cats.forEach(function(c){
+    var o = document.createElement("option");
+    o.value = c; o.textContent = c; $("cat").appendChild(o);
+  });
+  REGIONS.forEach(function(r){
+    var o = document.createElement("option");
+    o.value = r.k; o.textContent = r.k; $("region").appendChild(o);
+  });
+
+  /* 빠른 선택 */
+  var quick = [["daily","데일리커피"],["basak","바삭한치킨"],["dadam","생활약차 다담"],["gimbap","김밥한줄"]];
+  quick.forEach(function(p){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = p[1];
+    b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", function(){
+      state.id = p[0]; state.q = p[1]; state.cat = ""; $("q").value = p[1]; $("cat").value = "";
+      syncChips();
+      render();
+    });
+    $("quickChips").appendChild(b);
+  });
+  function syncChips(){
+    var cur = brandOf(state.id);
+    var nodes = $("quickChips").querySelectorAll(".chip");
+    for(var i=0;i<nodes.length;i++){
+      nodes[i].setAttribute("aria-pressed", (cur && nodes[i].textContent === cur.brand) ? "true" : "false");
+    }
+  }
+
+  /* 체크리스트 */
+  var CHECKS = [
+    ["정보공개서 원문과 등록번호를 받았다", "가맹사업법 제6조의3 · 공정위 등록 여부는 공개 시스템에서 조회"],
+    ["제공일부터 14일(자문 시 7일)이 지났다", "제7조 · 숙고기간 전 가맹금 수령·계약 체결 금지"],
+    ["예상매출액을 서면으로 받고 산출 근거를 열람했다", "제9조 · 말로 들은 매출은 근거가 되지 않습니다"],
+    ["영업지역(반경·행정동)이 계약서에 적혀 있다", "제12조의4 · 서면에 없으면 보호받지 못합니다"],
+    ["영업지역 안 추가 출점 금지, 갱신 시 합의 조항을 확인했다", "제12조의4"],
+    ["가맹금이 예치기관에 예치되는 구조다", "제6조의5"],
+    ["최근 3년 가맹점 수·해지·명의변경 건수를 확인했다", "정보공개서 기재사항 · 줄어드는 추세인지 확인"],
+    ["필수품목·공급단가와 인상 조건을 서면으로 받았다", "필수품목 고지·협의 절차 확인"]
+  ];
+  var checked = {};
+  CHECKS.forEach(function(c, i){
+    var lab = document.createElement("label");
+    lab.className = "chk-item";
+    var inp = document.createElement("input");
+    inp.type = "checkbox"; inp.id = "chk" + i;
+    inp.addEventListener("change", function(){ checked[i] = inp.checked; renderChk(); });
+    var box = document.createElement("span");
+    box.className = "ct";
+    var b = document.createElement("b"); b.textContent = c[0];
+    var s = document.createElement("span"); s.textContent = c[1];
+    box.appendChild(b); box.appendChild(s);
+    lab.appendChild(inp); lab.appendChild(box);
+    $("chkList").appendChild(lab);
+  });
+  function renderChk(){
+    var n = 0;
+    CHECKS.forEach(function(c, i){ if(checked[i]) n++; });
+    $("chkCount").textContent = n + " / " + CHECKS.length;
+    $("chkBar").style.width = (n / CHECKS.length * 100) + "%";
+    var note = $("chkNote");
+    if(n === CHECKS.length){
+      note.innerHTML = "<b>8개 모두 확인했습니다.</b> 확인한 서류의 사본과 받은 날짜를 함께 보관하세요.";
+    } else if(n === 0){
+      note.innerHTML = "아직 확인한 항목이 없습니다. 계약서에 서명하기 전에 하나씩 서면으로 받아 두세요.";
+    } else {
+      note.innerHTML = "<b>" + (CHECKS.length - n) + "개가 남았습니다.</b> 남은 항목은 계약 전에 반드시 서면으로 요구하세요.";
+    }
+  }
+
+  /* 결과 렌더 */
+  function render(){
+    var brand = brandOf(state.id) || BRANDS[0];
+    var pyeong = parseFloat($("pyeong").value);
+    if(!(pyeong > 0)) pyeong = 15;
+    state.pyeong = pyeong;
+    var d = derive(brand, state.region, pyeong);
+    var body = $("resultBody");
+    var maxScale = d.up[1] * 1.12;
+    var pct = function(v){ return Math.max(0, Math.min(100, v / maxScale * 100)); };
+
+    body.innerHTML =
+      '<div class="rbox lead">' +
+        '<p class="r-t">선택한 브랜드</p>' +
+        '<p class="brand-name">' + brand.brand + '</p>' +
+        '<p class="brand-sub">' + brand.hq + ' · ' + brand.cat + ' · ' + brand.review + '</p>' +
+        '<div class="stats">' +
+          '<div class="stat"><b>' + fmt(d.stores.fr) + '</b><span>가맹점</span></div>' +
+          '<div class="stat"><b>' + fmt(d.stores.dir) + '</b><span>직영점</span></div>' +
+          '<div class="stat"><b>' + fmt(d.stores.all) + '</b><span>전체 매장</span></div>' +
+        '</div>' +
+        '<p class="pnote" style="margin-top:8px">' + d.regionKey + ' 기준 · 직영 비율 ' +
+          (d.stores.all ? (d.stores.dir / d.stores.all * 100).toFixed(1) : "0.0") + '%</p>' +
+      '</div>' +
+
+      '<div class="rbox">' +
+        '<p class="r-t">' + d.regionKey + ' 연평균 매출 (만원)</p>' +
+        '<p class="big">' + fmt(d.avg[0]) + ' ~ ' + fmt(d.avg[1]) + '<small>만원</small></p>' +
+        '<div class="bar" role="img" aria-label="연평균 매출 범위 막대">' +
+          '<span class="fill" style="left:' + pct(d.avg[0]) + '%;width:' + Math.max(2, pct(d.avg[1]) - pct(d.avg[0])) + '%"></span>' +
+          '<span class="mk" style="left:' + pct(d.avg[0]) + '%"></span>' +
+          '<span class="mk" style="left:' + pct(d.avg[1]) + '%"></span>' +
+          '<span class="lb" style="left:' + pct(d.avg[0]) + '%">하단</span>' +
+          '<span class="lb" style="left:' + pct(d.avg[1]) + '%">상단</span>' +
+        '</div>' +
+        '<div class="kv"><span>상위 가맹점 범위</span><b>' + fmt(d.up[0]) + ' ~ ' + fmt(d.up[1]) + '</b></div>' +
+        '<div class="kv"><span>하위 가맹점 범위</span><b>' + fmt(d.lw[0]) + ' ~ ' + fmt(d.lw[1]) + '</b></div>' +
+        '<div class="kv"><span>월 환산(평균)</span><b>' + fmt(Math.round(d.avg[0]/12)) + ' ~ ' + fmt(Math.round(d.avg[1]/12)) + '</b></div>' +
+      '</div>' +
+
+      '<div class="rbox">' +
+        '<p class="r-t">면적(3.3㎡)당 연매출 (만원)</p>' +
+        '<p class="big">' + fmt(d.area[0]) + ' ~ ' + fmt(d.area[1]) + '<small>/3.3㎡</small></p>' +
+        '<div class="kv"><span>내 매장 ' + (Number.isInteger(pyeong) ? pyeong : pyeong.toFixed(1)) + '평 환산</span><b>' + fmt(d.estAnnual[0]) + ' ~ ' + fmt(d.estAnnual[1]) + '만원</b></div>' +
+        '<div class="kv"><span>월 환산</span><b>' + fmt(d.estMonthly[0]) + ' ~ ' + fmt(d.estMonthly[1]) + '만원</b></div>' +
+        '<p class="pnote" style="margin-top:7px">면적당 매출에 내 평수를 곱한 참고값입니다. 매출을 보장하지 않습니다.</p>' +
+      '</div>' +
+
+      '<div class="rbox">' +
+        '<p class="r-t">계약 전 확인할 신호</p>' +
+        '<ul class="risk">' +
+          riskSignals(d).map(function(s){
+            return '<li class="' + (s.lv === "ok" ? "ok" : "") + '"><em>' + (s.lv === "ok" ? "확인" : "주의") + '</em><span><b>' + s.t + '</b> ' + s.d + '</span></li>';
+          }).join("") +
+        '</ul>' +
+      '</div>';
+
+    $("resultHint").textContent = d.regionKey + " · 샘플 데이터 기준";
+
+    /* 비교 표 */
+    var set = compareSet(state.id, brand.cat, 4);
+    var rows = set.map(function(b){
+      var dd = derive(b, state.region, pyeong);
+      return '<tr class="' + (b.id === state.id ? "sel" : "") + '">' +
+        '<td>' + b.brand + '</td>' +
+        '<td><span class="tag">' + b.cat + '</span></td>' +
+        '<td class="num">' + fmt(dd.stores.fr) + '</td>' +
+        '<td class="num">' + fmt(dd.stores.dir) + '</td>' +
+        '<td class="num">' + fmt(dd.avg[0]) + ' ~ ' + fmt(dd.avg[1]) + '</td>' +
+        '<td class="num">' + fmt(dd.area[0]) + ' ~ ' + fmt(dd.area[1]) + '</td>' +
+        '<td class="num">' + fmt(dd.estAnnual[0]) + ' ~ ' + fmt(dd.estAnnual[1]) + '</td>' +
+      '</tr>';
+    }).join("");
+    $("compareBody").innerHTML =
+      '<div class="tbl-wrap"><table class="data"><thead><tr>' +
+      '<th>브랜드</th><th>업종</th><th>가맹점</th><th>직영점</th>' +
+      '<th>' + d.regionKey + ' 연매출(만원)</th><th>3.3㎡당(만원)</th><th>' + (Number.isInteger(pyeong)?pyeong:pyeong.toFixed(1)) + '평 환산(만원)</th>' +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+
+    syncChips();
+  }
+
+  /* 데이터 표 */
+  (function(){
+    var tb = $("dataBody");
+    BRANDS.forEach(function(b){
+      var d = derive(b, "전국", 15);
+      var tr = document.createElement("tr");
+      tr.innerHTML = '<td>' + b.brand + '</td><td><span class="tag">' + b.cat + '</span></td>' +
+        '<td class="num">' + fmt(b.fr) + '</td><td class="num">' + fmt(b.dir) + '</td>' +
+        '<td class="num">' + fmt(d.lw[0]) + ' ~ ' + fmt(d.lw[1]) + '</td>' +
+        '<td class="num">' + fmt(d.up[0]) + ' ~ ' + fmt(d.up[1]) + '</td>' +
+        '<td class="num">' + fmt(d.area[0]) + ' ~ ' + fmt(d.area[1]) + '</td>';
+      tb.appendChild(tr);
+    });
+  })();
+
+  /* 빈 결과 안내 */
+  function renderNoMatch(q){
+    $("resultBody").innerHTML =
+      '<div class="nodata" style="grid-column:1/-1">' +
+      '<b>샘플 데이터에 “' + q + '” 브랜드가 없습니다.</b><br>' +
+      '이 테스트 화면은 가상 브랜드 8종만 내장하고 있습니다. 실제 서비스에서는 공정위 가맹정보 API를 조회해 등록된 브랜드의 정보공개서 값을 그대로 보여 줍니다.<br>' +
+      '지금은 <b>업종 이름</b>(커피, 치킨, 분식, 베이커리, 약차)으로 검색하면 같은 업종 샘플의 범위를 볼 수 있습니다.' +
+      '</div>';
+    $("compareBody").innerHTML = '<p class="pnote">비교할 브랜드를 찾지 못했습니다.</p>';
+    $("resultHint").textContent = "샘플에 없는 브랜드";
+  }
+
+  function applyQuery(){
+    var q = $("q").value.trim();
+    var cat = $("cat").value;
+    state.q = q; state.cat = cat;
+    if(!q && !cat){ state.id = state.id || "daily"; render(); return; }
+    var found = searchBrands(q, cat);
+    if(found.length){
+      state.id = found[0].id;
+      render();
+    } else {
+      renderNoMatch(q || cat);
+    }
+  }
+
+  /* 이벤트 */
+  $("runBtn").addEventListener("click", applyQuery);
+  $("q").addEventListener("input", function(){
+    var q = $("q").value.trim();
+    if(!q){ applyQuery(); return; }
+    var found = searchBrands(q, $("cat").value);
+    if(found.length && (found.length === 1 || found[0].brand.toLowerCase() === q.toLowerCase())){
+      state.id = found[0].id; render();
+    }
+  });
+  $("q").addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); applyQuery(); this.blur(); }
+  });
+  $("cat").addEventListener("change", applyQuery);
+  $("region").addEventListener("change", function(){ state.region = this.value; render(); });
+  $("pyeong").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if(v > 0) render();
+  });
+  $("resetBtn").addEventListener("click", function(){
+    $("q").value = ""; $("cat").value = ""; $("region").value = "전국"; $("pyeong").value = "15";
+    state = { id:"daily", region:"전국", pyeong:15, q:"", cat:"" };
+    render();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  /* 글씨 크기 */
+  var FS_KEY = "pfs:test-franchise-check";
+  var fs = 17;
+  try{ var saved = localStorage.getItem(FS_KEY); if(saved) fs = parseInt(saved, 10) || 17; }catch(e){}
+  function applyFs(){
+    fs = Math.max(14, Math.min(24, fs));
+    document.documentElement.style.fontSize = fs + "px";
+    $("fsVal").textContent = fs;
+    try{ localStorage.setItem(FS_KEY, String(fs)); }catch(e){}
+    measureBar();
+  }
+  $("fsUp").addEventListener("click", function(){ fs += 1; applyFs(); });
+  $("fsDown").addEventListener("click", function(){ fs -= 1; applyFs(); });
+
+  /* 모두 펼치기 */
+  var tgs = Array.prototype.slice.call(document.querySelectorAll(".tg"));
+  function setTg(tg, open){
+    tg.classList.toggle("open", open);
+    var h = tg.querySelector(".tg-head");
+    if(h) h.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  $("expandAll").addEventListener("click", function(){
+    var anyClosed = tgs.some(function(t){ return !t.classList.contains("open"); });
+    tgs.forEach(function(t){ setTg(t, anyClosed); });
+    this.setAttribute("aria-pressed", anyClosed ? "true" : "false");
+    this.textContent = anyClosed ? "모두 접기" : "모두 펼치기";
+  });
+  document.querySelectorAll(".tg-head").forEach(function(h){
+    h.addEventListener("click", function(){
+      var tg = h.closest(".tg");
+      setTg(tg, !tg.classList.contains("open"));
+      var anyClosed = tgs.some(function(t){ return !t.classList.contains("open"); });
+      $("expandAll").setAttribute("aria-pressed", anyClosed ? "true" : "false");
+      $("expandAll").textContent = anyClosed ? "모두 펼치기" : "모두 접기";
+    });
+  });
+
+  /* 상단 바 높이 → scroll-padding */
+  function measureBar(){
+    var h = $("topbar").offsetHeight;
+    document.documentElement.style.setProperty("--cb-h", h + "px");
+  }
+  window.addEventListener("resize", measureBar, { passive:true });
+
+  /* 맨 위로 */
+  var toTop = $("toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420) toTop.classList.add("on"); else toTop.classList.remove("on");
+  }, { passive:true });
+  toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
+
+  applyFs();
+  measureBar();
+  renderChk();
+  render();
+
+  /* 자체 테스트 함수 (개발·검수용) */
+  window.__selfTest = function(){
+    var t = [], add = function(name, ok, memo){ t.push({ name:name, ok:!!ok, memo:memo || "" }); };
+
+    add("샘플 브랜드 8종", BRANDS.length === 8, BRANDS.length + "종");
+    add("업종 5종 이상", cats.length >= 5, cats.join("/"));
+
+    var badRange = BRANDS.filter(function(b){
+      return !(b.avg[0] <= b.avg[1] && b.up[0] <= b.up[1] && b.lw[0] <= b.lw[1] && b.area[0] <= b.area[1]);
+    });
+    add("모든 매출 범위 하단<=상단", badRange.length === 0, badRange.map(function(b){return b.brand;}).join(",") || "이상 없음");
+
+    var sumShare = REGIONS.filter(function(r){ return r.k !== "전국"; }).reduce(function(s,r){ return s + r.share; }, 0);
+    add("지역 점포 비중 합계 1.0", Math.abs(sumShare - 1) < 1e-9, sumShare.toFixed(2));
+
+    var dAll = derive(BRANDS[0], "전국", 15);
+    add("전국 = 브랜드 총계", dAll.stores.fr === BRANDS[0].fr && dAll.stores.dir === BRANDS[0].dir,
+      dAll.stores.fr + "/" + dAll.stores.dir);
+    add("전국 = 가맹점+직영점", dAll.stores.all === BRANDS[0].fr + BRANDS[0].dir, dAll.stores.all);
+
+    var dSeoul = derive(BRANDS[0], "서울", 15);
+    add("지역 전환 시 매출 계수 적용", dSeoul.avg[0] === round10(BRANDS[0].avg[0]*1.18), dSeoul.avg[0]);
+
+    var est = derive(BRANDS[0], "전국", 20).estAnnual[0];
+    add("평수 환산 = 면적당 x 평수", est === BRANDS[0].area[0]*20, est);
+
+    add("검색: 이름 일치 우선", searchBrands("데일리커피", "")[0].id === "daily");
+    add("검색: 부분어 '커피' 2종", searchBrands("커피", "").length === 2, String(searchBrands("커피","").length));
+    add("검색: 업종 '치킨' 2종", searchBrands("치킨", "").length === 2);
+    add("검색: 없는 브랜드 0건", searchBrands("없는브랜드", "").length === 0);
+    add("검색: 업종 필터 결합", searchBrands("", "분식").length === 1);
+
+    add("비교 세트 2~4개", compareSet("daily","저가커피",4).length >= 2, String(compareSet("daily","저가커피",4).length));
+    add("비교 세트에 선택 브랜드 포함", compareSet("dadam","생활약차",4)[0].id === "dadam");
+
+    add("위험 신호 3개", riskSignals(dAll).length === 3);
+    var rDir0 = riskSignals(derive(brandOf("yetnal"),"전국",15)).filter(function(s){return s.lv==="w";}).length;
+    add("직영 0 브랜드 경고 발생", rDir0 >= 1, "경고 " + rDir0 + "건");
+
+    /* DOM 검사 */
+    var bodyTxt = document.getElementById("resultBody").textContent;
+    add("결과에 NaN/undefined 없음", bodyTxt.indexOf("NaN") < 0 && bodyTxt.indexOf("undefined") < 0);
+    add("결과에 브랜드명 표시", bodyTxt.indexOf("데일리커피") >= 0);
+    var compareRows = document.querySelectorAll("#compareBody tbody tr").length;
+    add("비교 표 행 렌더", compareRows >= 2, compareRows + "행");
+    var dataRows = document.querySelectorAll("#dataBody tr").length;
+    add("데이터 표 8행", dataRows === 8, dataRows + "행");
+    add("토글 5개", document.querySelectorAll(".tg").length === 5);
+    add("휴대폰 번호 없음", document.body.innerHTML.indexOf("01" + "0-") < 0);
+    add("글머리 기호 없음", document.body.innerHTML.indexOf("\u25CF") < 0 && document.body.innerHTML.indexOf("\u2022") < 0);
+    add("슬로건 표기", document.body.textContent.indexOf("Think and imagine.") >= 0);
+    add("컨트롤바 높이 37px", document.querySelector(".pill").offsetHeight === 37,
+      document.querySelector(".pill").offsetHeight + "px");
+    add("컨트롤바 글자 13px/800",
+      getComputedStyle(document.querySelector(".pill")).fontSize === "13px" &&
+      getComputedStyle(document.querySelector(".pill")).fontWeight === "800");
+    add("컨트롤바 바탕 = 본문 배경",
+      getComputedStyle(document.getElementById("topbar")).backgroundColor === getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.getElementById("topbar")).backgroundColor);
+    add("컨트롤박스 색 #0B1220",
+      getComputedStyle(document.querySelector(".pill")).backgroundColor === "rgb(11, 18, 32)");
+    add("sticky 고정", getComputedStyle(document.getElementById("topbar")).position === "sticky");
+    add("390px 가로 스크롤 없음", document.documentElement.scrollWidth <= window.innerWidth + 1,
+      document.documentElement.scrollWidth + "/" + window.innerWidth);
+
+    return t;
+  };
+})();
+</script>
+</body>
+</html>

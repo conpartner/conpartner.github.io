@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="ko" data-mode="web">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>진짜 월 인건비 계산기 + 고용지원금 매칭 (테스트) — 피클 스튜디오</title>
+<meta name="description" content="시급·근무시간·인원만 넣으면 주휴수당, 사업주 4대보험 부담분, 퇴직금 충당액까지 더한 사장님의 진짜 월 인건비를 계산하고, 두루누리·시니어 인턴십 같은 고용지원금을 조건에 맞춰 찾아 드립니다. 2026년 요율 기준 테스트 버전입니다.">
+<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F5F6F3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+:root{
+  --paper:#F5F6F3;
+  --paper-2:#E7EAE3;
+  --card:#FFFFFF;
+  --soft:#EFF2EC;
+  --ink:#12200F;
+  --body:#36452F;
+  --muted:#697A5F;
+  --line:rgba(28,58,22,.14);
+  --line-2:rgba(28,58,22,.26);
+  --accent:#1F7A3D;
+  --accent-soft:#E3F3E7;
+  --green:#1F7A3D;
+  --green-bg:#E3F3E7;
+  --amber:#96690B;
+  --amber-bg:#FBF0D2;
+  --red:#A82A22;
+  --red-bg:#FBE3E0;
+  --shadow:0 10px 26px rgba(30,60,25,.09), 0 1px 3px rgba(30,60,25,.06);
+  --r:18px;
+  --font:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --cb-h:0px;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{font-size:17px;-webkit-text-size-adjust:100%;background:var(--paper);scroll-padding-top:calc(var(--cb-h) + 10px)}
+body{
+  margin:0;background:var(--paper);color:var(--body);font-family:var(--font);
+  font-size:1rem;line-height:1.62;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
+p{margin:0}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(31,122,61,.35)}
+a:active{opacity:.7}
+table{border-collapse:collapse;width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* 사이트 바 */
+.sitebar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 14px;font-size:.78rem;border-bottom:1px solid var(--line);background:var(--paper);
+}
+.sitebar .sb-brand{font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.sitebar nav{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto}
+.sitebar nav a{font-weight:700;color:var(--body);border-bottom:0;font-size:.78rem}
+.sitebar nav a:active{color:var(--accent)}
+
+/* 상단 컨트롤바 4규격 */
+.topbar{
+  position:sticky;top:0;z-index:120;
+  display:flex;align-items:center;gap:8px;flex-wrap:nowrap;
+  padding:4px 12px;background-color:var(--paper);
+  border-bottom:1px solid rgba(15,23,42,.10);
+}
+.topbar .brand{
+  font-size:.72rem;font-weight:800;letter-spacing:.08em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.ctrls{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+.ctrls > *{height:37px;min-height:37px;max-height:37px}
+.pill,.fsgrp,.ico{
+  background-color:#0B1220;border:1px solid #0B1220;color:#fff;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 1px 2px rgba(2,6,23,.12);
+  font-size:13px;font-weight:800;line-height:1;letter-spacing:-.01em;
+}
+.pill{padding:0 12px;cursor:pointer;white-space:nowrap}
+.pill:active{background:#fff;color:#0B1220;border-color:#0B1220}
+.fsgrp{gap:2px;padding:0 4px}
+.fsb{
+  height:31px;min-height:31px;max-height:31px;background:transparent;border:0;color:#fff;
+  font-size:13px;font-weight:800;padding:0 2px;cursor:pointer;line-height:1;
+}
+.fsb i{font-size:11px;font-style:normal}
+.fsb:active{background:rgba(255,255,255,.26);border-radius:999px}
+.fsv{color:#fff;font-size:13px;font-weight:800;min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.ico{width:37px;padding:0;cursor:pointer}
+.ico:active{background:#fff;color:#0B1220}
+@media (max-width:420px){ .topbar .brand{font-size:.66rem;letter-spacing:.05em} .pill{padding:0 9px} }
+
+/* 레이아웃 */
+.page{max-width:980px;margin:0 auto;padding:0 12px 40px}
+.hero{padding:22px 6px 8px}
+.kicker{
+  display:inline-flex;align-items:center;gap:6px;font-size:.68rem;font-weight:800;
+  letter-spacing:.10em;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 10px;
+}
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+h1{font-size:clamp(1.42rem,5.6vw,2.05rem);margin:10px 0 6px;font-weight:900}
+.hero .tagline{font-size:.94rem;color:var(--body);max-width:44em}
+.hero .goal{
+  margin-top:12px;font-size:.84rem;color:var(--body);background:var(--card);
+  border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:9px 12px;
+}
+.hero .goal b{color:var(--ink);margin-right:6px}
+.notice{
+  margin:14px 0 0;border:1px solid #E4CE94;background:#FFFBF0;border-radius:14px;
+  padding:11px 13px;font-size:.82rem;color:#6A4C09;
+}
+.notice b{color:#7A4E00}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow);padding:15px 14px;margin:14px 0 0;
+}
+@media (min-width:560px){ .card{padding:19px 20px} }
+.card-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.card-h h2{font-size:1.03rem;font-weight:900}
+.card-h .hint{margin-left:auto;font-size:.7rem;color:var(--muted);font-weight:700}
+.sub{font-size:.8rem;color:var(--muted);margin:-4px 0 10px}
+
+/* 입력 */
+.grid-in{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid-in .wide{grid-column:1 / -1}
+@media (min-width:700px){ .grid-in{grid-template-columns:repeat(3,1fr)} .grid-in .wide{grid-column:1 / -1} }
+.f-l{display:block;font-size:.7rem;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:0 0 4px}
+.inp{
+  width:100%;border:1px solid var(--line-2);background:var(--soft);border-radius:11px;
+  padding:11px 12px;color:var(--ink);font-size:1rem;font-family:inherit;
+  -webkit-appearance:none;appearance:none;min-width:0;
+}
+.inp:focus{background:#fff;border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(31,122,61,.13)}
+select.inp{
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%2336452F' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:10px;padding-right:28px;
+}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{
+  flex:1 1 46%;border:1px solid var(--line-2);background:#fff;border-radius:11px;padding:9px 11px;
+  font-size:.82rem;font-weight:800;color:var(--body);cursor:pointer;text-align:center;
+}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:checked + span{color:var(--accent)}
+.seg label:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.seg label span{display:block;font-size:.68rem;font-weight:700;color:var(--muted);margin-top:1px}
+.btnrow{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1px solid #0B1220;background:#12200F;color:#fff;border-radius:11px;
+  padding:11px 16px;font-size:.92rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.btn:active{background:#fff;color:#12200F}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line-2)}
+.btn.ghost:active{background:var(--soft)}
+
+/* 결과 */
+.total{
+  border:1px solid rgba(31,122,61,.32);border-radius:16px;padding:15px;
+  background:linear-gradient(180deg,#F2FAF4,#fff);
+}
+.total .t-t{font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+.total .t-v{font-size:clamp(1.7rem,8vw,2.4rem);font-weight:900;color:var(--ink);line-height:1.15;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.total .t-v small{font-size:.9rem;font-weight:800;color:var(--muted);margin-left:4px}
+.total .t-d{font-size:.82rem;color:var(--body);margin-top:6px}
+.total .t-d b{color:var(--red)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+@media (min-width:600px){ .mini{grid-template-columns:repeat(3,1fr)} }
+.mini .m{background:var(--soft);border-radius:11px;padding:9px 10px}
+.mini .m b{display:block;font-size:1.02rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.mini .m span{font-size:.68rem;color:var(--muted);font-weight:700}
+.gauge{height:12px;border-radius:999px;background:var(--paper-2);overflow:hidden;margin:10px 0 6px;position:relative}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,#7BC48F,#1F7A3D);width:0;transition:width .3s ease}
+.gauge i.warn{background:linear-gradient(90deg,#E7C05A,#96690B)}
+.gauge i.bad{background:linear-gradient(90deg,#E48A7C,#A82A22)}
+.verdict{font-size:.84rem;font-weight:800;display:inline-block;border-radius:8px;padding:3px 9px}
+.verdict.ok{background:var(--green-bg);color:#14532D}
+.verdict.warn{background:var(--amber-bg);color:#6B4A08}
+.verdict.bad{background:var(--red-bg);color:#7A1D16}
+
+.rows{border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-top:4px}
+.row{display:flex;align-items:center;gap:9px;padding:10px 12px;border-top:1px solid var(--line);background:#fff}
+.row:first-child{border-top:0}
+.row .rl{min-width:0;flex:1 1 auto}
+.row .rl b{display:block;font-size:.88rem;color:var(--ink);font-weight:800;line-height:1.35}
+.row .rl span{display:block;font-size:.72rem;color:var(--muted);margin-top:1px}
+.row .rv{font-size:.98rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.sum{background:var(--accent-soft)}
+.row.sum .rl b{color:#14532D}
+.row.sum .rv{color:#14532D;font-size:1.06rem}
+.row.off{opacity:.55}
+.row.off .rv{text-decoration:line-through}
+
+.supports{display:grid;gap:10px}
+.sup{border:1px solid var(--line);border-radius:13px;padding:12px;background:#fff}
+.sup.on{border-color:rgba(31,122,61,.4);background:linear-gradient(180deg,#F4FBF5,#fff)}
+.sup.half{border-color:rgba(150,105,11,.35);background:linear-gradient(180deg,#FFFCF2,#fff)}
+.sup-h{display:flex;align-items:flex-start;gap:8px}
+.sup-h b{font-size:.94rem;color:var(--ink);font-weight:900}
+.sup-h .badge{margin-left:auto;flex:0 0 auto;font-size:.66rem;font-weight:900;border-radius:7px;padding:3px 7px}
+.badge.ok{background:var(--green-bg);color:#14532D}
+.badge.no{background:var(--soft);color:var(--muted)}
+.badge.mid{background:var(--amber-bg);color:#6B4A08}
+.sup p.m{font-size:.8rem;color:var(--body);margin-top:5px}
+.sup .amt{font-size:1.16rem;font-weight:900;color:#14532D;font-variant-numeric:tabular-nums;margin-top:6px}
+.sup .amt small{font-size:.7rem;font-weight:800;color:var(--muted);margin-left:3px}
+.sup ul{margin:7px 0 0;padding-left:17px;font-size:.76rem;color:var(--body)}
+.sup ul li{margin:2px 0}
+.savings{
+  margin-top:12px;border:1px dashed rgba(31,122,61,.45);border-radius:13px;padding:12px;background:#F6FBF7;font-size:.84rem;
+}
+.savings b{color:#14532D;font-size:1.1rem;font-variant-numeric:tabular-nums}
+.stat2{display:grid;gap:9px;margin-top:4px}
+@media (min-width:600px){ .stat2{grid-template-columns:1fr 1fr} }
+.st2{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--soft)}
+.st2 b{display:block;font-size:1.3rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.st2 span{display:block;font-size:.75rem;color:var(--body);margin-top:3px}
+.st2 em{display:block;font-size:.68rem;color:var(--muted);font-style:normal;margin-top:2px}
+
+/* 노션 토글 */
+.tg{border-top:1px dashed var(--line)}
+.tg:first-child{border-top:0}
+.tg-head{
+  width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;
+  padding:11px 2px;cursor:pointer;font-family:inherit;
+}
+.tg-t{font-size:.9rem;font-weight:800;color:var(--ink);min-width:0}
+.tg-meta{margin-left:auto;font-size:.7rem;color:var(--muted);text-align:right;min-width:0}
+.chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease}
+.tg.open .chev{transform:rotate(180deg)}
+.tg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s ease}
+.tg.open .tg-body{grid-template-rows:1fr}
+.tg-in{overflow:hidden;min-height:0}
+.tg-pad{padding:2px 2px 14px;font-size:.86rem}
+.tg-pad p + p{margin-top:8px}
+.tg-pad h4{font-size:.86rem;margin:12px 0 4px}
+.tg-pad h4:first-child{margin-top:0}
+.tg-pad table{margin-top:8px;font-size:.76rem}
+.tg-pad table th,.tg-pad table td{padding:6px 8px;border:1px solid var(--line);text-align:left}
+.tg-pad table th{background:var(--soft);color:var(--ink);font-weight:800}
+.tg-pad table td.num{text-align:right;font-variant-numeric:tabular-nums}
+code{font-family:var(--mono);font-size:.86em;background:var(--soft);border-radius:4px;padding:1px 4px;color:#123}
+
+footer{margin:24px 0 0;padding:18px 6px 0;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+footer .fbrand{font-weight:800;color:var(--body)}
+footer p + p{margin-top:5px}
+.toplink{
+  position:fixed;right:12px;bottom:14px;z-index:90;width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:1rem;font-weight:900;
+  box-shadow:var(--shadow);cursor:pointer;display:none;
+}
+.toplink.on{display:block}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="sitebar">
+    <span class="sb-brand">피클 스튜디오</span>
+    <nav aria-label="피클 스튜디오 페이지">
+      <a href="index.html">홈</a>
+      <a href="tools.html">소상공인 도구함</a>
+      <a href="expense-diary.html">지출일기</a>
+      <a href="test-franchise-check.html">프랜차이즈 팩트체크</a>
+    </nav>
+  </div>
+
+  <div class="topbar" id="topbar">
+    <span class="brand">🧪 TEST LAB · LABOR COST</span>
+    <div class="ctrls">
+      <button class="pill" id="expandAll" type="button" aria-pressed="false">모두 펼치기</button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" id="fsDown" type="button" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" id="fsUp" type="button" aria-label="가+">가<i>+</i></button>
+      </div>
+      <button class="ico" id="printBtn" type="button" aria-label="인쇄하기" title="인쇄하기">⎙</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <span class="kicker"><i></i>REAL LABOR COST · TEST</span>
+    <h1>진짜 월 인건비 계산기 + 고용지원금 매칭</h1>
+    <p class="tagline">시급과 근무시간만 보고 “월급 얼마”로 계산하면 실제 지출은 훨씬 큽니다. 주휴수당과 사업주 4대보험, 퇴직금 충당액까지 더한 사장님의 진짜 월 지출과 시간당 원가를 계산하고, 조건에 맞는 고용지원금을 찾아 드립니다.</p>
+    <p class="goal"><b>목표</b><span>사람을 쓰는 비용을 정확히 알고, 받을 수 있는 지원은 빠뜨리지 않기</span></p>
+    <div class="notice">
+      <b>테스트 버전입니다.</b> 2026년 최저임금(시간급 10,320원)과 2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양 건강보험료의 13.14%, 고용보험 실업급여 1.8%)을 기준으로 계산합니다. 실제 고지액은 급여 구성, 비과세 항목, 산재보험 업종 요율, 개별 사업장 조건에 따라 달라질 수 있습니다.
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="inputCard">
+      <div class="card-h">
+        <h2>1. 근무 조건 넣기</h2>
+        <span class="hint">입력하면 바로 계산됩니다</span>
+      </div>
+      <div class="grid-in">
+        <div class="wide">
+          <span class="f-l">직원 유형</span>
+          <div class="seg" id="typeSeg">
+            <label><input type="radio" name="wtype" value="over" checked>주 15시간 이상<span>주휴수당 · 퇴직금 대상</span></label>
+            <label><input type="radio" name="wtype" value="under">주 15시간 미만<span>주휴수당 · 퇴직금 없음</span></label>
+          </div>
+        </div>
+        <div>
+          <label class="f-l" for="wage">시급 (원)</label>
+          <input class="inp" id="wage" type="number" inputmode="numeric" min="1000" max="200000" step="10" value="10320">
+        </div>
+        <div>
+          <label class="f-l" for="hours">1일 근무시간</label>
+          <input class="inp" id="hours" type="number" inputmode="decimal" min="1" max="16" step="0.5" value="8">
+        </div>
+        <div>
+          <label class="f-l" for="days">주 근무일수</label>
+          <input class="inp" id="days" type="number" inputmode="numeric" min="1" max="7" step="1" value="5">
+        </div>
+        <div>
+          <label class="f-l" for="people">인원수</label>
+          <input class="inp" id="people" type="number" inputmode="numeric" min="1" max="100" step="1" value="1">
+        </div>
+        <div>
+          <label class="f-l" for="sales">월 예상 매출 (원)</label>
+          <input class="inp" id="sales" type="number" inputmode="numeric" min="0" step="100000" value="20000000">
+        </div>
+        <div>
+          <label class="f-l" for="ind">산재보험 업종 요율</label>
+          <select class="inp" id="ind">
+            <option value="0.7" selected>음식점 · 소매 (0.7%)</option>
+            <option value="0.9">서비스 · 미용 (0.9%)</option>
+            <option value="1.3">제조 · 가공 (1.3%)</option>
+            <option value="1.5">건설 (1.5%)</option>
+          </select>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn ghost" id="minBtn" type="button">2026 최저시급 넣기</button>
+        <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
+      </div>
+    </section>
+
+    <section class="card" id="resultCard">
+      <div class="card-h">
+        <h2>2. 사장님의 진짜 월 지출</h2>
+        <span class="hint" id="resultHint">1인 · 주 40시간</span>
+      </div>
+      <div id="totalBox"></div>
+    </section>
+
+    <section class="card" id="breakCard">
+      <div class="card-h">
+        <h2>3. 어디에 얼마가 나가나</h2>
+        <span class="hint">사업주 부담 기준</span>
+      </div>
+      <div id="breakBody"></div>
+    </section>
+
+    <section class="card" id="supportCard">
+      <div class="card-h">
+        <h2>4. 조건에 맞는 고용지원금</h2>
+        <span class="hint" id="supHint">조건 자동 판정</span>
+      </div>
+      <p class="sub">내 조건에서 실제로 받을 수 있는 지원만 골라 금액까지 계산했습니다. 지급 여부는 각 기관 심사로 정해집니다.</p>
+      <div class="supports" id="supports"></div>
+      <div id="savingsBox"></div>
+    </section>
+
+    <section class="card" id="statCard">
+      <div class="card-h">
+        <h2>5. 왜 이 계산이 필요한가</h2>
+        <span class="hint">중기부 2026 폐업 실태조사</span>
+      </div>
+      <div class="stat2">
+        <div class="st2">
+          <b>28.8%</b>
+          <span>폐업 이유로 ‘인건비 상승’을 든 소상공인 비율</span>
+          <em>매출 부진 이유 복수응답 · 원재료비 29.4%에 이어 세 번째</em>
+        </div>
+        <div class="st2">
+          <b>205만원</b>
+          <span>폐업할 때 쓰는 종업원 퇴직금 평균</span>
+          <em>폐업 비용 평균 1,286만원 중 한 항목 · 점포정리 559만원 다음</em>
+        </div>
+      </div>
+      <p class="pnote" style="margin-top:10px;font-size:.8rem;color:var(--muted)" id="statNote"></p>
+    </section>
+
+    <section class="card" id="guideCard">
+      <div class="card-h"><h2>6. 계산식과 자주 묻는 질문</h2></div>
+
+      <div class="tg" data-sec="c1">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-c1">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">계산식 전부 공개</span>
+        </button>
+        <div class="tg-body" id="sec-c1"><div class="tg-in"><div class="tg-pad">
+          <h4>기본급</h4>
+          <p>시급 × (1일 근무시간 × 주 근무일수) × 4.345주 × 인원수</p>
+          <h4>주휴수당</h4>
+          <p>주 15시간 이상일 때만 발생합니다. 시급 × (주 근로시간 ÷ 40) × 8시간 × 4.345주 × 인원수. 주 40시간을 넘으면 8시간으로 자릅니다.</p>
+          <h4>사업주 4대보험</h4>
+          <p>국민연금 4.75%, 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험 1.15%(실업급여 0.9% + 고용안정·직능 0.25%), 산재는 업종 요율. 주 15시간 미만(월 60시간 미만)이면 국민연금과 건강보험은 적용 대상이 아니라 0원으로 계산합니다.</p>
+          <h4>퇴직금 충당</h4>
+          <p>주 15시간 이상이고 1년 이상 계속 근무하면 퇴직금이 발생합니다. 매달 1년치의 1/12씩 쌓는다고 보고 (기본급 + 주휴수당) ÷ 12로 계산합니다.</p>
+          <h4>진짜 시간당 원가</h4>
+          <p>월 총 지출 ÷ (주 근로시간 × 4.345주 × 인원수). 시급에 숨어 있던 부담이 여기서 드러납니다.</p>
+          <p>1년은 4.345주입니다. 흔히 쓰는 월 209시간 방식(주 40시간)과는 반올림 차이로 수천 원 수준의 차이가 날 수 있습니다.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="c2">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-c2">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">2026년 요율과 기준값</span>
+          <span class="tg-meta">출처 포함</span>
+        </button>
+        <div class="tg-body" id="sec-c2"><div class="tg-in"><div class="tg-pad">
+          <table>
+            <tr><th>항목</th><th>값</th><th>근거</th></tr>
+            <tr><td>최저임금</td><td>시간급 10,320원 (월 2,156,880원)</td><td>고용노동부 고시 제2025-47호</td></tr>
+            <tr><td>국민연금</td><td>9.5% (사업주 4.75%)</td><td>국민연금법 · 2026년 기준</td></tr>
+            <tr><td>건강보험</td><td>7.19% (사업주 3.595%)</td><td>국민건강보험법</td></tr>
+            <tr><td>장기요양</td><td>건강보험료의 13.14%</td><td>노인장기요양보험법</td></tr>
+            <tr><td>고용보험 사업주</td><td>1.15% (150인 미만)</td><td>고용산재보험료징수법 시행령 제12조</td></tr>
+            <tr><td>산재보험</td><td>업종별 요율 (사업주 전액)</td><td>근로복지공단 업종별 고시</td></tr>
+            <tr><td>두루누리 지원</td><td>국민연금 · 고용보험료의 80%</td><td>10인 미만 · 월보수 270만원 미만 · 신규가입자</td></tr>
+            <tr><td>시니어 인턴십</td><td>월 급여의 50% (인턴 최대 40만원, 채용 최대 50만원)</td><td>보건복지부 · 한국노인인력개발원</td></tr>
+          </table>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="c3">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-c3">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">주 15시간, 이 선이 왜 중요한가</span>
+        </button>
+        <div class="tg-body" id="sec-c3"><div class="tg-in"><div class="tg-pad">
+          <p>주 15시간(월 60시간)은 사장님 지출이 갈리는 선입니다. 이 선을 넘으면 주휴수당과 퇴직금이 붙고, 국민연금과 건강보험도 적용됩니다. 반대로 15시간 미만이면 주휴수당과 퇴직금은 없고, 국민연금과 건강보험은 가입 대상이 아니어서 고용보험과 산재보험만 남습니다.</p>
+          <p>그래서 하루 3시간씩 5일(주 15시간)과 하루 2시간 50분씩 5일(주 14시간 10분)은 시급이 같아도 월 지출이 크게 달라집니다.</p>
+          <p>다만 근로시간을 실제보다 줄여 신고하는 것은 근로기준법 위반입니다. 계산기를 조건을 낮추는 데 쓰지 마세요.</p>
+        </div></div></div>
+      </div>
+
+      <div class="tg" data-sec="c4">
+        <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-c4">
+          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="tg-t">자주 묻는 질문</span>
+          <span class="tg-meta">6개</span>
+        </button>
+        <div class="tg-body" id="sec-c4"><div class="tg-in"><div class="tg-pad">
+          <h4>5인 미만 가게도 주휴수당과 퇴직금을 줘야 하나요</h4>
+          <p>네. 주휴수당(근로기준법 제55조)과 퇴직금(근로자퇴직급여보장법)은 5인 미만 사업장에도 적용됩니다. 5인 미만에서 빠지는 것은 연차휴가, 해고 제한 같은 일부 규정입니다.</p>
+          <h4>알바생이 4대보험에 가입되나요</h4>
+          <p>주 15시간 이상이고 1개월 이상 일하면 국민연금·건강보험·고용보험 대상입니다. 주 15시간 미만은 국민연금과 건강보험이 빠지고 고용보험·산재는 적용됩니다.</p>
+          <h4>퇴직금은 언제 줘야 하나</h4>
+          <p>1년 이상 계속 근무하고 퇴직할 때 30일분 이상의 평균임금을 줍니다. 매달 쌓아 두지 않으면 폐업할 때 한꺼번에 나갑니다. 2026년 조사에서 폐업 시 종업원 퇴직금으로 평균 205만원을 썼습니다.</p>
+          <h4>두루누리와 시니어 인턴십을 같이 받을 수 있나요</h4>
+          <p>두 사업은 성격이 달라 함께 신청하는 경우가 많지만, 최종 지급은 각 기관 심사로 정해집니다. 신청 전에 관할 지사에 확인하세요.</p>
+          <h4>두루누리 지원금은 왜 상한이 있나요</h4>
+          <p>2026년 기준 1인당 월 상한은 국민연금 사업주분 87,400원, 고용보험 사업주분 21,160원입니다. 월보수가 270만원에 가까워지면 80%보다 상한이 먼저 걸립니다.</p>
+          <h4>계산 결과를 그대로 회계에 써도 되나요</h4>
+          <p>참고값입니다. 실제 고지액은 비과세 급여, 상시근로자 수, 산재 업종 요율, 개별 실적 요율로 달라집니다. 급여 담당 세무사나 4대보험 포털의 모의계산으로 확인하세요.</p>
+        </div></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="fbrand">피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
+    <p>테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></p>
+    <p>계산 결과는 참고값이며 법적·세무적 자문이 아닙니다.</p>
+  </footer>
+</div>
+
+<button class="toplink" id="toTop" type="button" aria-label="맨 위로">↑</button>
+
+<script>
+/* ==LOGIC-START== */
+"use strict";
+
+var CONST = {
+  MIN_WAGE_2026: 10320,
+  WEEKS: 4.345,
+  PENSION_ER: 0.0475,
+  HEALTH_ER: 0.03595,
+  CARE_RATIO: 0.1314,
+  EMP_ER: 0.0115,
+  PENSION_MIN: 410000,
+  PENSION_MAX: 6590000,
+  DURUNURI_PAY_LIMIT: 2700000,
+  DURUNURI_PENSION_CAP: 87400,
+  DURUNURI_EMP_CAP: 21160,
+  SENIOR_AGE: 60,
+  SENIOR_INTERN_CAP: 400000,
+  SENIOR_HIRE_CAP: 500000,
+  CLOSURE_RETIRE_AVG: 2050000
+};
+
+function num(v, def){
+  var n = parseFloat(v);
+  return isFinite(n) ? n : def;
+}
+function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+function r0(v){ return Math.round(v); }
+
+/* 조건 → 계산 결과 */
+function calc(inp){
+  var wage = clamp(num(inp.wage, CONST.MIN_WAGE_2026), 1000, 200000);
+  var hoursPerDay = clamp(num(inp.hoursPerDay, 8), 0.5, 16);
+  var daysPerWeek = clamp(num(inp.daysPerWeek, 5), 1, 7);
+  var people = Math.round(clamp(num(inp.people, 1), 1, 100));
+  var monthlySales = Math.max(0, num(inp.monthlySales, 0));
+  var indRate = clamp(num(inp.industrialRate, 0.7), 0, 20) / 100;
+  var weeklyHours = hoursPerDay * daysPerWeek;
+  var isOver15 = inp.type === "under" ? false : weeklyHours >= 15;
+
+  /* 1인 기준 (금액은 원 단위로 반올림해 합계가 어긋나지 않게) */
+  var base1 = r0(wage * weeklyHours * CONST.WEEKS);
+  var holidayHoursPerWeek = isOver15 ? Math.min(weeklyHours, 40) / 40 * 8 : 0;
+  var holiday1 = r0(wage * holidayHoursPerWeek * CONST.WEEKS);
+  var pay1 = base1 + holiday1;
+
+  /* 4대보험 사업주 (1인) */
+  var pensionBase = clamp(pay1, CONST.PENSION_MIN, CONST.PENSION_MAX);
+  var pension = isOver15 ? r0(pensionBase * CONST.PENSION_ER) : 0;
+  var healthBase = r0(pay1 * CONST.HEALTH_ER);
+  var health = isOver15 ? healthBase : 0;
+  var care = isOver15 ? r0(health * CONST.CARE_RATIO) : 0;
+  var empIns = r0(pay1 * CONST.EMP_ER);
+  var indIns = r0(pay1 * indRate);
+  var ins1 = pension + health + care + empIns + indIns;
+
+  /* 퇴직금 충당 (1인/월) */
+  var severance1 = isOver15 ? r0(pay1 / 12) : 0;
+
+  var total1 = pay1 + ins1 + severance1;
+
+  /* 전체 */
+  var total = total1 * people;
+  var payAll = pay1 * people;
+  var insAll = ins1 * people;
+  var sevAll = severance1 * people;
+  var monthlyHours = weeklyHours * CONST.WEEKS * people;
+  var realHourly = monthlyHours > 0 ? total / monthlyHours : 0;
+  var naive = wage * monthlyHours; /* 시급 × 시간만 봤을 때 */
+  var ratio = monthlySales > 0 ? total / monthlySales * 100 : null;
+
+  /* 판정 */
+  var verdict;
+  if(ratio === null) verdict = { k:"unknown", label:"매출 미입력", note:"월 예상 매출을 넣으면 매출 대비 인건비 비중을 판정합니다." };
+  else if(ratio <= 20) verdict = { k:"ok", label:"안정", note:"매출 대비 20% 이하입니다. 업종 평균보다 여유가 있는 편입니다." };
+  else if(ratio <= 30) verdict = { k:"warn", label:"주의", note:"매출 대비 20~30% 구간입니다. 매출이 조금만 빠져도 부담이 커집니다." };
+  else verdict = { k:"bad", label:"위험", note:"매출 대비 30%를 넘었습니다. 인건비가 폐업 이유로 꼽히는 구간입니다." };
+
+  return {
+    input: { wage:wage, hoursPerDay:hoursPerDay, daysPerWeek:daysPerWeek, people:people,
+      monthlySales:monthlySales, industrialRate:indRate*100, type:isOver15?"over":"under",
+      senior: !!inp.senior, newHire: inp.newHire === false ? false : true },
+    weeklyHours: weeklyHours,
+    isOver15: isOver15,
+    per: {
+      base: r0(base1), holiday: r0(holiday1), pay: r0(pay1),
+      pension: pension, health: health, care: care, employment: empIns, industrial: indIns,
+      insurance: ins1, severance: severance1, total: total1
+    },
+    all: { pay: r0(payAll), insurance: r0(insAll), severance: r0(sevAll), total: r0(total) },
+    monthlyHours: monthlyHours,
+    realHourly: realHourly,
+    naiveMonthly: r0(naive),
+    hidden: r0(total - naive),
+    hiddenRatio: naive > 0 ? (total / naive) : 0,
+    costRatio: ratio,
+    verdict: verdict
+  };
+}
+
+/* 고용지원금 매칭 */
+function matchSupports(inp, c){
+  var out = [];
+  var per = c.per;
+  var people = c.input.people;
+  var pay = per.pay;
+
+  /* 두루누리 */
+  var sizeOk = people < 10;
+  var payOk = pay < CONST.DURUNURI_PAY_LIMIT;
+  var newOk = inp.newHire !== false;
+  var socialOk = per.pension > 0;
+  var eligible = sizeOk && payOk && newOk && socialOk;
+  var pensionSupport = Math.min(r0(per.pension * 0.8), CONST.DURUNURI_PENSION_CAP);
+  var empSupport = Math.min(r0(per.employment * 0.8), CONST.DURUNURI_EMP_CAP);
+  var amount = eligible ? (pensionSupport + empSupport) * people : 0;
+  var reasons = [];
+  if(!sizeOk) reasons.push("상시근로자 10명 미만이어야 합니다 (현재 " + people + "명)");
+  if(!payOk) reasons.push("월보수 270만원 미만이어야 합니다 (현재 " + r0(pay).toLocaleString("ko-KR") + "원)");
+  if(!newOk) reasons.push("지원신청일 직전 1년간 국민연금·고용보험 가입 이력이 없어야 합니다");
+  if(!socialOk) reasons.push("주 15시간 미만은 국민연금 가입 대상이 아니어서 지원 대상이 아닙니다");
+  out.push({
+    key:"durunuri", name:"두루누리 사회보험료 지원",
+    org:"고용노동부 · 국민연금공단 · 근로복지공단",
+    status: eligible ? "ok" : (reasons.length === 1 ? "mid" : "no"),
+    statusLabel: eligible ? "대상" : "조건 확인",
+    monthly: amount,
+    desc:"10인 미만 사업장의 월보수 270만원 미만 신규가입 근로자와 사업주에게 국민연금·고용보험료의 80%를 지원합니다.",
+    reasons: reasons,
+    detail: eligible
+      ? "국민연금 사업주분 " + pensionSupport.toLocaleString("ko-KR") + "원 + 고용보험 사업주분 " + empSupport.toLocaleString("ko-KR") + "원 = 1인 월 " + (pensionSupport+empSupport).toLocaleString("ko-KR") + "원"
+      : "조건을 채우면 1인 월 최대 " + (CONST.DURUNURI_PENSION_CAP + CONST.DURUNURI_EMP_CAP).toLocaleString("ko-KR") + "원까지 받을 수 있습니다."
+  });
+
+  /* 시니어 인턴십 (현장실습 훈련) */
+  var ageOk = !!inp.senior;
+  var hireOk = inp.newHire !== false;
+  var intern = ageOk ? Math.min(r0(pay * 0.5), CONST.SENIOR_INTERN_CAP) : 0;
+  var hire = ageOk ? Math.min(r0(pay * 0.5), CONST.SENIOR_HIRE_CAP) : 0;
+  var sReasons = [];
+  if(!ageOk) sReasons.push("만 60세 이상을 신규 채용해야 합니다");
+  if(ageOk && !hireOk) sReasons.push("신규 채용이어야 합니다");
+  out.push({
+    key:"senior", name:"현장실습 훈련(시니어 인턴십)",
+    org:"보건복지부 · 한국노인인력개발원",
+    status: ageOk ? "ok" : "no",
+    statusLabel: ageOk ? "대상" : "해당 없음",
+    monthly: ageOk ? intern : 0,
+    desc:"만 60세 이상을 채용한 사업장에 인턴지원금(3개월)과 계속고용 시 채용지원금(3개월)을 지급합니다.",
+    reasons: sReasons,
+    detail: ageOk
+      ? "인턴지원금 1인 월 " + intern.toLocaleString("ko-KR") + "원(최대 3개월), 6개월 이상 계속고용 시 채용지원금 월 " + hire.toLocaleString("ko-KR") + "원(최대 3개월)"
+      : "만 60세 이상을 새로 채용하면 1인 최대 270만원(인턴 120만 + 채용 150만)까지 받을 수 있습니다."
+  });
+
+  /* 장기 취업 유지 지원금 안내형 */
+  out.push({
+    key:"longterm", name:"장기 취업 유지 지원금",
+    org:"한국노인인력개발원",
+    status: ageOk ? "mid" : "no",
+    statusLabel: ageOk ? "조건 충족 시" : "해당 없음",
+    monthly: 0,
+    desc:"시니어 인턴십으로 고용한 근로자를 18·24·36개월 계속 고용하면 90만·90만·100만원을 추가 지급합니다.",
+    reasons: ageOk ? [] : ["시니어 인턴십 참여가 전제입니다"],
+    detail: ageOk ? "1인 최대 280만원(3회)" : "먼저 시니어 인턴십에 참여해야 합니다."
+  });
+
+  return out;
+}
+
+if (typeof module !== "undefined" && module.exports){
+  module.exports = { CONST:CONST, calc:calc, matchSupports:matchSupports, num:num, clamp:clamp };
+}
+/* ==LOGIC-END== */
+
+/* ───────────── 화면 ───────────── */
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var W = function(n){ return Number(n).toLocaleString("ko-KR"); };
+  var state = { type:"over", senior:false, newHire:true };
+
+  function readInputs(){
+    var t = document.querySelector('input[name="wtype"]:checked');
+    return {
+      type: t ? t.value : "over",
+      wage: $("wage").value,
+      hoursPerDay: $("hours").value,
+      daysPerWeek: $("days").value,
+      people: $("people").value,
+      monthlySales: $("sales").value,
+      industrialRate: $("ind").value,
+      senior: state.senior,
+      newHire: state.newHire
+    };
+  }
+
+  function render(){
+    var inp = readInputs();
+    var c = calc(inp);
+    var per = c.per;
+
+    $("resultHint").textContent = c.input.people + "인 · 주 " + (Number.isInteger(c.weeklyHours) ? c.weeklyHours : c.weeklyHours.toFixed(1)) + "시간";
+
+    var vcls = c.verdict.k === "ok" ? "ok" : (c.verdict.k === "warn" ? "warn" : (c.verdict.k === "bad" ? "bad" : ""));
+    var gcls = c.verdict.k === "warn" ? " warn" : (c.verdict.k === "bad" ? " bad" : "");
+    var gwidth = c.costRatio === null ? 0 : Math.max(2, Math.min(100, c.costRatio));
+
+    $("totalBox").innerHTML =
+      '<div class="total">' +
+        '<p class="t-t">사장님 진짜 월 총 지출액</p>' +
+        '<p class="t-v">' + W(c.all.total) + '<small>원</small></p>' +
+        '<p class="t-d">시급만 곱한 ' + W(c.naiveMonthly) + '원보다 <b>' + W(c.hidden) + '원 더</b> 나갑니다 (약 ' + c.hiddenRatio.toFixed(2) + '배)</p>' +
+        '<div class="mini">' +
+          '<div class="m"><b>' + W(Math.round(c.realHourly)) + '원</b><span>실제 시간당 원가</span></div>' +
+          '<div class="m"><b>' + W(c.input.wage) + '원</b><span>명목 시급</span></div>' +
+          '<div class="m"><b>' + (c.costRatio === null ? "-" : c.costRatio.toFixed(1) + "%") + '</b><span>매출 대비 인건비</span></div>' +
+        '</div>' +
+        (c.costRatio === null ? "" :
+          '<div class="gauge"><i class="' + gcls + '" style="width:' + gwidth + '%"></i></div>') +
+        '<p style="margin-top:8px"><span class="verdict ' + vcls + '">' + c.verdict.label + '</span> <span style="font-size:.8rem">' + c.verdict.note + '</span></p>' +
+      '</div>';
+
+    /* 항목 명세 */
+    var rows = [
+      ["기본급", "시급 × " + (Number.isInteger(c.weeklyHours)?c.weeklyHours:c.weeklyHours.toFixed(1)) + "시간 × 4.345주 × " + c.input.people + "명", per.base * c.input.people, false, ""],
+      ["주휴수당", c.isOver15 ? "주 15시간 이상 · 주 " + (Number.isInteger(c.weeklyHours)?c.weeklyHours:c.weeklyHours.toFixed(1)) + "시간 기준" : "주 15시간 미만은 발생하지 않습니다", per.holiday * c.input.people, !c.isOver15, !c.isOver15 ? "0원" : ""],
+      ["국민연금 (사업주 4.75%)", c.isOver15 ? "기준소득월액 기준" : "주 15시간 미만은 가입 대상 아님", per.pension * c.input.people, !c.isOver15, ""],
+      ["건강보험 (사업주 3.595%)", c.isOver15 ? "보수월액 기준" : "주 15시간 미만은 가입 대상 아님", per.health * c.input.people, !c.isOver15, ""],
+      ["장기요양 (건강보험료의 13.14%)", "건강보험료 사업주분에 곱함", per.care * c.input.people, !c.isOver15, ""],
+      ["고용보험 (사업주 1.15%)", "실업급여 0.9% + 고용안정·직능 0.25%", per.employment * c.input.people, false, ""],
+      ["산재보험 (" + c.input.industrialRate + "%)", "업종 요율 · 사업주 전액", per.industrial * c.input.people, false, ""],
+      ["퇴직금 월 충당", c.isOver15 ? "1년 근속 시 지급액의 1/12" : "주 15시간 미만은 대상 아님", per.severance * c.input.people, !c.isOver15, ""]
+    ];
+    $("breakBody").innerHTML =
+      '<div class="rows">' + rows.map(function(r){
+        return '<div class="row' + (r[3] ? " off" : "") + '">' +
+          '<div class="rl"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>' +
+          '<div class="rv">' + (r[4] || W(r[2]) + "원") + '</div></div>';
+      }).join("") +
+      '<div class="row sum"><div class="rl"><b>월 총 지출</b><span>' + c.input.people + '명 · 기본급 + 주휴 + 4대보험 + 퇴직금 충당</span></div><div class="rv">' + W(c.all.total) + '원</div></div>' +
+      '</div>' +
+      '<p class="pnote" style="margin-top:9px;font-size:.78rem;color:var(--muted)">1인 기준 월 급여 ' + W(per.pay) + '원, 사업주 4대보험 ' + W(per.insurance) + '원, 퇴직금 충당 ' + W(per.severance) + '원입니다.</p>';
+
+    /* 지원금 */
+    var sup = matchSupports(inp, c);
+    $("supports").innerHTML = sup.map(function(s){
+      var cls = s.status === "ok" ? "on" : (s.status === "mid" ? "half" : "");
+      return '<div class="sup ' + cls + '">' +
+        '<div class="sup-h"><b>' + s.name + '</b><span class="badge ' + (s.status === "ok" ? "ok" : (s.status === "mid" ? "mid" : "no")) + '">' + s.statusLabel + '</span></div>' +
+        '<p class="m" style="font-size:.74rem;color:var(--muted)">' + s.org + '</p>' +
+        (s.monthly > 0 ? '<p class="amt">월 ' + W(s.monthly) + '원<small>' + c.input.people + '명 합계</small></p>' : '') +
+        '<p class="m">' + s.desc + '</p>' +
+        '<p class="m"><b>' + s.detail + '</b></p>' +
+        (s.reasons.length ? '<ul>' + s.reasons.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
+        '</div>';
+    }).join("");
+
+    var totalSupport = sup.reduce(function(s, x){ return s + (x.monthly || 0); }, 0);
+    var after = Math.max(0, c.all.total - totalSupport);
+    $("savingsBox").innerHTML = totalSupport > 0
+      ? '<div class="savings"><p>지원금을 받으면 월 지출이 <b>' + W(c.all.total) + '원 → ' + W(after) + '원</b>으로 줄어듭니다.</p>' +
+        '<p style="font-size:.78rem;color:var(--muted);margin-top:3px">월 절감 ' + W(totalSupport) + '원 · 연 ' + W(totalSupport * 12) + '원 (조건 충족 시)</p></div>'
+      : '<div class="savings" style="border-color:var(--line);background:#fff"><p>지금 조건에서 바로 매칭되는 지원금이 없습니다. 시니어 채용 계획이 있으면 위 조건을 켜서 다시 계산해 보세요.</p></div>';
+
+    /* 시니어 조건 체크박스 */
+    renderSenior();
+
+    /* 통계 연결 */
+    $("statNote").innerHTML = "지금 조건의 퇴직금 충당액은 월 " + W(c.all.severance) + "원, 1년이면 " + W(c.all.severance * 12) + "원입니다. 직원 " + c.input.people + "명이 그대로 1년을 채우면 폐업 시 퇴직금 평균(205만원)을 넘어설 수 있습니다.";
+  }
+
+  function renderSenior(){
+    var box = $("seniorBox");
+    if(!box) return;
+    box.querySelectorAll(".sc").forEach(function(el){
+      var k = el.getAttribute("data-k");
+      el.setAttribute("aria-pressed", state[k] ? "true" : "false");
+    });
+  }
+
+  /* 시니어 조건 토글 (지원금 카드 위에 삽입) */
+  (function(){
+    var wrap = document.createElement("div");
+    wrap.id = "seniorBox";
+    wrap.className = "chips";
+    wrap.style.marginTop = "0";
+    wrap.style.marginBottom = "11px";
+    var items = [
+      ["senior", "만 60세 이상 신규 채용"],
+      ["newHire", "최근 1년 사회보험 가입 이력 없는 신규 입사자"]
+    ];
+    items.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip sc"; b.setAttribute("data-k", it[0]);
+      var on = !!state[it[0]];
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = it[1];
+      b.style.cssText = "border:1px solid " + (on ? "#12200F" : "var(--line-2)") + ";background:" + (on ? "#12200F" : "#fff") +
+        ";border-radius:999px;padding:7px 11px;font-size:.76rem;font-weight:800;color:" + (on ? "#fff" : "var(--body)") + ";cursor:pointer;font-family:inherit";
+      b.addEventListener("click", function(){
+        state[it[0]] = !state[it[0]];
+        b.setAttribute("aria-pressed", state[it[0]] ? "true" : "false");
+        b.style.background = state[it[0]] ? "#12200F" : "#fff";
+        b.style.color = state[it[0]] ? "#fff" : "var(--body)";
+        b.style.borderColor = state[it[0]] ? "#12200F" : "var(--line-2)";
+        render();
+      });
+      wrap.appendChild(b);
+    });
+    var target = $("supports");
+    target.parentNode.insertBefore(wrap, target);
+  })();
+
+  /* 이벤트 */
+  ["wage","hours","days","people","sales","ind"].forEach(function(id){
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  document.querySelectorAll('input[name="wtype"]').forEach(function(r){
+    r.addEventListener("change", function(){ state.type = r.value; render(); });
+  });
+  $("minBtn").addEventListener("click", function(){
+    $("wage").value = CONST.MIN_WAGE_2026;
+    render();
+  });
+  $("resetBtn").addEventListener("click", function(){
+    $("wage").value = "10320"; $("hours").value = "8"; $("days").value = "5";
+    $("people").value = "1"; $("sales").value = "20000000"; $("ind").value = "0.7";
+    document.querySelector('input[name="wtype"][value="over"]').checked = true;
+    state = { type:"over", senior:false, newHire:true };
+    document.querySelectorAll(".sc").forEach(function(b){
+      var on = b.getAttribute("data-k") === "newHire";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.style.background = on ? "#12200F" : "#fff";
+      b.style.color = on ? "#fff" : "var(--body)";
+      b.style.borderColor = on ? "#12200F" : "var(--line-2)";
+    });
+    render();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+  $("printBtn").addEventListener("click", function(){ window.print(); });
+
+  /* 글씨 크기 */
+  var FS_KEY = "pfs:test-labor-cost";
+  var fs = 17;
+  try{ var saved = localStorage.getItem(FS_KEY); if(saved) fs = parseInt(saved, 10) || 17; }catch(e){}
+  function applyFs(){
+    fs = Math.max(14, Math.min(24, fs));
+    document.documentElement.style.fontSize = fs + "px";
+    $("fsVal").textContent = fs;
+    try{ localStorage.setItem(FS_KEY, String(fs)); }catch(e){}
+    measureBar();
+  }
+  $("fsUp").addEventListener("click", function(){ fs += 1; applyFs(); });
+  $("fsDown").addEventListener("click", function(){ fs -= 1; applyFs(); });
+
+  /* 토글 */
+  var tgs = Array.prototype.slice.call(document.querySelectorAll(".tg"));
+  function setTg(tg, open){
+    tg.classList.toggle("open", open);
+    var h = tg.querySelector(".tg-head");
+    if(h) h.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  $("expandAll").addEventListener("click", function(){
+    var anyClosed = tgs.some(function(t){ return !t.classList.contains("open"); });
+    tgs.forEach(function(t){ setTg(t, anyClosed); });
+    this.setAttribute("aria-pressed", anyClosed ? "true" : "false");
+    this.textContent = anyClosed ? "모두 접기" : "모두 펼치기";
+  });
+  document.querySelectorAll(".tg-head").forEach(function(h){
+    h.addEventListener("click", function(){
+      var tg = h.closest(".tg");
+      setTg(tg, !tg.classList.contains("open"));
+      var anyClosed = tgs.some(function(t){ return !t.classList.contains("open"); });
+      $("expandAll").setAttribute("aria-pressed", anyClosed ? "true" : "false");
+      $("expandAll").textContent = anyClosed ? "모두 펼치기" : "모두 접기";
+    });
+  });
+
+  function measureBar(){
+    var h = $("topbar").offsetHeight;
+    document.documentElement.style.setProperty("--cb-h", h + "px");
+  }
+  window.addEventListener("resize", measureBar, { passive:true });
+
+  var toTop = $("toTop");
+  window.addEventListener("scroll", function(){
+    if(window.scrollY > 420) toTop.classList.add("on"); else toTop.classList.remove("on");
+  }, { passive:true });
+  toTop.addEventListener("click", function(){ window.scrollTo({ top:0, behavior:"smooth" }); });
+
+  applyFs();
+  measureBar();
+  render();
+
+  /* 자체 테스트 */
+  window.__selfTest = function(){
+    var t = [], add = function(name, ok, memo){ t.push({ name:name, ok:!!ok, memo:memo || "" }); };
+    var base = { type:"over", wage:10320, hoursPerDay:8, daysPerWeek:5, people:1, monthlySales:20000000, industrialRate:0.7 };
+    var c = calc(base);
+
+    add("주 40시간 주휴 발생", c.per.holiday > 0, String(c.per.holiday));
+    add("기본급 = 시급×40×4.345", c.per.base === Math.round(10320*40*4.345), String(c.per.base));
+    add("주휴 = 시급×8×4.345", c.per.holiday === Math.round(10320*8*4.345), String(c.per.holiday));
+    add("월 급여 최저임금 근사(209시간 대비 ±1%)",
+      Math.abs(c.per.pay - 2156880) / 2156880 < 0.01, String(c.per.pay));
+    add("퇴직금 충당 = 급여/12", c.per.severance === Math.round(c.per.pay/12), String(c.per.severance));
+    add("4대보험 = 항목 합", c.per.insurance === c.per.pension + c.per.health + c.per.care + c.per.employment + c.per.industrial);
+    add("총액 = 급여 + 보험 + 퇴직", c.all.total === c.per.pay + c.per.insurance + c.per.severance);
+    add("실제 시간당 원가 > 시급", c.realHourly > c.input.wage, Math.round(c.realHourly) + " > " + c.input.wage);
+    add("숨은 비용 = 총액 - 시급×시간", c.hidden === c.all.total - c.naiveMonthly, String(c.hidden));
+
+    var under = calc(Object.assign({}, base, { type:"under", hoursPerDay:2, daysPerWeek:5 }));
+    add("주 15시간 미만: 주휴 0", under.per.holiday === 0);
+    add("주 15시간 미만: 퇴직금 0", under.per.severance === 0);
+    add("주 15시간 미만: 국민연금·건강보험 0", under.per.pension === 0 && under.per.health === 0);
+    add("주 15시간 미만: 고용·산재는 부과", under.per.employment > 0 && under.per.industrial > 0);
+
+    var boundary14 = calc(Object.assign({}, base, { hoursPerDay:2.8, daysPerWeek:5 })); /* 14시간 */
+    var boundary15 = calc(Object.assign({}, base, { hoursPerDay:3, daysPerWeek:5 }));   /* 15시간 */
+    add("경계값 14시간 → 주휴 없음", boundary14.per.holiday === 0, String(boundary14.weeklyHours));
+    add("경계값 15시간 → 주휴 발생", boundary15.per.holiday > 0);
+    add("경계값 주휴 금액 = 시급×3×4.345×8/40",
+      boundary15.per.holiday === Math.round(10320*(15/40)*8*4.345), String(boundary15.per.holiday));
+
+    var over40 = calc(Object.assign({}, base, { hoursPerDay:9, daysPerWeek:5 })); /* 45시간 */
+    add("주 40시간 초과 시 주휴 8시간 상한", over40.per.holiday === Math.round(10320*8*4.345), String(over40.weeklyHours));
+
+    var many = calc(Object.assign({}, base, { people:3 }));
+    add("인원 3명 = 1인 × 3", many.all.total === c.all.total * 3);
+
+    var highPay = calc(Object.assign({}, base, { wage:20000 }));
+    var supHigh = matchSupports(Object.assign({}, base, { wage:20000 }), highPay);
+    var dHigh = supHigh[0];
+    add("월보수 270만원 이상 → 두루누리 미해당", dHigh.status !== "ok", String(highPay.per.pay));
+    var supLow = matchSupports(base, c);
+    add("최저임금 1인 → 두루누리 대상", supLow[0].status === "ok", String(supLow[0].monthly));
+    add("두루누리 상한 적용", supLow[0].monthly <= CONST.DURUNURI_PENSION_CAP + CONST.DURUNURI_EMP_CAP);
+    add("두루누리 금액 = min(연금80%,87400)+min(고용80%,21160)",
+      supLow[0].monthly === Math.min(Math.round(c.per.pension*0.8),87400) + Math.min(Math.round(c.per.employment*0.8),21160));
+
+    var tenPeople = calc(Object.assign({}, base, { people:10 }));
+    var sup10 = matchSupports(Object.assign({}, base, { people:10 }), tenPeople);
+    add("10명 이상 → 두루누리 미해당", sup10[0].status !== "ok");
+
+    var senior = calc(Object.assign({}, base, { senior:true }));
+    var supSenior = matchSupports(Object.assign({}, base, { senior:true }), senior);
+    add("시니어 60세 이상 → 인턴지원금 상한 40만원", supSenior[1].monthly === 400000, String(supSenior[1].monthly));
+    add("시니어 미해당 시 0원", supLow[1].monthly === 0);
+
+    var underSup = matchSupports(Object.assign({}, base, {type:"under", hoursPerDay:2, daysPerWeek:5}), under);
+    add("초단시간은 두루누리 미해당", underSup[0].status !== "ok");
+
+    var zeroSales = calc(Object.assign({}, base, { monthlySales:0 }));
+    add("매출 0 → 비중 미산정(안전)", zeroSales.costRatio === null && zeroSales.verdict.k === "unknown");
+    var badSales = calc(Object.assign({}, base, { monthlySales:5000000 }));
+    add("매출 500만 → 위험 판정", badSales.verdict.k === "bad", String(badSales.costRatio && badSales.costRatio.toFixed(1)));
+    var goodSales = calc(Object.assign({}, base, { monthlySales:40000000 }));
+    add("매출 4천만 → 안정 판정", goodSales.verdict.k === "ok");
+
+    var weird = calc({ type:"over", wage:"abc", hoursPerDay:"", daysPerWeek:null, people:0, monthlySales:"x", industrialRate:"zz" });
+    add("잘못된 입력에도 계산 유지", isFinite(weird.all.total) && weird.all.total > 0, String(weird.all.total));
+    add("인원 0 → 1명으로 보정", weird.input.people === 1);
+
+    var pensionCap = calc(Object.assign({}, base, { wage:60000, hoursPerDay:8, daysPerWeek:5 }));
+    add("국민연금 상한 659만원 적용", pensionCap.per.pension === Math.round(6590000*0.0475), String(pensionCap.per.pension));
+
+    /* DOM */
+    var txt = document.getElementById("totalBox").textContent + document.getElementById("breakBody").textContent;
+    add("결과에 NaN/undefined 없음", txt.indexOf("NaN") < 0 && txt.indexOf("undefined") < 0);
+    add("명세 8행 + 합계 1행", document.querySelectorAll("#breakBody .row").length === 9,
+      String(document.querySelectorAll("#breakBody .row").length));
+    add("지원금 카드 3개", document.querySelectorAll("#supports .sup").length === 3);
+    add("휴대폰 번호 없음", document.body.innerHTML.indexOf("01" + "0-") < 0);
+    add("글머리 기호 없음", document.body.innerHTML.indexOf("\u25CF") < 0 && document.body.innerHTML.indexOf("\u2022") < 0);
+    add("슬로건 표기", document.body.textContent.indexOf("Think and imagine.") >= 0);
+    add("컨트롤바 높이 37px", document.querySelector(".pill").offsetHeight === 37,
+      document.querySelector(".pill").offsetHeight + "px");
+    add("컨트롤바 글자 13px/800",
+      getComputedStyle(document.querySelector(".pill")).fontSize === "13px" &&
+      getComputedStyle(document.querySelector(".pill")).fontWeight === "800");
+    add("컨트롤바 바탕 = 본문 배경",
+      getComputedStyle(document.getElementById("topbar")).backgroundColor === getComputedStyle(document.body).backgroundColor,
+      getComputedStyle(document.getElementById("topbar")).backgroundColor);
+    add("sticky 고정", getComputedStyle(document.getElementById("topbar")).position === "sticky");
+    add("390px 가로 스크롤 없음", document.documentElement.scrollWidth <= window.innerWidth + 1,
+      document.documentElement.scrollWidth + "/" + window.innerWidth);
+
+    return t;
+  };
+})();
+</script>
+</body>
+</html>
