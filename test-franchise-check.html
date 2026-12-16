@@ -191,10 +191,12 @@ select.inp{
 .cmp-m{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:7px;font-size:.74rem;color:var(--muted)}
 .cmp-m span{display:flex;align-items:baseline;justify-content:space-between;gap:6px;border-top:1px dotted var(--line);padding-top:4px;min-width:0}
 .cmp-m b{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.cmp-m span.w{grid-column:1 / -1}
 @media (min-width:760px){
   .cmp-r{display:flex;align-items:center;gap:16px;padding:10px 14px}
   .cmp-b{flex:0 0 170px}
   .cmp-m{flex:1;grid-template-columns:repeat(5,1fr);margin-top:0;gap:0 10px}
+  .cmp-m span.w{grid-column:auto}
   .cmp-m span{flex-direction:column;align-items:flex-start;border-top:0;padding-top:0;gap:1px}
   .cmp-m b{font-size:.84rem;text-align:left;white-space:normal}
 }
@@ -354,7 +356,7 @@ footer p + p{margin-top:5px}
     <section class="card" id="compareCard">
       <div class="card-h">
         <h2>3. 같은 업종과 나란히 비교</h2>
-        <span class="hint">선택한 브랜드 강조</span>
+        <span class="hint" id="compareHint">선택한 브랜드 강조</span>
       </div>
       <div id="compareBody"></div>
     </section>
@@ -811,11 +813,12 @@ if (typeof module !== "undefined" && module.exports){
         '<div class="cmp-m">' +
           '<span>가맹점<b>' + fmt(dd.stores.fr) + '</b></span>' +
           '<span>직영점<b>' + fmt(dd.stores.dir) + '</b></span>' +
-          '<span>' + d.regionKey + ' 연매출<b>' + fmt(dd.avg[0]) + ' ~ ' + fmt(dd.avg[1]) + '</b></span>' +
+          '<span class="w">연매출(만원)<b>' + fmt(dd.avg[0]) + ' ~ ' + fmt(dd.avg[1]) + '</b></span>' +
           '<span>3.3㎡당<b>' + fmt(dd.area[0]) + ' ~ ' + fmt(dd.area[1]) + '</b></span>' +
           '<span>' + pyLabel + '평 환산<b>' + fmt(dd.estAnnual[0]) + ' ~ ' + fmt(dd.estAnnual[1]) + '</b></span>' +
         '</div></div>';
     }).join("");
+    $("compareHint").textContent = d.regionKey + ' 기준 · 선택한 브랜드 강조';
     $("compareBody").innerHTML = '<div class="cmp">' + rows + '</div>' +
       '<p class="pnote" style="margin-top:8px">단위 만원 · 연매출과 3.3㎡당 값은 샘플 데이터입니다.</p>';
 
