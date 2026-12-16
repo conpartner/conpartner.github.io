@@ -3149,6 +3149,45 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 .uc-cbtn[aria-pressed="true"] b{color:#fff}
 .uc-cbtn[aria-pressed="true"] span{color:#F8C9A6}
 
+/* ── 로스율 · 부가세 · 최저 판매가 (2026-12-16 v3) ── */
+.uc-loss{margin:12px 0 0;padding:11px 12px;border:1px dashed var(--line2);border-radius:14px;background:var(--paper)}
+.uc-loss .uc-lab{margin:0 0 4px}
+.uc-lossnote{margin:0 0 9px;font-size:.68rem;font-weight:700;line-height:1.55;color:var(--muted)}
+.uc-losshint{margin:7px 0 0;font-size:.72rem;font-weight:800;line-height:1.5;color:var(--accent-2)}
+.uc-losshint.bad{color:var(--warn)}
+.uc-sbtn2{white-space:normal;text-overflow:clip;overflow:visible;line-height:1.32;padding:8px 7px}
+.uc-vatchk{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:.71rem;font-weight:800;line-height:1.4;color:var(--body);cursor:pointer}
+.uc-vatchk input{flex:0 0 auto;width:18px;height:18px;margin:0;accent-color:var(--accent-2)}
+.uc-row .uc-vatchk{margin:8px 0 0;font-size:.68rem}
+.uc-vattype{margin:11px 0 0}
+.uc-vathead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:0 0 7px}
+.uc-vathead span{font-size:.74rem;font-weight:800;color:var(--muted)}
+.uc-vathead em{font-style:normal;font-size:.66rem;font-weight:700;color:var(--muted);opacity:.85}
+.uc-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.uc-vbtn{
+  display:grid;gap:1px;min-width:0;text-align:left;
+  border:1px solid var(--line2);background:var(--paper);border-radius:12px;
+  padding:8px 9px;font-family:inherit;line-height:1.25;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.uc-vbtn b{font-size:.78rem;font-weight:800;color:var(--ink);word-break:keep-all}
+.uc-vbtn span{font-size:.65rem;font-weight:700;color:var(--muted);word-break:keep-all}
+.uc-vbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line)}
+.uc-vbtn[aria-pressed="true"] b,.uc-vbtn[aria-pressed="true"] span{color:var(--accent-2)}
+.uc-rrow b i{font-style:normal;font-family:var(--font);font-size:.66rem;font-weight:800;color:var(--muted);margin-left:5px;white-space:nowrap}
+.uc-floorrow b.floor-bad{color:var(--warn)}
+.uc-floorrow b.floor-bad em{color:var(--warn);opacity:.75}
+.uc-floorrow b .uc-badge{
+  margin-left:5px;font-family:var(--font);font-size:.63rem;font-weight:800;
+  color:#fff;background:var(--warn);border-radius:999px;padding:2px 6px;vertical-align:1px;
+}
+.uc-floornote{margin:7px 0 0;font-size:.7rem;font-weight:700;line-height:1.55;color:var(--warn)}
+/* 재료 줄: 「사입량 전부 사용 (해제 시 일부 사용량 입력)」 */
+.uc-chk{align-items:flex-start}
+.uc-chk input{margin-top:1px}
+.uc-chk span{flex:1 1 auto;min-width:0}
+.uc-chk em{font-style:normal;font-weight:700;font-size:.68rem;color:var(--accent-2);white-space:normal}
+
 @media (max-width:359px){
   .uc-grid.two{grid-template-columns:minmax(0,1fr)}
   .uc-big span{font-size:1.7rem}
@@ -4352,6 +4391,28 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 
           <p class="uc-one" id="ucOneNote" hidden data-i18n="ucOneNote">1개씩 바로 제조 모드입니다. 이번 작업 수량은 1개로 계산합니다.</p>
 
+          <div class="uc-loss">
+            <span class="uc-lab" data-i18n="ucLossSec">로스율 (폐기·불량·증발)</span>
+            <p class="uc-lossnote" data-i18n="ucLossNote">만들거나 사입한 뒤 버려지거나 못 팔고 남는 양입니다. 넣으면 1개당 원가가 실제와 가까워집니다.</p>
+            <div class="uc-seg uc-seg-sm" role="group" aria-label="로스 입력 방식">
+              <button type="button" class="uc-sbtn uc-sbtn2" data-uc-lm="pct" aria-pressed="true" data-i18n="ucLossPctBtn">%로 입력</button>
+              <button type="button" class="uc-sbtn uc-sbtn2" data-uc-lm="cnt" aria-pressed="false" data-i18n="ucLossCntBtn">개수(생산단위)로 입력</button>
+            </div>
+            <div class="uc-grid" id="ucLossPctBox">
+              <label class="uc-f">
+                <span><span data-i18n="ucLossPctLab">로스율</span><em>%</em></span>
+                <input type="text" inputmode="decimal" id="ucLossPct" value="0" placeholder="0">
+              </label>
+            </div>
+            <div class="uc-grid" id="ucLossCntBox" hidden>
+              <label class="uc-f">
+                <span><span data-i18n="ucLossCntLab">로스 수량</span><em id="ucLossUnitTxt">개</em></span>
+                <input type="text" inputmode="decimal" id="ucLossCnt" value="0" placeholder="0">
+              </label>
+            </div>
+            <p class="uc-losshint" id="ucLossHint"></p>
+          </div>
+
           <div class="uc-grid two" style="margin-top:12px">
             <label class="uc-f">
               <span><span data-i18n="ucWork">배치 작업비</span><em data-i18n="ucWorkEm">1회 작업 인건비·가스·전기</em></span>
@@ -4389,6 +4450,23 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
               <input type="text" inputmode="decimal" id="ucFee" value="0">
             </label>
           </div>
+          <div class="uc-vattype">
+            <div class="uc-vathead">
+              <span data-i18n="ucVatType">과세 유형</span>
+              <em data-i18n="ucVatTypeEm">부가세 처리</em>
+            </div>
+            <div class="uc-vgrid" role="group" aria-label="과세 유형">
+              <button type="button" class="uc-vbtn" data-uc-vat="simple" aria-pressed="true">
+                <b data-i18n="ucVatSimple">간이과세자</b>
+                <span data-i18n="ucVatSimpleS">부가세 차감 없음</span>
+              </button>
+              <button type="button" class="uc-vbtn" data-uc-vat="general" aria-pressed="false">
+                <b data-i18n="ucVatGeneral">일반과세자</b>
+                <span data-i18n="ucVatGeneralS">판매가 ÷ 1.1 기준</span>
+              </button>
+            </div>
+          </div>
+
           <div class="uc-grid" style="margin-top:11px">
             <label class="uc-f">
               <span><span data-i18n="ucFixed">월 고정비</span><em data-i18n="ucFixedEm">선택, 손익분기용</em></span>
@@ -4426,7 +4504,34 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
               </div>
             </label>
           </div>
-          <p class="uc-total"><span data-i18n="ucBuyUnit">개당 매입원가</span><b id="ucBuyUnit">0<i>원</i></b></p>
+                    <label class="uc-vatchk">
+            <input type="checkbox" id="ucBuyVat">
+            <span data-i18n="ucVatChk">부가세 별도(+10%)</span>
+          </label>
+
+          <div class="uc-loss">
+            <span class="uc-lab" data-i18n="ucLossSec">로스율 (폐기·불량·증발)</span>
+            <p class="uc-lossnote" data-i18n="ucLossNote">만들거나 사입한 뒤 버려지거나 못 팔고 남는 양입니다. 넣으면 1개당 원가가 실제와 가까워집니다.</p>
+            <div class="uc-seg uc-seg-sm" role="group" aria-label="로스 입력 방식">
+              <button type="button" class="uc-sbtn uc-sbtn2" data-uc-dlm="pct" aria-pressed="true" data-i18n="ucLossPctBtn">%로 입력</button>
+              <button type="button" class="uc-sbtn uc-sbtn2" data-uc-dlm="cnt" aria-pressed="false" data-i18n="ucLossCntBtn">개수(생산단위)로 입력</button>
+            </div>
+            <div class="uc-grid" id="ucDLossPctBox">
+              <label class="uc-f">
+                <span><span data-i18n="ucLossPctLab">로스율</span><em>%</em></span>
+                <input type="text" inputmode="decimal" id="ucDLossPct" value="0" placeholder="0">
+              </label>
+            </div>
+            <div class="uc-grid" id="ucDLossCntBox" hidden>
+              <label class="uc-f">
+                <span><span data-i18n="ucLossCntLab">로스 수량</span><em id="ucDLossUnitTxt">개</em></span>
+                <input type="text" inputmode="decimal" id="ucDLossCnt" value="0" placeholder="0">
+              </label>
+            </div>
+            <p class="uc-losshint" id="ucDLossHint"></p>
+          </div>
+
+<p class="uc-total"><span data-i18n="ucBuyUnit">개당 매입원가</span><b id="ucBuyUnit">0<i>원</i></b></p>
         </div>
       </details>
 
@@ -4471,6 +4576,23 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
               <input type="text" inputmode="decimal" id="ucDFee" value="0">
             </label>
           </div>
+          <div class="uc-vattype">
+            <div class="uc-vathead">
+              <span data-i18n="ucVatType">과세 유형</span>
+              <em data-i18n="ucVatTypeEm">부가세 처리</em>
+            </div>
+            <div class="uc-vgrid" role="group" aria-label="과세 유형">
+              <button type="button" class="uc-vbtn" data-uc-vat="simple" aria-pressed="true">
+                <b data-i18n="ucVatSimple">간이과세자</b>
+                <span data-i18n="ucVatSimpleS">부가세 차감 없음</span>
+              </button>
+              <button type="button" class="uc-vbtn" data-uc-vat="general" aria-pressed="false">
+                <b data-i18n="ucVatGeneral">일반과세자</b>
+                <span data-i18n="ucVatGeneralS">판매가 ÷ 1.1 기준</span>
+              </button>
+            </div>
+          </div>
+
           <div class="uc-grid two" style="margin-top:11px">
             <label class="uc-f">
               <span><span data-i18n="ucDAd">광고·반품 충당</span><em>%</em></span>
@@ -4499,7 +4621,10 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="uc-rrow" data-cat="dist"><span data-i18n="ucDLog">개당 물류비</span><b id="ucDLogOut" class="small">0<em>원</em></b></div>
         <div class="uc-rrow"><span data-i18n="ucRprofit">개당 순이익</span><b id="ucProfit">0<em>원</em></b></div>
         <div class="uc-rrow"><span data-i18n="ucRmargin">마진율</span><b id="ucMargin" class="small">0.0<em>%</em></b></div>
+        <div class="uc-rrow" id="ucNetRevRow" hidden><span data-i18n="ucNetRev">실제 수취액(VAT 제외)</span><b id="ucNetRevOut" class="small">0<em>원</em></b></div>
         <div class="uc-rrow"><span data-i18n="ucRbep">손익분기 판매량</span><b id="ucBep" class="small">-</b></div>
+        <div class="uc-rrow uc-floorrow"><span data-i18n="ucFloor">최저 판매가 (적자 방어선)</span><b id="ucFloorOut" class="small">—</b></div>
+        <p class="uc-floornote" id="ucFloorNote" hidden></p>
         <p class="uc-barname" data-i18n="ucBarT">1개당 원가 구성</p>
         <div class="uc-bar" id="ucBar"><span class="s1" style="width:0%"></span><span class="s2" style="width:0%"></span><span class="s3" style="width:0%"></span><span class="s4" style="width:0%"></span></div>
         <div class="uc-legend" data-cat="prod">
@@ -4567,6 +4692,10 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="uc_q4">저장한 품목은 어디에 남나요?</span></p>
             <p class="man-a" data-i18n="uc_a4">이 기기 브라우저에 품목마다 따로 저장됩니다. 로그인 없이 쓰고, 홈 맨 아래 「데이터 백업 · 복구」로 파일(.json)에 내려받아 새 기기에서 불러올 수 있습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="uc_q6">부가세와 로스는 어떻게 넣나요?</span></p>
+            <p class="man-a" data-i18n="uc_a6">재료나 사입가가 부가세 별도 금액이면 그 줄의 「부가세 별도(+10%)」를 체크하세요. 판매가가 부가세 포함이면 3단계에서 「일반과세자」를 고르면 실제 수취액과 순이익이 다시 계산됩니다. 버리거나 못 팔고 남는 양은 2단계(유통은 1단계)의 로스에 % 또는 개수로 넣습니다.</p>
           </div>
         </div>
       </div>
@@ -11374,7 +11503,34 @@ ko:{
   "ucSegAd": "광고·반품",
   "ucNeedBuyQty": "사입 총 수량을 0보다 크게 넣어 주세요.",
   "uc_q5": "도소매·온라인 판매도 계산되나요?",
-  "uc_a5": "네. 맨 위에서 「유통·사입」을 고르면 총 사입 금액·입고비·수량으로 개당 매입원가를 내고, 포장·택배비와 플랫폼 수수료·광고 충당까지 더해 1개당 원가와 순이익을 계산합니다."
+  "uc_a5": "네. 맨 위에서 「유통·사입」을 고르면 총 사입 금액·입고비·수량으로 개당 매입원가를 내고, 포장·택배비와 플랫폼 수수료·광고 충당까지 더해 1개당 원가와 순이익을 계산합니다.",
+  "ucLossSec": "로스율 (폐기·불량·증발)",
+  "ucLossNote": "만들거나 사입한 뒤 버려지거나 못 팔고 남는 양입니다. 넣으면 1개당 원가가 실제와 가까워집니다.",
+  "ucLossPctBtn": "%로 입력",
+  "ucLossCntBtn": "개수(생산단위)로 입력",
+  "ucLossPctLab": "로스율",
+  "ucLossCntLab": "로스 수량",
+  "ucLossHintPct": "총 {q}{u} 중 로스 {p}% → 유효 판매 {e}{u}",
+  "ucLossHintCnt": "총 {q}{u} 중 로스 {l}{u} → 유효 판매 {e}{u}",
+  "ucLossZero": "로스가 총 수량과 같거나 커서 팔 수 있는 수량이 0입니다. 로스를 줄여 주세요.",
+  "ucQtyTotalNote": "총 {q}{u}",
+  "ucVatChk": "부가세 별도(+10%)",
+  "ucVatType": "과세 유형",
+  "ucVatTypeEm": "부가세 처리",
+  "ucVatSimple": "간이과세자",
+  "ucVatSimpleS": "부가세 차감 없음",
+  "ucVatGeneral": "일반과세자",
+  "ucVatGeneralS": "판매가 ÷ 1.1 기준",
+  "ucNetRev": "실제 수취액(VAT 제외)",
+  "ucFloor": "최저 판매가 (적자 방어선)",
+  "ucFloorBad": "적자 구간",
+  "ucFloorNone": "수수료율이 100% 이상이라 계산할 수 없습니다",
+  "ucFloorNote": "수수료를 떼고 원가와 같아지는 판매가입니다. 이보다 낮으면 팔수록 손해입니다.",
+  "ucCalcStrip2": "총 생산비 {t}원 · 총 {r}개 중 유효 {n}개 → 1개당 {u}원",
+  "ucDCalc2": "사입·입고 {b}원 ÷ 유효 {n}개 + 물류 {l}원 + 수수료·광고 {f}원 = 1개당 {u}원",
+  "uc_q6": "부가세와 로스는 어떻게 넣나요?",
+  "uc_a6": "재료나 사입가가 부가세 별도 금액이면 그 줄의 「부가세 별도(+10%)」를 체크하세요. 판매가가 부가세 포함이면 3단계에서 「일반과세자」를 고르면 실제 수취액과 순이익이 다시 계산됩니다. 버리거나 못 팔고 남는 양은 2단계(유통은 1단계)의 로스에 % 또는 개수로 넣습니다.",
+  "ucAllHint": "(해제 시 일부 사용량 입력)"
  },
  "en": {
   "ucApp": "Unit cost calculator",
@@ -11511,7 +11667,34 @@ ko:{
   "ucSegAd": "Ads · returns",
   "ucNeedBuyQty": "Enter a total quantity greater than 0.",
   "uc_q5": "Does it work for retail and online selling?",
-  "uc_a5": "Yes. Choose “Buying & reselling” at the top: the purchase total, inbound delivery and quantity give the purchase cost per unit, then packing, courier, platform fees and ads are added to show the cost and profit per unit."
+  "uc_a5": "Yes. Choose “Buying & reselling” at the top: the purchase total, inbound delivery and quantity give the purchase cost per unit, then packing, courier, platform fees and ads are added to show the cost and profit per unit.",
+  "ucLossSec": "Loss rate (waste · defects · evaporation)",
+  "ucLossNote": "What is thrown away, spilled or left unsold after making or buying. Adding it brings the unit cost closer to reality.",
+  "ucLossPctBtn": "Enter as %",
+  "ucLossCntBtn": "Enter as units",
+  "ucLossPctLab": "Loss rate",
+  "ucLossCntLab": "Loss units",
+  "ucLossHintPct": "Total {q}{u}, loss {p}% → sellable {e}{u}",
+  "ucLossHintCnt": "Total {q}{u}, loss {l}{u} → sellable {e}{u}",
+  "ucLossZero": "Loss equals or exceeds the total, so nothing is left to sell. Reduce the loss.",
+  "ucQtyTotalNote": "total {q}{u}",
+  "ucVatChk": "VAT excluded (+10%)",
+  "ucVatType": "Tax status",
+  "ucVatTypeEm": "VAT handling",
+  "ucVatSimple": "Simplified VAT",
+  "ucVatSimpleS": "No VAT deducted",
+  "ucVatGeneral": "General VAT",
+  "ucVatGeneralS": "Price ÷ 1.1",
+  "ucNetRev": "You actually receive (excl. VAT)",
+  "ucFloor": "Lowest price (loss floor)",
+  "ucFloorBad": "Below cost",
+  "ucFloorNone": "Fees add up to 100% or more, so it cannot be calculated",
+  "ucFloorNote": "The price at which fees leave you exactly at cost. Below it you lose money on every sale.",
+  "ucCalcStrip2": "Total cost {t} won · {n} sellable of {r} made → {u} won each",
+  "ucDCalc2": "Purchase {b} won ÷ {n} sellable + logistics {l} + fees·ads {f} = {u} won each",
+  "uc_q6": "How do I enter VAT and loss?",
+  "uc_a6": "If the material or purchase price excludes VAT, tick “VAT excluded (+10%)” on that line. If your selling price includes VAT, choose “General VAT” in step 3 and the amount you receive and the profit are recalculated. Enter what you throw away or cannot sell as a loss in step 2 (step 1 for resale), as a % or as units.",
+  "ucAllHint": "(uncheck to enter the amount used)"
  },
  "ja": {
   "ucApp": "単位原価計算機",
@@ -11648,7 +11831,34 @@ ko:{
   "ucSegAd": "広告・返品",
   "ucNeedBuyQty": "仕入総数量を0より大きく入れてください。",
   "uc_q5": "小売・ネット販売でも計算できますか？",
-  "uc_a5": "はい。一番上で「仕入れ・販売」を選ぶと、仕入金額・入荷送料・数量から1個あたり仕入れ原価を出し、梱包・宅配料、手数料、広告引当まで足して1個あたり原価と利益を計算します。"
+  "uc_a5": "はい。一番上で「仕入れ・販売」を選ぶと、仕入金額・入荷送料・数量から1個あたり仕入れ原価を出し、梱包・宅配料、手数料、広告引当まで足して1個あたり原価と利益を計算します。",
+  "ucLossSec": "ロス率（廃棄・不良・蒸発）",
+  "ucLossNote": "作った後や仕入れ後に捨てたり売れ残ったりする量です。入れると1個あたりの原価が実際に近づきます。",
+  "ucLossPctBtn": "%で入力",
+  "ucLossCntBtn": "個数（生産単位）で入力",
+  "ucLossPctLab": "ロス率",
+  "ucLossCntLab": "ロス数量",
+  "ucLossHintPct": "合計 {q}{u} のうちロス {p}% → 販売可能 {e}{u}",
+  "ucLossHintCnt": "合計 {q}{u} のうちロス {l}{u} → 販売可能 {e}{u}",
+  "ucLossZero": "ロスが合計数量以上で、販売できる数量が0です。ロスを減らしてください。",
+  "ucQtyTotalNote": "合計 {q}{u}",
+  "ucVatChk": "消費税別（+10%）",
+  "ucVatType": "課税区分",
+  "ucVatTypeEm": "消費税の扱い",
+  "ucVatSimple": "簡易課税",
+  "ucVatSimpleS": "消費税を差し引かない",
+  "ucVatGeneral": "一般課税",
+  "ucVatGeneralS": "価格 ÷ 1.1 基準",
+  "ucNetRev": "実際の受取額（税抜）",
+  "ucFloor": "最低販売価格（赤字防衛ライン）",
+  "ucFloorBad": "赤字区間",
+  "ucFloorNone": "手数料率が100%以上のため計算できません",
+  "ucFloorNote": "手数料を引いて原価と同じになる価格です。これより安いと売るほど損をします。",
+  "ucCalcStrip2": "総生産費 {t}円 · 全{r}個のうち有効 {n}個 → 1個あたり {u}円",
+  "ucDCalc2": "仕入・入荷 {b}円 ÷ 有効 {n}個 + 物流 {l}円 + 手数料・広告 {f}円 = 1個あたり {u}円",
+  "uc_q6": "消費税とロスはどう入れますか？",
+  "uc_a6": "材料や仕入れ価格が税別なら、その行の「消費税別（+10%）」にチェックします。販売価格が税込なら、ステップ3で「一般課税」を選ぶと実際の受取額と利益が再計算されます。捨てたり売れ残ったりする量は、ステップ2（再販はステップ1）のロスに%または個数で入れます。",
+  "ucAllHint": "（解除すると使用量を入力）"
  },
  "zh": {
   "ucApp": "单位成本计算器",
@@ -11785,7 +11995,34 @@ ko:{
   "ucSegAd": "广告·退货",
   "ucNeedBuyQty": "进货总数量请填大于0的数。",
   "uc_q5": "零售和网络销售也能算吗？",
-  "uc_a5": "可以。在最上面选择「进货·销售」，用进货金额、入库运费和数量算出每个进货成本，再加上包装、快递费、平台手续费和广告准备，得出每个成本和净利。"
+  "uc_a5": "可以。在最上面选择「进货·销售」，用进货金额、入库运费和数量算出每个进货成本，再加上包装、快递费、平台手续费和广告准备，得出每个成本和净利。",
+  "ucLossSec": "损耗率（报废·不良·挥发）",
+  "ucLossNote": "制作或进货后丢弃、损耗或卖剩下的数量。填入后每件成本会更接近实际。",
+  "ucLossPctBtn": "按%输入",
+  "ucLossCntBtn": "按数量（生产单位）输入",
+  "ucLossPctLab": "损耗率",
+  "ucLossCntLab": "损耗数量",
+  "ucLossHintPct": "总数 {q}{u}，损耗 {p}% → 可售 {e}{u}",
+  "ucLossHintCnt": "总数 {q}{u}，损耗 {l}{u} → 可售 {e}{u}",
+  "ucLossZero": "损耗等于或超过总数，可售数量为 0。请减少损耗。",
+  "ucQtyTotalNote": "总数 {q}{u}",
+  "ucVatChk": "不含增值税（+10%）",
+  "ucVatType": "纳税类型",
+  "ucVatTypeEm": "增值税处理",
+  "ucVatSimple": "简易征税",
+  "ucVatSimpleS": "不扣增值税",
+  "ucVatGeneral": "一般征税",
+  "ucVatGeneralS": "按价格 ÷ 1.1",
+  "ucNetRev": "实际到账（不含增值税）",
+  "ucFloor": "最低售价（亏损防线）",
+  "ucFloorBad": "亏损区间",
+  "ucFloorNone": "手续费率在100%以上，无法计算",
+  "ucFloorNote": "扣掉手续费后正好等于成本的售价。低于此价越卖越亏。",
+  "ucCalcStrip2": "总生产成本 {t}元 · 共{r}个中有效 {n}个 → 每个 {u}元",
+  "ucDCalc2": "进货·到货 {b}元 ÷ 有效 {n}个 + 物流 {l}元 + 手续费·广告 {f}元 = 每个 {u}元",
+  "uc_q6": "增值税和损耗怎么填？",
+  "uc_a6": "如果材料价或进货价不含税，请勾选该行的“不含增值税（+10%）”。如果售价含税，在第3步选择“一般征税”后会重新计算实际到账和利润。丢弃或卖剩的数量，在第2步（转售为第1步）的损耗中按%或数量填入。",
+  "ucAllHint": "（取消勾选可输入使用量）"
  },
  "zh-TW": {
   "ucApp": "單位成本計算器",
@@ -11922,7 +12159,34 @@ ko:{
   "ucSegAd": "廣告·退貨",
   "ucNeedBuyQty": "進貨總數量請填大於0的數。",
   "uc_q5": "零售與網路銷售也能算嗎？",
-  "uc_a5": "可以。在最上面選擇「進貨·銷售」，用進貨金額、入庫運費與數量算出每個進貨成本，再加上包裝、快遞費、平台手續費與廣告準備，得出每個成本與淨利。"
+  "uc_a5": "可以。在最上面選擇「進貨·銷售」，用進貨金額、入庫運費與數量算出每個進貨成本，再加上包裝、快遞費、平台手續費與廣告準備，得出每個成本與淨利。",
+  "ucLossSec": "損耗率（報廢·不良·揮發）",
+  "ucLossNote": "製作或進貨後丟棄、損耗或賣剩下的數量。填入後每件成本會更接近實際。",
+  "ucLossPctBtn": "按%輸入",
+  "ucLossCntBtn": "按數量（生產單位）輸入",
+  "ucLossPctLab": "損耗率",
+  "ucLossCntLab": "損耗數量",
+  "ucLossHintPct": "總數 {q}{u}，損耗 {p}% → 可售 {e}{u}",
+  "ucLossHintCnt": "總數 {q}{u}，損耗 {l}{u} → 可售 {e}{u}",
+  "ucLossZero": "損耗等於或超過總數，可售數量為 0。請減少損耗。",
+  "ucQtyTotalNote": "總數 {q}{u}",
+  "ucVatChk": "不含營業稅（+10%）",
+  "ucVatType": "課稅類型",
+  "ucVatTypeEm": "營業稅處理",
+  "ucVatSimple": "簡易課稅",
+  "ucVatSimpleS": "不扣營業稅",
+  "ucVatGeneral": "一般課稅",
+  "ucVatGeneralS": "按價格 ÷ 1.1",
+  "ucNetRev": "實際收到（不含營業稅）",
+  "ucFloor": "最低售價（虧損防線）",
+  "ucFloorBad": "虧損區間",
+  "ucFloorNone": "手續費率在100%以上，無法計算",
+  "ucFloorNote": "扣掉手續費後剛好等於成本的售價。低於此價越賣越虧。",
+  "ucCalcStrip2": "總生產成本 {t}元 · 共{r}個中有效 {n}個 → 每個 {u}元",
+  "ucDCalc2": "進貨·到貨 {b}元 ÷ 有效 {n}個 + 物流 {l}元 + 手續費·廣告 {f}元 = 每個 {u}元",
+  "uc_q6": "營業稅和損耗怎麼填？",
+  "uc_a6": "如果材料價或進貨價不含稅，請勾選該列的「不含營業稅（+10%）」。如果售價含稅，在第3步選擇「一般課稅」後會重新計算實際收到與利潤。丟棄或賣剩的數量，在第2步（轉售為第1步）的損耗中按%或數量填入。",
+  "ucAllHint": "（取消勾選可輸入使用量）"
  },
  "es": {
   "ucApp": "Calculadora de coste unitario",
@@ -12059,7 +12323,34 @@ ko:{
   "ucSegAd": "Anuncios · devoluciones",
   "ucNeedBuyQty": "Escribe una cantidad total mayor que 0.",
   "uc_q5": "¿Sirve para venta minorista y online?",
-  "uc_a5": "Sí. Elige «Compra y reventa» arriba: la compra total, el porte de entrada y la cantidad dan el coste de compra por unidad, y luego se suman embalaje, envío, comisiones y anuncios para ver el coste y el beneficio por unidad."
+  "uc_a5": "Sí. Elige «Compra y reventa» arriba: la compra total, el porte de entrada y la cantidad dan el coste de compra por unidad, y luego se suman embalaje, envío, comisiones y anuncios para ver el coste y el beneficio por unidad.",
+  "ucLossSec": "Merma (desechos · defectos · evaporación)",
+  "ucLossNote": "Lo que se tira, se derrama o queda sin vender después de producir o comprar. Al ponerlo, el coste por unidad se acerca a la realidad.",
+  "ucLossPctBtn": "Introducir en %",
+  "ucLossCntBtn": "Introducir en unidades",
+  "ucLossPctLab": "Merma",
+  "ucLossCntLab": "Unidades perdidas",
+  "ucLossHintPct": "Total {q}{u}, merma {p}% → vendible {e}{u}",
+  "ucLossHintCnt": "Total {q}{u}, merma {l}{u} → vendible {e}{u}",
+  "ucLossZero": "La merma es igual o mayor que el total, así que no queda nada para vender. Reduce la merma.",
+  "ucQtyTotalNote": "total {q}{u}",
+  "ucVatChk": "IVA aparte (+10%)",
+  "ucVatType": "Régimen de IVA",
+  "ucVatTypeEm": "Tratamiento del IVA",
+  "ucVatSimple": "IVA simplificado",
+  "ucVatSimpleS": "Sin descontar IVA",
+  "ucVatGeneral": "IVA general",
+  "ucVatGeneralS": "Precio ÷ 1,1",
+  "ucNetRev": "Lo que recibes (sin IVA)",
+  "ucFloor": "Precio mínimo (línea de pérdida)",
+  "ucFloorBad": "Tramo de pérdida",
+  "ucFloorNone": "Las comisiones suman 100% o más, no se puede calcular",
+  "ucFloorNote": "El precio con el que, tras las comisiones, quedas justo en el coste. Por debajo pierdes en cada venta.",
+  "ucCalcStrip2": "Coste total {t} wones · {n} vendibles de {r} hechos → {u} wones cada uno",
+  "ucDCalc2": "Compra {b} wones ÷ {n} vendibles + logística {l} + comisiones·anuncios {f} = {u} wones cada uno",
+  "uc_q6": "¿Cómo introduzco el IVA y la merma?",
+  "uc_a6": "Si el precio del material o de compra es sin IVA, marca «IVA aparte (+10%)» en esa línea. Si tu precio de venta incluye IVA, elige «IVA general» en el paso 3 y se recalculan el importe que recibes y el beneficio. Lo que tiras o no vendes va en la merma del paso 2 (paso 1 en reventa), en % o en unidades.",
+  "ucAllHint": "(desmarca para indicar cuánto usas)"
  },
  "fr": {
   "ucApp": "Calculateur de coût unitaire",
@@ -12196,7 +12487,34 @@ ko:{
   "ucSegAd": "Publicité · retours",
   "ucNeedBuyQty": "Indiquez une quantité totale supérieure à 0.",
   "uc_q5": "Cela fonctionne-t-il pour le détail et la vente en ligne ?",
-  "uc_a5": "Oui. Choisissez « Achat-revente » en haut : l'achat total, le port d'entrée et la quantité donnent le coût d'achat par unité, puis s'ajoutent emballage, port, commissions et publicité pour obtenir le coût et le bénéfice par unité."
+  "uc_a5": "Oui. Choisissez « Achat-revente » en haut : l'achat total, le port d'entrée et la quantité donnent le coût d'achat par unité, puis s'ajoutent emballage, port, commissions et publicité pour obtenir le coût et le bénéfice par unité.",
+  "ucLossSec": "Taux de perte (déchets · défauts · évaporation)",
+  "ucLossNote": "Ce qui est jeté, renversé ou reste invendu après fabrication ou achat. En l'indiquant, le coût unitaire se rapproche du réel.",
+  "ucLossPctBtn": "Saisir en %",
+  "ucLossCntBtn": "Saisir en unités",
+  "ucLossPctLab": "Taux de perte",
+  "ucLossCntLab": "Unités perdues",
+  "ucLossHintPct": "Total {q}{u}, perte {p}% → vendable {e}{u}",
+  "ucLossHintCnt": "Total {q}{u}, perte {l}{u} → vendable {e}{u}",
+  "ucLossZero": "La perte égale ou dépasse le total : il ne reste rien à vendre. Réduisez la perte.",
+  "ucQtyTotalNote": "total {q}{u}",
+  "ucVatChk": "TVA en sus (+10 %)",
+  "ucVatType": "Régime de TVA",
+  "ucVatTypeEm": "Traitement de la TVA",
+  "ucVatSimple": "TVA simplifiée",
+  "ucVatSimpleS": "TVA non déduite",
+  "ucVatGeneral": "TVA générale",
+  "ucVatGeneralS": "Prix ÷ 1,1",
+  "ucNetRev": "Ce que vous encaissez (hors TVA)",
+  "ucFloor": "Prix minimum (seuil de perte)",
+  "ucFloorBad": "Zone de perte",
+  "ucFloorNone": "Les commissions atteignent 100 % ou plus : calcul impossible",
+  "ucFloorNote": "Le prix auquel, commissions déduites, vous êtes juste au coût. En dessous, vous perdez à chaque vente.",
+  "ucCalcStrip2": "Coût total {t} wons · {n} vendables sur {r} produits → {u} wons l'unité",
+  "ucDCalc2": "Achat {b} wons ÷ {n} vendables + logistique {l} + commissions·pub {f} = {u} wons l'unité",
+  "uc_q6": "Comment saisir la TVA et les pertes ?",
+  "uc_a6": "Si le prix du matériau ou d'achat est hors TVA, cochez « TVA en sus (+10 %) » sur cette ligne. Si votre prix de vente inclut la TVA, choisissez « TVA générale » à l'étape 3 : le montant encaissé et le bénéfice sont recalculés. Ce que vous jetez ou ne vendez pas se saisit en perte à l'étape 2 (étape 1 en revente), en % ou en unités.",
+  "ucAllHint": "(décochez pour saisir la quantité utilisée)"
  },
  "de": {
   "ucApp": "Stückkostenrechner",
@@ -12333,7 +12651,34 @@ ko:{
   "ucSegAd": "Werbung · Retouren",
   "ucNeedBuyQty": "Gib eine Gesamtmenge größer als 0 ein.",
   "uc_q5": "Geht das auch für Einzelhandel und Onlineverkauf?",
-  "uc_a5": "Ja. Wähle oben „Einkauf & Wiederverkauf“: Einkauf gesamt, Anlieferung und Menge ergeben den Einkaufspreis pro Stück; Verpackung, Versand, Plattformgebühr und Werbung kommen hinzu für Kosten und Gewinn pro Stück."
+  "uc_a5": "Ja. Wähle oben „Einkauf & Wiederverkauf“: Einkauf gesamt, Anlieferung und Menge ergeben den Einkaufspreis pro Stück; Verpackung, Versand, Plattformgebühr und Werbung kommen hinzu für Kosten und Gewinn pro Stück.",
+  "ucLossSec": "Verlustquote (Ausschuss · Fehler · Verdunstung)",
+  "ucLossNote": "Was nach Herstellung oder Einkauf weggeworfen wird, verschüttet oder unverkauft bleibt. Mit Angabe wird der Stückkostenwert realistischer.",
+  "ucLossPctBtn": "In % eingeben",
+  "ucLossCntBtn": "In Stück eingeben",
+  "ucLossPctLab": "Verlustquote",
+  "ucLossCntLab": "Verlustmenge",
+  "ucLossHintPct": "Gesamt {q}{u}, Verlust {p}% → verkaufbar {e}{u}",
+  "ucLossHintCnt": "Gesamt {q}{u}, Verlust {l}{u} → verkaufbar {e}{u}",
+  "ucLossZero": "Der Verlust ist gleich groß oder größer als die Gesamtmenge – nichts bleibt zum Verkaufen. Verlust verringern.",
+  "ucQtyTotalNote": "gesamt {q}{u}",
+  "ucVatChk": "zzgl. MwSt. (+10 %)",
+  "ucVatType": "Steuerstatus",
+  "ucVatTypeEm": "MwSt.-Behandlung",
+  "ucVatSimple": "Pauschale MwSt.",
+  "ucVatSimpleS": "Keine MwSt. abgezogen",
+  "ucVatGeneral": "Reguläre MwSt.",
+  "ucVatGeneralS": "Preis ÷ 1,1",
+  "ucNetRev": "Tatsächlicher Eingang (ohne MwSt.)",
+  "ucFloor": "Mindestpreis (Verlustgrenze)",
+  "ucFloorBad": "Verlustbereich",
+  "ucFloorNone": "Gebühren ab 100 % – Berechnung nicht möglich",
+  "ucFloorNote": "Der Preis, bei dem nach Gebühren genau die Kosten übrig bleiben. Darunter verlieren Sie bei jedem Verkauf.",
+  "ucCalcStrip2": "Gesamtkosten {t} Won · {n} verkaufbar von {r} hergestellt → {u} Won je Stück",
+  "ucDCalc2": "Einkauf {b} Won ÷ {n} verkaufbar + Logistik {l} + Gebühren·Werbung {f} = {u} Won je Stück",
+  "uc_q6": "Wie gebe ich MwSt. und Verlust ein?",
+  "uc_a6": "Wenn der Material- oder Einkaufspreis ohne MwSt. ist, haken Sie in dieser Zeile „zzgl. MwSt. (+10 %)“ an. Enthält Ihr Verkaufspreis die MwSt., wählen Sie in Schritt 3 „Reguläre MwSt.“ – Eingang und Gewinn werden neu berechnet. Weggeworfenes oder Unverkauftes tragen Sie in Schritt 2 (beim Wiederverkauf Schritt 1) als Verlust ein, in % oder Stück.",
+  "ucAllHint": "(abwählen, um die verwendete Menge einzugeben)"
  },
  "vi": {
   "ucApp": "Máy tính giá thành đơn vị",
@@ -12470,7 +12815,34 @@ ko:{
   "ucSegAd": "Quảng cáo · hoàn trả",
   "ucNeedBuyQty": "Nhập tổng số lượng lớn hơn 0.",
   "uc_q5": "Có dùng được cho bán lẻ và bán online không?",
-  "uc_a5": "Có. Chọn «Nhập hàng & bán lại» ở trên: tổng tiền nhập, phí vận chuyển về và số lượng cho ra giá nhập mỗi cái, rồi cộng thêm đóng gói, gửi hàng, phí sàn và quảng cáo để ra giá thành và lợi nhuận mỗi cái."
+  "uc_a5": "Có. Chọn «Nhập hàng & bán lại» ở trên: tổng tiền nhập, phí vận chuyển về và số lượng cho ra giá nhập mỗi cái, rồi cộng thêm đóng gói, gửi hàng, phí sàn và quảng cáo để ra giá thành và lợi nhuận mỗi cái.",
+  "ucLossSec": "Tỷ lệ hao hụt (bỏ đi · lỗi · bay hơi)",
+  "ucLossNote": "Phần bị bỏ, đổ hoặc bán không hết sau khi làm hoặc nhập hàng. Nhập vào sẽ giúp giá thành mỗi đơn vị sát thực tế hơn.",
+  "ucLossPctBtn": "Nhập theo %",
+  "ucLossCntBtn": "Nhập theo số lượng",
+  "ucLossPctLab": "Tỷ lệ hao hụt",
+  "ucLossCntLab": "Số lượng hao hụt",
+  "ucLossHintPct": "Tổng {q}{u}, hao hụt {p}% → bán được {e}{u}",
+  "ucLossHintCnt": "Tổng {q}{u}, hao hụt {l}{u} → bán được {e}{u}",
+  "ucLossZero": "Hao hụt bằng hoặc lớn hơn tổng nên không còn gì để bán. Hãy giảm hao hụt.",
+  "ucQtyTotalNote": "tổng {q}{u}",
+  "ucVatChk": "Chưa gồm VAT (+10%)",
+  "ucVatType": "Loại thuế",
+  "ucVatTypeEm": "Xử lý VAT",
+  "ucVatSimple": "Thuế đơn giản",
+  "ucVatSimpleS": "Không trừ VAT",
+  "ucVatGeneral": "Thuế thông thường",
+  "ucVatGeneralS": "Giá ÷ 1,1",
+  "ucNetRev": "Thực nhận (chưa VAT)",
+  "ucFloor": "Giá bán tối thiểu (ngưỡng lỗ)",
+  "ucFloorBad": "Vùng lỗ",
+  "ucFloorNone": "Phí từ 100% trở lên nên không tính được",
+  "ucFloorNote": "Mức giá mà sau khi trừ phí thì vừa bằng giá thành. Thấp hơn là bán càng lỗ.",
+  "ucCalcStrip2": "Tổng chi phí {t} won · {n} bán được trong {r} làm ra → {u} won mỗi cái",
+  "ucDCalc2": "Nhập hàng {b} won ÷ {n} bán được + vận chuyển {l} + phí·quảng cáo {f} = {u} won mỗi cái",
+  "uc_q6": "Nhập VAT và hao hụt thế nào?",
+  "uc_a6": "Nếu giá nguyên liệu hoặc giá nhập chưa gồm VAT, hãy tích «Chưa gồm VAT (+10%)» ở dòng đó. Nếu giá bán đã gồm VAT, chọn «Thuế thông thường» ở bước 3 để tính lại số thực nhận và lợi nhuận. Phần bỏ đi hoặc bán không hết nhập vào hao hụt ở bước 2 (bước 1 với hàng nhập), theo % hoặc số lượng.",
+  "ucAllHint": "(bỏ chọn để nhập lượng đã dùng)"
  },
  "th": {
   "ucApp": "เครื่องคิดต้นทุนต่อหน่วย",
@@ -12607,7 +12979,34 @@ ko:{
   "ucSegAd": "โฆษณา·รับคืน",
   "ucNeedBuyQty": "ใส่จำนวนรวมมากกว่า 0",
   "uc_q5": "ใช้กับค้าปลีกและขายออนไลน์ได้ไหม?",
-  "uc_a5": "ได้ เลือก «รับมาแล้วขายต่อ» ด้านบน ยอดรับมา ค่าขนส่งเข้า และจำนวน จะให้ต้นทุนรับเข้าต่อชิ้น แล้วบวกค่าบรรจุ ค่าส่ง ค่าธรรมเนียม และค่าโฆษณา เพื่อดูต้นทุนและกำไรต่อชิ้น"
+  "uc_a5": "ได้ เลือก «รับมาแล้วขายต่อ» ด้านบน ยอดรับมา ค่าขนส่งเข้า และจำนวน จะให้ต้นทุนรับเข้าต่อชิ้น แล้วบวกค่าบรรจุ ค่าส่ง ค่าธรรมเนียม และค่าโฆษณา เพื่อดูต้นทุนและกำไรต่อชิ้น",
+  "ucLossSec": "อัตราสูญเสีย (ทิ้ง · เสีย · ระเหย)",
+  "ucLossNote": "ปริมาณที่ทิ้ง หก หรือขายไม่หมดหลังทำหรือซื้อมา ใส่แล้วต้นทุนต่อหน่วยจะใกล้ความจริงขึ้น",
+  "ucLossPctBtn": "กรอกเป็น %",
+  "ucLossCntBtn": "กรอกเป็นจำนวน",
+  "ucLossPctLab": "อัตราสูญเสีย",
+  "ucLossCntLab": "จำนวนที่สูญเสีย",
+  "ucLossHintPct": "รวม {q}{u} สูญเสีย {p}% → ขายได้ {e}{u}",
+  "ucLossHintCnt": "รวม {q}{u} สูญเสีย {l}{u} → ขายได้ {e}{u}",
+  "ucLossZero": "สูญเสียเท่าหรือมากกว่ายอดรวม จึงไม่เหลือให้ขาย ลดการสูญเสียลง",
+  "ucQtyTotalNote": "รวม {q}{u}",
+  "ucVatChk": "ยังไม่รวม VAT (+10%)",
+  "ucVatType": "ประเภทภาษี",
+  "ucVatTypeEm": "การคิด VAT",
+  "ucVatSimple": "ภาษีแบบง่าย",
+  "ucVatSimpleS": "ไม่หัก VAT",
+  "ucVatGeneral": "ภาษีแบบทั่วไป",
+  "ucVatGeneralS": "ราคา ÷ 1.1",
+  "ucNetRev": "รับจริง (ไม่รวม VAT)",
+  "ucFloor": "ราคาขายต่ำสุด (เส้นกันขาดทุน)",
+  "ucFloorBad": "ช่วงขาดทุน",
+  "ucFloorNone": "ค่าธรรมเนียม 100% ขึ้นไป คำนวณไม่ได้",
+  "ucFloorNote": "ราคาที่หลังหักค่าธรรมเนียมแล้วเท่ากับต้นทุนพอดี ต่ำกว่านี้ขายยิ่งขาดทุน",
+  "ucCalcStrip2": "ต้นทุนรวม {t} วอน · จาก {r} ชิ้น ขายได้ {n} ชิ้น → ชิ้นละ {u} วอน",
+  "ucDCalc2": "ซื้อเข้า {b} วอน ÷ ขายได้ {n} ชิ้น + ขนส่ง {l} + ค่าธรรมเนียม·โฆษณา {f} = ชิ้นละ {u} วอน",
+  "uc_q6": "กรอก VAT และการสูญเสียอย่างไร",
+  "uc_a6": "ถ้าราคาวัตถุดิบหรือราคาซื้อไม่รวม VAT ให้ติ๊ก «ยังไม่รวม VAT (+10%)» ที่แถวนั้น ถ้าราคาขายรวม VAT ให้เลือก «ภาษีแบบทั่วไป» ในขั้นที่ 3 ระบบจะคำนวณยอดรับจริงและกำไรใหม่ ส่วนที่ทิ้งหรือขายไม่หมดใส่ในช่องสูญเสียของขั้นที่ 2 (ขั้นที่ 1 สำหรับขายต่อ) เป็น % หรือจำนวน",
+  "ucAllHint": "(ยกเลิกเพื่อกรอกปริมาณที่ใช้)"
  },
  "id": {
   "ucApp": "Kalkulator biaya satuan",
@@ -12744,7 +13143,34 @@ ko:{
   "ucSegAd": "Iklan · retur",
   "ucNeedBuyQty": "Isi total jumlah lebih dari 0.",
   "uc_q5": "Bisa untuk eceran dan penjualan online?",
-  "uc_a5": "Bisa. Pilih «Beli & jual lagi» di atas: total pembelian, ongkir masuk, dan jumlah memberi biaya beli per unit, lalu kemasan, ongkir, biaya platform, dan iklan ditambahkan untuk melihat biaya dan laba per unit."
+  "uc_a5": "Bisa. Pilih «Beli & jual lagi» di atas: total pembelian, ongkir masuk, dan jumlah memberi biaya beli per unit, lalu kemasan, ongkir, biaya platform, dan iklan ditambahkan untuk melihat biaya dan laba per unit.",
+  "ucLossSec": "Tingkat susut (buang · cacat · menguap)",
+  "ucLossNote": "Jumlah yang dibuang, tumpah, atau tidak terjual setelah dibuat atau dibeli. Bila diisi, biaya per unit lebih mendekati kenyataan.",
+  "ucLossPctBtn": "Isi dalam %",
+  "ucLossCntBtn": "Isi dalam jumlah",
+  "ucLossPctLab": "Tingkat susut",
+  "ucLossCntLab": "Jumlah susut",
+  "ucLossHintPct": "Total {q}{u}, susut {p}% → bisa dijual {e}{u}",
+  "ucLossHintCnt": "Total {q}{u}, susut {l}{u} → bisa dijual {e}{u}",
+  "ucLossZero": "Susut sama atau lebih besar dari total, jadi tidak ada yang bisa dijual. Kurangi susutnya.",
+  "ucQtyTotalNote": "total {q}{u}",
+  "ucVatChk": "Belum termasuk PPN (+10%)",
+  "ucVatType": "Status pajak",
+  "ucVatTypeEm": "Perlakuan PPN",
+  "ucVatSimple": "PPN sederhana",
+  "ucVatSimpleS": "PPN tidak dipotong",
+  "ucVatGeneral": "PPN umum",
+  "ucVatGeneralS": "Harga ÷ 1,1",
+  "ucNetRev": "Yang benar-benar diterima (tanpa PPN)",
+  "ucFloor": "Harga jual terendah (batas rugi)",
+  "ucFloorBad": "Zona rugi",
+  "ucFloorNone": "Biaya 100% atau lebih, tidak bisa dihitung",
+  "ucFloorNote": "Harga yang setelah dipotong biaya tepat sama dengan modal. Di bawah itu makin rugi.",
+  "ucCalcStrip2": "Total biaya {t} won · {n} bisa dijual dari {r} dibuat → {u} won per unit",
+  "ucDCalc2": "Beli {b} won ÷ {n} bisa dijual + logistik {l} + biaya·iklan {f} = {u} won per unit",
+  "uc_q6": "Bagaimana mengisi PPN dan susut?",
+  "uc_a6": "Kalau harga bahan atau harga beli belum termasuk PPN, centang «Belum termasuk PPN (+10%)» di baris itu. Kalau harga jual sudah termasuk PPN, pilih «PPN umum» di langkah 3 agar jumlah diterima dan laba dihitung ulang. Yang dibuang atau tidak terjual diisi di susut langkah 2 (langkah 1 untuk jual beli), dalam % atau jumlah.",
+  "ucAllHint": "(hapus centang untuk mengisi jumlah terpakai)"
  },
  "pt": {
   "ucApp": "Calculadora de custo unitário",
@@ -12881,7 +13307,34 @@ ko:{
   "ucSegAd": "Anúncios · devoluções",
   "ucNeedBuyQty": "Informe uma quantidade total maior que 0.",
   "uc_q5": "Serve para varejo e venda online?",
-  "uc_a5": "Sim. Escolha «Compra e revenda» no topo: compra total, frete de entrada e quantidade dão o custo de compra por unidade, e depois embalagem, envio, taxas e anúncios entram para mostrar custo e lucro por unidade."
+  "uc_a5": "Sim. Escolha «Compra e revenda» no topo: compra total, frete de entrada e quantidade dão o custo de compra por unidade, e depois embalagem, envio, taxas e anúncios entram para mostrar custo e lucro por unidade.",
+  "ucLossSec": "Taxa de perda (descarte · defeito · evaporação)",
+  "ucLossNote": "O que é jogado fora, derramado ou fica sem vender depois de produzir ou comprar. Com esse valor, o custo por unidade fica mais próximo da realidade.",
+  "ucLossPctBtn": "Inserir em %",
+  "ucLossCntBtn": "Inserir em unidades",
+  "ucLossPctLab": "Taxa de perda",
+  "ucLossCntLab": "Unidades perdidas",
+  "ucLossHintPct": "Total {q}{u}, perda {p}% → vendável {e}{u}",
+  "ucLossHintCnt": "Total {q}{u}, perda {l}{u} → vendável {e}{u}",
+  "ucLossZero": "A perda é igual ou maior que o total, então não sobra nada para vender. Reduza a perda.",
+  "ucQtyTotalNote": "total {q}{u}",
+  "ucVatChk": "IVA à parte (+10%)",
+  "ucVatType": "Regime de IVA",
+  "ucVatTypeEm": "Tratamento do IVA",
+  "ucVatSimple": "IVA simplificado",
+  "ucVatSimpleS": "Sem deduzir IVA",
+  "ucVatGeneral": "IVA geral",
+  "ucVatGeneralS": "Preço ÷ 1,1",
+  "ucNetRev": "O que você recebe (sem IVA)",
+  "ucFloor": "Preço mínimo (linha de prejuízo)",
+  "ucFloorBad": "Faixa de prejuízo",
+  "ucFloorNone": "As comissões somam 100% ou mais; não dá para calcular",
+  "ucFloorNote": "O preço em que, descontadas as comissões, você fica exatamente no custo. Abaixo disso perde em cada venda.",
+  "ucCalcStrip2": "Custo total {t} wons · {n} vendáveis de {r} feitos → {u} wons cada",
+  "ucDCalc2": "Compra {b} wons ÷ {n} vendáveis + logística {l} + comissões·anúncios {f} = {u} wons cada",
+  "uc_q6": "Como insiro o IVA e a perda?",
+  "uc_a6": "Se o preço do material ou de compra é sem IVA, marque «IVA à parte (+10%)» nessa linha. Se o preço de venda inclui IVA, escolha «IVA geral» no passo 3 e o valor recebido e o lucro são recalculados. O que você descarta ou não vende vai na perda do passo 2 (passo 1 na revenda), em % ou unidades.",
+  "ucAllHint": "(desmarque para informar quanto usou)"
  },
  "it": {
   "ucApp": "Calcolatore costo unitario",
@@ -13018,7 +13471,34 @@ ko:{
   "ucSegAd": "Pubblicità · resi",
   "ucNeedBuyQty": "Inserisci una quantità totale maggiore di 0.",
   "uc_q5": "Va bene per dettaglio e vendita online?",
-  "uc_a5": "Sì. Scegli «Acquisto e rivendita» in alto: acquisto totale, trasporto in entrata e quantità danno il costo d'acquisto per unità, poi si aggiungono imballaggio, spedizione, commissioni e pubblicità per costo e guadagno per unità."
+  "uc_a5": "Sì. Scegli «Acquisto e rivendita» in alto: acquisto totale, trasporto in entrata e quantità danno il costo d'acquisto per unità, poi si aggiungono imballaggio, spedizione, commissioni e pubblicità per costo e guadagno per unità.",
+  "ucLossSec": "Tasso di perdita (scarti · difetti · evaporazione)",
+  "ucLossNote": "Quanto viene buttato, versato o resta invenduto dopo la produzione o l'acquisto. Inserendolo, il costo unitario si avvicina alla realtà.",
+  "ucLossPctBtn": "Inserisci in %",
+  "ucLossCntBtn": "Inserisci in unità",
+  "ucLossPctLab": "Tasso di perdita",
+  "ucLossCntLab": "Unità perse",
+  "ucLossHintPct": "Totale {q}{u}, perdita {p}% → vendibile {e}{u}",
+  "ucLossHintCnt": "Totale {q}{u}, perdita {l}{u} → vendibile {e}{u}",
+  "ucLossZero": "La perdita è pari o superiore al totale: non resta nulla da vendere. Riduci la perdita.",
+  "ucQtyTotalNote": "totale {q}{u}",
+  "ucVatChk": "IVA esclusa (+10%)",
+  "ucVatType": "Regime IVA",
+  "ucVatTypeEm": "Gestione IVA",
+  "ucVatSimple": "IVA semplificata",
+  "ucVatSimpleS": "IVA non detratto",
+  "ucVatGeneral": "IVA ordinaria",
+  "ucVatGeneralS": "Prezzo ÷ 1,1",
+  "ucNetRev": "Quanto incassi (IVA esclusa)",
+  "ucFloor": "Prezzo minimo (soglia di perdita)",
+  "ucFloorBad": "Fascia di perdita",
+  "ucFloorNone": "Le commissioni arrivano al 100% o più: impossibile calcolare",
+  "ucFloorNote": "Il prezzo al quale, tolte le commissioni, resti esattamente al costo. Sotto, perdi a ogni vendita.",
+  "ucCalcStrip2": "Costo totale {t} won · {n} vendibili su {r} prodotti → {u} won l'uno",
+  "ucDCalc2": "Acquisto {b} won ÷ {n} vendibili + logistica {l} + commissioni·pubblicità {f} = {u} won l'uno",
+  "uc_q6": "Come inserisco IVA e perdite?",
+  "uc_a6": "Se il prezzo del materiale o di acquisto è IVA esclusa, spunta «IVA esclusa (+10%)» su quella riga. Se il prezzo di vendita include l'IVA, scegli «IVA ordinaria» al passo 3: l'importo incassato e il profitto vengono ricalcolati. Ciò che butti o non vendi va nella perdita del passo 2 (passo 1 per la rivendita), in % o unità.",
+  "ucAllHint": "(deseleziona per indicare quanto usi)"
  },
  "ru": {
   "ucApp": "Калькулятор себестоимости единицы",
@@ -13155,7 +13635,34 @@ ko:{
   "ucSegAd": "Реклама · возвраты",
   "ucNeedBuyQty": "Введите общее количество больше 0.",
   "uc_q5": "Подходит для розницы и продаж онлайн?",
-  "uc_a5": "Да. Выберите сверху «Закупка и перепродажа»: сумма закупки, доставка до склада и количество дают закупочную цену за единицу, затем добавляются упаковка, доставка, комиссии и реклама — так видны затраты и прибыль с единицы."
+  "uc_a5": "Да. Выберите сверху «Закупка и перепродажа»: сумма закупки, доставка до склада и количество дают закупочную цену за единицу, затем добавляются упаковка, доставка, комиссии и реклама — так видны затраты и прибыль с единицы.",
+  "ucLossSec": "Доля потерь (утилизация · брак · усушка)",
+  "ucLossNote": "То, что выбрасывается, проливается или остаётся нераспроданным после производства или закупки. С этой величиной себестоимость единицы ближе к реальности.",
+  "ucLossPctBtn": "Ввести в %",
+  "ucLossCntBtn": "Ввести в штуках",
+  "ucLossPctLab": "Доля потерь",
+  "ucLossCntLab": "Потери, шт.",
+  "ucLossHintPct": "Всего {q}{u}, потери {p}% → к продаже {e}{u}",
+  "ucLossHintCnt": "Всего {q}{u}, потери {l}{u} → к продаже {e}{u}",
+  "ucLossZero": "Потери равны общему количеству или больше — продавать нечего. Уменьшите потери.",
+  "ucQtyTotalNote": "всего {q}{u}",
+  "ucVatChk": "Без НДС (+10%)",
+  "ucVatType": "Налоговый режим",
+  "ucVatTypeEm": "Учёт НДС",
+  "ucVatSimple": "Упрощённый НДС",
+  "ucVatSimpleS": "НДС не вычитается",
+  "ucVatGeneral": "Общий НДС",
+  "ucVatGeneralS": "Цена ÷ 1,1",
+  "ucNetRev": "Фактически получено (без НДС)",
+  "ucFloor": "Минимальная цена (порог убытка)",
+  "ucFloorBad": "Зона убытка",
+  "ucFloorNone": "Комиссии 100% и более — расчёт невозможен",
+  "ucFloorNote": "Цена, при которой после комиссий вы ровно при своих. Ниже — убыток с каждой продажи.",
+  "ucCalcStrip2": "Всего затрат {t} вон · из {r} шт. к продаже {n} → {u} вон за штуку",
+  "ucDCalc2": "Закупка {b} вон ÷ {n} к продаже + логистика {l} + комиссии·реклама {f} = {u} вон за штуку",
+  "uc_q6": "Как вводить НДС и потери?",
+  "uc_a6": "Если цена материала или закупки без НДС, отметьте «Без НДС (+10%)» в этой строке. Если цена продажи включает НДС, выберите «Общий НДС» на шаге 3 — полученная сумма и прибыль пересчитаются. Выброшенное или нераспроданное вводится в потери на шаге 2 (шаг 1 при перепродаже), в % или штуках.",
+  "ucAllHint": "(снимите галочку, чтобы ввести израсходованное)"
  },
  "ar": {
   "ucApp": "حاسبة تكلفة الوحدة",
@@ -13292,7 +13799,34 @@ ko:{
   "ucSegAd": "إعلان · مرتجعات",
   "ucNeedBuyQty": "أدخل إجمالي كمية أكبر من 0.",
   "uc_q5": "هل يصلح للتجزئة والبيع عبر الإنترنت؟",
-  "uc_a5": "نعم. اختر «شراء وإعادة بيع» في الأعلى: إجمالي الشراء وشحن الوصول والكمية تعطي سعر الشراء للوحدة، ثم يضاف التغليف والشحن وعمولة المنصة والإعلان لحساب التكلفة والربح للوحدة."
+  "uc_a5": "نعم. اختر «شراء وإعادة بيع» في الأعلى: إجمالي الشراء وشحن الوصول والكمية تعطي سعر الشراء للوحدة، ثم يضاف التغليف والشحن وعمولة المنصة والإعلان لحساب التكلفة والربح للوحدة.",
+  "ucLossSec": "نسبة الهدر (تلف · عيب · تبخر)",
+  "ucLossNote": "ما يُرمى أو يُسكب أو يبقى دون بيع بعد التصنيع أو الشراء. بإدخاله تقترب تكلفة الوحدة من الواقع.",
+  "ucLossPctBtn": "إدخال بالنسبة %",
+  "ucLossCntBtn": "إدخال بالعدد",
+  "ucLossPctLab": "نسبة الهدر",
+  "ucLossCntLab": "كمية الهدر",
+  "ucLossHintPct": "الإجمالي {q}{u}، الهدر {p}% → قابل للبيع {e}{u}",
+  "ucLossHintCnt": "الإجمالي {q}{u}، الهدر {l}{u} → قابل للبيع {e}{u}",
+  "ucLossZero": "الهدر يساوي الإجمالي أو يزيد عليه، فلا يبقى ما يُباع. قلّل الهدر.",
+  "ucQtyTotalNote": "الإجمالي {q}{u}",
+  "ucVatChk": "غير شامل الضريبة (+10%)",
+  "ucVatType": "نوع الضريبة",
+  "ucVatTypeEm": "معالجة الضريبة",
+  "ucVatSimple": "ضريبة مبسطة",
+  "ucVatSimpleS": "لا تُخصم الضريبة",
+  "ucVatGeneral": "ضريبة عامة",
+  "ucVatGeneralS": "السعر ÷ 1.1",
+  "ucNetRev": "المبلغ المستلم فعليًا (بدون الضريبة)",
+  "ucFloor": "أدنى سعر بيع (حد الخسارة)",
+  "ucFloorBad": "نطاق الخسارة",
+  "ucFloorNone": "العمولات 100% أو أكثر، لا يمكن الحساب",
+  "ucFloorNote": "السعر الذي تعادل عنده التكلفة بعد خصم العمولات. أقل منه يعني خسارة في كل بيع.",
+  "ucCalcStrip2": "إجمالي التكلفة {t} وون · {n} قابل للبيع من {r} مُنتج → {u} وون للواحد",
+  "ucDCalc2": "الشراء {b} وون ÷ {n} قابل للبيع + الشحن {l} + العمولات·الإعلان {f} = {u} وون للواحد",
+  "uc_q6": "كيف أُدخل الضريبة والهدر؟",
+  "uc_a6": "إذا كان سعر المادة أو الشراء غير شامل الضريبة فحدّد «غير شامل الضريبة (+10%)» في ذلك السطر. وإذا كان سعر البيع شاملًا للضريبة فاختر «ضريبة عامة» في الخطوة 3 ليُعاد حساب المبلغ المستلم والربح. أما ما يُرمى أو يبقى دون بيع فادخله في الهدر بالخطوة 2 (الخطوة 1 في إعادة البيع) بالنسبة أو بالعدد.",
+  "ucAllHint": "(أزل التحديد لإدخال الكمية المستخدمة)"
  },
  "hi": {
   "ucApp": "इकाई लागत कैलकुलेटर",
@@ -13429,7 +13963,34 @@ ko:{
   "ucSegAd": "विज्ञापन · वापसी",
   "ucNeedBuyQty": "कुल संख्या 0 से अधिक भरें।",
   "uc_q5": "क्या खुदरा और ऑनलाइन बिक्री के लिए भी काम करता है?",
-  "uc_a5": "हाँ। ऊपर «खरीदकर आगे बेचना» चुनें: कुल खरीद, आवक ढुलाई और संख्या से प्रति इकाई खरीद लागत मिलती है, फिर पैकिंग, कूरियर, प्लेटफ़ॉर्म शुल्क और विज्ञापन जोड़कर प्रति इकाई लागत और मुनाफ़ा दिखता है।"
+  "uc_a5": "हाँ। ऊपर «खरीदकर आगे बेचना» चुनें: कुल खरीद, आवक ढुलाई और संख्या से प्रति इकाई खरीद लागत मिलती है, फिर पैकिंग, कूरियर, प्लेटफ़ॉर्म शुल्क और विज्ञापन जोड़कर प्रति इकाई लागत और मुनाफ़ा दिखता है।",
+  "ucLossSec": "नुकसान दर (बर्बादी · खराबी · वाष्पीकरण)",
+  "ucLossNote": "बनाने या खरीदने के बाद जो फेंका जाता है, बह जाता है या बिक नहीं पाता। इसे भरने से प्रति इकाई लागत वास्तविक के करीब आती है।",
+  "ucLossPctBtn": "% में भरें",
+  "ucLossCntBtn": "संख्या (इकाई) में भरें",
+  "ucLossPctLab": "नुकसान दर",
+  "ucLossCntLab": "नुकसान संख्या",
+  "ucLossHintPct": "कुल {q}{u}, नुकसान {p}% → बिक सकने वाला {e}{u}",
+  "ucLossHintCnt": "कुल {q}{u}, नुकसान {l}{u} → बिक सकने वाला {e}{u}",
+  "ucLossZero": "नुकसान कुल के बराबर या उससे अधिक है, इसलिए बेचने को कुछ नहीं बचा। नुकसान कम करें।",
+  "ucQtyTotalNote": "कुल {q}{u}",
+  "ucVatChk": "वैट अलग (+10%)",
+  "ucVatType": "कर श्रेणी",
+  "ucVatTypeEm": "वैट का हिसाब",
+  "ucVatSimple": "सरल वैट",
+  "ucVatSimpleS": "वैट नहीं घटाया जाता",
+  "ucVatGeneral": "सामान्य वैट",
+  "ucVatGeneralS": "कीमत ÷ 1.1",
+  "ucNetRev": "वास्तव में मिलने वाली राशि (वैट रहित)",
+  "ucFloor": "न्यूनतम बिक्री कीमत (घाटे की रेखा)",
+  "ucFloorBad": "घाटे का दायरा",
+  "ucFloorNone": "कमीशन 100% या अधिक है, गणना संभव नहीं",
+  "ucFloorNote": "वह कीमत जिस पर कमीशन काटकर लागत के बराबर रहता है। इससे कम पर हर बिक्री में घाटा है।",
+  "ucCalcStrip2": "कुल लागत {t} वॉन · {r} में से {n} बिक सकने वाले → प्रति इकाई {u} वॉन",
+  "ucDCalc2": "खरीद {b} वॉन ÷ {n} बिक सकने वाले + लॉजिस्टिक्स {l} + कमीशन·विज्ञापन {f} = प्रति इकाई {u} वॉन",
+  "uc_q6": "वैट और नुकसान कैसे भरें?",
+  "uc_a6": "यदि सामग्री या खरीद मूल्य वैट रहित है तो उस पंक्ति में «वैट अलग (+10%)» पर टिक करें। यदि बिक्री मूल्य में वैट शामिल है तो चरण 3 में «सामान्य वैट» चुनें, मिलने वाली राशि और लाभ फिर से जुड़ जाएँगे। जो फेंका जाता है या बिक नहीं पाता, उसे चरण 2 (पुनर्विक्रय में चरण 1) के नुकसान में % या संख्या में भरें।",
+  "ucAllHint": "(हटाने पर उपयोग की मात्रा भरें)"
  },
  "mn": {
   "ucApp": "Нэгж өртгийн тооцоолуур",
@@ -13566,7 +14127,34 @@ ko:{
   "ucSegAd": "Зар · буцаалт",
   "ucNeedBuyQty": "Нийт тоо хэмжээг 0-ээс их оруулна уу.",
   "uc_q5": "Жижиглэн, онлайн борлуулалтад тохирох уу?",
-  "uc_a5": "Тийм. Дээрээс «Худалдан аваад дахин борлуулах» сонгоход нийт худалдан авалт, хүргэлт, тоо хэмжээгээр нэгжийн худалдан авалтын үнэ гарч, сав баглаа, хүргэлт, платформын шимтгэл, зар нэмэгдэж нэгжийн өртөг, ашиг гарна."
+  "uc_a5": "Тийм. Дээрээс «Худалдан аваад дахин борлуулах» сонгоход нийт худалдан авалт, хүргэлт, тоо хэмжээгээр нэгжийн худалдан авалтын үнэ гарч, сав баглаа, хүргэлт, платформын шимтгэл, зар нэмэгдэж нэгжийн өртөг, ашиг гарна.",
+  "ucLossSec": "Хохидлын хувь (хаягдал · гэмтэл · ууршилт)",
+  "ucLossNote": "Хийсэн эсвэл худалдан авсны дараа хаягдаж, асгарч, зарагдахгүй үлддэг хэмжээ. Оруулбал нэгж өртөг бодит байдалд ойртоно.",
+  "ucLossPctBtn": "% -аар оруулах",
+  "ucLossCntBtn": "Тоогоор оруулах",
+  "ucLossPctLab": "Хохидлын хувь",
+  "ucLossCntLab": "Хохидлын тоо",
+  "ucLossHintPct": "Нийт {q}{u}, хохидол {p}% → зарагдах {e}{u}",
+  "ucLossHintCnt": "Нийт {q}{u}, хохидол {l}{u} → зарагдах {e}{u}",
+  "ucLossZero": "Хохидол нийт хэмжээтэй тэнцүү буюу түүнээс их тул зарах зүйл үлдсэнгүй. Хохидлыг багасгана уу.",
+  "ucQtyTotalNote": "нийт {q}{u}",
+  "ucVatChk": "НӨАТ нэмж (+10%)",
+  "ucVatType": "Татварын төрөл",
+  "ucVatTypeEm": "НӨАТ-ын бодолт",
+  "ucVatSimple": "Хялбар НӨАТ",
+  "ucVatSimpleS": "НӨАТ хасахгүй",
+  "ucVatGeneral": "Энгийн НӨАТ",
+  "ucVatGeneralS": "Үнэ ÷ 1.1",
+  "ucNetRev": "Бодит хүлээн авах (НӨАТ-гүй)",
+  "ucFloor": "Хамгийн бага үнэ (алдагдлын хязгаар)",
+  "ucFloorBad": "Алдагдлын бүс",
+  "ucFloorNone": "Шимтгэл 100% буюу түүнээс дээш тул бодох боломжгүй",
+  "ucFloorNote": "Шимтгэлээ хасаад өртөгтэй яг тэнцэх үнэ. Үүнээс доогуур бол зарах бүрт алдагдана.",
+  "ucCalcStrip2": "Нийт өртөг {t} вон · {r}-аас {n} зарагдах → нэгж тутамд {u} вон",
+  "ucDCalc2": "Худалдан авалт {b} вон ÷ {n} зарагдах + ложистик {l} + шимтгэл·зар {f} = нэгж тутамд {u} вон",
+  "uc_q6": "НӨАТ, хохидлыг хэрхэн оруулах вэ?",
+  "uc_a6": "Материал эсвэл худалдан авалтын үнэ НӨАТ-гүй бол тухайн мөрөнд «НӨАТ нэмж (+10%)»-ыг чагтална. Борлуулах үнэ НӨАТ-тай бол 3-р шатанд «Энгийн НӨАТ»-ыг сонгоход бодит хүлээн авах дүн, ашиг дахин бодогдоно. Хаягдаж, зарагдахгүй үлдсэн хэмжээг 2-р шат (дахин борлуулалт бол 1-р шат)-ны хохидолд % эсвэл тоогоор оруулна.",
+  "ucAllHint": "(тайлбал ашигласан хэмжээг оруулна)"
  }
 };
   for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
@@ -26816,7 +27404,9 @@ window.TKSH = {
 
 </script>
 <script id="ucalc-js">
-/* ══ 단위 원가 계산기 v2 (2026-12-16 총생산량 선행 구조 개편) ══════════
+/* ══ 단위 원가 계산기 v3 (2026-12-16 로스율 · 부가세 · 최저 판매가 추가) ══════════
+   · v3: 로스율(%/개수) → 유효 판매 수량 / 부가세 별도 체크 · 간이·일반과세 토글 /
+     최저 판매가(적자 방어선) — v2 저장값은 그대로 열린다.
    · 맨 위 2대 구분: ① 직접 생산(제조·음식·공방) ② 유통·사입(도소매·온라인 셀러)
    · 직접 생산: 1단계 총 재료비 → 2단계 총 생산량(완성 개수 또는 총량÷판매단위)
      · 작업비·포장비 → 3단계 판매가·수수료 → 1개당 제조원가
@@ -26975,10 +27565,13 @@ var state = {
   rows: [],
   qty: "1", qtyUnit: "ea", totVol: "", unitVol: "", volUnit: "ml",
   work: "", pack: "", price: "", fee: "", fixed: "", saleUnit: "",
-  buyTotal: "", inbound: "", buyQty: "1", dPack: "", dShip: "", dPrice: "", dFee: "", dAd: "", dFixed: ""
+  buyTotal: "", inbound: "", buyQty: "1", dPack: "", dShip: "", dPrice: "", dFee: "", dAd: "", dFixed: "",
+  lossMode: "pct", lossPct: "", lossCnt: "",
+  dLossMode: "pct", dLossPct: "", dLossCnt: "",
+  buyVat: 0, vatType: "simple"
 };
 
-function blankRow(){ return { n:"", type:"unit", bp:"", bq:"", bu:"kg", uq:"", uu:"g", all:0, amt:"" }; }
+function blankRow(){ return { n:"", type:"unit", bp:"", bq:"", bu:"kg", uq:"", uu:"g", all:0, amt:"", vat:0 }; }
 
 /* v1 저장값(batch·labor) → v2 구조 */
 function migrate(st){
@@ -27009,6 +27602,14 @@ function migrate(st){
   o.dFee     = st.dFee != null ? String(st.dFee) : "";
   o.dAd      = st.dAd != null ? String(st.dAd) : "";
   o.dFixed   = st.dFixed != null ? st.dFixed : "";
+  o.lossMode = st.lossMode === "cnt" ? "cnt" : "pct";
+  o.lossPct  = st.lossPct != null ? String(st.lossPct) : "";
+  o.lossCnt  = st.lossCnt != null ? String(st.lossCnt) : "";
+  o.dLossMode = st.dLossMode === "cnt" ? "cnt" : "pct";
+  o.dLossPct  = st.dLossPct != null ? String(st.dLossPct) : "";
+  o.dLossCnt  = st.dLossCnt != null ? String(st.dLossCnt) : "";
+  o.buyVat   = st.buyVat ? 1 : 0;
+  o.vatType  = st.vatType === "general" ? "general" : "simple";
   o.rows = (st.rows && st.rows.length ? st.rows : [blankRow()]).map(function(r){
     return {
       n: r.n || "",
@@ -27019,7 +27620,8 @@ function migrate(st){
       uq: r.uq == null ? "" : String(r.uq),
       uu: r.uu || "g",
       all: r.all ? 1 : 0,
-      amt: r.amt == null ? "" : String(r.amt)
+      amt: r.amt == null ? "" : String(r.amt),
+      vat: r.vat ? 1 : 0
     };
   });
   return o;
@@ -27037,7 +27639,7 @@ function snapshot(){
     name: value("#ucName", state.name),
     mode: state.mode, qtyMode: state.qtyMode,
     rows: state.rows.map(function(r){
-      return { n:r.n, type:r.type, bp:r.bp, bq:r.bq, bu:r.bu, uq:r.uq, uu:r.uu, all:r.all, amt:r.amt };
+      return { n:r.n, type:r.type, bp:r.bp, bq:r.bq, bu:r.bu, uq:r.uq, uu:r.uu, all:r.all, amt:r.amt, vat:r.vat ? 1 : 0 };
     }),
     qty: value("#ucQty", state.qty),
     qtyUnit: value("#ucQtyUnit", state.qtyUnit),
@@ -27058,26 +27660,65 @@ function snapshot(){
     dPrice: value("#ucDPrice", state.dPrice),
     dFee: value("#ucDFee", state.dFee),
     dAd: value("#ucDAd", state.dAd),
-    dFixed: value("#ucDFixed", state.dFixed)
+    dFixed: value("#ucDFixed", state.dFixed),
+    lossMode: state.lossMode, lossPct: value("#ucLossPct", state.lossPct), lossCnt: value("#ucLossCnt", state.lossCnt),
+    dLossMode: state.dLossMode, dLossPct: value("#ucDLossPct", state.dLossPct), dLossCnt: value("#ucDLossCnt", state.dLossCnt),
+    buyVat: ($("#ucBuyVat") && $("#ucBuyVat").checked) ? 1 : 0,
+    vatType: state.vatType === "general" ? "general" : "simple"
   };
 }
 
 /* ── 계산 ────────────────────────────────────── */
 function rowCalc(r){
   if(!r) return { cost:0, bad:false };
+  var vatK = r.vat ? VAT_RATE : 1;   /* 부가세 별도면 10% 더한다 */
   if(r.type === "amt"){
     var amt = parseN(r.amt);
-    return { cost: amt > 0 ? amt : 0, bad:false };
+    return { cost: amt > 0 ? amt * vatK : 0, bad:false };
   }
   var bp = parseN(r.bp), bq = parseN(r.bq), uq = parseN(r.uq);
-  if(r.all){ return { cost: bp > 0 ? bp : 0, bad:false }; }
+  if(r.all){ return { cost: bp > 0 ? bp * vatK : 0, bad:false }; }
   var bu = UNITS[r.bu], uu = UNITS[r.uu];
   if(uq > 0 && bq > 0 && bp > 0){
     if(!bu || !uu || bu.f !== uu.f) return { cost:0, bad:true };
-    return { cost: bp * (uq * uu.k) / (bq * bu.k), bad:false };
+    return { cost: bp * (uq * uu.k) / (bq * bu.k) * vatK, bad:false };
   }
   if(uq > 0 && bq <= 0) return { cost:0, bad:true };
   return { cost:0, bad:false };
+}
+
+/* ── 로스율 (폐기·불량·증발) ─────────────────── */
+var VAT_RATE = 1.1;
+
+function lossSpec(s, cat){
+  var isD = cat === "dist";
+  var mode = (isD ? s.dLossMode : s.lossMode) === "cnt" ? "cnt" : "pct";
+  var pct = Math.min(100, Math.max(0, parseN(isD ? s.dLossPct : s.lossPct)));
+  var cnt = Math.max(0, parseN(isD ? s.dLossCnt : s.lossCnt));
+  return { mode: mode, pct: pct, cnt: cnt };
+}
+/* 유효 판매 수량 — % 또는 개수로 뺀다. 0 미만·NaN·Infinity는 0 */
+function effQtyOf(mode, pct, cnt, raw){
+  var r = isFinite(raw) && raw > 0 ? raw : 0;
+  if(mode === "cnt"){
+    var e = r - (isFinite(cnt) && cnt > 0 ? cnt : 0);
+    return e > 0 ? e : 0;
+  }
+  var p = isFinite(pct) && pct > 0 ? pct : 0;
+  if(p >= 100) return 0;
+  var e2 = r * (1 - p / 100);
+  return isFinite(e2) && e2 > 0 ? e2 : 0;
+}
+
+/* ── 최저 판매가 (적자 방어선) ───────────────── */
+function floorOf(core, feePct, adPct, vatType, qty){
+  if(!(qty > 0) || !(core > 0)) return null;
+  var rate = (Math.max(0, feePct) + Math.max(0, adPct)) / 100;
+  if(!isFinite(rate) || rate >= 1) return null;
+  var net = core / (1 - rate);
+  var gross = vatType === "general" ? net * VAT_RATE : net;
+  if(!isFinite(gross) || gross <= 0) return null;
+  return Math.ceil(gross - 1e-9);
 }
 
 function qtyOf(s){
@@ -27107,54 +27748,67 @@ function calcOf(s){
   var fee = cat === "dist" ? parseN(s.dFee) : parseN(s.fee);
   var ad  = cat === "dist" ? parseN(s.dAd) : 0;
 
-  var qty, work = 0, pack = 0, buyTotal = 0, inbound = 0, buyU = 0, logU = 0, matU = 0, workU = 0, totalCost = 0;
+  var vatType = s.vatType === "general" ? "general" : "simple";
+  var netPrice = price > 0 ? price / (vatType === "general" ? VAT_RATE : 1) : 0;
+  var L = lossSpec(s, cat);
+
+  var raw = 0, qty = 0, work = 0, pack = 0, buyTotal = 0, inbound = 0, buyU = 0, buySoldU = 0, logU = 0;
+  var matU = 0, workU = 0, totalCost = 0;
   var feeU = Math.round(price * fee / 100);
   var adU = Math.round(price * ad / 100);
 
   if(cat === "dist"){
-    buyTotal = parseN(s.buyTotal); inbound = parseN(s.inbound);
-    qty = parseN(s.buyQty);
-    if(!(qty > 0)) qty = 0;
-    buyU = qty > 0 ? Math.round((buyTotal + inbound) / qty) : 0;
+    raw = parseN(s.buyQty);
+    if(!(raw > 0)) raw = 0;
+    qty = effQtyOf(L.mode, L.pct, L.cnt, raw);
+    buyTotal = parseN(s.buyTotal) * (s.buyVat ? VAT_RATE : 1);
+    if(!isFinite(buyTotal) || buyTotal < 0) buyTotal = 0;
+    inbound = parseN(s.inbound);
+    buyU = raw > 0 ? Math.round((buyTotal + inbound) / raw) : 0;
+    buySoldU = qty > 0 ? Math.round((buyTotal + inbound) / qty) : 0;
     logU = Math.round(parseN(s.dPack) + parseN(s.dShip));
-    totalCost = buyTotal + inbound + (parseN(s.dPack) + parseN(s.dShip)) * qty;
-    var coreD = buyU + logU;
+    totalCost = buyTotal + inbound + (parseN(s.dPack) + parseN(s.dShip)) * raw;
+    var coreD = (qty > 0 ? buySoldU : 0) + logU;
     var unitD = coreD + feeU + adU;
-    var profitD = price - unitD;
+    var profitD = netPrice - unitD;
     return {
       cat: "dist", rows: rows, badRows: 0,
-      qty: qty, qtyUnit: "ea",
-      buyTotal: buyTotal, inbound: inbound, buyU: buyU, logU: logU,
+      raw: raw, qty: qty, qtyUnit: "ea", loss: L,
+      buyTotal: buyTotal, inbound: inbound, buyU: buyU, buySoldU: buySoldU, logU: logU,
       matU: buyU, packU: logU, workU: 0,
       matTotal: buyTotal + inbound, totalCost: totalCost,
       core: coreD, feeU: feeU, adU: adU, unit: unitD,
-      profit: profitD, margin: price > 0 ? (profitD / price * 100) : 0,
-      fixed: fixed, price: price,
+      profit: profitD, margin: netPrice > 0 ? (profitD / netPrice * 100) : 0,
+      fixed: fixed, price: price, netPrice: netPrice, vatType: vatType,
       bep: (fixed > 0 && profitD > 0) ? Math.ceil(fixed / profitD) : null,
-      make: coreD
+      make: coreD,
+      floor: floorOf(coreD, fee, ad, vatType, qty)
     };
   }
 
-  qty = qtyOf(s);
+  raw = qtyOf(s);
+  qty = effQtyOf(L.mode, L.pct, L.cnt, raw);
   work = parseN(s.work); pack = parseN(s.pack);
-  totalCost = matTotal + work + pack * qty;
+  totalCost = matTotal + work + pack * raw;
   matU = qty > 0 ? matTotal / qty : 0;
   workU = qty > 0 ? work / qty : 0;
   var packU = qty > 0 ? pack : 0;
   var makeExact = matU + packU + workU;
   var make = Math.round(makeExact);
   var unit = make + feeU;
-  var profit = price - unit;
+  var profit = netPrice - unit;
 
   return {
     cat: "prod", rows: rows, badRows: badRows,
-    qty: qty, qtyUnit: s.qtyUnit || "ea", mode: s.mode || "batch", qtyMode: s.qtyMode || "count",
+    raw: raw, qty: qty, qtyUnit: s.qtyUnit || "ea", mode: s.mode || "batch", qtyMode: s.qtyMode || "count",
+    loss: L,
     work: work, pack: pack, packU: packU, totalCost: totalCost,
     matTotal: matTotal, matU: matU, workU: workU, makeExact: makeExact,
     make: make, feeU: feeU, adU: 0, unit: unit, core: make,
-    profit: profit, margin: price > 0 ? (profit / price * 100) : 0,
+    profit: profit, margin: netPrice > 0 ? (profit / netPrice * 100) : 0,
     bep: (fixed > 0 && profit > 0) ? Math.ceil(fixed / profit) : null,
-    fixed: fixed, price: price
+    fixed: fixed, price: price, netPrice: netPrice, vatType: vatType,
+    floor: floorOf(make, fee, 0, vatType, qty)
   };
 }
 function compute(){ return calcOf(state); }
@@ -27215,7 +27869,8 @@ function renderRows(){
               '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-bq" value="' + esc(r.bq) + '" placeholder="1">' +
               '<select class="uc-bu" aria-label="' + esc(t("ucColBuyQ")) + '">' + unitOptions(r.bu) + "</select></div></label>" +
           "</div>" +
-          '<label class="uc-chk"><input type="checkbox" class="uc-all"' + (r.all ? " checked" : "") + '><span>' + esc(t("ucAll")) + "</span></label>" +
+          '<label class="uc-chk"><input type="checkbox" class="uc-all"' + (r.all ? " checked" : "") + '><span>' + esc(t("ucAll")) +
+            ' <em>' + esc(t("ucAllHint")) + "</em></span></label>" +
           '<div class="uc-g2" data-use="1" style="margin-top:7px"' + (r.all ? " hidden" : "") + ">" +
             '<label class="uc-f"><span>' + esc(t("ucColUse")) + "</span>" +
               '<div class="uc-q"><input type="text" inputmode="decimal" class="uc-uq" value="' + esc(r.uq) + '" placeholder="0">' +
@@ -27228,6 +27883,7 @@ function renderRows(){
               '<input type="text" inputmode="numeric" class="uc-amt" value="' + esc(fmtMoney(r.amt)) + '" placeholder="0"></label>' +
           "</div>" +
         "</div>" +
+        '<label class="uc-vatchk"><input type="checkbox" class="uc-vat"' + (r.vat ? " checked" : "") + '><span>' + esc(t("ucVatChk")) + "</span></label>" +
         '<div class="uc-rowcost' + (rc.bad ? " bad" : "") + '"><span>' + esc(rc.bad ? t("ucUnitBadShort") : t("ucColCost")) + "</span>" +
           "<b>" + (rc.bad ? "—" : esc(won(rc.cost)) + "원") + "</b></div>" +
       "</div>";
@@ -27271,20 +27927,25 @@ function paint(){
 
   /* 2단계 (직접 생산: 생산량 / 유통: 개당 물류비) */
   var isOne = state.mode === "one";
-  var qtyOut = isOne ? "1" : (c.qty > 0 ? num(c.qty) : "0");
+  var qtyOut = c.qty > 0 ? num(c.qty) : "0";
+  var hasLoss = (c.raw > 0 && c.qty > 0 && Math.abs(c.raw - c.qty) > 0.004);
   var qtyUnit = qtyUnitText(state.qtyUnit);
   var sumQty = $("#ucSumQty");
   if(sumQty) sumQty.textContent = qtyOut + qtyUnit;
 
   var volRes = $("#ucVolRes");
-  if(volRes) volRes.innerHTML = "= <b>" + esc(c.qty > 0 ? num(c.qty) : "0") + "</b> " + esc(qtyUnit);
+  if(volRes) volRes.innerHTML = "= <b>" + esc(c.raw > 0 ? num(c.raw) : "0") + "</b> " + esc(qtyUnit);
   var vu = $("#ucVolUnitTxt");
   if(vu) vu.textContent = state.volUnit;
 
   var strip = $("#ucCalcStrip");
   if(strip){
-    if(c.qty <= 0){
+    if(c.raw <= 0){
       strip.textContent = (state.mode !== "one" && state.qtyMode === "div") ? t("ucVolBad") : t("ucVolNeed");
+    }else if(c.qty <= 0){
+      strip.textContent = t("ucLossZero");
+    }else if(hasLoss){
+      strip.innerHTML = esc(tp("ucCalcStrip2", { t: won(c.totalCost), r: num(c.raw), n: num(c.qty), u: won(c.make) }));
     }else{
       strip.innerHTML = esc(tp("ucCalcStrip", { t: won(c.totalCost), n: num(c.qty), u: won(c.make) }));
     }
@@ -27302,8 +27963,12 @@ function paint(){
 
   var dStrip = $("#ucDCalcStrip");
   if(dStrip){
-    if(c.qty <= 0){
+    if(c.raw <= 0){
       dStrip.textContent = t("ucNeedBuyQty");
+    }else if(c.qty <= 0){
+      dStrip.textContent = t("ucLossZero");
+    }else if(hasLoss){
+      dStrip.innerHTML = esc(tp("ucDCalc2", { b: won(c.buyTotal + c.inbound), n: num(c.qty), l: won(c.logU), f: won(c.feeU + c.adU), u: won(c.unit) }));
     }else{
       dStrip.innerHTML = esc(tp("ucDCalc", { b: won(c.buyU), l: won(c.logU), f: won(c.feeU + c.adU), u: won(c.unit) }));
     }
@@ -27317,19 +27982,21 @@ function paint(){
     pp.textContent = won(c.profit) + "원";
     pp.classList.toggle("loss", c.profit < 0);
   }
-  if(pm) pm.textContent = c.price > 0 ? c.margin.toFixed(1) + "%" : "0.0%";
+  if(pm) pm.textContent = c.netPrice > 0 ? c.margin.toFixed(1) + "%" : "0.0%";
 
   /* 영수증 */
   var costEl = $("#ucCost");
   if(costEl) costEl.textContent = coreOk ? won(c.core) : "—";
   var pctEl = $("#ucCostPct");
-  if(pctEl) pctEl.textContent = (c.price > 0 && coreOk) ? "(" + (c.core / c.price * 100).toFixed(1) + "%)" : "";
+  if(pctEl) pctEl.textContent = (c.netPrice > 0 && coreOk) ? "(" + (c.core / c.netPrice * 100).toFixed(1) + "%)" : "";
   var qtyEl = $("#ucQtyOut");
-  if(qtyEl) qtyEl.innerHTML = esc(qtyOut) + "<em>" + esc(qtyUnit) + "</em>";
+  if(qtyEl) qtyEl.innerHTML = esc(qtyOut) + "<em>" + esc(qtyUnit) + "</em>" +
+    (hasLoss ? "<i>" + esc(tp("ucQtyTotalNote", { q: num(c.raw), u: qtyUnit })) + "</i>" : "");
   var totEl = $("#ucTotalOut");
   if(totEl) totEl.innerHTML = esc(won(isDist ? c.totalCost : c.totalCost)) + "<em>원</em>";
   var dQtyEl = $("#ucDQtyOut");
-  if(dQtyEl) dQtyEl.innerHTML = esc(c.qty > 0 ? num(c.qty) : "0") + "<em>" + esc(t("ucUea")) + "</em>";
+  if(dQtyEl) dQtyEl.innerHTML = esc(c.qty > 0 ? num(c.qty) : "0") + "<em>" + esc(t("ucUea")) + "</em>" +
+    (hasLoss ? "<i>" + esc(tp("ucQtyTotalNote", { q: num(c.raw), u: t("ucUea") })) + "</i>" : "");
   var dB = $("#ucDBuyOut");
   if(dB) dB.innerHTML = esc(won(c.buyU)) + "<em>원</em>";
   var dL = $("#ucDLogOut");
@@ -27340,7 +28007,7 @@ function paint(){
     prEl.classList.toggle("loss", c.profit < 0);
   }
   var mgEl = $("#ucMargin");
-  if(mgEl) mgEl.innerHTML = (c.price > 0 ? c.margin.toFixed(1) : "0.0") + "<em>%</em>";
+  if(mgEl) mgEl.innerHTML = (c.netPrice > 0 ? c.margin.toFixed(1) : "0.0") + "<em>%</em>";
   var bepEl = $("#ucBep");
   if(bepEl){
     if(c.bep === null){
@@ -27349,6 +28016,28 @@ function paint(){
     }else{
       bepEl.innerHTML = esc(won(c.bep)) + "<em>" + esc(t("ucBepUnit")) + "</em>";
     }
+  }
+
+  var netRow = $("#ucNetRevRow");
+  if(netRow) netRow.hidden = c.vatType !== "general";
+  var netOut = $("#ucNetRevOut");
+  if(netOut) netOut.innerHTML = esc(won(c.netPrice)) + "<em>원</em>";
+  var flOut = $("#ucFloorOut");
+  if(flOut){
+    var below = (c.floor !== null && c.price > 0 && c.price < c.floor);
+    flOut.className = below ? "small floor-bad" : "small";
+    if(c.floor === null){
+      flOut.innerHTML = "—";
+    }else{
+      flOut.innerHTML = esc(won(c.floor)) + "<em>원</em>" +
+        (below ? '<span class="uc-badge">' + esc(t("ucFloorBad")) + "</span>" : "");
+    }
+  }
+  var flNote = $("#ucFloorNote");
+  if(flNote){
+    var noFloor = (c.qty > 0 && c.core > 0 && c.floor === null);
+    flNote.hidden = !noFloor;
+    flNote.textContent = noFloor ? t("ucFloorNone") : "";
   }
 
   /* 원가 구성 막대 */
@@ -27404,7 +28093,74 @@ function paint(){
   if(oneNote) oneNote.hidden = !isOne;
   var seg = $("#ucQtySeg");
   if(seg) seg.hidden = isOne;
+
+  paintLoss();
 }
+
+
+/* ── 로스 · 부가세 화면 갱신 ─────────────────── */
+function paintLoss(){
+  var prodRaw = qtyOf(state);
+  var distRaw = Math.max(0, parseN(value("#ucBuyQty", "")));
+  var pMode = state.lossMode === "cnt" ? "cnt" : "pct";
+  var dMode = state.dLossMode === "cnt" ? "cnt" : "pct";
+  var uProd = qtyUnitText(state.qtyUnit || "ea");
+  var uDist = t("ucUea");
+  var pPct = Math.min(100, Math.max(0, parseN(value("#ucLossPct", ""))));
+  var pCnt = Math.max(0, parseN(value("#ucLossCnt", "")));
+  var dPct = Math.min(100, Math.max(0, parseN(value("#ucDLossPct", ""))));
+  var dCnt = Math.max(0, parseN(value("#ucDLossCnt", "")));
+  var pEff = effQtyOf(pMode, pPct, pCnt, prodRaw);
+  var dEff = effQtyOf(dMode, dPct, dCnt, distRaw);
+
+  $$("[data-uc-lm]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-uc-lm") === pMode ? "true" : "false");
+  });
+  $$("[data-uc-dlm]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-uc-dlm") === dMode ? "true" : "false");
+  });
+  $$("[data-uc-vat]").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-uc-vat") === (state.vatType === "general" ? "general" : "simple") ? "true" : "false");
+  });
+  var pBox = $("#ucLossPctBox"), cBox = $("#ucLossCntBox");
+  if(pBox) pBox.hidden = pMode === "cnt";
+  if(cBox) cBox.hidden = pMode !== "cnt";
+  var dBox = $("#ucDLossPctBox"), dCBox = $("#ucDLossCntBox");
+  if(dBox) dBox.hidden = dMode === "cnt";
+  if(dCBox) dCBox.hidden = dMode !== "cnt";
+  var pu = $("#ucLossUnitTxt"); if(pu) pu.textContent = uProd;
+  var du = $("#ucDLossUnitTxt"); if(du) du.textContent = uDist;
+
+  var ph = $("#ucLossHint");
+  if(ph){
+    if(prodRaw <= 0){
+      ph.textContent = (state.mode !== "one" && state.qtyMode === "div") ? t("ucVolBad") : t("ucVolNeed");
+      ph.classList.remove("bad");
+    }else if(pEff <= 0){
+      ph.textContent = t("ucLossZero");
+      ph.classList.add("bad");
+    }else{
+      ph.textContent = tp(pMode === "cnt" ? "ucLossHintCnt" : "ucLossHintPct",
+        { q: num(prodRaw), u: uProd, l: num(pCnt), p: num(pPct), e: num(pEff) });
+      ph.classList.remove("bad");
+    }
+  }
+  var dh = $("#ucDLossHint");
+  if(dh){
+    if(distRaw <= 0){
+      dh.textContent = t("ucNeedBuyQty");
+      dh.classList.remove("bad");
+    }else if(dEff <= 0){
+      dh.textContent = t("ucLossZero");
+      dh.classList.add("bad");
+    }else{
+      dh.textContent = tp(dMode === "cnt" ? "ucLossHintCnt" : "ucLossHintPct",
+        { q: num(distRaw), u: uDist, l: num(dCnt), p: num(dPct), e: num(dEff) });
+      dh.classList.remove("bad");
+    }
+  }
+}
+
 
 /* ── 상태 ↔ 화면 ─────────────────────────────── */
 function syncRows(){
@@ -27421,7 +28177,8 @@ function syncRows(){
       uq: $(".uc-uq", el) ? $(".uc-uq", el).value : "",
       uu: $(".uc-uu", el) ? $(".uc-uu", el).value : "g",
       all: $(".uc-all", el) && $(".uc-all", el).checked ? 1 : 0,
-      amt: $(".uc-amt", el) ? $(".uc-amt", el).value : ""
+      amt: $(".uc-amt", el) ? $(".uc-amt", el).value : "",
+      vat: $(".uc-vat", el) && $(".uc-vat", el).checked ? 1 : 0
     };
   });
 }
@@ -27445,6 +28202,9 @@ function applyState(st, keepPreset){
   state.buyTotal = o.buyTotal; state.inbound = o.inbound; state.buyQty = o.buyQty;
   state.dPack = o.dPack; state.dShip = o.dShip; state.dPrice = o.dPrice;
   state.dFee = o.dFee; state.dAd = o.dAd; state.dFixed = o.dFixed;
+  state.lossMode = o.lossMode; state.lossPct = o.lossPct; state.lossCnt = o.lossCnt;
+  state.dLossMode = o.dLossMode; state.dLossPct = o.dLossPct; state.dLossCnt = o.dLossCnt;
+  state.buyVat = o.buyVat; state.vatType = o.vatType;
 
   set("#ucName", o.name);
   set("#ucQty", o.qty);
@@ -27465,6 +28225,9 @@ function applyState(st, keepPreset){
   set("#ucDFee", o.dFee);
   set("#ucDAd", o.dAd);
   set("#ucDFixed", fmtMoney(o.dFixed));
+  set("#ucLossPct", o.lossPct); set("#ucLossCnt", o.lossCnt);
+  set("#ucDLossPct", o.dLossPct); set("#ucDLossCnt", o.dLossCnt);
+  var bvEl = $("#ucBuyVat"); if(bvEl) bvEl.checked = !!o.buyVat;
   var qu = $("#ucQtyUnit"); if(qu) qu.value = o.qtyUnit === "btl" ? "btl" : "ea";
   var vUnit = $("#ucVolUnit"); if(vUnit) vUnit.value = UNITS[o.volUnit] && UNITS[o.volUnit].f !== "cnt" ? o.volUnit : "ml";
 
@@ -27629,6 +28392,7 @@ function boot(){
       var el = ev.target;
       if(!el) return;
       if(el.tagName === "SELECT"){ syncRows(); paint(); saveDraft(); return; }
+      if(el.classList && el.classList.contains("uc-vat")){ syncRows(); paint(); saveDraft(); return; }
       if(el.classList && el.classList.contains("uc-all")){
         var row = el.closest(".uc-row");
         syncRows();
@@ -27714,6 +28478,48 @@ function boot(){
     el.addEventListener("change", function(){
       if(sel === "#ucQtyUnit") state.qtyUnit = el.value; else state.volUnit = el.value;
       paint(); saveDraft();
+    });
+  });
+
+  /* 로스율 · 부가세 */
+  $$("[data-uc-lm]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.lossMode = b.getAttribute("data-uc-lm") === "cnt" ? "cnt" : "pct";
+      paint();
+      saveDraft();
+    });
+  });
+  $$("[data-uc-dlm]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.dLossMode = b.getAttribute("data-uc-dlm") === "cnt" ? "cnt" : "pct";
+      paint();
+      saveDraft();
+    });
+  });
+  [["#ucLossPct", "lossPct"], ["#ucLossCnt", "lossCnt"],
+   ["#ucDLossPct", "dLossPct"], ["#ucDLossCnt", "dLossCnt"]].forEach(function(pair){
+    var el = $(pair[0]);
+    if(!el) return;
+    el.addEventListener("input", function(){
+      el.value = el.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+      state[pair[1]] = el.value;
+      paint();
+      saveDraft();
+    });
+  });
+  var buyVatEl = $("#ucBuyVat");
+  if(buyVatEl){
+    buyVatEl.addEventListener("change", function(){
+      state.buyVat = buyVatEl.checked ? 1 : 0;
+      paint();
+      saveDraft();
+    });
+  }
+  $$("[data-uc-vat]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.vatType = b.getAttribute("data-uc-vat") === "general" ? "general" : "simple";
+      paint();
+      saveDraft();
     });
   });
 
