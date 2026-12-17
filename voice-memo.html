@@ -177,6 +177,23 @@
   .banner.bad { background: #ffecea; color: #a3221b; border: 1px solid #f4b8b2; }
   .banner.info { background: #eef4fb; color: #1c3f66; border: 1px solid #c3d8ee; }
 
+  .bigtap {
+    margin: 0.7rem 0 0; border: 2px solid #f0bdb7; background: #fff6f4;
+    border-radius: 0.85rem; padding: 0.7rem 0.75rem;
+  }
+  .bigtap[hidden] { display: none; }
+  .bigtap button {
+    display: block; width: 100%; font: inherit; font-weight: 900; font-size: 1.05rem;
+    color: #fff; background: var(--accent); border: 0; border-radius: 0.75rem;
+    padding: 0.9rem 0.8rem; min-height: 3.4rem; cursor: pointer; line-height: 1.35;
+    box-shadow: 0 0.25rem 0 rgba(168, 55, 12, 0.28);
+  }
+  .bigtap button:hover { background: #d24e15; }
+  .bigtap p { margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 700; color: #8a4a25; line-height: 1.55; }
+
+  .panel.dangerbox { border: 2px solid #f0bdb7; background: #fff8f7; }
+  .panel .pick { margin: 0 0 0.15rem; font-size: 0.95rem; font-weight: 800; color: var(--ink); line-height: 1.55; }
+
   .searchbar { margin: 1.1rem 0 0; }
   .searchbar h2 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--navy); }
   .searchrow { display: flex; gap: 0.45rem; flex-wrap: wrap; }
@@ -211,6 +228,11 @@
   .memo[data-cat="사업"] { border-left-color: var(--biz); }
   .memo[data-cat="생활"] { border-left-color: var(--life); }
   .memo .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--muted); }
+  .memo .num {
+    font-size: 0.82rem; font-weight: 900; line-height: 1.2; color: #8a4a25;
+    background: #fff3e8; border: 1px solid #f2cdb4; border-radius: 999px; padding: 0.14rem 0.55rem;
+    letter-spacing: -0.01em;
+  }
   .tag {
     font-size: 0.74rem; font-weight: 900; border-radius: 999px; padding: 0.12rem 0.55rem;
     border: 1px solid transparent;
@@ -323,6 +345,9 @@
     margin: 0.3rem 0 0; padding-left: 1.35rem;
     font-size: 0.86rem; font-weight: 600; line-height: 1.7; color: var(--man-body); word-break: keep-all;
   }
+  /* 노안 배려: 이 화면의 명령어 묶음 제목은 조금 더 크고 진하게 */
+  [data-man="voice-cmd"] .man-h { font-size: 0.86rem; color: #5b5347; letter-spacing: 0.02em; margin-top: 0.85rem; }
+  [data-man="voice-cmd"] .man-tx { font-size: 0.92rem; }
 
   footer.pf { max-width: 52rem; margin: 0 auto; padding: 0.5rem 1rem 2.5rem; font-size: 0.74rem; color: var(--muted); }
   .sr-only {
@@ -348,7 +373,7 @@
   <section class="hero" aria-label="음성 메모">
     <p class="status" id="statusLine">대기 중 · 아래 버튼을 누르고 말하세요</p>
     <button id="micBtn" type="button" aria-pressed="false">🎙️ 지금 바로 말하기</button>
-    <p class="hint" id="liveHint">말이 끝나면 <b>「저장」</b>이라고 하면 자동으로 저장되고 창이 닫힙니다.</p>
+    <p class="hint" id="liveHint">말이 끝나면 <b>「저장」</b>이라고 하면 자동으로 저장되고 창이 닫힙니다. 메모가 비어 있을 때는 <b>「3번 복사」·「글씨 크게」</b>처럼 한 마디로 시키면 바로 실행합니다.</p>
 
     <div id="liveBox" hidden>
       <p id="liveText"></p>
@@ -379,6 +404,20 @@
     </div>
 
     <div class="banner" id="banner" role="status" aria-live="polite" hidden></div>
+
+    <div class="bigtap" id="bigTap" hidden>
+      <button type="button" id="bigTapBtn">여기를 눌러 복사하기</button>
+      <p id="bigTapHint">브라우저가 자동 실행을 막았습니다. 위 버튼을 한 번 눌러 주세요.</p>
+    </div>
+
+    <div class="panel dangerbox" id="cmdConfirm" hidden>
+      <h2>이 메모를 지울까요?</h2>
+      <p class="pick" id="cmdConfirmText"></p>
+      <div class="acts">
+        <button class="act danger" type="button" id="cmdConfirmYes">🗑️ 지우기</button>
+        <button class="act" type="button" id="cmdConfirmNo">그만두기</button>
+      </div>
+    </div>
   </section>
 
   <section class="searchbar" aria-label="메모 찾기">
@@ -472,7 +511,7 @@
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>실행하기</b> — 「🎙️ 지금 바로 말하기」를 누르거나, 홈 화면 아이콘·Siri 단축어(<span class="kbd">?auto=1</span>)로 열면 마이크가 바로 켜집니다. 처음 한 번은 마이크 허용을 눌러 주세요.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>말하고 「저장」 말하기</b> — 생각을 그대로 말하고 끝에 「저장」이라고 하면 저장되고 창이 닫힙니다. 말로 끝내지 않으면 「⏹ 말 끝, 저장하기」를 누르고 확인 패널에서 「저장」을 누릅니다.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말이나 날짜(예: 배송, 12-17)를 넣어 찾고, 카드의 「📋 복사」로 다른 곳에 붙여 넣습니다. 남길 메모는 「⬇ 텍스트(.txt)로 저장」으로 백업합니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말·날짜(예: 배송, 12-17)나 메모 번호(예: 3, #3, 3번)를 넣어 찾고, 카드의 「📋 복사」로 다른 곳에 붙여 넣습니다. 한 건만 남기려면 카드의 「💾 저장」, 전부 남기려면 「⬇ 텍스트(.txt)로 저장」을 누릅니다.</span></li>
         </ol>
       </div>
     </section>
@@ -508,7 +547,58 @@
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「저장」이라고 말했는데 저장이 안 돼요.</span></p>
             <p class="man-a">끝에 붙인 「저장·완료·메모 끝·닫아·종료·끝」은 본문에서 빠지고 저장이 실행됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
           </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>메모 번호는 지우면 다시 매겨지나요?</span></p>
+            <p class="man-a">아니요. #1, #2 … 번호는 한 번 붙으면 그대로 남습니다. 지운 번호는 비어 있고, 새 메모는 가장 큰 번호의 다음 번호를 받습니다. 그래서 예전에 적어 둔 번호로 계속 부를 수 있습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>말로 시켰더니 「여기를 눌러 복사하기」 버튼이 떠요.</span></p>
+            <p class="man-a">아이폰 사파리는 말로 시킨 복사·저장을 보안 때문에 막습니다. 화면 위에 뜬 큰 버튼을 한 번 누르면 그대로 실행됩니다. 한 번만 누르면 되니 다시 말하지 않으셔도 됩니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「3번 삭제」라고 했는데 바로 지워지지 않아요.</span></p>
+            <p class="man-a">지우는 일은 되돌릴 수 없어서 바로 지우지 않습니다. 화면에 그 메모를 보여 주고 「🗑️ 지우기」를 누를 때만 지웁니다. 「그만두기」를 누르면 그대로 남습니다.</p>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="man" data-man="voice-cmd" data-open="0" aria-labelledby="wmanPanel-voiceCmdT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-voiceCmd">
+        <span class="man-badge" aria-hidden="true">🔢</span>
+        <span class="man-ht">
+          <span class="man-t" id="wmanPanel-voiceCmdT">메모 번호와 말로 시키기</span>
+          <span class="man-s">#3 으로 부르기 · 「3번 복사」 · 「글씨 크게」</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="wmanPanel-voiceCmd" hidden>
+        <p class="man-h">메모 번호 #1 · #2 · #3</p>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>번호는 한 번 붙으면 그대로</b> — 메모를 남긴 순서대로 #1, #2, #3 이 붙습니다. 하나를 지워도 나머지 번호는 바뀌지 않아 예전에 봐 둔 번호로 계속 부를 수 있습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>번호로 찾기</b> — 「찾기」 칸에 <span class="kbd">3</span> 또는 <span class="kbd">#3</span> 또는 <span class="kbd">3번</span>을 넣으면 #3 메모만 보입니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>번호째 복사·저장</b> — 카드의 「📋 복사」와 「💾 저장」은 맨 앞에 <span class="kbd">[#3]</span> 이 붙어 나옵니다. 저장한 파일 이름은 <span class="kbd">음성메모_#3_2026-12-17.txt</span> 입니다.</span></li>
+        </ol>
+
+        <p class="man-h">말로 시키는 명령어</p>
+        <p>메모를 말하기 전 <b>아무 말도 없는 상태에서 한 마디로</b> 말하면, 메모로 저장하지 않고 바로 실행합니다. 이미 메모를 말하는 중에는 중간 단어를 명령으로 잡지 않습니다.</p>
+
+        <p class="man-h">글씨 크기</p>
+        <div class="wordlist"><span>글씨 크게</span><span>글자 크게</span><span>크게</span><span>글씨 작게</span><span>글자 작게</span><span>작게</span></div>
+
+        <p class="man-h">분류 보기</p>
+        <div class="wordlist"><span>전체 보기</span><span>전체</span><span>아이디어 보기</span><span>아이디어만 보기</span><span>할일 보기</span><span>할일만 보기</span><span>사업 보기</span><span>사업만 보기</span><span>생활 보기</span><span>생활만 보기</span></div>
+
+        <p class="man-h">찾기</p>
+        <div class="wordlist"><span>검색 배송</span><span>검색 지워</span><span>검색 초기화</span></div>
+
+        <p class="man-h">번호로 시키기</p>
+        <div class="wordlist"><span>3번 복사</span><span>3번 저장</span><span>3번 파일 저장</span><span>3번 삭제</span></div>
+
+        <p class="man-h">전체·모드</p>
+        <div class="wordlist"><span>전체 복사</span><span>텍스트 저장</span><span>파일 저장</span><span>직접 쓰기</span><span>취소</span><span>녹음 취소</span></div>
+
+        <p>「저장·완료·닫아·종료·끝」은 지금처럼 문장 끝에서 작동합니다. 말로 시킨 복사·저장이 아이폰에서 막히면 화면 위에 큰 버튼이 뜨고, 한 번 누르면 바로 실행됩니다.</p>
       </div>
     </section>
   </section>
@@ -625,12 +715,16 @@
       if ((m = s.match(/^(\d{1,2})\s*월$/))) {
         return { type: "month", key: pad2(Number(m[1])) };
       }
+      if ((m = s.match(/^#\s*(\d{1,3})$/))) return { type: "seq", n: Number(m[1]) };
+      if ((m = s.match(/^(\d{1,3})\s*번$/))) return { type: "seq", n: Number(m[1]) };
+      if ((m = s.match(/^(\d{1,3})$/))) return { type: "seq", n: Number(m[1]) };
       return { type: "text", q: s.toLowerCase() };
     }
 
     function matches(memo, query, catFilter) {
       if (catFilter && catFilter !== "전체" && memo.cat !== catFilter) return false;
       if (!query || query.type === "all") return true;
+      if (query.type === "seq") return Number(memo.seq) === Number(query.n);
       var key = dayKey(memo.ts);
       if (query.type === "date") return key === query.key;
       if (query.type === "md") return key.slice(5) === query.key;
@@ -639,33 +733,108 @@
       return hay.indexOf(query.q) !== -1;
     }
 
+    /* ── 메모 번호와 내보내기 문구 ──────────────────────────────── */
+    function seqNo(m) { var n = Number(m && m.seq); return n > 0 ? Math.floor(n) : 0; }
+    function seqTag(m) { return "[#" + (seqNo(m) || "?") + "]"; }
+
+    /* 한 건의 복사·저장 문구: [#3] [아이디어] 2026년 12월 17일 (목) 오전 10:00 */
+    function itemBlock(m) {
+      return seqTag(m) + " [" + m.cat + "] " + fmtDay(m.ts) + " " + fmtTime(m.ts) + "\n" + m.title + "\n" + m.text;
+    }
+
     function exportText(items) {
       var out = [];
-      for (var i = 0; i < items.length; i++) {
-        var m = items[i];
-        out.push("[" + m.cat + "] " + fmtDay(m.ts) + " " + fmtTime(m.ts));
-        out.push(m.title);
-        out.push(m.text);
-        out.push("");
-      }
+      for (var i = 0; i < items.length; i++) { out.push(itemBlock(items[i])); out.push(""); }
       return out.join("\n").replace(/\n+$/, "\n");
     }
 
     function copyBlock(items) {
       var out = [];
-      for (var i = 0; i < items.length; i++) {
-        var m = items[i];
-        out.push("[" + m.cat + "] " + m.title);
-        out.push(m.text);
-        out.push("");
+      for (var i = 0; i < items.length; i++) out.push(itemBlock(items[i]));
+      return out.join("\n\n").replace(/\n+$/, "\n");
+    }
+
+    /* ── 말로 시키는 명령어 ──────────────────────────────────────
+       한 번의 발화 전체가 명령일 때만 실행한다(문장 중간 단어는 집지 않는다). */
+    var KO_NUM = { "일": 1, "이": 2, "삼": 3, "사": 4, "오": 5, "육": 6, "칠": 7, "팔": 8, "구": 9, "십": 10,
+                   "한": 1, "두": 2, "세": 3, "네": 4 };
+
+    function cmdNumber(s) {
+      var t = String(s == null ? "" : s).replace(/\s+/g, "");
+      if (/^\d{1,3}$/.test(t)) return Number(t);
+      var m = t.match(/^([일이삼사오육칠팔구])?십([일이삼사오육칠팔구])?$/);
+      if (m) {
+        var tens = m[1] ? KO_NUM[m[1]] : 1;
+        var ones = m[2] ? KO_NUM[m[2]] : 0;
+        return tens * 10 + ones;
       }
-      return out.join("\n").replace(/\n+$/, "\n");
+      if (KO_NUM[t]) return KO_NUM[t];
+      return 0;
+    }
+
+    var SOFT = "(?:\\s*(?:해\\s*줘|해\\s*주세요|해주세요|해|줘|줘요|주세요|보여\\s*줘|보여줘))?";
+
+    function parseCommand(raw) {
+      var t = norm(raw).replace(/[.。!?~,]+$/g, "").trim();
+      if (!t) return null;
+      var m;
+
+      /* 글씨 크기 */
+      if (new RegExp("^(?:(?:글씨|글자)\\s*)?(?:크게|키워)" + SOFT + "$").test(t)) return { cmd: "fontUp" };
+      if (new RegExp("^(?:(?:글씨|글자)\\s*)?(?:작게|줄여)" + SOFT + "$").test(t)) return { cmd: "fontDown" };
+
+      /* 분류 보기 */
+      if (new RegExp("^전체\\s*(?:만)?\\s*(?:보기|보여)" + SOFT + "$").test(t)) return { cmd: "filter", cat: "전체" };
+      if (new RegExp("^전체$").test(t)) return { cmd: "filter", cat: "전체" };
+      var map = [
+        ["아이디어", "아이디어"], ["할일", "할\\s*일"], ["사업", "사업"], ["생활", "생활"]
+      ];
+      for (var i = 0; i < map.length; i++) {
+        if (new RegExp("^" + map[i][1] + "\\s*(?:만)?\\s*(?:보기|보여)" + SOFT + "$").test(t)) {
+          return { cmd: "filter", cat: map[i][0] };
+        }
+      }
+
+      /* 찾기 */
+      if (/^검색\s*(?:어|어를)?\s*(?:지워|지우기|지워줘|지워\s*줘|초기화|초기화해|초기화\s*해|비워|비워줘|없애)(?:\s*(?:해|줘|줘요|주세요))?$/.test(t)) {
+        return { cmd: "searchClear" };
+      }
+      if ((m = t.match(/^검색\s*(?:어|어를)?\s+(.+)$/))) {
+        var q = m[1].replace(/^["'「]|["'」]$/g, "").trim();
+        if (q) return { cmd: "search", q: q };
+      }
+
+      /* 번호로 시키기: 3번 복사 · #3 복사 · 삼번 저장 · 3번 삭제 */
+      var hasHash = /^(?:#|번호)\s*/.test(t);
+      var numTxt = t.replace(/^(?:#|번호)\s*/, "");
+      var vpat = "(파일\\s*저장|복사|카피|저장|삭제|지우기|지워)";
+      var sp = "(?:\\s*(?:해\\s*줘|해|줘|주세요))?";
+      var mp = numTxt.match(new RegExp("^([0-9]{1,3}|[일이삼사오육칠팔구십한두세네]{1,3})\\s*번\\s*(?:을|를)?\\s*" + vpat + sp + "$"));
+      if (!mp && hasHash) mp = numTxt.match(new RegExp("^([0-9]{1,3})\\s*(?:을|를)?\\s*" + vpat + sp + "$"));
+      if (mp) {
+        var n = cmdNumber(mp[1]);
+        var verb = mp[2].replace(/\s+/g, "");
+        if (n > 0) {
+          if (verb === "복사" || verb === "카피") return { cmd: "seqCopy", n: n };
+          if (verb === "파일저장" || verb === "저장") return { cmd: "seqSave", n: n };
+          return { cmd: "seqDel", n: n };
+        }
+      }
+
+      /* 전체·모드 */
+      if (new RegExp("^전체\\s*(?:를)?\\s*복사" + SOFT + "$").test(t)) return { cmd: "copyAll" };
+      if (new RegExp("^(?:텍스트|파일|전체|모두)\\s*(?:로|를)?\\s*(?:저장|내보내기|다운로드)" + SOFT + "$").test(t)) return { cmd: "export" };
+      if (/^(?:직접\s*(?:쓰기|입력)|손으로\s*(?:쓰기|입력)|타이핑|키보드)(?:\s*(?:할래|할게|열어|열어줘|해줘|해|줘))?$/.test(t)) return { cmd: "type" };
+      if (/^(?:녹음\s*)?취소(?:\s*(?:해|해줘|할래))?$/.test(t)) return { cmd: "cancel" };
+
+      return null;
     }
 
     return {
       CATS: CATS, norm: norm, pad2: pad2, stripEnd: stripEnd, classify: classify, score: score,
       makeTitle: makeTitle, dayKey: dayKey, fmtDay: fmtDay, fmtTime: fmtTime,
-      parseQuery: parseQuery, matches: matches, exportText: exportText, copyBlock: copyBlock
+      parseQuery: parseQuery, matches: matches, exportText: exportText, copyBlock: copyBlock,
+      seqNo: seqNo, seqTag: seqTag, itemBlock: itemBlock, cmdNumber: cmdNumber, parseCommand: parseCommand
     };
   })();
 
@@ -680,25 +849,49 @@
   var FSKEY = "pickle.voicememo.fs";
   var el = function (id) { return document.getElementById(id); };
 
+  var seqAssigned = false;
   var memos = load();
+  if (seqAssigned) persist();
   var catFilter = "전체";
   var draftCat = "아이디어";
   var pendingCat = "아이디어";
   var typeCat = "아이디어";
 
+  /* 불러오기 — 예전에 저장된 메모에 번호(seq)가 없으면 오래된 순서로 1, 2, 3 … 을 붙여 보존한다. */
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
       var arr = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(arr)) return [];
-      return arr.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
-        return { id: m.id || ("m" + Math.random().toString(36).slice(2, 9)), text: m.text, title: m.title || VM.makeTitle(m.text), cat: (VM.CATS.indexOf(m.cat) >= 0 ? m.cat : "아이디어"), ts: Number(m.ts) || Date.now() };
+      var list = arr.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
+        return {
+          id: m.id || ("m" + Math.random().toString(36).slice(2, 9)),
+          text: m.text,
+          title: m.title || VM.makeTitle(m.text),
+          cat: (VM.CATS.indexOf(m.cat) >= 0 ? m.cat : "아이디어"),
+          ts: Number(m.ts) || Date.now(),
+          seq: Number(m.seq) > 0 ? Math.floor(Number(m.seq)) : 0
+        };
       });
+      var missing = list.filter(function (m) { return !m.seq; });
+      if (missing.length) {
+        var next = list.reduce(function (a, m) { return Math.max(a, m.seq || 0); }, 0);
+        missing.slice().sort(function (a, b) { return a.ts - b.ts; }).forEach(function (m) { next += 1; m.seq = next; });
+        seqAssigned = true;
+      }
+      return list;
     } catch (e) { return []; }
   }
   function persist() {
     try { localStorage.setItem(KEY, JSON.stringify(memos)); return true; }
     catch (e) { return false; }
+  }
+  function nextSeq() {
+    return memos.reduce(function (a, m) { return Math.max(a, Number(m.seq) || 0); }, 0) + 1;
+  }
+  function bySeq(n) {
+    for (var i = 0; i < memos.length; i++) if (Number(memos[i].seq) === Number(n)) return memos[i];
+    return null;
   }
 
   function banner(msg, kind) {
@@ -744,7 +937,8 @@
       text: t,
       title: VM.makeTitle(t),
       cat: (cat && VM.CATS.indexOf(cat) >= 0) ? cat : VM.classify(t),
-      ts: Date.now()
+      ts: Date.now(),
+      seq: nextSeq()
     };
     memos.unshift(memo);
     persist();
@@ -825,12 +1019,18 @@
 
     var top = document.createElement("div");
     top.className = "top";
+    var num = document.createElement("span");
+    num.className = "num";
+    num.textContent = "#" + m.seq;
+    num.setAttribute("data-seq", String(m.seq));
+    num.setAttribute("title", "메모 번호 " + m.seq);
     var tag = document.createElement("span");
     tag.className = "tag";
     tag.setAttribute("data-cat", m.cat);
     tag.textContent = m.cat;
     var time = document.createElement("span");
     time.textContent = VM.fmtTime(m.ts);
+    top.appendChild(num);
     top.appendChild(tag);
     top.appendChild(time);
 
@@ -871,16 +1071,19 @@
     acts.className = "acts";
     var bCopy = document.createElement("button");
     bCopy.type = "button"; bCopy.className = "act"; bCopy.textContent = "📋 복사"; bCopy.setAttribute("data-act", "copy");
+    var bSave = document.createElement("button");
+    bSave.type = "button"; bSave.className = "act"; bSave.textContent = "💾 저장"; bSave.setAttribute("data-act", "save");
     var bEdit = document.createElement("button");
     bEdit.type = "button"; bEdit.className = "act"; bEdit.textContent = "✏️ 고치기"; bEdit.setAttribute("data-act", "edit");
     var bDel = document.createElement("button");
-    bDel.type = "button"; bDel.className = "act danger"; bDel.textContent = "🗑 삭제"; bDel.setAttribute("data-act", "del");
-    acts.appendChild(bCopy); acts.appendChild(bEdit); acts.appendChild(bDel);
+    bDel.type = "button"; bDel.className = "act danger"; bDel.textContent = "🗑️ 삭제"; bDel.setAttribute("data-act", "del");
+    acts.appendChild(bCopy); acts.appendChild(bSave); acts.appendChild(bEdit); acts.appendChild(bDel);
 
     bCopy.addEventListener("click", function () {
-      copyText(m.text).then(function (ok) {
-        banner(ok ? ("복사했습니다. (" + m.title + ")") : "복사가 막혔습니다. 메모를 길게 눌러 직접 복사해 주세요.", ok ? "good" : "bad");
-      });
+      doCopy(VM.itemBlock(m), "#" + m.seq + " 「" + m.title + "」를 복사했습니다.");
+    });
+    bSave.addEventListener("click", function () {
+      doSave(memoFileText(m), memoFileName(m), "#" + m.seq + " 메모를 " + memoFileName(m) + " 로 저장했습니다.");
     });
     bEdit.addEventListener("click", function () {
       var open = edit.hidden;
@@ -942,10 +1145,173 @@
     return Promise.resolve(legacyCopy(s));
   }
 
+  /* ── 파일 저장·아이폰 1탭 대신 버튼 ─────────────────────────── */
+  var FALLBACK = { kind: "", text: "", name: "" };
+
+  function memoFileName(m) {
+    return "음성메모_#" + m.seq + "_" + VM.dayKey(m.ts) + ".txt";
+  }
+  function memoFileText(m) {
+    return VM.itemBlock(m) + "\n";
+  }
+  function allFileName() {
+    var d = new Date();
+    return "음성메모_" + d.getFullYear() + "-" + VM.pad2(d.getMonth() + 1) + "-" + VM.pad2(d.getDate()) + ".txt";
+  }
+
+  function triggerDownload(text, name) {
+    var blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+  }
+
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    return /iP(hone|ad|od)/.test(ua) || (ua.indexOf("Macintosh") >= 0 && Number(navigator.maxTouchPoints) > 1);
+  }
+
+  function hideBigTap() {
+    FALLBACK = { kind: "", text: "", name: "" };
+    var host = el("bigTap");
+    if (host) host.hidden = true;
+  }
+
+  function showBigTap(kind, text, name) {
+    FALLBACK = { kind: kind, text: text, name: name || "" };
+    el("bigTapBtn").textContent = kind === "copy" ? "여기를 눌러 복사하기" : "여기를 눌러 저장하기";
+    el("bigTapHint").textContent = kind === "copy"
+      ? "브라우저가 자동 복사를 막았습니다. 위 버튼을 한 번 누르면 바로 복사됩니다."
+      : "브라우저가 자동 저장을 막았습니다. 위 버튼을 한 번 누르면 파일로 저장됩니다.";
+    el("bigTap").hidden = false;
+  }
+
+  function doCopy(text, okMsg) {
+    return copyText(text).then(function (ok) {
+      if (ok) { hideBigTap(); banner(okMsg, "good"); return true; }
+      showBigTap("copy", text, "");
+      banner("브라우저가 자동 복사를 막았습니다. 아래 「여기를 눌러 복사하기」를 한 번 눌러 주세요.", "bad");
+      return false;
+    });
+  }
+
+  function doSave(text, name, okMsg) {
+    if (isIOS()) {
+      showBigTap("file", text, name);
+      banner("아이폰은 말로 시킨 저장을 막습니다. 아래 「여기를 눌러 저장하기」를 한 번 눌러 주세요.", "info");
+      return false;
+    }
+    triggerDownload(text, name);
+    hideBigTap();
+    banner(okMsg || (name + " 파일로 저장했습니다."), "good");
+    return true;
+  }
+
   /* ── 음성 인식 ─────────────────────────────────────────────── */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, listening = false, finalText = "", interimText = "";
   var autoStart = false;
+
+  /* ── 글씨 크기(말로도 바꿀 수 있도록 화면 밖으로 꺼내 둔다) ──────── */
+  var FS = 18;
+  function setFs(v) {
+    FS = Math.max(16, Math.min(28, v));
+    document.documentElement.style.fontSize = FS + "px";
+    try { localStorage.setItem(FSKEY, String(FS)); } catch (e) { /* noop */ }
+    return FS;
+  }
+
+  /* ── 말로 시킨 일 실행 ─────────────────────────────────────── */
+  var pendingDelId = "";
+
+  function stopListen() {
+    if (listening) {
+      listening = false;
+      stopRec();
+      uiListening(false);
+    }
+    finalText = ""; interimText = ""; renderLive();
+  }
+
+  function askDelete(m) {
+    pendingDelId = m.id;
+    el("cmdConfirmText").textContent = "#" + m.seq + " · [" + m.cat + "] " + m.title;
+    el("cmdConfirm").hidden = false;
+    banner("#" + m.seq + " 메모를 지울지 확인해 주세요. 「🗑️ 지우기」를 누르면 지워집니다.", "info");
+  }
+
+  function runCommand(c) {
+    hideBanner();
+    hideBigTap();
+    if (c.cmd === "fontUp") { var up = setFs(FS + 2); banner("글씨를 크게 했습니다. (" + up + "px)", "good"); return true; }
+    if (c.cmd === "fontDown") { var dn = setFs(FS - 2); banner("글씨를 작게 했습니다. (" + dn + "px)", "good"); return true; }
+    if (c.cmd === "filter") {
+      catFilter = c.cat; render();
+      banner(c.cat === "전체" ? "전체 메모를 봅니다." : "「" + c.cat + "」 메모만 봅니다.", "good");
+      return true;
+    }
+    if (c.cmd === "search") {
+      el("searchInput").value = c.q; render();
+      banner("「" + c.q + "」로 찾았습니다. " + visibleMemos().length + "건", "good");
+      return true;
+    }
+    if (c.cmd === "searchClear") {
+      el("searchInput").value = ""; render();
+      banner("검색어를 지웠습니다.", "good");
+      return true;
+    }
+    if (c.cmd === "seqCopy" || c.cmd === "seqSave" || c.cmd === "seqDel") {
+      var m = bySeq(c.n);
+      if (!m) { banner(c.n + "번 메모가 없습니다. 번호를 확인해 주세요.", "bad"); return false; }
+      if (c.cmd === "seqCopy") { doCopy(VM.itemBlock(m), "#" + m.seq + " 「" + m.title + "」를 복사했습니다."); return true; }
+      if (c.cmd === "seqSave") { doSave(memoFileText(m), memoFileName(m), "#" + m.seq + " 메모를 " + memoFileName(m) + " 로 저장했습니다."); return true; }
+      askDelete(m);
+      return true;
+    }
+    if (c.cmd === "copyAll") {
+      var items = visibleMemos();
+      if (!items.length) { banner("복사할 메모가 없습니다.", "bad"); return false; }
+      doCopy(VM.copyBlock(items), items.length + "건을 모두 복사했습니다.");
+      return true;
+    }
+    if (c.cmd === "export") {
+      var all = visibleMemos();
+      if (!all.length) { banner("저장할 메모가 없습니다.", "bad"); return false; }
+      doSave(VM.exportText(all), allFileName(), all.length + "건을 " + allFileName() + " 로 저장했습니다.");
+      return true;
+    }
+    if (c.cmd === "type") {
+      stopListen();
+      el("typeBox").hidden = false;
+      catChips(el("typeCats"), typeCat, function (x) { typeCat = x; });
+      try { el("typeText").focus(); } catch (e) { /* noop */ }
+      banner("손으로 쓰는 칸을 열었습니다. 마이크는 잠시 꺼 두었습니다.", "info");
+      return true;
+    }
+    if (c.cmd === "cancel") {
+      stopListen();
+      el("confirmBox").hidden = true;
+      banner("녹음을 취소했습니다.", "info");
+      return true;
+    }
+    return false;
+  }
+
+  /* 메모가 비어 있을 때 한 번의 발화 전체가 명령이면 그대로 실행하고 저장하지 않는다. */
+  function takeCommand(seg) {
+    if (VM.norm(finalText)) return false;
+    var c = VM.parseCommand(seg);
+    if (!c) return false;
+    finalText = ""; interimText = "";
+    renderLive();
+    runCommand(c);
+    return true;
+  }
 
   function renderLive() {
     var box = el("liveBox"), txt = el("liveText");
@@ -1009,14 +1375,20 @@
 
     r.onresult = function (e) {
       if (rec !== r) return;                 /* 이미 교체된 옛 인스턴스의 늦은 결과는 버린다 */
-      var interim = "", hasFinal = false;
+      var interim = "", hasFinal = false, cmdHit = false;
       for (var i = e.resultIndex; i < e.results.length; i++) {
         var res = e.results[i];
         var t = res[0] ? res[0].transcript : "";
-        if (res.isFinal) { hasFinal = true; finalText = (finalText + " " + t).replace(/\s+/g, " ").trim(); }
+        if (res.isFinal) {
+          /* 메모 본문이 비어 있고 이번 발화 전체가 명령이면 메모로 쌓지 않고 바로 실행한다 */
+          var seg = VM.norm(t);
+          if (!cmdHit && seg && takeCommand(seg)) { cmdHit = true; hasFinal = false; interim = ""; continue; }
+          hasFinal = true;
+          finalText = (finalText + " " + t).replace(/\s+/g, " ").trim();
+        }
         else interim += t;
       }
-      interimText = interim.replace(/\s+/g, " ").trim();
+      interimText = cmdHit ? "" : interim.replace(/\s+/g, " ").trim();
       renderLive();
       if (hasFinal) {
         var whole = (finalText + " " + interimText).trim();
@@ -1052,6 +1424,12 @@
      종료어면 저장·종료하고, 화면이 꺼져 있으면 재시작하지 않고 대기로 돌린다. */
   function handleEnd(r) {
     if (rec !== r) return;                   /* 정지·교체된 뒤 도착한 늦은 onend는 무시 */
+    /* iOS는 마지막 구간을 확정으로 보내지 않고 onend만 보내기도 한다.
+       그래서 미확정 텍스트도 명령인지 먼저 확인한 뒤 합친다. */
+    if (!VM.norm(finalText) && VM.norm(interimText) && VM.parseCommand(interimText)) {
+      takeCommand(interimText);
+      if (!listening) return;
+    }
     mergeInterim();
     renderLive();
     if (!listening) return;
@@ -1118,6 +1496,7 @@
 
   function startListening(isAuto) {
     hideBanner();
+    hideBigTap();
     if (!SR) {
       banner("이 브라우저는 음성 인식을 지원하지 않습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
       uiListening(false);
@@ -1172,15 +1551,9 @@
   /* ── 시작 ─────────────────────────────────────────────────── */
   function boot() {
     /* 글씨 크기 */
-    var fs = Number(localStorage.getItem(FSKEY)) || 18;
-    function setFs(v) {
-      fs = Math.max(16, Math.min(28, v));
-      document.documentElement.style.fontSize = fs + "px";
-      try { localStorage.setItem(FSKEY, String(fs)); } catch (e) { /* noop */ }
-    }
-    setFs(fs);
-    el("fsUp").addEventListener("click", function () { setFs(fs + 2); });
-    el("fsDown").addEventListener("click", function () { setFs(fs - 2); });
+    setFs(Number(localStorage.getItem(FSKEY)) || 18);
+    el("fsUp").addEventListener("click", function () { setFs(FS + 2); });
+    el("fsDown").addEventListener("click", function () { setFs(FS - 2); });
 
     /* 필터·검색 */
     el("searchInput").addEventListener("input", render);
@@ -1193,27 +1566,49 @@
     el("copyAll").addEventListener("click", function () {
       var items = visibleMemos();
       if (!items.length) { banner("복사할 메모가 없습니다.", "bad"); return; }
-      copyText(VM.copyBlock(items)).then(function (ok) {
-        banner(ok ? (items.length + "건을 모두 복사했습니다.") : "복사가 막혔습니다. 텍스트(.txt)로 저장을 이용해 주세요.", ok ? "good" : "bad");
-      });
+      doCopy(VM.copyBlock(items), items.length + "건을 모두 복사했습니다.");
     });
 
     el("exportTxt").addEventListener("click", function () {
       var items = visibleMemos();
       if (!items.length) { banner("내보낼 메모가 없습니다.", "bad"); return; }
-      var text = VM.exportText(items);
-      var blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
-      var d = new Date();
-      var name = "음성메모_" + d.getFullYear() + "-" + VM.pad2(d.getMonth() + 1) + "-" + VM.pad2(d.getDate()) + ".txt";
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.style.display = "none";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      var name = allFileName();
+      triggerDownload(VM.exportText(items), name);
+      hideBigTap();
       banner(items.length + "건을 " + name + " 로 저장했습니다.", "good");
+    });
+
+    /* 아이폰에서 말로 시킨 복사·저장이 막혔을 때의 1탭 버튼 */
+    el("bigTapBtn").addEventListener("click", function () {
+      var f = FALLBACK;
+      if (!f.text) { hideBigTap(); return; }
+      if (f.kind === "copy") {
+        copyText(f.text).then(function (ok) {
+          if (ok) { hideBigTap(); banner("복사했습니다.", "good"); }
+          else banner("복사가 계속 막힙니다. 메모를 길게 눌러 직접 복사해 주세요.", "bad");
+        });
+      } else {
+        triggerDownload(f.text, f.name || "음성메모.txt");
+        hideBigTap();
+        banner((f.name || "음성메모.txt") + " 로 저장했습니다.", "good");
+      }
+    });
+
+    /* 「3번 삭제」 확인 버튼 */
+    el("cmdConfirmYes").addEventListener("click", function () {
+      var m = pendingDelId ? memos.filter(function (x) { return x.id === pendingDelId; })[0] : null;
+      pendingDelId = "";
+      el("cmdConfirm").hidden = true;
+      if (!m) { banner("지울 메모를 찾지 못했습니다.", "bad"); return; }
+      memos = memos.filter(function (x) { return x.id !== m.id; });
+      persist();
+      render();
+      banner("#" + m.seq + " 메모를 지웠습니다.", "info");
+    });
+    el("cmdConfirmNo").addEventListener("click", function () {
+      pendingDelId = "";
+      el("cmdConfirm").hidden = true;
+      banner("지우지 않았습니다.", "info");
     });
 
     /* 마이크 */
