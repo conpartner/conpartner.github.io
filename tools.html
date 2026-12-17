@@ -508,6 +508,53 @@ select{
 .calc-note{margin:9px 0 0;font-size:.75rem;line-height:1.65;color:var(--muted)}
 .calc-note b{color:var(--body)}
 
+/* ── 마진 계산기: % 환산 금액 · 부가세 비교 (2026-12-17) ── */
+.flabel em.pcteq{
+  margin-left:auto;font-family:var(--mono);font-size:.79rem;font-weight:700;
+  color:var(--accent-2);background:var(--accent-soft);border:1px solid var(--accent-line);
+  border-radius:999px;padding:1px 8px;white-space:nowrap;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;
+}
+.flabel em.pcteq.off{color:var(--muted);background:var(--soft);border-color:var(--line);font-weight:600}
+.vatbox{
+  margin:16px 0 0;padding:15px;border-radius:20px;min-width:0;
+  background:var(--paper);border:1px solid var(--line2);
+}
+.vathead{display:flex;flex-wrap:wrap;gap:9px 10px;align-items:center;justify-content:space-between}
+.vattt{display:block;font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.35}
+.vatsub{display:block;margin:3px 0 0;font-size:.76rem;font-weight:600;color:var(--muted);line-height:1.45}
+.vatseg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:3px;flex:0 0 auto}
+.vbtn{border:0;background:transparent;border-radius:999px;padding:8px 12px;cursor:pointer;
+  font-family:inherit;font-size:.81rem;font-weight:700;color:var(--muted);line-height:1.25;text-align:center;white-space:nowrap}
+.vbtn small{display:block;font-size:.69rem;font-weight:600;opacity:.85;margin-top:1px}
+.vbtn[aria-pressed="true"]{background:var(--accent);color:#FFFFFF;box-shadow:0 3px 10px rgba(234,88,12,.28)}
+.vatcmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0 0}
+.vatcol{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:12px 13px;min-width:0}
+.vatcol.on{border-color:var(--accent-line);box-shadow:0 0 0 2px var(--accent-soft)}
+.vatlab{display:block;font-size:.77rem;font-weight:800;color:var(--muted);letter-spacing:.01em}
+.vatcol > b{display:block;margin:5px 0 0;font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--ink);letter-spacing:-.02em;word-break:break-all}
+.vatcol > b small{font-family:var(--font);font-size:.7rem;font-weight:700;color:var(--muted);margin-left:2px}
+.vatcol > b.loss{color:var(--warn)}
+.vatm{display:block;margin:5px 0 0;font-size:.75rem;font-weight:700;color:var(--muted)}
+.vatm b{display:inline;margin:0 0 0 4px;font-family:var(--mono);font-size:.92rem;color:var(--accent-2)}
+.vatcol.on .vatm b{color:var(--accent-2)}
+.vatrows{margin:12px 0 0;padding:0;display:grid;gap:0}
+.vatrows > div{display:flex;align-items:baseline;gap:10px;justify-content:space-between;
+  padding:8px 0;border-top:1px solid var(--line);min-width:0}
+.vatrows > div:first-child{border-top:0;padding-top:0}
+.vatrows dt{margin:0;font-size:.85rem;font-weight:700;color:var(--body);min-width:0}
+.vatrows dt em{display:block;font-style:normal;font-size:.73rem;font-weight:600;color:var(--muted);margin-top:1px}
+.vatrows dd{margin:0;font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--ink);white-space:nowrap}
+.vatrows dd small{font-family:var(--font);font-size:.7rem;font-weight:700;color:var(--muted);margin-left:1px}
+.vatrows .sum dt{color:var(--ink);font-weight:800}
+.vatrows .sum dd{color:var(--accent-2);font-size:1.04rem}
+.vatrefund{display:inline-block;margin-left:5px;font-family:var(--font);font-size:.67rem;font-weight:800;
+  color:var(--ok);background:var(--ok-soft);border:1px solid rgba(22,163,74,.35);border-radius:999px;padding:1px 6px}
+.vatcheck{display:flex;align-items:flex-start;gap:9px;margin:13px 0 0;font-size:.81rem;font-weight:600;color:var(--body);line-height:1.5;cursor:pointer}
+.vatcheck input{flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent)}
+.vatbox .calc-note{margin:10px 0 0}
+/* 색은 전부 테마 변수(--paper·--card·--accent …)로만 칠해, 페이지 팔레트가 바뀌면 함께 따라간다. */
+
 /* ── 피클 스튜디오 안내 ───────────────────────── */
 .studio-hero{
   background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFC 100%);
@@ -4090,6 +4137,20 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
             <span class="appname" data-i18n="app5">쇼츠 스튜디오</span>
           </button>
         </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/chatbot.html?utm_source=toolkit" target="_blank" rel="noopener">
+            <span class="appicon ic-c">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4.2 4.6h15.6a2 2 0 0 1 2 2v8.6a2 2 0 0 1-2 2H12l-4.6 3.4v-3.4H4.2a2 2 0 0 1-2-2V6.6a2 2 0 0 1 2-2z" fill="#fff"/>
+                <circle cx="8.4" cy="10.9" r="1.15" fill="#000" opacity=".32"/>
+                <circle cx="12" cy="10.9" r="1.15" fill="#000" opacity=".32"/>
+                <circle cx="15.6" cy="10.9" r="1.15" fill="#000" opacity=".32"/>
+                <path d="M18.9 2.2l.62 1.82 1.82.62-1.82.62-.62 1.82-.62-1.82-1.82-.62 1.82-.62.62-1.82z" fill="#fff" opacity=".75"/>
+              </svg>
+            </span>
+            <span class="appname" data-i18n="botNav">우리 가게 챗봇</span>
+          </a>
+        </li>
         </ul>
       </div>
       <div class="tkgroup" role="group" aria-labelledby="tk-grpDaily">
@@ -4874,11 +4935,11 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <input type="text" inputmode="numeric" id="cCost" value="3,500">
         </label>
         <label class="field">
-          <span class="flabel"><span data-i18n="c_card">카드 수수료</span><em>%</em></span>
+          <span class="flabel"><span data-i18n="c_card">카드 수수료</span><em>%</em><em class="pcteq" id="cCardEq">1.5% → 135원</em></span>
           <input type="text" inputmode="decimal" id="cCard" value="1.5">
         </label>
         <label class="field">
-          <span class="flabel"><span data-i18n="c_delivery">배달·플랫폼 수수료</span><em>%</em></span>
+          <span class="flabel"><span data-i18n="c_delivery">배달·플랫폼 수수료</span><em>%</em><em class="pcteq" id="cDelivEq">12% → 1,080원</em></span>
           <input type="text" inputmode="decimal" id="cDeliv" value="12">
         </label>
         <label class="field">
@@ -4889,7 +4950,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <span class="flabel"><span data-i18n="c_fixed">월 고정비</span><em>임대료·인건비·공과금, 원</em></span>
           <input type="text" inputmode="numeric" id="cFixed" value="1,800,000">
         </label>
-        <p class="calc-note">부가세와 소득세, 4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.</p>
+        <p class="calc-note" data-i18n="c_note1">위 순이익은 부가세 전 금액입니다. 부가세를 반영한 순이익은 아래 「부가세 적용 시」에서 비교하세요. 소득세·4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.</p>
       </div>
 
       <div>
@@ -4907,6 +4968,41 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <p class="calc-note">하루 필요 판매는 한 달 30일 영업 기준입니다. 실제 영업일이 26일이라면 그 수로 나눠 보세요.</p>
       </div>
     </div>
+
+    <div class="vatbox" id="cVatBox">
+      <div class="vathead">
+        <div>
+          <span class="vattt"><span aria-hidden="true">🧾</span> <span data-i18n="c_vatTitle">부가세 적용 시</span></span>
+          <span class="vatsub" data-i18n="c_vatSub">일반과세자 기준 · 판매가에 부가세 포함</span>
+        </div>
+        <div class="vatseg" role="group" aria-label="부가세 적용 여부">
+          <button type="button" class="vbtn" data-vat="no" aria-pressed="true"><span data-i18n="c_vatOff">미적용</span><small data-i18n="c_vatOffS">면세·간이</small></button>
+          <button type="button" class="vbtn" data-vat="yes" aria-pressed="false"><span data-i18n="c_vatOn">적용</span><small data-i18n="c_vatOnS">일반과세 10%</small></button>
+        </div>
+      </div>
+
+      <div class="vatcmp">
+        <div class="vatcol on" data-vat-col="no">
+          <span class="vatlab" data-i18n="c_vatColNo">부가세 미적용</span>
+          <b id="cVatNetNo">0<small>원</small></b>
+          <span class="vatm"><span data-i18n="c_vatRealM">실질 마진율</span><b id="cVatMNo">0.0<small>%</small></b></span>
+        </div>
+        <div class="vatcol" data-vat-col="yes">
+          <span class="vatlab" data-i18n="c_vatColYes">부가세 적용 후</span>
+          <b id="cVatNetYes">0<small>원</small></b>
+          <span class="vatm"><span data-i18n="c_vatRealM">실질 마진율</span><b id="cVatMYes">0.0<small>%</small></b></span>
+        </div>
+      </div>
+
+      <dl class="vatrows">
+        <div><dt><span data-i18n="c_vatOut">매출세액</span><em data-i18n="c_vatOutD">판매가 ÷ 11</em></dt><dd id="cVatOut">0<small>원</small></dd></div>
+        <div><dt><span data-i18n="c_vatIn">매입세액 공제</span><em data-i18n="c_vatInD">원가·수수료·부자재</em></dt><dd id="cVatIn">0<small>원</small></dd></div>
+        <div class="sum"><dt><span data-i18n="c_vatPay">납부 부가세</span><em data-i18n="c_vatPayD">매출세액 − 매입세액</em></dt><dd><span id="cVatPay">0<small>원</small></span><span class="vatrefund" id="cVatRefund" data-i18n="c_vatRefund" hidden>환급 대상</span></dd></div>
+      </dl>
+
+      <label class="vatcheck"><input type="checkbox" id="cVatInChk" checked><span data-i18n="c_vatDeduct">원가·수수료에 세금계산서 있음 (매입세액 공제)</span></label>
+      <p class="calc-note" data-i18n="c_vatNote">판매가를 부가세 포함 금액으로 보고 계산했습니다. 세금계산서(적격증빙) 없는 매입과 면세 매입(농산물·노무비 등)은 공제되지 않습니다. 간이과세자는 업종별 부가율로 계산되어 실제 납부액이 다를 수 있습니다.</p>
+  </div>
     <section class="man" data-man="t3" data-open="0" aria-labelledby="manPanel-t3T">
       <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel-t3">
         <span class="man-badge" aria-hidden="true">📖</span>
@@ -8938,6 +9034,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         calc();
       });
     });
+    initVat();
     if($("#cPrice")) calc();
   }
   function calc(){
@@ -8967,6 +9064,10 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     setText("#rBep", bep === null ? "계산 불가" : won(bep), bep === null ? "" : "<small>건</small>");
     setText("#rDay", perDay === null ? "—" : won(perDay), perDay === null ? "" : "<small>건</small>");
 
+    setPctEq("#cCardEq", card, price);
+    setPctEq("#cDelivEq", deliv, price);
+    calcVat(price, cost, fees, pack, contrib);
+
     var line = $("#calcLine");
     if(line){
       if(price <= 0){
@@ -8980,6 +9081,79 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           "원을 넘으려면 한 달에 <b>" + won(bep) + "건</b>, 하루 <b>" + won(perDay) + "건</b>을 팔아야 합니다.";
       }
     }
+  }
+  /* ── % 환산 금액 · 부가세 비교 (2026-12-17) ───── */
+  var VAT_ON = false, VAT_DEDUCT = true;
+  function setPctEq(sel, rate, price){
+    var el = $(sel); if(!el) return;
+    var r = isFinite(rate) ? rate : 0;
+    var amt = price > 0 ? price * r / 100 : 0;
+    var rs = String(Math.round(r * 100) / 100);
+    el.textContent = rs + "% → " + won(amt) + "원";
+    el.classList.toggle("off", !(price > 0) || !(r > 0));
+  }
+  function paintVat(){
+    $$("[data-vat]").forEach(function(b){
+      var on = (b.getAttribute("data-vat") === "yes") === VAT_ON;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    $$("[data-vat-col]").forEach(function(c){
+      c.classList.toggle("on", (c.getAttribute("data-vat-col") === "yes") === VAT_ON);
+    });
+  }
+  function setVat(on, persist){
+    VAT_ON = !!on;
+    paintVat();
+    if(persist !== false) store.set("c.vat", VAT_ON ? "y" : "n");
+  }
+  function initVat(){
+    var box = $("#cVatBox"); if(!box) return;
+    VAT_ON = store.get("c.vat") === "y";
+    VAT_DEDUCT = store.get("c.vatIn") !== "n";
+    var chk = $("#cVatInChk");
+    if(chk){
+      chk.checked = VAT_DEDUCT;
+      chk.addEventListener("change", function(){
+        VAT_DEDUCT = !!chk.checked;
+        store.set("c.vatIn", VAT_DEDUCT ? "y" : "n");
+        calc();
+      });
+    }
+    $$("[data-vat]", box).forEach(function(b){
+      b.addEventListener("click", function(){
+        setVat(b.getAttribute("data-vat") === "yes");
+        calc();
+      });
+    });
+    setVat(VAT_ON, false);
+  }
+  function setMoney(sel, v, lossClass){
+    var el = $(sel); if(!el) return;
+    el.innerHTML = (v < 0 ? "−" : "") + won(Math.abs(v)) + "<small>원</small>";
+    if(lossClass) el.classList.toggle("loss", v <= 0);
+  }
+  function calcVat(price, cost, fees, pack, contrib){
+    var box = $("#cVatBox"); if(!box) return;
+    var inBase = cost + fees + pack;
+    var base = price > 0 ? price / 1.1 : 0;
+    var outVat = price > 0 ? price - base : 0;
+    var inVat = VAT_DEDUCT ? (inBase > 0 ? inBase - inBase / 1.1 : 0) : 0;
+    var payVat = outVat - inVat;
+    var netNo = price > 0 ? contrib : 0;
+    var netYes = price > 0 ? (base - (inBase - inVat)) : 0;
+    var mNo = price > 0 ? netNo / price * 100 : 0;
+    var mYes = price > 0 ? netYes / price * 100 : 0;
+
+    setMoney("#cVatNetNo", netNo, true);
+    setMoney("#cVatNetYes", netYes, true);
+    var mn = $("#cVatMNo"), my = $("#cVatMYes");
+    if(mn) mn.innerHTML = (price > 0 ? mNo.toFixed(1) : "0.0") + "<small>%</small>";
+    if(my) my.innerHTML = (price > 0 ? mYes.toFixed(1) : "0.0") + "<small>%</small>";
+    setMoney("#cVatOut", outVat, false);
+    setMoney("#cVatIn", inVat, false);
+    setMoney("#cVatPay", payVat, false);
+    var rf = $("#cVatRefund"); if(rf) rf.hidden = !(payVat < 0);
+    paintVat();
   }
   function setText(sel, text, tail){
     var el = $(sel); if(!el) return;
@@ -18357,6 +18531,11 @@ ko:{
   var ADD={"ko":{"cbFab":"도우미","cbFabAria":"도구함 도우미 열기","cbSheetTitle":"도구함 도우미","cbSheetSub":"고민을 고르거나 키워드로 찾아보세요. 내 숫자로 바로 계산할 도구로 연결해 드립니다.","cbSearchPh":"검색: 두루누리, 부가세, 로스율…","cbSearchLabel":"검색어","cbKwLabel":"자주 찾는 키워드","cbKw1":"두루누리","cbKw2":"부가세","cbKw3":"로스율","cbKw4":"임대료","cbKw5":"공동구매","cbKw6":"팩트체크","cbQuickH":"어떤 게 고민이세요?","cbQuick1":"💰 원가·마진 계산이 헷갈려요","cbQuick2":"👥 직원 월급·지원금 알고 싶어요","cbQuick3":"🚨 월세·적자 위험한지 볼래요","cbQuick4":"🏪 프랜차이즈·창업 상담","cbResH":"찾은 답변","cbResClear":"검색 지우기","cbResEmpty":"검색 결과가 없습니다. 다른 말로 물어보거나 「검색 지우기」를 눌러 실전 Q&A 20선을 펼쳐 보세요.","cbQaH":"실전 Q&A 20선","cbQaGuide":"질문을 누르면 답이 펼쳐집니다. 답을 본 뒤 「해당 도구 바로 열기 →」로 내 숫자를 넣어 계산해 보세요.","cbCat1":"원가·마진","cbCat2":"인건비·지원금","cbCat3":"임대료·장부","cbCat4":"프랜차이즈·상권","cbCat5":"맞춤 구축·특가몰","cbOpenTool":"해당 도구 바로 열기 →","cbCtaH":"더 깊이 해결하고 싶다면","cbCta1":"📋 무료 15분 진단 받기","cbCta2":"💬 카톡 1:1 문의","cbCta3":"🛒 사장님 특가몰","cbClose":"닫기","cbNote":"미리 준비한 답을 찾아드립니다. 검색어는 저장하지 않습니다."},"en":{"cbFab":"Helper","cbFabAria":"Open the toolbox helper","cbSheetTitle":"Toolbox Helper","cbSheetSub":"Pick a worry or search by keyword. We'll connect you to the tool that calculates with your own numbers.","cbSearchPh":"Search: Durunuri, VAT, loss rate…","cbSearchLabel":"Search keyword","cbKwLabel":"Popular keywords","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"Loss rate","cbKw4":"Rent","cbKw5":"Group buy","cbKw6":"Fact check","cbQuickH":"What's on your mind?","cbQuick1":"💰 Cost & margin math confuses me","cbQuick2":"👥 I want to know staff pay & subsidies","cbQuick3":"🚨 Is my rent or deficit risky?","cbQuick4":"🏪 Franchise & startup advice","cbResH":"Answers found","cbResClear":"Clear search","cbResEmpty":"No results. Try other words, or press \"Clear search\" to browse the 20 practical Q&As.","cbQaH":"20 practical Q&As","cbQaGuide":"Tap a question to open its answer (questions and answers are in Korean). Then tap the open-tool button to calculate with your own numbers.","cbCat1":"Cost & margin","cbCat2":"Payroll & subsidies","cbCat3":"Rent & bookkeeping","cbCat4":"Franchise & trade area","cbCat5":"Custom tools & deals","cbOpenTool":"Open this tool →","cbCtaH":"Want to go deeper?","cbCta1":"📋 Free 15-min checkup","cbCta2":"💬 KakaoTalk 1:1 chat","cbCta3":"🛒 Owner deals mall","cbClose":"Close","cbNote":"This helper finds prepared answers. Your search words are not saved."},"ja":{"cbFab":"ヘルパー","cbFabAria":"道具箱ヘルパーを開く","cbSheetTitle":"道具箱ヘルパー","cbSheetSub":"お悩みを選ぶかキーワードで検索してください。自分の数字ですぐ計算できる道具へご案内します。","cbSearchPh":"検索：두루누리、消費税、ロス率…","cbSearchLabel":"検索キーワード","cbKwLabel":"よく探すキーワード","cbKw1":"두루누리","cbKw2":"消費税","cbKw3":"ロス率","cbKw4":"家賃","cbKw5":"共同購入","cbKw6":"ファクトチェック","cbQuickH":"どんなことでお困りですか？","cbQuick1":"💰 原価・マージンの計算が分からない","cbQuick2":"👥 従業員の給料・助成金を知りたい","cbQuick3":"🚨 家賃や赤字の危険を見たい","cbQuick4":"🏪 フランチャイズ・開業の相談","cbResH":"見つかった回答","cbResClear":"検索をクリア","cbResEmpty":"検索結果がありません。別の言葉で聞くか、「検索をクリア」を押して実践Q&A 20問をご覧ください。","cbQaH":"実践Q&A 20問","cbQaGuide":"質問をタップすると回答が開きます（質問・回答は韓国語です）。回答を見たらツールを開くボタンで自分の数字を入れて計算してみてください。","cbCat1":"原価・マージン","cbCat2":"人件費・助成金","cbCat3":"家賃・帳簿","cbCat4":"フランチャイズ・商圏","cbCat5":"カスタム構築・特価モール","cbOpenTool":"この道具を開く →","cbCtaH":"もっと深く解決したいなら","cbCta1":"📋 無料15分診断を受ける","cbCta2":"💬 カカオトーク1:1相談","cbCta3":"🛒 オーナー特価モール","cbClose":"閉じる","cbNote":"あらかじめ用意した回答を探してお伝えします。検索語は保存しません。"},"zh":{"cbFab":"助手","cbFabAria":"打开工具箱助手","cbSheetTitle":"工具箱助手","cbSheetSub":"选择您遇到的问题或按关键词搜索。我们会帮您连接到能用自己的数字直接计算的工具。","cbSearchPh":"搜索：두루누리、增值税、损耗率…","cbSearchLabel":"搜索关键词","cbKwLabel":"热门关键词","cbKw1":"두루누리","cbKw2":"增值税","cbKw3":"损耗率","cbKw4":"租金","cbKw5":"团购","cbKw6":"事实核查","cbQuickH":"您遇到什么难题？","cbQuick1":"💰 成本和利润计算搞不清","cbQuick2":"👥 想知道员工工资和补贴","cbQuick3":"🚨 想看看房租和亏损风险","cbQuick4":"🏪 加盟和创业咨询","cbResH":"找到的回答","cbResClear":"清除搜索","cbResEmpty":"没有搜索结果。请换个说法，或点击“清除搜索”查看实战问答20条。","cbQaH":"实战问答20条","cbQaGuide":"点击问题即可展开答案（问题和答案为韩语）。看完答案后，用打开该工具的按钮填入自己的数字试试。","cbCat1":"成本·利润","cbCat2":"人工费·补贴","cbCat3":"租金·账本","cbCat4":"加盟·商圈","cbCat5":"定制开发·特价商城","cbOpenTool":"打开该工具 →","cbCtaH":"想更深入解决？","cbCta1":"📋 领取免费15分钟诊断","cbCta2":"💬 KakaoTalk 1:1 咨询","cbCta3":"🛒 店主特价商城","cbClose":"关闭","cbNote":"助手会为您查找预先准备的答案。搜索词不会被保存。"},"zh-TW":{"cbFab":"助手","cbFabAria":"開啟工具箱助手","cbSheetTitle":"工具箱助手","cbSheetSub":"選擇您遇到的問題或按關鍵字搜尋。我們會為您連接到能用自己的數字直接計算的工具。","cbSearchPh":"搜尋：두루누리、營業稅、損耗率…","cbSearchLabel":"搜尋關鍵字","cbKwLabel":"熱門關鍵字","cbKw1":"두루누리","cbKw2":"營業稅","cbKw3":"損耗率","cbKw4":"租金","cbKw5":"團購","cbKw6":"事實查核","cbQuickH":"您遇到什麼難題？","cbQuick1":"💰 成本和利潤計算搞不清","cbQuick2":"👥 想知道員工薪水和補助","cbQuick3":"🚨 想看看房租和虧損風險","cbQuick4":"🏪 加盟和創業諮詢","cbResH":"找到的回答","cbResClear":"清除搜尋","cbResEmpty":"沒有搜尋結果。請換個說法，或按「清除搜尋」查看實戰問答20則。","cbQaH":"實戰問答20則","cbQaGuide":"點擊問題即可展開答案（問題和答案為韓語）。看完答案後，用開啟該工具的按鈕填入自己的數字試試。","cbCat1":"成本·利潤","cbCat2":"人力費·補助","cbCat3":"租金·帳本","cbCat4":"加盟·商圈","cbCat5":"客製開發·特價商城","cbOpenTool":"開啟該工具 →","cbCtaH":"想更深入解決？","cbCta1":"📋 領取免費15分鐘診斷","cbCta2":"💬 KakaoTalk 1:1 諮詢","cbCta3":"🛒 店主特價商城","cbClose":"關閉","cbNote":"助手會為您查找預先準備的答案。搜尋詞不會被儲存。"},"es":{"cbFab":"Ayuda","cbFabAria":"Abrir la ayuda de la caja de herramientas","cbSheetTitle":"Ayuda de la caja de herramientas","cbSheetSub":"Elige una preocupación o busca por palabra clave. Te llevamos a la herramienta que calcula con tus propios números.","cbSearchPh":"Buscar: Durunuri, IVA, merma…","cbSearchLabel":"Palabra clave","cbKwLabel":"Palabras frecuentes","cbKw1":"Durunuri","cbKw2":"IVA","cbKw3":"Merma","cbKw4":"Alquiler","cbKw5":"Compra conjunta","cbKw6":"Verificación","cbQuickH":"¿Qué te preocupa?","cbQuick1":"💰 Me lío con los cálculos de costo y margen","cbQuick2":"👥 Quiero saber sueldos y subvenciones","cbQuick3":"🚨 ¿Es riesgoso mi alquiler o mi déficit?","cbQuick4":"🏪 Consulta de franquicia y emprendimiento","cbResH":"Respuestas encontradas","cbResClear":"Borrar búsqueda","cbResEmpty":"Sin resultados. Prueba con otras palabras o pulsa «Borrar búsqueda» para ver las 20 preguntas prácticas.","cbQaH":"20 preguntas prácticas","cbQaGuide":"Toca una pregunta para abrir su respuesta (preguntas y respuestas en coreano). Luego usa el botón de abrir herramienta para calcular con tus números.","cbCat1":"Costo y margen","cbCat2":"Nómina y subvenciones","cbCat3":"Alquiler y libros","cbCat4":"Franquicia y zona","cbCat5":"Herramientas a medida y ofertas","cbOpenTool":"Abrir esta herramienta →","cbCtaH":"¿Quieres resolverlo más a fondo?","cbCta1":"📋 Diagnóstico gratuito de 15 min","cbCta2":"💬 Chat 1:1 en KakaoTalk","cbCta3":"🛒 Tienda de ofertas","cbClose":"Cerrar","cbNote":"Esta ayuda encuentra respuestas preparadas. Tus búsquedas no se guardan."},"fr":{"cbFab":"Aide","cbFabAria":"Ouvrir l'aide de la boîte à outils","cbSheetTitle":"Aide de la boîte à outils","cbSheetSub":"Choisissez une préoccupation ou recherchez par mot-clé. Nous vous menons à l'outil qui calcule avec vos propres chiffres.","cbSearchPh":"Rechercher : Durunuri, TVA, perte…","cbSearchLabel":"Mot-clé","cbKwLabel":"Mots-clés fréquents","cbKw1":"Durunuri","cbKw2":"TVA","cbKw3":"Taux de perte","cbKw4":"Loyer","cbKw5":"Achat groupé","cbKw6":"Vérification","cbQuickH":"Qu'est-ce qui vous préoccupe ?","cbQuick1":"💰 Je m'y perds dans le calcul coût et marge","cbQuick2":"👥 Je veux connaître salaires et aides","cbQuick3":"🚨 Mon loyer ou mon déficit est-il risqué ?","cbQuick4":"🏪 Conseil franchise et création","cbResH":"Réponses trouvées","cbResClear":"Effacer la recherche","cbResEmpty":"Aucun résultat. Essayez d'autres mots ou appuyez sur « Effacer la recherche » pour voir les 20 questions pratiques.","cbQaH":"20 questions pratiques","cbQaGuide":"Touchez une question pour ouvrir sa réponse (questions et réponses en coréen). Utilisez ensuite le bouton d'ouverture de l'outil pour calculer avec vos chiffres.","cbCat1":"Coût et marge","cbCat2":"Salaires et aides","cbCat3":"Loyer et comptes","cbCat4":"Franchise et zone","cbCat5":"Outils sur mesure et bons plans","cbOpenTool":"Ouvrir cet outil →","cbCtaH":"Envie d'aller plus loin ?","cbCta1":"📋 Diagnostic gratuit de 15 min","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Bons plans propriétaires","cbClose":"Fermer","cbNote":"Cette aide trouve des réponses préparées. Vos recherches ne sont pas enregistrées."},"de":{"cbFab":"Helfer","cbFabAria":"Werkzeugkasten-Helfer öffnen","cbSheetTitle":"Werkzeugkasten-Helfer","cbSheetSub":"Wählen Sie ein Anliegen oder suchen Sie nach Stichwort. Wir führen Sie zum Werkzeug, das mit Ihren eigenen Zahlen rechnet.","cbSearchPh":"Suchen: Durunuri, MwSt., Verlustquote…","cbSearchLabel":"Suchbegriff","cbKwLabel":"Häufige Stichwörter","cbKw1":"Durunuri","cbKw2":"MwSt.","cbKw3":"Verlustquote","cbKw4":"Miete","cbKw5":"Sammelkauf","cbKw6":"Faktencheck","cbQuickH":"Was beschäftigt Sie?","cbQuick1":"💰 Kosten- und Margenrechnung verwirrt mich","cbQuick2":"👥 Ich will Löhne und Zuschüsse wissen","cbQuick3":"🚨 Ist meine Miete oder mein Defizit riskant?","cbQuick4":"🏪 Franchise- und Gründungsberatung","cbResH":"Gefundene Antworten","cbResClear":"Suche löschen","cbResEmpty":"Keine Treffer. Versuchen Sie andere Wörter oder drücken Sie „Suche löschen“, um die 20 Praxisfragen zu sehen.","cbQaH":"20 Praxisfragen","cbQaGuide":"Tippen Sie auf eine Frage, um die Antwort zu öffnen (Fragen und Antworten auf Koreanisch). Dann rechnen Sie mit der Schaltfläche „Werkzeug öffnen“ mit Ihren Zahlen.","cbCat1":"Kosten & Marge","cbCat2":"Löhne & Zuschüsse","cbCat3":"Miete & Buchhaltung","cbCat4":"Franchise & Standort","cbCat5":"Individuelle Tools & Angebote","cbOpenTool":"Dieses Werkzeug öffnen →","cbCtaH":"Möchten Sie tiefer gehen?","cbCta1":"📋 Kostenlose 15-Minuten-Prüfung","cbCta2":"💬 KakaoTalk 1:1-Chat","cbCta3":"🛒 Inhaber-Angebote","cbClose":"Schließen","cbNote":"Dieser Helfer findet vorbereitete Antworten. Ihre Suchwörter werden nicht gespeichert."},"vi":{"cbFab":"Trợ lý","cbFabAria":"Mở trợ lý hộp công cụ","cbSheetTitle":"Trợ lý hộp công cụ","cbSheetSub":"Hãy chọn nỗi lo hoặc tìm theo từ khóa. Chúng tôi kết nối bạn với công cụ tính bằng chính số liệu của bạn.","cbSearchPh":"Tìm: Durunuri, VAT, tỷ lệ hao hụt…","cbSearchLabel":"Từ khóa tìm kiếm","cbKwLabel":"Từ khóa thường tìm","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"Tỷ lệ hao hụt","cbKw4":"Tiền thuê","cbKw5":"Mua chung","cbKw6":"Kiểm chứng","cbQuickH":"Bạn đang băn khoăn điều gì?","cbQuick1":"💰 Tính giá vốn và biên lợi nhuận rối quá","cbQuick2":"👥 Muốn biết lương và trợ cấp nhân viên","cbQuick3":"🚨 Tiền thuê hoặc lỗ có nguy hiểm không?","cbQuick4":"🏪 Tư vấn nhượng quyền và khởi nghiệp","cbResH":"Câu trả lời tìm thấy","cbResClear":"Xóa tìm kiếm","cbResEmpty":"Không có kết quả. Hãy thử từ khác hoặc nhấn \"Xóa tìm kiếm\" để xem 20 câu hỏi thực tế.","cbQaH":"20 câu hỏi thực tế","cbQaGuide":"Chạm vào câu hỏi để mở câu trả lời (câu hỏi và trả lời bằng tiếng Hàn). Sau đó dùng nút mở công cụ để tính với số liệu của bạn.","cbCat1":"Giá vốn & biên lợi nhuận","cbCat2":"Lương & trợ cấp","cbCat3":"Tiền thuê & sổ sách","cbCat4":"Nhượng quyền & khu vực","cbCat5":"Công cụ riêng & chợ ưu đãi","cbOpenTool":"Mở công cụ này →","cbCtaH":"Muốn giải quyết sâu hơn?","cbCta1":"📋 Nhận chẩn đoán miễn phí 15 phút","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Chợ ưu đãi chủ tiệm","cbClose":"Đóng","cbNote":"Trợ lý tìm sẵn các câu trả lời đã chuẩn bị. Từ khóa tìm kiếm không được lưu."},"th":{"cbFab":"ผู้ช่วย","cbFabAria":"เปิดผู้ช่วยกล่องเครื่องมือ","cbSheetTitle":"ผู้ช่วยกล่องเครื่องมือ","cbSheetSub":"เลือกเรื่องกังวลหรือค้นหาด้วยคำค้น ระบบจะพาไปยังเครื่องมือที่คำนวณด้วยตัวเลขของคุณเอง","cbSearchPh":"ค้นหา: Durunuri, VAT, อัตราสูญเสีย…","cbSearchLabel":"คำค้นหา","cbKwLabel":"คำค้นที่ใช้บ่อย","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"อัตราสูญเสีย","cbKw4":"ค่าเช่า","cbKw5":"ซื้อรวม","cbKw6":"ตรวจสอบข้อเท็จจริง","cbQuickH":"คุณกังวลเรื่องอะไร?","cbQuick1":"💰 คิดต้นทุนและกำไรไม่ถูก","cbQuick2":"👥 อยากรู้เงินเดือนและเงินช่วยเหลือลูกจ้าง","cbQuick3":"🚨 อยากดูว่าเสี่ยงเรื่องค่าเช่าหรือขาดทุนไหม","cbQuick4":"🏪 ปรึกษาแฟรนไชส์และการเริ่มธุรกิจ","cbResH":"คำตอบที่พบ","cbResClear":"ล้างคำค้น","cbResEmpty":"ไม่พบผลลัพธ์ ลองใช้คำอื่น หรือกด \"ล้างคำค้น\" เพื่อดูคำถามปฏิบัติ 20 ข้อ","cbQaH":"คำถามปฏิบัติ 20 ข้อ","cbQaGuide":"แตะคำถามเพื่อเปิดคำตอบ (คำถามและคำตอบเป็นภาษาเกาหลี) จากนั้นใช้ปุ่มเปิดเครื่องมือเพื่อคำนวณด้วยตัวเลขของคุณ","cbCat1":"ต้นทุน·กำไร","cbCat2":"ค่าจ้าง·เงินช่วยเหลือ","cbCat3":"ค่าเช่า·บัญชี","cbCat4":"แฟรนไชส์·ทำเล","cbCat5":"เครื่องมือเฉพาะ·ห้างราคาพิเศษ","cbOpenTool":"เปิดเครื่องมือนี้ →","cbCtaH":"อยากแก้ปัญหาให้ลึกขึ้น?","cbCta1":"📋 รับการตรวจฟรี 15 นาที","cbCta2":"💬 แชท 1:1 KakaoTalk","cbCta3":"🛒 ห้างราคาพิเศษเจ้าของร้าน","cbClose":"ปิด","cbNote":"ผู้ช่วยจะค้นหาคำตอบที่เตรียมไว้ คำค้นของคุณไม่ถูกบันทึก"},"id":{"cbFab":"Asisten","cbFabAria":"Buka asisten kotak alat","cbSheetTitle":"Asisten Kotak Alat","cbSheetSub":"Pilih keluhan atau cari lewat kata kunci. Kami hubungkan ke alat yang menghitung dengan angka Anda sendiri.","cbSearchPh":"Cari: Durunuri, PPN, tingkat susut…","cbSearchLabel":"Kata kunci","cbKwLabel":"Kata kunci populer","cbKw1":"Durunuri","cbKw2":"PPN","cbKw3":"Tingkat susut","cbKw4":"Sewa","cbKw5":"Beli bersama","cbKw6":"Cek fakta","cbQuickH":"Apa yang Anda khawatirkan?","cbQuick1":"💰 Hitungan biaya dan margin membingungkan","cbQuick2":"👥 Ingin tahu gaji dan subsidi karyawan","cbQuick3":"🚨 Apakah sewa atau rugi saya berisiko?","cbQuick4":"🏪 Konsultasi waralaba dan usaha baru","cbResH":"Jawaban ditemukan","cbResClear":"Hapus pencarian","cbResEmpty":"Tidak ada hasil. Coba kata lain atau tekan \"Hapus pencarian\" untuk melihat 20 tanya-jawab praktis.","cbQaH":"20 tanya-jawab praktis","cbQaGuide":"Ketuk pertanyaan untuk membuka jawabannya (pertanyaan dan jawaban dalam bahasa Korea). Lalu gunakan tombol buka alat untuk menghitung dengan angka Anda.","cbCat1":"Biaya & margin","cbCat2":"Gaji & subsidi","cbCat3":"Sewa & pembukuan","cbCat4":"Waralaba & lokasi","cbCat5":"Alat khusus & toko diskon","cbOpenTool":"Buka alat ini →","cbCtaH":"Ingin diselesaikan lebih dalam?","cbCta1":"📋 Diagnosa gratis 15 menit","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Toko diskon pemilik","cbClose":"Tutup","cbNote":"Asisten mencari jawaban yang sudah disiapkan. Kata pencarian Anda tidak disimpan."},"pt":{"cbFab":"Ajuda","cbFabAria":"Abrir a ajuda da caixa de ferramentas","cbSheetTitle":"Ajuda da caixa de ferramentas","cbSheetSub":"Escolha uma preocupação ou pesquise por palavra-chave. Levamos você à ferramenta que calcula com os seus números.","cbSearchPh":"Buscar: Durunuri, imposto, perda…","cbSearchLabel":"Palavra-chave","cbKwLabel":"Palavras frequentes","cbKw1":"Durunuri","cbKw2":"Imposto","cbKw3":"Taxa de perda","cbKw4":"Aluguel","cbKw5":"Compra coletiva","cbKw6":"Checagem de fatos","cbQuickH":"Qual é a sua preocupação?","cbQuick1":"💰 Me confundo com custo e margem","cbQuick2":"👥 Quero saber salários e subsídios","cbQuick3":"🚨 Meu aluguel ou prejuízo é arriscado?","cbQuick4":"🏪 Consulta de franquia e abertura","cbResH":"Respostas encontradas","cbResClear":"Limpar busca","cbResEmpty":"Sem resultados. Tente outras palavras ou toque em \"Limpar busca\" para ver as 20 perguntas práticas.","cbQaH":"20 perguntas práticas","cbQaGuide":"Toque em uma pergunta para abrir a resposta (perguntas e respostas em coreano). Depois use o botão de abrir ferramenta para calcular com seus números.","cbCat1":"Custo e margem","cbCat2":"Salários e subsídios","cbCat3":"Aluguel e livros","cbCat4":"Franquia e região","cbCat5":"Ferramentas sob medida e ofertas","cbOpenTool":"Abrir esta ferramenta →","cbCtaH":"Quer resolver mais a fundo?","cbCta1":"📋 Diagnóstico grátis de 15 min","cbCta2":"💬 Chat 1:1 no KakaoTalk","cbCta3":"🛒 Ofertas do dono","cbClose":"Fechar","cbNote":"Esta ajuda encontra respostas preparadas. Suas buscas não são salvas."},"it":{"cbFab":"Aiuto","cbFabAria":"Apri l'aiuto della cassetta degli attrezzi","cbSheetTitle":"Aiuto della cassetta degli attrezzi","cbSheetSub":"Scegli un dubbio o cerca per parola chiave. Ti portiamo allo strumento che calcola con i tuoi numeri.","cbSearchPh":"Cerca: Durunuri, IVA, tasso di perdita…","cbSearchLabel":"Parola chiave","cbKwLabel":"Parole frequenti","cbKw1":"Durunuri","cbKw2":"IVA","cbKw3":"Tasso di perdita","cbKw4":"Affitto","cbKw5":"Acquisto collettivo","cbKw6":"Verifica dei fatti","cbQuickH":"Qual è il tuo dubbio?","cbQuick1":"💰 I conti di costo e margine mi confondono","cbQuick2":"👥 Voglio sapere stipendi e contributi","cbQuick3":"🚨 Affitto o perdita sono a rischio?","cbQuick4":"🏪 Consulenza franchising e avvio","cbResH":"Risposte trovate","cbResClear":"Cancella ricerca","cbResEmpty":"Nessun risultato. Prova altre parole o premi «Cancella ricerca» per vedere le 20 domande pratiche.","cbQaH":"20 domande pratiche","cbQaGuide":"Tocca una domanda per aprire la risposta (domande e risposte in coreano). Poi usa il pulsante apri strumento per calcolare con i tuoi numeri.","cbCat1":"Costo e margine","cbCat2":"Stipendi e contributi","cbCat3":"Affitto e contabilità","cbCat4":"Franchising e zona","cbCat5":"Strumenti su misura e offerte","cbOpenTool":"Apri questo strumento →","cbCtaH":"Vuoi risolvere più a fondo?","cbCta1":"📋 Diagnosi gratuita di 15 min","cbCta2":"💬 Chat 1:1 su KakaoTalk","cbCta3":"🛒 Offerte del titolare","cbClose":"Chiudi","cbNote":"Questo aiuto trova risposte già pronte. Le tue ricerche non vengono salvate."},"ru":{"cbFab":"Помощник","cbFabAria":"Открыть помощника","cbSheetTitle":"Помощник инструментов","cbSheetSub":"Выберите вопрос или ищите по ключевому слову. Мы направим к инструменту, который считает по вашим цифрам.","cbSearchPh":"Поиск: Durunuri, НДС, потери…","cbSearchLabel":"Поисковый запрос","cbKwLabel":"Частые запросы","cbKw1":"Durunuri","cbKw2":"НДС","cbKw3":"Доля потерь","cbKw4":"Аренда","cbKw5":"Совместная покупка","cbKw6":"Проверка фактов","cbQuickH":"Что вас беспокоит?","cbQuick1":"💰 Путаюсь в расчёте себестоимости и маржи","cbQuick2":"👥 Хочу знать зарплату и субсидии","cbQuick3":"🚨 Рискованна ли аренда или убыток?","cbQuick4":"🏪 Консультация по франшизе и старту","cbResH":"Найденные ответы","cbResClear":"Очистить поиск","cbResEmpty":"Ничего не найдено. Попробуйте другие слова или нажмите «Очистить поиск», чтобы увидеть 20 практических вопросов.","cbQaH":"20 практических вопросов","cbQaGuide":"Нажмите на вопрос, чтобы открыть ответ (вопросы и ответы на корейском). Затем нажмите кнопку открытия инструмента, чтобы посчитать по своим цифрам.","cbCat1":"Себестоимость и маржа","cbCat2":"Зарплата и субсидии","cbCat3":"Аренда и учёт","cbCat4":"Франшиза и район","cbCat5":"Свои инструменты и скидки","cbOpenTool":"Открыть инструмент →","cbCtaH":"Хотите решить глубже?","cbCta1":"📋 Бесплатная диагностика 15 мин","cbCta2":"💬 Чат 1:1 в KakaoTalk","cbCta3":"🛒 Спецпредложения для владельцев","cbClose":"Закрыть","cbNote":"Помощник находит заранее подготовленные ответы. Поисковые запросы не сохраняются."},"ar":{"cbFab":"المساعد","cbFabAria":"فتح مساعد صندوق الأدوات","cbSheetTitle":"مساعد صندوق الأدوات","cbSheetSub":"اختر ما يشغلك أو ابحث بكلمة مفتاحية. سنوصلك بالأداة التي تحسب بأرقامك أنت.","cbSearchPh":"ابحث: Durunuri، ضريبة القيمة المضافة، نسبة الهدر…","cbSearchLabel":"كلمة البحث","cbKwLabel":"كلمات شائعة","cbKw1":"Durunuri","cbKw2":"ضريبة القيمة المضافة","cbKw3":"نسبة الهدر","cbKw4":"الإيجار","cbKw5":"شراء جماعي","cbKw6":"تحقق من الحقائق","cbQuickH":"ما الذي يشغلك؟","cbQuick1":"💰 حسابات التكلفة والهامش تحيّرني","cbQuick2":"👥 أريد معرفة رواتب الموظفين والدعم","cbQuick3":"🚨 هل الإيجار أو الخسارة خطر؟","cbQuick4":"🏪 استشارة الامتياز وبدء المشروع","cbResH":"الإجابات التي وُجدت","cbResClear":"مسح البحث","cbResEmpty":"لا نتائج. جرّب كلمات أخرى أو اضغط «مسح البحث» لعرض 20 سؤالًا عمليًا.","cbQaH":"20 سؤالًا عمليًا","cbQaGuide":"اضغط على السؤال لفتح إجابته (الأسئلة والأجوبة بالكورية). ثم استخدم زر فتح الأداة للحساب بأرقامك.","cbCat1":"التكلفة والهامش","cbCat2":"الأجور والدعم","cbCat3":"الإيجار والدفاتر","cbCat4":"الامتياز والمنطقة","cbCat5":"أدوات مخصصة والعروض","cbOpenTool":"افتح هذه الأداة ←","cbCtaH":"تريد حلًا أعمق؟","cbCta1":"📋 تشخيص مجاني 15 دقيقة","cbCta2":"💬 دردشة 1:1 في KakaoTalk","cbCta3":"🛒 عروض أصحاب المحلات","cbClose":"إغلاق","cbNote":"يساعدك المساعد في إيجاد إجابات جاهزة. لا تُحفظ كلمات البحث."},"hi":{"cbFab":"सहायक","cbFabAria":"टूलबॉक्स सहायक खोलें","cbSheetTitle":"टूलबॉक्स सहायक","cbSheetSub":"अपनी परेशानी चुनें या कीवर्ड से खोजें। हम आपको उस टूल तक पहुँचाते हैं जो आपके अपने आँकड़ों से गणना करता है।","cbSearchPh":"खोजें: Durunuri, VAT, नुकसान दर…","cbSearchLabel":"खोज शब्द","cbKwLabel":"लोकप्रिय कीवर्ड","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"नुकसान दर","cbKw4":"किराया","cbKw5":"सामूहिक खरीद","cbKw6":"तथ्य जाँच","cbQuickH":"आपकी क्या परेशानी है?","cbQuick1":"💰 लागत और मार्जिन का हिसाब उलझन भरा है","cbQuick2":"👥 कर्मचारी की तनख्वाह और सब्सिडी जाननी है","cbQuick3":"🚨 किराया या घाटा जोखिम भरा है क्या?","cbQuick4":"🏪 फ्रैंचाइज़ी और नया कारोबार सलाह","cbResH":"मिले उत्तर","cbResClear":"खोज हटाएँ","cbResEmpty":"कोई परिणाम नहीं। दूसरे शब्द आज़माएँ या \"खोज हटाएँ\" दबाकर 20 व्यावहारिक सवाल देखें।","cbQaH":"20 व्यावहारिक सवाल","cbQaGuide":"सवाल पर टैप करें तो जवाब खुलता है (सवाल और जवाब कोरियाई में हैं)। फिर टूल खोलने वाले बटन से अपने आँकड़ों पर गणना करें।","cbCat1":"लागत और मार्जिन","cbCat2":"वेतन और सब्सिडी","cbCat3":"किराया और बहीखाता","cbCat4":"फ्रैंचाइज़ी और बाज़ार क्षेत्र","cbCat5":"अनुकूलित टूल और खास ऑफर","cbOpenTool":"यह टूल खोलें →","cbCtaH":"और गहराई से हल करना चाहते हैं?","cbCta1":"📋 मुफ़्त 15 मिनट की जाँच पाएँ","cbCta2":"💬 KakaoTalk 1:1 चैट","cbCta3":"🛒 मालिक स्पेशल डील्स","cbClose":"बंद करें","cbNote":"यह सहायक तैयार जवाब ढूँढ़ता है। आपके खोज शब्द सहेजे नहीं जाते।"},"mn":{"cbFab":"Туслах","cbFabAria":"Хэрэгслийн хайрцгийн туслахыг нээх","cbSheetTitle":"Хэрэгслийн хайрцгийн туслах","cbSheetSub":"Асуудлаа сонгох эсвэл түлхүүр үгээр хайна уу. Өөрийн тоогоор тооцдог хэрэгсэл рүү таныг хүргэнэ.","cbSearchPh":"Хайх: Durunuri, НӨАТ, алдагдлын хувь…","cbSearchLabel":"Хайх үг","cbKwLabel":"Түгээмэл түлхүүр үг","cbKw1":"Durunuri","cbKw2":"НӨАТ","cbKw3":"Алдагдлын хувь","cbKw4":"Түрээс","cbKw5":"Хамтарсан худалдан авалт","cbKw6":"Баримт шалгалт","cbQuickH":"Юуны тухай санаа зовж байна?","cbQuick1":"💰 Өртөг, ашгийн тооцоо будлиантай байна","cbQuick2":"👥 Ажилтны цалин, тэтгэмжийг мэдмээр байна","cbQuick3":"🚨 Түрээс эсвэл алдагдал эрсдэлтэй юу?","cbQuick4":"🏪 Франчайз, бизнес эхлэх зөвлөгөө","cbResH":"Олдсон хариулт","cbResClear":"Хайлтыг арилгах","cbResEmpty":"Хайлтын үр дүн алга. Өөр үгээр асуугаарай эсвэл «Хайлтыг арилгах» дарж 20 практик асуултыг үзээрэй.","cbQaH":"20 практик асуулт","cbQaGuide":"Асуулт дээр дарахад хариулт нээгдэнэ (асуулт, хариулт солонгосоор). Дараа нь хэрэгсэл нээх товчоор өөрийн тоогоор тооцоолно уу.","cbCat1":"Өртөг ба ашиг","cbCat2":"Цалин ба тэтгэмж","cbCat3":"Түрээс ба данс","cbCat4":"Франчайз ба зах зээл","cbCat5":"Захиалгат хэрэгсэл ба хямд дэлгүүр","cbOpenTool":"Энэ хэрэгслийг нээх →","cbCtaH":"Илүү гүнзгий шийдэх үү?","cbCta1":"📋 Үнэгүй 15 минутын оношилгоо","cbCta2":"💬 KakaoTalk 1:1 чат","cbCta3":"🛒 Эзний хямд дэлгүүр","cbClose":"Хаах","cbNote":"Энэ туслах бэлтгэсэн хариултыг олж өгнө. Хайлтын үг хадгалагдахгүй."}};
   for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
 })();
+/* TK-CALC-I18N-2026-12-17 🧮 마진 계산기 % 환산·부가세 비교 — 17개국어 */
+(function(){
+  var ADD={"ko":{"c_note1":"위 순이익은 부가세 전 금액입니다. 부가세를 반영한 순이익은 아래 「부가세 적용 시」에서 비교하세요. 소득세·4대보험은 넣지 않았습니다. 수수료율은 정산서에 찍힌 실제 비율로 바꿔 보세요.","c_vatTitle":"부가세 적용 시","c_vatSub":"일반과세자 기준 · 판매가에 부가세 포함","c_vatOff":"미적용","c_vatOffS":"면세·간이","c_vatOn":"적용","c_vatOnS":"일반과세 10%","c_vatColNo":"부가세 미적용","c_vatColYes":"부가세 적용 후","c_vatRealM":"실질 마진율","c_vatOut":"매출세액","c_vatOutD":"판매가 ÷ 11","c_vatIn":"매입세액 공제","c_vatInD":"원가·수수료·부자재","c_vatPay":"납부 부가세","c_vatPayD":"매출세액 − 매입세액","c_vatRefund":"환급 대상","c_vatDeduct":"원가·수수료에 세금계산서 있음 (매입세액 공제)","c_vatNote":"판매가를 부가세 포함 금액으로 보고 계산했습니다. 세금계산서(적격증빙) 없는 매입과 면세 매입(농산물·노무비 등)은 공제되지 않습니다. 간이과세자는 업종별 부가율로 계산되어 실제 납부액이 다를 수 있습니다."},"en":{"c_note1":"The profit above is before VAT. Compare the after-VAT profit in the block below. Income tax and the four social insurances are not included. Change the fee rates to the actual rates on your settlement statement.","c_vatTitle":"With VAT","c_vatSub":"General taxable business · price includes VAT","c_vatOff":"Not applied","c_vatOffS":"Exempt · simplified","c_vatOn":"Applied","c_vatOnS":"General 10%","c_vatColNo":"Without VAT","c_vatColYes":"After VAT","c_vatRealM":"Real margin","c_vatOut":"Output VAT","c_vatOutD":"price ÷ 11","c_vatIn":"Input VAT credit","c_vatInD":"cost, fees, supplies","c_vatPay":"VAT to pay","c_vatPayD":"output − input","c_vatRefund":"Refund due","c_vatDeduct":"Cost and fees have tax invoices (claim input VAT)","c_vatNote":"Calculated treating the selling price as VAT-inclusive. Purchases without a tax invoice and exempt purchases (produce, labour) are not deductible. Simplified taxpayers use a sector rate, so the actual amount differs."},"ja":{"c_note1":"上の利益は消費税を差し引く前の金額です。消費税を反映した利益は下の「消費税を適用した場合」で比べてください。所得税・社会保険は含みません。手数料率は精算書の実際の率に変えてみてください。","c_vatTitle":"消費税を適用した場合","c_vatSub":"一般課税事業者・販売価格に消費税を含む","c_vatOff":"適用なし","c_vatOffS":"免税・簡易","c_vatOn":"適用","c_vatOnS":"一般10%","c_vatColNo":"消費税なし","c_vatColYes":"消費税適用後","c_vatRealM":"実質マージン率","c_vatOut":"売上税額","c_vatOutD":"販売価格 ÷ 11","c_vatIn":"仕入税額控除","c_vatInD":"原価・手数料・資材","c_vatPay":"納付消費税","c_vatPayD":"売上税額 − 仕入税額","c_vatRefund":"還付対象","c_vatDeduct":"原価・手数料に請求書あり（仕入税額控除）","c_vatNote":"販売価格を消費税込みとして計算しました。請求書（適格請求書）のない仕入と免税仕入（農産物・人件費など）は控除されません。簡易課税は業種別のみなし仕入率で計算するため、実際の納付額は異なります。"},"zh":{"c_note1":"上面的利润是未计增值税的金额。含增值税后的利润请看下方「适用增值税时」。未计入所得税和四大保险。手续费率请改成结算单上的实际比例。","c_vatTitle":"适用增值税时","c_vatSub":"一般纳税人 · 售价含增值税","c_vatOff":"不适用","c_vatOffS":"免税·简易","c_vatOn":"适用","c_vatOnS":"一般10%","c_vatColNo":"不含增值税","c_vatColYes":"含增值税后","c_vatRealM":"实际利润率","c_vatOut":"销项税额","c_vatOutD":"售价 ÷ 11","c_vatIn":"进项税额抵扣","c_vatInD":"成本·手续费·辅材","c_vatPay":"应缴增值税","c_vatPayD":"销项 − 进项","c_vatRefund":"可退税","c_vatDeduct":"成本·手续费有发票（抵扣进项）","c_vatNote":"已将售价视为含税金额计算。没有发票的采购和免税采购（农产品、人工费等）不能抵扣。简易征收按行业征收率计算，实际缴纳额会不同。"},"zh-TW":{"c_note1":"上面的利潤是未計營業稅的金額。含營業稅後的利潤請看下方「適用營業稅時」。未計入所得稅與四大保險。手續費率請改成結算單上的實際比例。","c_vatTitle":"適用營業稅時","c_vatSub":"一般課稅 · 售價含營業稅","c_vatOff":"不適用","c_vatOffS":"免稅·簡易","c_vatOn":"適用","c_vatOnS":"一般10%","c_vatColNo":"不含營業稅","c_vatColYes":"含營業稅後","c_vatRealM":"實質利潤率","c_vatOut":"銷項稅額","c_vatOutD":"售價 ÷ 11","c_vatIn":"進項稅額扣抵","c_vatInD":"成本·手續費·耗材","c_vatPay":"應繳營業稅","c_vatPayD":"銷項 − 進項","c_vatRefund":"可退稅","c_vatDeduct":"成本·手續費有發票（扣抵進項）","c_vatNote":"已將售價視為含稅金額計算。沒有發票的採購與免稅採購（農產品、人工費等）不能扣抵。簡易課稅依行業稅率計算，實際繳納額會不同。"},"es":{"c_note1":"El beneficio de arriba es antes de IVA. Compare el beneficio con IVA en el bloque inferior. No incluye IRPF ni la seguridad social. Cambie las comisiones por las reales de su liquidación.","c_vatTitle":"Con IVA","c_vatSub":"Régimen general · el precio incluye IVA","c_vatOff":"Sin aplicar","c_vatOffS":"Exento · simplificado","c_vatOn":"Aplicado","c_vatOnS":"General 10%","c_vatColNo":"Sin IVA","c_vatColYes":"Tras IVA","c_vatRealM":"Margen real","c_vatOut":"IVA repercutido","c_vatOutD":"precio ÷ 11","c_vatIn":"IVA deducible","c_vatInD":"coste, comisiones, materiales","c_vatPay":"IVA a pagar","c_vatPayD":"repercutido − deducible","c_vatRefund":"A devolver","c_vatDeduct":"Coste y comisiones con factura (deducir IVA)","c_vatNote":"Se calcula tomando el precio como IVA incluido. Las compras sin factura y las exentas (productos agrícolas, mano de obra) no son deducibles. El régimen simplificado usa un tipo por sector, así que el importe real varía."},"fr":{"c_note1":"Le bénéfice ci-dessus est avant TVA. Comparez le bénéfice après TVA dans le bloc ci-dessous. L'impôt sur le revenu et les cotisations sociales ne sont pas inclus. Remplacez les taux par ceux de votre relevé.","c_vatTitle":"Avec TVA","c_vatSub":"Régime normal · prix TTC","c_vatOff":"Non appliquée","c_vatOffS":"Exonéré · simplifié","c_vatOn":"Appliquée","c_vatOnS":"Normal 10%","c_vatColNo":"Hors TVA","c_vatColYes":"Après TVA","c_vatRealM":"Marge réelle","c_vatOut":"TVA collectée","c_vatOutD":"prix ÷ 11","c_vatIn":"TVA déductible","c_vatInD":"coût, commissions, fournitures","c_vatPay":"TVA à payer","c_vatPayD":"collectée − déductible","c_vatRefund":"Crédit de TVA","c_vatDeduct":"Coût et commissions avec facture (TVA déductible)","c_vatNote":"Le prix est considéré TTC. Les achats sans facture et les achats exonérés (produits agricoles, main-d'œuvre) ne sont pas déductibles. Le régime simplifié applique un taux par secteur : le montant réel diffère."},"de":{"c_note1":"Der Gewinn oben ist vor Umsatzsteuer. Vergleichen Sie den Gewinn nach USt. im Block unten. Einkommensteuer und Sozialabgaben sind nicht enthalten. Setzen Sie die Gebührensätze aus Ihrer Abrechnung ein.","c_vatTitle":"Mit Umsatzsteuer","c_vatSub":"Regelbesteuerung · Preis inkl. USt.","c_vatOff":"Nicht angewandt","c_vatOffS":"Befreit · pauschal","c_vatOn":"Angewandt","c_vatOnS":"Regel 10%","c_vatColNo":"Ohne USt.","c_vatColYes":"Nach USt.","c_vatRealM":"Echte Marge","c_vatOut":"Umsatzsteuer","c_vatOutD":"Preis ÷ 11","c_vatIn":"Vorsteuerabzug","c_vatInD":"Kosten, Gebühren, Material","c_vatPay":"Zu zahlende USt.","c_vatPayD":"USt. − Vorsteuer","c_vatRefund":"Erstattung","c_vatDeduct":"Kosten und Gebühren mit Rechnung (Vorsteuer abziehen)","c_vatNote":"Der Preis wird als Bruttobetrag gerechnet. Einkäufe ohne Rechnung und steuerfreie Einkäufe (Agrarprodukte, Löhne) sind nicht abziehbar. Pauschalbesteuerte nutzen einen Branchensatz, der tatsächliche Betrag weicht ab."},"vi":{"c_note1":"Lợi nhuận trên là trước VAT. So sánh lợi nhuận sau VAT ở khối bên dưới. Chưa gồm thuế thu nhập và bảo hiểm. Hãy đổi tỷ lệ phí theo con số thực trên bảng đối soát.","c_vatTitle":"Khi áp VAT","c_vatSub":"Phương pháp khấu trừ · giá đã gồm VAT","c_vatOff":"Không áp dụng","c_vatOffS":"Miễn · trực tiếp","c_vatOn":"Áp dụng","c_vatOnS":"Thông thường 10%","c_vatColNo":"Chưa có VAT","c_vatColYes":"Sau VAT","c_vatRealM":"Biên lợi nhuận thực","c_vatOut":"VAT đầu ra","c_vatOutD":"giá ÷ 11","c_vatIn":"VAT đầu vào được khấu trừ","c_vatInD":"giá vốn, phí, vật tư","c_vatPay":"VAT phải nộp","c_vatPayD":"đầu ra − đầu vào","c_vatRefund":"Được hoàn","c_vatDeduct":"Giá vốn và phí có hóa đơn (khấu trừ VAT)","c_vatNote":"Tính theo giá bán đã gồm VAT. Mua không có hóa đơn và mua miễn thuế (nông sản, nhân công) không được khấu trừ. Tính trực tiếp dùng tỷ lệ theo ngành nên số thực nộp sẽ khác."},"th":{"c_note1":"กำไรข้างบนเป็นยอดก่อน VAT กำไรหลังหัก VAT ดูได้ที่บล็อกด้านล่าง ยังไม่รวมภาษีเงินได้และประกันสังคม ปรับอัตราค่าธรรมเนียมเป็นอัตราจริงในใบสรุปยอด","c_vatTitle":"เมื่อคิด VAT","c_vatSub":"ภาษีมูลค่าเพิ่มแบบทั่วไป · ราคารวม VAT","c_vatOff":"ไม่คิด","c_vatOffS":"ยกเว้น · เหมารวม","c_vatOn":"คิด","c_vatOnS":"ทั่วไป 10%","c_vatColNo":"ไม่รวม VAT","c_vatColYes":"หลังหัก VAT","c_vatRealM":"อัตรากำไรจริง","c_vatOut":"ภาษีขาย","c_vatOutD":"ราคา ÷ 11","c_vatIn":"ภาษีซื้อที่หักได้","c_vatInD":"ต้นทุน ค่าธรรมเนียม วัสดุ","c_vatPay":"VAT ที่ต้องชำระ","c_vatPayD":"ภาษีขาย − ภาษีซื้อ","c_vatRefund":"ขอคืนได้","c_vatDeduct":"ต้นทุนและค่าธรรมเนียมมีใบกำกับ (หักภาษีซื้อ)","c_vatNote":"คำนวณโดยถือว่าราคาขายรวม VAT แล้ว การซื้อที่ไม่มีใบกำกับและการซื้อที่ยกเว้น (ผลผลิตเกษตร ค่าแรง) หักไม่ได้ ผู้เสียภาษีแบบเหมาจ่ายใช้อัตราตามประเภทกิจการ ยอดจริงจึงต่างได้"},"id":{"c_note1":"Laba di atas sebelum PPN. Bandingkan laba setelah PPN di blok bawah. Belum termasuk PPh dan jaminan sosial. Ganti tarif komisi dengan angka nyata di laporan penyelesaian.","c_vatTitle":"Dengan PPN","c_vatSub":"Pemungut umum · harga termasuk PPN","c_vatOff":"Tidak diterapkan","c_vatOffS":"Bebas · sederhana","c_vatOn":"Diterapkan","c_vatOnS":"Umum 10%","c_vatColNo":"Tanpa PPN","c_vatColYes":"Setelah PPN","c_vatRealM":"Margin nyata","c_vatOut":"PPN keluaran","c_vatOutD":"harga ÷ 11","c_vatIn":"PPN masukan dikreditkan","c_vatInD":"biaya, komisi, bahan","c_vatPay":"PPN terutang","c_vatPayD":"keluaran − masukan","c_vatRefund":"Dapat direstitusi","c_vatDeduct":"Biaya dan komisi berfaktur pajak (kreditkan PPN)","c_vatNote":"Harga dianggap sudah termasuk PPN. Pembelian tanpa faktur dan pembelian bebas PPN (hasil tani, upah) tidak dapat dikreditkan. Pedagang kecil memakai tarif per sektor, jumlah nyata bisa berbeda."},"pt":{"c_note1":"O lucro acima é antes de IVA. Compare o lucro com IVA no bloco abaixo. IRS e segurança social não estão incluídos. Troque as taxas pelas reais do seu extrato.","c_vatTitle":"Com IVA","c_vatSub":"Regime normal · preço com IVA","c_vatOff":"Não aplicado","c_vatOffS":"Isento · simplificado","c_vatOn":"Aplicado","c_vatOnS":"Normal 10%","c_vatColNo":"Sem IVA","c_vatColYes":"Após IVA","c_vatRealM":"Margem real","c_vatOut":"IVA a recolher","c_vatOutD":"preço ÷ 11","c_vatIn":"IVA dedutível","c_vatInD":"custo, taxas, materiais","c_vatPay":"IVA a pagar","c_vatPayD":"a recolher − dedutível","c_vatRefund":"A devolver","c_vatDeduct":"Custo e taxas com fatura (deduzir IVA)","c_vatNote":"O preço é tratado como com IVA incluído. Compras sem fatura e isentas (produtos agrícolas, mão de obra) não são dedutíveis. O regime simplificado usa taxa por setor, pelo que o valor real difere."},"it":{"c_note1":"Il profitto sopra è al netto di IVA esclusa. Confronta il profitto dopo IVA nel blocco sotto. IRPEF e contributi non sono inclusi. Sostituisci le commissioni con quelle reali dell'estratto conto.","c_vatTitle":"Con IVA","c_vatSub":"Regime ordinario · prezzo IVA inclusa","c_vatOff":"Non applicata","c_vatOffS":"Esenzione · forfettario","c_vatOn":"Applicata","c_vatOnS":"Ordinario 10%","c_vatColNo":"Senza IVA","c_vatColYes":"Dopo IVA","c_vatRealM":"Margine reale","c_vatOut":"IVA a debito","c_vatOutD":"prezzo ÷ 11","c_vatIn":"IVA detraibile","c_vatInD":"costo, commissioni, materiali","c_vatPay":"IVA da versare","c_vatPayD":"debito − detraibile","c_vatRefund":"Credito IVA","c_vatDeduct":"Costo e commissioni con fattura (detrarre IVA)","c_vatNote":"Il prezzo è considerato IVA inclusa. Gli acquisti senza fattura e quelli esenti (prodotti agricoli, manodopera) non sono detraibili. Il forfettario usa un coefficiente per settore, quindi l'importo reale cambia."},"ru":{"c_note1":"Прибыль выше указана без вычета НДС. Сравните прибыль с НДС в блоке ниже. Налог на доходы и социальные взносы не учтены. Замените ставки на фактические из выписки.","c_vatTitle":"С НДС","c_vatSub":"Общий режим · цена включает НДС","c_vatOff":"Не применяется","c_vatOffS":"Освобождён · упрощённый","c_vatOn":"Применяется","c_vatOnS":"Общий 10%","c_vatColNo":"Без НДС","c_vatColYes":"После НДС","c_vatRealM":"Реальная маржа","c_vatOut":"НДС к начислению","c_vatOutD":"цена ÷ 11","c_vatIn":"НДС к вычету","c_vatInD":"себестоимость, комиссии, материалы","c_vatPay":"НДС к уплате","c_vatPayD":"начисленный − вычет","c_vatRefund":"К возмещению","c_vatDeduct":"Себестоимость и комиссии со счётом-фактурой (вычет НДС)","c_vatNote":"Цена считается включающей НДС. Покупки без счёта-фактуры и освобождённые (сельхозпродукция, оплата труда) к вычету не принимаются. На упрощённом режиме применяется ставка по отрасли, итог будет другим."},"ar":{"c_note1":"الربح أعلاه قبل الضريبة. قارن الربح بعد الضريبة في الكتلة أدناه. لا يشمل ضريبة الدخل والتأمينات. غيّر نسب الرسوم إلى النسب الفعلية في كشف التسوية.","c_vatTitle":"مع تطبيق الضريبة","c_vatSub":"خاضع للنظام العام · السعر شامل الضريبة","c_vatOff":"غير مطبقة","c_vatOffS":"معفى · مبسّط","c_vatOn":"مطبقة","c_vatOnS":"عام 10%","c_vatColNo":"بدون ضريبة","c_vatColYes":"بعد الضريبة","c_vatRealM":"الهامش الفعلي","c_vatOut":"ضريبة المخرجات","c_vatOutD":"السعر ÷ 11","c_vatIn":"ضريبة المدخلات القابلة للخصم","c_vatInD":"التكلفة والرسوم والمواد","c_vatPay":"الضريبة المستحقة","c_vatPayD":"المخرجات − المدخلات","c_vatRefund":"قابلة للاسترداد","c_vatDeduct":"التكلفة والرسوم بفاتورة ضريبية (خصم المدخلات)","c_vatNote":"حُسب السعر على أنه شامل الضريبة. المشتريات بلا فاتورة والمشتريات المعفاة (المنتجات الزراعية، الأجور) غير قابلة للخصم. النظام المبسّط يستخدم نسبة حسب القطاع، لذا يختلف المبلغ الفعلي."},"hi":{"c_note1":"ऊपर का लाभ वैट से पहले है। वैट के बाद का लाभ नीचे के ब्लॉक में देखें। आयकर और सामाजिक बीमा शामिल नहीं हैं। शुल्क दरों को अपने स्टेटमेंट की वास्तविक दरों से बदलें।","c_vatTitle":"वैट सहित","c_vatSub":"सामान्य कर योग्य · कीमत में वैट शामिल","c_vatOff":"लागू नहीं","c_vatOffS":"मुक्त · सरलीकृत","c_vatOn":"लागू","c_vatOnS":"सामान्य 10%","c_vatColNo":"वैट के बिना","c_vatColYes":"वैट के बाद","c_vatRealM":"वास्तविक मार्जिन","c_vatOut":"आउटपुट वैट","c_vatOutD":"कीमत ÷ 11","c_vatIn":"इनपुट वैट क्रेडिट","c_vatInD":"लागत, शुल्क, सामग्री","c_vatPay":"देय वैट","c_vatPayD":"आउटपुट − इनपुट","c_vatRefund":"वापसी योग्य","c_vatDeduct":"लागत और शुल्क पर बिल है (इनपुट वैट क्रेडिट)","c_vatNote":"कीमत को वैट सहित माना गया है। बिना बिल की खरीद और मुक्त खरीद (कृषि उत्पाद, मजदूरी) पर क्रेडिट नहीं मिलता। सरलीकृत व्यवस्था में क्षेत्र दर लागू होती है, इसलिए वास्तविक राशि भिन्न होगी।"},"mn":{"c_note1":"Дээрх ашиг НӨАТ-аас өмнөх дүн. НӨАТ-ын дараах ашгийг доорх блокоос харьцуулна уу. Орлогын татвар, нийгмийн даатгал ороогүй. Шимтгэлийн хувийг тооцооны хуудасны бодит хувиар сольж үзээрэй.","c_vatTitle":"НӨАТ-тай","c_vatSub":"Ерөнхий татвар · үнэд НӨАТ багтсан","c_vatOff":"Хэрэглэхгүй","c_vatOffS":"Чөлөөлөгдсөн · хялбаршуулсан","c_vatOn":"Хэрэглэнэ","c_vatOnS":"Ерөнхий 10%","c_vatColNo":"НӨАТ-гүй","c_vatColYes":"НӨАТ-ын дараа","c_vatRealM":"Бодит ашгийн хувь","c_vatOut":"Гарах НӨАТ","c_vatOutD":"үнэ ÷ 11","c_vatIn":"Орох НӨАТ-ын хөнгөлөлт","c_vatInD":"өртөг, шимтгэл, материал","c_vatPay":"Төлөх НӨАТ","c_vatPayD":"гарах − орох","c_vatRefund":"Буцаан авах","c_vatDeduct":"Өртөг, шимтгэлд нэхэмжлэх байгаа (орох НӨАТ хасах)","c_vatNote":"Үнийг НӨАТ багтсан гэж тооцов. Нэхэмжлэхгүй худалдан авалт, чөлөөлөгдсөн авалт (хөдөө аж ахуйн бүтээгдэхүүн, хөдөлмөрийн хөлс) хасагдахгүй. Хялбаршуулсан татварт салбарын хувь хэрэглэдэг тул бодит дүн өөр байна."}};
+  for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
+})();
 (function(){
   var LS='tk.lang';
   function t(k){ var d=I18N[lang]||I18N.ko; return (d&&d[k]!=null)?d[k]:(I18N.ko[k]||''); }
@@ -18377,6 +18556,10 @@ ko:{
   var sel=document.getElementById('langSel');
   if(sel) sel.addEventListener('change', function(){ applyLang(this.value, true); });
   var saved=null; try{ saved=localStorage.getItem(LS); }catch(e){}
+  (function(){
+    var B={ko:'우리 가게 챗봇',en:'Shop chatbot',ja:'店のチャット',zh:'店铺聊天','zh-TW':'店面聊天',es:'Chatbot del local',fr:'Chatbot du commerce',de:'Shop-Chatbot',vi:'Chatbot của quán',th:'แชทบอทร้าน',id:'Chatbot toko',pt:'Chatbot do negócio',it:'Chatbot del locale',ru:'Чат-бот заведения',ar:'روبوت المتجر',hi:'दुकान चैटबॉट',mn:'Дэлгүүрийн чатбот'};
+    for(var k in B){ if(I18N[k]) I18N[k].botNav = B[k]; }
+  })();
   applyLang(saved||'ko', false);
 
   var jt=document.getElementById('jumpTop'), jb=document.getElementById('jumpBottom');
