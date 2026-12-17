@@ -477,7 +477,7 @@ html[dir="rtl"] .brand{letter-spacing:0}
       <div class="pvWrap">
         <div class="pvStage" id="pvStage" data-mode="phone">
           <div class="pvInner" id="pvInner">
-            <iframe id="pvFrame" title="홈페이지 미리보기" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+            <iframe id="pvFrame" title="홈페이지 미리보기"></iframe>
           </div>
         </div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px">
@@ -883,7 +883,8 @@ var SHELL = "<!doctype html>\n<html lang=\"ko\" dir=\"ltr\">\n<head>\n<meta char
   function buildHtml() {
     var doc = new DOMParser().parseFromString(SHELL, 'text/html');
     applyTo(doc, data);
-    return '<!doctype html>\n' + doc.documentElement.outerHTML;
+    var out = doc.documentElement.outerHTML.replace(/\sdata-sig="[^"]*"/g, '');
+    return '<!doctype html>\n' + out;
   }
   function fileName() {
     if (data.file === 'named') {
