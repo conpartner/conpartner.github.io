@@ -2033,6 +2033,30 @@ var T = {
   };
   for (var k in X) if (T[k]) T[k].guestBad = X[k];
 })();
+
+/* 가게 이름이 없을 때의 인사말 */
+(function () {
+  var X = {
+    ko: '안녕하세요! 궁금한 것을 눌러 주세요.',
+    en: 'Hello! Tap what you would like to know.',
+    ja: 'こんにちは！知りたいことを押してください。',
+    zh: '您好！请点击您想了解的内容。',
+    'zh-TW': '您好！請點選您想了解的事。',
+    es: '¡Hola! Toca lo que quieras saber.',
+    fr: 'Bonjour ! Touchez ce que vous voulez savoir.',
+    de: 'Hallo! Tippe an, was du wissen möchtest.',
+    vi: 'Xin chào! Hãy chạm vào điều bạn muốn biết.',
+    th: 'สวัสดีค่ะ แตะสิ่งที่อยากรู้ได้เลย',
+    id: 'Halo! Ketuk yang ingin Anda ketahui.',
+    pt: 'Olá! Toque no que quiser saber.',
+    it: 'Ciao! Tocca quello che vuoi sapere.',
+    ru: 'Здравствуйте! Нажмите то, что хотите узнать.',
+    ar: 'مرحبًا! اضغط ما تريد معرفته.',
+    hi: 'नमस्ते! जो जानना चाहें उसे दबाएँ।',
+    mn: 'Сайн байна уу! Мэдэхийг хүссэн зүйлээ дарна уу.'
+  };
+  for (var k in X) if (T[k]) T[k].guestHiNoName = X[k];
+})();
 </script>
 <script>/* ===== 화면 ===== */
 (function () {
@@ -2467,15 +2491,19 @@ var T = {
     paintState();
     var box = $('#pvChat');
     if (box && box.children.length === 1) {
-      box.children[0].textContent = String(L('guestHi')).replace('{n}', shop.name || '—');
+      box.children[0].textContent = greeting();
     }
+  }
+
+  function greeting() {
+    return shop.name ? String(L('guestHi')).replace('{n}', shop.name) : L('guestHiNoName');
   }
 
   function resetPreviewChat() {
     var box = $('#pvChat');
     if (!box) return;
     box.innerHTML = '';
-    bubble(box, String(L('guestHi')).replace('{n}', shop.name || '—'), false);
+    bubble(box, greeting(), false);
   }
 
   $('#pvForm').addEventListener('submit', function (ev) {
@@ -2626,7 +2654,7 @@ var T = {
       renderGuestTexts();
       return;
     }
-    bubble(box, String(L('guestHi')).replace('{n}', shop.name || '—'), false);
+    bubble(box, greeting(), false);
     renderGuestTexts();
   }
 
