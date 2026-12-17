@@ -1,0 +1,2660 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 가게 전용 챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 피클 스튜디오</title>
+<meta name="description" content="가게 정보 다섯 칸만 넣으면 손님용 챗봇이 3분 만에 완성됩니다. 업종 템플릿, 붙여넣기·음성 자동 정리, 손님용 링크와 QR까지 서버 없이 무료로 만드세요.">
+<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<link rel="canonical" href="https://conpartner.github.io/chatbot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
+<meta property="og:title" content="우리 가게 전용 챗봇 만들기 | 3분 완성">
+<meta property="og:description" content="가게 정보 다섯 칸으로 손님용 챗봇을 만들고 링크·QR로 바로 배포하세요. 서버비 0원.">
+<meta property="og:url" content="https://conpartner.github.io/chatbot.html">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+/* ── 색·글꼴 ───────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+  --bg:#FFFBF6; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#FFF4E9; --ink:#1B1813; --body:#3E3A33;
+  --muted:#7A736A; --line:#EADFD1; --line2:#D9C9B5;
+  --accent:#EA580C; --accent2:#B45309; --accent-soft:#FFEBDC; --accent-line:rgba(234,88,12,.35);
+  --ok:#15803D; --ok-soft:#EAF7EE; --warn:#B91C1C; --warn-soft:#FDECEC;
+  --bot:#FFFFFF; --me:#EA580C; --me-ink:#FFFFFF;
+  --radius:20px;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif;
+  --display:"Jua","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#15120F; --bg2:#1C1814; --card:#211C17; --card2:#2A231C; --ink:#F6F0E7; --body:#DED6CA;
+    --muted:#A69C8E; --line:#3A322A; --line2:#4A4036;
+    --accent:#FF8A3D; --accent2:#FFB077; --accent-soft:#3A2415; --accent-line:rgba(255,138,61,.4);
+    --ok:#4ADE80; --ok-soft:#17301F; --warn:#F87171; --warn-soft:#3A1B1B;
+    --bot:#2A231C; --me:#FF8A3D; --me-ink:#1B1208;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+html[data-fs="16"]{font-size:16px} html[data-fs="18"]{font-size:18px} html[data-fs="19"]{font-size:19px}
+html[data-fs="20"]{font-size:20px} html[data-fs="21"]{font-size:21px} html[data-fs="22"]{font-size:22px}
+html[data-fs="23"]{font-size:23px} html[data-fs="24"]{font-size:24px}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);line-height:1.6;
+  background-image:repeating-linear-gradient(45deg,rgba(180,83,9,.045) 0 2px,transparent 2px 9px);
+  -webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+a{color:var(--accent2)}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
+.k{font-family:var(--display);font-weight:400}
+
+/* ── 상단 바 ───────────────────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+.top-in{max-width:680px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.cell{display:flex;align-items:center;justify-content:center;gap:2px;height:42px;min-width:0;
+  border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);padding:0 4px}
+.fsb{width:34px;height:32px;border:0;background:transparent;border-radius:9px;font-weight:800;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.fsb i{font-style:normal;font-size:.8em;vertical-align:super;margin-left:1px}
+.fsb:active{background:var(--accent-soft)}
+.fsv{font-size:.8rem;font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.langsel{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
+  padding:0 6px;font-size:.72rem;font-weight:700;color:var(--ink);appearance:none;text-align:center}
+.resetb{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
+  font-size:.74rem;font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── 제목 ──────────────────────────────────────────────────────────── */
+.hero{padding:20px 0 4px}
+.ttl{font-family:var(--display);font-size:1.72rem;line-height:1.24;color:var(--ink);margin:0;letter-spacing:-.02em}
+.sub{margin:8px 0 0;font-size:.86rem;color:var(--muted);line-height:1.55}
+
+/* ── 단계 카드 ──────────────────────────────────────────────────────── */
+.step{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:14px 14px 16px;position:relative;overflow:hidden}
+.step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);opacity:.85}
+.step-h{display:flex;gap:8px;align-items:baseline;margin:0 0 4px}
+.step-n{flex:0 0 auto;font-family:var(--display);font-size:1.15rem;color:var(--accent);line-height:1}
+.step-t{margin:0;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.42;letter-spacing:-.01em}
+.step-s{margin:0 0 12px;font-size:.78rem;color:var(--muted);line-height:1.55}
+
+/* 템플릿 칩 */
+.tplrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity;min-width:0}
+.tplrow::-webkit-scrollbar{height:0}
+.tpl{flex:0 0 auto;scroll-snap-align:start;border:1.5px solid var(--line2);background:var(--bg2);border-radius:14px;
+  padding:9px 13px;font-size:.82rem;font-weight:800;color:var(--ink);display:flex;flex-direction:column;gap:2px;align-items:flex-start}
+.tpl em{font-style:normal;font-size:1.05rem;line-height:1}
+.tpl[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft)}
+
+/* 입력 */
+.field{margin-top:11px}
+.field:first-of-type{margin-top:0}
+.lab{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin:0 0 5px}
+.inp{width:100%;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);color:var(--ink);
+  padding:11px 12px;font-size:.9rem;line-height:1.5;min-height:46px}
+textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
+.inp:focus{outline:3px solid var(--accent-soft);border-color:var(--accent);outline-offset:0}
+.inp::placeholder{color:var(--muted);opacity:.85}
+.inrow{display:flex;gap:8px;align-items:flex-start;min-width:0}
+.inrow > .grow{flex:1 1 auto;min-width:0}
+
+/* 메뉴 줄 */
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 5.4rem 38px;gap:6px;margin-top:7px;align-items:center;min-width:0}
+.mrow .inp{min-height:42px;padding:8px 10px;font-size:.86rem}
+.mdel{height:38px;border:1.5px solid var(--line2);background:var(--bg2);border-radius:11px;color:var(--muted);font-size:.9rem;font-weight:800}
+.addrow{margin-top:9px;border:1.5px dashed var(--line2);background:transparent;border-radius:12px;
+  padding:9px 12px;font-size:.8rem;font-weight:800;color:var(--accent2);width:100%}
+
+/* 음성 버튼 */
+.vbtn{flex:0 0 auto;height:46px;min-width:46px;border:1.5px solid var(--accent-line);background:var(--accent-soft);
+  color:var(--accent2);border-radius:13px;font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;
+  justify-content:center;gap:4px;padding:0 10px;white-space:nowrap}
+.vbtn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.vhint{margin:7px 0 0;font-size:.72rem;color:var(--muted);line-height:1.5}
+.vhint[hidden]{display:none}
+
+/* 큰 버튼 */
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:52px;border:0;border-radius:15px;
+  background:var(--accent);color:#fff;font-size:.95rem;font-weight:800;margin-top:12px;
+  box-shadow:0 6px 16px rgba(234,88,12,.22)}
+.bigbtn:active{transform:translateY(1px)}
+.bigbtn.ghost{background:var(--bg2);color:var(--ink);border:1.5px solid var(--line2);box-shadow:none}
+.bigbtn.sub{background:var(--card2);color:var(--accent2);border:1.5px solid var(--accent-line);box-shadow:none}
+.msg{margin:9px 0 0;font-size:.78rem;line-height:1.55;padding:9px 11px;border-radius:12px;background:var(--card2);
+  color:var(--ink);border:1px solid var(--line)}
+.msg[hidden]{display:none}
+.msg.ok{background:var(--ok-soft);border-color:rgba(21,128,61,.3);color:var(--ok)}
+.msg.warn{background:var(--warn-soft);border-color:rgba(185,28,28,.28);color:var(--warn)}
+
+/* Q&A 접이식 */
+.qa{border:1.5px solid var(--line);border-radius:14px;background:var(--bg2);margin-top:8px;overflow:hidden}
+.qa:first-of-type{margin-top:2px}
+.qah{display:flex;gap:8px;align-items:center;width:100%;border:0;background:transparent;text-align:left;
+  padding:11px 12px;font-size:.84rem;font-weight:800;color:var(--ink);line-height:1.45}
+.qah .qt{flex:1 1 auto;min-width:0}
+.qah .tg{flex:0 0 auto;font-size:.62rem;font-weight:800;color:var(--accent2);background:var(--accent-soft);
+  border-radius:999px;padding:2px 7px;white-space:nowrap}
+.qah .arw{flex:0 0 auto;color:var(--muted);font-size:.8rem;transition:transform .18s}
+.qa[data-open="1"] .qah .arw{transform:rotate(180deg)}
+.qab{display:none;padding:0 12px 12px}
+.qa[data-open="1"] .qab{display:block}
+.qab .field{margin-top:8px}
+.qab .inp{font-size:.84rem}
+.rowdel{margin-top:8px;border:1.5px solid var(--line2);background:transparent;border-radius:11px;color:var(--warn);
+  font-size:.76rem;font-weight:800;padding:7px 11px}
+.emptyqa{margin:6px 0 0;padding:12px;border:1.5px dashed var(--line2);border-radius:13px;font-size:.78rem;color:var(--muted)}
+
+/* 미리보기 (손님 화면) */
+.pv{border:1.5px solid var(--line2);border-radius:20px;background:var(--bg2);overflow:hidden;margin-top:4px}
+.pvhead{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);color:#fff;padding:11px 13px}
+.pvname{font-family:var(--display);font-size:1rem;line-height:1.3;margin:0}
+.pvstate{font-size:.7rem;opacity:.92;margin:2px 0 0}
+.pvchat{padding:11px;display:flex;flex-direction:column;gap:8px;max-height:19rem;overflow-y:auto;background:var(--bg)}
+.bub{max-width:88%;padding:9px 12px;font-size:.82rem;line-height:1.5;white-space:pre-line;border-radius:14px;
+  border:1.5px solid var(--line);background:var(--bot);color:var(--ink);align-self:flex-start}
+.bub.me{align-self:flex-end;background:var(--me);color:var(--me-ink);border-color:transparent;border-bottom-right-radius:5px}
+.bub.bot{border-bottom-left-radius:5px}
+.pvquick{display:flex;gap:6px;flex-wrap:wrap;padding:0 11px 10px;background:var(--bg)}
+.qbtn{border:1.5px solid var(--accent-line);background:var(--card);color:var(--accent2);border-radius:999px;
+  padding:7px 11px;font-size:.74rem;font-weight:800;white-space:nowrap}
+.qbtn:active{background:var(--accent-soft)}
+.pvin{display:flex;gap:6px;padding:10px 11px;border-top:1px solid var(--line);background:var(--bg2)}
+.pvin .inp{min-height:42px;padding:8px 10px;font-size:.82rem;flex:1 1 auto;min-width:0}
+.pvin button{flex:0 0 auto;border:0;border-radius:11px;background:var(--accent);color:#fff;font-size:.78rem;font-weight:800;padding:0 13px}
+
+/* 배포 */
+.linkout{width:100%;min-height:74px;font-family:var(--mono);font-size:.68rem;line-height:1.45;white-space:pre-wrap;
+  word-break:break-all;background:var(--card2);border:1.5px dashed var(--line2);border-radius:13px;color:var(--body);
+  padding:10px;resize:vertical}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.duo .bigbtn{margin-top:0;height:48px;font-size:.82rem}
+.qrwrap{display:flex;gap:12px;align-items:flex-start;margin-top:12px;min-width:0}
+.qrbox{flex:0 0 auto;width:min(46vw,168px);border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:6px}
+.qrbox svg{display:block;width:100%;height:auto}
+.qrside{flex:1 1 auto;min-width:0}
+.qrside p{margin:0 0 8px;font-size:.74rem;color:var(--muted);line-height:1.5;word-break:break-all}
+
+/* CTA */
+.cta{background:linear-gradient(158deg,#FFB340 0%,#FF6A3D 60%,#E23B2E 100%);color:#fff;border:0}
+.cta::before{display:none}
+.cta .step-t{color:#fff}
+.cta .step-s{color:rgba(255,255,255,.92)}
+.cta .bigbtn{background:#fff;color:#8A2B0B;box-shadow:none}
+.cta .bigbtn.ghost{background:rgba(255,255,255,.16);color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.cta .note{margin:9px 0 0;font-size:.72rem;color:rgba(255,255,255,.9)}
+
+/* 사용 설명서 */
+.man{margin-top:16px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.manh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:14px}
+.manh b{flex:1 1 auto;min-width:0;font-size:.92rem;color:var(--ink);font-weight:800}
+.manh .arw{color:var(--muted);font-size:.85rem;transition:transform .18s}
+.man[data-open="1"] .manh .arw{transform:rotate(180deg)}
+.manb{display:none;padding:0 14px 14px}
+.man[data-open="1"] .manb{display:block}
+.manb ol{margin:0 0 10px;padding-left:1.25rem;font-size:.82rem;line-height:1.62;color:var(--body)}
+.manb dt{font-size:.82rem;font-weight:800;color:var(--ink);margin-top:10px}
+.manb dd{margin:3px 0 0;font-size:.8rem;color:var(--body);line-height:1.6}
+.foot{margin:18px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6;text-align:center}
+
+/* 상하 이동 */
+.jump{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:8px}
+.jump button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:var(--bg2);
+  color:var(--accent2);font-size:.9rem;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+.jump button[hidden]{display:none}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:#221C15;color:#fff;font-size:.8rem;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;
+  transition:opacity .2s,transform .2s;pointer-events:none;z-index:80;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* 확인 줄 */
+.confirm{display:none;margin-top:10px;padding:11px;border:1.5px solid var(--accent-line);border-radius:13px;background:var(--accent-soft)}
+.confirm.on{display:block}
+.confirm p{margin:0 0 8px;font-size:.8rem;font-weight:800;color:var(--ink)}
+.confirm .duo{margin-top:0}
+
+/* ── 손님용 화면 ───────────────────────────────────────────────────── */
+.guest{display:none;min-height:100dvh;flex-direction:column}
+body[data-mode="guest"] .guest{display:flex}
+body[data-mode="guest"] .editor{display:none}
+body[data-mode="guest"]{background:var(--bg)}
+.ghead{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);color:#fff;
+  padding:calc(16px + env(safe-area-inset-top)) 16px 14px;position:sticky;top:0;z-index:20}
+.ghead-in{max-width:680px;margin:0 auto}
+.gname{font-family:var(--display);font-size:1.22rem;margin:0;line-height:1.3}
+.gstate{font-size:.76rem;margin:4px 0 0;opacity:.94;white-space:pre-line}
+.gchat{flex:1 1 auto;display:flex;flex-direction:column;gap:9px;padding:14px 16px 8px;overflow-y:auto;
+  max-width:680px;width:100%;margin:0 auto;min-height:0;flex-grow:1}
+.gchat .bub{font-size:.9rem;max-width:92%}
+.gquick{display:flex;gap:7px;flex-wrap:wrap;padding:4px 16px 8px;max-width:680px;width:100%;margin:0 auto}
+.gquick .qbtn{font-size:.82rem;padding:9px 13px;background:var(--card)}
+.gin{display:flex;gap:7px;padding:8px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg2);
+  border-top:1px solid var(--line);position:sticky;bottom:0}
+.gin-in{display:flex;gap:7px;max-width:680px;margin:0 auto;width:100%}
+.gin .inp{flex:1 1 auto;min-width:0;height:48px;font-size:.92rem}
+.gsend{flex:0 0 auto;border:0;border-radius:13px;background:var(--accent);color:#fff;font-weight:800;font-size:.88rem;padding:0 16px}
+.gfoot{padding:0 16px 6px;text-align:center;font-size:.66rem;color:var(--muted);background:var(--bg2)}
+.gfoot a{color:inherit}
+
+/* [data-wide] 넓은 화면 */
+@media (min-width:760px){
+  html[data-wide] .wrap{max-width:980px}
+  html[data-wide] .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  html[data-wide] .grid2 > .step{margin-top:0}
+}
+@media (max-width:359px){
+  .mrow{grid-template-columns:minmax(0,1fr) 4.4rem 36px}
+  .ttl{font-size:1.5rem}
+}
+</style>
+</head>
+<body data-mode="edit">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══ 편집 화면 ═══ -->
+<div class="editor">
+  <div class="top">
+    <div class="top-in">
+      <div class="brand">🤖 PICKLE STUDIO · SHOP CHATBOT</div>
+      <div class="ctrls">
+        <div class="cell" role="group" aria-label="글씨 크기">
+          <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
+          <span class="fsv" id="fsVal">17</span>
+          <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
+        </div>
+        <select class="langsel" id="langSel" aria-label="언어"></select>
+        <button class="resetb" type="button" id="resetBtn" data-i18n="reset">처음부터</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="ttl k" data-i18n="appName">우리 가게 전용 챗봇 만들기</h1>
+      <p class="sub" data-i18n="tagline">가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다</p>
+    </div>
+
+    <div class="confirm" id="confirmBar">
+      <p id="confirmMsg"></p>
+      <div class="duo">
+        <button class="bigbtn" type="button" id="confirmYes"></button>
+        <button class="bigbtn ghost" type="button" id="confirmNo"></button>
+      </div>
+    </div>
+
+    <!-- 1 템플릿 -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">1</span><h2 class="step-t" data-i18n="step1h">업종을 고르면 질문 열 개가 바로 채워집니다</h2></div>
+      <p class="step-s" data-i18n="step1s">우리 가게와 다른 시간·메뉴만 고치면 끝입니다.</p>
+      <div class="tplrow" role="group">
+        <button class="tpl" type="button" data-tpl="cafe"><em aria-hidden="true">☕</em><span data-i18n="tplCafe">카페·디저트</span></button>
+        <button class="tpl" type="button" data-tpl="food"><em aria-hidden="true">🍚</em><span data-i18n="tplFood">식당·배달</span></button>
+        <button class="tpl" type="button" data-tpl="beauty"><em aria-hidden="true">💇</em><span data-i18n="tplBeauty">미용·네일</span></button>
+        <button class="tpl" type="button" data-tpl="retail"><em aria-hidden="true">🏺</em><span data-i18n="tplRetail">공방·소매</span></button>
+        <button class="tpl" type="button" data-tpl="tea"><em aria-hidden="true">🍵</em><span data-i18n="tplTea">생활약차</span></button>
+      </div>
+    </section>
+
+    <!-- 2 핵심 5칸 -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">2</span><h2 class="step-t" data-i18n="step2h">핵심 다섯 칸만 채우면 됩니다</h2></div>
+      <p class="step-s" data-i18n="step2s">비워 두어도 괜찮습니다. 채운 칸으로만 답변을 만듭니다.</p>
+      <div class="field">
+        <label class="lab" for="fName" data-i18n="lName">상호명</label>
+        <input class="inp" id="fName" type="text" autocomplete="organization" data-i18n-ph="phName" placeholder="예) 달콤한 오후 온수점">
+      </div>
+      <div class="field">
+        <label class="lab" for="fHours" data-i18n="lHours">영업시간·휴무일</label>
+        <textarea class="inp" id="fHours" rows="2" data-i18n-ph="phHours" placeholder="예) 평일 09:00-21:00 / 매주 월요일 휴무"></textarea>
+      </div>
+      <div class="field">
+        <label class="lab" for="fPlace" data-i18n="lPlace">위치·주차</label>
+        <textarea class="inp" id="fPlace" rows="2" data-i18n-ph="phPlace" placeholder="예) 서울 구로구 경인로 15-7 / 가게 앞 2대"></textarea>
+      </div>
+      <div class="field">
+        <label class="lab" data-i18n="lMenu">대표 메뉴·가격</label>
+        <div id="menuList"></div>
+        <button class="addrow" type="button" id="addMenu" data-i18n="addMenu">메뉴 한 줄 더</button>
+      </div>
+      <div class="field">
+        <label class="lab" for="fContact" data-i18n="lContact">연락처·예약 링크</label>
+        <textarea class="inp" id="fContact" rows="2" inputmode="url" data-i18n-ph="phContact" placeholder="예) 02-000-0000 / https://pf.kakao.com/..."></textarea>
+      </div>
+    </section>
+
+    <!-- 3 붙여넣기 · 음성 -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">3</span><h2 class="step-t" data-i18n="step3h">이미 적어 둔 가게 글을 그대로 붙여넣으세요</h2></div>
+      <p class="step-s" data-i18n="step3s">네이버 플레이스·배민·인스타 소개글을 붙여넣고 자동 정리를 누르면 영업시간·전화·주소·메뉴를 찾아 채웁니다.</p>
+      <div class="inrow">
+        <div class="grow">
+          <textarea class="inp" id="pasteArea" rows="4" data-i18n-ph="step3ph" placeholder="가게 소개글을 붙여넣으세요"></textarea>
+        </div>
+        <button class="vbtn" type="button" id="pasteVoice" data-i18n="voice">🎙️ 말로 입력</button>
+      </div>
+      <p class="vhint" id="voiceHint" hidden data-i18n="voiceHint">키보드 마이크(받아쓰기)로 말해도 그대로 자동 정리됩니다.</p>
+      <button class="bigbtn" type="button" id="organizeBtn" data-i18n="organize">자동 정리</button>
+      <p class="msg" id="parseMsg" hidden></p>
+    </section>
+
+    <!-- 4 Q&A -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">4</span><h2 class="step-t" data-i18n="step4h">챗봇이 답할 질문과 답변</h2></div>
+      <p class="step-s" data-i18n="step4s">자동으로 만든 답변입니다. 우리 가게 말투로 고치면 더 좋습니다.</p>
+      <div id="qaList"></div>
+      <button class="addrow" type="button" id="addQA" data-i18n="qaAdd">질문·답변 한 줄 더</button>
+      <button class="bigbtn ghost" type="button" id="regenQA" data-i18n="qaRegen">답변 다시 만들기</button>
+    </section>
+
+    <!-- 5 미리보기 -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">5</span><h2 class="step-t" data-i18n="prevH">손님 화면 미리보기</h2></div>
+      <div class="pv">
+        <div class="pvhead">
+          <p class="pvname k" id="pvName">—</p>
+          <p class="pvstate" id="pvState"></p>
+        </div>
+        <div class="pvchat" id="pvChat"></div>
+        <div class="pvquick" id="pvQuick"></div>
+        <form class="pvin" id="pvForm">
+          <input class="inp" id="pvInput" type="text" data-i18n-ph="guestPh" placeholder="궁금한 것을 적어 주세요">
+          <button type="submit" id="pvSend" data-i18n="guestSend">보내기</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6 배포 -->
+    <section class="step">
+      <div class="step-h"><span class="step-n k">6</span><h2 class="step-t" data-i18n="step5h">손님용 링크와 QR을 만드세요</h2></div>
+      <p class="step-s" data-i18n="step5s">링크는 문자·인스타 프로필에, QR은 매장 카운터와 테이블에 붙이면 됩니다.</p>
+      <button class="bigbtn" type="button" id="makeLinkBtn" data-i18n="makeLink">손님용 링크 만들기</button>
+      <p class="msg" id="linkMsg" hidden></p>
+      <textarea class="linkout" id="linkOut" readonly rows="3" aria-label="손님용 링크"></textarea>
+      <div class="duo">
+        <button class="bigbtn sub" type="button" id="copyBtn" data-i18n="copyLink">링크 복사</button>
+        <button class="bigbtn sub" type="button" id="openGuestBtn" data-i18n="openGuest">손님 화면 열기</button>
+      </div>
+      <div class="qrwrap">
+        <div class="qrbox" id="qrBox" aria-label="QR 코드"></div>
+        <div class="qrside">
+          <p data-i18n="qrHint">QR은 매장에 붙여 두면 손님이 바로 씁니다.</p>
+          <button class="bigbtn ghost" type="button" id="saveQrBtn" data-i18n="saveQr">QR 이미지 저장</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 유료 세팅 -->
+    <section class="step cta">
+      <div class="step-h"><span class="step-n k">＋</span><h2 class="step-t" data-i18n="step6h">사진으로 맡기고 싶다면</h2></div>
+      <p class="step-s" data-i18n="step6s">메뉴판 사진과 가게 정보를 보내 주시면 세팅해서 링크와 QR까지 만들어 드립니다.</p>
+      <a class="bigbtn" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener" id="ctaKakao"><span>📸</span><span data-i18n="ctaKakao">카카오톡으로 보내기</span></a>
+      <a class="bigbtn ghost" href="https://soomgo.com/" target="_blank" rel="noopener" id="ctaSoomgo"><span>🧾</span><span data-i18n="ctaSoomgo">숨고에서 견적 받기</span></a>
+      <p class="note" data-i18n="ctaNote">유료 세팅입니다. 금액은 상담에서 안내합니다.</p>
+    </section>
+
+    <!-- 사용 설명서 -->
+    <div class="man" id="man">
+      <button class="manh" type="button" id="manToggle" aria-expanded="false">
+        <b data-i18n="manT">📖 사용 설명서 · 자주 묻는 질문</b><span class="arw" aria-hidden="true">▾</span>
+      </button>
+      <div class="manb">
+        <ol>
+          <li data-i18n="manS1"></li>
+          <li data-i18n="manS2"></li>
+          <li data-i18n="manS3"></li>
+        </ol>
+        <dl>
+          <dt data-i18n="manQ1"></dt><dd data-i18n="manA1"></dd>
+          <dt data-i18n="manQ2"></dt><dd data-i18n="manA2"></dd>
+          <dt data-i18n="manQ3"></dt><dd data-i18n="manA3"></dd>
+          <dt data-i18n="manQ4"></dt><dd data-i18n="manA4"></dd>
+        </dl>
+      </div>
+    </div>
+
+    <p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
+  </div>
+
+  <div class="jump">
+    <button type="button" id="jumpTop" aria-label="맨 위" data-i18n-aria="top">⌃</button>
+    <button type="button" id="jumpBottom" aria-label="맨 아래" data-i18n-aria="bottom">⌄</button>
+  </div>
+</div>
+
+<!-- ═══ 손님용 화면 ═══ -->
+<div class="guest" id="guest">
+  <div class="ghead">
+    <div class="ghead-in">
+      <p class="gname" id="gName">—</p>
+      <p class="gstate" id="gState"></p>
+    </div>
+  </div>
+  <div class="gchat" id="gChat"></div>
+  <div class="gquick" id="gQuick"></div>
+  <form class="gin" id="gForm">
+    <div class="gin-in">
+      <input class="inp" id="gInput" type="text" data-i18n-ph="guestPh" placeholder="궁금한 것을 적어 주세요">
+      <button class="gsend" type="submit" id="gSend" data-i18n="guestSend">보내기</button>
+    </div>
+  </form>
+  <p class="gfoot" data-i18n="guestFoot">이 챗봇은 피클 스튜디오 도구로 만들었습니다.</p>
+</div>
+
+<script>/* ── 미니 QR 인코더 (외부 CDN 없이 페이지 안에서 QR을 직접 그립니다) ───────────
+   바이트 모드 · 오류정정 L/M · 버전 1~40 자동 선택 · 마스크 8종 자동 판정 */
+var QR = (function () {
+  'use strict';
+
+  /* 버전별 [오류정정 코드워드 수, [[데이터 코드워드 수, 블록 수], ...]] */
+  var RS = {
+    L: [[7, [[19, 1]]], [10, [[34, 1]]], [15, [[55, 1]]], [20, [[80, 1]]], [26, [[108, 1]]], [18, [[68, 2]]], [20, [[78, 2]]], [24, [[97, 2]]], [30, [[116, 2]]], [18, [[68, 2], [69, 2]]], [20, [[81, 4]]], [24, [[92, 2], [93, 2]]], [26, [[107, 4]]], [30, [[115, 3], [116, 1]]], [22, [[87, 5], [88, 1]]], [24, [[98, 5], [99, 1]]], [28, [[107, 1], [108, 5]]], [30, [[120, 5], [121, 1]]], [28, [[113, 3], [114, 4]]], [28, [[107, 3], [108, 5]]], [28, [[116, 4], [117, 4]]], [28, [[111, 2], [112, 7]]], [30, [[121, 4], [122, 5]]], [30, [[117, 6], [118, 4]]], [26, [[106, 8], [107, 4]]], [28, [[114, 10], [115, 2]]], [30, [[122, 8], [123, 4]]], [30, [[117, 3], [118, 10]]], [30, [[116, 7], [117, 7]]], [30, [[115, 5], [116, 10]]], [30, [[115, 13], [116, 3]]], [30, [[115, 17]]], [30, [[115, 17], [116, 1]]], [30, [[115, 13], [116, 6]]], [30, [[121, 12], [122, 7]]], [30, [[121, 6], [122, 14]]], [30, [[122, 17], [123, 4]]], [30, [[122, 4], [123, 18]]], [30, [[117, 20], [118, 4]]], [30, [[118, 19], [119, 6]]]],
+    M: [[10, [[16, 1]]], [16, [[28, 1]]], [26, [[44, 1]]], [18, [[32, 2]]], [24, [[43, 2]]], [16, [[27, 4]]], [18, [[31, 4]]], [22, [[38, 2], [39, 2]]], [22, [[36, 3], [37, 2]]], [26, [[43, 4], [44, 1]]], [30, [[50, 1], [51, 4]]], [22, [[36, 6], [37, 2]]], [22, [[37, 8], [38, 1]]], [24, [[40, 4], [41, 5]]], [24, [[41, 5], [42, 5]]], [28, [[45, 7], [46, 3]]], [28, [[46, 10], [47, 1]]], [26, [[43, 9], [44, 4]]], [26, [[44, 3], [45, 11]]], [26, [[41, 3], [42, 13]]], [26, [[42, 17]]], [28, [[46, 17]]], [28, [[47, 4], [48, 14]]], [28, [[45, 6], [46, 14]]], [28, [[47, 8], [48, 13]]], [28, [[46, 19], [47, 4]]], [28, [[45, 22], [46, 3]]], [28, [[45, 3], [46, 23]]], [28, [[45, 21], [46, 7]]], [28, [[47, 19], [48, 10]]], [28, [[46, 2], [47, 29]]], [28, [[46, 10], [47, 23]]], [28, [[46, 14], [47, 21]]], [28, [[46, 14], [47, 23]]], [28, [[47, 12], [48, 26]]], [28, [[47, 6], [48, 34]]], [28, [[46, 29], [47, 14]]], [28, [[46, 13], [47, 32]]], [28, [[47, 40], [48, 7]]], [28, [[47, 18], [48, 31]]]]
+  };
+
+  var ALIGN = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90], [6, 28, 50, 72, 94], [6, 26, 50, 74, 98], [6, 30, 54, 78, 102], [6, 28, 54, 80, 106], [6, 32, 58, 84, 110], [6, 30, 58, 86, 114], [6, 34, 62, 90, 118], [6, 26, 50, 74, 98, 122], [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130], [6, 30, 56, 82, 108, 134], [6, 34, 60, 86, 112, 138], [6, 30, 58, 86, 114, 142], [6, 34, 62, 90, 118, 146], [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154], [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162], [6, 26, 54, 82, 110, 138, 166], [6, 30, 58, 86, 114, 142, 170]];
+
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function mul(a, b) { return (!a || !b) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  function utf8(s) {
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i), cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return out;
+  }
+
+  function rawDataModules(ver) {
+    var n = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var na = Math.floor(ver / 7) + 2;
+      n -= (25 * na - 10) * na - 55;
+      if (ver >= 7) n -= 36;
+    }
+    return n;
+  }
+
+  function ecCodewords(ver, ecl) {
+    var info = RS[ecl][ver - 1], ec = info[0], blocks = 0;
+    for (var i = 0; i < info[1].length; i++) blocks += info[1][i][1];
+    return ec * blocks;
+  }
+
+  function dataCodewords(ver, ecl) { return Math.floor(rawDataModules(ver) / 8) - ecCodewords(ver, ecl); }
+
+  function genPoly(n) {
+    var g = [1];
+    for (var i = 0; i < n; i++) {
+      var r = new Array(g.length + 1);
+      for (var k = 0; k < r.length; k++) r[k] = 0;
+      for (var j = 0; j < g.length; j++) { r[j] ^= g[j]; r[j + 1] ^= mul(g[j], EXP[i]); }
+      g = r;
+    }
+    return g;
+  }
+
+  function rsEc(data, n) {
+    var g = genPoly(n), res = data.slice();
+    for (var p = 0; p < n; p++) res.push(0);
+    for (var i = 0; i < data.length; i++) {
+      var coef = res[i];
+      if (coef) for (var j = 1; j < g.length; j++) res[i + j] ^= mul(g[j], coef);
+    }
+    return res.slice(data.length);
+  }
+
+  function makeCodewords(bytes, ver, ecl) {
+    var capBits = dataCodewords(ver, ecl) * 8;
+    var cci = ver <= 9 ? 8 : 16;
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    push(4, 4); push(bytes.length, cci);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var term = Math.min(4, capBits - bits.length);
+    push(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = (v << 1) | bits[b + k];
+      cw.push(v);
+    }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < dataCodewords(ver, ecl)) { cw.push(pad[pi]); pi ^= 1; }
+
+    /* 블록 분할 · 오류정정 · 인터리브 */
+    var info = RS[ecl][ver - 1], ecLen = info[0], groups = info[1];
+    var blocks = [], off = 0;
+    for (var gi = 0; gi < groups.length; gi++) {
+      for (var n = 0; n < groups[gi][1]; n++) {
+        var len = groups[gi][0];
+        var blk = cw.slice(off, off + len); off += len;
+        blocks.push({ data: blk, ec: rsEc(blk, ecLen) });
+      }
+    }
+    var maxLen = 0;
+    for (var x = 0; x < blocks.length; x++) maxLen = Math.max(maxLen, blocks[x].data.length);
+    var out = [];
+    for (var ci = 0; ci < maxLen; ci++) for (var bi = 0; bi < blocks.length; bi++) if (ci < blocks[bi].data.length) out.push(blocks[bi].data[ci]);
+    for (var ei = 0; ei < ecLen; ei++) for (var bj = 0; bj < blocks.length; bj++) out.push(blocks[bj].ec[ei]);
+    return out;
+  }
+
+  function maskFn(mask, x, y) {
+    switch (mask) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+      case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+      case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+      case 7: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+    }
+    return false;
+  }
+
+  function grid(size, fill) {
+    var rows = new Array(size);
+    for (var y = 0; y < size; y++) { rows[y] = new Array(size); for (var x = 0; x < size; x++) rows[y][x] = fill; }
+    return rows;
+  }
+
+  function encode(text, ecl, maskSel) {
+    ecl = ecl || 'M';
+    var bytes = utf8(String(text));
+    var ver = 0, cci = 8;
+    for (var v = 1; v <= 40; v++) {
+      cci = v <= 9 ? 8 : 16;
+      if (bytes.length < (1 << cci) && 4 + cci + bytes.length * 8 <= dataCodewords(v, ecl) * 8) { ver = v; break; }
+    }
+    if (!ver) return null;
+    var cw = makeCodewords(bytes, ver, ecl);
+    var size = ver * 4 + 17;
+    var mod = grid(size, false), fn = grid(size, false);
+
+    function put(x, y, dark) { if (x >= 0 && y >= 0 && x < size && y < size) { mod[y][x] = !!dark; fn[y][x] = true; } }
+
+    /* 파인더 패턴 + 분리 흰 줄 */
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx + dx, yy = cy + dy;
+        if (xx < 0 || yy < 0 || xx >= size || yy >= size) continue;
+        put(xx, yy, d !== 2 && d !== 4);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+
+    /* 타이밍 패턴 */
+    for (var i = 8; i < size - 8; i++) { put(i, 6, i % 2 === 0); put(6, i, i % 2 === 0); }
+
+    /* 얼라인먼트 패턴 */
+    var al = ALIGN[ver - 1];
+    for (var ai = 0; ai < al.length; ai++) for (var aj = 0; aj < al.length; aj++) {
+      var ax = al[ai], ay = al[aj];
+      if ((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6)) continue;
+      for (var ddy = -2; ddy <= 2; ddy++) for (var ddx = -2; ddx <= 2; ddx++) {
+        var dd = Math.max(Math.abs(ddx), Math.abs(ddy));
+        put(ax + ddx, ay + ddy, dd !== 1);
+      }
+    }
+
+    /* 형식 정보 자리 미리 확보 */
+    for (var f = 0; f <= 8; f++) { if (f !== 6) { put(8, f, false); put(f, 8, false); } }
+    for (f = 0; f < 8; f++) { put(size - 1 - f, 8, false); put(8, size - 1 - f, false); }
+    put(8, size - 8, true);
+
+    /* 버전 정보 (7 이상) */
+    if (ver >= 7) {
+      var rem = ver;
+      for (var b2 = 0; b2 < 12; b2++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vb = (ver << 12) | rem;
+      for (var vi = 0; vi < 18; vi++) {
+        var bit = (vb >>> vi) & 1;
+        var a = size - 11 + vi % 3, b3 = Math.floor(vi / 3);
+        put(a, b3, bit); put(b3, a, bit);
+      }
+    }
+
+    /* 데이터 배치 */
+    var idx = 0, total = cw.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var x = right - jj, up = ((right + 1) & 2) === 0;
+          var y = up ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < total) {
+            mod[y][x] = ((cw[idx >>> 3] >>> (7 - (idx & 7))) & 1) === 1;
+            idx++;
+          }
+        }
+      }
+    }
+
+    var eclBits = ecl === 'L' ? 1 : ecl === 'M' ? 0 : ecl === 'Q' ? 3 : 2;
+
+    function formatBits(mask) {
+      var data = (eclBits << 3) | mask, r = data;
+      for (var i2 = 0; i2 < 10; i2++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      return ((data << 10) | r) ^ 0x5412;
+    }
+
+    function applyMask(mask, target) {
+      for (var y2 = 0; y2 < size; y2++) for (var x2 = 0; x2 < size; x2++) {
+        if (!fn[y2][x2] && maskFn(mask, x2, y2)) target[y2][x2] = !target[y2][x2];
+      }
+    }
+
+    function drawFormat(target, mask) {
+      var bits = formatBits(mask);
+      function gb(i2) { return ((bits >>> i2) & 1) === 1; }
+      for (var i3 = 0; i3 <= 5; i3++) target[i3][8] = gb(i3);
+      target[7][8] = gb(6); target[8][8] = gb(7); target[8][7] = gb(8);
+      for (i3 = 9; i3 < 15; i3++) target[8][14 - i3] = gb(i3);
+      for (i3 = 0; i3 < 8; i3++) target[8][size - 1 - i3] = gb(i3);
+      for (i3 = 8; i3 < 15; i3++) target[size - 15 + i3][8] = gb(i3);
+      target[size - 8][8] = true;
+    }
+
+    function penalty(target) {
+      var p = 0, x, y, run, dark = 0;
+      /* N1 가로/세로 5칸 이상 같은 색 */
+      for (y = 0; y < size; y++) {
+        run = 1;
+        for (x = 1; x < size; x++) {
+          if (target[y][x] === target[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (x = 0; x < size; x++) {
+        run = 1;
+        for (y = 1; y < size; y++) {
+          if (target[y][x] === target[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      /* N2 2x2 같은 색 */
+      for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+        var c = target[y][x];
+        if (c === target[y][x + 1] && c === target[y + 1][x] && c === target[y + 1][x + 1]) p += 3;
+      }
+      /* N3 파인더 유사 패턴 */
+      var pat = [true, false, true, true, true, false, true];
+      function hit(get, i, n) {
+        for (var k = 0; k < 7; k++) if (get(i + k, n) !== pat[k]) return false;
+        var before = true, after = true;
+        for (var b4 = 1; b4 <= 4; b4++) { if (i - b4 >= 0 && get(i - b4, n)) before = false; if (i + 6 + b4 < size && get(i + 6 + b4, n)) after = false; }
+        return before || after;
+      }
+      var getRow = function (i, yy) { return target[yy][i]; };
+      var getCol = function (i, xx) { return target[i][xx]; };
+      for (y = 0; y < size; y++) for (x = 0; x + 6 < size; x++) if (hit(getRow, x, y)) p += 40;
+      for (x = 0; x < size; x++) for (y = 0; y + 6 < size; y++) if (hit(getCol, y, x)) p += 40;
+      /* N4 어두운 칸 비율 */
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (target[y][x]) dark++;
+      var totalm = size * size;
+      var ratio = Math.abs(dark * 20 - totalm * 10) / totalm;
+      p += Math.floor(ratio) * 10;
+      return p;
+    }
+
+    if (typeof maskSel === 'number') {
+      applyMask(maskSel, mod); drawFormat(mod, maskSel);
+      return { size: size, version: ver, mask: maskSel, modules: mod };
+    }
+
+    var best = null, bestP = Infinity, bestMk = 0;
+    for (var mk = 0; mk < 8; mk++) {
+      var trial = grid(size, false);
+      for (var y3 = 0; y3 < size; y3++) for (var x3 = 0; x3 < size; x3++) trial[y3][x3] = mod[y3][x3];
+      applyMask(mk, trial); drawFormat(trial, mk);
+      var pp = penalty(trial);
+      if (pp < bestP) { bestP = pp; best = trial; bestMk = mk; }
+    }
+    return { size: size, version: ver, mask: bestMk, modules: best, penalty: bestP };
+  }
+
+  /* SVG 문자열로 (테두리 여백 quiet zone 포함) */
+  function svg(matrix, opts) {
+    opts = opts || {};
+    var q = opts.quiet == null ? 4 : opts.quiet;
+    var n = matrix.size, total = n + q * 2;
+    var parts = [], d = '';
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (matrix.modules[y][x]) d += 'M' + (x + q) + ',' + (y + q) + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges" role="img" aria-label="QR">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+
+  return { encode: encode, svg: svg, dataCodewords: dataCodewords, utf8: utf8 };
+})();
+
+if (typeof module !== 'undefined') module.exports = QR;
+</script>
+<script>/* ===== 로직 (화면과 분리) ===== */
+var PB = (function () {
+  'use strict';
+
+  /* ── 업종별 완성 템플릿 ───────────────────────────────────────────── */
+  var TPL = {
+    cafe: {
+      name: '달콤한 오후 온수점', hours: '평일 09:00-21:00 / 주말 10:00-20:00\n매주 월요일 휴무',
+      place: '서울 구로구 경인로 15-7 1층\n가게 앞 2대, 골목 공영주차장 3분',
+      menus: [['아메리카노', '4,500원'], ['카페라떼', '5,000원'], ['수제 티라미수', '6,500원']],
+      contact: '02-000-0000\nhttps://pf.kakao.com/_ZyZxmX',
+      qa: [
+        ['포장 되나요?', '네, 모든 음료와 디저트를 포장해 드립니다. 잔을 가져오시면 300원 할인해 드려요.', 'menu'],
+        ['와이파이 비밀번호가 뭔가요?', '카운터 옆 벽에 붙어 있습니다. 직원에게 물어보셔도 됩니다.', 'etc'],
+        ['단체로 앉을 자리가 있나요?', '창가 쪽에 6인 테이블이 하나 있습니다. 미리 전화 주시면 자리를 잡아 드립니다.', 'book'],
+        ['디카페인도 되나요?', '네, 모든 커피를 디카페인으로 바꿀 수 있습니다. 500원 추가됩니다.', 'menu'],
+        ['반려동물과 함께 갈 수 있나요?', '야외 테라스만 가능합니다. 목줄을 채워 주세요.', 'etc'],
+        ['결제 수단은 무엇이 되나요?', '카드, 카카오페이, 네이버페이, 현금 모두 됩니다.', 'etc'],
+        ['주차는 어떻게 하나요?', '가게 앞에 2대, 골목 공영주차장에 3분 거리입니다. 1시간 무료 도장을 드립니다.', 'place'],
+        ['예약이 되나요?', '4인 이상이면 전화로 자리를 잡아 드립니다. 당일 예약도 가능합니다.', 'book'],
+        ['영업시간이 어떻게 되나요?', '평일 09:00-21:00, 주말 10:00-20:00입니다. 라스트오더는 마감 30분 전입니다.', 'hours'],
+        ['휴무일이 언제인가요?', '매주 월요일 쉽니다. 공휴일은 정상 영업합니다.', 'hours']
+      ]
+    },
+    food: {
+      name: '우리집 국수 부평점', hours: '매일 11:00-21:00 (브레이크 15:00-17:00)\n매주 화요일 휴무',
+      place: '인천 부평구 부평대로 21번길 8\n가게 뒤편 4대, 도보 5분 공영주차장',
+      menus: [['잔치국수', '7,000원'], ['비빔국수', '8,000원'], ['수육 소', '15,000원']],
+      contact: '02-000-0000',
+      qa: [
+        ['배달 되나요?', '네, 배달 앱에서 주문하실 수 있습니다. 최소 주문 12,000원, 30분 전후로 도착합니다.', 'menu'],
+        ['포장 되나요?', '네, 전 메뉴 포장됩니다. 용기는 무료이고 국물은 따로 담아 드립니다.', 'menu'],
+        ['예약이 되나요?', '단체(6인 이상)는 전화 예약을 받습니다. 평일 저녁은 당일 예약도 됩니다.', 'book'],
+        ['아이와 갈 만한가요?', '유아 의자 2개와 아기 식기를 준비해 두었습니다.', 'etc'],
+        ['맵지 않은 메뉴가 있나요?', '잔치국수와 수육은 맵지 않습니다. 비빔국수는 덜 맵게 조절해 드립니다.', 'menu'],
+        ['브레이크 타임이 있나요?', '15:00-17:00은 준비 시간입니다. 라스트오더는 20:30입니다.', 'hours'],
+        ['주차는 어떻게 하나요?', '가게 뒤편에 4대 주차됩니다. 만차면 도보 5분 공영주차장을 이용해 주세요.', 'place'],
+        ['결제 수단은 무엇이 되나요?', '카드, 지역화폐, 현금 모두 됩니다.', 'etc'],
+        ['영업시간이 어떻게 되나요?', '매일 11:00-21:00이고 15:00-17:00은 브레이크 타임입니다.', 'hours'],
+        ['휴무일이 언제인가요?', '매주 화요일 쉽니다. 명절 연휴는 따로 안내드립니다.', 'hours']
+      ]
+    },
+    beauty: {
+      name: '온수 헤어 살롱', hours: '화-토 10:00-20:00 / 일 10:00-18:00\n매주 월요일 휴무',
+      place: '서울 구로구 온수동 12-3 2층\n건물 뒤 2대, 역 도보 3분',
+      menus: [['커트', '20,000원'], ['펌', '80,000원부터'], ['염색', '60,000원부터']],
+      contact: '02-000-0000\nhttps://pf.kakao.com/_ZyZxmX',
+      qa: [
+        ['예약 없이 가도 되나요?', '평일 낮에는 가능하지만 주말은 예약을 권합니다. 카카오톡으로 잡으실 수 있습니다.', 'book'],
+        ['얼마나 걸리나요?', '커트 40분, 펌 2시간 30분, 염색 2시간 정도입니다.', 'menu'],
+        ['가격표를 알려 주세요', '커트 20,000원, 펌 80,000원부터, 염색 60,000원부터입니다. 길이와 약품에 따라 달라집니다.', 'menu'],
+        ['주차 되나요?', '건물 뒤 2대가 무료입니다. 만차면 역 근처 공영주차장을 써 주세요.', 'place'],
+        ['남자 머리도 하나요?', '네, 남성 커트 15,000원입니다.', 'menu'],
+        ['반려동물과 함께 갈 수 있나요?', '미용실 안은 어렵고, 건물 밖에서 기다려 주셔야 합니다.', 'etc'],
+        ['결제 수단은 무엇이 되나요?', '카드와 현금, 지역화폐 모두 됩니다.', 'etc'],
+        ['주말에도 하나요?', '토요일은 10:00-20:00, 일요일은 10:00-18:00입니다.', 'hours'],
+        ['영업시간이 어떻게 되나요?', '화-토 10:00-20:00, 일 10:00-18:00입니다.', 'hours'],
+        ['휴무일이 언제인가요?', '매주 월요일과 설·추석 당일 쉽니다.', 'hours']
+      ]
+    },
+    retail: {
+      name: '온수 공방 · 도자기', hours: '화-일 11:00-19:00\n매주 월요일 휴무',
+      place: '서울 구로구 온수동길 21 1층\n골목 공영주차장 2분',
+      menus: [['원데이 클래스', '35,000원'], ['머그컵', '18,000원'], ['접시 세트', '42,000원']],
+      contact: '02-000-0000\nhttps://pf.kakao.com/_ZyZxmX',
+      qa: [
+        ['체험은 어떻게 신청하나요?', '카카오톡으로 날짜를 정해 주시면 됩니다. 하루 두 팀, 2시간 과정입니다.', 'book'],
+        ['만든 작품은 언제 받나요?', '유약을 입히고 구워서 2주 뒤에 찾으시거나 택배로 보내 드립니다.', 'etc'],
+        ['아이도 체험할 수 있나요?', '초등학생부터 가능합니다. 보호자와 함께 와 주세요.', 'etc'],
+        ['포장 해 주나요?', '네, 선물 포장은 무료입니다. 파손 걱정되는 작품은 완충재를 넣어 드립니다.', 'menu'],
+        ['주차 되나요?', '골목 공영주차장이 도보 2분 거리입니다. 30분 무료입니다.', 'place'],
+        ['결제 수단은 무엇이 되나요?', '카드와 현금, 계좌이체 모두 됩니다.', 'etc'],
+        ['단체 체험도 되나요?', '6인 이상이면 평일 오전에 단체 수업을 잡아 드립니다. 3일 전에 문의해 주세요.', 'book'],
+        ['영업시간이 어떻게 되나요?', '화-일 11:00-19:00입니다. 수업이 있는 날은 조금 일찍 닫기도 합니다.', 'hours'],
+        ['휴무일이 언제인가요?', '매주 월요일 쉽니다.', 'hours'],
+        ['택배로 보내 주나요?', '네, 작품은 안전하게 포장해 택배로 보내 드립니다. 택배비는 3,000원입니다.', 'menu']
+      ]
+    },
+    tea: {
+      name: '달콤한 오후 생활약차 온수점', hours: '매일 10:00-21:00\n매주 일요일 휴무',
+      place: '서울 구로구 경인로 15-7 1층\n가게 앞 3대',
+      menus: [['생활약차 (따뜻한)', '6,500원'], ['생활약차 (아이스)', '6,800원'], ['약차 티백 10입', '18,000원']],
+      contact: '02-000-0000\nhttps://pf.kakao.com/_ZyZxmX',
+      qa: [
+        ['약차는 어떤 재료로 만드나요?', '계피, 생강, 대추, 감초, 유자 등을 달여 만듭니다. 카페인은 없습니다.', 'menu'],
+        ['임산부도 마실 수 있나요?', '카페인이 없어 대체로 괜찮지만, 같은 원료에 알레르기가 있다면 직원에게 말씀해 주세요.', 'etc'],
+        ['포장 되나요?', '네, 텀블러를 가져오시면 500원 할인됩니다. 티백 제품은 매장과 택배 모두 가능합니다.', 'menu'],
+        ['구독 배송도 하나요?', '네, 티백 10입을 한 달에 한 번 받는 구독이 있습니다. 카카오톡으로 신청하시면 됩니다.', 'book'],
+        ['주차는 어떻게 하나요?', '가게 앞에 3대 주차됩니다. 만차면 골목 공영주차장을 써 주세요.', 'place'],
+        ['결제 수단은 무엇이 되나요?', '카드, 카카오페이, 현금 모두 됩니다.', 'etc'],
+        ['시음해 볼 수 있나요?', '매장에서 오늘의 약차를 한 잔 시음해 보실 수 있습니다.', 'etc'],
+        ['영업시간이 어떻게 되나요?', '매일 10:00-21:00이고 라스트오더는 20:30입니다.', 'hours'],
+        ['휴무일이 언제인가요?', '매주 일요일 쉽니다. 공휴일은 정상 영업합니다.', 'hours'],
+        ['가맹 문의는 어디로 하나요?', '가맹 상담은 카카오톡 채널로 문의해 주시면 안내해 드립니다.', 'book']
+      ]
+    }
+  };
+
+  var TAGS = ['hours', 'place', 'menu', 'book', 'etc'];
+
+  /* ── 자동 질문·답변 만들기 ─────────────────────────────────────────── */
+  function lines(s) {
+    return String(s || '').split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  function splitHours(txt) {
+    var out = { hours: '', closed: '' }, hs = [], cs = [];
+    lines(txt).forEach(function (l) {
+      if (/(휴무|휴일|쉽니다|쉬는|정기휴무|연중무휴|closed)/i.test(l) && !/\d{1,2}\s*[:：]\s*\d{2}/.test(l)) cs.push(l);
+      else hs.push(l);
+    });
+    out.hours = hs.join('\n'); out.closed = cs.join('\n');
+    if (!out.hours && !out.closed) out.hours = String(txt || '').trim();
+    return out;
+  }
+
+  function splitPlace(txt) {
+    var out = { addr: '', park: '' }, as = [], ps = [];
+    lines(txt).forEach(function (l) {
+      if (/주차|주차장|파킹|parking|\d+\s*대/.test(l)) ps.push(l); else as.push(l);
+    });
+    out.addr = as.join('\n'); out.park = ps.join('\n');
+    if (!out.addr && !out.park) out.addr = String(txt || '').trim();
+    return out;
+  }
+
+  function menuText(menus) {
+    return menus.filter(function (m) { return m && (m[0] || m[1]); })
+      .map(function (m) { return (m[0] || '') + (m[1] ? ' ' + m[1] : ''); }).join(', ');
+  }
+
+  function buildQA(shop) {
+    var out = [], h = splitHours(shop.hours), p = splitPlace(shop.place);
+    if (h.hours) out.push(['영업시간이 어떻게 되나요?', h.hours, 'hours']);
+    if (h.closed) out.push(['휴무일이 언제인가요?', h.closed, 'hours']);
+    if (p.addr) out.push(['가게 위치가 어디인가요?', p.addr, 'place']);
+    if (p.park) out.push(['주차는 어떻게 하나요?', p.park, 'place']);
+    var mt = menuText(shop.menus || []);
+    if (mt) {
+      out.push(['메뉴와 가격을 알려 주세요', mt, 'menu']);
+      (shop.menus || []).slice(0, 6).forEach(function (m) {
+        if (m[0] && m[1]) out.push([m[0] + ' 얼마예요?', m[0] + '는 ' + m[1] + '입니다.', 'menu']);
+      });
+    }
+    if (shop.contact) {
+      var phone = (String(shop.contact).match(/0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}/) || [''])[0];
+      var link = (String(shop.contact).match(/https?:\/\/[^\s]+/) || [''])[0];
+      var txt = phone && link ? '전화 ' + phone + ' 또는 아래 링크로 문의하실 수 있습니다.\n' + link
+        : phone ? '전화 ' + phone + ' 로 문의하실 수 있습니다.'
+        : '아래 링크로 문의하실 수 있습니다.\n' + link;
+      out.push(['예약이나 문의는 어떻게 하나요?', txt, 'book']);
+      if (link) out.push(['예약 링크가 있나요?', '아래 링크에서 예약하실 수 있습니다.\n' + link, 'book']);
+    }
+    (shop.qa || []).forEach(function (e) {
+      if (e && e[0] && e[1]) out.push([e[0], e[1], e[2] || 'etc']);
+    });
+    return out;
+  }
+
+  /* ── 붙여넣은 글에서 가게 정보 뽑기 ─────────────────────────────────── */
+  function clean(s) { return String(s || '').replace(/\r/g, '').replace(/\u00a0/g, ' '); }
+
+  function unlabel(l) {
+    return String(l).replace(/^(?:\s*)(영업\s*시간|영업|오픈|주소|위치|주차|주차장|전화|전화번호|문의|연락처|휴무일|휴무|메뉴|가격)\s*[:：]\s*/, '')
+      .replace(/^(?:\s*)(영업\s*시간|영업|오픈)\s+/, '').trim();
+  }
+
+  function commaPrice(p) {
+    var n = String(p).replace(/[^\d]/g, '');
+    if (!n) return String(p);
+    return n.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+
+  function parse(text) {
+    var src = clean(text), res = { found: {} };
+
+    /* 영업시간 */
+    var timeRe = /(?:[가-힣]{0,4}\s*)?(?:오전|오후)?\s*\d{1,2}\s*[:：]\s*\d{2}\s*(?:-|~|–|—|부터)\s*(?:오전|오후)?\s*\d{1,2}\s*[:：]\s*\d{2}/g;
+    var times = src.match(timeRe) || [];
+    var hoursLines = [];
+    lines(src).forEach(function (l) {
+      if (/(영업|오픈|마감|라스트오더|브레이크|휴무|정기휴무|연중무휴|쉽니다)/.test(l) && (/\d{1,2}\s*[:：]\s*\d{2}/.test(l) || /휴무|휴일/.test(l))) hoursLines.push(unlabel(l));
+    });
+    if (hoursLines.length) { res.hours = hoursLines.join('\n'); res.found.hours = true; }
+    else if (times.length) { res.hours = times.slice(0, 3).join(' / '); res.found.hours = true; }
+
+    /* 휴무일 */
+    var closed = (src.match(/(매주\s*[월화수목금토일](?:요일)?\s*(?:휴무|휴일|쉼|쉽니다)|정기\s*휴무[^\n]{0,12}|[월화수목금토일]요일\s*휴무|연중무휴)/) || [''])[0];
+    if (closed) { res.closed = closed.trim(); res.found.closed = true; }
+
+    /* 전화번호 */
+    var phone = (src.match(/\b0\d{1,3}[-.\s]?\d{3,4}[-.\s]?\d{4}\b/) || [''])[0];
+    if (phone) { res.phone = phone.replace(/\s+/g, ''); res.found.phone = true; }
+
+    /* 주소 */
+    var addr = (src.match(/((?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)[^\n,]{0,40}?(?:로|길|번길|동|읍|면)\s*\d[\d\-]*[^\n,]{0,12})/) || [''])[0];
+    if (!addr) addr = (src.match(/((?:서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주)[^\n,]{2,40})/) || [''])[0];
+    if (addr) { res.addr = addr.trim(); res.found.addr = true; }
+
+    /* 주차 */
+    var park = '';
+    lines(src).forEach(function (l) {
+      if (!park && /주차|주차장/.test(l) && l.length < 60 && !/\d{1,2}\s*[:：]\s*\d{2}/.test(l)) park = unlabel(l);
+    });
+    if (park) { res.park = park; res.found.park = true; }
+
+    /* 메뉴 줄 */
+    var menus = [];
+    lines(src).forEach(function (l) {
+      if (/\d{2,3}\s*-\s*\d{3,4}\s*-\s*\d{4}/.test(l)) return;   /* 전화번호 줄 */
+      if (/https?:\/\//.test(l)) return;                          /* 링크 줄 */
+      if (/\d{1,2}\s*[:：]\s*\d{2}/.test(l)) return;               /* 시간 줄 */
+      l.split(/\s*[\/|·•]\s*/).forEach(function (part) {
+        var m = part.match(/^(.{1,26}?)\s*[\-–~:]?\s*(?:₩|KRW)?\s*(\d{1,3}(?:,\d{3})+|\d{4,7})\s*(?:원|won|KRW|₩)?$/i);
+        if (!m) return;
+        var nm = unlabel(m[1]).replace(/^[\-\*\s]+/, '').replace(/\s+[가-힣]?원$/, '').trim();
+        if (!nm || /영업|휴무|전화|주소|주차|배달|최소|예약|문의|연락/.test(nm)) return;
+        menus.push([nm, commaPrice(m[2])]);
+      });
+    });
+    if (menus.length) { res.menus = menus.slice(0, 8); res.found.menus = menus.length; }
+
+    /* 링크 */
+    var link = (src.match(/https?:\/\/[^\s)]+/) || [''])[0];
+    if (link) { res.link = link; res.found.link = true; }
+
+    /* 상호명: 첫 줄이 짧고 숫자·콜론이 없으면 */
+    var first = lines(src)[0] || '';
+    if (first && first.length <= 24 && !/\d{3,}/.test(first) && !/[:：]/.test(first) && !/영업|휴무|주소/.test(first)) {
+      res.name = first.replace(/^#+\s*/, '').replace(/\s*(소개|안내|입니다|공식|가게)$/, '').trim(); res.found.name = true;
+    }
+    return res;
+  }
+
+  function applyParsed(shop, r) {
+    if (r.name && !String(shop.name || '').trim()) shop.name = r.name;
+    if (r.hours || r.closed) {
+      var parts = [];
+      if (String(shop.hours || '').trim()) parts.push(String(shop.hours).trim());
+      if (r.hours && String(shop.hours || '').indexOf(r.hours.split('\n')[0]) < 0) parts.push(r.hours);
+      if (r.closed && String(shop.hours || '').indexOf(r.closed) < 0) parts.push(r.closed);
+      shop.hours = parts.filter(Boolean).join('\n');
+    }
+    if (r.addr || r.park) {
+      var ps = [];
+      if (String(shop.place || '').trim()) ps.push(String(shop.place).trim());
+      if (r.addr && String(shop.place || '').indexOf(r.addr) < 0) ps.push(r.addr);
+      if (r.park && String(shop.place || '').indexOf(r.park) < 0) ps.push(r.park);
+      shop.place = ps.filter(Boolean).join('\n');
+    }
+    if (r.phone) {
+      if (String(shop.contact || '').indexOf(r.phone) < 0) shop.contact = (shop.contact ? shop.contact + '\n' : '') + r.phone;
+    }
+    if (r.link) {
+      if (String(shop.contact || '').indexOf(r.link) < 0) shop.contact = (shop.contact ? shop.contact + '\n' : '') + r.link;
+    }
+    if (r.menus && r.menus.length) {
+      var have = {};
+      (shop.menus || []).forEach(function (m) { have[(m[0] || '') + '|' + (m[1] || '')] = 1; });
+      r.menus.forEach(function (m) { if (!have[m[0] + '|' + m[1]]) shop.menus.push(m); });
+      if (!shop.menus.length) shop.menus = r.menus;
+    }
+    return shop;
+  }
+
+  /* ── 손님 질문에 답 찾기 ───────────────────────────────────────────── */
+  var SYN = {
+    hours: ['영업', '몇시', '몇 시', '언제', '열', '닫', '시간', '오픈', '마감', '브레이크', '라스트', '휴무', '쉬', 'open', 'hour', 'close', 'time'],
+    place: ['위치', '어디', '주소', '찾', '지도', '주차', '주차장', '차', '역', 'where', 'address', 'park', 'map', 'location'],
+    menu: ['메뉴', '가격', '얼마', '뭐', '추천', '맛', '사이즈', '포장', '배달', 'menu', 'price', 'how much', 'delivery', 'takeout'],
+    book: ['예약', '전화', '문의', '연락', '카톡', '카카오', '문자', '단체', 'booking', 'reserve', 'call', 'phone', 'contact']
+  };
+
+  function norm(s) {
+    return String(s || '').toLowerCase().replace(/[?!.,~"'()\[\]{}]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function score(entry, q) {
+    var s = 0, qn = norm(q), eq = norm(entry[0]), ans = norm(entry[1]);
+    if (!qn) return 0;
+    /* 질문 문장 단어 겹침 */
+    eq.split(' ').forEach(function (w) {
+      if (w.length >= 2 && qn.indexOf(w) >= 0) s += 3;
+    });
+    /* 답변 안의 낱말 겹침 (적은 가중치) */
+    ans.split(' ').forEach(function (w) {
+      if (w.length >= 2 && qn.indexOf(w) >= 0) s += 1;
+    });
+    /* 두 글자 겹침 (한국어 어미 변화에 강함) */
+    var bare = eq.replace(/\s/g, ''), hits = 0;
+    for (var b = 0; b + 1 < bare.length; b++) {
+      var bg = bare.substr(b, 2);
+      if (qn.replace(/\s/g, '').indexOf(bg) >= 0) hits++;
+    }
+    s += Math.min(6, hits);
+    /* 태그 낱말 */
+    var syn = SYN[entry[2]] || [];
+    for (var i = 0; i < syn.length; i++) if (qn.indexOf(norm(syn[i])) >= 0) { s += 4; break; }
+    return s;
+  }
+
+  function answer(text, qa, tag) {
+    qa = qa || [];
+    if (tag) {
+      var hit = qa.filter(function (e) { return e[2] === tag; });
+      if (hit.length) {
+        if (tag === 'hours') { /* 영업시간·휴무는 한 번에 */ }
+        return hit.slice(0, 3).map(function (e) { return e[1]; }).join('\n\n');
+      }
+    }
+    var best = null, bs = 0;
+    qa.forEach(function (e) {
+      var sc = score(e, text);
+      if (sc > bs) { bs = sc; best = e; }
+    });
+    if (best && bs >= 3) return best[1];
+    return null;
+  }
+
+  /* ── 지금 영업 중인지 (읽을 수 있을 때만) ───────────────────────────── */
+  function openState(shop, now) {
+    var txt = String(shop.hours || '');
+    var m = txt.match(/(\d{1,2})\s*[:：]\s*(\d{2})\s*(?:-|~|–|—)\s*(\d{1,2})\s*[:：]\s*(\d{2})/);
+    if (!m) return '';
+    now = now || new Date();
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var s = (+m[1]) * 60 + (+m[2]), e = (+m[3]) * 60 + (+m[4]);
+    var open = e >= s ? (nowMin >= s && nowMin < e) : (nowMin >= s || nowMin < e);
+    var day = ['일', '월', '화', '수', '목', '금', '토'][now.getDay()];
+    var closedToday = new RegExp('(매주\\s*' + day + '요일|' + day + '요일\\s*휴무)').test(txt);
+    if (closedToday) return 'closed';
+    return open ? 'open' : 'closed';
+  }
+
+  /* ── 손님용 링크 (압축 + 주소 안전 인코딩) ──────────────────────────── */
+  var enc = (typeof TextEncoder !== 'undefined') ? new TextEncoder() : null;
+
+  function b64url(bytes) {
+    var bin = '', i;
+    for (i = 0; i < bytes.length; i += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function unb64url(str) {
+    var s = String(str).replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4) s += '=';
+    var bin = atob(s), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function pipe(bytes, kind) {
+    var cs = new CompressionStream(kind);
+    return new Response(new Blob([bytes]).stream().pipeThrough(cs)).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function unpipe(bytes, kind) {
+    var ds = new DecompressionStream(kind);
+    return new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+
+  function pack(shop) {
+    var json = JSON.stringify({
+      v: 1, n: shop.name || '', h: shop.hours || '', p: shop.place || '',
+      m: (shop.menus || []).filter(function (x) { return x[0] || x[1]; }), c: shop.contact || '',
+      q: (shop.qa || []).filter(function (x) { return x[0] && x[1]; }).map(function (x) { return [x[0], x[1], x[2] || 'etc']; })
+    });
+    var bytes = enc.encode(json);
+    if (typeof CompressionStream === 'undefined') return Promise.resolve('u' + b64url(bytes));
+    return pipe(bytes, 'deflate-raw').then(function (z) { return 'z' + b64url(z); })
+      .catch(function () { return pipe(bytes, 'gzip').then(function (g) { return 'g' + b64url(g); }); })
+      .catch(function () { return 'u' + b64url(bytes); });
+  }
+
+  function unpack(code) {
+    code = String(code || '');
+    var kind = code.charAt(0), body = code.slice(1);
+    var bytes = unb64url(body);
+    if (kind === 'z') return unpipe(bytes, 'deflate-raw').then(function (b) { return enc.decode(b); }).then(JSON.parse);
+    if (kind === 'g') return unpipe(bytes, 'gzip').then(function (b) { return enc.decode(b); }).then(JSON.parse);
+    return Promise.resolve(enc.decode(bytes)).then(JSON.parse);
+  }
+
+  function toShop(d) {
+    return {
+      name: d.n || '', hours: d.h || '', place: d.p || '', contact: d.c || '',
+      menus: (d.m || []).map(function (x) { return [x[0] || '', x[1] || '']; }),
+      qa: (d.q || []).map(function (x) { return [x[0] || '', x[1] || '', x[2] || 'etc']; })
+    };
+  }
+
+  function emptyShop() { return { name: '', hours: '', place: '', menus: [['', '']], contact: '', qa: [] }; }
+
+  function fromTemplate(key) {
+    var t = TPL[key];
+    if (!t) return emptyShop();
+    return {
+      name: t.name, hours: t.hours, place: t.place, contact: t.contact,
+      menus: t.menus.map(function (m) { return [m[0], m[1]]; }),
+      qa: t.qa.map(function (m) { return [m[0], m[1], m[2]]; })
+    };
+  }
+
+  return {
+    TPL: TPL, TAGS: TAGS, buildQA: buildQA, parse: parse, applyParsed: applyParsed,
+    answer: answer, score: score, openState: openState, pack: pack, unpack: unpack,
+    toShop: toShop, emptyShop: emptyShop, fromTemplate: fromTemplate, splitHours: splitHours,
+    splitPlace: splitPlace, lines: lines, norm: norm
+  };
+})();
+if (typeof module !== 'undefined') module.exports = PB;
+</script>
+<script>/* ===== 화면 문구 · 17개국어 ===== */
+var LANGS = [
+  ['ko', '한국어'], ['en', 'English (영어)'], ['ja', '日本語 (일본어)'], ['zh', '中文(简体) (중국어 간체)'],
+  ['zh-TW', '中文(繁體) (중국어 번체)'], ['es', 'Español (스페인어)'], ['fr', 'Français (프랑스어)'],
+  ['de', 'Deutsch (독일어)'], ['vi', 'Tiếng Việt (베트남어)'], ['th', 'ไทย (태국어)'],
+  ['id', 'Bahasa Indonesia (인도네시아어)'], ['pt', 'Português (포르투갈어)'], ['it', 'Italiano (이탈리아어)'],
+  ['ru', 'Русский (러시아어)'], ['ar', 'العربية (아랍어)'], ['hi', 'हिन्दी (힌디어)'], ['mn', 'Монгол (몽골어)']
+];
+
+var T = {
+  ko: {
+    appName: '우리 가게 전용 챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
+    fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
+    reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
+    step1h: '업종을 고르면 질문 열 개가 바로 채워집니다', step1s: '우리 가게와 다른 시간·메뉴만 고치면 끝입니다.',
+    tplCafe: '카페·디저트', tplFood: '식당·배달', tplBeauty: '미용·네일', tplRetail: '공방·소매', tplTea: '생활약차',
+    tplQ: '지금 적은 내용이 템플릿 예시로 바뀝니다. 계속할까요?', tplDone: '템플릿을 불러왔습니다. 우리 가게에 맞게 고쳐 주세요.',
+    step2h: '핵심 다섯 칸만 채우면 됩니다', step2s: '비워 두어도 괜찮습니다. 채운 칸으로만 답변을 만듭니다.',
+    lName: '상호명', phName: '예) 달콤한 오후 온수점',
+    lHours: '영업시간·휴무일', phHours: '예) 평일 09:00-21:00 / 주말 10:00-20:00 / 매주 월요일 휴무',
+    lPlace: '위치·주차', phPlace: '예) 서울 구로구 경인로 15-7 / 가게 앞 2대',
+    lMenu: '대표 메뉴·가격', phMenu: '예) 미국산 원두 커피 4,500원 / 생활약차 6,500원', addMenu: '메뉴 한 줄 더',
+    phMenuN: '메뉴 이름', phMenuP: '가격',
+    lContact: '연락처·예약 링크', phContact: '예) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: '이미 적어 둔 가게 글을 그대로 붙여넣으세요', step3s: '네이버 플레이스·배민·인스타 소개글을 붙여넣고 자동 정리를 누르면 영업시간·전화·주소·메뉴를 찾아 채웁니다.',
+    step3ph: '가게 소개글을 붙여넣으세요. 예) 평일 09:00-21:00, 매주 월요일 휴무, 서울 구로구 경인로 15-7, 아메리카노 4,500원',
+    voice: '말로 입력', voiceHint: '키보드 마이크(받아쓰기)로 말해도 그대로 자동 정리됩니다.',
+    voiceOn: '듣고 있습니다. 말이 끝나면 자동으로 멈춥니다.', voiceDenied: '음성 입력을 쓸 수 없습니다. 키보드 마이크로 말해 주세요.',
+    organize: '자동 정리', found: '영업시간·전화·주소를 찾아 채웠습니다. 메뉴 {n}줄도 넣었습니다.',
+    foundNone: '가게 정보를 찾지 못했습니다. 핵심 칸에 직접 넣어 주세요.',
+    step4h: '챗봇이 답할 질문과 답변', step4s: '자동으로 만든 답변입니다. 우리 가게 말투로 고치면 더 좋습니다.',
+    qaAdd: '질문·답변 한 줄 더', phQ: '예) 와이파이 비밀번호가 뭔가요?', phA: '예) 매장 안쪽 벽에 적어 두었습니다.',
+    qaRegen: '답변 다시 만들기', qaEmpty: '위 칸을 채우면 질문과 답변이 자동으로 만들어집니다.',
+    prevH: '손님 화면 미리보기',
+    guestHi: '안녕하세요! {n}입니다. 궁금한 것을 눌러 주세요.',
+    qbHours: '영업시간', qbPlace: '위치·주차', qbMenu: '메뉴·가격', qbBook: '예약·문의',
+    guestPh: '궁금한 것을 적어 주세요', guestSend: '보내기',
+    guestFb: '그건 제가 바로 답하기 어렵네요. 가게로 전화 주시면 정확히 안내해 드립니다.',
+    guestNone: '아직 준비 중입니다. 가게로 문의해 주세요.', guestFoot: '이 챗봇은 피클 스튜디오 도구로 만들었습니다.',
+    openNow: '지금 영업 중', closedNow: '지금은 영업 시간이 아닙니다',
+    step5h: '손님용 링크와 QR을 만드세요', step5s: '링크는 문자·인스타 프로필에, QR은 매장 카운터와 테이블에 붙이면 됩니다.',
+    makeLink: '손님용 링크 만들기', copyLink: '링크 복사', copied: '복사했습니다.', copyFail: '복사가 안 되면 링크를 길게 눌러 복사해 주세요.',
+    openGuest: '손님 화면 열기', saveQr: 'QR 이미지 저장', linkNeed: '상호명을 먼저 넣어 주세요.',
+    qrHint: 'QR은 매장에 붙여 두면 손님이 바로 씁니다. 잘 읽히지 않으면 링크를 문자로 보내 주세요.',
+    linkLong: '링크가 깁니다. 메뉴나 질문을 조금 줄이면 QR이 더 잘 읽힙니다.',
+    step6h: '사진으로 맡기고 싶다면', step6s: '메뉴판 사진과 가게 정보를 보내 주시면 세팅해서 링크와 QR까지 만들어 드립니다.',
+    ctaKakao: '카카오톡으로 보내기', ctaSoomgo: '숨고에서 견적 받기', ctaNote: '유료 세팅입니다. 금액은 상담에서 안내합니다.',
+    manT: '사용 설명서 · 자주 묻는 질문',
+    manS1: '업종을 고르면 질문 열 개가 채워집니다. 우리 가게 시간과 메뉴만 고치세요.',
+    manS2: '핵심 다섯 칸을 채우거나, 이미 적어 둔 가게 글을 붙여넣고 자동 정리를 누르세요.',
+    manS3: '링크 만들기를 누르면 손님용 주소와 QR이 나옵니다. 복사해서 문자로 보내고 QR은 매장에 붙이세요.',
+    manQ1: '어디에 저장되나요?', manA1: '서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 링크를 만들 때 가게 정보가 주소 안에 함께 담깁니다.',
+    manQ2: '서버비가 드나요?', manA2: '들지 않습니다. 손님용 화면은 서버 없이 주소에 담긴 정보로 바로 뜹니다.',
+    manQ3: '손님이 물어보면 어떻게 답하나요?', manA3: '적어 둔 질문과 답변에서 가장 비슷한 것을 찾아 답합니다. 모르는 질문에는 전화·예약 안내를 보여 줍니다.',
+    manQ4: '내용을 고치면 링크도 바뀌나요?', manA4: '네. 고친 뒤 링크 만들기를 다시 눌러 새 링크와 QR을 만들어 주세요. 이미 붙여 둔 QR은 예전 내용으로 열립니다.',
+    saveNote: '적은 내용은 이 기기 브라우저에만 저장됩니다. 손님에게는 링크에 담긴 정보만 보입니다.',
+    del: '삭제', delQ: '이 줄을 지울까요?'
+  },
+  en: {
+    appName: 'Make a chatbot for your shop', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
+    fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
+    reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
+    step1h: 'Pick your business type and ten questions fill in at once', step1s: 'Then change only the hours and menu that differ from ours.',
+    tplCafe: 'Cafe · dessert', tplFood: 'Restaurant · delivery', tplBeauty: 'Hair · nail', tplRetail: 'Craft · retail', tplTea: 'Herbal tea',
+    tplQ: 'What you have written will be replaced with the example. Continue?', tplDone: 'Example loaded. Change it to match your shop.',
+    step2h: 'Just fill in these five', step2s: 'You can leave any of them empty. Answers are built only from what you fill in.',
+    lName: 'Shop name', phName: 'e.g. Sweet Afternoon Onsu',
+    lHours: 'Opening hours · closed days', phHours: 'e.g. Weekdays 09:00-21:00 / Weekends 10:00-20:00 / Closed Mondays',
+    lPlace: 'Location · parking', phPlace: 'e.g. 15-7 Gyeongin-ro, Guro-gu, Seoul / 2 spaces in front',
+    lMenu: 'Signature menu · prices', phMenu: 'e.g. Americano 4,500 KRW / Herbal tea 6,500 KRW', addMenu: 'Add one more menu',
+    phMenuN: 'Menu name', phMenuP: 'Price',
+    lContact: 'Phone · booking link', phContact: 'e.g. 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Paste the shop text you already wrote', step3s: 'Paste your Naver Place, delivery app or Instagram text and tap Sort out. Hours, phone, address and menus are filled in for you.',
+    step3ph: 'Paste your shop introduction here. e.g. Weekdays 09:00-21:00, closed Mondays, 15-7 Gyeongin-ro, Americano 4,500 KRW',
+    voice: 'Speak', voiceHint: 'You can also talk into the keyboard microphone; it is sorted out the same way.',
+    voiceOn: 'Listening. It stops by itself when you finish.', voiceDenied: 'Voice input is not available here. Please use the keyboard microphone.',
+    organize: 'Sort out', found: 'Hours, phone and address filled in. {n} menu lines added.',
+    foundNone: 'No shop details found. Please type them in the five fields.',
+    step4h: 'Questions and answers the chatbot will use', step4s: 'These answers were written for you. Rewrite them in your own voice.',
+    qaAdd: 'Add a question and answer', phQ: 'e.g. What is the Wi-Fi password?', phA: 'e.g. It is written on the wall inside.',
+    qaRegen: 'Rebuild answers', qaEmpty: 'Fill in the fields above and the questions are written for you.',
+    prevH: 'Customer screen preview',
+    guestHi: 'Hello! This is {n}. Tap what you would like to know.',
+    qbHours: 'Hours', qbPlace: 'Location · parking', qbMenu: 'Menu · prices', qbBook: 'Booking · contact',
+    guestPh: 'Type your question', guestSend: 'Send',
+    guestFb: 'I cannot answer that one straight away. Please call the shop and we will help you.',
+    guestNone: 'This chatbot is still being prepared. Please contact the shop.', guestFoot: 'This chatbot was made with a Pickle Studio tool.',
+    openNow: 'Open now', closedNow: 'Closed now',
+    step5h: 'Make the customer link and QR', step5s: 'Put the link in a text message or your Instagram profile, and the QR on the counter and tables.',
+    makeLink: 'Make the customer link', copyLink: 'Copy link', copied: 'Copied.', copyFail: 'If copying fails, press and hold the link to copy it.',
+    openGuest: 'Open customer screen', saveQr: 'Save QR image', linkNeed: 'Please enter the shop name first.',
+    qrHint: 'Keep the QR on the counter and customers use it right away. If it does not scan, send the link by text.',
+    linkLong: 'The link is long. Trimming a few menu lines or questions makes the QR easier to scan.',
+    step6h: 'Rather hand it over with photos', step6s: 'Send us a photo of your menu board and your shop details, and we will set it up with a link and QR.',
+    ctaKakao: 'Send on KakaoTalk', ctaSoomgo: 'Get a quote on Soomgo', ctaNote: 'This is a paid setup. The price is given in the consultation.',
+    manT: 'How to use · questions',
+    manS1: 'Pick a business type and ten questions fill in. Change only your hours and menu.',
+    manS2: 'Fill in the five fields, or paste the shop text you already wrote and tap Sort out.',
+    manS3: 'Tap Make the customer link to get the address and QR. Copy the link into a text message and put the QR in your shop.',
+    manQ1: 'Where is it saved?', manA1: 'Not on a server: only in this device’s browser. There is no login, and the shop details travel inside the link itself.',
+    manQ2: 'Are there server costs?', manA2: 'No. The customer screen opens straight from the details inside the address, with no server.',
+    manQ3: 'How does it answer customers?', manA3: 'It finds the closest of your written questions and answers it. For something it does not know, it shows your phone and booking details.',
+    manQ4: 'Does the link change when I edit?', manA4: 'Yes. Tap Make the customer link again for a new link and QR. A QR already printed opens the older version.',
+    saveNote: 'What you write stays in this device’s browser only. Customers see only what the link carries.',
+    del: 'Delete', delQ: 'Delete this line?'
+  },
+  ja: {
+    appName: 'うちの店専用チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
+    fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
+    reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
+    step1h: '業種を選ぶと質問10個がすぐ入ります', step1s: 'うちの店と違う時間とメニューだけ直せば終わりです。',
+    tplCafe: 'カフェ・スイーツ', tplFood: '飲食店・配達', tplBeauty: '美容・ネイル', tplRetail: '工房・小売', tplTea: '生活薬茶',
+    tplQ: '入力した内容がテンプレート例に変わります。続けますか？', tplDone: 'テンプレートを読み込みました。お店に合わせて直してください。',
+    step2h: '大事な5つの欄だけ埋めれば大丈夫です', step2s: '空欄でもかまいません。埋めた欄だけで回答を作ります。',
+    lName: '店名', phName: '例）甘い午後 温水店',
+    lHours: '営業時間・定休日', phHours: '例）平日 09:00-21:00 / 週末 10:00-20:00 / 毎週月曜定休',
+    lPlace: '場所・駐車場', phPlace: '例）ソウル九老区キョンイン路15-7 / 店の前に2台',
+    lMenu: '看板メニュー・価格', phMenu: '例）アメリカーノ 4,500ウォン / 生活薬茶 6,500ウォン', addMenu: 'メニューを1行追加',
+    phMenuN: 'メニュー名', phMenuP: '価格',
+    lContact: '連絡先・予約リンク', phContact: '例）02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'すでに書いてある店の紹介文をそのまま貼り付けてください', step3s: 'ネイバープレイス・配達アプリ・インスタの紹介文を貼り、「自動整理」を押すと営業時間・電話・住所・メニューを探して埋めます。',
+    step3ph: '店の紹介文を貼り付けてください。例）平日 09:00-21:00、毎週月曜定休、ソウル九老区キョンイン路15-7、アメリカーノ 4,500ウォン',
+    voice: '音声で入力', voiceHint: 'キーボードのマイク（音声入力）で話しても同じように自動整理されます。',
+    voiceOn: '聞き取っています。話し終わると自動で止まります。', voiceDenied: '音声入力が使えません。キーボードのマイクで話してください。',
+    organize: '自動整理', found: '営業時間・電話・住所を埋めました。メニューも{n}行入れました。',
+    foundNone: '店の情報が見つかりませんでした。5つの欄に直接入れてください。',
+    step4h: 'チャットボットが答える質問と回答', step4s: '自動で作った回答です。お店の言い方に直すとよくなります。',
+    qaAdd: '質問と回答を1行追加', phQ: '例）Wi-Fiのパスワードは何ですか？', phA: '例）店内の壁に貼ってあります。',
+    qaRegen: '回答を作り直す', qaEmpty: '上の欄を埋めると質問と回答が自動で作られます。',
+    prevH: 'お客様画面のプレビュー',
+    guestHi: 'こんにちは！{n}です。知りたいことを押してください。',
+    qbHours: '営業時間', qbPlace: '場所・駐車場', qbMenu: 'メニュー・価格', qbBook: '予約・問い合わせ',
+    guestPh: '知りたいことを書いてください', guestSend: '送信',
+    guestFb: 'それはすぐにはお答えできません。お店に電話いただければ正確にご案内します。',
+    guestNone: 'まだ準備中です。お店にお問い合わせください。', guestFoot: 'このチャットボットはPickle Studioの道具で作りました。',
+    openNow: '営業中', closedNow: '営業時間外です',
+    step5h: 'お客様用リンクとQRを作りましょう', step5s: 'リンクはメッセージやインスタのプロフィールに、QRはレジとテーブルに貼ってください。',
+    makeLink: 'お客様用リンクを作る', copyLink: 'リンクをコピー', copied: 'コピーしました。', copyFail: 'コピーできないときはリンクを長押ししてコピーしてください。',
+    openGuest: 'お客様画面を開く', saveQr: 'QR画像を保存', linkNeed: '先に店名を入れてください。',
+    qrHint: 'QRを店に貼っておけば、お客様がすぐ使えます。読み取りにくいときはリンクをメッセージで送ってください。',
+    linkLong: 'リンクが長くなっています。メニューや質問を少し減らすとQRが読みやすくなります。',
+    step6h: '写真で任せたいとき', step6s: 'メニュー表の写真と店の情報をお送りいただければ、設定してリンクとQRまで作ります。',
+    ctaKakao: 'カカオトークで送る', ctaSoomgo: 'Soomgoで見積もり', ctaNote: '有料設定です。金額はご相談でご案内します。',
+    manT: '使い方・よくある質問',
+    manS1: '業種を選ぶと質問10個が入ります。お店の時間とメニューだけ直してください。',
+    manS2: '5つの欄を埋めるか、すでに書いた店の紹介文を貼り付けて自動整理を押します。',
+    manS3: 'お客様用リンクを作るを押すと住所とQRが出ます。リンクはメッセージで送り、QRは店に貼ってください。',
+    manQ1: 'どこに保存されますか？', manA1: 'サーバーではなく、この端末のブラウザにだけ保存されます。ログインはなく、リンクを作ると店の情報がアドレスの中に入ります。',
+    manQ2: 'サーバー代はかかりますか？', manA2: 'かかりません。お客様画面はサーバーなしで、アドレスに入った情報だけで開きます。',
+    manQ3: 'お客様が聞いたらどう答えますか？', manA3: '書いておいた質問と回答から一番近いものを探して答えます。分からない質問には電話・予約の案内を出します。',
+    manQ4: '内容を直すとリンクも変わりますか？', manA4: 'はい。直したあとお客様用リンクをもう一度押して新しいリンクとQRを作ってください。貼ってあるQRは前の内容で開きます。',
+    saveNote: '入力した内容はこの端末のブラウザにだけ保存されます。お客様にはリンクに入った情報だけが見えます。',
+    del: '削除', delQ: 'この行を消しますか？'
+  },
+  zh: {
+    appName: '我的店铺专用聊天机器人', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
+    fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
+    reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
+    step1h: '选择行业，十个问题立即填好', step1s: '只需改成本店的时间和菜单即可。',
+    tplCafe: '咖啡·甜品', tplFood: '餐厅·外卖', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活药茶',
+    tplQ: '已填内容会换成示例模板，继续吗？', tplDone: '已载入模板，请按本店情况修改。',
+    step2h: '只需填写这五项', step2s: '留空也可以，只会用填写的项目生成回答。',
+    lName: '店名', phName: '例）甜蜜午后 温水店',
+    lHours: '营业时间·休息日', phHours: '例）平日 09:00-21:00 / 周末 10:00-20:00 / 每周一休息',
+    lPlace: '位置·停车', phPlace: '例）首尔九老区京仁路15-7 / 店前可停2辆',
+    lMenu: '招牌菜单·价格', phMenu: '例）美式咖啡 4,500韩元 / 生活药茶 6,500韩元', addMenu: '再加一行菜单',
+    phMenuN: '菜单名称', phMenuP: '价格',
+    lContact: '电话·预约链接', phContact: '例）02-000-0000 / https://pf.kakao.com/...',
+    step3h: '把已经写好的店铺介绍直接粘贴进来', step3s: '粘贴Naver Place、外卖平台或Instagram的简介，点“自动整理”，就会找出营业时间、电话、地址和菜单并填好。',
+    step3ph: '请粘贴店铺介绍。例）平日 09:00-21:00，每周一休息，首尔九老区京仁路15-7，美式咖啡 4,500韩元',
+    voice: '语音输入', voiceHint: '用键盘麦克风（语音听写）说也一样会自动整理。',
+    voiceOn: '正在听，说完会自动停止。', voiceDenied: '无法使用语音输入，请用键盘麦克风说话。',
+    organize: '自动整理', found: '已填好营业时间、电话和地址，也加入了{n}行菜单。',
+    foundNone: '没有找到店铺信息，请直接填在五项里。',
+    step4h: '聊天机器人要回答的问题和答案', step4s: '这是自动生成的回答，改成自家店的说法会更好。',
+    qaAdd: '再加一行问答', phQ: '例）Wi-Fi密码是多少？', phA: '例）贴在店内里面的墙上。',
+    qaRegen: '重新生成回答', qaEmpty: '填好上面的项目，问题和回答会自动生成。',
+    prevH: '顾客画面预览',
+    guestHi: '您好！这里是{n}。请点击您想了解的内容。',
+    qbHours: '营业时间', qbPlace: '位置·停车', qbMenu: '菜单·价格', qbBook: '预约·咨询',
+    guestPh: '请输入您的问题', guestSend: '发送',
+    guestFb: '这个我不能马上回答。请打店里电话，我们会准确告知。',
+    guestNone: '还在准备中，请联系店铺。', guestFoot: '这个聊天机器人用Pickle Studio工具制作。',
+    openNow: '正在营业', closedNow: '现在不是营业时间',
+    step5h: '制作顾客链接和二维码', step5s: '链接放在短信或Instagram简介里，二维码贴在收银台和桌上。',
+    makeLink: '制作顾客链接', copyLink: '复制链接', copied: '已复制。', copyFail: '无法复制时，请长按链接复制。',
+    openGuest: '打开顾客画面', saveQr: '保存二维码图片', linkNeed: '请先填写店名。',
+    qrHint: '二维码贴在店里，顾客马上就能用。如果扫不出来，请用短信发送链接。',
+    linkLong: '链接较长。稍微减少菜单或问题，二维码会更容易扫描。',
+    step6h: '想用照片交给别人做', step6s: '发来菜单板照片和店铺信息，我们会设置好并做好链接和二维码。',
+    ctaKakao: '用KakaoTalk发送', ctaSoomgo: '在Soomgo获取报价', ctaNote: '这是付费设置，价格在咨询时告知。',
+    manT: '使用说明·常见问题',
+    manS1: '选择行业就会填好十个问题，只需改本店的时间和菜单。',
+    manS2: '填写五项，或粘贴已经写好的店铺介绍后点自动整理。',
+    manS3: '点制作顾客链接就会出现地址和二维码。把链接发到短信里，二维码贴在店里。',
+    manQ1: '内容保存在哪里？', manA1: '不在服务器，只保存在本机浏览器里。没有登录，制作链接时店铺信息会一起放进地址中。',
+    manQ2: '需要服务器费用吗？', manA2: '不需要。顾客画面不用服务器，直接用地址里的信息打开。',
+    manQ3: '顾客提问时怎么回答？', manA3: '在写好的问答里找出最相近的一条来回答。不知道的问题会显示电话和预约信息。',
+    manQ4: '修改内容链接也会变吗？', manA4: '会。修改后再点一次制作顾客链接，生成新的链接和二维码。已经贴出的二维码会打开旧内容。',
+    saveNote: '填写的内容只保存在本机浏览器。顾客只会看到链接里的信息。',
+    del: '删除', delQ: '要删除这一行吗？'
+  },
+  'zh-TW': {
+    appName: '我的店面專用聊天機器人', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
+    fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
+    reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
+    step1h: '選擇行業，十個問題立即填好', step1s: '只要改成自家店的時間與菜單就好。',
+    tplCafe: '咖啡·甜點', tplFood: '餐廳·外送', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活藥茶',
+    tplQ: '已填內容會換成範例範本，要繼續嗎？', tplDone: '已載入範本，請依店面情況修改。',
+    step2h: '只要填這五項', step2s: '留空也可以，只會用填寫的項目產生回答。',
+    lName: '店名', phName: '例）甜蜜午後 溫水店',
+    lHours: '營業時間·公休日', phHours: '例）平日 09:00-21:00 / 週末 10:00-20:00 / 每週一公休',
+    lPlace: '位置·停車', phPlace: '例）首爾九老區京仁路15-7 / 店前可停2輛',
+    lMenu: '招牌菜單·價格', phMenu: '例）美式咖啡 4,500韓元 / 生活藥茶 6,500韓元', addMenu: '再加一行菜單',
+    phMenuN: '菜單名稱', phMenuP: '價格',
+    lContact: '電話·預約連結', phContact: '例）02-000-0000 / https://pf.kakao.com/...',
+    step3h: '把已經寫好的店面介紹直接貼進來', step3s: '貼上Naver Place、外送平台或Instagram的簡介，按「自動整理」，就會找出營業時間、電話、地址與菜單並填好。',
+    step3ph: '請貼上店面介紹。例）平日 09:00-21:00，每週一公休，首爾九老區京仁路15-7，美式咖啡 4,500韓元',
+    voice: '語音輸入', voiceHint: '用鍵盤麥克風（語音聽寫）說也一樣會自動整理。',
+    voiceOn: '正在聽，說完會自動停止。', voiceDenied: '無法使用語音輸入，請用鍵盤麥克風說話。',
+    organize: '自動整理', found: '已填好營業時間、電話與地址，也加入了{n}行菜單。',
+    foundNone: '沒有找到店面資訊，請直接填在五項裡。',
+    step4h: '聊天機器人要回答的問題與答案', step4s: '這是自動產生的回答，改成自家店的說法會更好。',
+    qaAdd: '再加一行問答', phQ: '例）Wi-Fi密碼是多少？', phA: '例）貼在店內裡面的牆上。',
+    qaRegen: '重新產生回答', qaEmpty: '填好上面的項目，問題與回答會自動產生。',
+    prevH: '顧客畫面預覽',
+    guestHi: '您好！這裡是{n}。請點選您想了解的事。',
+    qbHours: '營業時間', qbPlace: '位置·停車', qbMenu: '菜單·價格', qbBook: '預約·詢問',
+    guestPh: '請輸入您的問題', guestSend: '送出',
+    guestFb: '這個我無法馬上回答。請打電話到店裡，我們會準確告知。',
+    guestNone: '還在準備中，請聯絡店面。', guestFoot: '這個聊天機器人用Pickle Studio工具製作。',
+    openNow: '營業中', closedNow: '現在不是營業時間',
+    step5h: '製作顧客連結與QR碼', step5s: '連結放在簡訊或Instagram簡介裡，QR碼貼在櫃台與桌上。',
+    makeLink: '製作顧客連結', copyLink: '複製連結', copied: '已複製。', copyFail: '無法複製時，請長按連結複製。',
+    openGuest: '開啟顧客畫面', saveQr: '儲存QR圖片', linkNeed: '請先填寫店名。',
+    qrHint: 'QR碼貼在店裡，顧客馬上就能用。若掃不出來，請用簡訊傳送連結。',
+    linkLong: '連結較長。稍微減少菜單或問題，QR碼會更容易掃描。',
+    step6h: '想用照片交給別人做', step6s: '送來菜單板照片與店面資訊，我們會設定好並做好連結與QR碼。',
+    ctaKakao: '用KakaoTalk傳送', ctaSoomgo: '在Soomgo取得報價', ctaNote: '這是付費設定，價格於諮詢時告知。',
+    manT: '使用說明·常見問題',
+    manS1: '選擇行業就會填好十個問題，只要改自家店的時間與菜單。',
+    manS2: '填寫五項，或貼上已經寫好的店面介紹後按自動整理。',
+    manS3: '按製作顧客連結就會出現網址與QR碼。把連結傳到簡訊，QR碼貼在店裡。',
+    manQ1: '內容保存在哪裡？', manA1: '不在伺服器，只保存在本機瀏覽器。沒有登入，製作連結時店面資訊會一起放進網址中。',
+    manQ2: '需要伺服器費用嗎？', manA2: '不需要。顧客畫面不用伺服器，直接用網址裡的資訊開啟。',
+    manQ3: '顧客提問時怎麼回答？', manA3: '在寫好的問答裡找出最相近的一則來回答。不知道的問題會顯示電話與預約資訊。',
+    manQ4: '修改內容連結也會變嗎？', manA4: '會。修改後再按一次製作顧客連結，產生新的連結與QR碼。已貼出的QR碼會開啟舊內容。',
+    saveNote: '填寫的內容只保存在本機瀏覽器。顧客只會看到連結裡的資訊。',
+    del: '刪除', delQ: '要刪除這一行嗎？'
+  },
+  es: {
+    appName: 'Crea un chatbot para tu local', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
+    fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
+    reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
+    step1h: 'Elige el sector y diez preguntas se rellenan solas', step1s: 'Luego cambia solo el horario y el menú que no coincidan.',
+    tplCafe: 'Café · postres', tplFood: 'Restaurante · reparto', tplBeauty: 'Peluquería · uñas', tplRetail: 'Taller · tienda', tplTea: 'Infusiones herbales',
+    tplQ: 'Lo escrito se cambiará por el ejemplo. ¿Continuar?', tplDone: 'Ejemplo cargado. Ajústalo a tu local.',
+    step2h: 'Solo hay que rellenar estos cinco', step2s: 'Puedes dejar cualquiera vacío. Las respuestas se crean solo con lo que rellenes.',
+    lName: 'Nombre del local', phName: 'Ej.) Dulce Tarde Onsu',
+    lHours: 'Horario · días cerrados', phHours: 'Ej.) Laborables 09:00-21:00 / Fin de semana 10:00-20:00 / Cerrado los lunes',
+    lPlace: 'Ubicación · aparcamiento', phPlace: 'Ej.) 15-7 Gyeongin-ro, Guro-gu, Seúl / 2 plazas delante',
+    lMenu: 'Menú estrella · precios', phMenu: 'Ej.) Americano 4.500 KRW / Infusión 6.500 KRW', addMenu: 'Añadir otro menú',
+    phMenuN: 'Nombre del menú', phMenuP: 'Precio',
+    lContact: 'Teléfono · enlace de reserva', phContact: 'Ej.) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Pega el texto del local que ya tienes escrito', step3s: 'Pega la presentación de Naver Place, la app de reparto o Instagram y pulsa Ordenar: se rellenan horario, teléfono, dirección y menús.',
+    step3ph: 'Pega aquí la presentación del local. Ej.) Laborables 09:00-21:00, cerrado los lunes, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Hablar', voiceHint: 'También puedes hablar al micrófono del teclado; se ordena igual.',
+    voiceOn: 'Escuchando. Se detiene solo cuando terminas.', voiceDenied: 'La entrada de voz no está disponible. Usa el micrófono del teclado.',
+    organize: 'Ordenar', found: 'Horario, teléfono y dirección rellenados. {n} líneas de menú añadidas.',
+    foundNone: 'No se encontraron datos del local. Escríbelos en los cinco campos.',
+    step4h: 'Preguntas y respuestas del chatbot', step4s: 'Estas respuestas se han escrito por ti. Reescríbelas con tu propio tono.',
+    qaAdd: 'Añadir una pregunta y respuesta', phQ: 'Ej.) ¿Cuál es la contraseña del Wi-Fi?', phA: 'Ej.) Está escrita en la pared del fondo.',
+    qaRegen: 'Rehacer respuestas', qaEmpty: 'Rellena los campos de arriba y las preguntas se crean solas.',
+    prevH: 'Vista previa de la pantalla del cliente',
+    guestHi: '¡Hola! Soy {n}. Toca lo que quieras saber.',
+    qbHours: 'Horario', qbPlace: 'Ubicación · aparcamiento', qbMenu: 'Menú · precios', qbBook: 'Reserva · contacto',
+    guestPh: 'Escribe tu pregunta', guestSend: 'Enviar',
+    guestFb: 'Eso no lo puedo responder ahora mismo. Llama al local y te lo dirán con exactitud.',
+    guestNone: 'Todavía se está preparando. Contacta con el local.', guestFoot: 'Este chatbot se hizo con una herramienta de Pickle Studio.',
+    openNow: 'Abierto ahora', closedNow: 'Cerrado ahora',
+    step5h: 'Crea el enlace y el QR para clientes', step5s: 'Pon el enlace en un mensaje o en tu perfil de Instagram, y el QR en el mostrador y las mesas.',
+    makeLink: 'Crear enlace para clientes', copyLink: 'Copiar enlace', copied: 'Copiado.', copyFail: 'Si no se copia, mantén pulsado el enlace para copiarlo.',
+    openGuest: 'Abrir pantalla del cliente', saveQr: 'Guardar imagen QR', linkNeed: 'Escribe primero el nombre del local.',
+    qrHint: 'Deja el QR en el local y los clientes lo usan al momento. Si no se lee, envía el enlace por mensaje.',
+    linkLong: 'El enlace es largo. Quitar algunas líneas de menú o preguntas hace el QR más fácil de leer.',
+    step6h: 'Prefiero enviarlo con fotos', step6s: 'Envíanos una foto de la carta y los datos del local y lo dejamos listo con enlace y QR.',
+    ctaKakao: 'Enviar por KakaoTalk', ctaSoomgo: 'Pedir presupuesto en Soomgo', ctaNote: 'Es un montaje de pago. El precio se indica en la consulta.',
+    manT: 'Cómo se usa · preguntas',
+    manS1: 'Elige el sector y se rellenan diez preguntas. Cambia solo tu horario y menú.',
+    manS2: 'Rellena los cinco campos o pega el texto del local y pulsa Ordenar.',
+    manS3: 'Pulsa Crear enlace para clientes y saldrán la dirección y el QR. Copia el enlace en un mensaje y pon el QR en el local.',
+    manQ1: '¿Dónde se guarda?', manA1: 'No en un servidor: solo en el navegador de este dispositivo. Sin registro, y los datos del local viajan dentro del propio enlace.',
+    manQ2: '¿Hay costes de servidor?', manA2: 'No. La pantalla del cliente se abre directamente con los datos del enlace, sin servidor.',
+    manQ3: '¿Cómo responde a los clientes?', manA3: 'Busca la pregunta más parecida entre las que escribiste. Si no la sabe, muestra tu teléfono y la reserva.',
+    manQ4: '¿Cambia el enlace si edito?', manA4: 'Sí. Pulsa otra vez Crear enlace para clientes y tendrás un enlace y QR nuevos. Un QR ya pegado abre la versión anterior.',
+    saveNote: 'Lo que escribes queda solo en el navegador de este dispositivo. Los clientes ven solo lo que lleva el enlace.',
+    del: 'Borrar', delQ: '¿Borrar esta línea?'
+  },
+  fr: {
+    appName: 'Créez un chatbot pour votre commerce', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
+    fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
+    reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
+    step1h: 'Choisissez votre activité et dix questions se remplissent', step1s: 'Ne changez ensuite que les horaires et le menu qui diffèrent.',
+    tplCafe: 'Café · desserts', tplFood: 'Restaurant · livraison', tplBeauty: 'Coiffure · ongles', tplRetail: 'Atelier · boutique', tplTea: 'Infusions',
+    tplQ: 'Ce qui est écrit sera remplacé par l’exemple. Continuer ?', tplDone: 'Exemple chargé. Adaptez-le à votre commerce.',
+    step2h: 'Il suffit de remplir ces cinq champs', step2s: 'Vous pouvez en laisser vides. Les réponses ne sont faites qu’avec ce que vous remplissez.',
+    lName: 'Nom du commerce', phName: 'ex.) Doux Après-midi Onsu',
+    lHours: 'Horaires · jours fermés', phHours: 'ex.) Semaine 09:00-21:00 / Week-end 10:00-20:00 / Fermé le lundi',
+    lPlace: 'Lieu · stationnement', phPlace: 'ex.) 15-7 Gyeongin-ro, Guro-gu, Séoul / 2 places devant',
+    lMenu: 'Menu phare · prix', phMenu: 'ex.) Américano 4 500 KRW / Infusion 6 500 KRW', addMenu: 'Ajouter un menu',
+    phMenuN: 'Nom du menu', phMenuP: 'Prix',
+    lContact: 'Téléphone · lien de réservation', phContact: 'ex.) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Collez le texte de votre commerce déjà écrit', step3s: 'Collez votre présentation Naver Place, application de livraison ou Instagram et appuyez sur Trier : horaires, téléphone, adresse et menus sont remplis.',
+    step3ph: 'Collez ici la présentation de votre commerce. ex.) Semaine 09:00-21:00, fermé le lundi, 15-7 Gyeongin-ro, Américano 4 500 KRW',
+    voice: 'Parler', voiceHint: 'Vous pouvez aussi parler au micro du clavier ; le texte est trié de la même façon.',
+    voiceOn: 'J’écoute. Cela s’arrête tout seul quand vous avez fini.', voiceDenied: 'La saisie vocale n’est pas disponible. Utilisez le micro du clavier.',
+    organize: 'Trier', found: 'Horaires, téléphone et adresse remplis. {n} lignes de menu ajoutées.',
+    foundNone: 'Aucune information trouvée. Saisissez-la dans les cinq champs.',
+    step4h: 'Questions et réponses du chatbot', step4s: 'Ces réponses ont été écrites pour vous. Réécrivez-les à votre façon.',
+    qaAdd: 'Ajouter une question et une réponse', phQ: 'ex.) Quel est le mot de passe du Wi-Fi ?', phA: 'ex.) Il est écrit sur le mur à l’intérieur.',
+    qaRegen: 'Refaire les réponses', qaEmpty: 'Remplissez les champs ci-dessus et les questions seront écrites.',
+    prevH: 'Aperçu de l’écran client',
+    guestHi: 'Bonjour ! Ici {n}. Touchez ce que vous voulez savoir.',
+    qbHours: 'Horaires', qbPlace: 'Lieu · stationnement', qbMenu: 'Menu · prix', qbBook: 'Réservation · contact',
+    guestPh: 'Écrivez votre question', guestSend: 'Envoyer',
+    guestFb: 'Je ne peux pas répondre à cela tout de suite. Appelez le commerce, on vous répondra précisément.',
+    guestNone: 'Le chatbot est encore en préparation. Contactez le commerce.', guestFoot: 'Ce chatbot a été créé avec un outil Pickle Studio.',
+    openNow: 'Ouvert', closedNow: 'Fermé actuellement',
+    step5h: 'Créez le lien et le QR pour les clients', step5s: 'Mettez le lien dans un SMS ou votre profil Instagram, et le QR sur le comptoir et les tables.',
+    makeLink: 'Créer le lien client', copyLink: 'Copier le lien', copied: 'Copié.', copyFail: 'Si la copie échoue, appuyez longuement sur le lien pour le copier.',
+    openGuest: 'Ouvrir l’écran client', saveQr: 'Enregistrer l’image QR', linkNeed: 'Saisissez d’abord le nom du commerce.',
+    qrHint: 'Laissez le QR sur place et les clients l’utilisent aussitôt. S’il ne se lit pas, envoyez le lien par SMS.',
+    linkLong: 'Le lien est long. Retirer quelques menus ou questions rend le QR plus lisible.',
+    step6h: 'Plutôt nous confier les photos', step6s: 'Envoyez une photo de votre carte et les informations du commerce : nous installons tout avec lien et QR.',
+    ctaKakao: 'Envoyer par KakaoTalk', ctaSoomgo: 'Demander un devis sur Soomgo', ctaNote: 'Installation payante. Le prix est donné lors de la consultation.',
+    manT: 'Mode d’emploi · questions',
+    manS1: 'Choisissez une activité et dix questions se remplissent. Changez seulement vos horaires et votre menu.',
+    manS2: 'Remplissez les cinq champs, ou collez le texte de votre commerce et appuyez sur Trier.',
+    manS3: 'Appuyez sur Créer le lien client pour obtenir l’adresse et le QR. Copiez le lien dans un SMS et posez le QR dans le commerce.',
+    manQ1: 'Où est-ce enregistré ?', manA1: 'Pas sur un serveur : seulement dans le navigateur de cet appareil. Sans compte, et les informations du commerce voyagent dans le lien lui-même.',
+    manQ2: 'Y a-t-il des frais de serveur ?', manA2: 'Non. L’écran client s’ouvre directement avec les informations du lien, sans serveur.',
+    manQ3: 'Comment répond-il aux clients ?', manA3: 'Il cherche la question la plus proche parmi celles écrites. Pour une question inconnue, il affiche votre téléphone et la réservation.',
+    manQ4: 'Le lien change-t-il si je modifie ?', manA4: 'Oui. Appuyez de nouveau sur Créer le lien client pour un nouveau lien et QR. Un QR déjà posé ouvre l’ancienne version.',
+    saveNote: 'Ce que vous écrivez reste dans le navigateur de cet appareil. Les clients ne voient que ce que porte le lien.',
+    del: 'Supprimer', delQ: 'Supprimer cette ligne ?'
+  },
+  de: {
+    appName: 'Chatbot für dein Geschäft erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
+    fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
+    reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
+    step1h: 'Branche wählen und zehn Fragen füllen sich', step1s: 'Danach nur Öffnungszeiten und Karte anpassen, die abweichen.',
+    tplCafe: 'Café · Dessert', tplFood: 'Restaurant · Lieferung', tplBeauty: 'Friseur · Nägel', tplRetail: 'Werkstatt · Laden', tplTea: 'Kräutertee',
+    tplQ: 'Das Geschriebene wird durch das Beispiel ersetzt. Weiter?', tplDone: 'Beispiel geladen. Passe es an dein Geschäft an.',
+    step2h: 'Nur diese fünf Felder ausfüllen', step2s: 'Du kannst jedes leer lassen. Antworten entstehen nur aus dem, was du ausfüllst.',
+    lName: 'Geschäftsname', phName: 'z. B. Süßer Nachmittag Onsu',
+    lHours: 'Öffnungszeiten · Ruhetage', phHours: 'z. B. Wochentags 09:00-21:00 / Wochenende 10:00-20:00 / Montag Ruhetag',
+    lPlace: 'Standort · Parken', phPlace: 'z. B. 15-7 Gyeongin-ro, Guro-gu, Seoul / 2 Plätze davor',
+    lMenu: 'Hauptkarte · Preise', phMenu: 'z. B. Americano 4.500 KRW / Kräutertee 6.500 KRW', addMenu: 'Eine Zeile mehr',
+    phMenuN: 'Name des Gerichts', phMenuP: 'Preis',
+    lContact: 'Telefon · Buchungslink', phContact: 'z. B. 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Füge deinen schon geschriebenen Geschäftstext ein', step3s: 'Naver Place, Lieferapp oder Instagram-Text einfügen und auf Sortieren tippen: Zeiten, Telefon, Adresse und Karte werden gefüllt.',
+    step3ph: 'Geschäftsbeschreibung hier einfügen. z. B. Wochentags 09:00-21:00, Montag Ruhetag, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Sprechen', voiceHint: 'Du kannst auch ins Tastaturmikrofon sprechen; es wird genauso sortiert.',
+    voiceOn: 'Ich höre zu. Es stoppt von selbst, wenn du fertig bist.', voiceDenied: 'Spracheingabe ist nicht verfügbar. Bitte nutze das Tastaturmikrofon.',
+    organize: 'Sortieren', found: 'Zeiten, Telefon und Adresse gefüllt. {n} Kartenzeilen ergänzt.',
+    foundNone: 'Keine Geschäftsangaben gefunden. Bitte in die fünf Felder eintragen.',
+    step4h: 'Fragen und Antworten des Chatbots', step4s: 'Diese Antworten sind für dich geschrieben. Formuliere sie in deinem Ton um.',
+    qaAdd: 'Frage und Antwort hinzufügen', phQ: 'z. B. Wie lautet das WLAN-Passwort?', phA: 'z. B. Es steht an der Wand innen.',
+    qaRegen: 'Antworten neu erstellen', qaEmpty: 'Fülle die Felder oben aus, dann werden die Fragen erstellt.',
+    prevH: 'Vorschau des Kundenbildschirms',
+    guestHi: 'Hallo! Hier ist {n}. Tippe an, was du wissen möchtest.',
+    qbHours: 'Öffnungszeiten', qbPlace: 'Standort · Parken', qbMenu: 'Karte · Preise', qbBook: 'Buchung · Kontakt',
+    guestPh: 'Schreibe deine Frage', guestSend: 'Senden',
+    guestFb: 'Das kann ich nicht sofort beantworten. Rufe im Geschäft an, dort hilft man dir genau.',
+    guestNone: 'Der Chatbot wird noch vorbereitet. Bitte wende dich an das Geschäft.', guestFoot: 'Dieser Chatbot wurde mit einem Pickle-Studio-Werkzeug erstellt.',
+    openNow: 'Jetzt geöffnet', closedNow: 'Jetzt geschlossen',
+    step5h: 'Kundenlink und QR erstellen', step5s: 'Den Link in eine Nachricht oder dein Instagram-Profil, den QR an Theke und Tische.',
+    makeLink: 'Kundenlink erstellen', copyLink: 'Link kopieren', copied: 'Kopiert.', copyFail: 'Wenn das Kopieren nicht klappt, halte den Link gedrückt.',
+    openGuest: 'Kundenbildschirm öffnen', saveQr: 'QR-Bild speichern', linkNeed: 'Bitte zuerst den Geschäftsnamen eintragen.',
+    qrHint: 'Lass den QR im Geschäft, dann nutzen ihn die Kunden sofort. Wenn er nicht scannt, schicke den Link per Nachricht.',
+    linkLong: 'Der Link ist lang. Weniger Kartenzeilen oder Fragen machen den QR besser lesbar.',
+    step6h: 'Lieber mit Fotos abgeben', step6s: 'Schicke ein Foto der Karte und die Angaben zum Geschäft, wir richten alles mit Link und QR ein.',
+    ctaKakao: 'Per KakaoTalk senden', ctaSoomgo: 'Angebot über Soomgo', ctaNote: 'Kostenpflichtige Einrichtung. Der Preis wird im Gespräch genannt.',
+    manT: 'Anleitung · Fragen',
+    manS1: 'Branche wählen und zehn Fragen füllen sich. Nur Zeiten und Karte anpassen.',
+    manS2: 'Die fünf Felder ausfüllen oder den Geschäftstext einfügen und auf Sortieren tippen.',
+    manS3: 'Auf Kundenlink erstellen tippen, dann kommen Adresse und QR. Link in eine Nachricht kopieren, QR im Geschäft aufhängen.',
+    manQ1: 'Wo wird es gespeichert?', manA1: 'Nicht auf einem Server, nur im Browser dieses Geräts. Ohne Anmeldung, und die Angaben reisen im Link selbst mit.',
+    manQ2: 'Entstehen Serverkosten?', manA2: 'Nein. Der Kundenbildschirm öffnet direkt aus den Angaben im Link, ohne Server.',
+    manQ3: 'Wie antwortet er den Kunden?', manA3: 'Er sucht die ähnlichste deiner geschriebenen Fragen. Bei Unbekanntem zeigt er Telefon und Buchung.',
+    manQ4: 'Ändert sich der Link beim Bearbeiten?', manA4: 'Ja. Tippe erneut auf Kundenlink erstellen für neuen Link und QR. Ein schon aufgehängter QR öffnet die alte Fassung.',
+    saveNote: 'Was du schreibst, bleibt nur im Browser dieses Geräts. Kunden sehen nur, was der Link trägt.',
+    del: 'Löschen', delQ: 'Diese Zeile löschen?'
+  },
+  vi: {
+    appName: 'Tạo chatbot riêng cho quán', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
+    fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
+    reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
+    step1h: 'Chọn ngành hàng là mười câu hỏi được điền ngay', step1s: 'Sau đó chỉ sửa giờ và thực đơn khác với quán mình.',
+    tplCafe: 'Cà phê · tráng miệng', tplFood: 'Quán ăn · giao hàng', tplBeauty: 'Tóc · móng', tplRetail: 'Xưởng · bán lẻ', tplTea: 'Trà thảo mộc',
+    tplQ: 'Nội dung đã viết sẽ được thay bằng mẫu. Tiếp tục?', tplDone: 'Đã tải mẫu. Hãy sửa theo quán của bạn.',
+    step2h: 'Chỉ cần điền năm ô này', step2s: 'Có thể để trống. Câu trả lời chỉ dựa trên phần bạn điền.',
+    lName: 'Tên quán', phName: 'VD) Chiều Ngọt Onsu',
+    lHours: 'Giờ mở cửa · ngày nghỉ', phHours: 'VD) Ngày thường 09:00-21:00 / Cuối tuần 10:00-20:00 / Nghỉ thứ Hai',
+    lPlace: 'Vị trí · chỗ đỗ xe', phPlace: 'VD) 15-7 Gyeongin-ro, Guro-gu, Seoul / 2 chỗ trước quán',
+    lMenu: 'Món chính · giá', phMenu: 'VD) Americano 4.500 KRW / Trà thảo mộc 6.500 KRW', addMenu: 'Thêm một dòng',
+    phMenuN: 'Tên món', phMenuP: 'Giá',
+    lContact: 'Điện thoại · link đặt chỗ', phContact: 'VD) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Dán đoạn giới thiệu quán bạn đã viết', step3s: 'Dán giới thiệu trên Naver Place, app giao hàng hoặc Instagram rồi bấm Sắp xếp: giờ, điện thoại, địa chỉ và thực đơn sẽ được điền.',
+    step3ph: 'Dán giới thiệu quán ở đây. VD) Ngày thường 09:00-21:00, nghỉ thứ Hai, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Nói', voiceHint: 'Bạn cũng có thể nói vào micro bàn phím; nội dung được sắp xếp như vậy.',
+    voiceOn: 'Đang nghe. Tự dừng khi bạn nói xong.', voiceDenied: 'Không dùng được nhập giọng nói. Hãy dùng micro bàn phím.',
+    organize: 'Sắp xếp', found: 'Đã điền giờ, điện thoại và địa chỉ. Thêm {n} dòng thực đơn.',
+    foundNone: 'Không tìm thấy thông tin quán. Hãy nhập vào năm ô.',
+    step4h: 'Câu hỏi và câu trả lời của chatbot', step4s: 'Đây là câu trả lời được viết sẵn. Hãy sửa theo giọng của quán.',
+    qaAdd: 'Thêm một câu hỏi và trả lời', phQ: 'VD) Mật khẩu Wi-Fi là gì?', phA: 'VD) Ghi trên tường phía trong quán.',
+    qaRegen: 'Tạo lại câu trả lời', qaEmpty: 'Điền các ô phía trên thì câu hỏi sẽ được tạo.',
+    prevH: 'Xem trước màn hình khách',
+    guestHi: 'Xin chào! Đây là {n}. Hãy chạm vào điều bạn muốn biết.',
+    qbHours: 'Giờ mở cửa', qbPlace: 'Vị trí · đỗ xe', qbMenu: 'Thực đơn · giá', qbBook: 'Đặt chỗ · liên hệ',
+    guestPh: 'Nhập câu hỏi của bạn', guestSend: 'Gửi',
+    guestFb: 'Điều này tôi chưa trả lời ngay được. Hãy gọi quán để được hướng dẫn chính xác.',
+    guestNone: 'Chatbot đang được chuẩn bị. Vui lòng liên hệ quán.', guestFoot: 'Chatbot này được tạo bằng công cụ Pickle Studio.',
+    openNow: 'Đang mở cửa', closedNow: 'Hiện ngoài giờ mở cửa',
+    step5h: 'Tạo link và QR cho khách', step5s: 'Đặt link vào tin nhắn hoặc trang Instagram, dán QR ở quầy và bàn.',
+    makeLink: 'Tạo link cho khách', copyLink: 'Sao chép link', copied: 'Đã sao chép.', copyFail: 'Nếu không sao chép được, hãy nhấn giữ link.',
+    openGuest: 'Mở màn hình khách', saveQr: 'Lưu ảnh QR', linkNeed: 'Hãy nhập tên quán trước.',
+    qrHint: 'Dán QR ở quán là khách dùng được ngay. Nếu khó quét, hãy gửi link qua tin nhắn.',
+    linkLong: 'Link khá dài. Bớt vài dòng thực đơn hoặc câu hỏi sẽ giúp QR dễ quét hơn.',
+    step6h: 'Muốn gửi ảnh để làm giúp', step6s: 'Gửi ảnh bảng thực đơn và thông tin quán, chúng tôi sẽ cài đặt và tạo link cùng QR.',
+    ctaKakao: 'Gửi qua KakaoTalk', ctaSoomgo: 'Lấy báo giá trên Soomgo', ctaNote: 'Đây là dịch vụ trả phí. Giá sẽ được báo khi tư vấn.',
+    manT: 'Hướng dẫn · câu hỏi',
+    manS1: 'Chọn ngành hàng là mười câu hỏi được điền. Chỉ sửa giờ và thực đơn của quán.',
+    manS2: 'Điền năm ô, hoặc dán giới thiệu quán đã viết rồi bấm Sắp xếp.',
+    manS3: 'Bấm Tạo link cho khách để có địa chỉ và QR. Chép link vào tin nhắn và dán QR ở quán.',
+    manQ1: 'Lưu ở đâu?', manA1: 'Không lưu trên máy chủ, chỉ trong trình duyệt của thiết bị này. Không cần đăng nhập, thông tin quán nằm ngay trong link.',
+    manQ2: 'Có tốn phí máy chủ không?', manA2: 'Không. Màn hình khách mở trực tiếp từ thông tin trong link, không cần máy chủ.',
+    manQ3: 'Trả lời khách thế nào?', manA3: 'Tìm câu gần nhất trong các câu bạn đã viết. Câu lạ sẽ hiện điện thoại và đặt chỗ.',
+    manQ4: 'Sửa nội dung thì link có đổi?', manA4: 'Có. Bấm lại Tạo link cho khách để có link và QR mới. QR đã dán sẽ mở nội dung cũ.',
+    saveNote: 'Nội dung chỉ lưu trong trình duyệt của thiết bị này. Khách chỉ thấy thông tin trong link.',
+    del: 'Xóa', delQ: 'Xóa dòng này?'
+  },
+  th: {
+    appName: 'สร้างแชทบอทสำหรับร้านของคุณ', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
+    fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
+    reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
+    step1h: 'เลือกประเภทธุรกิจ คำถามสิบข้อจะถูกเติมให้ทันที', step1s: 'จากนั้นแก้แค่เวลาและเมนูที่ต่างจากร้านเรา',
+    tplCafe: 'คาเฟ่·ของหวาน', tplFood: 'ร้านอาหาร·เดลิเวอรี', tplBeauty: 'ผม·เล็บ', tplRetail: 'งานฝีมือ·ค้าปลีก', tplTea: 'ชาสมุนไพร',
+    tplQ: 'ข้อความที่กรอกจะถูกแทนที่ด้วยตัวอย่าง ดำเนินการต่อหรือไม่', tplDone: 'โหลดตัวอย่างแล้ว ปรับให้ตรงกับร้านของคุณ',
+    step2h: 'กรอกเพียงห้าช่องนี้', step2s: 'เว้นว่างได้ คำตอบจะสร้างจากช่องที่กรอกเท่านั้น',
+    lName: 'ชื่อร้าน', phName: 'เช่น หวานยามบ่าย อนซู',
+    lHours: 'เวลาเปิด·วันหยุด', phHours: 'เช่น จันทร์-ศุกร์ 09:00-21:00 / เสาร์-อาทิตย์ 10:00-20:00 / หยุดทุกวันจันทร์',
+    lPlace: 'ที่ตั้ง·ที่จอดรถ', phPlace: 'เช่น 15-7 คยองอินโร คูโร-กู โซล / จอดหน้าร้าน 2 คัน',
+    lMenu: 'เมนูเด่น·ราคา', phMenu: 'เช่น อเมริกาโน 4,500 วอน / ชาสมุนไพร 6,500 วอน', addMenu: 'เพิ่มเมนูอีกหนึ่งบรรทัด',
+    phMenuN: 'ชื่อเมนู', phMenuP: 'ราคา',
+    lContact: 'โทรศัพท์·ลิงก์จอง', phContact: 'เช่น 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'วางข้อความแนะนำร้านที่เขียนไว้แล้วได้เลย', step3s: 'วางข้อความจาก Naver Place แอปเดลิเวอรี หรือ Instagram แล้วกดจัดระเบียบ ระบบจะหาเวลา โทรศัพท์ ที่อยู่ และเมนูมาเติมให้',
+    step3ph: 'วางข้อความแนะนำร้านที่นี่ เช่น จันทร์-ศุกร์ 09:00-21:00 หยุดวันจันทร์ 15-7 คยองอินโร อเมริกาโน 4,500 วอน',
+    voice: 'พูด', voiceHint: 'พูดผ่านไมโครโฟนของคีย์บอร์ดก็จัดระเบียบให้เหมือนกัน',
+    voiceOn: 'กำลังฟัง หยุดเองเมื่อพูดจบ', voiceDenied: 'ใช้การพูดไม่ได้ กรุณาใช้ไมโครโฟนของคีย์บอร์ด',
+    organize: 'จัดระเบียบ', found: 'เติมเวลา โทรศัพท์ และที่อยู่แล้ว พร้อมเมนู {n} บรรทัด',
+    foundNone: 'ไม่พบข้อมูลร้าน กรุณากรอกในห้าช่อง',
+    step4h: 'คำถามและคำตอบที่แชทบอทจะใช้', step4s: 'นี่คือคำตอบที่สร้างให้ ปรับเป็นสำนวนของร้านจะดีกว่า',
+    qaAdd: 'เพิ่มคำถามและคำตอบ', phQ: 'เช่น รหัส Wi-Fi คืออะไร', phA: 'เช่น เขียนไว้บนผนังด้านในร้าน',
+    qaRegen: 'สร้างคำตอบใหม่', qaEmpty: 'กรอกช่องด้านบนแล้วคำถามจะถูกสร้างให้',
+    prevH: 'ตัวอย่างหน้าจอลูกค้า',
+    guestHi: 'สวัสดีค่ะ นี่คือ {n} แตะสิ่งที่อยากรู้ได้เลย',
+    qbHours: 'เวลาเปิด', qbPlace: 'ที่ตั้ง·ที่จอดรถ', qbMenu: 'เมนู·ราคา', qbBook: 'จอง·ติดต่อ',
+    guestPh: 'พิมพ์คำถามของคุณ', guestSend: 'ส่ง',
+    guestFb: 'ข้อนี้ตอบทันทีไม่ได้ กรุณาโทรไปที่ร้านแล้วเราจะแนะนำให้',
+    guestNone: 'ยังอยู่ระหว่างเตรียมการ กรุณาติดต่อร้าน', guestFoot: 'แชทบอทนี้สร้างด้วยเครื่องมือ Pickle Studio',
+    openNow: 'เปิดอยู่', closedNow: 'ขณะนี้อยู่นอกเวลาเปิด',
+    step5h: 'สร้างลิงก์และ QR สำหรับลูกค้า', step5s: 'ใส่ลิงก์ในข้อความหรือโปรไฟล์ Instagram และติด QR ที่เคาน์เตอร์กับโต๊ะ',
+    makeLink: 'สร้างลิงก์สำหรับลูกค้า', copyLink: 'คัดลอกลิงก์', copied: 'คัดลอกแล้ว', copyFail: 'ถ้าคัดลอกไม่ได้ ให้กดลิงก์ค้างไว้เพื่อคัดลอก',
+    openGuest: 'เปิดหน้าจอลูกค้า', saveQr: 'บันทึกภาพ QR', linkNeed: 'กรุณากรอกชื่อร้านก่อน',
+    qrHint: 'ติด QR ไว้ที่ร้าน ลูกค้าจะใช้ได้ทันที ถ้าสแกนยากให้ส่งลิงก์ทางข้อความ',
+    linkLong: 'ลิงก์ยาว ลดเมนูหรือคำถามลงเล็กน้อยจะทำให้ QR อ่านง่ายขึ้น',
+    step6h: 'ถ้าอยากให้ทำจากรูป', step6s: 'ส่งรูปป้ายเมนูและข้อมูลร้านมา เราจะตั้งค่าและทำลิงก์กับ QR ให้',
+    ctaKakao: 'ส่งทาง KakaoTalk', ctaSoomgo: 'ขอใบเสนอราคาที่ Soomgo', ctaNote: 'เป็นบริการแบบมีค่าใช้จ่าย ราคาจะแจ้งตอนปรึกษา',
+    manT: 'วิธีใช้·คำถามที่พบบ่อย',
+    manS1: 'เลือกประเภทธุรกิจแล้วคำถามสิบข้อจะถูกเติม แก้แค่เวลาและเมนูของร้าน',
+    manS2: 'กรอกห้าช่อง หรือวางข้อความแนะนำร้านแล้วกดจัดระเบียบ',
+    manS3: 'กดสร้างลิงก์สำหรับลูกค้า จะได้ที่อยู่และ QR คัดลอกลิงก์ส่งในข้อความ และติด QR ที่ร้าน',
+    manQ1: 'เก็บไว้ที่ไหน', manA1: 'ไม่ได้เก็บบนเซิร์ฟเวอร์ เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ต้องล็อกอิน และข้อมูลร้านจะอยู่ในลิงก์เอง',
+    manQ2: 'มีค่าบริการเซิร์ฟเวอร์ไหม', manA2: 'ไม่มี หน้าจอลูกค้าเปิดจากข้อมูลในลิงก์โดยตรง ไม่ต้องใช้เซิร์ฟเวอร์',
+    manQ3: 'ตอบลูกค้าอย่างไร', manA3: 'หาคำถามที่ใกล้ที่สุดจากที่เขียนไว้ ถ้าไม่รู้จะแสดงเบอร์โทรและการจอง',
+    manQ4: 'แก้เนื้อหาแล้วลิงก์เปลี่ยนไหม', manA4: 'เปลี่ยน กดสร้างลิงก์สำหรับลูกค้าอีกครั้งเพื่อสร้างลิงก์และ QR ใหม่ QR ที่ติดไว้จะเปิดเนื้อหาเดิม',
+    saveNote: 'ข้อความที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ลูกค้าเห็นเพียงข้อมูลในลิงก์',
+    del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่'
+  },
+  id: {
+    appName: 'Buat chatbot khusus toko Anda', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
+    fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
+    reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
+    step1h: 'Pilih jenis usaha, sepuluh pertanyaan langsung terisi', step1s: 'Lalu ubah hanya jam dan menu yang berbeda dari toko Anda.',
+    tplCafe: 'Kafe · camilan', tplFood: 'Restoran · antar', tplBeauty: 'Rambut · kuku', tplRetail: 'Kriya · ritel', tplTea: 'Teh herbal',
+    tplQ: 'Isian Anda akan diganti dengan contoh. Lanjutkan?', tplDone: 'Contoh dimuat. Sesuaikan dengan toko Anda.',
+    step2h: 'Cukup isi lima kolom ini', step2s: 'Boleh dikosongkan. Jawaban hanya dibuat dari yang Anda isi.',
+    lName: 'Nama toko', phName: 'mis. Sore Manis Onsu',
+    lHours: 'Jam buka · hari tutup', phHours: 'mis. Senin-Jumat 09:00-21:00 / Sabtu-Minggu 10:00-20:00 / Tutup setiap Senin',
+    lPlace: 'Lokasi · parkir', phPlace: 'mis. 15-7 Gyeongin-ro, Guro-gu, Seoul / 2 mobil di depan',
+    lMenu: 'Menu andalan · harga', phMenu: 'mis. Americano 4.500 KRW / Teh herbal 6.500 KRW', addMenu: 'Tambah satu menu',
+    phMenuN: 'Nama menu', phMenuP: 'Harga',
+    lContact: 'Telepon · tautan pesan', phContact: 'mis. 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Tempel teks toko yang sudah Anda tulis', step3s: 'Tempel deskripsi Naver Place, aplikasi antar, atau Instagram lalu tekan Rapikan: jam, telepon, alamat, dan menu akan diisi.',
+    step3ph: 'Tempel deskripsi toko di sini. mis. Senin-Jumat 09:00-21:00, tutup Senin, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Bicara', voiceHint: 'Bicara ke mikrofon papan ketik juga akan dirapikan sama.',
+    voiceOn: 'Sedang mendengar. Berhenti sendiri bila selesai.', voiceDenied: 'Input suara tidak tersedia. Gunakan mikrofon papan ketik.',
+    organize: 'Rapikan', found: 'Jam, telepon, dan alamat terisi. {n} baris menu ditambahkan.',
+    foundNone: 'Info toko tidak ditemukan. Isi langsung di lima kolom.',
+    step4h: 'Pertanyaan dan jawaban chatbot', step4s: 'Jawaban ini dibuat untuk Anda. Ubah dengan gaya toko Anda.',
+    qaAdd: 'Tambah pertanyaan dan jawaban', phQ: 'mis. Apa kata sandi Wi-Fi?', phA: 'mis. Tertulis di dinding bagian dalam.',
+    qaRegen: 'Buat ulang jawaban', qaEmpty: 'Isi kolom di atas, pertanyaan akan dibuat untuk Anda.',
+    prevH: 'Pratinjau layar pelanggan',
+    guestHi: 'Halo! Ini {n}. Ketuk yang ingin Anda ketahui.',
+    qbHours: 'Jam buka', qbPlace: 'Lokasi · parkir', qbMenu: 'Menu · harga', qbBook: 'Pesan · kontak',
+    guestPh: 'Tulis pertanyaan Anda', guestSend: 'Kirim',
+    guestFb: 'Itu belum bisa saya jawab langsung. Silakan telepon toko, kami bantu jelaskan.',
+    guestNone: 'Chatbot masih disiapkan. Silakan hubungi toko.', guestFoot: 'Chatbot ini dibuat dengan alat Pickle Studio.',
+    openNow: 'Sedang buka', closedNow: 'Di luar jam buka',
+    step5h: 'Buat tautan dan QR untuk pelanggan', step5s: 'Taruh tautan di pesan atau profil Instagram, dan QR di kasir serta meja.',
+    makeLink: 'Buat tautan pelanggan', copyLink: 'Salin tautan', copied: 'Tersalin.', copyFail: 'Jika gagal menyalin, tekan lama tautannya.',
+    openGuest: 'Buka layar pelanggan', saveQr: 'Simpan gambar QR', linkNeed: 'Isi nama toko dulu.',
+    qrHint: 'Tempel QR di toko, pelanggan langsung memakainya. Bila sulit dipindai, kirim tautannya lewat pesan.',
+    linkLong: 'Tautannya panjang. Mengurangi beberapa menu atau pertanyaan membuat QR lebih mudah dipindai.',
+    step6h: 'Ingin diserahkan lewat foto', step6s: 'Kirim foto papan menu dan info toko, kami siapkan lengkap dengan tautan dan QR.',
+    ctaKakao: 'Kirim lewat KakaoTalk', ctaSoomgo: 'Minta penawaran di Soomgo', ctaNote: 'Ini penyiapan berbayar. Harga disampaikan saat konsultasi.',
+    manT: 'Cara pakai · pertanyaan',
+    manS1: 'Pilih jenis usaha, sepuluh pertanyaan terisi. Ubah hanya jam dan menu toko Anda.',
+    manS2: 'Isi lima kolom, atau tempel teks toko lalu tekan Rapikan.',
+    manS3: 'Tekan Buat tautan pelanggan untuk mendapat alamat dan QR. Salin tautan ke pesan dan tempel QR di toko.',
+    manQ1: 'Disimpan di mana?', manA1: 'Bukan di server, hanya di peramban perangkat ini. Tanpa login, dan info toko ikut di dalam tautannya.',
+    manQ2: 'Ada biaya server?', manA2: 'Tidak. Layar pelanggan terbuka langsung dari info di tautan, tanpa server.',
+    manQ3: 'Bagaimana menjawab pelanggan?', manA3: 'Mencari pertanyaan terdekat dari yang Anda tulis. Bila tidak tahu, ditampilkan telepon dan pemesanan.',
+    manQ4: 'Tautan berubah bila saya ubah isi?', manA4: 'Ya. Tekan lagi Buat tautan pelanggan untuk tautan dan QR baru. QR yang sudah ditempel membuka versi lama.',
+    saveNote: 'Isian hanya tersimpan di peramban perangkat ini. Pelanggan hanya melihat info di dalam tautan.',
+    del: 'Hapus', delQ: 'Hapus baris ini?'
+  },
+  pt: {
+    appName: 'Crie um chatbot para o seu negócio', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
+    fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
+    reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
+    step1h: 'Escolha o ramo e dez perguntas são preenchidas', step1s: 'Depois mude só o horário e o menu que forem diferentes.',
+    tplCafe: 'Café · sobremesas', tplFood: 'Restaurante · entrega', tplBeauty: 'Cabelo · unhas', tplRetail: 'Ateliê · loja', tplTea: 'Chás de ervas',
+    tplQ: 'O que escreveu será trocado pelo exemplo. Continuar?', tplDone: 'Exemplo carregado. Ajuste ao seu negócio.',
+    step2h: 'Basta preencher estes cinco campos', step2s: 'Pode deixar qualquer um vazio. As respostas usam só o que preencher.',
+    lName: 'Nome do negócio', phName: 'ex.) Doce Tarde Onsu',
+    lHours: 'Horário · dias fechados', phHours: 'ex.) Dias úteis 09:00-21:00 / Fim de semana 10:00-20:00 / Fechado às segundas',
+    lPlace: 'Local · estacionamento', phPlace: 'ex.) 15-7 Gyeongin-ro, Guro-gu, Seul / 2 vagas na frente',
+    lMenu: 'Menu principal · preços', phMenu: 'ex.) Americano 4.500 KRW / Chá de ervas 6.500 KRW', addMenu: 'Adicionar um item',
+    phMenuN: 'Nome do item', phMenuP: 'Preço',
+    lContact: 'Telefone · link de reserva', phContact: 'ex.) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Cole o texto do negócio que já escreveu', step3s: 'Cole a apresentação do Naver Place, do app de entrega ou do Instagram e toque em Organizar: horário, telefone, endereço e menu são preenchidos.',
+    step3ph: 'Cole aqui a apresentação do negócio. ex.) Dias úteis 09:00-21:00, fechado às segundas, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Falar', voiceHint: 'Também pode falar no microfone do teclado; é organizado do mesmo jeito.',
+    voiceOn: 'Ouvindo. Para sozinho quando terminar.', voiceDenied: 'Entrada de voz indisponível. Use o microfone do teclado.',
+    organize: 'Organizar', found: 'Horário, telefone e endereço preenchidos. {n} linhas de menu adicionadas.',
+    foundNone: 'Nenhuma informação encontrada. Digite nos cinco campos.',
+    step4h: 'Perguntas e respostas do chatbot', step4s: 'Estas respostas foram escritas para você. Reescreva com o tom do negócio.',
+    qaAdd: 'Adicionar pergunta e resposta', phQ: 'ex.) Qual é a senha do Wi-Fi?', phA: 'ex.) Está escrita na parede do fundo.',
+    qaRegen: 'Refazer respostas', qaEmpty: 'Preencha os campos acima e as perguntas são criadas.',
+    prevH: 'Prévia da tela do cliente',
+    guestHi: 'Olá! Aqui é {n}. Toque no que quiser saber.',
+    qbHours: 'Horário', qbPlace: 'Local · estacionamento', qbMenu: 'Menu · preços', qbBook: 'Reserva · contato',
+    guestPh: 'Escreva sua pergunta', guestSend: 'Enviar',
+    guestFb: 'Isso não consigo responder agora. Ligue para o negócio e explicamos com precisão.',
+    guestNone: 'O chatbot ainda está sendo preparado. Fale com o negócio.', guestFoot: 'Este chatbot foi feito com uma ferramenta Pickle Studio.',
+    openNow: 'Aberto agora', closedNow: 'Fechado agora',
+    step5h: 'Crie o link e o QR para clientes', step5s: 'Ponha o link numa mensagem ou no perfil do Instagram, e o QR no balcão e nas mesas.',
+    makeLink: 'Criar link para clientes', copyLink: 'Copiar link', copied: 'Copiado.', copyFail: 'Se não copiar, mantenha o link pressionado.',
+    openGuest: 'Abrir tela do cliente', saveQr: 'Salvar imagem do QR', linkNeed: 'Informe primeiro o nome do negócio.',
+    qrHint: 'Deixe o QR no negócio e os clientes usam na hora. Se não ler, envie o link por mensagem.',
+    linkLong: 'O link está longo. Tirar alguns itens ou perguntas deixa o QR mais fácil de ler.',
+    step6h: 'Prefiro entregar com fotos', step6s: 'Envie uma foto do menu e as informações do negócio e deixamos tudo pronto com link e QR.',
+    ctaKakao: 'Enviar pelo KakaoTalk', ctaSoomgo: 'Pedir orçamento no Soomgo', ctaNote: 'É uma configuração paga. O preço é informado na consulta.',
+    manT: 'Como usar · perguntas',
+    manS1: 'Escolha o ramo e dez perguntas são preenchidas. Mude só o horário e o menu.',
+    manS2: 'Preencha os cinco campos ou cole o texto do negócio e toque em Organizar.',
+    manS3: 'Toque em Criar link para clientes e aparecem o endereço e o QR. Copie o link numa mensagem e ponha o QR no negócio.',
+    manQ1: 'Onde fica salvo?', manA1: 'Não em servidor: só no navegador deste aparelho. Sem login, e as informações vão dentro do próprio link.',
+    manQ2: 'Há custo de servidor?', manA2: 'Não. A tela do cliente abre direto com as informações do link, sem servidor.',
+    manQ3: 'Como responde aos clientes?', manA3: 'Procura a pergunta mais parecida entre as que escreveu. Se não souber, mostra telefone e reserva.',
+    manQ4: 'O link muda se eu editar?', manA4: 'Sim. Toque outra vez em Criar link para clientes para um link e QR novos. Um QR já colado abre a versão antiga.',
+    saveNote: 'O que escreve fica apenas no navegador deste aparelho. Os clientes veem só o que o link carrega.',
+    del: 'Excluir', delQ: 'Excluir esta linha?'
+  },
+  it: {
+    appName: 'Crea un chatbot per il tuo locale', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
+    fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
+    reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
+    step1h: 'Scegli il settore e dieci domande si compilano', step1s: 'Poi cambia solo orari e menu diversi dal tuo locale.',
+    tplCafe: 'Caffè · dolci', tplFood: 'Ristorante · consegna', tplBeauty: 'Capelli · unghie', tplRetail: 'Bottega · negozio', tplTea: 'Tisane',
+    tplQ: 'Quello che hai scritto sarà sostituito dall’esempio. Continuare?', tplDone: 'Esempio caricato. Adattalo al tuo locale.',
+    step2h: 'Basta compilare questi cinque campi', step2s: 'Puoi lasciarne vuoti. Le risposte usano solo ciò che compili.',
+    lName: 'Nome del locale', phName: 'es.) Dolce Pomeriggio Onsu',
+    lHours: 'Orari · giorni di chiusura', phHours: 'es.) Feriali 09:00-21:00 / Weekend 10:00-20:00 / Chiuso il lunedì',
+    lPlace: 'Posizione · parcheggio', phPlace: 'es.) 15-7 Gyeongin-ro, Guro-gu, Seul / 2 posti davanti',
+    lMenu: 'Menu principale · prezzi', phMenu: 'es.) Americano 4.500 KRW / Tisana 6.500 KRW', addMenu: 'Aggiungi una riga',
+    phMenuN: 'Nome del piatto', phMenuP: 'Prezzo',
+    lContact: 'Telefono · link di prenotazione', phContact: 'es.) 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Incolla il testo del locale che hai già scritto', step3s: 'Incolla la presentazione di Naver Place, dell’app di consegna o di Instagram e tocca Ordina: orari, telefono, indirizzo e menu vengono compilati.',
+    step3ph: 'Incolla qui la presentazione del locale. es.) Feriali 09:00-21:00, chiuso il lunedì, 15-7 Gyeongin-ro, Americano 4.500 KRW',
+    voice: 'Parla', voiceHint: 'Puoi parlare anche al microfono della tastiera; viene ordinato allo stesso modo.',
+    voiceOn: 'Ti ascolto. Si ferma da solo quando hai finito.', voiceDenied: 'Input vocale non disponibile. Usa il microfono della tastiera.',
+    organize: 'Ordina', found: 'Orari, telefono e indirizzo compilati. Aggiunte {n} righe di menu.',
+    foundNone: 'Nessuna informazione trovata. Scrivila nei cinque campi.',
+    step4h: 'Domande e risposte del chatbot', step4s: 'Queste risposte sono scritte per te. Riscrivile con il tono del locale.',
+    qaAdd: 'Aggiungi domanda e risposta', phQ: 'es.) Qual è la password del Wi-Fi?', phA: 'es.) È scritta sulla parete interna.',
+    qaRegen: 'Rifai le risposte', qaEmpty: 'Compila i campi sopra e le domande vengono create.',
+    prevH: 'Anteprima schermata cliente',
+    guestHi: 'Ciao! Sono {n}. Tocca quello che vuoi sapere.',
+    qbHours: 'Orari', qbPlace: 'Posizione · parcheggio', qbMenu: 'Menu · prezzi', qbBook: 'Prenota · contatti',
+    guestPh: 'Scrivi la tua domanda', guestSend: 'Invia',
+    guestFb: 'A questo non so rispondere subito. Chiama il locale e ti aiuteremo con precisione.',
+    guestNone: 'Il chatbot è in preparazione. Contatta il locale.', guestFoot: 'Questo chatbot è stato creato con uno strumento Pickle Studio.',
+    openNow: 'Aperto ora', closedNow: 'Chiuso ora',
+    step5h: 'Crea link e QR per i clienti', step5s: 'Metti il link in un messaggio o nel profilo Instagram, e il QR alla cassa e ai tavoli.',
+    makeLink: 'Crea link per i clienti', copyLink: 'Copia link', copied: 'Copiato.', copyFail: 'Se non si copia, tieni premuto il link.',
+    openGuest: 'Apri schermata cliente', saveQr: 'Salva immagine QR', linkNeed: 'Inserisci prima il nome del locale.',
+    qrHint: 'Lascia il QR nel locale e i clienti lo usano subito. Se non si legge, invia il link per messaggio.',
+    linkLong: 'Il link è lungo. Togliere qualche riga di menu o domanda rende il QR più leggibile.',
+    step6h: 'Preferisco consegnarlo con le foto', step6s: 'Inviaci una foto del menu e i dati del locale: prepariamo tutto con link e QR.',
+    ctaKakao: 'Invia su KakaoTalk', ctaSoomgo: 'Chiedi un preventivo su Soomgo', ctaNote: 'È un setup a pagamento. Il prezzo si indica in consulenza.',
+    manT: 'Come si usa · domande',
+    manS1: 'Scegli il settore e dieci domande si compilano. Cambia solo orari e menu.',
+    manS2: 'Compila i cinque campi, oppure incolla il testo del locale e tocca Ordina.',
+    manS3: 'Tocca Crea link per i clienti per avere indirizzo e QR. Copia il link in un messaggio e metti il QR nel locale.',
+    manQ1: 'Dove viene salvato?', manA1: 'Non su un server: solo nel browser di questo dispositivo. Senza accesso, e i dati del locale viaggiano dentro il link.',
+    manQ2: 'Ci sono costi di server?', manA2: 'No. La schermata cliente si apre direttamente con i dati del link, senza server.',
+    manQ3: 'Come risponde ai clienti?', manA3: 'Cerca la domanda più simile tra quelle scritte. Se non la sa, mostra telefono e prenotazione.',
+    manQ4: 'Il link cambia se modifico?', manA4: 'Sì. Tocca di nuovo Crea link per i clienti per un nuovo link e QR. Un QR già esposto apre la versione vecchia.',
+    saveNote: 'Quello che scrivi resta solo nel browser di questo dispositivo. I clienti vedono solo ciò che porta il link.',
+    del: 'Elimina', delQ: 'Eliminare questa riga?'
+  },
+  ru: {
+    appName: 'Чат-бот для вашего заведения', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
+    fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
+    reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
+    step1h: 'Выберите тип заведения — десять вопросов заполнятся сразу', step1s: 'Останется поправить только часы и меню, которые отличаются.',
+    tplCafe: 'Кафе · десерты', tplFood: 'Ресторан · доставка', tplBeauty: 'Парикмахерская · ногти', tplRetail: 'Мастерская · магазин', tplTea: 'Травяные чаи',
+    tplQ: 'Написанное заменится примером. Продолжить?', tplDone: 'Пример загружен. Подправьте под своё заведение.',
+    step2h: 'Достаточно заполнить эти пять полей', step2s: 'Любое можно оставить пустым. Ответы строятся только из заполненного.',
+    lName: 'Название заведения', phName: 'напр. Сладкий полдень Онсу',
+    lHours: 'Часы работы · выходные', phHours: 'напр. Будни 09:00-21:00 / Выходные 10:00-20:00 / Понедельник — выходной',
+    lPlace: 'Адрес · парковка', phPlace: 'напр. 15-7 Кёнъин-ро, Куро-гу, Сеул / 2 места перед входом',
+    lMenu: 'Главное меню · цены', phMenu: 'напр. Американо 4 500 вон / Травяной чай 6 500 вон', addMenu: 'Добавить строку меню',
+    phMenuN: 'Название блюда', phMenuP: 'Цена',
+    lContact: 'Телефон · ссылка на бронь', phContact: 'напр. 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Вставьте уже написанный текст о заведении', step3s: 'Вставьте описание из Naver Place, приложения доставки или Instagram и нажмите «Разобрать»: часы, телефон, адрес и меню заполнятся.',
+    step3ph: 'Вставьте описание заведения. напр. Будни 09:00-21:00, понедельник выходной, 15-7 Кёнъин-ро, Американо 4 500 вон',
+    voice: 'Голосом', voiceHint: 'Можно говорить в микрофон клавиатуры — текст разберётся так же.',
+    voiceOn: 'Слушаю. Остановится само, когда закончите.', voiceDenied: 'Голосовой ввод недоступен. Говорите в микрофон клавиатуры.',
+    organize: 'Разобрать', found: 'Часы, телефон и адрес заполнены. Добавлено {n} строк меню.',
+    foundNone: 'Данные заведения не найдены. Впишите их в пять полей.',
+    step4h: 'Вопросы и ответы чат-бота', step4s: 'Ответы написаны за вас. Перепишите их в манере заведения.',
+    qaAdd: 'Добавить вопрос и ответ', phQ: 'напр. Какой пароль от Wi-Fi?', phA: 'напр. Написан на стене внутри.',
+    qaRegen: 'Пересобрать ответы', qaEmpty: 'Заполните поля выше — вопросы появятся сами.',
+    prevH: 'Предпросмотр экрана гостя',
+    guestHi: 'Здравствуйте! Это {n}. Нажмите то, что хотите узнать.',
+    qbHours: 'Часы работы', qbPlace: 'Адрес · парковка', qbMenu: 'Меню · цены', qbBook: 'Бронь · контакты',
+    guestPh: 'Напишите вопрос', guestSend: 'Отправить',
+    guestFb: 'На это сразу не отвечу. Позвоните в заведение, там точно подскажут.',
+    guestNone: 'Чат-бот ещё готовится. Свяжитесь с заведением.', guestFoot: 'Этот чат-бот сделан инструментом Pickle Studio.',
+    openNow: 'Сейчас открыто', closedNow: 'Сейчас закрыто',
+    step5h: 'Создайте ссылку и QR для гостей', step5s: 'Ссылку — в сообщение или профиль Instagram, QR — на стойку и столы.',
+    makeLink: 'Создать ссылку для гостей', copyLink: 'Копировать ссылку', copied: 'Скопировано.', copyFail: 'Если не копируется, нажмите и удерживайте ссылку.',
+    openGuest: 'Открыть экран гостя', saveQr: 'Сохранить QR', linkNeed: 'Сначала впишите название заведения.',
+    qrHint: 'Оставьте QR в заведении, и гости сразу им воспользуются. Если плохо читается, отправьте ссылку сообщением.',
+    linkLong: 'Ссылка длинная. Если убрать пару строк меню или вопросов, QR будет читаться легче.',
+    step6h: 'Хочу поручить по фото', step6s: 'Пришлите фото меню и данные заведения — мы всё настроим, сделаем ссылку и QR.',
+    ctaKakao: 'Отправить в KakaoTalk', ctaSoomgo: 'Запросить цену на Soomgo', ctaNote: 'Это платная настройка. Цена — на консультации.',
+    manT: 'Как пользоваться · вопросы',
+    manS1: 'Выберите тип заведения — десять вопросов заполнятся. Поправьте часы и меню.',
+    manS2: 'Заполните пять полей или вставьте текст о заведении и нажмите «Разобрать».',
+    manS3: 'Нажмите «Создать ссылку для гостей» — появятся адрес и QR. Ссылку отправьте сообщением, QR повесьте в заведении.',
+    manQ1: 'Где хранится?', manA1: 'Не на сервере, только в браузере этого устройства. Без входа, а данные заведения едут внутри самой ссылки.',
+    manQ2: 'Нужно платить за сервер?', manA2: 'Нет. Экран гостя открывается прямо из данных в ссылке, без сервера.',
+    manQ3: 'Как он отвечает гостям?', manA3: 'Ищет самый близкий из ваших вопросов. Если не знает, показывает телефон и бронь.',
+    manQ4: 'Ссылка изменится при правках?', manA4: 'Да. Нажмите «Создать ссылку для гостей» ещё раз — будут новая ссылка и QR. Уже расклеенный QR откроет старую версию.',
+    saveNote: 'Написанное хранится только в браузере этого устройства. Гости видят лишь то, что несёт ссылка.',
+    del: 'Удалить', delQ: 'Удалить эту строку?'
+  },
+  ar: {
+    appName: 'أنشئ روبوت محادثة لمتجرك', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
+    fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
+    reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
+    step1h: 'اختر نوع النشاط فتمتلئ عشرة أسئلة فورًا', step1s: 'بعدها عدّل فقط الساعات والقائمة المختلفة عن متجرك.',
+    tplCafe: 'مقهى · حلويات', tplFood: 'مطعم · توصيل', tplBeauty: 'شعر · أظافر', tplRetail: 'ورشة · تجزئة', tplTea: 'شاي أعشاب',
+    tplQ: 'سيُستبدل ما كتبته بالمثال. هل تريد المتابعة؟', tplDone: 'تم تحميل المثال. عدّله ليطابق متجرك.',
+    step2h: 'املأ هذه الخانات الخمس فقط', step2s: 'يمكنك ترك أي خانة فارغة. تُبنى الإجابات من المُدخل فقط.',
+    lName: 'اسم المتجر', phName: 'مثال: عصر حلو أونسو',
+    lHours: 'ساعات العمل · أيام الإغلاق', phHours: 'مثال: أيام العمل 09:00-21:00 / نهاية الأسبوع 10:00-20:00 / مغلق كل اثنين',
+    lPlace: 'الموقع · الوقوف', phPlace: 'مثال: 15-7 غيونغين-رو، غورو-غو، سيول / موقفان أمام المتجر',
+    lMenu: 'القائمة المميزة · الأسعار', phMenu: 'مثال: أمريكانو 4,500 وون / شاي أعشاب 6,500 وون', addMenu: 'إضافة سطر آخر',
+    phMenuN: 'اسم الطبق', phMenuP: 'السعر',
+    lContact: 'الهاتف · رابط الحجز', phContact: 'مثال: 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'الصق نص المتجر الذي كتبته من قبل', step3s: 'الصق وصف نيفر بليس أو تطبيق التوصيل أو إنستغرام واضغط ترتيب: تُملأ الساعات والهاتف والعنوان والقائمة.',
+    step3ph: 'الصق وصف المتجر هنا. مثال: أيام العمل 09:00-21:00، مغلق الاثنين، 15-7 غيونغين-رو، أمريكانو 4,500 وون',
+    voice: 'قُل بصوتك', voiceHint: 'يمكنك أيضًا التحدث إلى ميكروفون لوحة المفاتيح؛ سيُرتب النص بنفس الطريقة.',
+    voiceOn: 'أستمع. يتوقف وحده عند انتهائك.', voiceDenied: 'الإدخال الصوتي غير متاح. استخدم ميكروفون لوحة المفاتيح.',
+    organize: 'ترتيب', found: 'تمت تعبئة الساعات والهاتف والعنوان، وأُضيف {n} سطر من القائمة.',
+    foundNone: 'لم أجد معلومات المتجر. اكتبها في الخانات الخمس.',
+    step4h: 'أسئلة وأجوبة روبوت المحادثة', step4s: 'هذه الأجوبة كُتبت لك. أعد كتابتها بأسلوب متجرك.',
+    qaAdd: 'إضافة سؤال وجواب', phQ: 'مثال: ما كلمة سر الواي فاي؟', phA: 'مثال: مكتوبة على الحائط من الداخل.',
+    qaRegen: 'إعادة كتابة الأجوبة', qaEmpty: 'املأ الخانات أعلاه لتُكتب الأسئلة تلقائيًا.',
+    prevH: 'معاينة شاشة العميل',
+    guestHi: 'مرحبًا! هذا {n}. اضغط ما تريد معرفته.',
+    qbHours: 'ساعات العمل', qbPlace: 'الموقع · الوقوف', qbMenu: 'القائمة · الأسعار', qbBook: 'حجز · استفسار',
+    guestPh: 'اكتب سؤالك', guestSend: 'إرسال',
+    guestFb: 'لا أستطيع الإجابة عن هذا فورًا. اتصل بالمتجر وسنوضح لك بدقة.',
+    guestNone: 'الروبوت قيد التجهيز. يرجى التواصل مع المتجر.', guestFoot: 'أُنشئ هذا الروبوت بأداة من Pickle Studio.',
+    openNow: 'مفتوح الآن', closedNow: 'مغلق الآن',
+    step5h: 'أنشئ رابط العميل ورمز QR', step5s: 'ضع الرابط في رسالة أو ملف إنستغرام، ورمز QR على الكاشير والطاولات.',
+    makeLink: 'إنشاء رابط العميل', copyLink: 'نسخ الرابط', copied: 'تم النسخ.', copyFail: 'إذا لم يُنسخ، اضغط الرابط مطولًا لنسخه.',
+    openGuest: 'فتح شاشة العميل', saveQr: 'حفظ صورة QR', linkNeed: 'اكتب اسم المتجر أولًا.',
+    qrHint: 'اترك رمز QR في المتجر ليستخدمه العملاء فورًا. إن لم يُقرأ، أرسل الرابط برسالة.',
+    linkLong: 'الرابط طويل. حذف سطرين من القائمة أو الأسئلة يجعل QR أسهل قراءة.',
+    step6h: 'أفضّل تسليمه بالصور', step6s: 'أرسل صورة لوحة القائمة ومعلومات المتجر وسنجهزه مع الرابط ورمز QR.',
+    ctaKakao: 'إرسال عبر كاكاو توك', ctaSoomgo: 'طلب عرض سعر في Soomgo', ctaNote: 'هذه تهيئة مدفوعة. يُذكر السعر عند الاستشارة.',
+    manT: 'طريقة الاستخدام · أسئلة',
+    manS1: 'اختر نوع النشاط فتمتلئ عشرة أسئلة. عدّل ساعات متجرك وقائمته فقط.',
+    manS2: 'املأ الخانات الخمس، أو الصق نص المتجر واضغط ترتيب.',
+    manS3: 'اضغط إنشاء رابط العميل ليظهر العنوان ورمز QR. انسخ الرابط في رسالة وضع رمز QR في المتجر.',
+    manQ1: 'أين يُحفظ؟', manA1: 'ليس على خادم، بل في متصفح هذا الجهاز فقط. بلا تسجيل، ومعلومات المتجر تسير داخل الرابط نفسه.',
+    manQ2: 'هل هناك تكلفة خادم؟', manA2: 'لا. شاشة العميل تُفتح مباشرة من المعلومات داخل الرابط بلا خادم.',
+    manQ3: 'كيف يجيب العملاء؟', manA3: 'يبحث عن أقرب سؤال من بين ما كتبته. وإذا لم يعرف يعرض الهاتف والحجز.',
+    manQ4: 'هل يتغير الرابط إن عدّلت؟', manA4: 'نعم. اضغط إنشاء رابط العميل مرة أخرى لرابط ورمز QR جديدين. رمز QR الملصق يفتح النسخة القديمة.',
+    saveNote: 'ما تكتبه يبقى في متصفح هذا الجهاز فقط. يرى العملاء ما يحمله الرابط فقط.',
+    del: 'حذف', delQ: 'حذف هذا السطر؟'
+  },
+  hi: {
+    appName: 'अपनी दुकान के लिए चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
+    fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
+    reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
+    step1h: 'धंधे का प्रकार चुनें, दस सवाल तुरंत भर जाते हैं', step1s: 'फिर सिर्फ़ अपनी दुकान के समय और मेन्यू बदलें।',
+    tplCafe: 'कैफ़े · मिठाई', tplFood: 'रेस्टोरेंट · डिलीवरी', tplBeauty: 'बाल · नाखून', tplRetail: 'कारीगरी · दुकान', tplTea: 'जड़ी-बूटी चाय',
+    tplQ: 'आपका लिखा उदाहरण से बदल जाएगा। आगे बढ़ें?', tplDone: 'उदाहरण लोड हुआ। अपनी दुकान के अनुसार बदलें।',
+    step2h: 'बस ये पाँच खाने भरें', step2s: 'कोई भी खाली छोड़ सकते हैं। जवाब सिर्फ़ भरे हुए खानों से बनते हैं।',
+    lName: 'दुकान का नाम', phName: 'जैसे मीठी दोपहर ओनसु',
+    lHours: 'खुलने का समय · बंद के दिन', phHours: 'जैसे सोम-शुक्र 09:00-21:00 / शनि-रवि 10:00-20:00 / हर सोमवार बंद',
+    lPlace: 'जगह · पार्किंग', phPlace: 'जैसे 15-7 ग्योंगिन-रो, गुरो-गु, सियोल / दुकान के आगे 2 गाड़ियाँ',
+    lMenu: 'मुख्य मेन्यू · दाम', phMenu: 'जैसे अमेरिकानो 4,500 वॉन / जड़ी-बूटी चाय 6,500 वॉन', addMenu: 'एक और पंक्ति जोड़ें',
+    phMenuN: 'पकवान का नाम', phMenuP: 'दाम',
+    lContact: 'फ़ोन · बुकिंग लिंक', phContact: 'जैसे 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'दुकान का जो विवरण पहले से लिखा है उसे पेस्ट करें', step3s: 'नेवर प्लेस, डिलीवरी ऐप या इंस्टाग्राम का विवरण पेस्ट करें और “क्रम में लगाएँ” दबाएँ: समय, फ़ोन, पता और मेन्यू भर जाते हैं।',
+    step3ph: 'दुकान का विवरण यहाँ पेस्ट करें। जैसे सोम-शुक्र 09:00-21:00, सोमवार बंद, 15-7 ग्योंगिन-रो, अमेरिकानो 4,500 वॉन',
+    voice: 'बोलकर', voiceHint: 'कीबोर्ड के माइक में बोलें तो भी इसी तरह क्रम में लग जाता है।',
+    voiceOn: 'सुन रहा हूँ। बोलना ख़त्म होते ही अपने आप रुक जाएगा।', voiceDenied: 'आवाज़ से लिखना उपलब्ध नहीं है। कीबोर्ड के माइक का उपयोग करें।',
+    organize: 'क्रम में लगाएँ', found: 'समय, फ़ोन और पता भर दिए। मेन्यू की {n} पंक्तियाँ भी जोड़ीं।',
+    foundNone: 'दुकान की जानकारी नहीं मिली। कृपया पाँच खानों में लिखें।',
+    step4h: 'चैटबॉट के सवाल और जवाब', step4s: 'ये जवाब आपके लिए लिखे गए हैं। अपनी दुकान की भाषा में बदलें।',
+    qaAdd: 'एक सवाल और जवाब जोड़ें', phQ: 'जैसे वाई-फ़ाई का पासवर्ड क्या है?', phA: 'जैसे अंदर की दीवार पर लिखा है।',
+    qaRegen: 'जवाब फिर बनाएँ', qaEmpty: 'ऊपर के खाने भरें, सवाल अपने आप बन जाएँगे।',
+    prevH: 'ग्राहक स्क्रीन की झलक',
+    guestHi: 'नमस्ते! यह {n} है। जो जानना चाहें उसे दबाएँ।',
+    qbHours: 'समय', qbPlace: 'जगह · पार्किंग', qbMenu: 'मेन्यू · दाम', qbBook: 'बुकिंग · संपर्क',
+    guestPh: 'अपना सवाल लिखें', guestSend: 'भेजें',
+    guestFb: 'इसका जवाब मैं तुरंत नहीं दे सकता। दुकान पर फ़ोन करें, हम ठीक से बता देंगे।',
+    guestNone: 'चैटबॉट अभी तैयार हो रहा है। दुकान से संपर्क करें।', guestFoot: 'यह चैटबॉट Pickle Studio के औज़ार से बना है।',
+    openNow: 'अभी खुला है', closedNow: 'अभी बंद है',
+    step5h: 'ग्राहक लिंक और QR बनाएँ', step5s: 'लिंक संदेश या इंस्टाग्राम प्रोफ़ाइल में रखें, QR काउंटर और मेज़ पर लगाएँ।',
+    makeLink: 'ग्राहक लिंक बनाएँ', copyLink: 'लिंक कॉपी करें', copied: 'कॉपी हो गया।', copyFail: 'कॉपी न हो तो लिंक को दबाकर रखें।',
+    openGuest: 'ग्राहक स्क्रीन खोलें', saveQr: 'QR चित्र सहेजें', linkNeed: 'पहले दुकान का नाम लिखें।',
+    qrHint: 'QR दुकान में लगा रहने दें, ग्राहक तुरंत उपयोग करेंगे। न पढ़े तो लिंक संदेश से भेजें।',
+    linkLong: 'लिंक लंबा है। थोड़े मेन्यू या सवाल हटाने से QR आसानी से पढ़ा जाएगा।',
+    step6h: 'फ़ोटो से बनवाना चाहें', step6s: 'मेन्यू बोर्ड की फ़ोटो और दुकान की जानकारी भेजें, हम सेट कर लिंक और QR बना देंगे।',
+    ctaKakao: 'काकाओटॉक से भेजें', ctaSoomgo: 'Soomgo पर क़ीमत लें', ctaNote: 'यह सशुल्क सेटअप है। क़ीमत सलाह में बताई जाएगी।',
+    manT: 'उपयोग · सवाल',
+    manS1: 'धंधे का प्रकार चुनें, दस सवाल भर जाते हैं। सिर्फ़ अपनी दुकान का समय और मेन्यू बदलें।',
+    manS2: 'पाँच खाने भरें, या दुकान का लिखा विवरण पेस्ट कर “क्रम में लगाएँ” दबाएँ।',
+    manS3: 'ग्राहक लिंक बनाएँ दबाएँ तो पता और QR मिलेंगे। लिंक संदेश में भेजें और QR दुकान में लगाएँ।',
+    manQ1: 'कहाँ सहेजा जाता है?', manA1: 'सर्वर पर नहीं, सिर्फ़ इस डिवाइस के ब्राउज़र में। लॉगिन नहीं, और दुकान की जानकारी लिंक के अंदर ही चलती है।',
+    manQ2: 'सर्वर का ख़र्च है?', manA2: 'नहीं। ग्राहक स्क्रीन बिना सर्वर, लिंक की जानकारी से सीधे खुलती है।',
+    manQ3: 'ग्राहक के सवाल का जवाब कैसे?', manA3: 'आपके लिखे सवालों में सबसे मिलता-जुलता ढूँढता है। न मिले तो फ़ोन और बुकिंग दिखाता है।',
+    manQ4: 'बदलाव करने पर लिंक बदलेगा?', manA4: 'हाँ। फिर से ग्राहक लिंक बनाएँ दबाकर नया लिंक और QR बनाएँ। पहले लगा QR पुराना विवरण खोलेगा।',
+    saveNote: 'लिखा हुआ सिर्फ़ इस डिवाइस के ब्राउज़र में रहता है। ग्राहक सिर्फ़ लिंक में भरी जानकारी देखते हैं।',
+    del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?'
+  },
+  mn: {
+    appName: 'Дэлгүүрийнхээ чатботыг хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
+    fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
+    reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',
+    step1h: 'Салбараа сонгоход арван асуулт шууд бөглөгдөнө', step1s: 'Дараа нь дэлгүүрээсээ ялгаатай цаг, цэсийг л засна.',
+    tplCafe: 'Кафе · амттан', tplFood: 'Ресторан · хүргэлт', tplBeauty: 'Үс · хумс', tplRetail: 'Урлал · жижиг худалдаа', tplTea: 'Ургамлын цай',
+    tplQ: 'Бичсэн зүйл жишээгээр солигдоно. Үргэлжлүүлэх үү?', tplDone: 'Жишээ ачаалагдлаа. Дэлгүүртээ тохируулна уу.',
+    step2h: 'Энэ таван нүдийг л бөглөнө', step2s: 'Дурын нүдийг хоосон орхиж болно. Хариулт зөвхөн бөглөсөн зүйлээр бүтнэ.',
+    lName: 'Дэлгүүрийн нэр', phName: 'жишээ: Чихэрлэг үдэш Онсу',
+    lHours: 'Ажиллах цаг · амралтын өдөр', phHours: 'жишээ: Ажлын өдөр 09:00-21:00 / Амралтын өдөр 10:00-20:00 / Даваа гарагт амарна',
+    lPlace: 'Байршил · зогсоол', phPlace: 'жишээ: 15-7 Гёнгин-ро, Гуро-гу, Сөүл / Дэлгүүрийн өмнө 2 машин',
+    lMenu: 'Гол цэс · үнэ', phMenu: 'жишээ: Американо 4,500 вон / Ургамлын цай 6,500 вон', addMenu: 'Цэс нэг мөр нэмэх',
+    phMenuN: 'Хоолны нэр', phMenuP: 'Үнэ',
+    lContact: 'Утас · захиалгын холбоос', phContact: 'жишээ: 02-000-0000 / https://pf.kakao.com/...',
+    step3h: 'Өмнө нь бичсэн дэлгүүрийн тодорхойлолтоо буулгана уу', step3s: 'Naver Place, хүргэлтийн апп эсвэл Instagram-ын тодорхойлолтыг буулгаад «Эмхэтгэх» дарвал цаг, утас, хаяг, цэс бөглөгдөнө.',
+    step3ph: 'Дэлгүүрийн тодорхойлолтыг энд буулгана уу. жишээ: Ажлын өдөр 09:00-21:00, даваа гарагт амарна, 15-7 Гёнгин-ро, Американо 4,500 вон',
+    voice: 'Дуугаар', voiceHint: 'Гар утасны микрофонд хэлсэн ч мөн адил эмхэтгэгдэнэ.',
+    voiceOn: 'Сонсож байна. Хэлж дуусахад өөрөө зогсоно.', voiceDenied: 'Дууны оруулга боломжгүй. Гар утасны микрофоныг ашиглана уу.',
+    organize: 'Эмхэтгэх', found: 'Цаг, утас, хаягийг бөглөлөө. Цэсний {n} мөр нэмлээ.',
+    foundNone: 'Дэлгүүрийн мэдээлэл олдсонгүй. Таван нүдэнд шууд бичнэ үү.',
+    step4h: 'Чатботын асуулт, хариулт', step4s: 'Эдгээр хариултыг танд зориулж бичсэн. Дэлгүүрийнхээ хэлбэрээр засна уу.',
+    qaAdd: 'Асуулт, хариулт нэмэх', phQ: 'жишээ: Wi-Fi-ийн нууц үг хэд вэ?', phA: 'жишээ: Дотрын ханан дээр бичсэн.',
+    qaRegen: 'Хариултыг дахин бүтээх', qaEmpty: 'Дээрх нүднүүдийг бөглөхөд асуулт өөрөө бүтнэ.',
+    prevH: 'Харилцагчийн дэлгэцийн урьдчилсан харагдац',
+    guestHi: 'Сайн байна уу! Энэ {n}. Мэдэхийг хүссэн зүйлээ дарна уу.',
+    qbHours: 'Ажиллах цаг', qbPlace: 'Байршил · зогсоол', qbMenu: 'Цэс · үнэ', qbBook: 'Захиалга · холбоо',
+    guestPh: 'Асуултаа бичнэ үү', guestSend: 'Илгээх',
+    guestFb: 'Үүнд шууд хариулах боломжгүй байна. Дэлгүүрт залгавал тодорхой хэлж өгнө.',
+    guestNone: 'Чатбот бэлтгэгдэж байна. Дэлгүүртэй холбогдоно уу.', guestFoot: 'Энэ чатботыг Pickle Studio хэрэгслээр хийсэн.',
+    openNow: 'Одоо нээлттэй', closedNow: 'Одоо хаалттай',
+    step5h: 'Харилцагчийн холбоос, QR-ыг хийнэ үү', step5s: 'Холбоосыг мессеж эсвэл Instagram профайлд, QR-ыг касс, ширээн дээр тавина.',
+    makeLink: 'Харилцагчийн холбоос хийх', copyLink: 'Холбоос хуулах', copied: 'Хууллаа.', copyFail: 'Хуулагдахгүй бол холбоосыг удаан дарж хуулна уу.',
+    openGuest: 'Харилцагчийн дэлгэц нээх', saveQr: 'QR зураг хадгалах', linkNeed: 'Эхлээд дэлгүүрийн нэрийг оруулна уу.',
+    qrHint: 'QR-ыг дэлгүүрт тавихад харилцагчид шууд ашиглана. Уншигдахгүй бол холбоосыг мессежээр илгээнэ үү.',
+    linkLong: 'Холбоос урт байна. Цэс, асуултаас хэдийг хасвал QR уншихад хялбар болно.',
+    step6h: 'Зураг илгээж хийлгэх бол', step6s: 'Цэсний самбарын зураг, дэлгүүрийн мэдээллийг илгээвэл бид тохируулж холбоос, QR-ыг хийж өгнө.',
+    ctaKakao: 'KakaoTalk-аар илгээх', ctaSoomgo: 'Soomgo-д үнэ асуух', ctaNote: 'Энэ нь төлбөртэй тохиргоо. Үнийг зөвлөгөөнд хэлнэ.',
+    manT: 'Хэрэглэх заавар · асуулт',
+    manS1: 'Салбараа сонгоход арван асуулт бөглөгдөнө. Зөвхөн цаг, цэсээ засна.',
+    manS2: 'Таван нүдийг бөглөх, эсвэл бичсэн тодорхойлолтоо буулгаад Эмхэтгэх дарна.',
+    manS3: 'Харилцагчийн холбоос хийх дарвал хаяг, QR гарна. Холбоосыг мессежээр илгээж, QR-ыг дэлгүүрт тавина.',
+    manQ1: 'Хаана хадгалагдах вэ?', manA1: 'Серверт биш, зөвхөн энэ төхөөрөмжийн хөтөч дээр. Нэвтрэх шаардлагагүй, дэлгүүрийн мэдээлэл холбоос дотор явна.',
+    manQ2: 'Серверийн төлбөр байна уу?', manA2: 'Байхгүй. Харилцагчийн дэлгэц сервергүйгээр холбоос дахь мэдээллээр шууд нээгдэнэ.',
+    manQ3: 'Харилцагчид хэрхэн хариулах вэ?', manA3: 'Бичсэн асуултуудаас хамгийн ойрыг нь олж хариулна. Мэдэхгүй бол утас, захиалгын мэдээлэл харуулна.',
+    manQ4: 'Засвар хийвэл холбоос өөрчлөгдөх үү?', manA4: 'Тийм. Дахин Харилцагчийн холбоос хийх дарж шинэ холбоос, QR авна. Наасан QR хуучин агуулгыг нээнэ.',
+    saveNote: 'Бичсэн зүйл зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Харилцагчид зөвхөн холбоос дахь мэдээллийг харна.',
+    del: 'Устгах', delQ: 'Энэ мөрийг устгах уу?'
+  }
+};
+
+/* 추가 문구 */
+(function () {
+  var X = {
+    ko: '링크를 읽을 수 없습니다. 가게로 문의해 주세요.',
+    en: 'This link cannot be read. Please contact the shop.',
+    ja: 'リンクを読み取れません。お店にお問い合わせください。',
+    zh: '无法读取该链接。请联系店铺。',
+    'zh-TW': '無法讀取此連結。請聯絡店面。',
+    es: 'No se puede leer este enlace. Contacta con el local.',
+    fr: 'Ce lien est illisible. Contactez le commerce.',
+    de: 'Dieser Link lässt sich nicht lesen. Bitte wende dich an das Geschäft.',
+    vi: 'Không đọc được liên kết. Vui lòng liên hệ quán.',
+    th: 'อ่านลิงก์นี้ไม่ได้ กรุณาติดต่อร้าน',
+    id: 'Tautan ini tidak bisa dibaca. Silakan hubungi toko.',
+    pt: 'Não foi possível ler este link. Fale com o negócio.',
+    it: 'Impossibile leggere questo link. Contatta il locale.',
+    ru: 'Не удалось прочитать ссылку. Свяжитесь с заведением.',
+    ar: 'لا يمكن قراءة هذا الرابط. يرجى التواصل مع المتجر.',
+    hi: 'यह लिंक पढ़ा नहीं जा सकता। कृपया दुकान से संपर्क करें।',
+    mn: 'Энэ холбоосыг уншиж чадсангүй. Дэлгүүртэй холбогдоно уу.'
+  };
+  for (var k in X) if (T[k]) T[k].guestBad = X[k];
+})();
+</script>
+<script>/* ===== 화면 ===== */
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  var lang = 'ko', shop = PB.emptyShop(), lastAuto = '';
+
+  function L(k) { return (T[lang] && T[lang][k]) || T.ko[k] || ''; }
+  function fmt(k, n) { return String(L(k)).replace('{n}', n); }
+
+  /* ── 언어 감지 ──────────────────────────────────────────────────── */
+  function detectLang() {
+    var list = navigator.languages || [navigator.language || 'ko'];
+    for (var i = 0; i < list.length; i++) {
+      var t = String(list[i]).toLowerCase();
+      if (t.indexOf('zh-tw') === 0 || t.indexOf('zh-hk') === 0 || t.indexOf('zh-hant') === 0) return 'zh-TW';
+      if (t.indexOf('zh') === 0) return 'zh';
+      var code = t.split('-')[0];
+      for (var j = 0; j < LANGS.length; j++) if (LANGS[j][0].toLowerCase() === code) return LANGS[j][0];
+    }
+    return 'ko';
+  }
+
+  /* ── 글씨 크기 · 언어 적용 ───────────────────────────────────────── */
+  function setFs(v, save) {
+    v = Math.max(16, Math.min(24, v));
+    if (v === 17) document.documentElement.removeAttribute('data-fs');
+    else document.documentElement.setAttribute('data-fs', String(v));
+    $('#fsVal').textContent = v;
+    if (save) store.set('pbot.fs', String(v));
+  }
+
+  function applyLang(next) {
+    lang = T[next] ? next : 'ko';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    $$('[data-i18n]').forEach(function (el) { el.textContent = L(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', L(el.getAttribute('data-i18n-ph'))); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', L(el.getAttribute('data-i18n-aria'))); });
+    $('#langSel').value = lang;
+    store.set('pbot.lang', lang);
+    renderQuick($('#pvQuick'), 'pv');
+    renderQuick($('#gQuick'), 'g');
+    if (document.body.getAttribute('data-mode') === 'guest') renderGuestTexts();
+    else { renderQAList(); paintPreview(); paintDeploy(); }
+  }
+
+  /* ── 손님 질문 버튼 ─────────────────────────────────────────────── */
+  var QBTN = [['qbHours', 'hours'], ['qbPlace', 'place'], ['qbMenu', 'menu'], ['qbBook', 'book']];
+  function renderQuick(box, where) {
+    if (!box) return;
+    box.innerHTML = '';
+    QBTN.forEach(function (q) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'qbtn';
+      b.textContent = L(q[0]);
+      b.addEventListener('click', function () { ask(q[1], where); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ── 채팅 (미리보기·손님 화면 공용) ──────────────────────────────── */
+  function bubble(box, text, me) {
+    var d = document.createElement('div');
+    d.className = 'bub ' + (me ? 'me' : 'bot');
+    d.textContent = text;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+    return d;
+  }
+
+  function answerFor(text, tag) {
+    var qa = PB.buildQA(shop);
+    var a = PB.answer(text, qa, tag);
+    return a || null;
+  }
+
+  function ask(text, where) {
+    var box = where === 'g' ? $('#gChat') : $('#pvChat');
+    var input = where === 'g' ? $('#gInput') : $('#pvInput');
+    if (typeof text !== 'string') return;
+    var isTag = (['hours', 'place', 'menu', 'book'].indexOf(text) >= 0);
+    var label = isTag ? L(QBTN.filter(function (x) { return x[1] === text; })[0][0]) : text;
+    bubble(box, label, true);
+    var a = answerFor(isTag ? '' : text, isTag ? text : null);
+    if (!a) {
+      a = L('guestFb');
+      var phone = (String(shop.contact || '').match(/0\d{1,3}[-.\s]?\d{3,4}[-.\s]?\d{4}/) || [''])[0];
+      var link = (String(shop.contact || '').match(/https?:\/\/[^\s]+/) || [''])[0];
+      if (phone) a += '\n' + phone;
+      if (link) a += '\n' + link;
+    }
+    setTimeout(function () { bubble(box, a, false); }, 220);
+    if (input) { input.value = ''; }
+  }
+
+  /* ── 상단 컨트롤 ────────────────────────────────────────────────── */
+  LANGS.forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p[0]; o.textContent = p[1];
+    $('#langSel').appendChild(o);
+  });
+  $('#langSel').addEventListener('change', function () { applyLang(this.value); });
+  $('#fsMinus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) - 1, true); });
+  $('#fsPlus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) + 1, true); });
+
+  /* ── 확인 줄 ────────────────────────────────────────────────────── */
+  var confirmCb = null;
+  function askConfirm(key, onYes) {
+    confirmCb = onYes;
+    $('#confirmMsg').textContent = L(key);
+    $('#confirmYes').textContent = L('yes');
+    $('#confirmNo').textContent = L('no');
+    $('#confirmBar').classList.add('on');
+    $('#confirmBar').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function closeConfirm() { $('#confirmBar').classList.remove('on'); confirmCb = null; }
+  $('#confirmYes').addEventListener('click', function () { var cb = confirmCb; closeConfirm(); if (cb) cb(); });
+  $('#confirmNo').addEventListener('click', closeConfirm);
+
+  /* ── 토스트 ─────────────────────────────────────────────────────── */
+  var toastT = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* ── 저장 ───────────────────────────────────────────────────────── */
+  function save() {
+    store.set('pbot.shop', JSON.stringify(shop));
+  }
+
+  /* ── 메뉴 줄 ────────────────────────────────────────────────────── */
+  function renderMenus() {
+    var box = $('#menuList');
+    box.innerHTML = '';
+    if (!shop.menus.length) shop.menus.push(['', '']);
+    shop.menus.forEach(function (m, i) {
+      var row = document.createElement('div');
+      row.className = 'mrow';
+      var a = document.createElement('input');
+      a.className = 'inp'; a.type = 'text'; a.value = m[0] || '';
+      a.setAttribute('placeholder', L('phMenuN')); a.setAttribute('aria-label', L('phMenuN'));
+      a.addEventListener('input', function () { shop.menus[i][0] = a.value; changed(); });
+      var b = document.createElement('input');
+      b.className = 'inp'; b.type = 'text'; b.value = m[1] || '';
+      b.setAttribute('placeholder', L('phMenuP')); b.setAttribute('aria-label', L('phMenuP'));
+      b.addEventListener('input', function () { shop.menus[i][1] = b.value; changed(); });
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'mdel'; d.textContent = '✕';
+      d.setAttribute('aria-label', L('del'));
+      d.addEventListener('click', function () {
+        shop.menus.splice(i, 1);
+        if (!shop.menus.length) shop.menus.push(['', '']);
+        renderMenus(); changed();
+      });
+      row.appendChild(a); row.appendChild(b); row.appendChild(d);
+      box.appendChild(row);
+    });
+  }
+
+  $('#addMenu').addEventListener('click', function () {
+    shop.menus.push(['', '']);
+    renderMenus();
+    var rows = $$('#menuList .mrow');
+    var last = rows[rows.length - 1];
+    if (last) last.querySelector('input').focus();
+  });
+
+  /* ── 필드 ───────────────────────────────────────────────────────── */
+  ['fName', 'fHours', 'fPlace', 'fContact'].forEach(function (id) {
+    var el = $('#' + id);
+    var key = { fName: 'name', fHours: 'hours', fPlace: 'place', fContact: 'contact' }[id];
+    el.addEventListener('input', function () { shop[key] = el.value; changed(); });
+  });
+
+  function fillFields() {
+    $('#fName').value = shop.name || '';
+    $('#fHours').value = shop.hours || '';
+    $('#fPlace').value = shop.place || '';
+    $('#fContact').value = shop.contact || '';
+    renderMenus();
+  }
+
+  /* ── 값이 바뀌면: 저장 · 미리보기 · 자동 답변 ─────────────────────── */
+  var changedT = null;
+  function changed() {
+    save();
+    paintPreview();
+    paintState();
+    clearTimeout(changedT);
+    changedT = setTimeout(function () {
+      var ae = document.activeElement;
+      if (ae && ae.closest && ae.closest('#qaList')) return;
+      regenQA(false);
+    }, 500);
+  }
+
+  /* ── 자동 질문·답변 ─────────────────────────────────────────────── */
+  function autoEntries() {
+    return PB.buildQA({ name: shop.name, hours: shop.hours, place: shop.place, menus: shop.menus, contact: shop.contact, qa: [] });
+  }
+
+  function regenQA(force) {
+    var auto = autoEntries();
+    var own = shop.qa.filter(function (e) { return e[3] !== 'auto'; });
+    var curAuto = shop.qa.filter(function (e) { return e[3] === 'auto'; });
+    var curSig = JSON.stringify(curAuto.map(function (e) { return [e[0], e[1]]; }));
+    var edited = lastAuto && curSig !== lastAuto;
+
+    if (!force && edited && curAuto.length) { renderQAList(); return; }
+
+    var seen = {};
+    own.forEach(function (e) { seen[PB.norm(e[0])] = 1; });
+    var gen = auto.filter(function (a) { return !seen[PB.norm(a[0])]; })
+      .map(function (a) { return [a[0], a[1], a[2], 'auto']; });
+    shop.qa = gen.concat(own);
+    lastAuto = JSON.stringify(gen.map(function (e) { return [e[0], e[1]]; }));
+    save();
+    renderQAList();
+    paintPreview();
+  }
+
+  function tagLabel(t) {
+    var k = ({ hours: 'qbHours', place: 'qbPlace', menu: 'qbMenu', book: 'qbBook' })[t];
+    return k ? L(k) : '';
+  }
+
+  function renderQAList() {
+    var box = $('#qaList');
+    var openIdx = {};
+    $$('#qaList .qa').forEach(function (n, i) { if (n.getAttribute('data-open') === '1') openIdx[i] = 1; });
+    box.innerHTML = '';
+    if (!shop.qa.length) {
+      var p = document.createElement('p');
+      p.className = 'emptyqa'; p.textContent = L('qaEmpty');
+      box.appendChild(p);
+      return;
+    }
+    shop.qa.forEach(function (e, i) {
+      var d = document.createElement('div');
+      d.className = 'qa';
+      if (openIdx[i]) d.setAttribute('data-open', '1');
+
+      var h = document.createElement('button');
+      h.type = 'button'; h.className = 'qah';
+      var qt = document.createElement('span'); qt.className = 'qt';
+      qt.textContent = e[0] || L('phQ');
+      var tg = document.createElement('span'); tg.className = 'tg';
+      tg.textContent = tagLabel(e[2]);
+      if (!tg.textContent) tg.hidden = true;
+      var ar = document.createElement('span'); ar.className = 'arw'; ar.textContent = '▾';
+      h.appendChild(qt); h.appendChild(tg); h.appendChild(ar);
+      h.addEventListener('click', function () {
+        d.setAttribute('data-open', d.getAttribute('data-open') === '1' ? '0' : '1');
+      });
+      d.appendChild(h);
+
+      var b = document.createElement('div'); b.className = 'qab';
+
+      var f1 = document.createElement('div'); f1.className = 'field';
+      var q = document.createElement('textarea'); q.className = 'inp'; q.rows = 2;
+      q.value = e[0] || ''; q.setAttribute('placeholder', L('phQ')); q.setAttribute('aria-label', L('phQ'));
+      q.addEventListener('input', function () {
+        e[0] = q.value; e[3] = 'own'; qt.textContent = q.value || L('phQ'); save(); paintPreview();
+      });
+      f1.appendChild(q);
+
+      var f2 = document.createElement('div'); f2.className = 'field';
+      var row = document.createElement('div'); row.className = 'inrow';
+      var grow = document.createElement('div'); grow.className = 'grow';
+      var a = document.createElement('textarea'); a.className = 'inp'; a.rows = 3;
+      a.value = e[1] || ''; a.setAttribute('placeholder', L('phA')); a.setAttribute('aria-label', L('phA'));
+      a.addEventListener('input', function () {
+        e[1] = a.value; e[3] = 'own'; save(); paintPreview();
+      });
+      grow.appendChild(a);
+      row.appendChild(grow);
+      var vb = document.createElement('button');
+      vb.type = 'button'; vb.className = 'vbtn'; vb.textContent = '🎙️';
+      vb.setAttribute('aria-label', L('voice'));
+      attachVoice(vb, a, function () { e[1] = a.value; e[3] = 'own'; save(); paintPreview(); });
+      row.appendChild(vb);
+      f2.appendChild(row);
+
+      var del = document.createElement('button');
+      del.type = 'button'; del.className = 'rowdel'; del.textContent = L('del');
+      del.addEventListener('click', function () {
+        if (e[3] === 'auto') { shop.qa.splice(i, 1); lastAuto = ''; save(); renderQAList(); paintPreview(); return; }
+        askConfirm('delQ', function () {
+          shop.qa.splice(i, 1); save(); renderQAList(); paintPreview();
+        });
+      });
+
+      b.appendChild(f1); b.appendChild(f2); b.appendChild(del);
+      d.appendChild(b);
+      box.appendChild(d);
+    });
+  }
+
+  $('#addQA').addEventListener('click', function () {
+    shop.qa.push(['', '', 'etc', 'own']);
+    save(); renderQAList();
+    var all = $$('#qaList .qa');
+    var last = all[all.length - 1];
+    if (last) {
+      last.setAttribute('data-open', '1');
+      var t = last.querySelector('textarea');
+      if (t) t.focus();
+    }
+  });
+
+  $('#regenQA').addEventListener('click', function () {
+    lastAuto = '';
+    regenQA(true);
+    toast(L('qaRegen'));
+  });
+
+  /* ── 템플릿 ─────────────────────────────────────────────────────── */
+  $$('[data-tpl]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-tpl');
+      var go = function () {
+        shop = PB.fromTemplate(key);
+        lastAuto = '';
+        fillFields(); save(); regenQA(true);
+        $$('[data-tpl]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        toast(L('tplDone'));
+      };
+      var hasContent = (shop.name || shop.hours || shop.place || shop.contact || (shop.qa || []).length > 2);
+      if (hasContent) askConfirm('tplQ', go); else go();
+    });
+  });
+
+  /* ── 붙여넣기 자동 정리 ──────────────────────────────────────────── */
+  $('#organizeBtn').addEventListener('click', function () {
+    var txt = $('#pasteArea').value || '';
+    var msg = $('#parseMsg');
+    msg.hidden = false;
+    if (!txt.trim()) {
+      msg.className = 'msg warn'; msg.textContent = L('foundNone');
+      return;
+    }
+    var r = PB.parse(txt);
+    var found = r.found || {};
+    var nMenu = found.menus || 0;
+    var any = found.hours || found.closed || found.phone || found.addr || found.park || nMenu || found.link;
+    if (!any) {
+      msg.className = 'msg warn'; msg.textContent = L('foundNone');
+      return;
+    }
+    PB.applyParsed(shop, r);
+    if (!shop.menus.length || (shop.menus.length === 1 && !shop.menus[0][0] && !shop.menus[0][1])) shop.menus = [['', '']];
+    fillFields(); lastAuto = ''; save(); regenQA(true);
+    msg.className = 'msg ok';
+    msg.textContent = fmt('found', nMenu);
+  });
+
+  /* ── 음성 입력 ──────────────────────────────────────────────────── */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var SR_LANG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', id: 'id-ID', pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', ar: 'ar-SA', hi: 'hi-IN', mn: 'mn-MN' };
+  var rec = null;
+
+  function noVoice() {
+    $$('.vbtn').forEach(function (b) { b.hidden = true; });
+    var h = $('#voiceHint');
+    if (h) h.hidden = false;
+  }
+
+  function attachVoice(btn, input, after) {
+    if (!btn || !input) return;
+    if (!SR) { btn.hidden = true; var h = $('#voiceHint'); if (h) h.hidden = false; return; }
+    btn.addEventListener('click', function () {
+      if (rec) { try { rec.stop(); } catch (e) {} rec = null; btn.classList.remove('on'); return; }
+      try { rec = new SR(); } catch (e) { noVoice(); return; }
+      rec.lang = SR_LANG[lang] || 'ko-KR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      btn.classList.add('on');
+      rec.onresult = function (ev) {
+        var t = '';
+        for (var i = ev.resultIndex; i < ev.results.length; i++) t += ev.results[i][0].transcript;
+        var v = input.value ? input.value.replace(/\s*$/, ' ') : '';
+        input.value = v + t;
+        if (after) after(); else input.dispatchEvent(new Event('input'));
+      };
+      rec.onerror = function () {
+        btn.classList.remove('on'); rec = null;
+        toast(L('voiceDenied'));
+        noVoice();
+      };
+      rec.onend = function () { btn.classList.remove('on'); rec = null; };
+      try { rec.start(); $('#voiceHint').hidden = true; } catch (e) { btn.classList.remove('on'); rec = null; }
+    });
+  }
+
+  (function initVoice() {
+    var pv = $('#pasteVoice');
+    attachVoice(pv, $('#pasteArea'), function () {
+      $('#pasteArea').dispatchEvent(new Event('input'));
+    });
+    if (!SR) noVoice();
+  })();
+
+  /* ── 미리보기 ───────────────────────────────────────────────────── */
+  function paintState() {
+    var st = PB.openState(shop, new Date());
+    var txt = st === 'open' ? L('openNow') : st === 'closed' ? L('closedNow') : '';
+    var hours = PB.splitHours(shop.hours).hours;
+    [$('#pvState'), $('#gState')].forEach(function (el) {
+      if (!el) return;
+      el.textContent = [txt, hours].filter(Boolean).join(' · ');
+      el.hidden = !el.textContent;
+    });
+    if ($('#pvName')) $('#pvName').textContent = shop.name || '—';
+    if ($('#gName')) $('#gName').textContent = shop.name || '—';
+  }
+
+  function paintPreview() {
+    if ($('#pvName')) $('#pvName').textContent = shop.name || '—';
+    paintState();
+  }
+
+  function resetPreviewChat() {
+    var box = $('#pvChat');
+    if (!box) return;
+    box.innerHTML = '';
+    bubble(box, String(L('guestHi')).replace('{n}', shop.name || '—'), false);
+  }
+
+  $('#pvForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = ($('#pvInput').value || '').trim();
+    if (!v) return;
+    if (!shop.qa.length && !shop.name) { bubble($('#pvChat'), L('guestNone'), false); $('#pvInput').value = ''; return; }
+    ask(v, 'pv');
+  });
+
+  /* ── 배포: 링크·QR ─────────────────────────────────────────────── */
+  var qrMatrix = null, guestUrl = '';
+
+  function baseUrl() {
+    var h = String(location.href).split('#')[0].split('?')[0];
+    if (/^https?:\/\//.test(h) && /\/chatbot\.html$/.test(h)) return h;
+    return 'https://conpartner.github.io/chatbot.html';
+  }
+
+  function paintDeploy() {
+    if (!guestUrl) return;
+    $('#linkOut').value = guestUrl;
+  }
+
+  $('#makeLinkBtn').addEventListener('click', function () {
+    var msg = $('#linkMsg');
+    if (!String(shop.name || '').trim()) {
+      msg.hidden = false; msg.className = 'msg warn'; msg.textContent = L('linkNeed');
+      $('#fName').focus();
+      return;
+    }
+    PB.pack(shop).then(function (code) {
+      guestUrl = baseUrl() + '?mode=guest#bot=' + code;
+      $('#linkOut').value = guestUrl;
+      msg.hidden = false; msg.className = 'msg ok';
+      msg.textContent = guestUrl.length > 1400 ? L('linkLong') : L('qrHint');
+      drawQR(guestUrl);
+    }).catch(function () {
+      msg.hidden = false; msg.className = 'msg warn'; msg.textContent = L('foundNone');
+    });
+  });
+
+  function drawQR(url) {
+    var box = $('#qrBox');
+    var m = QR.encode(url, 'L');
+    qrMatrix = m;
+    if (!m) { box.innerHTML = ''; return; }
+    box.innerHTML = QR.svg(m, { quiet: 3 });
+  }
+
+  $('#copyBtn').addEventListener('click', function () {
+    var v = $('#linkOut').value;
+    if (!v) { toast(L('linkNeed')); return; }
+    var done = function () { toast(L('copied')); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(done).catch(fallback);
+    } else fallback();
+    function fallback() {
+      var el = $('#linkOut');
+      el.focus(); el.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast(L('copyFail')); }
+    }
+  });
+
+  $('#openGuestBtn').addEventListener('click', function () {
+    if (!guestUrl) { $('#makeLinkBtn').click(); return; }
+    window.open(guestUrl, '_blank', 'noopener');
+  });
+
+  $('#saveQrBtn').addEventListener('click', function () {
+    if (!qrMatrix) { if (guestUrl) drawQR(guestUrl); if (!qrMatrix) { toast(L('linkNeed')); return; } }
+    var m = qrMatrix, q = 3, scale = Math.max(4, Math.floor(900 / (m.size + q * 2)));
+    var n = (m.size + q * 2) * scale;
+    var cv = document.createElement('canvas');
+    cv.width = n; cv.height = n;
+    var ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, n, n);
+    ctx.fillStyle = '#000';
+    for (var y = 0; y < m.size; y++) for (var x = 0; x < m.size; x++) {
+      if (m.modules[y][x]) ctx.fillRect((x + q) * scale, (y + q) * scale, scale, scale);
+    }
+    var name = (shop.name || 'shop').replace(/[\\/:*?"<>|]/g, '').slice(0, 20) + '-QR.png';
+    var a = document.createElement('a');
+    a.href = cv.toDataURL('image/png');
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 800);
+  });
+
+  /* ── 사용 설명서 · 상하 이동 ─────────────────────────────────────── */
+  $('#manToggle').addEventListener('click', function () {
+    var on = $('#man').getAttribute('data-open') === '1';
+    $('#man').setAttribute('data-open', on ? '0' : '1');
+    this.setAttribute('aria-expanded', on ? 'false' : 'true');
+  });
+
+  function jumpDisplay() {
+    var y = window.scrollY || document.documentElement.scrollTop;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    $('#jumpTop').hidden = y < 200;
+    $('#jumpBottom').hidden = (h - y) < 200;
+  }
+  window.addEventListener('scroll', jumpDisplay, { passive: true });
+  window.addEventListener('resize', jumpDisplay);
+  $('#jumpTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#jumpBottom').addEventListener('click', function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+
+  /* ── 처음부터 ───────────────────────────────────────────────────── */
+  $('#resetBtn').addEventListener('click', function () {
+    askConfirm('resetQ', function () {
+      shop = PB.emptyShop(); lastAuto = '';
+      guestUrl = ''; qrMatrix = null;
+      $('#linkOut').value = ''; $('#qrBox').innerHTML = '';
+      $('#parseMsg').hidden = true; $('#linkMsg').hidden = true;
+      $('#pasteArea').value = '';
+      $$('[data-tpl]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      fillFields(); save(); renderQAList(); resetPreviewChat(); paintPreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  /* ── 손님 화면 ──────────────────────────────────────────────────── */
+  function renderGuestTexts() {
+    paintState();
+    renderQuick($('#gQuick'), 'g');
+  }
+
+  function startGuest() {
+    document.body.setAttribute('data-mode', 'guest');
+    var box = $('#gChat');
+    box.innerHTML = '';
+    if (!shop.name && !(shop.qa || []).length && !shop.hours) {
+      bubble(box, L('guestBad'), false);
+      renderGuestTexts();
+      return;
+    }
+    bubble(box, String(L('guestHi')).replace('{n}', shop.name || '—'), false);
+    renderGuestTexts();
+  }
+
+  $('#gForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = ($('#gInput').value || '').trim();
+    if (!v) return;
+    ask(v, 'g');
+  });
+
+  /* ── 시작 ──────────────────────────────────────────────────────── */
+  function boot() {
+    var savedFs = parseInt(store.get('pbot.fs') || '17', 10) || 17;
+    setFs(savedFs, false);
+
+    var hash = String(location.hash || '');
+    var m = hash.match(/bot=([A-Za-z0-9\-_]+)/);
+    var savedLang = store.get('pbot.lang');
+
+    if (m || location.search.indexOf('mode=guest') >= 0) {
+      applyLang(detectLang());
+      if (!m) { shop = PB.emptyShop(); startGuest(); return; }
+      PB.unpack(m[1]).then(function (d) {
+        shop = PB.toShop(d);
+        startGuest();
+      }).catch(function () {
+        shop = PB.emptyShop();
+        startGuest();
+      });
+      return;
+    }
+
+    applyLang(savedLang && T[savedLang] ? savedLang : 'ko');
+
+    var raw = store.get('pbot.shop');
+    if (raw) {
+      try {
+        var d = JSON.parse(raw);
+        shop = {
+          name: d.name || '', hours: d.hours || '', place: d.place || '', contact: d.contact || '',
+          menus: (d.menus || []).map(function (x) { return [x[0] || '', x[1] || '']; }),
+          qa: (d.qa || []).map(function (x) { return [x[0] || '', x[1] || '', x[2] || 'etc', x[3] || 'own']; })
+        };
+      } catch (e) { shop = PB.emptyShop(); }
+    }
+    fillFields();
+    renderQAList();
+    resetPreviewChat();
+    paintPreview();
+    jumpDisplay();
+
+    /* 첫 방문: 예시로 시작할 수 있게 안내만 남기고 비워 둡니다 */
+    if (!shop.name && !shop.hours && !shop.place && !shop.contact) {
+      $('#parseMsg').hidden = true;
+    }
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>
