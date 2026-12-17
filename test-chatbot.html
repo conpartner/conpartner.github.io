@@ -51,7 +51,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
   }
   function W() { return fr.contentWindow; }
   function D() { return fr.contentDocument; }
-  function $_(sel) { return D().querySelector(sel); }
+  function q(sel) { return D().querySelector(sel); }
   function click(el) { if (el) el.click(); }
   function overflowReport() {
     var doc = D(), vw = 390, bad = [];
@@ -78,12 +78,15 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
   ].join('\n');
 
   (async function run() {
+    /* 0 저장소 비우고 시작 */
+    await load(base + '?t=0');
+    try { W().localStorage.clear(); } catch (e) {}
     /* 1 로드 */
     await load(base + '?t=1');
     var d = D();
     add('페이지 로드', d && d.title.indexOf('챗봇') >= 0, '제목: ' + (d ? d.title.slice(0, 28) : '없음'));
     add('스크립트 오류 0건 (로드)', W().__pberr && W().__pberr.length === 0, '오류: ' + JSON.stringify((W().__pberr || []).slice(0, 2)));
-    add('편집 화면 표시', d.body.getAttribute('data-mode') === 'edit' && !$('#fName').hidden, 'data-mode=edit');
+    add('편집 화면 표시', d.body.getAttribute('data-mode') === 'edit' && !q('#fName').hidden, 'data-mode=edit');
 
     /* 2 390px 넘침 (빈 상태) */
     var ov = overflowReport();
@@ -93,28 +96,28 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     click($_('[data-tpl="cafe"]'));
     await sleep(500);
     var qaCount = d.querySelectorAll('#qaList .qa').length;
-    add('업종 템플릿 채우기', $('#fName').value.indexOf('달콤한') >= 0 && qaCount >= 15, $('#fName').value + ' · 질문 ' + qaCount + '개');
+    add('업종 템플릿 채우기', q('#fName').value.indexOf('달콤한') >= 0 && qaCount >= 15, q('#fName').value + ' · 질문 ' + qaCount + '개');
 
     /* 4 자동 질문·답변 (칸 수정 반영) */
-    var hoursEl = $('#fHours');
+    var hoursEl = q('#fHours');
     hoursEl.value = '매일 08:30-22:00\n매주 수요일 휴무';
     hoursEl.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(800);
     click($_('#regenQA'));
     await sleep(300);
-    var qaText = $('#qaList').textContent;
+    var qaText = q('#qaList').textContent;
     add('5칸 수정 → 답변 자동 반영', qaText.indexOf('08:30') >= 0 && qaText.indexOf('수요일') >= 0, '영업시간·휴무가 답변에 반영됨');
 
     /* 5 붙여넣기 자동 정리 */
-    var pa = $('#pasteArea');
+    var pa = q('#pasteArea');
     pa.value = sampleText;
     pa.dispatchEvent(new Event('input', { bubbles: true }));
     click($_('#organizeBtn'));
     await sleep(600);
-    var msg = $('#parseMsg');
-    add('붙여넣기 자동 정리', !msg.hidden && msg.className.indexOf('ok') >= 0 && $('#fPlace').value.indexOf('온수동') >= 0,
+    var msg = q('#parseMsg');
+    add('붙여넣기 자동 정리', !msg.hidden && msg.className.indexOf('ok') >= 0 && q('#fPlace').value.indexOf('온수동') >= 0,
       '주소·전화·메뉴 추출 · 메시지=' + msg.textContent.slice(0, 30));
-    add('상호명 자동 인식', $('#fName').value.indexOf('온수 헤어살롱') >= 0, '상호명=' + $('#fName').value);
+    add('상호명 자동 인식', q('#fName').value.indexOf('온수 헤어살롱') >= 0, '상호명=' + q('#fName').value);
 
     /* 6 메뉴 줄 추가·삭제 */
     var before = d.querySelectorAll('#menuList .mrow').length;
@@ -130,14 +133,14 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     /* 7 손님 링크 */
     click($_('#makeLinkBtn'));
     await sleep(900);
-    var link = $('#linkOut').value;
+    var link = q('#linkOut').value;
     add('손님용 링크 생성', /^https:\/\/conpartner\.github\.io\/chatbot\.html#bot=z[-\w]+$/.test(link), '길이 ' + link.length + '자 · ' + link.slice(0, 46) + '…');
     add('QR 생성', d.querySelector('#qrBox svg path') && d.querySelector('#qrBox svg').getAttribute('viewBox').split(' ')[2] > 20,
       'QR ' + (d.querySelector('#qrBox svg') ? d.querySelector('#qrBox svg').getAttribute('viewBox') : '없음'));
 
     /* 8 압축 왕복 (PB 직접) */
     var rt = await W().eval('(async function(){var s=JSON.parse(localStorage.getItem("pbot.shop"));var c=await PB.pack(s);var back=PB.toShop(await PB.unpack(c));return {code:c.length,n:(back.name||""),q:back.qa.length,hours:(back.hours||"").slice(0,6)};})()');
-    add('링크 압축·복원 왕복', rt.n === $('#fName').value && rt.q > 3, '코드 ' + rt.code + '자 · 복원 질문 ' + rt.q + '개');
+    add('링크 압축·복원 왕복', rt.n === q('#fName').value && rt.q > 3, '코드 ' + rt.code + '자 · 복원 질문 ' + rt.q + '개');
 
     /* 9 손님 화면 */
     await load(link);
@@ -187,14 +190,14 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
 
     /* 13 저장 유지 */
     await load(base + '?t=3');
-    add('새로 열어도 입력 유지', $('#fName').value.indexOf('온수 헤어살롱') >= 0, $('#fName').value);
+    add('새로 열어도 입력 유지', q('#fName').value.indexOf('온수 헤어살롱') >= 0, q('#fName').value);
 
     /* 14 처음부터 */
     click($_('#resetBtn'));
     await sleep(200);
     click($_('#confirmYes'));
     await sleep(300);
-    add('처음부터 지우기', $('#fName').value === '' && D().querySelectorAll('#qaList .qa').length === 0, '상호명·질문 비움');
+    add('처음부터 지우기', q('#fName').value === '' && D().querySelectorAll('#qaList .qa').length === 0, '상호명·질문 비움');
 
     /* 15 콘솔 오류 합계 */
     var errs = W().__pberr || [];
