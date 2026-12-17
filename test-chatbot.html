@@ -108,8 +108,10 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     await sleep(800);
     click(q('#regenQA'));
     await sleep(300);
-    var qaText = q('#qaList').textContent;
-    add('5칸 수정 → 답변 자동 반영', qaText.indexOf('08:30') >= 0 && qaText.indexOf('수요일') >= 0, '영업시간·휴무가 답변에 반영됨');
+    var st = JSON.parse(W().localStorage.getItem('pbot.shop'));
+    var hasH = st.qa.some(function (e) { return String(e[1]).indexOf('08:30') >= 0; });
+    var hasC = st.qa.some(function (e) { return String(e[1]).indexOf('수요일') >= 0; });
+    add('5칸 수정 → 답변 자동 반영', hasH && hasC, '영업시간·휴무가 답변에 반영됨 · 질문 ' + st.qa.length + '개');
 
     /* 5 붙여넣기 자동 정리 */
     var nameEl = q('#fName');

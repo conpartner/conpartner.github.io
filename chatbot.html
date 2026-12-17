@@ -1002,18 +1002,16 @@ var PB = (function () {
   function applyParsed(shop, r) {
     if (r.name && !String(shop.name || '').trim()) shop.name = r.name;
     if (r.hours || r.closed) {
-      var parts = [];
-      if (String(shop.hours || '').trim()) parts.push(String(shop.hours).trim());
-      if (r.hours && String(shop.hours || '').indexOf(r.hours.split('\n')[0]) < 0) parts.push(r.hours);
-      if (r.closed && String(shop.hours || '').indexOf(r.closed) < 0) parts.push(r.closed);
-      shop.hours = parts.filter(Boolean).join('\n');
+      var hs = [];
+      if (r.hours) hs.push(r.hours);
+      if (r.closed && (!r.hours || r.hours.indexOf(r.closed) < 0)) hs.push(r.closed);
+      if (hs.length) shop.hours = hs.join('\n');
     }
     if (r.addr || r.park) {
       var ps = [];
-      if (String(shop.place || '').trim()) ps.push(String(shop.place).trim());
-      if (r.addr && String(shop.place || '').indexOf(r.addr) < 0) ps.push(r.addr);
-      if (r.park && String(shop.place || '').indexOf(r.park) < 0) ps.push(r.park);
-      shop.place = ps.filter(Boolean).join('\n');
+      if (r.addr) ps.push(r.addr);
+      if (r.park) ps.push(r.park);
+      if (ps.length) shop.place = ps.join('\n');
     }
     if (r.phone) {
       if (String(shop.contact || '').indexOf(r.phone) < 0) shop.contact = (shop.contact ? shop.contact + '\n' : '') + r.phone;
@@ -2512,7 +2510,7 @@ var T = {
       guestUrl = baseUrl() + '#bot=' + code;
       $('#linkOut').value = guestUrl;
       msg.hidden = false; msg.className = 'msg ok';
-      msg.textContent = guestUrl.length > 1400 ? L('linkLong') : L('qrHint');
+      msg.textContent = guestUrl.length > 1100 ? L('linkLong') : L('qrHint');
       drawQR(guestUrl);
     }).catch(function () {
       msg.hidden = false; msg.className = 'msg warn'; msg.textContent = L('foundNone');
