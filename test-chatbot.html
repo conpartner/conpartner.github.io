@@ -28,6 +28,18 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
 <iframe id="fr" title="테스트 대상"></iframe>
 <script>
 (function () {
+  /* ?shot=<주소> — 그 주소를 390px 폭으로 띄워 화면을 그대로 캡처할 수 있게 합니다 */
+  var shot = location.search.match(/shot=([^&]+)/);
+  if (shot) {
+    document.body.innerHTML = '';
+    document.body.style.cssText = 'margin:0;padding:0;background:#fff';
+    var sf = document.createElement('iframe');
+    sf.style.cssText = 'display:block;width:390px;height:844px;border:0;position:static';
+    sf.src = decodeURIComponent(shot[1]);
+    document.body.appendChild(sf);
+    return;
+  }
+
   var rows = document.getElementById('rows'), sum = document.getElementById('sum');
   var results = window.__results = [];
   var PASS = 0, FAIL = 0;
@@ -159,7 +171,9 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     click(gQuick[0]);
     await sleep(500);
     var bubbles = g.querySelectorAll('#gChat .bub');
-    add('빠른 버튼 응답', bubbles.length === 3 && bubbles[2].textContent.indexOf(':') >= 0, bubbles[2].textContent.replace(/\n/g, ' ').slice(0, 40));
+    var qa1 = bubbles[2].textContent, firstLine = qa1.split('\n')[0];
+    var dup = qa1.split(firstLine).length - 1;
+    add('빠른 버튼 응답(중복 없음)', bubbles.length === 3 && qa1.indexOf(':') >= 0 && dup === 1, qa1.replace(/\n/g, ' ').slice(0, 44) + ' · 같은 줄 ' + dup + '회');
 
     var gi = g.querySelector('#gInput');
     gi.value = '주차 되나요?';
