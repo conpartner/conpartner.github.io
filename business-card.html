@@ -54,7 +54,7 @@ a{color:var(--accent2)}
 .k{font-family:var(--display);font-weight:400}
 
 /* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
-   1행: 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO' (양끝 정렬, 둥근 알약)
+   1행: 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO' (양끝 정렬, 둥근 알약 · 누르면 홈페이지 새 창)
    2행: 모두 펼치기 | 가− 18 가+ | 언어 — 3칸 균등, 높이 37px, 검정 알약 #0B1220
    상단 고정(sticky) + 얇은 하단 경계선. 앱 기능·색은 그대로, 이 바만 모든 앱이 같다. */
 .top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
@@ -290,7 +290,7 @@ html[dir="rtl"] .langsel{background-position:left 6px center;padding:0 6px 0 16p
   <div class="top-in">
     <div class="tb-top">
       <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="toolbox">도구함</span></a>
-      <span class="brand">🧰 PICKLE STUDIO</span>
+      <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
     </div>
     <div class="ctrls">
       <button class="pill" type="button" id="expandAll" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
