@@ -93,7 +93,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     add('390px 가로 넘침 0건 (빈 상태)', ov.scroll <= 391 && ov.bad.length === 0, 'scrollWidth=' + ov.scroll + (ov.bad.length ? ' · ' + ov.bad.join(' / ') : ''));
 
     /* 3 템플릿 */
-    click($_('[data-tpl="cafe"]'));
+    click(q('[data-tpl="cafe"]'));
     await sleep(500);
     var qaCount = d.querySelectorAll('#qaList .qa').length;
     add('업종 템플릿 채우기', q('#fName').value.indexOf('달콤한') >= 0 && qaCount >= 15, q('#fName').value + ' · 질문 ' + qaCount + '개');
@@ -103,7 +103,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     hoursEl.value = '매일 08:30-22:00\n매주 수요일 휴무';
     hoursEl.dispatchEvent(new Event('input', { bubbles: true }));
     await sleep(800);
-    click($_('#regenQA'));
+    click(q('#regenQA'));
     await sleep(300);
     var qaText = q('#qaList').textContent;
     add('5칸 수정 → 답변 자동 반영', qaText.indexOf('08:30') >= 0 && qaText.indexOf('수요일') >= 0, '영업시간·휴무가 답변에 반영됨');
@@ -112,7 +112,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     var pa = q('#pasteArea');
     pa.value = sampleText;
     pa.dispatchEvent(new Event('input', { bubbles: true }));
-    click($_('#organizeBtn'));
+    click(q('#organizeBtn'));
     await sleep(600);
     var msg = q('#parseMsg');
     add('붙여넣기 자동 정리', !msg.hidden && msg.className.indexOf('ok') >= 0 && q('#fPlace').value.indexOf('온수동') >= 0,
@@ -121,7 +121,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
 
     /* 6 메뉴 줄 추가·삭제 */
     var before = d.querySelectorAll('#menuList .mrow').length;
-    click($_('#addMenu'));
+    click(q('#addMenu'));
     await sleep(150);
     var added = d.querySelectorAll('#menuList .mrow').length;
     var delBtn = d.querySelectorAll('#menuList .mrow .mdel');
@@ -131,7 +131,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     add('메뉴 줄 추가·삭제', added === before + 1 && after === before, before + ' → ' + added + ' → ' + after);
 
     /* 7 손님 링크 */
-    click($_('#makeLinkBtn'));
+    click(q('#makeLinkBtn'));
     await sleep(900);
     var link = q('#linkOut').value;
     add('손님용 링크 생성', /^https:\/\/conpartner\.github\.io\/chatbot\.html#bot=z[-\w]+$/.test(link), '길이 ' + link.length + '자 · ' + link.slice(0, 46) + '…');
@@ -183,7 +183,7 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     await sleep(250);
 
     /* 12 글씨 크기 */
-    click($_('#fsPlus'));
+    click(q('#fsPlus'));
     await sleep(150);
     var fsNow = D().documentElement.getAttribute('data-fs');
     add('가+ 글씨 크기', parseInt(W().getComputedStyle(D().documentElement).fontSize, 10) === 18, 'html font-size=' + W().getComputedStyle(D().documentElement).fontSize);
@@ -193,9 +193,9 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     add('새로 열어도 입력 유지', q('#fName').value.indexOf('온수 헤어살롱') >= 0, q('#fName').value);
 
     /* 14 처음부터 */
-    click($_('#resetBtn'));
+    click(q('#resetBtn'));
     await sleep(200);
-    click($_('#confirmYes'));
+    click(q('#confirmYes'));
     await sleep(300);
     add('처음부터 지우기', q('#fName').value === '' && D().querySelectorAll('#qaList .qa').length === 0, '상호명·질문 비움');
 
