@@ -17,6 +17,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#EA580C">
+<script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
+window.__pberr = [];
+window.addEventListener('error', function (e) { window.__pberr.push(String(e.message || 'error')); });
+window.addEventListener('unhandledrejection', function (e) { window.__pberr.push('promise: ' + String(e.reason)); });
+</script>
 <style>
 /* ── 색·글꼴 ───────────────────────────────────────────────────────── */
 :root{
@@ -342,7 +348,7 @@ body[data-mode="guest"]{background:var(--bg)}
         <div class="grow">
           <textarea class="inp" id="pasteArea" rows="4" data-i18n-ph="step3ph" placeholder="가게 소개글을 붙여넣으세요"></textarea>
         </div>
-        <button class="vbtn" type="button" id="pasteVoice" data-i18n="voice">🎙️ 말로 입력</button>
+        <button class="vbtn" type="button" id="pasteVoice"><span aria-hidden="true">🎙️</span><span data-i18n="voice">말로 입력</span></button>
       </div>
       <p class="vhint" id="voiceHint" hidden data-i18n="voiceHint">키보드 마이크(받아쓰기)로 말해도 그대로 자동 정리됩니다.</p>
       <button class="bigbtn" type="button" id="organizeBtn" data-i18n="organize">자동 정리</button>
@@ -1122,7 +1128,8 @@ var PB = (function () {
     var json = JSON.stringify({
       v: 1, n: shop.name || '', h: shop.hours || '', p: shop.place || '',
       m: (shop.menus || []).filter(function (x) { return x[0] || x[1]; }), c: shop.contact || '',
-      q: (shop.qa || []).filter(function (x) { return x[0] && x[1]; }).map(function (x) { return [x[0], x[1], x[2] || 'etc']; })
+      q: (shop.qa || []).filter(function (x) { return x[0] && x[1] && x[3] !== 'auto'; })
+        .map(function (x) { return [x[0], x[1], x[2] || 'etc']; })
     });
     var bytes = enc.encode(json);
     if (typeof CompressionStream === 'undefined') return Promise.resolve('u' + b64url(bytes));
@@ -1141,11 +1148,18 @@ var PB = (function () {
   }
 
   function toShop(d) {
-    return {
+    var s = {
       name: d.n || '', hours: d.h || '', place: d.p || '', contact: d.c || '',
       menus: (d.m || []).map(function (x) { return [x[0] || '', x[1] || '']; }),
-      qa: (d.q || []).map(function (x) { return [x[0] || '', x[1] || '', x[2] || 'etc']; })
+      qa: []
     };
+    var auto = buildQA({ name: s.name, hours: s.hours, place: s.place, menus: s.menus, contact: s.contact, qa: [] });
+    var own = (d.q || []).map(function (x) { return [x[0] || '', x[1] || '', x[2] || 'etc', 'own']; });
+    var seen = {};
+    own.forEach(function (e) { seen[norm(e[0])] = 1; });
+    s.qa = auto.filter(function (a) { return !seen[norm(a[0])]; })
+      .map(function (a) { return [a[0], a[1], a[2], 'auto']; }).concat(own);
+    return s;
   }
 
   function emptyShop() { return { name: '', hours: '', place: '', menus: [['', '']], contact: '', qa: [] }; }
@@ -2451,6 +2465,10 @@ var T = {
   function paintPreview() {
     if ($('#pvName')) $('#pvName').textContent = shop.name || '—';
     paintState();
+    var box = $('#pvChat');
+    if (box && box.children.length === 1) {
+      box.children[0].textContent = String(L('guestHi')).replace('{n}', shop.name || '—');
+    }
   }
 
   function resetPreviewChat() {
@@ -2490,7 +2508,7 @@ var T = {
       return;
     }
     PB.pack(shop).then(function (code) {
-      guestUrl = baseUrl() + '?mode=guest#bot=' + code;
+      guestUrl = baseUrl() + '#bot=' + code;
       $('#linkOut').value = guestUrl;
       msg.hidden = false; msg.className = 'msg ok';
       msg.textContent = guestUrl.length > 1400 ? L('linkLong') : L('qrHint');

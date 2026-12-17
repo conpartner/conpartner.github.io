@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>자체 점검 · 우리 가게 전용 챗봇 만들기</title>
+<style>
+body{margin:0;padding:18px;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;background:#FFFBF6;color:#1B1813}
+h1{font-size:20px;margin:0 0 6px}
+p.lead{margin:0 0 14px;color:#7A736A;font-size:13px}
+#sum{font-weight:800;font-size:15px;padding:10px 12px;border-radius:10px;background:#FFF4E9;border:1.5px solid #EADFD1;margin:0 0 14px}
+#sum.ok{background:#EAF7EE;border-color:#A7D8B6;color:#15803D}
+#sum.ng{background:#FDECEC;border-color:#F3B4B4;color:#B91C1C}
+table{border-collapse:collapse;width:100%;max-width:720px;font-size:13px}
+th,td{border-bottom:1px solid #EADFD1;padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#FFF4E9;font-size:12px}
+td.s{width:52px;font-weight:800}
+.ok{color:#15803D}.ng{color:#B91C1C}
+iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
+</style>
+</head>
+<body>
+<h1>🤖 우리 가게 전용 챗봇 만들기 · 자체 점검</h1>
+<p class="lead">390×844 화면에 실제 페이지를 띄워 아래 항목을 순서대로 확인합니다. 테스트 데이터는 모두 가상(예: 02-000-0000)입니다.</p>
+<p id="sum">확인 중…</p>
+<table><thead><tr><th class="s">결과</th><th>항목</th><th>확인 내용</th></tr></thead><tbody id="rows"></tbody></table>
+<iframe id="fr" title="테스트 대상"></iframe>
+<script>
+(function () {
+  var rows = document.getElementById('rows'), sum = document.getElementById('sum');
+  var results = window.__results = [];
+  var PASS = 0, FAIL = 0;
+
+  function add(name, ok, note) {
+    results.push({ name: name, ok: !!ok, note: note || '' });
+    if (ok) PASS++; else FAIL++;
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td class="s ' + (ok ? 'ok' : 'ng') + '">' + (ok ? '통과' : '실패') + '</td><td>' + name + '</td><td>' + (note || '') + '</td>';
+    rows.appendChild(tr);
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  var fr = document.getElementById('fr');
+  var base = 'https://conpartner.github.io/chatbot.html';
+  function load(url) {
+    return new Promise(function (res) {
+      fr.onload = function () { setTimeout(res, 350); };
+      fr.src = url;
+    });
+  }
+  function W() { return fr.contentWindow; }
+  function D() { return fr.contentDocument; }
+  function $_(sel) { return D().querySelector(sel); }
+  function click(el) { if (el) el.click(); }
+  function overflowReport() {
+    var doc = D(), vw = 390, bad = [];
+    var all = doc.querySelectorAll('body *');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.closest('.tplrow') || el.closest('.linkout')) continue;
+      var r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > vw + 0.6) bad.push((el.tagName + '.' + (el.className || '')).slice(0, 44) + ' right=' + Math.round(r.right));
+      if (bad.length > 4) break;
+    }
+    return { scroll: doc.documentElement.scrollWidth, bad: bad };
+  }
+
+  var sampleText = [
+    '온수 헤어살롱',
+    '영업시간: 화-토 10:00-20:00, 일 10:00-18:00',
+    '매주 월요일 휴무',
+    '서울 구로구 온수동 12-3 2층',
+    '주차: 건물 뒤 2대',
+    '커트 20,000원',
+    '펌 80,000원',
+    '전화 02-000-0000'
+  ].join('\n');
+
+  (async function run() {
+    /* 1 로드 */
+    await load(base + '?t=1');
+    var d = D();
+    add('페이지 로드', d && d.title.indexOf('챗봇') >= 0, '제목: ' + (d ? d.title.slice(0, 28) : '없음'));
+    add('스크립트 오류 0건 (로드)', W().__pberr && W().__pberr.length === 0, '오류: ' + JSON.stringify((W().__pberr || []).slice(0, 2)));
+    add('편집 화면 표시', d.body.getAttribute('data-mode') === 'edit' && !$('#fName').hidden, 'data-mode=edit');
+
+    /* 2 390px 넘침 (빈 상태) */
+    var ov = overflowReport();
+    add('390px 가로 넘침 0건 (빈 상태)', ov.scroll <= 391 && ov.bad.length === 0, 'scrollWidth=' + ov.scroll + (ov.bad.length ? ' · ' + ov.bad.join(' / ') : ''));
+
+    /* 3 템플릿 */
+    click($_('[data-tpl="cafe"]'));
+    await sleep(500);
+    var qaCount = d.querySelectorAll('#qaList .qa').length;
+    add('업종 템플릿 채우기', $('#fName').value.indexOf('달콤한') >= 0 && qaCount >= 15, $('#fName').value + ' · 질문 ' + qaCount + '개');
+
+    /* 4 자동 질문·답변 (칸 수정 반영) */
+    var hoursEl = $('#fHours');
+    hoursEl.value = '매일 08:30-22:00\n매주 수요일 휴무';
+    hoursEl.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(800);
+    click($_('#regenQA'));
+    await sleep(300);
+    var qaText = $('#qaList').textContent;
+    add('5칸 수정 → 답변 자동 반영', qaText.indexOf('08:30') >= 0 && qaText.indexOf('수요일') >= 0, '영업시간·휴무가 답변에 반영됨');
+
+    /* 5 붙여넣기 자동 정리 */
+    var pa = $('#pasteArea');
+    pa.value = sampleText;
+    pa.dispatchEvent(new Event('input', { bubbles: true }));
+    click($_('#organizeBtn'));
+    await sleep(600);
+    var msg = $('#parseMsg');
+    add('붙여넣기 자동 정리', !msg.hidden && msg.className.indexOf('ok') >= 0 && $('#fPlace').value.indexOf('온수동') >= 0,
+      '주소·전화·메뉴 추출 · 메시지=' + msg.textContent.slice(0, 30));
+    add('상호명 자동 인식', $('#fName').value.indexOf('온수 헤어살롱') >= 0, '상호명=' + $('#fName').value);
+
+    /* 6 메뉴 줄 추가·삭제 */
+    var before = d.querySelectorAll('#menuList .mrow').length;
+    click($_('#addMenu'));
+    await sleep(150);
+    var added = d.querySelectorAll('#menuList .mrow').length;
+    var delBtn = d.querySelectorAll('#menuList .mrow .mdel');
+    click(delBtn[delBtn.length - 1]);
+    await sleep(150);
+    var after = d.querySelectorAll('#menuList .mrow').length;
+    add('메뉴 줄 추가·삭제', added === before + 1 && after === before, before + ' → ' + added + ' → ' + after);
+
+    /* 7 손님 링크 */
+    click($_('#makeLinkBtn'));
+    await sleep(900);
+    var link = $('#linkOut').value;
+    add('손님용 링크 생성', /^https:\/\/conpartner\.github\.io\/chatbot\.html#bot=z[-\w]+$/.test(link), '길이 ' + link.length + '자 · ' + link.slice(0, 46) + '…');
+    add('QR 생성', d.querySelector('#qrBox svg path') && d.querySelector('#qrBox svg').getAttribute('viewBox').split(' ')[2] > 20,
+      'QR ' + (d.querySelector('#qrBox svg') ? d.querySelector('#qrBox svg').getAttribute('viewBox') : '없음'));
+
+    /* 8 압축 왕복 (PB 직접) */
+    var rt = await W().eval('(async function(){var s=JSON.parse(localStorage.getItem("pbot.shop"));var c=await PB.pack(s);var back=PB.toShop(await PB.unpack(c));return {code:c.length,n:(back.name||""),q:back.qa.length,hours:(back.hours||"").slice(0,6)};})()');
+    add('링크 압축·복원 왕복', rt.n === $('#fName').value && rt.q > 3, '코드 ' + rt.code + '자 · 복원 질문 ' + rt.q + '개');
+
+    /* 9 손님 화면 */
+    await load(link);
+    var g = D();
+    add('손님 화면 자동 열림', g.body.getAttribute('data-mode') === 'guest' && g.querySelectorAll('#gChat .bub').length === 1,
+      '인사말 ' + g.querySelector('#gChat .bub').textContent.slice(0, 24) + '…');
+    var gQuick = g.querySelectorAll('#gQuick .qbtn');
+    click(gQuick[0]);
+    await sleep(500);
+    var bubbles = g.querySelectorAll('#gChat .bub');
+    add('빠른 버튼 응답', bubbles.length === 3 && bubbles[2].textContent.indexOf(':') >= 0, bubbles[2].textContent.replace(/\n/g, ' ').slice(0, 40));
+
+    var gi = g.querySelector('#gInput');
+    gi.value = '주차 되나요?';
+    g.querySelector('#gForm').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    await sleep(500);
+    var b2 = g.querySelectorAll('#gChat .bub');
+    add('자유 질문 응답', b2.length === 5 && /주차|대/.test(b2[4].textContent), b2[4].textContent.replace(/\n/g, ' ').slice(0, 40));
+
+    var og = overflowReport();
+    add('390px 가로 넘침 0건 (손님 화면)', og.scroll <= 391 && og.bad.length === 0, 'scrollWidth=' + og.scroll + (og.bad.length ? ' · ' + og.bad.join(' / ') : ''));
+
+    /* 10 빈 링크 · 잘못된 링크 */
+    await load(base + '#bot=zAAA');
+    add('깨진 링크 안내', D().querySelector('#gChat .bub').textContent.length > 4, D().querySelector('#gChat .bub').textContent.slice(0, 30));
+
+    /* 11 편집 화면 복귀 · 언어 */
+    await load(base + '?t=2');
+    var langSel = D().querySelector('#langSel');
+    langSel.value = 'en';
+    langSel.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(300);
+    add('영어 전환', D().querySelector('.ttl').textContent.indexOf('chatbot') >= 0, D().querySelector('.ttl').textContent);
+    langSel.value = 'ar';
+    langSel.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(300);
+    add('아랍어 오른쪽→왼쪽', D().documentElement.getAttribute('dir') === 'rtl', 'dir=' + D().documentElement.getAttribute('dir'));
+    langSel.value = 'ko';
+    langSel.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(250);
+
+    /* 12 글씨 크기 */
+    click($_('#fsPlus'));
+    await sleep(150);
+    var fsNow = D().documentElement.getAttribute('data-fs');
+    add('가+ 글씨 크기', parseInt(W().getComputedStyle(D().documentElement).fontSize, 10) === 18, 'html font-size=' + W().getComputedStyle(D().documentElement).fontSize);
+
+    /* 13 저장 유지 */
+    await load(base + '?t=3');
+    add('새로 열어도 입력 유지', $('#fName').value.indexOf('온수 헤어살롱') >= 0, $('#fName').value);
+
+    /* 14 처음부터 */
+    click($_('#resetBtn'));
+    await sleep(200);
+    click($_('#confirmYes'));
+    await sleep(300);
+    add('처음부터 지우기', $('#fName').value === '' && D().querySelectorAll('#qaList .qa').length === 0, '상호명·질문 비움');
+
+    /* 15 콘솔 오류 합계 */
+    var errs = W().__pberr || [];
+    add('스크립트 오류 0건 (전체)', errs.length === 0, errs.length ? errs.slice(0, 2).join(' / ') : '없음');
+
+    sum.className = FAIL ? 'ng' : 'ok';
+    sum.textContent = '통과 ' + PASS + ' · 실패 ' + FAIL + ' — ' + (FAIL ? '실패 항목을 확인하세요.' : '모두 통과했습니다.');
+  })().catch(function (e) {
+    add('점검 중 예외', false, String(e && e.message || e));
+    sum.className = 'ng';
+    sum.textContent = '점검 중 예외: ' + (e && e.message);
+  });
+})();
+</script>
+</body>
+</html>
