@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" dir="ltr">
+<html lang="ko" dir="ltr" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -59,7 +59,7 @@ img,svg{max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 input,textarea,select{font:inherit;color:var(--ink)}
 a{color:var(--accent2)}
-.wrap{max-width:680px;margin:0 auto;padding:0 16px calc(88px + env(safe-area-inset-bottom))}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px calc(124px + env(safe-area-inset-bottom))}
 .k{font-family:var(--display);font-weight:400}
 
 /* ── 상단 바 ───────────────────────────────────────────────────────── */
@@ -67,7 +67,7 @@ a{color:var(--accent2)}
   -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
   border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
 .top-in{max-width:680px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:6px;font-size:.7rem;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:6px;font-size:min(.7rem,3.05vw);font-weight:800;letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
 .cell{display:flex;align-items:center;justify-content:center;gap:2px;height:42px;min-width:0;
   border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);padding:0 4px}
@@ -75,16 +75,16 @@ a{color:var(--accent2)}
   display:flex;align-items:center;justify-content:center;line-height:1}
 .fsb i{font-style:normal;font-size:.8em;vertical-align:super;margin-left:1px}
 .fsb:active{background:var(--accent-soft)}
-.fsv{font-size:.8rem;font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.fsv{font-size:min(.8rem,3.5vw);font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
 .langsel{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  padding:0 6px;font-size:.72rem;font-weight:700;color:var(--ink);appearance:none;text-align:center}
+  padding:0 6px;font-size:min(.72rem,3.25vw);font-weight:700;color:var(--ink);appearance:none;text-align:center}
 .resetb{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  font-size:.74rem;font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ── 제목 ──────────────────────────────────────────────────────────── */
 .hero{padding:20px 0 4px}
-.ttl{font-family:var(--display);font-size:1.72rem;line-height:1.24;color:var(--ink);margin:0;letter-spacing:-.02em}
-.sub{margin:8px 0 0;font-size:.86rem;color:var(--muted);line-height:1.55}
+.ttl{font-family:var(--display);font-size:1.72rem;line-height:1.24;color:var(--ink);margin:0;letter-spacing:-.02em;word-break:keep-all}
+.sub{margin:8px 0 0;font-size:.86rem;color:var(--muted);line-height:1.55;word-break:keep-all}
 
 /* ── 단계 카드 ──────────────────────────────────────────────────────── */
 .step{margin-top:16px;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
@@ -92,8 +92,8 @@ a{color:var(--accent2)}
 .step::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);opacity:.85}
 .step-h{display:flex;gap:8px;align-items:baseline;margin:0 0 4px}
 .step-n{flex:0 0 auto;font-family:var(--display);font-size:1.15rem;color:var(--accent);line-height:1}
-.step-t{margin:0;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.42;letter-spacing:-.01em}
-.step-s{margin:0 0 12px;font-size:.78rem;color:var(--muted);line-height:1.55}
+.step-t{margin:0;font-size:1rem;font-weight:800;color:var(--ink);line-height:1.42;letter-spacing:-.01em;word-break:keep-all}
+.step-s{margin:0 0 12px;font-size:.78rem;color:var(--muted);line-height:1.55;word-break:keep-all}
 
 /* 템플릿 칩 */
 .tplrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scroll-snap-type:x proximity;min-width:0}
@@ -108,7 +108,7 @@ a{color:var(--accent2)}
 .field:first-of-type{margin-top:0}
 .lab{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin:0 0 5px}
 .inp{width:100%;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);color:var(--ink);
-  padding:11px 12px;font-size:.9rem;line-height:1.5;min-height:46px}
+  padding:11px 12px;font-size:.9rem;line-height:1.5;min-height:46px;caret-color:var(--accent)}
 textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
 .inp:focus{outline:3px solid var(--accent-soft);border-color:var(--accent);outline-offset:0}
 .inp::placeholder{color:var(--muted);opacity:.85}
@@ -204,15 +204,20 @@ textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
 
 /* 사용 설명서 */
 .man{margin-top:16px;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
-.manh{display:flex;align-items:center;gap:8px;width:100%;border:0;background:transparent;text-align:left;padding:14px}
-.manh b{flex:1 1 auto;min-width:0;font-size:.92rem;color:var(--ink);font-weight:800}
-.manh .arw{color:var(--muted);font-size:.85rem;transition:transform .18s}
+.manh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:12px 14px}
+.manh:focus-visible{outline:3px solid var(--accent-soft);outline-offset:-3px;border-radius:var(--radius)}
+.man-badge{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent2);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.02rem;line-height:1}
+.man-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.man-t{font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.3;word-break:keep-all}
+.man-s{font-size:.76rem;font-weight:700;color:var(--muted);line-height:1.35;word-break:keep-all}
+.manh .arw{flex:0 0 auto;color:var(--muted);font-size:.85rem;transition:transform .18s}
 .man[data-open="1"] .manh .arw{transform:rotate(180deg)}
-.manb{display:none;padding:0 14px 14px}
+.manb{display:none;padding:0 14px 14px;word-break:keep-all}
 .man[data-open="1"] .manb{display:block}
-.manb ol{margin:0 0 10px;padding-left:1.25rem;font-size:.82rem;line-height:1.62;color:var(--body)}
-.manb dt{font-size:.82rem;font-weight:800;color:var(--ink);margin-top:10px}
-.manb dd{margin:3px 0 0;font-size:.8rem;color:var(--body);line-height:1.6}
+.manb ol{margin:0 0 10px;padding-left:1.25rem;font-size:.84rem;line-height:1.66;color:var(--body)}
+.manb dt{font-size:.84rem;font-weight:800;color:var(--ink);margin-top:11px}
+.manb dd{margin:3px 0 0;font-size:.82rem;color:var(--body);line-height:1.62}
 .foot{margin:18px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6;text-align:center}
 
 /* 상하 이동 */
@@ -220,6 +225,7 @@ textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
 .jump button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line2);background:var(--bg2);
   color:var(--accent2);font-size:.9rem;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.14)}
 .jump button[hidden]{display:none}
+.jump button:disabled{opacity:.4;cursor:default}
 
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
@@ -260,7 +266,7 @@ body[data-mode="guest"]{background:var(--bg)}
 
 /* [data-wide] 넓은 화면 */
 @media (min-width:760px){
-  html[data-wide] .wrap{max-width:980px}
+  html[data-wide] .wrap{max-width:880px}
   html[data-wide] .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
   html[data-wide] .grid2 > .step{margin-top:0}
 }
@@ -412,12 +418,17 @@ body[data-mode="guest"]{background:var(--bg)}
       <p class="note" data-i18n="ctaNote">유료 세팅입니다. 금액은 상담에서 안내합니다.</p>
     </section>
 
-    <!-- 사용 설명서 -->
-    <div class="man" id="man">
-      <button class="manh" type="button" id="manToggle" aria-expanded="false">
-        <b data-i18n="manT">📖 사용 설명서 · 자주 묻는 질문</b><span class="arw" aria-hidden="true">▾</span>
+    <!-- 📖 사용 설명서 · Q&A (미니앱 개발 표준 2-3) -->
+    <section class="man" id="man" data-open="0">
+      <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" data-i18n="manT">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="arw" aria-hidden="true">▾</span>
       </button>
-      <div class="manb">
+      <div class="manb" id="manPanel">
         <ol>
           <li data-i18n="manS1"></li>
           <li data-i18n="manS2"></li>
@@ -428,9 +439,10 @@ body[data-mode="guest"]{background:var(--bg)}
           <dt data-i18n="manQ2"></dt><dd data-i18n="manA2"></dd>
           <dt data-i18n="manQ3"></dt><dd data-i18n="manA3"></dd>
           <dt data-i18n="manQ4"></dt><dd data-i18n="manA4"></dd>
+          <dt data-i18n="manQ5"></dt><dd data-i18n="manA5"></dd>
         </dl>
       </div>
-    </div>
+    </section>
 
     <p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
   </div>
@@ -1198,7 +1210,7 @@ var T = {
     appName: '우리 가게 전용 챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
     fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
-    step1h: '업종을 고르면 질문 열 개가 채워집니다', step1s: '우리 가게와 다른 시간·메뉴만 고치면 끝입니다.',
+    step1h: '업종을 고르면 질문과 답변이 바로 채워집니다', step1s: '우리 가게와 다른 시간·메뉴만 고치면 끝입니다.',
     tplCafe: '카페·디저트', tplFood: '식당·배달', tplBeauty: '미용·네일', tplRetail: '공방·소매', tplTea: '생활약차',
     tplQ: '지금 적은 내용이 템플릿 예시로 바뀝니다. 계속할까요?', tplDone: '템플릿을 불러왔습니다. 우리 가게에 맞게 고쳐 주세요.',
     step2h: '핵심 다섯 칸만 채우면 됩니다', step2s: '비워 두어도 괜찮습니다. 채운 칸으로만 답변을 만듭니다.',
@@ -1231,14 +1243,16 @@ var T = {
     linkLong: '링크가 깁니다. 메뉴나 질문을 조금 줄이면 QR이 더 잘 읽힙니다.',
     step6h: '사진으로 맡기고 싶다면', step6s: '메뉴판 사진과 가게 정보를 보내 주시면 세팅해서 링크와 QR까지 만들어 드립니다.',
     ctaKakao: '카카오톡으로 보내기', ctaSoomgo: '숨고에서 견적 받기', ctaNote: '유료 세팅입니다. 금액은 상담에서 안내합니다.',
-    manT: '사용 설명서 · 자주 묻는 질문',
-    manS1: '업종을 고르면 질문 열 개가 채워집니다. 우리 가게 시간과 메뉴만 고치세요.',
+    manT: '사용 설명서 · Q&A',
+    manSub: '3단계 사용법과 자주 묻는 질문',
+    manS1: '업종을 고르면 질문과 답변이 채워집니다. 우리 가게 시간과 메뉴만 고치세요.',
     manS2: '핵심 다섯 칸을 채우거나, 이미 적어 둔 가게 글을 붙여넣고 자동 정리를 누르세요.',
     manS3: '링크 만들기를 누르면 손님용 주소와 QR이 나옵니다. 복사해서 문자로 보내고 QR은 매장에 붙이세요.',
-    manQ1: '어디에 저장되나요?', manA1: '서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 링크를 만들 때 가게 정보가 주소 안에 함께 담깁니다.',
+    manQ1: '어디에 저장되나요?', manA1: '서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 링크를 만들 때 가게 정보가 주소 안에 함께 담깁니다. 브라우저 기록을 지우면 적은 내용은 사라지니, 만든 손님용 링크를 메모나 카카오톡에 보관해 두세요.',
     manQ2: '서버비가 드나요?', manA2: '들지 않습니다. 손님용 화면은 서버 없이 주소에 담긴 정보로 바로 뜹니다.',
     manQ3: '손님이 물어보면 어떻게 답하나요?', manA3: '적어 둔 질문과 답변에서 가장 비슷한 것을 찾아 답합니다. 모르는 질문에는 전화·예약 안내를 보여 줍니다.',
     manQ4: '내용을 고치면 링크도 바뀌나요?', manA4: '네. 고친 뒤 링크 만들기를 다시 눌러 새 링크와 QR을 만들어 주세요. 이미 붙여 둔 QR은 예전 내용으로 열립니다.',
+    manQ5: '음성 입력(마이크)이 안 돼요.', manA5: '마이크를 처음 쓰면 화면에 뜨는 「허용」을 눌러 주세요. 한 번 거절했다면 아이폰은 「설정 → 앱 → Safari → 마이크 → 허용」, 안드로이드는 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꾸면 됩니다. 그래도 마이크 버튼이 보이지 않으면 이 브라우저가 음성 입력을 지원하지 않는 것이니, 키보드의 마이크(받아쓰기)로 말해도 똑같이 자동 정리됩니다.',
     saveNote: '적은 내용은 이 기기 브라우저에만 저장됩니다. 손님에게는 링크에 담긴 정보만 보입니다.',
     del: '삭제', delQ: '이 줄을 지울까요?'
   },
@@ -1246,7 +1260,7 @@ var T = {
     appName: 'Make a chatbot for your shop', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
     fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
-    step1h: 'Pick your business type and ten questions fill in', step1s: 'Then change only the hours and menu that differ from ours.',
+    step1h: 'Pick your business type and the questions fill in', step1s: 'Then change only the hours and menu that differ from ours.',
     tplCafe: 'Cafe · dessert', tplFood: 'Restaurant · delivery', tplBeauty: 'Hair · nail', tplRetail: 'Craft · retail', tplTea: 'Herbal tea',
     tplQ: 'What you have written will be replaced with the example. Continue?', tplDone: 'Example loaded. Change it to match your shop.',
     step2h: 'Just fill in these five', step2s: 'You can leave any of them empty. Answers are built only from what you fill in.',
@@ -1279,14 +1293,16 @@ var T = {
     linkLong: 'The link is long. Trimming a few menu lines or questions makes the QR easier to scan.',
     step6h: 'Rather hand it over with photos', step6s: 'Send us a photo of your menu board and your shop details, and we will set it up with a link and QR.',
     ctaKakao: 'Send on KakaoTalk', ctaSoomgo: 'Get a quote on Soomgo', ctaNote: 'This is a paid setup. The price is given in the consultation.',
-    manT: 'How to use · questions',
-    manS1: 'Pick a business type and ten questions fill in. Change only your hours and menu.',
+    manT: 'How to use · Q&A',
+    manSub: 'Three steps and common questions',
+    manS1: 'Pick a business type and the questions fill in. Change only your hours and menu.',
     manS2: 'Fill in the five fields, or paste the shop text you already wrote and tap Sort out.',
     manS3: 'Tap Make the customer link to get the address and QR. Copy the link into a text message and put the QR in your shop.',
-    manQ1: 'Where is it saved?', manA1: 'Not on a server: only in this device’s browser. There is no login, and the shop details travel inside the link itself.',
+    manQ1: 'Where is it saved?', manA1: 'Not on a server: only in this device’s browser. There is no login, and the shop details travel inside the link itself. Clearing your browser history erases what you typed, so keep the customer link you made in a note or a chat.',
     manQ2: 'Are there server costs?', manA2: 'No. The customer screen opens straight from the details inside the address, with no server.',
     manQ3: 'How does it answer customers?', manA3: 'It finds the closest of your written questions and answers it. For something it does not know, it shows your phone and booking details.',
     manQ4: 'Does the link change when I edit?', manA4: 'Yes. Tap Make the customer link again for a new link and QR. A QR already printed opens the older version.',
+    manQ5: 'Voice input (microphone) does not work.', manA5: 'The first time you use the microphone, tap “Allow” when the screen asks. If you declined before, on iPhone open Settings → Apps → Safari → Microphone → Allow, and on Android the lock icon at the left of the address bar → Microphone → Allow. If the microphone button is still missing, this browser does not support voice input: talking into the keyboard microphone (dictation) is sorted out the same way.',
     saveNote: 'What you write stays in this device’s browser only. Customers see only what the link carries.',
     del: 'Delete', delQ: 'Delete this line?'
   },
@@ -1294,7 +1310,7 @@ var T = {
     appName: 'うちの店専用チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
     fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
     reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
-    step1h: '業種を選ぶと質問10個がすぐ入ります', step1s: 'うちの店と違う時間とメニューだけ直せば終わりです。',
+    step1h: '業種を選ぶと質問と答えがすぐ入ります', step1s: 'うちの店と違う時間とメニューだけ直せば終わりです。',
     tplCafe: 'カフェ・スイーツ', tplFood: '飲食店・配達', tplBeauty: '美容・ネイル', tplRetail: '工房・小売', tplTea: '生活薬茶',
     tplQ: '入力した内容がテンプレート例に変わります。続けますか？', tplDone: 'テンプレートを読み込みました。お店に合わせて直してください。',
     step2h: '大事な5つの欄だけ埋めれば大丈夫です', step2s: '空欄でもかまいません。埋めた欄だけで回答を作ります。',
@@ -1327,14 +1343,16 @@ var T = {
     linkLong: 'リンクが長くなっています。メニューや質問を少し減らすとQRが読みやすくなります。',
     step6h: '写真で任せたいとき', step6s: 'メニュー表の写真と店の情報をお送りいただければ、設定してリンクとQRまで作ります。',
     ctaKakao: 'カカオトークで送る', ctaSoomgo: 'Soomgoで見積もり', ctaNote: '有料設定です。金額はご相談でご案内します。',
-    manT: '使い方・よくある質問',
-    manS1: '業種を選ぶと質問10個が入ります。お店の時間とメニューだけ直してください。',
+    manT: '使い方・Q&A',
+    manSub: '3ステップの使い方とよくある質問',
+    manS1: '業種を選ぶと質問と答えが入ります。お店の時間とメニューだけ直してください。',
     manS2: '5つの欄を埋めるか、すでに書いた店の紹介文を貼り付けて自動整理を押します。',
     manS3: 'お客様用リンクを作るを押すと住所とQRが出ます。リンクはメッセージで送り、QRは店に貼ってください。',
-    manQ1: 'どこに保存されますか？', manA1: 'サーバーではなく、この端末のブラウザにだけ保存されます。ログインはなく、リンクを作ると店の情報がアドレスの中に入ります。',
+    manQ1: 'どこに保存されますか？', manA1: 'サーバーではなく、この端末のブラウザにだけ保存されます。ログインはなく、リンクを作ると店の情報がアドレスの中に入ります。ブラウザの履歴を消すと入力した内容は消えるので、作ったお客様用リンクをメモやチャットに残しておいてください。',
     manQ2: 'サーバー代はかかりますか？', manA2: 'かかりません。お客様画面はサーバーなしで、アドレスに入った情報だけで開きます。',
     manQ3: 'お客様が聞いたらどう答えますか？', manA3: '書いておいた質問と回答から一番近いものを探して答えます。分からない質問には電話・予約の案内を出します。',
     manQ4: '内容を直すとリンクも変わりますか？', manA4: 'はい。直したあとお客様用リンクをもう一度押して新しいリンクとQRを作ってください。貼ってあるQRは前の内容で開きます。',
+    manQ5: '音声入力（マイク）が使えません。', manA5: 'マイクを初めて使うときは、画面に出る「許可」を押してください。一度断った場合は、iPhone は「設定 → アプリ → Safari → マイク → 許可」、Android はアドレスバー左の鍵アイコン → マイク → 許可に変えます。それでもマイクボタンが出ないときは、このブラウザが音声入力に対応していません。キーボードのマイク（音声入力）で話しても同じように自動整理されます。',
     saveNote: '入力した内容はこの端末のブラウザにだけ保存されます。お客様にはリンクに入った情報だけが見えます。',
     del: '削除', delQ: 'この行を消しますか？'
   },
@@ -1342,7 +1360,7 @@ var T = {
     appName: '我的店铺专用聊天机器人', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
     fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
     reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
-    step1h: '选择行业，十个问题立即填好', step1s: '只需改成本店的时间和菜单即可。',
+    step1h: '选择行业，问题和答案立即填好', step1s: '只需改成本店的时间和菜单即可。',
     tplCafe: '咖啡·甜品', tplFood: '餐厅·外卖', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活药茶',
     tplQ: '已填内容会换成示例模板，继续吗？', tplDone: '已载入模板，请按本店情况修改。',
     step2h: '只需填写这五项', step2s: '留空也可以，只会用填写的项目生成回答。',
@@ -1375,14 +1393,16 @@ var T = {
     linkLong: '链接较长。稍微减少菜单或问题，二维码会更容易扫描。',
     step6h: '想用照片交给别人做', step6s: '发来菜单板照片和店铺信息，我们会设置好并做好链接和二维码。',
     ctaKakao: '用KakaoTalk发送', ctaSoomgo: '在Soomgo获取报价', ctaNote: '这是付费设置，价格在咨询时告知。',
-    manT: '使用说明·常见问题',
-    manS1: '选择行业就会填好十个问题，只需改本店的时间和菜单。',
+    manT: '使用说明·Q&A',
+    manSub: '三步用法与常见问题',
+    manS1: '选择行业就会填好问题和答案，只需改本店的时间和菜单。',
     manS2: '填写五项，或粘贴已经写好的店铺介绍后点自动整理。',
     manS3: '点制作顾客链接就会出现地址和二维码。把链接发到短信里，二维码贴在店里。',
-    manQ1: '内容保存在哪里？', manA1: '不在服务器，只保存在本机浏览器里。没有登录，制作链接时店铺信息会一起放进地址中。',
+    manQ1: '内容保存在哪里？', manA1: '不在服务器，只保存在本机浏览器里。没有登录，制作链接时店铺信息会一起放进地址中。清除浏览器记录后填写的内容会消失，请把制作好的顾客链接保存在备忘录或聊天软件中。',
     manQ2: '需要服务器费用吗？', manA2: '不需要。顾客画面不用服务器，直接用地址里的信息打开。',
     manQ3: '顾客提问时怎么回答？', manA3: '在写好的问答里找出最相近的一条来回答。不知道的问题会显示电话和预约信息。',
     manQ4: '修改内容链接也会变吗？', manA4: '会。修改后再点一次制作顾客链接，生成新的链接和二维码。已经贴出的二维码会打开旧内容。',
+    manQ5: '语音输入（麦克风）不能用。', manA5: '第一次使用麦克风时，请按屏幕上出现的「允许」。如果之前拒绝过，iPhone 可在「设置 → App → Safari → 麦克风 → 允许」中修改，安卓可点地址栏左侧的锁形图标 → 麦克风 → 允许。如果仍看不到麦克风按钮，说明此浏览器不支持语音输入，用键盘上的麦克风（听写）说话也会一样自动整理。',
     saveNote: '填写的内容只保存在本机浏览器。顾客只会看到链接里的信息。',
     del: '删除', delQ: '要删除这一行吗？'
   },
@@ -1390,7 +1410,7 @@ var T = {
     appName: '我的店面專用聊天機器人', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
     fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
     reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
-    step1h: '選擇行業，十個問題立即填好', step1s: '只要改成自家店的時間與菜單就好。',
+    step1h: '選擇行業，問題與答案立即填好', step1s: '只要改成自家店的時間與菜單就好。',
     tplCafe: '咖啡·甜點', tplFood: '餐廳·外送', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活藥茶',
     tplQ: '已填內容會換成範例範本，要繼續嗎？', tplDone: '已載入範本，請依店面情況修改。',
     step2h: '只要填這五項', step2s: '留空也可以，只會用填寫的項目產生回答。',
@@ -1423,14 +1443,16 @@ var T = {
     linkLong: '連結較長。稍微減少菜單或問題，QR碼會更容易掃描。',
     step6h: '想用照片交給別人做', step6s: '送來菜單板照片與店面資訊，我們會設定好並做好連結與QR碼。',
     ctaKakao: '用KakaoTalk傳送', ctaSoomgo: '在Soomgo取得報價', ctaNote: '這是付費設定，價格於諮詢時告知。',
-    manT: '使用說明·常見問題',
-    manS1: '選擇行業就會填好十個問題，只要改自家店的時間與菜單。',
+    manT: '使用說明·Q&A',
+    manSub: '三步用法與常見問題',
+    manS1: '選擇行業就會填好問題與答案，只要改自家店的時間與菜單。',
     manS2: '填寫五項，或貼上已經寫好的店面介紹後按自動整理。',
     manS3: '按製作顧客連結就會出現網址與QR碼。把連結傳到簡訊，QR碼貼在店裡。',
-    manQ1: '內容保存在哪裡？', manA1: '不在伺服器，只保存在本機瀏覽器。沒有登入，製作連結時店面資訊會一起放進網址中。',
+    manQ1: '內容保存在哪裡？', manA1: '不在伺服器，只保存在本機瀏覽器。沒有登入，製作連結時店面資訊會一起放進網址中。清除瀏覽器記錄後填寫的內容會消失，請把製作好的顧客連結保存在備忘錄或通訊軟體中。',
     manQ2: '需要伺服器費用嗎？', manA2: '不需要。顧客畫面不用伺服器，直接用網址裡的資訊開啟。',
     manQ3: '顧客提問時怎麼回答？', manA3: '在寫好的問答裡找出最相近的一則來回答。不知道的問題會顯示電話與預約資訊。',
     manQ4: '修改內容連結也會變嗎？', manA4: '會。修改後再按一次製作顧客連結，產生新的連結與QR碼。已貼出的QR碼會開啟舊內容。',
+    manQ5: '語音輸入（麥克風）不能用。', manA5: '第一次使用麥克風時，請按畫面上出現的「允許」。如果之前拒絕過，iPhone 可在「設定 → App → Safari → 麥克風 → 允許」中修改，Android 可點網址列左側的鎖頭圖示 → 麥克風 → 允許。如果仍看不到麥克風按鈕，表示此瀏覽器不支援語音輸入，用鍵盤上的麥克風（聽寫）說話也一樣會自動整理。',
     saveNote: '填寫的內容只保存在本機瀏覽器。顧客只會看到連結裡的資訊。',
     del: '刪除', delQ: '要刪除這一行嗎？'
   },
@@ -1438,7 +1460,7 @@ var T = {
     appName: 'Crea un chatbot para tu local', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
     fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
-    step1h: 'Elige el sector y diez preguntas se rellenan solas', step1s: 'Luego cambia solo el horario y el menú que no coincidan.',
+    step1h: 'Elige el sector y las preguntas se rellenan solas', step1s: 'Luego cambia solo el horario y el menú que no coincidan.',
     tplCafe: 'Café · postres', tplFood: 'Restaurante · reparto', tplBeauty: 'Peluquería · uñas', tplRetail: 'Taller · tienda', tplTea: 'Infusiones herbales',
     tplQ: 'Lo escrito se cambiará por el ejemplo. ¿Continuar?', tplDone: 'Ejemplo cargado. Ajústalo a tu local.',
     step2h: 'Solo hay que rellenar estos cinco', step2s: 'Puedes dejar cualquiera vacío. Las respuestas se crean solo con lo que rellenes.',
@@ -1471,14 +1493,16 @@ var T = {
     linkLong: 'El enlace es largo. Quitar algunas líneas de menú o preguntas hace el QR más fácil de leer.',
     step6h: 'Prefiero enviarlo con fotos', step6s: 'Envíanos una foto de la carta y los datos del local y lo dejamos listo con enlace y QR.',
     ctaKakao: 'Enviar por KakaoTalk', ctaSoomgo: 'Pedir presupuesto en Soomgo', ctaNote: 'Es un montaje de pago. El precio se indica en la consulta.',
-    manT: 'Cómo se usa · preguntas',
-    manS1: 'Elige el sector y se rellenan diez preguntas. Cambia solo tu horario y menú.',
+    manT: 'Cómo se usa · Q&A',
+    manSub: 'Tres pasos y preguntas frecuentes',
+    manS1: 'Elige el sector y se rellenan las preguntas. Cambia solo tu horario y menú.',
     manS2: 'Rellena los cinco campos o pega el texto del local y pulsa Ordenar.',
     manS3: 'Pulsa Crear enlace para clientes y saldrán la dirección y el QR. Copia el enlace en un mensaje y pon el QR en el local.',
-    manQ1: '¿Dónde se guarda?', manA1: 'No en un servidor: solo en el navegador de este dispositivo. Sin registro, y los datos del local viajan dentro del propio enlace.',
+    manQ1: '¿Dónde se guarda?', manA1: 'No está en un servidor: solo en el navegador de este dispositivo. No hay inicio de sesión y los datos del negocio viajan dentro del propio enlace. Si borras el historial del navegador se pierde lo escrito, así que guarda el enlace de cliente que creaste en una nota o en un chat.',
     manQ2: '¿Hay costes de servidor?', manA2: 'No. La pantalla del cliente se abre directamente con los datos del enlace, sin servidor.',
     manQ3: '¿Cómo responde a los clientes?', manA3: 'Busca la pregunta más parecida entre las que escribiste. Si no la sabe, muestra tu teléfono y la reserva.',
     manQ4: '¿Cambia el enlace si edito?', manA4: 'Sí. Pulsa otra vez Crear enlace para clientes y tendrás un enlace y QR nuevos. Un QR ya pegado abre la versión anterior.',
+    manQ5: 'La entrada de voz (micrófono) no funciona.', manA5: 'La primera vez que uses el micrófono, pulsa «Permitir» cuando aparezca en pantalla. Si lo rechazaste antes, en iPhone ve a Ajustes → Apps → Safari → Micrófono → Permitir, y en Android al candado de la barra de direcciones → Micrófono → Permitir. Si aun así no aparece el botón del micrófono, este navegador no admite entrada de voz: hablar por el micrófono del teclado (dictado) se ordena igual.',
     saveNote: 'Lo que escribes queda solo en el navegador de este dispositivo. Los clientes ven solo lo que lleva el enlace.',
     del: 'Borrar', delQ: '¿Borrar esta línea?'
   },
@@ -1486,7 +1510,7 @@ var T = {
     appName: 'Créez un chatbot pour votre commerce', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
     fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
-    step1h: 'Choisissez votre activité et dix questions se remplissent', step1s: 'Ne changez ensuite que les horaires et le menu qui diffèrent.',
+    step1h: 'Choisissez votre activité et les questions se remplissent', step1s: 'Ne changez ensuite que les horaires et le menu qui diffèrent.',
     tplCafe: 'Café · desserts', tplFood: 'Restaurant · livraison', tplBeauty: 'Coiffure · ongles', tplRetail: 'Atelier · boutique', tplTea: 'Infusions',
     tplQ: 'Ce qui est écrit sera remplacé par l’exemple. Continuer ?', tplDone: 'Exemple chargé. Adaptez-le à votre commerce.',
     step2h: 'Il suffit de remplir ces cinq champs', step2s: 'Vous pouvez en laisser vides. Les réponses ne sont faites qu’avec ce que vous remplissez.',
@@ -1519,14 +1543,16 @@ var T = {
     linkLong: 'Le lien est long. Retirer quelques menus ou questions rend le QR plus lisible.',
     step6h: 'Plutôt nous confier les photos', step6s: 'Envoyez une photo de votre carte et les informations du commerce : nous installons tout avec lien et QR.',
     ctaKakao: 'Envoyer par KakaoTalk', ctaSoomgo: 'Demander un devis sur Soomgo', ctaNote: 'Installation payante. Le prix est donné lors de la consultation.',
-    manT: 'Mode d’emploi · questions',
-    manS1: 'Choisissez une activité et dix questions se remplissent. Changez seulement vos horaires et votre menu.',
+    manT: 'Mode d’emploi · Q&A',
+    manSub: 'Trois étapes et questions fréquentes',
+    manS1: 'Choisissez une activité et les questions se remplissent. Changez seulement vos horaires et votre menu.',
     manS2: 'Remplissez les cinq champs, ou collez le texte de votre commerce et appuyez sur Trier.',
     manS3: 'Appuyez sur Créer le lien client pour obtenir l’adresse et le QR. Copiez le lien dans un SMS et posez le QR dans le commerce.',
-    manQ1: 'Où est-ce enregistré ?', manA1: 'Pas sur un serveur : seulement dans le navigateur de cet appareil. Sans compte, et les informations du commerce voyagent dans le lien lui-même.',
+    manQ1: 'Où est-ce enregistré ?', manA1: 'Pas sur un serveur : uniquement dans le navigateur de cet appareil. Aucune connexion, et les informations du commerce voyagent dans le lien lui-même. Effacer l’historique du navigateur efface ce que vous avez saisi : conservez le lien client créé dans une note ou une messagerie.',
     manQ2: 'Y a-t-il des frais de serveur ?', manA2: 'Non. L’écran client s’ouvre directement avec les informations du lien, sans serveur.',
     manQ3: 'Comment répond-il aux clients ?', manA3: 'Il cherche la question la plus proche parmi celles écrites. Pour une question inconnue, il affiche votre téléphone et la réservation.',
     manQ4: 'Le lien change-t-il si je modifie ?', manA4: 'Oui. Appuyez de nouveau sur Créer le lien client pour un nouveau lien et QR. Un QR déjà posé ouvre l’ancienne version.',
+    manQ5: 'La saisie vocale (micro) ne fonctionne pas.', manA5: 'La première fois, appuyez sur « Autoriser » quand l’écran le demande. Si vous avez refusé, sur iPhone : Réglages → Apps → Safari → Micro → Autoriser ; sur Android : le cadenas à gauche de la barre d’adresse → Micro → Autoriser. Si le bouton micro reste absent, ce navigateur ne gère pas la saisie vocale : dicter avec le micro du clavier donne le même résultat.',
     saveNote: 'Ce que vous écrivez reste dans le navigateur de cet appareil. Les clients ne voient que ce que porte le lien.',
     del: 'Supprimer', delQ: 'Supprimer cette ligne ?'
   },
@@ -1534,7 +1560,7 @@ var T = {
     appName: 'Chatbot für dein Geschäft erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
     fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
-    step1h: 'Branche wählen und zehn Fragen füllen sich', step1s: 'Danach nur Öffnungszeiten und Karte anpassen, die abweichen.',
+    step1h: 'Branche wählen und Fragen füllen sich', step1s: 'Danach nur Öffnungszeiten und Karte anpassen, die abweichen.',
     tplCafe: 'Café · Dessert', tplFood: 'Restaurant · Lieferung', tplBeauty: 'Friseur · Nägel', tplRetail: 'Werkstatt · Laden', tplTea: 'Kräutertee',
     tplQ: 'Das Geschriebene wird durch das Beispiel ersetzt. Weiter?', tplDone: 'Beispiel geladen. Passe es an dein Geschäft an.',
     step2h: 'Nur diese fünf Felder ausfüllen', step2s: 'Du kannst jedes leer lassen. Antworten entstehen nur aus dem, was du ausfüllst.',
@@ -1567,14 +1593,16 @@ var T = {
     linkLong: 'Der Link ist lang. Weniger Kartenzeilen oder Fragen machen den QR besser lesbar.',
     step6h: 'Lieber mit Fotos abgeben', step6s: 'Schicke ein Foto der Karte und die Angaben zum Geschäft, wir richten alles mit Link und QR ein.',
     ctaKakao: 'Per KakaoTalk senden', ctaSoomgo: 'Angebot über Soomgo', ctaNote: 'Kostenpflichtige Einrichtung. Der Preis wird im Gespräch genannt.',
-    manT: 'Anleitung · Fragen',
-    manS1: 'Branche wählen und zehn Fragen füllen sich. Nur Zeiten und Karte anpassen.',
+    manT: 'Anleitung · Q&A',
+    manSub: 'Drei Schritte und häufige Fragen',
+    manS1: 'Branche wählen und Fragen füllen sich. Nur Zeiten und Karte anpassen.',
     manS2: 'Die fünf Felder ausfüllen oder den Geschäftstext einfügen und auf Sortieren tippen.',
     manS3: 'Auf Kundenlink erstellen tippen, dann kommen Adresse und QR. Link in eine Nachricht kopieren, QR im Geschäft aufhängen.',
-    manQ1: 'Wo wird es gespeichert?', manA1: 'Nicht auf einem Server, nur im Browser dieses Geräts. Ohne Anmeldung, und die Angaben reisen im Link selbst mit.',
+    manQ1: 'Wo wird es gespeichert?', manA1: 'Nicht auf einem Server, sondern nur im Browser dieses Geräts. Es gibt keine Anmeldung, und die Ladenangaben stecken im Link selbst. Wenn Sie den Browserverlauf löschen, sind die Eingaben weg – bewahren Sie den erstellten Kundenlink in einer Notiz oder einem Chat auf.',
     manQ2: 'Entstehen Serverkosten?', manA2: 'Nein. Der Kundenbildschirm öffnet direkt aus den Angaben im Link, ohne Server.',
     manQ3: 'Wie antwortet er den Kunden?', manA3: 'Er sucht die ähnlichste deiner geschriebenen Fragen. Bei Unbekanntem zeigt er Telefon und Buchung.',
     manQ4: 'Ändert sich der Link beim Bearbeiten?', manA4: 'Ja. Tippe erneut auf Kundenlink erstellen für neuen Link und QR. Ein schon aufgehängter QR öffnet die alte Fassung.',
+    manQ5: 'Die Spracheingabe (Mikrofon) funktioniert nicht.', manA5: 'Beim ersten Mal tippen Sie auf „Erlauben“, wenn das Fenster fragt. Haben Sie früher abgelehnt: iPhone Einstellungen → Apps → Safari → Mikrofon → Erlauben, Android das Schloss links in der Adressleiste → Mikrofon → Erlauben. Fehlt der Mikrofonknopf weiterhin, unterstützt dieser Browser keine Spracheingabe – über das Mikrofon der Tastatur (Diktat) wird genauso aufgeräumt.',
     saveNote: 'Was du schreibst, bleibt nur im Browser dieses Geräts. Kunden sehen nur, was der Link trägt.',
     del: 'Löschen', delQ: 'Diese Zeile löschen?'
   },
@@ -1582,7 +1610,7 @@ var T = {
     appName: 'Tạo chatbot riêng cho quán', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
     fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
     reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
-    step1h: 'Chọn ngành hàng là mười câu hỏi được điền ngay', step1s: 'Sau đó chỉ sửa giờ và thực đơn khác với quán mình.',
+    step1h: 'Chọn ngành hàng là câu hỏi được điền ngay', step1s: 'Sau đó chỉ sửa giờ và thực đơn khác với quán mình.',
     tplCafe: 'Cà phê · tráng miệng', tplFood: 'Quán ăn · giao hàng', tplBeauty: 'Tóc · móng', tplRetail: 'Xưởng · bán lẻ', tplTea: 'Trà thảo mộc',
     tplQ: 'Nội dung đã viết sẽ được thay bằng mẫu. Tiếp tục?', tplDone: 'Đã tải mẫu. Hãy sửa theo quán của bạn.',
     step2h: 'Chỉ cần điền năm ô này', step2s: 'Có thể để trống. Câu trả lời chỉ dựa trên phần bạn điền.',
@@ -1615,14 +1643,16 @@ var T = {
     linkLong: 'Link khá dài. Bớt vài dòng thực đơn hoặc câu hỏi sẽ giúp QR dễ quét hơn.',
     step6h: 'Muốn gửi ảnh để làm giúp', step6s: 'Gửi ảnh bảng thực đơn và thông tin quán, chúng tôi sẽ cài đặt và tạo link cùng QR.',
     ctaKakao: 'Gửi qua KakaoTalk', ctaSoomgo: 'Lấy báo giá trên Soomgo', ctaNote: 'Đây là dịch vụ trả phí. Giá sẽ được báo khi tư vấn.',
-    manT: 'Hướng dẫn · câu hỏi',
-    manS1: 'Chọn ngành hàng là mười câu hỏi được điền. Chỉ sửa giờ và thực đơn của quán.',
+    manT: 'Hướng dẫn · Q&A',
+    manSub: 'Ba bước sử dụng và câu hỏi thường gặp',
+    manS1: 'Chọn ngành hàng là câu hỏi được điền. Chỉ sửa giờ và thực đơn của quán.',
     manS2: 'Điền năm ô, hoặc dán giới thiệu quán đã viết rồi bấm Sắp xếp.',
     manS3: 'Bấm Tạo link cho khách để có địa chỉ và QR. Chép link vào tin nhắn và dán QR ở quán.',
-    manQ1: 'Lưu ở đâu?', manA1: 'Không lưu trên máy chủ, chỉ trong trình duyệt của thiết bị này. Không cần đăng nhập, thông tin quán nằm ngay trong link.',
+    manQ1: 'Lưu ở đâu?', manA1: 'Không lưu trên máy chủ mà chỉ trong trình duyệt của thiết bị này. Không cần đăng nhập, thông tin quán nằm ngay trong đường dẫn khi tạo link. Xóa lịch sử trình duyệt sẽ mất nội dung đã nhập, nên hãy lưu link khách hàng đã tạo vào ghi chú hoặc ứng dụng chat.',
     manQ2: 'Có tốn phí máy chủ không?', manA2: 'Không. Màn hình khách mở trực tiếp từ thông tin trong link, không cần máy chủ.',
     manQ3: 'Trả lời khách thế nào?', manA3: 'Tìm câu gần nhất trong các câu bạn đã viết. Câu lạ sẽ hiện điện thoại và đặt chỗ.',
     manQ4: 'Sửa nội dung thì link có đổi?', manA4: 'Có. Bấm lại Tạo link cho khách để có link và QR mới. QR đã dán sẽ mở nội dung cũ.',
+    manQ5: 'Nhập bằng giọng nói (micro) không dùng được.', manA5: 'Lần đầu dùng micro, hãy bấm “Cho phép” khi màn hình hỏi. Nếu đã từ chối, trên iPhone vào Cài đặt → Ứng dụng → Safari → Micro → Cho phép; trên Android bấm ổ khóa bên trái thanh địa chỉ → Micro → Cho phép. Nếu vẫn không thấy nút micro, trình duyệt này không hỗ trợ nhập giọng nói: nói bằng micro của bàn phím (đọc chính tả) cũng được tự động sắp xếp như vậy.',
     saveNote: 'Nội dung chỉ lưu trong trình duyệt của thiết bị này. Khách chỉ thấy thông tin trong link.',
     del: 'Xóa', delQ: 'Xóa dòng này?'
   },
@@ -1630,7 +1660,7 @@ var T = {
     appName: 'สร้างแชทบอทสำหรับร้านของคุณ', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
     fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
-    step1h: 'เลือกประเภทธุรกิจ คำถามสิบข้อจะถูกเติมให้ทันที', step1s: 'จากนั้นแก้แค่เวลาและเมนูที่ต่างจากร้านเรา',
+    step1h: 'เลือกประเภทธุรกิจ คำถามจะถูกเติมให้ทันที', step1s: 'จากนั้นแก้แค่เวลาและเมนูที่ต่างจากร้านเรา',
     tplCafe: 'คาเฟ่·ของหวาน', tplFood: 'ร้านอาหาร·เดลิเวอรี', tplBeauty: 'ผม·เล็บ', tplRetail: 'งานฝีมือ·ค้าปลีก', tplTea: 'ชาสมุนไพร',
     tplQ: 'ข้อความที่กรอกจะถูกแทนที่ด้วยตัวอย่าง ดำเนินการต่อหรือไม่', tplDone: 'โหลดตัวอย่างแล้ว ปรับให้ตรงกับร้านของคุณ',
     step2h: 'กรอกเพียงห้าช่องนี้', step2s: 'เว้นว่างได้ คำตอบจะสร้างจากช่องที่กรอกเท่านั้น',
@@ -1663,14 +1693,16 @@ var T = {
     linkLong: 'ลิงก์ยาว ลดเมนูหรือคำถามลงเล็กน้อยจะทำให้ QR อ่านง่ายขึ้น',
     step6h: 'ถ้าอยากให้ทำจากรูป', step6s: 'ส่งรูปป้ายเมนูและข้อมูลร้านมา เราจะตั้งค่าและทำลิงก์กับ QR ให้',
     ctaKakao: 'ส่งทาง KakaoTalk', ctaSoomgo: 'ขอใบเสนอราคาที่ Soomgo', ctaNote: 'เป็นบริการแบบมีค่าใช้จ่าย ราคาจะแจ้งตอนปรึกษา',
-    manT: 'วิธีใช้·คำถามที่พบบ่อย',
-    manS1: 'เลือกประเภทธุรกิจแล้วคำถามสิบข้อจะถูกเติม แก้แค่เวลาและเมนูของร้าน',
+    manT: 'วิธีใช้·Q&A',
+    manSub: 'วิธีใช้ 3 ขั้นตอนและคำถามที่พบบ่อย',
+    manS1: 'เลือกประเภทธุรกิจแล้วคำถามจะถูกเติม แก้แค่เวลาและเมนูของร้าน',
     manS2: 'กรอกห้าช่อง หรือวางข้อความแนะนำร้านแล้วกดจัดระเบียบ',
     manS3: 'กดสร้างลิงก์สำหรับลูกค้า จะได้ที่อยู่และ QR คัดลอกลิงก์ส่งในข้อความ และติด QR ที่ร้าน',
-    manQ1: 'เก็บไว้ที่ไหน', manA1: 'ไม่ได้เก็บบนเซิร์ฟเวอร์ เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ต้องล็อกอิน และข้อมูลร้านจะอยู่ในลิงก์เอง',
+    manQ1: 'เก็บไว้ที่ไหน', manA1: 'ไม่ได้เก็บบนเซิร์ฟเวอร์ เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่มีการล็อกอิน และข้อมูลร้านจะอยู่ในลิงก์เอง ถ้าล้างประวัติเบราว์เซอร์ ข้อความที่กรอกจะหายไป ควรเก็บบันทึกลิงก์ลูกค้าที่สร้างไว้ในโน้ตหรือแอปแชต',
     manQ2: 'มีค่าบริการเซิร์ฟเวอร์ไหม', manA2: 'ไม่มี หน้าจอลูกค้าเปิดจากข้อมูลในลิงก์โดยตรง ไม่ต้องใช้เซิร์ฟเวอร์',
     manQ3: 'ตอบลูกค้าอย่างไร', manA3: 'หาคำถามที่ใกล้ที่สุดจากที่เขียนไว้ ถ้าไม่รู้จะแสดงเบอร์โทรและการจอง',
     manQ4: 'แก้เนื้อหาแล้วลิงก์เปลี่ยนไหม', manA4: 'เปลี่ยน กดสร้างลิงก์สำหรับลูกค้าอีกครั้งเพื่อสร้างลิงก์และ QR ใหม่ QR ที่ติดไว้จะเปิดเนื้อหาเดิม',
+    manQ5: 'ป้อนเสียง (ไมโครโฟน) ใช้ไม่ได้', manA5: 'ครั้งแรกที่ใช้ไมโครโฟน ให้กด “อนุญาต” เมื่อมีหน้าต่างถามขึ้นมา ถ้าเคยกดปฏิเสธไว้ iPhone ไปที่ ตั้งค่า → แอป → Safari → ไมโครโฟน → อนุญาต ส่วน Android กดไอคอนกุญแจซ้ายของแถบที่อยู่ → ไมโครโฟน → อนุญาต ถ้ายังไม่เห็นปุ่มไมโครโฟน เบราว์เซอร์นี้ไม่รองรับการป้อนเสียง พูดผ่านไมโครโฟนของคีย์บอร์ด (พิมพ์ด้วยเสียง) ก็จัดให้อัตโนมัติเหมือนกัน',
     saveNote: 'ข้อความที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ลูกค้าเห็นเพียงข้อมูลในลิงก์',
     del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่'
   },
@@ -1678,7 +1710,7 @@ var T = {
     appName: 'Buat chatbot khusus toko Anda', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
     fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
-    step1h: 'Pilih jenis usaha, sepuluh pertanyaan langsung terisi', step1s: 'Lalu ubah hanya jam dan menu yang berbeda dari toko Anda.',
+    step1h: 'Pilih jenis usaha, pertanyaan langsung terisi', step1s: 'Lalu ubah hanya jam dan menu yang berbeda dari toko Anda.',
     tplCafe: 'Kafe · camilan', tplFood: 'Restoran · antar', tplBeauty: 'Rambut · kuku', tplRetail: 'Kriya · ritel', tplTea: 'Teh herbal',
     tplQ: 'Isian Anda akan diganti dengan contoh. Lanjutkan?', tplDone: 'Contoh dimuat. Sesuaikan dengan toko Anda.',
     step2h: 'Cukup isi lima kolom ini', step2s: 'Boleh dikosongkan. Jawaban hanya dibuat dari yang Anda isi.',
@@ -1711,14 +1743,16 @@ var T = {
     linkLong: 'Tautannya panjang. Mengurangi beberapa menu atau pertanyaan membuat QR lebih mudah dipindai.',
     step6h: 'Ingin diserahkan lewat foto', step6s: 'Kirim foto papan menu dan info toko, kami siapkan lengkap dengan tautan dan QR.',
     ctaKakao: 'Kirim lewat KakaoTalk', ctaSoomgo: 'Minta penawaran di Soomgo', ctaNote: 'Ini penyiapan berbayar. Harga disampaikan saat konsultasi.',
-    manT: 'Cara pakai · pertanyaan',
-    manS1: 'Pilih jenis usaha, sepuluh pertanyaan terisi. Ubah hanya jam dan menu toko Anda.',
+    manT: 'Cara pakai · Q&A',
+    manSub: 'Tiga langkah dan pertanyaan umum',
+    manS1: 'Pilih jenis usaha, pertanyaan terisi. Ubah hanya jam dan menu toko Anda.',
     manS2: 'Isi lima kolom, atau tempel teks toko lalu tekan Rapikan.',
     manS3: 'Tekan Buat tautan pelanggan untuk mendapat alamat dan QR. Salin tautan ke pesan dan tempel QR di toko.',
-    manQ1: 'Disimpan di mana?', manA1: 'Bukan di server, hanya di peramban perangkat ini. Tanpa login, dan info toko ikut di dalam tautannya.',
+    manQ1: 'Disimpan di mana?', manA1: 'Bukan di server, hanya di peramban perangkat ini. Tanpa login, dan info toko ikut di dalam tautannya. Menghapus riwayat peramban akan menghapus isian Anda, jadi simpan tautan pelanggan yang sudah dibuat di catatan atau aplikasi chat.',
     manQ2: 'Ada biaya server?', manA2: 'Tidak. Layar pelanggan terbuka langsung dari info di tautan, tanpa server.',
     manQ3: 'Bagaimana menjawab pelanggan?', manA3: 'Mencari pertanyaan terdekat dari yang Anda tulis. Bila tidak tahu, ditampilkan telepon dan pemesanan.',
     manQ4: 'Tautan berubah bila saya ubah isi?', manA4: 'Ya. Tekan lagi Buat tautan pelanggan untuk tautan dan QR baru. QR yang sudah ditempel membuka versi lama.',
+    manQ5: 'Input suara (mikrofon) tidak berfungsi.', manA5: 'Saat pertama memakai mikrofon, tekan “Izinkan” ketika muncul di layar. Kalau pernah menolak, di iPhone buka Setelan → Aplikasi → Safari → Mikrofon → Izinkan; di Android tekan ikon gembok di kiri bilah alamat → Mikrofon → Izinkan. Kalau tombol mikrofon tetap tidak muncul, peramban ini tidak mendukung input suara: berbicara lewat mikrofon papan ketik (dikte) juga dirapikan dengan cara yang sama.',
     saveNote: 'Isian hanya tersimpan di peramban perangkat ini. Pelanggan hanya melihat info di dalam tautan.',
     del: 'Hapus', delQ: 'Hapus baris ini?'
   },
@@ -1726,7 +1760,7 @@ var T = {
     appName: 'Crie um chatbot para o seu negócio', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
     fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
-    step1h: 'Escolha o ramo e dez perguntas são preenchidas', step1s: 'Depois mude só o horário e o menu que forem diferentes.',
+    step1h: 'Escolha o ramo e as perguntas são preenchidas', step1s: 'Depois mude só o horário e o menu que forem diferentes.',
     tplCafe: 'Café · sobremesas', tplFood: 'Restaurante · entrega', tplBeauty: 'Cabelo · unhas', tplRetail: 'Ateliê · loja', tplTea: 'Chás de ervas',
     tplQ: 'O que escreveu será trocado pelo exemplo. Continuar?', tplDone: 'Exemplo carregado. Ajuste ao seu negócio.',
     step2h: 'Basta preencher estes cinco campos', step2s: 'Pode deixar qualquer um vazio. As respostas usam só o que preencher.',
@@ -1759,14 +1793,16 @@ var T = {
     linkLong: 'O link está longo. Tirar alguns itens ou perguntas deixa o QR mais fácil de ler.',
     step6h: 'Prefiro entregar com fotos', step6s: 'Envie uma foto do menu e as informações do negócio e deixamos tudo pronto com link e QR.',
     ctaKakao: 'Enviar pelo KakaoTalk', ctaSoomgo: 'Pedir orçamento no Soomgo', ctaNote: 'É uma configuração paga. O preço é informado na consulta.',
-    manT: 'Como usar · perguntas',
-    manS1: 'Escolha o ramo e dez perguntas são preenchidas. Mude só o horário e o menu.',
+    manT: 'Como usar · Q&A',
+    manSub: 'Três passos e perguntas frequentes',
+    manS1: 'Escolha o ramo e as perguntas são preenchidas. Mude só o horário e o menu.',
     manS2: 'Preencha os cinco campos ou cole o texto do negócio e toque em Organizar.',
     manS3: 'Toque em Criar link para clientes e aparecem o endereço e o QR. Copie o link numa mensagem e ponha o QR no negócio.',
-    manQ1: 'Onde fica salvo?', manA1: 'Não em servidor: só no navegador deste aparelho. Sem login, e as informações vão dentro do próprio link.',
+    manQ1: 'Onde fica salvo?', manA1: 'Não fica em servidor: apenas no navegador deste aparelho. Não há login, e os dados da loja vão dentro do próprio link. Limpar o histórico do navegador apaga o que foi digitado, então guarde o link de cliente criado em uma nota ou num app de mensagens.',
     manQ2: 'Há custo de servidor?', manA2: 'Não. A tela do cliente abre direto com as informações do link, sem servidor.',
     manQ3: 'Como responde aos clientes?', manA3: 'Procura a pergunta mais parecida entre as que escreveu. Se não souber, mostra telefone e reserva.',
     manQ4: 'O link muda se eu editar?', manA4: 'Sim. Toque outra vez em Criar link para clientes para um link e QR novos. Um QR já colado abre a versão antiga.',
+    manQ5: 'A entrada de voz (microfone) não funciona.', manA5: 'Na primeira vez, toque em “Permitir” quando aparecer na tela. Se recusou antes, no iPhone vá em Ajustes → Apps → Safari → Microfone → Permitir; no Android, toque no cadeado à esquerda da barra de endereço → Microfone → Permitir. Se o botão do microfone continuar sem aparecer, este navegador não oferece entrada de voz: falar pelo microfone do teclado (ditado) é organizado do mesmo jeito.',
     saveNote: 'O que escreve fica apenas no navegador deste aparelho. Os clientes veem só o que o link carrega.',
     del: 'Excluir', delQ: 'Excluir esta linha?'
   },
@@ -1774,7 +1810,7 @@ var T = {
     appName: 'Crea un chatbot per il tuo locale', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
     fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
     reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
-    step1h: 'Scegli il settore e dieci domande si compilano', step1s: 'Poi cambia solo orari e menu diversi dal tuo locale.',
+    step1h: 'Scegli il settore e le domande si compilano', step1s: 'Poi cambia solo orari e menu diversi dal tuo locale.',
     tplCafe: 'Caffè · dolci', tplFood: 'Ristorante · consegna', tplBeauty: 'Capelli · unghie', tplRetail: 'Bottega · negozio', tplTea: 'Tisane',
     tplQ: 'Quello che hai scritto sarà sostituito dall’esempio. Continuare?', tplDone: 'Esempio caricato. Adattalo al tuo locale.',
     step2h: 'Basta compilare questi cinque campi', step2s: 'Puoi lasciarne vuoti. Le risposte usano solo ciò che compili.',
@@ -1807,14 +1843,16 @@ var T = {
     linkLong: 'Il link è lungo. Togliere qualche riga di menu o domanda rende il QR più leggibile.',
     step6h: 'Preferisco consegnarlo con le foto', step6s: 'Inviaci una foto del menu e i dati del locale: prepariamo tutto con link e QR.',
     ctaKakao: 'Invia su KakaoTalk', ctaSoomgo: 'Chiedi un preventivo su Soomgo', ctaNote: 'È un setup a pagamento. Il prezzo si indica in consulenza.',
-    manT: 'Come si usa · domande',
-    manS1: 'Scegli il settore e dieci domande si compilano. Cambia solo orari e menu.',
+    manT: 'Come si usa · Q&A',
+    manSub: 'Tre passaggi e domande frequenti',
+    manS1: 'Scegli il settore e le domande si compilano. Cambia solo orari e menu.',
     manS2: 'Compila i cinque campi, oppure incolla il testo del locale e tocca Ordina.',
     manS3: 'Tocca Crea link per i clienti per avere indirizzo e QR. Copia il link in un messaggio e metti il QR nel locale.',
-    manQ1: 'Dove viene salvato?', manA1: 'Non su un server: solo nel browser di questo dispositivo. Senza accesso, e i dati del locale viaggiano dentro il link.',
+    manQ1: 'Dove viene salvato?', manA1: 'Non su un server: solo nel browser di questo dispositivo. Nessun accesso e i dati del locale viaggiano dentro il link stesso. Cancellare la cronologia del browser cancella quanto scritto: conserva il link cliente creato in una nota o in un’app di messaggi.',
     manQ2: 'Ci sono costi di server?', manA2: 'No. La schermata cliente si apre direttamente con i dati del link, senza server.',
     manQ3: 'Come risponde ai clienti?', manA3: 'Cerca la domanda più simile tra quelle scritte. Se non la sa, mostra telefono e prenotazione.',
     manQ4: 'Il link cambia se modifico?', manA4: 'Sì. Tocca di nuovo Crea link per i clienti per un nuovo link e QR. Un QR già esposto apre la versione vecchia.',
+    manQ5: 'L’input vocale (microfono) non funziona.', manA5: 'La prima volta tocca «Consenti» quando compare la richiesta. Se hai rifiutato, su iPhone vai in Impostazioni → App → Safari → Microfono → Consenti; su Android tocca il lucchetto a sinistra della barra degli indirizzi → Microfono → Consenti. Se il pulsante del microfono non compare, questo browser non supporta l’input vocale: dettare con il microfono della tastiera funziona allo stesso modo.',
     saveNote: 'Quello che scrivi resta solo nel browser di questo dispositivo. I clienti vedono solo ciò che porta il link.',
     del: 'Elimina', delQ: 'Eliminare questa riga?'
   },
@@ -1822,7 +1860,7 @@ var T = {
     appName: 'Чат-бот для вашего заведения', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
     fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
-    step1h: 'Выберите тип заведения — десять вопросов заполнятся сразу', step1s: 'Останется поправить только часы и меню, которые отличаются.',
+    step1h: 'Выберите тип заведения — вопросы заполнятся сразу', step1s: 'Останется поправить только часы и меню, которые отличаются.',
     tplCafe: 'Кафе · десерты', tplFood: 'Ресторан · доставка', tplBeauty: 'Парикмахерская · ногти', tplRetail: 'Мастерская · магазин', tplTea: 'Травяные чаи',
     tplQ: 'Написанное заменится примером. Продолжить?', tplDone: 'Пример загружен. Подправьте под своё заведение.',
     step2h: 'Достаточно заполнить эти пять полей', step2s: 'Любое можно оставить пустым. Ответы строятся только из заполненного.',
@@ -1855,14 +1893,16 @@ var T = {
     linkLong: 'Ссылка длинная. Если убрать пару строк меню или вопросов, QR будет читаться легче.',
     step6h: 'Хочу поручить по фото', step6s: 'Пришлите фото меню и данные заведения — мы всё настроим, сделаем ссылку и QR.',
     ctaKakao: 'Отправить в KakaoTalk', ctaSoomgo: 'Запросить цену на Soomgo', ctaNote: 'Это платная настройка. Цена — на консультации.',
-    manT: 'Как пользоваться · вопросы',
-    manS1: 'Выберите тип заведения — десять вопросов заполнятся. Поправьте часы и меню.',
+    manT: 'Как пользоваться · Q&A',
+    manSub: 'Три шага и частые вопросы',
+    manS1: 'Выберите тип заведения — вопросы заполнятся. Поправьте часы и меню.',
     manS2: 'Заполните пять полей или вставьте текст о заведении и нажмите «Разобрать».',
     manS3: 'Нажмите «Создать ссылку для гостей» — появятся адрес и QR. Ссылку отправьте сообщением, QR повесьте в заведении.',
-    manQ1: 'Где хранится?', manA1: 'Не на сервере, только в браузере этого устройства. Без входа, а данные заведения едут внутри самой ссылки.',
+    manQ1: 'Где хранится?', manA1: 'Не на сервере, а только в браузере этого устройства. Входа нет, а данные магазина передаются внутри самой ссылки. Если очистить историю браузера, введённые данные исчезнут, поэтому сохраните созданную ссылку для клиентов в заметке или в мессенджере.',
     manQ2: 'Нужно платить за сервер?', manA2: 'Нет. Экран гостя открывается прямо из данных в ссылке, без сервера.',
     manQ3: 'Как он отвечает гостям?', manA3: 'Ищет самый близкий из ваших вопросов. Если не знает, показывает телефон и бронь.',
     manQ4: 'Ссылка изменится при правках?', manA4: 'Да. Нажмите «Создать ссылку для гостей» ещё раз — будут новая ссылка и QR. Уже расклеенный QR откроет старую версию.',
+    manQ5: 'Голосовой ввод (микрофон) не работает.', manA5: 'При первом использовании нажмите «Разрешить» в появившемся окне. Если вы отказали раньше: на iPhone — Настройки → Приложения → Safari → Микрофон → Разрешить; на Android — значок замка слева в адресной строке → Микрофон → Разрешить. Если кнопка микрофона так и не появилась, этот браузер не поддерживает голосовой ввод: диктовка через микрофон клавиатуры тоже автоматически разбирается.',
     saveNote: 'Написанное хранится только в браузере этого устройства. Гости видят лишь то, что несёт ссылка.',
     del: 'Удалить', delQ: 'Удалить эту строку?'
   },
@@ -1870,7 +1910,7 @@ var T = {
     appName: 'أنشئ روبوت محادثة لمتجرك', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
     fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
-    step1h: 'اختر نوع النشاط فتمتلئ عشرة أسئلة فورًا', step1s: 'بعدها عدّل فقط الساعات والقائمة المختلفة عن متجرك.',
+    step1h: 'اختر نوع النشاط فتمتلئ الأسئلة فورًا', step1s: 'بعدها عدّل فقط الساعات والقائمة المختلفة عن متجرك.',
     tplCafe: 'مقهى · حلويات', tplFood: 'مطعم · توصيل', tplBeauty: 'شعر · أظافر', tplRetail: 'ورشة · تجزئة', tplTea: 'شاي أعشاب',
     tplQ: 'سيُستبدل ما كتبته بالمثال. هل تريد المتابعة؟', tplDone: 'تم تحميل المثال. عدّله ليطابق متجرك.',
     step2h: 'املأ هذه الخانات الخمس فقط', step2s: 'يمكنك ترك أي خانة فارغة. تُبنى الإجابات من المُدخل فقط.',
@@ -1903,14 +1943,16 @@ var T = {
     linkLong: 'الرابط طويل. حذف سطرين من القائمة أو الأسئلة يجعل QR أسهل قراءة.',
     step6h: 'أفضّل تسليمه بالصور', step6s: 'أرسل صورة لوحة القائمة ومعلومات المتجر وسنجهزه مع الرابط ورمز QR.',
     ctaKakao: 'إرسال عبر كاكاو توك', ctaSoomgo: 'طلب عرض سعر في Soomgo', ctaNote: 'هذه تهيئة مدفوعة. يُذكر السعر عند الاستشارة.',
-    manT: 'طريقة الاستخدام · أسئلة',
-    manS1: 'اختر نوع النشاط فتمتلئ عشرة أسئلة. عدّل ساعات متجرك وقائمته فقط.',
+    manT: 'طريقة الاستخدام · Q&A',
+    manSub: 'ثلاث خطوات وأسئلة شائعة',
+    manS1: 'اختر نوع النشاط فتمتلئ الأسئلة. عدّل ساعات متجرك وقائمته فقط.',
     manS2: 'املأ الخانات الخمس، أو الصق نص المتجر واضغط ترتيب.',
     manS3: 'اضغط إنشاء رابط العميل ليظهر العنوان ورمز QR. انسخ الرابط في رسالة وضع رمز QR في المتجر.',
-    manQ1: 'أين يُحفظ؟', manA1: 'ليس على خادم، بل في متصفح هذا الجهاز فقط. بلا تسجيل، ومعلومات المتجر تسير داخل الرابط نفسه.',
+    manQ1: 'أين يُحفظ؟', manA1: 'لا يُحفظ على خادم بل في متصفح هذا الجهاز فقط. لا يوجد تسجيل دخول، ومعلومات المتجر تُحمَل داخل الرابط نفسه. مسح سجل المتصفح يمحو ما كتبته، لذا احفظ رابط العملاء الذي أنشأته في ملاحظة أو تطبيق محادثة.',
     manQ2: 'هل هناك تكلفة خادم؟', manA2: 'لا. شاشة العميل تُفتح مباشرة من المعلومات داخل الرابط بلا خادم.',
     manQ3: 'كيف يجيب العملاء؟', manA3: 'يبحث عن أقرب سؤال من بين ما كتبته. وإذا لم يعرف يعرض الهاتف والحجز.',
     manQ4: 'هل يتغير الرابط إن عدّلت؟', manA4: 'نعم. اضغط إنشاء رابط العميل مرة أخرى لرابط ورمز QR جديدين. رمز QR الملصق يفتح النسخة القديمة.',
+    manQ5: 'الإدخال الصوتي (الميكروفون) لا يعمل.', manA5: 'عند استخدام الميكروفون أول مرة اضغط «السماح» عند ظهور الطلب. إن كنت قد رفضت سابقًا: على الآيفون الإعدادات → التطبيقات → Safari → الميكروفون → السماح، وعلى أندرويد أيقونة القفل يسار شريط العنوان → الميكروفون → السماح. وإذا لم يظهر زر الميكروفون فالمتصفح لا يدعم الإدخال الصوتي: والكلام عبر ميكروفون لوحة المفاتيح (الإملاء) يُرتَّب تلقائيًا بالطريقة نفسها.',
     saveNote: 'ما تكتبه يبقى في متصفح هذا الجهاز فقط. يرى العملاء ما يحمله الرابط فقط.',
     del: 'حذف', delQ: 'حذف هذا السطر؟'
   },
@@ -1918,7 +1960,7 @@ var T = {
     appName: 'अपनी दुकान के लिए चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
     fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
-    step1h: 'धंधे का प्रकार चुनें, दस सवाल तुरंत भर जाते हैं', step1s: 'फिर सिर्फ़ अपनी दुकान के समय और मेन्यू बदलें।',
+    step1h: 'धंधे का प्रकार चुनें, सवाल तुरंत भर जाते हैं', step1s: 'फिर सिर्फ़ अपनी दुकान के समय और मेन्यू बदलें।',
     tplCafe: 'कैफ़े · मिठाई', tplFood: 'रेस्टोरेंट · डिलीवरी', tplBeauty: 'बाल · नाखून', tplRetail: 'कारीगरी · दुकान', tplTea: 'जड़ी-बूटी चाय',
     tplQ: 'आपका लिखा उदाहरण से बदल जाएगा। आगे बढ़ें?', tplDone: 'उदाहरण लोड हुआ। अपनी दुकान के अनुसार बदलें।',
     step2h: 'बस ये पाँच खाने भरें', step2s: 'कोई भी खाली छोड़ सकते हैं। जवाब सिर्फ़ भरे हुए खानों से बनते हैं।',
@@ -1951,14 +1993,16 @@ var T = {
     linkLong: 'लिंक लंबा है। थोड़े मेन्यू या सवाल हटाने से QR आसानी से पढ़ा जाएगा।',
     step6h: 'फ़ोटो से बनवाना चाहें', step6s: 'मेन्यू बोर्ड की फ़ोटो और दुकान की जानकारी भेजें, हम सेट कर लिंक और QR बना देंगे।',
     ctaKakao: 'काकाओटॉक से भेजें', ctaSoomgo: 'Soomgo पर क़ीमत लें', ctaNote: 'यह सशुल्क सेटअप है। क़ीमत सलाह में बताई जाएगी।',
-    manT: 'उपयोग · सवाल',
-    manS1: 'धंधे का प्रकार चुनें, दस सवाल भर जाते हैं। सिर्फ़ अपनी दुकान का समय और मेन्यू बदलें।',
+    manT: 'उपयोग · Q&A',
+    manSub: 'तीन चरण और आम सवाल',
+    manS1: 'धंधे का प्रकार चुनें, सवाल भर जाते हैं। सिर्फ़ अपनी दुकान का समय और मेन्यू बदलें।',
     manS2: 'पाँच खाने भरें, या दुकान का लिखा विवरण पेस्ट कर “क्रम में लगाएँ” दबाएँ।',
     manS3: 'ग्राहक लिंक बनाएँ दबाएँ तो पता और QR मिलेंगे। लिंक संदेश में भेजें और QR दुकान में लगाएँ।',
-    manQ1: 'कहाँ सहेजा जाता है?', manA1: 'सर्वर पर नहीं, सिर्फ़ इस डिवाइस के ब्राउज़र में। लॉगिन नहीं, और दुकान की जानकारी लिंक के अंदर ही चलती है।',
+    manQ1: 'कहाँ सहेजा जाता है?', manA1: 'सर्वर पर नहीं, सिर्फ़ इस डिवाइस के ब्राउज़र में सहेजा जाता है। कोई लॉगिन नहीं, और लिंक बनाते समय दुकान की जानकारी पते के अंदर ही चली जाती है। ब्राउज़र इतिहास मिटाने पर लिखा हुआ मिट जाता है, इसलिए बनाया गया ग्राहक लिंक किसी नोट या चैट ऐप में सहेज लें।',
     manQ2: 'सर्वर का ख़र्च है?', manA2: 'नहीं। ग्राहक स्क्रीन बिना सर्वर, लिंक की जानकारी से सीधे खुलती है।',
     manQ3: 'ग्राहक के सवाल का जवाब कैसे?', manA3: 'आपके लिखे सवालों में सबसे मिलता-जुलता ढूँढता है। न मिले तो फ़ोन और बुकिंग दिखाता है।',
     manQ4: 'बदलाव करने पर लिंक बदलेगा?', manA4: 'हाँ। फिर से ग्राहक लिंक बनाएँ दबाकर नया लिंक और QR बनाएँ। पहले लगा QR पुराना विवरण खोलेगा।',
+    manQ5: 'आवाज़ से लिखना (माइक) काम नहीं कर रहा।', manA5: 'माइक पहली बार इस्तेमाल करने पर स्क्रीन पर दिखने वाले “अनुमति दें” को दबाएँ। पहले मना किया था तो iPhone में सेटिंग्स → ऐप्स → Safari → माइक्रोफ़ोन → अनुमति दें, और Android में पता-पट्टी के बाएँ ताले के निशान → माइक्रोफ़ोन → अनुमति दें चुनें। फिर भी माइक बटन न दिखे तो यह ब्राउज़र आवाज़ से लिखना नहीं देता: कीबोर्ड के माइक (डिक्टेशन) से बोलने पर भी वैसे ही अपने-आप क्रम में लग जाता है।',
     saveNote: 'लिखा हुआ सिर्फ़ इस डिवाइस के ब्राउज़र में रहता है। ग्राहक सिर्फ़ लिंक में भरी जानकारी देखते हैं।',
     del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?'
   },
@@ -1966,7 +2010,7 @@ var T = {
     appName: 'Дэлгүүрийнхээ чатботыг хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
     fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
     reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',
-    step1h: 'Салбараа сонгоход арван асуулт шууд бөглөгдөнө', step1s: 'Дараа нь дэлгүүрээсээ ялгаатай цаг, цэсийг л засна.',
+    step1h: 'Салбараа сонгоход асуултууд шууд бөглөгдөнө', step1s: 'Дараа нь дэлгүүрээсээ ялгаатай цаг, цэсийг л засна.',
     tplCafe: 'Кафе · амттан', tplFood: 'Ресторан · хүргэлт', tplBeauty: 'Үс · хумс', tplRetail: 'Урлал · жижиг худалдаа', tplTea: 'Ургамлын цай',
     tplQ: 'Бичсэн зүйл жишээгээр солигдоно. Үргэлжлүүлэх үү?', tplDone: 'Жишээ ачаалагдлаа. Дэлгүүртээ тохируулна уу.',
     step2h: 'Энэ таван нүдийг л бөглөнө', step2s: 'Дурын нүдийг хоосон орхиж болно. Хариулт зөвхөн бөглөсөн зүйлээр бүтнэ.',
@@ -1999,14 +2043,16 @@ var T = {
     linkLong: 'Холбоос урт байна. Цэс, асуултаас хэдийг хасвал QR уншихад хялбар болно.',
     step6h: 'Зураг илгээж хийлгэх бол', step6s: 'Цэсний самбарын зураг, дэлгүүрийн мэдээллийг илгээвэл бид тохируулж холбоос, QR-ыг хийж өгнө.',
     ctaKakao: 'KakaoTalk-аар илгээх', ctaSoomgo: 'Soomgo-д үнэ асуух', ctaNote: 'Энэ нь төлбөртэй тохиргоо. Үнийг зөвлөгөөнд хэлнэ.',
-    manT: 'Хэрэглэх заавар · асуулт',
-    manS1: 'Салбараа сонгоход арван асуулт бөглөгдөнө. Зөвхөн цаг, цэсээ засна.',
+    manT: 'Хэрэглэх заавар · Q&A',
+    manSub: 'Хэрэглэх 3 алхам ба түгээмэл асуулт',
+    manS1: 'Салбараа сонгоход асуултууд бөглөгдөнө. Зөвхөн цаг, цэсээ засна.',
     manS2: 'Таван нүдийг бөглөх, эсвэл бичсэн тодорхойлолтоо буулгаад Эмхэтгэх дарна.',
     manS3: 'Харилцагчийн холбоос хийх дарвал хаяг, QR гарна. Холбоосыг мессежээр илгээж, QR-ыг дэлгүүрт тавина.',
-    manQ1: 'Хаана хадгалагдах вэ?', manA1: 'Серверт биш, зөвхөн энэ төхөөрөмжийн хөтөч дээр. Нэвтрэх шаардлагагүй, дэлгүүрийн мэдээлэл холбоос дотор явна.',
+    manQ1: 'Хаана хадгалагдах вэ?', manA1: 'Сервер дээр биш, зөвхөн энэ төхөөрөмжийн хөтөч дотор хадгална. Нэвтрэх шаардлагагүй бөгөөд холбоос үүсгэхэд дэлгүүрийн мэдээлэл хаяг дотор ордог. Хөтчийн түүхийг устгавал бичсэн зүйл ч устана, тиймээс үүсгэсэн үйлчлүүлэгчийн холбоосыг тэмдэглэл эсвэл чатад хадгалж үлдээнэ үү.',
     manQ2: 'Серверийн төлбөр байна уу?', manA2: 'Байхгүй. Харилцагчийн дэлгэц сервергүйгээр холбоос дахь мэдээллээр шууд нээгдэнэ.',
     manQ3: 'Харилцагчид хэрхэн хариулах вэ?', manA3: 'Бичсэн асуултуудаас хамгийн ойрыг нь олж хариулна. Мэдэхгүй бол утас, захиалгын мэдээлэл харуулна.',
     manQ4: 'Засвар хийвэл холбоос өөрчлөгдөх үү?', manA4: 'Тийм. Дахин Харилцагчийн холбоос хийх дарж шинэ холбоос, QR авна. Наасан QR хуучин агуулгыг нээнэ.',
+    manQ5: 'Дуугаар бичих (микрофон) ажиллахгүй байна.', manA5: 'Микрофоныг анх ашиглах үед дэлгэцэнд гарсан «Зөвшөөрөх»-ийг дарна уу. Өмнө нь татгалзсан бол iPhone дээр Тохиргоо → Апп → Safari → Микрофон → Зөвшөөрөх, Android дээр хаягийн мөрний зүүн талын цоожны тэмдэг → Микрофон → Зөвшөөрөх-ийг сонгоно. Микрофоны товч гарахгүй бол энэ хөтөч дуугаар бичихийг дэмжихгүй байна: гарны микрофоноор (диктовк) ярьсан ч мөн адил автоматаар эмхэтгэгдэнэ.',
     saveNote: 'Бичсэн зүйл зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Харилцагчид зөвхөн холбоос дахь мэдээллийг харна.',
     del: 'Устгах', delQ: 'Энэ мөрийг устгах уу?'
   }
@@ -2422,7 +2468,8 @@ var T = {
       return;
     }
     PB.applyParsed(shop, r);
-    if (!shop.menus.length || (shop.menus.length === 1 && !shop.menus[0][0] && !shop.menus[0][1])) shop.menus = [['', '']];
+    shop.menus = shop.menus.filter(function (m) { return String(m[0] || '').trim() || String(m[1] || '').trim(); });
+    if (!shop.menus.length) shop.menus = [['', '']];
     fillFields(); lastAuto = ''; save(); regenQA(true);
     msg.className = 'msg ok';
     msg.textContent = fmt('found', nMenu);
@@ -2616,16 +2663,47 @@ var T = {
     this.setAttribute('aria-expanded', on ? 'false' : 'true');
   });
 
-  function jumpDisplay() {
-    var y = window.scrollY || document.documentElement.scrollTop;
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    $('#jumpTop').hidden = y < 200;
-    $('#jumpBottom').hidden = (h - y) < 200;
+  /* 상하 이동 표준 v2 — 클램프 → rAF 이동 → 도착 후 재클램프 (아이폰 흰 화면 방지) */
+  var jumpRaf = 0;
+  function scrollRoot() { return document.scrollingElement || document.documentElement; }
+  function maxScroll() {
+    var d = scrollRoot();
+    return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
   }
-  window.addEventListener('scroll', jumpDisplay, { passive: true });
-  window.addEventListener('resize', jumpDisplay);
-  $('#jumpTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-  $('#jumpBottom').addEventListener('click', function () { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+  function syncJump() {
+    var d = scrollRoot(), max = maxScroll();
+    $('#jumpTop').disabled = d.scrollTop <= 2;
+    $('#jumpBottom').disabled = d.scrollTop >= max - 2;
+  }
+  function scrollDocTo(target) {
+    var d = scrollRoot(), max = maxScroll();
+    var to = Math.max(0, Math.min(Math.round(target), max));
+    var from = d.scrollTop;
+    if (jumpRaf) { if (window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || Math.abs(to - from) < 3) { d.scrollTop = to; syncJump(); return; }
+    var prevSB = d.style.scrollBehavior;
+    d.style.scrollBehavior = 'auto';
+    var dur = Math.min(460, 200 + Math.abs(to - from) * .04), t0 = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));
+      if (p < 1) { jumpRaf = requestAnimationFrame(step); return; }
+      jumpRaf = 0;
+      d.style.scrollBehavior = prevSB;
+      d.scrollTop = to;
+      if (d.scrollTop > max) d.scrollTop = max;
+      syncJump();
+    }
+    jumpRaf = requestAnimationFrame(step);
+  }
+  $('#jumpTop').addEventListener('click', function () { scrollDocTo(0); });
+  $('#jumpBottom').addEventListener('click', function () { scrollDocTo(maxScroll()); });
+  window.addEventListener('scroll', syncJump, { passive: true });
+  window.addEventListener('resize', syncJump);
+  if (window.ResizeObserver) new ResizeObserver(syncJump).observe(document.body);
 
   /* ── 처음부터 ───────────────────────────────────────────────────── */
   $('#resetBtn').addEventListener('click', function () {
@@ -2707,7 +2785,7 @@ var T = {
     renderQAList();
     resetPreviewChat();
     paintPreview();
-    jumpDisplay();
+    syncJump();
 
     /* 첫 방문: 예시로 시작할 수 있게 안내만 남기고 비워 둡니다 */
     if (!shop.name && !shop.hours && !shop.place && !shop.contact) {
