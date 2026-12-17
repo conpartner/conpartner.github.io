@@ -34,7 +34,9 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     document.body.innerHTML = '';
     document.body.style.cssText = 'margin:0;padding:0;background:#fff';
     var sf = document.createElement('iframe');
-    sf.style.cssText = 'display:block;width:390px;height:844px;border:0;position:static';
+    var hm = location.search.match(/[?&]h=(\d+)/);
+    var hh = hm ? Math.min(6000, parseInt(hm[1], 10)) : 844;
+    sf.style.cssText = 'display:block;width:390px;height:' + hh + 'px;border:0;position:static';
     sf.src = decodeURIComponent(shot[1]);
     document.body.appendChild(sf);
     return;
