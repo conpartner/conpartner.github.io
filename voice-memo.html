@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>🎙️ 음성 메모장 — 말하면 바로 기록됩니다 | 피클 스튜디오</title>
+<meta name="description" content="생각이 번쩍 들 때 말 한마디로 남기는 음성 메모장입니다. 말한 내용을 아이디어·할일·사업·생활로 자동 분류하고, 날짜·키워드로 찾아 원터치로 복사합니다. 아이폰 Siri 단축어와 안드로이드 홈 화면 1탭 실행 안내를 함께 담았습니다." />
+<meta name="keywords" content="음성 메모장, 음성 메모, 아이디어 메모, 받아쓰기, Siri 단축어, 안드로이드 홈 화면 추가, 자동 분류, 피클 스튜디오" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="canonical" href="https://conpartner.github.io/voice-memo.html" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#1c2d46" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
+<meta property="og:title" content="🎙️ 음성 메모장 — 말하면 바로 기록됩니다" />
+<meta property="og:description" content="말로 남기고, 자동으로 분류되고, 날짜로 찾습니다. 아이폰 Siri 단축어 · 안드로이드 홈 화면 1탭 실행 안내 포함." />
+<style>
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --ink: #171a21;
+    --body: #2c3340;
+    --muted: #5a6270;
+    --accent: #e85d22;
+    --accent-soft: #fff1ea;
+    --navy: #1c2d46;
+    --line: rgba(23, 26, 33, 0.1);
+    --line-strong: rgba(28, 45, 70, 0.16);
+    --idea: #b7410e;
+    --idea-bg: #fff1ea;
+    --todo: #1d4ed8;
+    --todo-bg: #eaf0fe;
+    --biz: #6d28d9;
+    --biz-bg: #f3edff;
+    --life: #15803d;
+    --life-bg: #e9f7ee;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; font-size: 18px; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    font-size: 1rem;
+    line-height: 1.72;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(232, 93, 34, 0.35); }
+  :root {
+    --caret-ink: #9a3412;
+    --caret-ring: #9a3412;
+    --sel-bg: rgba(234, 88, 12, 0.24);
+  }
+  input, textarea, select {
+    caret-color: var(--caret-ink) !important;
+    -webkit-user-select: text; user-select: text;
+    -webkit-touch-callout: default;
+    touch-action: manipulation;
+  }
+  input:focus, textarea:focus, select:focus, button:focus-visible, summary:focus-visible {
+    outline: 3px solid var(--caret-ring);
+    outline-offset: 2px;
+  }
+
+  .topbar { background: var(--navy); color: #fff; }
+  .topbar-inner {
+    max-width: 52rem; margin: 0 auto; padding: 0.6rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  }
+  .topbar b { font-size: 1.05rem; line-height: 1.35; }
+  .topbar .sub { font-size: 0.76rem; color: #ffd5c2; line-height: 1.4; }
+  .topbar .spacer { margin-left: auto; }
+  .fsbtn {
+    font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    background: rgba(255, 255, 255, 0.16); color: #fff; border: 0; border-radius: 0.5rem;
+    padding: 0.4rem 0.7rem; min-height: 2.2rem; white-space: nowrap;
+  }
+  .fsbtn:hover { background: rgba(255, 255, 255, 0.28); }
+
+  .wrap { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+
+  .hero {
+    background: linear-gradient(180deg, #fff8f2 0%, #fffdfa 100%);
+    border: 2px solid #f3c6ab; border-radius: 1rem;
+    padding: 1rem 1rem 0.9rem;
+  }
+  .status {
+    margin: 0 0 0.7rem; font-size: 0.86rem; font-weight: 800; color: #8a4a25;
+    display: flex; align-items: center; gap: 0.45rem;
+  }
+  .status::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #c9a894; flex: 0 0 auto; }
+  .status.live { color: #a3221b; }
+  .status.live::before { background: #d92d20; animation: beam 1.2s ease-in-out infinite; }
+  @keyframes beam { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+  @media (prefers-reduced-motion: reduce) {
+    .status.live::before { animation: none; }
+  }
+
+  #micBtn {
+    display: block; width: 100%; font: inherit; font-weight: 900; font-size: 1.2rem;
+    color: #fff; background: var(--accent); border: 0; border-radius: 999px;
+    padding: 1rem 1rem; min-height: 3.6rem; cursor: pointer;
+    box-shadow: 0 0.3rem 0 rgba(168, 55, 12, 0.3);
+    letter-spacing: -0.01em;
+  }
+  #micBtn:hover { background: #d24e15; }
+  #micBtn.listening {
+    background: #b91c1c;
+    box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.55);
+    animation: ring 1.6s ease-out infinite;
+  }
+  @keyframes ring {
+    0% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0.5); }
+    70% { box-shadow: 0 0 0 0.75rem rgba(185, 28, 28, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(185, 28, 28, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #micBtn.listening { animation: none; }
+  }
+
+  .hint { margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--muted); }
+  .hint b { color: #8a4a25; }
+
+  #liveBox {
+    margin: 0.7rem 0 0; background: #fff; border: 2px dashed #e7b79b; border-radius: 0.85rem;
+    padding: 0.7rem 0.85rem; min-height: 4rem;
+  }
+  #liveBox[hidden] { display: none; }
+  #liveText { margin: 0; font-size: 1rem; white-space: pre-wrap; color: var(--ink); }
+  #liveText .interim { color: #8a939f; }
+
+  .panel {
+    background: #fff; border: 1px solid var(--line-strong); border-radius: 0.85rem;
+    padding: 0.85rem 0.9rem; margin: 0.7rem 0 0;
+  }
+  .panel[hidden] { display: none; }
+  .panel h2 { margin: 0 0 0.45rem; font-size: 0.95rem; color: var(--navy); }
+  textarea.free {
+    width: 100%; font: inherit; font-size: 1rem; color: var(--ink); line-height: 1.7;
+    border: 1.5px solid var(--line-strong); border-radius: 0.7rem; padding: 0.6rem 0.7rem;
+    background: #fff; min-height: 7rem; resize: vertical;
+  }
+
+  .cats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.55rem 0 0; }
+  .cat {
+    font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--navy);
+    border-radius: 999px; padding: 0.35rem 0.75rem; min-height: 2.2rem;
+  }
+  .cat.on { color: #fff; border-color: transparent; }
+  .cat.on[data-cat="아이디어"] { background: var(--idea); }
+  .cat.on[data-cat="할일"] { background: var(--todo); }
+  .cat.on[data-cat="사업"] { background: var(--biz); }
+  .cat.on[data-cat="생활"] { background: var(--life); }
+
+  .acts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem; }
+  .act {
+    font: inherit; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--navy);
+    border-radius: 0.6rem; padding: 0.42rem 0.8rem; min-height: 2.3rem;
+  }
+  .act:hover { border-color: var(--accent); color: var(--accent); }
+  .act.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .act.primary:hover { background: #12203a; color: #fff; }
+  .act.danger { color: #a3221b; border-color: #f0bdb7; }
+  .act.danger:hover { background: #ffecea; }
+
+  .banner {
+    margin: 0.7rem 0 0; border-radius: 0.7rem; padding: 0.65rem 0.85rem;
+    font-size: 0.88rem; font-weight: 800;
+  }
+  .banner[hidden] { display: none; }
+  .banner.good { background: #eaf7ec; color: #23663a; border: 1px solid #b9dfc1; }
+  .banner.bad { background: #ffecea; color: #a3221b; border: 1px solid #f4b8b2; }
+  .banner.info { background: #eef4fb; color: #1c3f66; border: 1px solid #c3d8ee; }
+
+  .searchbar { margin: 1.1rem 0 0; }
+  .searchbar h2 { margin: 0 0 0.45rem; font-size: 1rem; color: var(--navy); }
+  .searchrow { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+  .searchrow input[type="search"] {
+    flex: 1 1 12rem; min-width: 0; font: inherit; font-size: 0.95rem; color: var(--ink);
+    border: 1.5px solid var(--line-strong); border-radius: 0.7rem; padding: 0.55rem 0.7rem;
+    background: #fff; min-height: 2.7rem;
+  }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0; }
+  .fch {
+    font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    border: 1.5px solid var(--line-strong); background: #fff; color: var(--navy);
+    border-radius: 999px; padding: 0.32rem 0.7rem; min-height: 2.15rem;
+  }
+  .fch[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .meta { margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .meta .spacer { margin-left: auto; }
+
+  .day {
+    margin: 1.1rem 0 0.55rem; font-size: 0.9rem; font-weight: 900; color: var(--navy);
+    display: flex; align-items: baseline; gap: 0.4rem; flex-wrap: wrap;
+    border-bottom: 2px solid var(--line); padding-bottom: 0.3rem;
+  }
+  .day .n { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+
+  .memo {
+    background: #fff; border: 1px solid var(--line-strong); border-left: 0.35rem solid var(--line-strong);
+    border-radius: 0.8rem; padding: 0.75rem 0.85rem; margin: 0 0 0.65rem;
+  }
+  .memo[data-cat="아이디어"] { border-left-color: var(--idea); }
+  .memo[data-cat="할일"] { border-left-color: var(--todo); }
+  .memo[data-cat="사업"] { border-left-color: var(--biz); }
+  .memo[data-cat="생활"] { border-left-color: var(--life); }
+  .memo .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--muted); }
+  .tag {
+    font-size: 0.74rem; font-weight: 900; border-radius: 999px; padding: 0.12rem 0.55rem;
+    border: 1px solid transparent;
+  }
+  .tag[data-cat="아이디어"] { background: var(--idea-bg); color: var(--idea); border-color: #f3c9b3; }
+  .tag[data-cat="할일"] { background: var(--todo-bg); color: var(--todo); border-color: #c8d8f9; }
+  .tag[data-cat="사업"] { background: var(--biz-bg); color: var(--biz); border-color: #d8c8f5; }
+  .tag[data-cat="생활"] { background: var(--life-bg); color: var(--life); border-color: #bce0c8; }
+  .memo h3 { margin: 0.3rem 0 0.1rem; font-size: 1rem; color: var(--ink); line-height: 1.45; }
+  .memo .txt { margin: 0; font-size: 0.95rem; white-space: pre-wrap; color: var(--body); }
+  .memo .txt.hidden { display: none; }
+  .memo .editwrap { margin: 0.4rem 0 0; }
+  .memo .editwrap[hidden] { display: none; }
+
+  .empty {
+    margin: 1rem 0 0; background: #fff; border: 2px dashed var(--line-strong); border-radius: 0.8rem;
+    padding: 1.1rem 1rem; text-align: center; color: var(--muted); font-size: 0.9rem;
+  }
+
+  .guides { margin: 1.4rem 0 0; }
+  .guides > h2 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--navy); }
+  details.tog {
+    border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.55rem 0.8rem;
+    margin: 0 0 0.55rem; background: #fff;
+  }
+  details.tog > summary {
+    cursor: pointer; font-weight: 900; color: var(--navy); font-size: 0.9rem; list-style: none;
+    min-height: 2.2rem; display: flex; align-items: center;
+  }
+  details.tog > summary::-webkit-details-marker { display: none; }
+  details.tog > summary::before { content: "▸ "; color: var(--accent); margin-right: 0.15rem; }
+  details.tog[open] > summary::before { content: "▾ "; }
+  details.tog .body { padding-top: 0.45rem; font-size: 0.88rem; border-top: 1px dashed var(--line); margin-top: 0.35rem; }
+  details.tog ol { margin: 0.3rem 0 0.4rem; padding-left: 1.25rem; }
+  details.tog ol li { margin: 0.25rem 0; }
+  details.tog p { margin: 0.4rem 0 0; }
+  .kbd {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.82rem; background: #f4f2ee; border: 1px solid var(--line-strong);
+    border-radius: 0.35rem; padding: 0.05rem 0.35rem; overflow-wrap: anywhere;
+  }
+  .wordlist { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.4rem 0 0; }
+  .wordlist span {
+    font-size: 0.84rem; font-weight: 800; color: #8a4a25; background: #fff3e8;
+    border: 1px solid #f2cdb4; border-radius: 999px; padding: 0.15rem 0.6rem;
+  }
+
+  footer.pf { max-width: 52rem; margin: 0 auto; padding: 0.5rem 1rem 2.5rem; font-size: 0.74rem; color: var(--muted); }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <b>🎙️ 음성 메모장</b>
+    <span class="sub">피클 스튜디오 · 말하면 기록됩니다</span>
+    <span class="spacer"></span>
+    <button class="fsbtn" type="button" id="fsDown" aria-label="글씨 작게">가− 작게</button>
+    <button class="fsbtn" type="button" id="fsUp" aria-label="글씨 크게">가+ 크게</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero" aria-label="음성 메모">
+    <p class="status" id="statusLine">대기 중 · 아래 버튼을 누르고 말하세요</p>
+    <button id="micBtn" type="button" aria-pressed="false">🎙️ 지금 바로 말하기</button>
+    <p class="hint" id="liveHint">말이 끝나면 <b>「저장」</b>이라고 하면 자동으로 저장되고 창이 닫힙니다.</p>
+
+    <div id="liveBox" hidden>
+      <p id="liveText"></p>
+    </div>
+
+    <div class="panel" id="confirmBox" hidden>
+      <h2>이대로 저장할까요?</h2>
+      <textarea class="free" id="confirmText" aria-label="인식된 메모 내용"></textarea>
+      <div class="cats" id="confirmCats" role="group" aria-label="분류 선택"></div>
+      <div class="acts">
+        <button class="act primary" type="button" id="confirmSave">저장</button>
+        <button class="act" type="button" id="confirmCancel">버리기</button>
+      </div>
+    </div>
+
+    <div class="acts">
+      <button class="act" type="button" id="typeToggle">✍️ 직접 쓰기</button>
+    </div>
+
+    <div class="panel" id="typeBox" hidden>
+      <h2>손으로 쓰는 메모</h2>
+      <textarea class="free" id="typeText" placeholder="마이크를 쓰기 어려울 때 여기에 적으세요. 저장하면 말한 메모와 똑같이 분류·보관됩니다." aria-label="직접 쓰는 메모"></textarea>
+      <div class="cats" id="typeCats" role="group" aria-label="분류 선택"></div>
+      <div class="acts">
+        <button class="act primary" type="button" id="typeSave">저장</button>
+        <button class="act" type="button" id="typeCancel">닫기</button>
+      </div>
+    </div>
+
+    <div class="banner" id="banner" role="status" aria-live="polite" hidden></div>
+  </section>
+
+  <section class="searchbar" aria-label="메모 찾기">
+    <h2>찾기</h2>
+    <div class="searchrow">
+      <input type="search" id="searchInput" placeholder="검색어 · 날짜 (예: 배송, 12-17)" autocomplete="off" aria-label="검색어 또는 날짜" />
+      <button class="act" type="button" id="searchClear">지우기</button>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="분류 필터"></div>
+    <p class="meta">
+      <span id="countLine">0건</span>
+      <span class="spacer"></span>
+      <button class="act" type="button" id="copyAll">📋 전체 복사</button>
+      <button class="act" type="button" id="exportTxt">⬇ 텍스트(.txt)로 저장</button>
+    </p>
+  </section>
+
+  <section id="list" aria-live="polite" aria-label="메모 목록"></section>
+
+  <section class="guides" aria-label="기기별 음성 실행 안내">
+    <h2>기기별로 한 번만 설정하면 손 안 대고 씁니다</h2>
+
+    <details class="tog" id="gIphone">
+      <summary>아이폰 · 「Siri야, 아이디어 메모」 1분 연결</summary>
+      <div class="body">
+        <ol>
+          <li>아이폰 기본 앱 <b>「단축어」</b>를 엽니다.</li>
+          <li>오른쪽 위 <b>+</b> 를 눌러 새 단축어를 만듭니다.</li>
+          <li><b>동작 추가</b>에서 <b>「URL 열기」</b>를 찾아 넣습니다.</li>
+          <li>주소 칸에 <span class="kbd">https://conpartner.github.io/voice-memo.html?auto=1</span> 을 붙여 넣습니다.</li>
+          <li>위쪽 이름을 <b>「아이디어 메모」</b>로 바꾸고 <b>완료</b>를 누릅니다.</li>
+          <li><b>「Siri야, 아이디어 메모」</b>라고 부르면 열리자마자 마이크가 켜집니다. 처음 한 번은 <b>마이크 허용</b>을 눌러 주세요.</li>
+        </ol>
+        <p>홈 화면 아이콘으로도 쓰고 싶으면 단축어 오른쪽 위 <b>⋯</b> → <b>공유</b> → <b>홈 화면에 추가</b>를 누르면 됩니다.</p>
+        <p>자동 시작이 막히면 화면 맨 위 <b>🎙️ 지금 바로 말하기</b> 버튼 한 번만 누르면 바로 녹음이 시작됩니다.</p>
+      </div>
+    </details>
+
+    <details class="tog" id="gAndroid">
+      <summary>안드로이드 · 홈 화면 1탭 실행과 구글 어시스턴트 루틴</summary>
+      <div class="body">
+        <ol>
+          <li>Chrome에서 <span class="kbd">https://conpartner.github.io/voice-memo.html?auto=1</span> 을 엽니다.</li>
+          <li>오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b> → 이름 <b>아이디어 메모</b> → <b>추가</b>.</li>
+          <li>홈 화면 아이콘을 한 번 누르면 열리면서 마이크가 켜집니다. 자동 시작이 막히면 맨 위 버튼 한 번이면 됩니다.</li>
+          <li>말로 부르고 싶으면 <b>Google 앱 → 프로필 → 설정 → Google 어시스턴트 → 루틴</b>에서 새 루틴을 만들고, 시작 문구를 <b>「아이디어 메모」</b>로, 동작을 <b>웹페이지 열기</b>(또는 Chrome에서 주소 열기)로 지정한 뒤 저장합니다.</li>
+          <li>마이크가 안 들리면 주소창 왼쪽 자물쇠를 눌러 <b>마이크 허용</b>으로 바꿉니다.</li>
+        </ol>
+        <p>삼성 인터넷 등 다른 브라우저도 <b>홈 화면에 추가</b> 방식은 같습니다. 음성 인식은 <b>Chrome 최신</b>이 가장 안정적입니다.</p>
+      </div>
+    </details>
+
+    <details class="tog" id="gWords">
+      <summary>말로 끝내는 단어와 잘 안 될 때</summary>
+      <div class="body">
+        <p>말 끝에 아래 단어를 붙이면 그 단어는 본문에서 빠지고 <b>자동 저장 + 창 닫기</b>가 실행됩니다.</p>
+        <div class="wordlist">
+          <span>저장</span><span>메모 끝</span><span>완료</span><span>닫아</span><span>종료</span><span>끝</span>
+        </div>
+        <p>창이 닫히지 않는 일반 탭에서는 <b>「저장 완료! 창을 닫아도 됩니다」</b> 안내가 뜨고, 그대로 두셔도 저장은 이미 끝난 상태입니다.</p>
+        <p>잘 안 될 때는 이렇게 해 보세요. ㆍ마이크 권한을 허용했는지 확인 ㆍ조용한 곳이나 이어폰 마이크 사용 ㆍ아이폰은 설정 → Safari → 마이크 켜기 ㆍ계속 틀리게 들리면 <b>✍️ 직접 쓰기</b>로 고쳐서 저장</p>
+      </div>
+    </details>
+
+    <details class="tog" id="gStore">
+      <summary>메모는 어디에 저장되나요?</summary>
+      <div class="body">
+        <p>메모는 <b>지금 쓰는 이 기기의 이 브라우저 안에만</b> 저장됩니다(localStorage). 서버로 보내지 않고 다른 사람과 공유되지 않습니다.</p>
+        <p>브라우저 기록·사이트 데이터를 지우면 메모도 함께 사라지니, 남겨야 할 메모는 <b>⬇ 텍스트(.txt)로 저장</b>으로 백업해 두세요.</p>
+        <p>기기를 바꾸면 메모는 따라오지 않습니다. 새 기기에서는 새로 쌓입니다.</p>
+      </div>
+    </details>
+  </section>
+</div>
+
+<footer class="pf">
+  피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」<br />
+  음성 인식은 브라우저(Web Speech API)가 처리하며, 인식 결과는 기기 안에만 저장됩니다.
+</footer>
+
+<script id="vm">
+(function () {
+  "use strict";
+
+  /* ══════════════════════════════════════════════════════════════
+     VM — 화면과 무관한 순수 규칙 (분류·종료어·제목·날짜·검색·내보내기)
+     ══════════════════════════════════════════════════════════════ */
+  var VM = (function () {
+    var CATS = ["아이디어", "할일", "사업", "생활"];
+    var PRIORITY = ["사업", "할일", "생활", "아이디어"];
+    var KW = {
+      "사업": ["사업", "매출", "고객", "마케팅", "콘텐츠", "쇼츠", "유튜브", "제안서", "계약", "가맹", "프랜차이즈", "단가", "원가", "매장", "채널", "광고", "블로그", "홈페이지", "미니앱", "시트", "발행", "업로드", "협찬", "제휴", "컨설팅", "영업", "투자", "브랜드", "피클", "수익", "판매", "상품", "위탁", "전자책", "강의", "부가세", "인건비", "출점", "모집", "명함", "바이럴", "구독"],
+      "할일": ["해야", "할 일", "할일", "예약", "전화", "연락", "보내", "체크", "마감", "신청", "제출", "준비", "챙기", "확인", "약속", "방문", "결제", "주문", "사야", "사러", "갚", "리마인드", "잊지", "문의", "전달", "전언", "알려", "부탁", "정리해", "점검", "수리", "예약해"],
+      "생활": ["장보기", "청소", "빨래", "세탁", "건강", "병원", "약국", "약 먹", "운동", "가족", "아내", "딸", "아들", "엄마", "아버지", "밥", "요리", "반찬", "전기", "수도", "가스", "월세", "공과금", "은행", "주민센터", "이사", "날씨", "여행", "사진", "취미", "당구", "노래", "영화", "드라마", "산책", "생일", "김장", "이불", "국밥", "커피", "수면", "목욕", "장보러"],
+      "아이디어": ["아이디어", "생각", "번뜩", "기획", "컨셉", "발상", "만들면", "새로", "참신", "재미있", "써보면", "실험", "시도", "떠올", "구상", "상상", "제안", "번개", "아이디어가"]
+    };
+
+    function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
+    function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+    function stripEnd(text) {
+      var t = norm(text);
+      var re = /(메모\s*끝냄|메모\s*끝|저장|완료|닫아|종료|끝)\s*(해\s*줘|해\s*주세요|해주세요|해|줘요|줘|요)?\s*[.。!?~]*$/;
+      var m = t.match(re);
+      if (!m) return { text: t, ended: false, token: "" };
+      var head = t.slice(0, m.index);
+      var last = head.slice(-1);
+      if (head && !/[\s,.;:!?~)\]}>"'」』]/.test(last)) {
+        return { text: t, ended: false, token: "" };
+      }
+      return { text: head.replace(/[\s,.;:!?~]+$/, ""), ended: true, token: m[1].replace(/\s+/g, " ") };
+    }
+
+    /* 그 자체로 분류를 결정하는 강한 신호는 3점, 나머지 키워드는 1점 */
+    var STRONG = {
+      "사업": ["가맹", "제안서", "매출", "계약", "프랜차이즈", "출점", "컨설팅"],
+      "할일": ["해야", "할 일", "할일", "마감", "예약"],
+      "생활": ["병원", "월세", "전기", "공과금", "장보기"],
+      "아이디어": ["아이디어", "아이디어가", "번뜩", "발상", "떠올", "구상"]
+    };
+
+    function score(text, cat) {
+      var t = String(text || "").toLowerCase();
+      var list = KW[cat], strong = STRONG[cat] || [], s = 0;
+      for (var i = 0; i < list.length; i++) {
+        var k = list[i].toLowerCase(), idx = t.indexOf(k), hits = 0;
+        while (idx !== -1) { hits += 1; idx = t.indexOf(k, idx + k.length); }
+        if (hits) s += hits * (strong.indexOf(list[i]) >= 0 ? 3 : 1);
+      }
+      return s;
+    }
+
+    function classify(text) {
+      var best = { cat: "아이디어", score: 0 };
+      for (var i = 0; i < PRIORITY.length; i++) {
+        var cat = PRIORITY[i], s = score(text, cat);
+        if (s > best.score) best = { cat: cat, score: s };
+      }
+      return best.score > 0 ? best.cat : "아이디어";
+    }
+
+    function makeTitle(text) {
+      var t = norm(text);
+      if (!t) return "제목 없는 메모";
+      var first = t.split(/[.?!。\n]/)[0].trim() || t;
+      if (first.length > 30) first = first.slice(0, 30).trim() + "…";
+      return first;
+    }
+
+    function dayKey(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+
+    var WD = ["일", "월", "화", "수", "목", "금", "토"];
+
+    function fmtDay(ts) {
+      var d = new Date(ts);
+      return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + WD[d.getDay()] + ")";
+    }
+
+    function fmtTime(ts) {
+      var d = new Date(ts), h = d.getHours(), ap = h < 12 ? "오전" : "오후";
+      var hh = h % 12; if (hh === 0) hh = 12;
+      return ap + " " + hh + ":" + pad2(d.getMinutes());
+    }
+
+    function parseQuery(q) {
+      var s = norm(q);
+      if (!s) return { type: "all" };
+      var now = new Date(), m;
+      if (s === "오늘") return { type: "date", key: dayKey(now) };
+      if (s === "어제") return { type: "date", key: dayKey(now.getTime() - 86400000) };
+      if ((m = s.match(/^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})$/))) {
+        return { type: "date", key: m[1] + "-" + pad2(Number(m[2])) + "-" + pad2(Number(m[3])) };
+      }
+      if ((m = s.match(/^(\d{1,2})[-.\/](\d{1,2})$/))) {
+        return { type: "md", key: pad2(Number(m[1])) + "-" + pad2(Number(m[2])) };
+      }
+      if ((m = s.match(/^(\d{1,2})\s*월\s*(\d{1,2})\s*일?$/))) {
+        return { type: "md", key: pad2(Number(m[1])) + "-" + pad2(Number(m[2])) };
+      }
+      if ((m = s.match(/^(\d{1,2})\s*월$/))) {
+        return { type: "month", key: pad2(Number(m[1])) };
+      }
+      return { type: "text", q: s.toLowerCase() };
+    }
+
+    function matches(memo, query, catFilter) {
+      if (catFilter && catFilter !== "전체" && memo.cat !== catFilter) return false;
+      if (!query || query.type === "all") return true;
+      var key = dayKey(memo.ts);
+      if (query.type === "date") return key === query.key;
+      if (query.type === "md") return key.slice(5) === query.key;
+      if (query.type === "month") return key.slice(5, 7) === query.key;
+      var hay = (memo.title + " " + memo.text + " " + memo.cat + " " + key).toLowerCase();
+      return hay.indexOf(query.q) !== -1;
+    }
+
+    function exportText(items) {
+      var out = [];
+      for (var i = 0; i < items.length; i++) {
+        var m = items[i];
+        out.push("[" + m.cat + "] " + fmtDay(m.ts) + " " + fmtTime(m.ts));
+        out.push(m.title);
+        out.push(m.text);
+        out.push("");
+      }
+      return out.join("\n").replace(/\n+$/, "\n");
+    }
+
+    function copyBlock(items) {
+      var out = [];
+      for (var i = 0; i < items.length; i++) {
+        var m = items[i];
+        out.push("[" + m.cat + "] " + m.title);
+        out.push(m.text);
+        out.push("");
+      }
+      return out.join("\n").replace(/\n+$/, "\n");
+    }
+
+    return {
+      CATS: CATS, norm: norm, pad2: pad2, stripEnd: stripEnd, classify: classify, score: score,
+      makeTitle: makeTitle, dayKey: dayKey, fmtDay: fmtDay, fmtTime: fmtTime,
+      parseQuery: parseQuery, matches: matches, exportText: exportText, copyBlock: copyBlock
+    };
+  })();
+
+  window.VM = VM;
+
+  if (typeof document === "undefined") return;
+
+  /* ══════════════════════════════════════════════════════════════
+     화면
+     ══════════════════════════════════════════════════════════════ */
+  var KEY = "pickle.voicememo.v1";
+  var FSKEY = "pickle.voicememo.fs";
+  var el = function (id) { return document.getElementById(id); };
+
+  var memos = load();
+  var catFilter = "전체";
+  var draftCat = "아이디어";
+  var pendingCat = "아이디어";
+  var typeCat = "아이디어";
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
+        return { id: m.id || ("m" + Math.random().toString(36).slice(2, 9)), text: m.text, title: m.title || VM.makeTitle(m.text), cat: (VM.CATS.indexOf(m.cat) >= 0 ? m.cat : "아이디어"), ts: Number(m.ts) || Date.now() };
+      });
+    } catch (e) { return []; }
+  }
+  function persist() {
+    try { localStorage.setItem(KEY, JSON.stringify(memos)); return true; }
+    catch (e) { return false; }
+  }
+
+  function banner(msg, kind) {
+    var b = el("banner");
+    b.className = "banner " + (kind || "info");
+    b.textContent = msg;
+    b.hidden = false;
+  }
+  function hideBanner() { el("banner").hidden = true; }
+
+  function setStatus(msg, live) {
+    var s = el("statusLine");
+    s.textContent = msg;
+    s.className = "status" + (live ? " live" : "");
+  }
+
+  function catChips(host, current, onPick) {
+    host.textContent = "";
+    VM.CATS.forEach(function (c) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "cat" + (c === current ? " on" : "");
+      b.setAttribute("data-cat", c);
+      b.setAttribute("aria-pressed", c === current ? "true" : "false");
+      b.textContent = c;
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(host.querySelectorAll(".cat"), function (x) {
+          var on = x === b;
+          x.className = "cat" + (on ? " on" : "");
+          x.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        onPick(c);
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function addMemo(text, cat) {
+    var t = VM.norm(text);
+    if (!t) return null;
+    var memo = {
+      id: "m" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      text: t,
+      title: VM.makeTitle(t),
+      cat: (cat && VM.CATS.indexOf(cat) >= 0) ? cat : VM.classify(t),
+      ts: Date.now()
+    };
+    memos.unshift(memo);
+    persist();
+    render();
+    return memo;
+  }
+
+  /* ── 필터·검색 ─────────────────────────────────────────────── */
+  function visibleMemos() {
+    var q = VM.parseQuery(el("searchInput").value);
+    return memos.filter(function (m) { return VM.matches(m, q, catFilter); });
+  }
+
+  function renderFilters() {
+    var host = el("filters");
+    host.textContent = "";
+    var cats = ["전체"].concat(VM.CATS);
+    cats.forEach(function (c) {
+      var n = c === "전체" ? memos.length : memos.filter(function (m) { return m.cat === c; }).length;
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fch";
+      b.setAttribute("aria-pressed", catFilter === c ? "true" : "false");
+      b.setAttribute("data-cat", c);
+      b.textContent = c + " " + n;
+      b.addEventListener("click", function () {
+        catFilter = c;
+        render();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function render() {
+    var listEl = el("list");
+    var items = visibleMemos();
+    renderFilters();
+    el("countLine").textContent = items.length + "건";
+    listEl.textContent = "";
+
+    if (!items.length) {
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.textContent = memos.length
+        ? "조건에 맞는 메모가 없습니다. 검색어나 날짜를 바꿔 보세요."
+        : "아직 메모가 없습니다. 위의 🎙️ 지금 바로 말하기를 누르고 말해 보세요.";
+      listEl.appendChild(e);
+      return;
+    }
+
+    var order = [], groups = {};
+    items.forEach(function (m) {
+      var k = VM.dayKey(m.ts);
+      if (!groups[k]) { groups[k] = []; order.push(k); }
+      groups[k].push(m);
+    });
+
+    order.forEach(function (k) {
+      var day = document.createElement("h3");
+      day.className = "day";
+      var t = document.createElement("span");
+      t.textContent = VM.fmtDay(new Date(k + "T12:00:00").getTime());
+      var n = document.createElement("span");
+      n.className = "n";
+      n.textContent = groups[k].length + "건";
+      day.appendChild(t);
+      day.appendChild(n);
+      listEl.appendChild(day);
+      groups[k].forEach(function (m) { listEl.appendChild(cardEl(m)); });
+    });
+  }
+
+  function cardEl(m) {
+    var card = document.createElement("article");
+    card.className = "memo";
+    card.setAttribute("data-cat", m.cat);
+    card.setAttribute("data-id", m.id);
+
+    var top = document.createElement("div");
+    top.className = "top";
+    var tag = document.createElement("span");
+    tag.className = "tag";
+    tag.setAttribute("data-cat", m.cat);
+    tag.textContent = m.cat;
+    var time = document.createElement("span");
+    time.textContent = VM.fmtTime(m.ts);
+    top.appendChild(tag);
+    top.appendChild(time);
+
+    var h = document.createElement("h3");
+    h.textContent = m.title;
+
+    var p = document.createElement("p");
+    p.className = "txt";
+    p.textContent = m.text;
+
+    var edit = document.createElement("div");
+    edit.className = "editwrap";
+    edit.hidden = true;
+    var ta = document.createElement("textarea");
+    ta.className = "free";
+    ta.value = m.text;
+    ta.setAttribute("aria-label", "메모 고치기");
+    var ecats = document.createElement("div");
+    ecats.className = "cats";
+    var ecur = m.cat;
+    catChips(ecats, ecur, function (c) { ecur = c; });
+    var eacts = document.createElement("div");
+    eacts.className = "acts";
+    var eSave = document.createElement("button");
+    eSave.type = "button"; eSave.className = "act primary"; eSave.textContent = "고친 내용 저장";
+    var eCancel = document.createElement("button");
+    eCancel.type = "button"; eCancel.className = "act"; eCancel.textContent = "취소";
+    eacts.appendChild(eSave); eacts.appendChild(eCancel);
+    edit.appendChild(ta); edit.appendChild(ecats); edit.appendChild(eacts);
+
+    var acts = document.createElement("div");
+    acts.className = "acts";
+    var bCopy = document.createElement("button");
+    bCopy.type = "button"; bCopy.className = "act"; bCopy.textContent = "📋 복사"; bCopy.setAttribute("data-act", "copy");
+    var bEdit = document.createElement("button");
+    bEdit.type = "button"; bEdit.className = "act"; bEdit.textContent = "✏️ 고치기"; bEdit.setAttribute("data-act", "edit");
+    var bDel = document.createElement("button");
+    bDel.type = "button"; bDel.className = "act danger"; bDel.textContent = "🗑 삭제"; bDel.setAttribute("data-act", "del");
+    acts.appendChild(bCopy); acts.appendChild(bEdit); acts.appendChild(bDel);
+
+    bCopy.addEventListener("click", function () {
+      copyText(m.text).then(function (ok) {
+        banner(ok ? ("복사했습니다. (" + m.title + ")") : "복사가 막혔습니다. 메모를 길게 눌러 직접 복사해 주세요.", ok ? "good" : "bad");
+      });
+    });
+    bEdit.addEventListener("click", function () {
+      var open = edit.hidden;
+      edit.hidden = !open;
+      p.hidden = open;
+      ecur = m.cat;
+      catChips(ecats, m.cat, function (c) { ecur = c; });
+      ta.value = m.text;
+      if (open) ta.focus();
+    });
+    eCancel.addEventListener("click", function () {
+      edit.hidden = true; p.hidden = false;
+    });
+    eSave.addEventListener("click", function () {
+      var nt = VM.norm(ta.value);
+      if (!nt) { banner("내용이 비어 있습니다.", "bad"); return; }
+      m.text = nt;
+      m.title = VM.makeTitle(nt);
+      m.cat = ecur;
+      persist();
+      render();
+      banner("고친 내용을 저장했습니다.", "good");
+    });
+    bDel.addEventListener("click", function () {
+      if (!window.confirm("이 메모를 지울까요? 되돌릴 수 없습니다.")) return;
+      memos = memos.filter(function (x) { return x.id !== m.id; });
+      persist();
+      render();
+      banner("메모를 지웠습니다.", "info");
+    });
+
+    card.appendChild(top);
+    card.appendChild(h);
+    card.appendChild(p);
+    card.appendChild(edit);
+    card.appendChild(acts);
+    return card;
+  }
+
+  /* ── 복사·내보내기 ─────────────────────────────────────────── */
+  function legacyCopy(s) {
+    var ta = document.createElement("textarea");
+    ta.value = s;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(s) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(s).then(function () { return true; }).catch(function () { return legacyCopy(s); });
+    }
+    return Promise.resolve(legacyCopy(s));
+  }
+
+  /* ── 음성 인식 ─────────────────────────────────────────────── */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, listening = false, finalText = "", interimText = "";
+
+  function renderLive() {
+    var box = el("liveBox"), txt = el("liveText");
+    if (!listening && !finalText && !interimText) { box.hidden = true; txt.textContent = ""; return; }
+    box.hidden = false;
+    txt.textContent = "";
+    if (finalText) {
+      var f = document.createElement("span");
+      f.textContent = finalText + " ";
+      txt.appendChild(f);
+    }
+    if (interimText) {
+      var i = document.createElement("span");
+      i.className = "interim";
+      i.textContent = interimText;
+      txt.appendChild(i);
+    }
+  }
+
+  function uiListening(on) {
+    var b = el("micBtn");
+    b.classList.toggle("listening", on);
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "⏹ 말 끝, 저장하기" : "🎙️ 지금 바로 말하기";
+    setStatus(on ? "듣는 중 … 말이 끝나면 「저장」이라고 하세요" : "대기 중 · 아래 버튼을 누르고 말하세요", on);
+  }
+
+  function stopRec() {
+    if (!rec) return;
+    try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) { /* noop */ }
+  }
+
+  function startListening(isAuto) {
+    hideBanner();
+    if (!SR) {
+      banner("이 브라우저는 음성 인식을 지원하지 않습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      uiListening(false);
+      return false;
+    }
+    if (listening) return true;
+    finalText = ""; interimText = "";
+    renderLive();
+    try {
+      rec = new SR();
+    } catch (e) {
+      banner("마이크를 켜지 못했습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      return false;
+    }
+    rec.lang = "ko-KR";
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+
+    rec.onresult = function (e) {
+      var interim = "", hasFinal = false;
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var r = e.results[i];
+        var t = r[0] ? r[0].transcript : "";
+        if (r.isFinal) { hasFinal = true; finalText = (finalText + " " + t).replace(/\s+/g, " ").trim(); }
+        else interim += t;
+      }
+      interimText = interim.replace(/\s+/g, " ").trim();
+      renderLive();
+      if (hasFinal) {
+        var whole = (finalText + " " + interimText).trim();
+        var st = VM.stripEnd(whole);
+        if (st.ended) finishByVoice(st);
+      }
+    };
+    rec.onerror = function (e) {
+      var code = (e && e.error) || "";
+      if (code === "no-speech" || code === "aborted") return;
+      listening = false;
+      uiListening(false);
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        banner("브라우저가 마이크를 막았습니다. 주소창의 마이크 권한을 허용하고, 위의 🎙️ 버튼을 한 번 눌러 주세요.", isAuto ? "info" : "bad");
+      } else if (code === "audio-capture") {
+        banner("마이크를 찾지 못했습니다. 이어폰 마이크를 확인하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      } else if (code === "network") {
+        banner("음성 인식 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", "bad");
+      } else {
+        banner("음성 인식에 문제가 생겼습니다(" + code + "). 다시 한 번 눌러 주세요.", "bad");
+      }
+    };
+    rec.onend = function () {
+      if (!listening) return;
+      setTimeout(function () { if (listening) { try { rec.start(); } catch (e) { /* noop */ } } }, 300);
+    };
+
+    listening = true;
+    uiListening(true);
+    try { rec.start(); }
+    catch (e) { listening = false; uiListening(false); banner("마이크를 켜지 못했습니다. 🎙️ 버튼을 다시 눌러 주세요.", "bad"); return false; }
+    return true;
+  }
+
+  function stopManual() {
+    if (!listening) return;
+    listening = false;
+    stopRec();
+    uiListening(false);
+    var st = VM.stripEnd((finalText + " " + interimText).trim());
+    var body = st.ended ? st.text : VM.norm(finalText + " " + interimText);
+    if (!body) {
+      finalText = ""; interimText = ""; renderLive();
+      banner("들린 말이 없습니다. 조금 더 가까이에서 다시 말하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      return;
+    }
+    pendingCat = VM.classify(body);
+    el("confirmText").value = body;
+    catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
+    el("confirmBox").hidden = false;
+    el("confirmText").focus();
+    banner("들은 내용을 확인하고 저장을 눌러 주세요.", "info");
+  }
+
+  function finishByVoice(st) {
+    listening = false;
+    stopRec();
+    uiListening(false);
+    var saved = null;
+    if (st.text) saved = addMemo(st.text, null);
+    finalText = ""; interimText = ""; renderLive();
+    el("confirmBox").hidden = true;
+    if (!saved) {
+      banner("저장할 내용이 없었습니다. 다시 말해 주세요.", "bad");
+      return;
+    }
+    banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")", "good");
+    try { window.close(); } catch (e) { /* 일반 탭은 닫히지 않음 */ }
+    setTimeout(function () {
+      if (!document.hidden) banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")", "good");
+    }, 400);
+  }
+
+  /* ── 시작 ─────────────────────────────────────────────────── */
+  function boot() {
+    /* 글씨 크기 */
+    var fs = Number(localStorage.getItem(FSKEY)) || 18;
+    function setFs(v) {
+      fs = Math.max(16, Math.min(28, v));
+      document.documentElement.style.fontSize = fs + "px";
+      try { localStorage.setItem(FSKEY, String(fs)); } catch (e) { /* noop */ }
+    }
+    setFs(fs);
+    el("fsUp").addEventListener("click", function () { setFs(fs + 2); });
+    el("fsDown").addEventListener("click", function () { setFs(fs - 2); });
+
+    /* 필터·검색 */
+    el("searchInput").addEventListener("input", render);
+    el("searchClear").addEventListener("click", function () {
+      el("searchInput").value = "";
+      catFilter = "전체";
+      render();
+    });
+
+    el("copyAll").addEventListener("click", function () {
+      var items = visibleMemos();
+      if (!items.length) { banner("복사할 메모가 없습니다.", "bad"); return; }
+      copyText(VM.copyBlock(items)).then(function (ok) {
+        banner(ok ? (items.length + "건을 모두 복사했습니다.") : "복사가 막혔습니다. 텍스트(.txt)로 저장을 이용해 주세요.", ok ? "good" : "bad");
+      });
+    });
+
+    el("exportTxt").addEventListener("click", function () {
+      var items = visibleMemos();
+      if (!items.length) { banner("내보낼 메모가 없습니다.", "bad"); return; }
+      var text = VM.exportText(items);
+      var blob = new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" });
+      var d = new Date();
+      var name = "음성메모_" + d.getFullYear() + "-" + VM.pad2(d.getMonth() + 1) + "-" + VM.pad2(d.getDate()) + ".txt";
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
+      banner(items.length + "건을 " + name + " 로 저장했습니다.", "good");
+    });
+
+    /* 마이크 */
+    el("micBtn").addEventListener("click", function () {
+      if (listening) stopManual();
+      else startListening(false);
+    });
+
+    el("confirmSave").addEventListener("click", function () {
+      var t = el("confirmText").value;
+      var m = addMemo(t, pendingCat);
+      el("confirmBox").hidden = true;
+      finalText = ""; interimText = ""; renderLive();
+      if (!m) { banner("저장할 내용이 없습니다.", "bad"); return; }
+      banner("저장했습니다. (" + m.cat + " · " + m.title + ")", "good");
+    });
+    el("confirmCancel").addEventListener("click", function () {
+      el("confirmBox").hidden = true;
+      finalText = ""; interimText = ""; renderLive();
+      banner("저장하지 않고 버렸습니다.", "info");
+    });
+
+    /* 직접 쓰기 */
+    el("typeToggle").addEventListener("click", function () {
+      var box = el("typeBox");
+      box.hidden = !box.hidden;
+      if (!box.hidden) {
+        catChips(el("typeCats"), typeCat, function (c) { typeCat = c; });
+        el("typeText").focus();
+      }
+    });
+    el("typeSave").addEventListener("click", function () {
+      var t = el("typeText").value;
+      var m = addMemo(t, typeCat);
+      if (!m) { banner("내용을 적어 주세요.", "bad"); return; }
+      el("typeText").value = "";
+      banner("저장했습니다. (" + m.cat + " · " + m.title + ")", "good");
+    });
+    el("typeCancel").addEventListener("click", function () {
+      el("typeBox").hidden = true;
+    });
+
+    /* 분류 칩 기본값 */
+    draftCat = "아이디어";
+    catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
+    catChips(el("typeCats"), typeCat, function (c) { typeCat = c; });
+
+    render();
+
+    /* ?auto=1 자동 시작 */
+    var qs = new URLSearchParams(location.search);
+    if (qs.get("auto") === "1" || location.hash === "#auto") {
+      setStatus("자동으로 마이크를 켜는 중 …", true);
+      setTimeout(function () { startListening(true); }, 120);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
