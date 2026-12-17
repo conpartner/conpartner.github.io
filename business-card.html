@@ -1,0 +1,2258 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🪪 명함 메이커 — 90×50mm 명함을 3분에 만들고 저장·인쇄 | 피클 스튜디오</title>
+<meta name="description" content="상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. 다섯 가지 스타일, 내 로고 이미지, 실시간 QR 코드, 1800×1000px PNG 저장과 인쇄·PDF까지 한 화면에서 무료로 만드세요.">
+<meta name="keywords" content="명함 만들기, 명함 메이커, 무료 명함, QR 명함, 소상공인 명함, 명함 PNG, 90x50mm, 피클 스튜디오">
+<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<link rel="canonical" href="https://conpartner.github.io/business-card.html">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
+<meta property="og:title" content="🪪 명함 메이커 — 90×50mm 명함을 3분에">
+<meta property="og:description" content="다섯 가지 스타일, 내 로고, 실시간 QR. 1800×1000px PNG 저장과 인쇄·PDF까지 무료로.">
+<meta property="og:url" content="https://conpartner.github.io/business-card.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="theme-color" content="#0E7C63">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
+window.__bcerr = [];
+window.addEventListener('error', function (e) { window.__bcerr.push(String(e.message || 'error')); });
+window.addEventListener('unhandledrejection', function (e) { window.__bcerr.push('promise: ' + String(e.reason)); });
+</script>
+<style>
+/* ── 색·글꼴 ───────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+  --paper:#F6F9F8; --bg2:#FFFFFF; --card:#FFFFFF; --card2:#EAF6F3;
+  --ink:#0F1B24; --body:#33414D; --muted:#65737F; --line:#E1E8E6; --line2:#CFDAD7;
+  --accent:#0E7C63; --accent2:#0A5347; --accent-soft:#E4F5F0; --accent-line:rgba(14,124,99,.34);
+  --ok:#15803D; --ok-soft:#EAF7EE; --warn:#B91C1C; --warn-soft:#FDECEC;
+  --radius:20px;
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif;
+  --display:"Jua","Apple SD Gothic Neo",Pretendard,"Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+html[data-fs="16"]{font-size:16px} html[data-fs="18"]{font-size:18px} html[data-fs="19"]{font-size:19px}
+html[data-fs="20"]{font-size:20px} html[data-fs="21"]{font-size:21px} html[data-fs="22"]{font-size:22px}
+html[data-fs="23"]{font-size:23px} html[data-fs="24"]{font-size:24px}
+body{margin:0;background:var(--paper);color:var(--body);font-family:var(--font);line-height:1.65;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(14,124,99,.11) 1px, rgba(14,124,99,0) 1.6px) 0 0/16px 16px,
+    linear-gradient(180deg, rgba(255,255,255,.92) 0, rgba(246,249,248,.72) 520px);
+  -webkit-font-smoothing:antialiased;overflow-wrap:break-word;word-break:keep-all}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+a{color:var(--accent2)}
+.wrap{max-width:700px;margin:0 auto;padding:calc(14px + 0px) 14px calc(104px + env(safe-area-inset-bottom))}
+.k{font-family:var(--display);font-weight:400}
+
+/* ── 상단 바 ───────────────────────────────────────────────────────── */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 93%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
+.top-in{max-width:700px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:6px;font-size:min(.68rem,3.05vw);font-weight:800;letter-spacing:.12em;
+  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}
+.ctrls > *{min-width:0;width:100%;height:42px;max-height:42px}
+.cell{display:flex;align-items:center;justify-content:center;gap:1px;border:1.5px solid var(--line2);
+  border-radius:13px;background:var(--bg2);padding:0 3px}
+.fsb{width:34px;height:32px;border:0;background:transparent;border-radius:9px;font-weight:800;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;line-height:1}
+.fsb i{font-style:normal;font-size:.8em;vertical-align:super;margin-left:1px}
+.fsb:active{background:var(--accent-soft)}
+.fsv{font-size:min(.8rem,3.5vw);font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.langsel{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
+  padding:0 6px;font-size:min(.72rem,3.25vw);font-weight:700;color:var(--ink);appearance:none;text-align:center}
+.resetb{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
+  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.resetb:active{background:var(--accent-soft);color:var(--accent2)}
+
+/* ── 제목 ──────────────────────────────────────────────────────────── */
+.hero{padding:18px 0 2px}
+.ttl{font-family:var(--display);font-size:1.66rem;line-height:1.24;color:var(--ink);margin:0;letter-spacing:-.01em}
+.sub{margin:8px 0 0;font-size:.86rem;color:var(--muted);line-height:1.6}
+
+/* ── 배치 ──────────────────────────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"s1" "s2" "pv" "ex" "man";gap:13px;margin-top:14px}
+#sec1{grid-area:s1} #sec2{grid-area:s2} #prevSec{grid-area:pv} #sec4{grid-area:ex} #manSec{grid-area:man}
+@media (min-width:760px){
+  html[data-wide] .wrap{max-width:880px}
+  .top-in{max-width:880px}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"s1 pv" "s2 pv" "ex pv" "man man";gap:14px}
+  #prevSec{align-self:start;position:sticky;top:calc(96px + env(safe-area-inset-top))}
+}
+
+/* ── 섹션 · 접이식 ─────────────────────────────────────────────────── */
+.sec{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:0;overflow:hidden;
+  box-shadow:0 1px 0 rgba(15,27,36,.03)}
+.sec-hd{display:flex;align-items:flex-start;gap:9px;width:100%;border:0;background:transparent;text-align:left;padding:13px 14px}
+.sec-n{margin-top:1px}
+.sec-hd .arw{align-self:center}
+.sec-n{flex:0 0 auto;width:26px;height:26px;border-radius:9px;background:var(--accent-soft);color:var(--accent2);
+  font-family:var(--display);font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.sec-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.sec-t{margin:0;font-size:.98rem;font-weight:800;color:var(--ink);line-height:1.35;display:block}
+.sec-s{margin:2px 0 0;font-size:.76rem;font-weight:700;color:var(--muted);line-height:1.45;display:block}
+.sec-hd .arw{flex:0 0 auto;color:var(--muted);font-size:.84rem;transition:transform .2s}
+.sec[data-open="0"] .sec-hd .arw{transform:rotate(-90deg)}
+.sec-bd{display:grid;grid-template-rows:1fr;transition:grid-template-rows .26s ease}
+.sec[data-open="0"] .sec-bd{grid-template-rows:0fr}
+.sec-bd > .sec-in{overflow:hidden;padding:0 14px 15px}
+.sec-nofold{padding:13px 14px 15px}
+.sec-hd:focus-visible,.sec-nofold:focus-visible{outline:3px solid var(--accent-soft);outline-offset:-3px}
+
+/* ── 입력 ──────────────────────────────────────────────────────────── */
+.field{margin-top:11px}
+.field:first-child{margin-top:2px}
+.lab{display:block;font-size:.8rem;font-weight:800;color:var(--ink);margin:0 0 5px}
+.inp{width:100%;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);color:var(--ink);
+  padding:11px 12px;font-size:.92rem;line-height:1.5;min-height:46px;caret-color:var(--accent)}
+.inp::placeholder{color:var(--muted);opacity:.82}
+.inp:focus{outline:3px solid var(--accent-soft);border-color:var(--accent);outline-offset:0}
+.inrow{display:flex;gap:8px;align-items:stretch;min-width:0}
+.inrow > .grow{flex:1 1 auto;min-width:0}
+.logoRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.lbtn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 13px;
+  border:1.5px solid var(--line2);border-radius:12px;background:var(--bg2);font-size:.8rem;font-weight:800;color:var(--accent2)}
+.lbtn:active{background:var(--accent-soft)}
+.lbtn[disabled]{opacity:.45}
+#logoFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.warnline{margin:9px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.warnline b{color:var(--accent2)}
+
+/* ── 스타일 칩 ─────────────────────────────────────────────────────── */
+.styles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:2px}
+.st{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line2);
+  border-radius:14px;background:var(--bg2);padding:9px 11px;min-height:58px}
+.st[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 3px rgba(14,124,99,.1)}
+.sw{flex:0 0 auto;width:42px;height:42px;border-radius:11px;overflow:hidden;display:grid;
+  grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid rgba(15,27,36,.12)}
+.sw span{display:block}
+.sw span:nth-child(1){grid-column:1/3}
+.sw span:nth-child(4){display:none}
+.st-tx{flex:1 1 auto;min-width:0}
+.st-n{display:block;font-size:.88rem;font-weight:800;color:var(--ink);line-height:1.3}
+.st-d{display:block;font-size:.72rem;font-weight:700;color:var(--muted);line-height:1.35;margin-top:1px}
+.st-ck{flex:0 0 auto;font-size:.86rem;color:var(--accent);font-weight:900;opacity:0}
+.st[aria-pressed="true"] .st-ck{opacity:1}
+
+/* ── 미리보기 ──────────────────────────────────────────────────────── */
+#stage{padding:0;margin:2px 0 0;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+#stage[data-zoom="2"] .card{width:200%}
+.zoomBtn{border:1.5px solid var(--line2);background:var(--bg2);color:var(--accent2);border-radius:10px;
+  font-size:.72rem;font-weight:800;padding:5px 9px;min-height:30px;white-space:nowrap;direction:ltr}
+.zoomBtn:active{background:var(--accent-soft)}
+.card{position:relative;width:100%;aspect-ratio:90/50;overflow:hidden;border-radius:12px;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif;
+  box-shadow:0 10px 26px rgba(15,27,36,.16), 0 1px 0 rgba(255,255,255,.5) inset;
+  direction:ltr;isolation:isolate}
+.card > *{position:absolute}
+.c-frame{pointer-events:none}
+.c-t{display:flex;align-items:center;white-space:nowrap;overflow:hidden;line-height:1}
+.c-ic{display:block;line-height:0}
+.c-ic svg,.c-qr svg{display:block;width:100%;height:100%}
+.c-t.center{justify-content:center;text-align:center}
+.c-chip{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.c-chip img{width:74%;height:74%;object-fit:contain}
+.c-panel{overflow:hidden}
+.c-ic{display:block}
+.prevhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+.prevsize{font-size:.7rem;font-weight:800;color:var(--muted);
+  font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+#qrNote{margin:8px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
+#qrNote.bad{color:var(--warn)}
+
+/* ── 저장 버튼 ─────────────────────────────────────────────────────── */
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:52px;border:0;
+  border-radius:15px;background:var(--accent);color:#fff;font-size:.95rem;font-weight:800;margin-top:10px;
+  padding:8px 12px;box-shadow:0 6px 16px rgba(14,124,99,.22);text-align:center}
+.bigbtn:first-child{margin-top:2px}
+.bigbtn:active{transform:translateY(1px)}
+.bigbtn.ghost{background:var(--bg2);color:var(--ink);border:1.5px solid var(--line2);box-shadow:none}
+.bigbtn.sub{background:var(--card2);color:var(--accent2);border:1.5px solid var(--accent-line);box-shadow:none}
+.fileline{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.5;word-break:break-all}
+.fileline b{color:var(--ink);font-family:var(--mono);font-size:.72rem;direction:ltr;unicode-bidi:isolate}
+
+/* ── 사용 설명서 ───────────────────────────────────────────────────── */
+.man{margin-top:0;border:1.5px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.manh{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;text-align:left;padding:12px 14px}
+.manh:focus-visible{outline:3px solid var(--accent-soft);outline-offset:-3px;border-radius:var(--radius)}
+.man-badge{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent2);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.02rem;line-height:1}
+.man-ht{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.man-t{font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.3}
+.man-s{font-size:.76rem;font-weight:700;color:var(--muted);line-height:1.35}
+.manh .arw{flex:0 0 auto;color:var(--muted);font-size:.85rem;transition:transform .2s}
+.man[data-open="1"] .manh .arw{transform:rotate(180deg)}
+.manb{display:none;padding:0 14px 14px}
+.man[data-open="1"] .manb{display:block}
+.manb ol{margin:0 0 10px;padding-left:1.25rem;font-size:.84rem;line-height:1.7;color:var(--body)}
+.manb ol li{margin-top:4px}
+.manb dt{font-size:.84rem;font-weight:800;color:var(--ink);margin-top:11px}
+.manb dd{margin:3px 0 0;font-size:.82rem;color:var(--body);line-height:1.65}
+.foot{margin:16px 0 0;font-size:.72rem;color:var(--muted);line-height:1.6;text-align:center}
+
+/* ── 상하 이동 ─────────────────────────────────────────────────────── */
+.jump{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;flex-direction:column;gap:8px}
+.jump button{width:44px;height:40px;border-radius:13px;border:1.5px solid var(--line2);background:var(--bg2);
+  color:var(--accent2);font-size:.9rem;font-weight:900;box-shadow:0 4px 14px rgba(15,27,36,.14)}
+.jump button:disabled{opacity:.4;cursor:default}
+
+/* ── 토스트 ────────────────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+  background:#0F1B24;color:#fff;font-size:.8rem;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;
+  transition:opacity .2s,transform .2s;pointer-events:none;z-index:80;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:359px){
+  .ttl{font-size:1.44rem}
+  .st-n{font-size:.82rem}
+  .st-d{font-size:.68rem}
+  .sw{width:36px;height:36px}
+}
+[dir="rtl"] .c-t,.c-t{direction:ltr}
+[dir="rtl"] body{text-align:right}
+[dir="rtl"] .sec-hd,[dir="rtl"] .manh{text-align:right}
+
+@media print{
+  @page{size:90mm 50mm;margin:0}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .top,.hero,.sec:not(#prevSec),.man,.foot,.jump,.toast,.prevhd,#qrNote{display:none!important}
+  .wrap{max-width:none!important;padding:0!important;display:block!important}
+  .grid{display:block!important;margin:0!important;gap:0!important}
+  #prevSec{border:0!important;background:none!important;padding:0!important;margin:0!important;border-radius:0!important;box-shadow:none!important}
+  #prevWrap{position:static!important;top:auto!important}
+  .sec-nofold{padding:0!important}
+  #stage{padding:0!important;margin:0!important;background:none!important;box-shadow:none!important;border:0!important;overflow:visible!important}
+  #stage[data-zoom="2"] .card{width:90mm!important}
+  .card{width:90mm!important;height:50mm!important;aspect-ratio:auto!important;--u:0.05mm!important;
+    border-radius:0!important;box-shadow:none!important}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="top">
+  <div class="top-in">
+    <div class="brand">🪪 PICKLE STUDIO · BUSINESS CARD</div>
+    <div class="ctrls">
+      <div class="cell" role="group" aria-label="글씨 크기" id="fsGroup">
+        <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
+      </div>
+      <select class="langsel" id="langSel" aria-label="언어"></select>
+      <button class="resetb" type="button" id="resetBtn" data-i18n="reset">초기화</button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1 class="ttl" id="appTitle">🪪 명함 메이커</h1>
+    <p class="sub" data-i18n="tagline">상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. PNG 저장과 인쇄·PDF까지 한 화면에서.</p>
+  </div>
+
+  <div class="grid">
+    <!-- 1 명함 내용 -->
+    <section class="sec" id="sec1" data-open="1">
+      <button class="sec-hd" type="button" id="sec1Hd" aria-expanded="true" aria-controls="sec1Bd">
+        <span class="sec-n k">1</span>
+        <span class="sec-ht">
+          <span class="sec-t" data-i18n="sec1">명함에 넣을 내용</span>
+          <span class="sec-s" data-i18n="sec1s">비워 둔 칸은 명함에서 빠집니다.</span>
+        </span>
+        <span class="arw" aria-hidden="true">▾</span>
+      </button>
+      <div class="sec-bd" id="sec1Bd"><div class="sec-in">
+        <div class="field">
+          <label class="lab" for="fShop" data-i18n="lShop">상호 · 브랜드명</label>
+          <input class="inp" id="fShop" type="text" autocomplete="organization" data-i18n-ph="phShop" placeholder="예) 피클 카페">
+        </div>
+        <div class="field">
+          <label class="lab" for="fSlogan" data-i18n="lSlogan">슬로건</label>
+          <input class="inp" id="fSlogan" type="text" data-i18n-ph="phSlogan" placeholder="예) 매일 한 잔, 천천히">
+        </div>
+        <div class="field">
+          <label class="lab" for="fName" data-i18n="lName">이름</label>
+          <input class="inp" id="fName" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="예) 김대표">
+        </div>
+        <div class="field">
+          <label class="lab" for="fRole" data-i18n="lRole">직함</label>
+          <input class="inp" id="fRole" type="text" data-i18n-ph="phRole" placeholder="예) 대표 · CEO">
+        </div>
+        <div class="field">
+          <label class="lab" for="fPhone" data-i18n="lPhone">전화번호</label>
+          <input class="inp" id="fPhone" type="tel" inputmode="numeric" maxlength="16" autocomplete="tel"
+                 data-i18n-ph="phPhone" placeholder="예) 010-1234-5678">
+        </div>
+        <div class="field">
+          <label class="lab" for="fEmail" data-i18n="lEmail">이메일</label>
+          <input class="inp" id="fEmail" type="email" inputmode="email" autocomplete="email"
+                 data-i18n-ph="phEmail" placeholder="예) hello@example.com">
+        </div>
+        <div class="field">
+          <label class="lab" for="fSite" data-i18n="lSite">웹사이트 · QR 주소</label>
+          <input class="inp" id="fSite" type="text" inputmode="url" autocomplete="url"
+                 data-i18n-ph="phSite" placeholder="예) example.com">
+        </div>
+        <div class="field">
+          <label class="lab" for="fLogo" data-i18n="lLogo">로고</label>
+          <input class="inp" id="fLogo" type="text" maxlength="4" data-i18n-ph="phLogo" placeholder="예) ☕ 또는 PC">
+          <div class="logoRow">
+            <button class="lbtn" type="button" id="logoPick" data-i18n="logoPick">내 로고 이미지 올리기</button>
+            <button class="lbtn" type="button" id="logoClear" data-i18n="logoClear">기본 로고로</button>
+            <input id="logoFile" type="file" accept="image/*">
+          </div>
+          <p class="warnline" data-i18n="hiddenNote">전화번호와 이메일은 비우면 명함에서 빠집니다.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 2 스타일 -->
+    <section class="sec" id="sec2" data-open="1">
+      <button class="sec-hd" type="button" id="sec2Hd" aria-expanded="true" aria-controls="sec2Bd">
+        <span class="sec-n k">2</span>
+        <span class="sec-ht">
+          <span class="sec-t" data-i18n="sec2">명함 스타일</span>
+          <span class="sec-s" data-i18n="sec2s">다섯 가지 중 하나를 고르면 미리보기에 바로 적용됩니다.</span>
+        </span>
+        <span class="arw" aria-hidden="true">▾</span>
+      </button>
+      <div class="sec-bd" id="sec2Bd"><div class="sec-in">
+        <div class="styles" id="styleList" role="group" aria-labelledby="sec2Hd"></div>
+      </div></div>
+    </section>
+
+    <!-- 3 미리보기 -->
+    <section class="sec" id="prevSec">
+      <div class="sec-nofold">
+        <div class="prevhd">
+          <h2 class="sec-t" data-i18n="sec3">미리보기</h2>
+          <span style="display:flex;align-items:center;gap:7px">
+            <span class="prevsize" id="stgSize">1800×1000</span>
+            <button class="zoomBtn" type="button" id="zoomBtn" aria-label="확대">🔍 2×</button>
+          </span>
+        </div>
+        <div id="prevWrap">
+          <div id="stage"><div class="card" id="card" role="img" aria-label="명함 미리보기"></div></div>
+          <p id="qrNote" data-i18n="qrHint">주소를 넣으면 오른쪽 흰 패널에 실제로 스캔되는 QR이 바로 만들어집니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 저장 -->
+    <section class="sec" id="sec4">
+      <div class="sec-nofold">
+        <h2 class="sec-t" data-i18n="sec4">저장 · 인쇄</h2>
+        <p class="sec-s" data-i18n="sec4s">이미지는 1800×1000px(90×50mm 인쇄 비율)로 저장됩니다.</p>
+        <button class="bigbtn" type="button" id="savePng"><span aria-hidden="true">🖼️</span><span data-i18n="savePng">명함 이미지(PNG) 저장</span></button>
+        <button class="bigbtn sub" type="button" id="printBtn"><span aria-hidden="true">🖨️</span><span data-i18n="printPdf">인쇄하기 / PDF 저장</span></button>
+        <p class="fileline"><span data-i18n="fileNote">파일 이름</span> <b id="fileName">명함_피클카페_김대표.png</b></p>
+      </div>
+    </section>
+
+    <!-- 📖 사용 설명서 · Q&A -->
+    <section class="man" id="man" data-open="0">
+      <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" data-i18n="manT">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="arw" aria-hidden="true">▾</span>
+      </button>
+      <div class="manb" id="manPanel">
+        <ol>
+          <li data-i18n="manS1"></li>
+          <li data-i18n="manS2"></li>
+          <li data-i18n="manS3"></li>
+        </ol>
+        <dl>
+          <dt data-i18n="manQ1"></dt><dd data-i18n="manA1"></dd>
+          <dt data-i18n="manQ2"></dt><dd data-i18n="manA2"></dd>
+          <dt data-i18n="manQ3"></dt><dd data-i18n="manA3"></dd>
+          <dt data-i18n="manQ4"></dt><dd data-i18n="manA4"></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
+</div>
+
+<div class="jump">
+  <button type="button" id="jumpTop" aria-label="맨 위" data-i18n-aria="top">⌃</button>
+  <button type="button" id="jumpBottom" aria-label="맨 아래" data-i18n-aria="bottom">⌄</button>
+</div>
+
+<script>/* ── 미니 QR 인코더 (외부 CDN 없이 페이지 안에서 QR을 직접 그립니다) ───────────
+   바이트 모드 · 오류정정 L/M · 버전 1~40 자동 선택 · 마스크 8종 자동 판정 */
+var QR = (function () {
+  'use strict';
+
+  /* 버전별 [오류정정 코드워드 수, [[데이터 코드워드 수, 블록 수], ...]] */
+  var RS = {
+    L: [[7, [[19, 1]]], [10, [[34, 1]]], [15, [[55, 1]]], [20, [[80, 1]]], [26, [[108, 1]]], [18, [[68, 2]]], [20, [[78, 2]]], [24, [[97, 2]]], [30, [[116, 2]]], [18, [[68, 2], [69, 2]]], [20, [[81, 4]]], [24, [[92, 2], [93, 2]]], [26, [[107, 4]]], [30, [[115, 3], [116, 1]]], [22, [[87, 5], [88, 1]]], [24, [[98, 5], [99, 1]]], [28, [[107, 1], [108, 5]]], [30, [[120, 5], [121, 1]]], [28, [[113, 3], [114, 4]]], [28, [[107, 3], [108, 5]]], [28, [[116, 4], [117, 4]]], [28, [[111, 2], [112, 7]]], [30, [[121, 4], [122, 5]]], [30, [[117, 6], [118, 4]]], [26, [[106, 8], [107, 4]]], [28, [[114, 10], [115, 2]]], [30, [[122, 8], [123, 4]]], [30, [[117, 3], [118, 10]]], [30, [[116, 7], [117, 7]]], [30, [[115, 5], [116, 10]]], [30, [[115, 13], [116, 3]]], [30, [[115, 17]]], [30, [[115, 17], [116, 1]]], [30, [[115, 13], [116, 6]]], [30, [[121, 12], [122, 7]]], [30, [[121, 6], [122, 14]]], [30, [[122, 17], [123, 4]]], [30, [[122, 4], [123, 18]]], [30, [[117, 20], [118, 4]]], [30, [[118, 19], [119, 6]]]],
+    M: [[10, [[16, 1]]], [16, [[28, 1]]], [26, [[44, 1]]], [18, [[32, 2]]], [24, [[43, 2]]], [16, [[27, 4]]], [18, [[31, 4]]], [22, [[38, 2], [39, 2]]], [22, [[36, 3], [37, 2]]], [26, [[43, 4], [44, 1]]], [30, [[50, 1], [51, 4]]], [22, [[36, 6], [37, 2]]], [22, [[37, 8], [38, 1]]], [24, [[40, 4], [41, 5]]], [24, [[41, 5], [42, 5]]], [28, [[45, 7], [46, 3]]], [28, [[46, 10], [47, 1]]], [26, [[43, 9], [44, 4]]], [26, [[44, 3], [45, 11]]], [26, [[41, 3], [42, 13]]], [26, [[42, 17]]], [28, [[46, 17]]], [28, [[47, 4], [48, 14]]], [28, [[45, 6], [46, 14]]], [28, [[47, 8], [48, 13]]], [28, [[46, 19], [47, 4]]], [28, [[45, 22], [46, 3]]], [28, [[45, 3], [46, 23]]], [28, [[45, 21], [46, 7]]], [28, [[47, 19], [48, 10]]], [28, [[46, 2], [47, 29]]], [28, [[46, 10], [47, 23]]], [28, [[46, 14], [47, 21]]], [28, [[46, 14], [47, 23]]], [28, [[47, 12], [48, 26]]], [28, [[47, 6], [48, 34]]], [28, [[46, 29], [47, 14]]], [28, [[46, 13], [47, 32]]], [28, [[47, 40], [48, 7]]], [28, [[47, 18], [48, 31]]]]
+  };
+
+  var ALIGN = [[], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50], [6, 30, 54], [6, 32, 58], [6, 34, 62], [6, 26, 46, 66], [6, 26, 48, 70], [6, 26, 50, 74], [6, 30, 54, 78], [6, 30, 56, 82], [6, 30, 58, 86], [6, 34, 62, 90], [6, 28, 50, 72, 94], [6, 26, 50, 74, 98], [6, 30, 54, 78, 102], [6, 28, 54, 80, 106], [6, 32, 58, 84, 110], [6, 30, 58, 86, 114], [6, 34, 62, 90, 118], [6, 26, 50, 74, 98, 122], [6, 30, 54, 78, 102, 126], [6, 26, 52, 78, 104, 130], [6, 30, 56, 82, 108, 134], [6, 34, 60, 86, 112, 138], [6, 30, 58, 86, 114, 142], [6, 34, 62, 90, 118, 146], [6, 30, 54, 78, 102, 126, 150], [6, 24, 50, 76, 102, 128, 154], [6, 28, 54, 80, 106, 132, 158], [6, 32, 58, 84, 110, 136, 162], [6, 26, 54, 82, 110, 138, 166], [6, 30, 58, 86, 114, 142, 170]];
+
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () {
+    var x = 1;
+    for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; }
+    for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255];
+  })();
+
+  function mul(a, b) { return (!a || !b) ? 0 : EXP[LOG[a] + LOG[b]]; }
+
+  function utf8(s) {
+    var out = [];
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xC0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xD800 && c <= 0xDBFF && i + 1 < s.length) {
+        var c2 = s.charCodeAt(++i), cp = 0x10000 + ((c - 0xD800) << 10) + (c2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else { out.push(0xE0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    return out;
+  }
+
+  function rawDataModules(ver) {
+    var n = (16 * ver + 128) * ver + 64;
+    if (ver >= 2) {
+      var na = Math.floor(ver / 7) + 2;
+      n -= (25 * na - 10) * na - 55;
+      if (ver >= 7) n -= 36;
+    }
+    return n;
+  }
+
+  function ecCodewords(ver, ecl) {
+    var info = RS[ecl][ver - 1], ec = info[0], blocks = 0;
+    for (var i = 0; i < info[1].length; i++) blocks += info[1][i][1];
+    return ec * blocks;
+  }
+
+  function dataCodewords(ver, ecl) { return Math.floor(rawDataModules(ver) / 8) - ecCodewords(ver, ecl); }
+
+  function genPoly(n) {
+    var g = [1];
+    for (var i = 0; i < n; i++) {
+      var r = new Array(g.length + 1);
+      for (var k = 0; k < r.length; k++) r[k] = 0;
+      for (var j = 0; j < g.length; j++) { r[j] ^= g[j]; r[j + 1] ^= mul(g[j], EXP[i]); }
+      g = r;
+    }
+    return g;
+  }
+
+  function rsEc(data, n) {
+    var g = genPoly(n), res = data.slice();
+    for (var p = 0; p < n; p++) res.push(0);
+    for (var i = 0; i < data.length; i++) {
+      var coef = res[i];
+      if (coef) for (var j = 1; j < g.length; j++) res[i + j] ^= mul(g[j], coef);
+    }
+    return res.slice(data.length);
+  }
+
+  function makeCodewords(bytes, ver, ecl) {
+    var capBits = dataCodewords(ver, ecl) * 8;
+    var cci = ver <= 9 ? 8 : 16;
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+    push(4, 4); push(bytes.length, cci);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var term = Math.min(4, capBits - bits.length);
+    push(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var cw = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var v = 0;
+      for (var k = 0; k < 8; k++) v = (v << 1) | bits[b + k];
+      cw.push(v);
+    }
+    var pad = [0xEC, 0x11], pi = 0;
+    while (cw.length < dataCodewords(ver, ecl)) { cw.push(pad[pi]); pi ^= 1; }
+
+    /* 블록 분할 · 오류정정 · 인터리브 */
+    var info = RS[ecl][ver - 1], ecLen = info[0], groups = info[1];
+    var blocks = [], off = 0;
+    for (var gi = 0; gi < groups.length; gi++) {
+      for (var n = 0; n < groups[gi][1]; n++) {
+        var len = groups[gi][0];
+        var blk = cw.slice(off, off + len); off += len;
+        blocks.push({ data: blk, ec: rsEc(blk, ecLen) });
+      }
+    }
+    var maxLen = 0;
+    for (var x = 0; x < blocks.length; x++) maxLen = Math.max(maxLen, blocks[x].data.length);
+    var out = [];
+    for (var ci = 0; ci < maxLen; ci++) for (var bi = 0; bi < blocks.length; bi++) if (ci < blocks[bi].data.length) out.push(blocks[bi].data[ci]);
+    for (var ei = 0; ei < ecLen; ei++) for (var bj = 0; bj < blocks.length; bj++) out.push(blocks[bj].ec[ei]);
+    return out;
+  }
+
+  function maskFn(mask, x, y) {
+    switch (mask) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(x / 3) + Math.floor(y / 2)) % 2 === 0;
+      case 5: return (x * y) % 2 + (x * y) % 3 === 0;
+      case 6: return ((x * y) % 2 + (x * y) % 3) % 2 === 0;
+      case 7: return ((x + y) % 2 + (x * y) % 3) % 2 === 0;
+    }
+    return false;
+  }
+
+  function grid(size, fill) {
+    var rows = new Array(size);
+    for (var y = 0; y < size; y++) { rows[y] = new Array(size); for (var x = 0; x < size; x++) rows[y][x] = fill; }
+    return rows;
+  }
+
+  function encode(text, ecl, maskSel) {
+    ecl = ecl || 'M';
+    var bytes = utf8(String(text));
+    var ver = 0, cci = 8;
+    for (var v = 1; v <= 40; v++) {
+      cci = v <= 9 ? 8 : 16;
+      if (bytes.length < (1 << cci) && 4 + cci + bytes.length * 8 <= dataCodewords(v, ecl) * 8) { ver = v; break; }
+    }
+    if (!ver) return null;
+    var cw = makeCodewords(bytes, ver, ecl);
+    var size = ver * 4 + 17;
+    var mod = grid(size, false), fn = grid(size, false);
+
+    function put(x, y, dark) { if (x >= 0 && y >= 0 && x < size && y < size) { mod[y][x] = !!dark; fn[y][x] = true; } }
+
+    /* 파인더 패턴 + 분리 흰 줄 */
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx + dx, yy = cy + dy;
+        if (xx < 0 || yy < 0 || xx >= size || yy >= size) continue;
+        put(xx, yy, d !== 2 && d !== 4);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+
+    /* 타이밍 패턴 */
+    for (var i = 8; i < size - 8; i++) { put(i, 6, i % 2 === 0); put(6, i, i % 2 === 0); }
+
+    /* 얼라인먼트 패턴 */
+    var al = ALIGN[ver - 1];
+    for (var ai = 0; ai < al.length; ai++) for (var aj = 0; aj < al.length; aj++) {
+      var ax = al[ai], ay = al[aj];
+      if ((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6)) continue;
+      for (var ddy = -2; ddy <= 2; ddy++) for (var ddx = -2; ddx <= 2; ddx++) {
+        var dd = Math.max(Math.abs(ddx), Math.abs(ddy));
+        put(ax + ddx, ay + ddy, dd !== 1);
+      }
+    }
+
+    /* 형식 정보 자리 미리 확보 */
+    for (var f = 0; f <= 8; f++) { if (f !== 6) { put(8, f, false); put(f, 8, false); } }
+    for (f = 0; f < 8; f++) { put(size - 1 - f, 8, false); put(8, size - 1 - f, false); }
+    put(8, size - 8, true);
+
+    /* 버전 정보 (7 이상) */
+    if (ver >= 7) {
+      var rem = ver;
+      for (var b2 = 0; b2 < 12; b2++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+      var vb = (ver << 12) | rem;
+      for (var vi = 0; vi < 18; vi++) {
+        var bit = (vb >>> vi) & 1;
+        var a = size - 11 + vi % 3, b3 = Math.floor(vi / 3);
+        put(a, b3, bit); put(b3, a, bit);
+      }
+    }
+
+    /* 데이터 배치 */
+    var idx = 0, total = cw.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) {
+        for (var jj = 0; jj < 2; jj++) {
+          var x = right - jj, up = ((right + 1) & 2) === 0;
+          var y = up ? size - 1 - vert : vert;
+          if (!fn[y][x] && idx < total) {
+            mod[y][x] = ((cw[idx >>> 3] >>> (7 - (idx & 7))) & 1) === 1;
+            idx++;
+          }
+        }
+      }
+    }
+
+    var eclBits = ecl === 'L' ? 1 : ecl === 'M' ? 0 : ecl === 'Q' ? 3 : 2;
+
+    function formatBits(mask) {
+      var data = (eclBits << 3) | mask, r = data;
+      for (var i2 = 0; i2 < 10; i2++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      return ((data << 10) | r) ^ 0x5412;
+    }
+
+    function applyMask(mask, target) {
+      for (var y2 = 0; y2 < size; y2++) for (var x2 = 0; x2 < size; x2++) {
+        if (!fn[y2][x2] && maskFn(mask, x2, y2)) target[y2][x2] = !target[y2][x2];
+      }
+    }
+
+    function drawFormat(target, mask) {
+      var bits = formatBits(mask);
+      function gb(i2) { return ((bits >>> i2) & 1) === 1; }
+      for (var i3 = 0; i3 <= 5; i3++) target[i3][8] = gb(i3);
+      target[7][8] = gb(6); target[8][8] = gb(7); target[8][7] = gb(8);
+      for (i3 = 9; i3 < 15; i3++) target[8][14 - i3] = gb(i3);
+      for (i3 = 0; i3 < 8; i3++) target[8][size - 1 - i3] = gb(i3);
+      for (i3 = 8; i3 < 15; i3++) target[size - 15 + i3][8] = gb(i3);
+      target[size - 8][8] = true;
+    }
+
+    function penalty(target) {
+      var p = 0, x, y, run, dark = 0;
+      /* N1 가로/세로 5칸 이상 같은 색 */
+      for (y = 0; y < size; y++) {
+        run = 1;
+        for (x = 1; x < size; x++) {
+          if (target[y][x] === target[y][x - 1]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      for (x = 0; x < size; x++) {
+        run = 1;
+        for (y = 1; y < size; y++) {
+          if (target[y][x] === target[y - 1][x]) { run++; if (run === 5) p += 3; else if (run > 5) p++; }
+          else run = 1;
+        }
+      }
+      /* N2 2x2 같은 색 */
+      for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) {
+        var c = target[y][x];
+        if (c === target[y][x + 1] && c === target[y + 1][x] && c === target[y + 1][x + 1]) p += 3;
+      }
+      /* N3 파인더 유사 패턴 */
+      var pat = [true, false, true, true, true, false, true];
+      function hit(get, i, n) {
+        for (var k = 0; k < 7; k++) if (get(i + k, n) !== pat[k]) return false;
+        var before = true, after = true;
+        for (var b4 = 1; b4 <= 4; b4++) { if (i - b4 >= 0 && get(i - b4, n)) before = false; if (i + 6 + b4 < size && get(i + 6 + b4, n)) after = false; }
+        return before || after;
+      }
+      var getRow = function (i, yy) { return target[yy][i]; };
+      var getCol = function (i, xx) { return target[i][xx]; };
+      for (y = 0; y < size; y++) for (x = 0; x + 6 < size; x++) if (hit(getRow, x, y)) p += 40;
+      for (x = 0; x < size; x++) for (y = 0; y + 6 < size; y++) if (hit(getCol, y, x)) p += 40;
+      /* N4 어두운 칸 비율 */
+      for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (target[y][x]) dark++;
+      var totalm = size * size;
+      var ratio = Math.abs(dark * 20 - totalm * 10) / totalm;
+      p += Math.floor(ratio) * 10;
+      return p;
+    }
+
+    if (typeof maskSel === 'number') {
+      applyMask(maskSel, mod); drawFormat(mod, maskSel);
+      return { size: size, version: ver, mask: maskSel, modules: mod };
+    }
+
+    var best = null, bestP = Infinity, bestMk = 0;
+    for (var mk = 0; mk < 8; mk++) {
+      var trial = grid(size, false);
+      for (var y3 = 0; y3 < size; y3++) for (var x3 = 0; x3 < size; x3++) trial[y3][x3] = mod[y3][x3];
+      applyMask(mk, trial); drawFormat(trial, mk);
+      var pp = penalty(trial);
+      if (pp < bestP) { bestP = pp; best = trial; bestMk = mk; }
+    }
+    return { size: size, version: ver, mask: bestMk, modules: best, penalty: bestP };
+  }
+
+  /* SVG 문자열로 (테두리 여백 quiet zone 포함) */
+  function svg(matrix, opts) {
+    opts = opts || {};
+    var q = opts.quiet == null ? 4 : opts.quiet;
+    var n = matrix.size, total = n + q * 2;
+    var parts = [], d = '';
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (matrix.modules[y][x]) d += 'M' + (x + q) + ',' + (y + q) + 'h1v1h-1z';
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + total + ' ' + total + '" shape-rendering="crispEdges" role="img" aria-label="QR">' +
+      '<rect width="' + total + '" height="' + total + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+  }
+
+  return { encode: encode, svg: svg, dataCodewords: dataCodewords, utf8: utf8 };
+})();
+
+if (typeof module !== 'undefined') module.exports = QR;
+</script>
+<script>/* ===== 화면 문구 · 17개국어 ===== */
+var LANGS = [
+  ['ko', '한국어'], ['en', 'English (영어)'], ['ja', '日本語 (일본어)'], ['zh', '中文(简体) (중국어 간체)'],
+  ['zh-TW', '中文(繁體) (중국어 번체)'], ['es', 'Español (스페인어)'], ['fr', 'Français (프랑스어)'],
+  ['de', 'Deutsch (독일어)'], ['vi', 'Tiếng Việt (베트남어)'], ['th', 'ไทย (태국어)'],
+  ['id', 'Bahasa Indonesia (인도네시아어)'], ['pt', 'Português (포르투갈어)'], ['it', 'Italiano (이탈리아어)'],
+  ['ru', 'Русский (러시아어)'], ['ar', 'العربية (아랍어)'], ['hi', 'हिन्दी (힌디어)'], ['mn', 'Монгол (몽골어)']
+];
+
+var T = {
+  ko: {
+    appName: '🪪 명함 메이커',
+    tagline: '상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. PNG 저장과 인쇄·PDF까지 한 화면에서.',
+    sec1: '명함에 넣을 내용', sec1s: '비워 둔 칸은 명함에서 빠집니다.',
+    lShop: '상호 · 브랜드명', phShop: '예) 피클 카페',
+    lSlogan: '슬로건', phSlogan: '예) 매일 한 잔, 천천히',
+    lName: '이름', phName: '예) 김대표',
+    lRole: '직함', phRole: '예) 대표 · CEO',
+    lPhone: '전화번호', phPhone: '예) 010-1234-5678',
+    lEmail: '이메일', phEmail: '예) hello@example.com',
+    lSite: '웹사이트 · QR 주소', phSite: '예) example.com',
+    lLogo: '로고', phLogo: '예) ☕ 또는 PC',
+    logoPick: '내 로고 이미지 올리기', logoClear: '기본 로고로',
+    hiddenNote: '전화번호와 이메일은 비워 두면 명함에서 빠집니다. 로고 글자를 비우면 상호 첫 글자가 들어갑니다.',
+    sec2: '명함 스타일', sec2s: '다섯 가지 중 하나를 고르면 미리보기에 바로 적용됩니다.',
+    st1: '모던 네이비', st1d: '짙은 네이비 · 민트',
+    st2: '밝은 대비 화이트', st2d: '아이보리 · 네이비',
+    st3: '따뜻한 카페 · 공방', st3d: '크림 · 테라코타',
+    st4: '신뢰감 오피스', st4d: '슬레이트 · 블루',
+    st5: '산뜻한 크리에이터', st5d: '에메랄드 · 그린',
+    sec3: '미리보기', sec4: '저장 · 인쇄',
+    sec4s: '이미지는 1800×1000px(90×50mm 인쇄 비율)로 저장됩니다.',
+    savePng: '명함 이미지(PNG) 저장', printPdf: '인쇄하기 / PDF 저장',
+    fileNote: '파일 이름',
+    qrHint: '주소를 넣으면 오른쪽 흰 패널에 실제로 스캔되는 QR이 바로 만들어집니다.',
+    qrEmpty: '주소를 넣으면 오른쪽에 QR이 생깁니다.',
+    qrLong: '주소가 너무 길어 QR을 만들지 못했습니다. 조금 짧게 바꿔 주세요.',
+    reset: '초기화', resetQ: '입력한 내용을 지우고 처음 상태로 돌아갈까요?', yes: '지우기', no: '그대로 두기',
+    fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
+    foot: '입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.',
+    manT: '사용 설명서 · Q&A', manSub: '3단계 사용법과 자주 묻는 질문',
+    manS1: '상호·이름·연락처를 넣으면 오른쪽 미리보기가 바로 바뀝니다. 전화·이메일을 비우면 그 줄이 빠집니다.',
+    manS2: '다섯 가지 스타일 중 마음에 드는 것을 고르고, 로고 글자나 내 이미지를 넣어 완성하세요.',
+    manS3: '명함 이미지(PNG) 저장을 누르면 1800×1000px 파일이 내려받아집니다. 종이로 인쇄하려면 인쇄하기 / PDF 저장을 쓰세요.',
+    manQ1: '어디에 저장되나요?',
+    manA1: '서버가 아니라 이 기기 브라우저에만 저장됩니다(로그인 없음). 브라우저 기록을 지우면 입력값이 사라지니, 만든 PNG 파일을 따로 보관해 두세요.',
+    manQ2: '저장한 이미지로 실제 인쇄가 되나요?',
+    manA2: '됩니다. 1800×1000px이 90×50mm 비율이라 인쇄소에 그대로 보내면 됩니다. 재단 여백을 고려해 글자는 가장자리에서 조금 안쪽에 두었습니다.',
+    manQ3: 'QR은 어디로 연결되나요?',
+    manA3: '웹사이트 칸에 넣은 주소로 연결됩니다. 주소를 고치면 QR도 바로 새로 만들어지니, 이미 인쇄한 명함은 다시 인쇄해야 합니다.',
+    manQ4: '아이폰에서 이미지 저장이 안 돼요.',
+    manA4: '사파리는 내려받기를 막는 경우가 있습니다. 인쇄하기 → PDF로 저장을 쓰거나, 저장된 이미지를 길게 눌러 사진 앱에 저장해 주세요.',
+    tSaved: '저장했습니다: {n}', tSaveFail: '저장이 안 되면 인쇄하기 → PDF로 저장을 써 주세요.',
+    tLogoDone: '로고 이미지를 넣었습니다.', tLogoFail: '이미지 파일을 읽지 못했습니다. 다른 사진으로 해 보세요.'
+  },
+  en: {
+    appName: '🪪 Business card maker',
+    tagline: 'A few fields and your 90×50mm card is ready. Save as PNG, print or save as PDF on one screen.',
+    sec1: 'What goes on the card', sec1s: 'Any field you leave empty is left off the card.',
+    lShop: 'Business · brand name', phShop: 'e.g. Pickle Cafe',
+    lSlogan: 'Slogan', phSlogan: 'e.g. One cup, slowly',
+    lName: 'Name', phName: 'e.g. Kim',
+    lRole: 'Title', phRole: 'e.g. Owner · CEO',
+    lPhone: 'Phone', phPhone: 'e.g. 010-1234-5678',
+    lEmail: 'Email', phEmail: 'e.g. hello@example.com',
+    lSite: 'Website · QR address', phSite: 'e.g. example.com',
+    lLogo: 'Logo', phLogo: 'e.g. ☕ or PC',
+    logoPick: 'Upload my logo', logoClear: 'Use default logo',
+    hiddenNote: 'Phone and email are left off when empty. With no logo text, the first letter of the business name is used.',
+    sec2: 'Card style', sec2s: 'Pick one of five styles and it applies to the preview right away.',
+    st1: 'Modern navy', st1d: 'Deep navy · mint',
+    st2: 'Bright white', st2d: 'Ivory · navy',
+    st3: 'Warm cafe · studio', st3d: 'Cream · terracotta',
+    st4: 'Trusted office', st4d: 'Slate · blue',
+    st5: 'Fresh creator', st5d: 'Emerald · green',
+    sec3: 'Preview', sec4: 'Save · print',
+    sec4s: 'The image is saved at 1800×1000px, the 90×50mm print ratio.',
+    savePng: 'Save card image (PNG)', printPdf: 'Print / save as PDF',
+    fileNote: 'File name',
+    qrHint: 'Type an address and a real, scannable QR code appears in the white panel.',
+    qrEmpty: 'Add an address to get a QR code on the right.',
+    qrLong: 'The address is too long for a QR code. Please shorten it a little.',
+    reset: 'Start over', resetQ: 'Clear what you entered and go back to the start?', yes: 'Clear', no: 'Keep it',
+    fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
+    foot: 'What you enter is not sent to a server; it stays in this device’s browser only.',
+    manT: 'How to use · Q&A', manSub: 'Three steps and common questions',
+    manS1: 'Fill in the business, name and contacts and the preview changes as you type. Empty phone or email lines are dropped.',
+    manS2: 'Choose one of the five styles, then add a logo letter or your own image.',
+    manS3: 'Tap Save card image (PNG) to download a 1800×1000px file. For paper, use Print / save as PDF.',
+    manQ1: 'Where is it saved?',
+    manA1: 'Only in this device’s browser, not on a server, and there is no login. Clearing browser data erases what you typed, so keep the PNG file you made.',
+    manQ2: 'Can I print the saved image?',
+    manA2: 'Yes. 1800×1000px is the 90×50mm ratio, so it goes straight to a print shop. Text is kept a little inside the edge for the trim margin.',
+    manQ3: 'Where does the QR code lead?',
+    manA3: 'To the address in the website field. Editing the address rebuilds the QR at once, so a card already printed needs printing again.',
+    manQ4: 'Saving does not work on my iPhone.',
+    manA4: 'Safari sometimes blocks downloads. Use Print → save as PDF, or press and hold the image to save it to Photos.',
+    tSaved: 'Saved: {n}', tSaveFail: 'If saving fails, use Print → save as PDF.',
+    tLogoDone: 'Logo image added.', tLogoFail: 'That image could not be read. Please try another file.'
+  },
+  ja: {
+    appName: '🪪 名刺メーカー',
+    tagline: '会社名と名前を入れるだけで 90×50mm の名刺ができます。PNG 保存・印刷・PDF 保存まで 1 画面で。',
+    sec1: '名刺に入れる内容', sec1s: '空欄の項目は名刺に入りません。',
+    lShop: '店名・ブランド名', phShop: '例）ピクルカフェ',
+    lSlogan: 'スローガン', phSlogan: '例）毎日一杯、ゆっくりと',
+    lName: '名前', phName: '例）金代表',
+    lRole: '役職', phRole: '例）代表・CEO',
+    lPhone: '電話番号', phPhone: '例）010-1234-5678',
+    lEmail: 'メール', phEmail: '例）hello@example.com',
+    lSite: 'ウェブサイト・QR のアドレス', phSite: '例）example.com',
+    lLogo: 'ロゴ', phLogo: '例）☕ または PC',
+    logoPick: '自分のロゴ画像を選ぶ', logoClear: '既定のロゴに戻す',
+    hiddenNote: '電話番号とメールは空欄なら名刺から外れます。ロゴ文字が空なら店名の 1 文字目を使います。',
+    sec2: '名刺のスタイル', sec2s: '5 つから選ぶとプレビューにすぐ反映されます。',
+    st1: 'モダンネイビー', st1d: '濃紺・ミント',
+    st2: '明るいホワイト', st2d: 'アイボリー・紺',
+    st3: '温かいカフェ・工房', st3d: 'クリーム・テラコッタ',
+    st4: '信頼のオフィス', st4d: 'スレート・ブルー',
+    st5: '爽やかクリエイター', st5d: 'エメラルド・グリーン',
+    sec3: 'プレビュー', sec4: '保存・印刷',
+    sec4s: '画像は 1800×1000px（90×50mm の印刷比率）で保存されます。',
+    savePng: '名刺画像（PNG）を保存', printPdf: '印刷 / PDF 保存',
+    fileNote: 'ファイル名',
+    qrHint: 'アドレスを入れると、右の白いパネルに実際に読み取れる QR がすぐ表示されます。',
+    qrEmpty: 'アドレスを入れると右に QR ができます。',
+    qrLong: 'アドレスが長すぎて QR を作れません。少し短くしてください。',
+    reset: '最初から', resetQ: '入力した内容を消して最初の状態に戻しますか？', yes: '消す', no: 'そのまま',
+    fsLab: '文字サイズ', langLab: '言語', top: '先頭', bottom: '最後',
+    foot: '入力した内容はサーバーに送られず、この端末のブラウザだけに保存されます。',
+    manT: '使い方・Q&A', manSub: '3 ステップとよくある質問',
+    manS1: '店名・名前・連絡先を入れると右のプレビューがすぐ変わります。電話・メールを空欄にすると行が消えます。',
+    manS2: '5 つのスタイルから選び、ロゴの文字か自分の画像を入れて仕上げます。',
+    manS3: '「名刺画像（PNG）を保存」を押すと 1800×1000px のファイルが落ちてきます。紙に刷るなら「印刷 / PDF 保存」を使ってください。',
+    manQ1: 'どこに保存されますか？',
+    manA1: 'サーバーではなく、この端末のブラウザだけに保存されます（ログインなし）。ブラウザのデータを消すと入力が消えるので、作った PNG は別に保管してください。',
+    manQ2: '保存した画像で印刷できますか？',
+    manA2: 'できます。1800×1000px は 90×50mm の比率なので、そのまま印刷所に出せます。断裁の余白を考え、文字は端から少し内側に置いています。',
+    manQ3: 'QR はどこにつながりますか？',
+    manA3: 'ウェブサイト欄のアドレスにつながります。アドレスを直すと QR もすぐ作り直されるので、印刷済みの名刺は刷り直してください。',
+    manQ4: 'iPhone で画像が保存できません。',
+    manA4: 'Safari がダウンロードを止めることがあります。「印刷 → PDF に保存」を使うか、画像を長押しして写真に保存してください。',
+    tSaved: '保存しました: {n}', tSaveFail: '保存できないときは「印刷 → PDF に保存」を使ってください。',
+    tLogoDone: 'ロゴ画像を入れました。', tLogoFail: '画像を読めませんでした。別の写真で試してください。'
+  },
+  zh: {
+    appName: '🪪 名片制作',
+    tagline: '填入店名和姓名几个格子，90×50mm 名片就完成了。保存 PNG、打印或存 PDF 都在一个页面。',
+    sec1: '名片上的内容', sec1s: '留空的格子不会出现在名片上。',
+    lShop: '店名 · 品牌名', phShop: '例）皮克咖啡馆',
+    lSlogan: '标语', phSlogan: '例）每天一杯，慢慢喝',
+    lName: '姓名', phName: '例）金代表',
+    lRole: '职位', phRole: '例）代表 · CEO',
+    lPhone: '电话', phPhone: '例）010-1234-5678',
+    lEmail: '邮箱', phEmail: '例）hello@example.com',
+    lSite: '网站 · QR 地址', phSite: '例）example.com',
+    lLogo: '标志', phLogo: '例）☕ 或 PC',
+    logoPick: '上传我的标志图片', logoClear: '换回默认标志',
+    hiddenNote: '电话和邮箱留空就会从名片上去掉。标志文字留空时使用店名的第一个字。',
+    sec2: '名片样式', sec2s: '从五种里选一个，预览会立刻改变。',
+    st1: '现代深蓝', st1d: '深蓝 · 薄荷',
+    st2: '明亮白', st2d: '象牙 · 深蓝',
+    st3: '温暖咖啡 · 工作室', st3d: '奶油 · 陶土',
+    st4: '可靠办公', st4d: '石板灰 · 蓝',
+    st5: '清新创作', st5d: '祖母绿 · 绿',
+    sec3: '预览', sec4: '保存 · 打印',
+    sec4s: '图片以 1800×1000px（90×50mm 印刷比例）保存。',
+    savePng: '保存名片图片（PNG）', printPdf: '打印 / 存为 PDF',
+    fileNote: '文件名',
+    qrHint: '填入地址后，右侧白色面板会立刻画出能被真正扫描的 QR 码。',
+    qrEmpty: '填入地址后右侧就会出现 QR 码。',
+    qrLong: '地址太长，无法生成 QR 码。请稍微缩短。',
+    reset: '重来', resetQ: '要清空已填内容，回到开始状态吗？', yes: '清空', no: '保留',
+    fsLab: '字号', langLab: '语言', top: '顶部', bottom: '底部',
+    foot: '填写的内容不会发到服务器，只保存在这台设备的浏览器里。',
+    manT: '使用说明 · 问答', manSub: '三步用法与常见问题',
+    manS1: '填入店名、姓名和联系方式，右侧预览会马上改变。电话、邮箱留空时那一行会消失。',
+    manS2: '从五种样式中挑一个，再放入标志文字或自己的图片就完成了。',
+    manS3: '按下「保存名片图片（PNG）」会下载 1800×1000px 的文件。要印在纸上，请用「打印 / 存为 PDF」。',
+    manQ1: '保存在哪里？',
+    manA1: '不在服务器，只保存在这台设备的浏览器里（无需登录）。清除浏览器数据后填写的内容会消失，请把做好的 PNG 另存一份。',
+    manQ2: '保存的图片可以真的去印刷吗？',
+    manA2: '可以。1800×1000px 就是 90×50mm 的比例，直接交给印刷店即可。文字离边缘留了裁切余量。',
+    manQ3: 'QR 码通向哪里？',
+    manA3: '通向网站格子里填的地址。改了地址 QR 会马上重做，所以已经印好的名片需要重印。',
+    manQ4: 'iPhone 上存不了图片。',
+    manA4: 'Safari 有时会阻止下载。请用「打印 → 存为 PDF」，或者长按图片存到相册。',
+    tSaved: '已保存：{n}', tSaveFail: '存不下来的话，请用「打印 → 存为 PDF」。',
+    tLogoDone: '已放入标志图片。', tLogoFail: '读不出这个图片文件，请换一张试试。'
+  },
+  'zh-TW': {
+    appName: '🪪 名片製作',
+    tagline: '填入店名與姓名幾個欄位，90×50mm 名片就完成了。PNG 儲存、列印或存 PDF 都在同一個畫面。',
+    sec1: '名片上的內容', sec1s: '留空的欄位不會出現在名片上。',
+    lShop: '店名 · 品牌名', phShop: '例）皮克咖啡館',
+    lSlogan: '標語', phSlogan: '例）每天一杯，慢慢喝',
+    lName: '姓名', phName: '例）金代表',
+    lRole: '職稱', phRole: '例）代表 · CEO',
+    lPhone: '電話', phPhone: '例）010-1234-5678',
+    lEmail: '電子郵件', phEmail: '例）hello@example.com',
+    lSite: '網站 · QR 網址', phSite: '例）example.com',
+    lLogo: '標誌', phLogo: '例）☕ 或 PC',
+    logoPick: '上傳我的標誌圖片', logoClear: '換回預設標誌',
+    hiddenNote: '電話與電子郵件留空就會從名片移除。標誌文字留空時使用店名的第一個字。',
+    sec2: '名片樣式', sec2s: '從五種中選一種，預覽立刻套用。',
+    st1: '現代深藍', st1d: '深藍 · 薄荷',
+    st2: '明亮白', st2d: '象牙 · 深藍',
+    st3: '溫暖咖啡 · 工作室', st3d: '奶油 · 陶土',
+    st4: '可信賴辦公', st4d: '石板灰 · 藍',
+    st5: '清新創作', st5d: '祖母綠 · 綠',
+    sec3: '預覽', sec4: '儲存 · 列印',
+    sec4s: '圖片以 1800×1000px（90×50mm 列印比例）儲存。',
+    savePng: '儲存名片圖片（PNG）', printPdf: '列印 / 存成 PDF',
+    fileNote: '檔案名稱',
+    qrHint: '填入網址，右側白色面板立刻畫出真正可掃描的 QR 碼。',
+    qrEmpty: '填入網址，右側就會出現 QR 碼。',
+    qrLong: '網址太長，無法產生 QR 碼。請稍微縮短。',
+    reset: '重來', resetQ: '要清空已填內容，回到一開始嗎？', yes: '清空', no: '保留',
+    fsLab: '字級', langLab: '語言', top: '最上方', bottom: '最下方',
+    foot: '填寫的內容不會送到伺服器，只存在這台裝置的瀏覽器裡。',
+    manT: '使用說明 · 問答', manSub: '三個步驟與常見問題',
+    manS1: '填入店名、姓名與聯絡方式，右側預覽馬上改變。電話或電子郵件留空時那一行會消失。',
+    manS2: '從五種樣式中挑一種，再放入標誌文字或自己的圖片。',
+    manS3: '按下儲存名片圖片（PNG）會下載 1800×1000px 的檔案。要印在紙上請用列印 / 存成 PDF。',
+    manQ1: '儲存在哪裡？',
+    manA1: '不在伺服器，只在這台裝置的瀏覽器裡（不用登入）。清除瀏覽器資料就會消失，請把做好的 PNG 另外保存。',
+    manQ2: '儲存的圖片可以真的印嗎？',
+    manA2: '可以。1800×1000px 就是 90×50mm 的比例，可以直接交給印刷廠。文字離邊緣留了裁切餘裕。',
+    manQ3: 'QR 碼連到哪裡？',
+    manA3: '連到網站欄位填的網址。改了網址 QR 會立刻重做，所以已經印好的名片需要重印。',
+    manQ4: 'iPhone 上存不了圖片。',
+    manA4: 'Safari 有時會阻擋下載。請用列印 → 存成 PDF，或長按圖片存到相簿。',
+    tSaved: '已儲存：{n}', tSaveFail: '存不下來時，請用列印 → 存成 PDF。',
+    tLogoDone: '已加入標誌圖片。', tLogoFail: '讀不到這個圖片檔，請換一張試試。'
+  },
+  es: {
+    appName: '🪪 Creador de tarjetas',
+    tagline: 'Con unos campos tu tarjeta de 90×50 mm está lista. Guarda en PNG, imprime o guarda en PDF en una sola pantalla.',
+    sec1: 'Qué lleva la tarjeta', sec1s: 'El campo que dejes vacío no aparece en la tarjeta.',
+    lShop: 'Nombre comercial · marca', phShop: 'p. ej. Café Pickle',
+    lSlogan: 'Lema', phSlogan: 'p. ej. Una taza, sin prisa',
+    lName: 'Nombre', phName: 'p. ej. Kim',
+    lRole: 'Cargo', phRole: 'p. ej. Dueño · CEO',
+    lPhone: 'Teléfono', phPhone: 'p. ej. 010-1234-5678',
+    lEmail: 'Correo', phEmail: 'p. ej. hello@example.com',
+    lSite: 'Sitio web · dirección del QR', phSite: 'p. ej. example.com',
+    lLogo: 'Logotipo', phLogo: 'p. ej. ☕ o PC',
+    logoPick: 'Subir mi logotipo', logoClear: 'Volver al logotipo básico',
+    hiddenNote: 'El teléfono y el correo se quitan si están vacíos. Sin texto de logotipo se usa la primera letra del nombre.',
+    sec2: 'Estilo de la tarjeta', sec2s: 'Elige uno de los cinco y se aplica al instante en la vista previa.',
+    st1: 'Azul marino moderno', st1d: 'Azul profundo · menta',
+    st2: 'Blanco luminoso', st2d: 'Marfil · azul marino',
+    st3: 'Café · taller cálido', st3d: 'Crema · terracota',
+    st4: 'Oficina de confianza', st4d: 'Pizarra · azul',
+    st5: 'Creador fresco', st5d: 'Esmeralda · verde',
+    sec3: 'Vista previa', sec4: 'Guardar · imprimir',
+    sec4s: 'La imagen se guarda a 1800×1000 px, la proporción de impresión 90×50 mm.',
+    savePng: 'Guardar imagen (PNG)', printPdf: 'Imprimir / guardar en PDF',
+    fileNote: 'Nombre del archivo',
+    qrHint: 'Escribe una dirección y en el panel blanco aparece al instante un QR que se puede escanear de verdad.',
+    qrEmpty: 'Añade una dirección para tener el QR a la derecha.',
+    qrLong: 'La dirección es demasiado larga para el QR. Acórtala un poco.',
+    reset: 'Empezar de nuevo', resetQ: '¿Borrar lo escrito y volver al inicio?', yes: 'Borrar', no: 'Dejarlo',
+    fsLab: 'Tamaño del texto', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
+    foot: 'Lo que escribes no se envía a ningún servidor: queda solo en el navegador de este dispositivo.',
+    manT: 'Cómo se usa · preguntas', manSub: 'Tres pasos y dudas frecuentes',
+    manS1: 'Escribe el negocio, el nombre y los contactos y la vista previa cambia al momento. Las líneas vacías de teléfono o correo se quitan.',
+    manS2: 'Elige uno de los cinco estilos y añade una letra de logotipo o tu propia imagen.',
+    manS3: 'Pulsa Guardar imagen (PNG) para descargar un archivo de 1800×1000 px. Para papel usa Imprimir / guardar en PDF.',
+    manQ1: '¿Dónde se guarda?',
+    manA1: 'Solo en el navegador de este dispositivo, no en un servidor, y sin registro. Si borras los datos del navegador se pierde lo escrito, así que conserva el PNG.',
+    manQ2: '¿Sirve la imagen para imprimir de verdad?',
+    manA2: 'Sí. 1800×1000 px es la proporción 90×50 mm, así que va directa a la imprenta. El texto queda algo hacia dentro por el margen de corte.',
+    manQ3: '¿A dónde lleva el QR?',
+    manA3: 'A la dirección del campo del sitio web. Si la cambias, el QR se rehace al instante, así que una tarjeta ya impresa hay que reimprimirla.',
+    manQ4: 'En mi iPhone no se guarda la imagen.',
+    manA4: 'Safari a veces bloquea la descarga. Usa Imprimir → guardar en PDF, o mantén pulsada la imagen para guardarla en Fotos.',
+    tSaved: 'Guardado: {n}', tSaveFail: 'Si no se guarda, usa Imprimir → guardar en PDF.',
+    tLogoDone: 'Logotipo añadido.', tLogoFail: 'No se pudo leer esa imagen. Prueba con otro archivo.'
+  },
+  fr: {
+    appName: '🪪 Créateur de cartes de visite',
+    tagline: 'Quelques champs et votre carte 90×50 mm est prête. Enregistrement PNG, impression ou PDF sur un seul écran.',
+    sec1: 'Ce qui figure sur la carte', sec1s: 'Un champ laissé vide n’apparaît pas sur la carte.',
+    lShop: 'Nom · marque', phShop: 'ex. Café Pickle',
+    lSlogan: 'Slogan', phSlogan: 'ex. Une tasse, sans hâte',
+    lName: 'Nom', phName: 'ex. Kim',
+    lRole: 'Fonction', phRole: 'ex. Gérant · CEO',
+    lPhone: 'Téléphone', phPhone: 'ex. 010-1234-5678',
+    lEmail: 'E-mail', phEmail: 'ex. hello@example.com',
+    lSite: 'Site web · adresse du QR', phSite: 'ex. example.com',
+    lLogo: 'Logo', phLogo: 'ex. ☕ ou PC',
+    logoPick: 'Importer mon logo', logoClear: 'Revenir au logo de base',
+    hiddenNote: 'Le téléphone et l’e-mail disparaissent s’ils sont vides. Sans texte de logo, la première lettre du nom sert de logo.',
+    sec2: 'Style de la carte', sec2s: 'Choisissez un des cinq styles : l’aperçu change aussitôt.',
+    st1: 'Bleu nuit moderne', st1d: 'Bleu profond · menthe',
+    st2: 'Blanc lumineux', st2d: 'Ivoire · bleu nuit',
+    st3: 'Café · atelier chaleureux', st3d: 'Crème · terracotta',
+    st4: 'Bureau de confiance', st4d: 'Ardoise · bleu',
+    st5: 'Créatif frais', st5d: 'Émeraude · vert',
+    sec3: 'Aperçu', sec4: 'Enregistrer · imprimer',
+    sec4s: 'L’image est enregistrée en 1800×1000 px, le format d’impression 90×50 mm.',
+    savePng: 'Enregistrer l’image (PNG)', printPdf: 'Imprimer / enregistrer en PDF',
+    fileNote: 'Nom du fichier',
+    qrHint: 'Saisissez une adresse : un QR réellement scannable apparaît aussitôt dans le panneau blanc.',
+    qrEmpty: 'Ajoutez une adresse pour obtenir le QR à droite.',
+    qrLong: 'L’adresse est trop longue pour le QR. Raccourcissez-la un peu.',
+    reset: 'Recommencer', resetQ: 'Effacer ce qui est saisi et revenir au début ?', yes: 'Effacer', no: 'Garder',
+    fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
+    foot: 'Ce que vous saisissez n’est pas envoyé à un serveur : cela reste dans le navigateur de cet appareil.',
+    manT: 'Mode d’emploi · questions', manSub: 'Trois étapes et questions fréquentes',
+    manS1: 'Renseignez le commerce, le nom et les contacts : l’aperçu change aussitôt. Les lignes téléphone ou e-mail vides sont retirées.',
+    manS2: 'Choisissez un des cinq styles, puis ajoutez une lettre de logo ou votre propre image.',
+    manS3: 'Appuyez sur Enregistrer l’image (PNG) pour télécharger un fichier 1800×1000 px. Pour le papier, utilisez Imprimer / enregistrer en PDF.',
+    manQ1: 'Où est-ce enregistré ?',
+    manA1: 'Uniquement dans le navigateur de cet appareil, pas sur un serveur, sans compte. Effacer les données du navigateur efface la saisie : gardez le fichier PNG.',
+    manQ2: 'L’image permet-elle une vraie impression ?',
+    manA2: 'Oui. 1800×1000 px correspond au format 90×50 mm : elle part directement chez l’imprimeur. Le texte reste un peu à l’intérieur pour le fond perdu.',
+    manQ3: 'Où mène le QR ?',
+    manA3: 'À l’adresse du champ site web. Si vous la modifiez, le QR est refait aussitôt : une carte déjà imprimée doit être réimprimée.',
+    manQ4: 'L’enregistrement ne marche pas sur mon iPhone.',
+    manA4: 'Safari bloque parfois le téléchargement. Utilisez Imprimer → enregistrer en PDF, ou appuyez longuement sur l’image pour l’enregistrer dans Photos.',
+    tSaved: 'Enregistré : {n}', tSaveFail: 'Si l’enregistrement échoue, utilisez Imprimer → enregistrer en PDF.',
+    tLogoDone: 'Logo ajouté.', tLogoFail: 'Cette image n’a pas pu être lue. Essayez un autre fichier.'
+  },
+  de: {
+    appName: '🪪 Visitenkarten-Maker',
+    tagline: 'Ein paar Felder und die Karte im Format 90×50 mm ist fertig. PNG speichern, drucken oder als PDF speichern auf einem Bildschirm.',
+    sec1: 'Was auf die Karte kommt', sec1s: 'Leere Felder erscheinen nicht auf der Karte.',
+    lShop: 'Firmen- · Markenname', phShop: 'z. B. Café Pickle',
+    lSlogan: 'Slogan', phSlogan: 'z. B. Eine Tasse, in Ruhe',
+    lName: 'Name', phName: 'z. B. Kim',
+    lRole: 'Funktion', phRole: 'z. B. Inhaber · CEO',
+    lPhone: 'Telefon', phPhone: 'z. B. 010-1234-5678',
+    lEmail: 'E-Mail', phEmail: 'z. B. hello@example.com',
+    lSite: 'Website · QR-Adresse', phSite: 'z. B. example.com',
+    lLogo: 'Logo', phLogo: 'z. B. ☕ oder PC',
+    logoPick: 'Eigenes Logo hochladen', logoClear: 'Standardlogo verwenden',
+    hiddenNote: 'Telefon und E-Mail entfallen, wenn sie leer sind. Ohne Logotext erscheint der erste Buchstabe des Namens.',
+    sec2: 'Kartenstil', sec2s: 'Einen von fünf Stilen wählen, die Vorschau ändert sich sofort.',
+    st1: 'Modernes Marineblau', st1d: 'Tiefes Blau · Minze',
+    st2: 'Helles Weiß', st2d: 'Elfenbein · Marine',
+    st3: 'Warmes Café · Atelier', st3d: 'Creme · Terrakotta',
+    st4: 'Vertrauensvolles Büro', st4d: 'Schiefer · Blau',
+    st5: 'Frischer Kreativer', st5d: 'Smaragd · Grün',
+    sec3: 'Vorschau', sec4: 'Speichern · Drucken',
+    sec4s: 'Das Bild wird mit 1800×1000 px gespeichert, dem Druckformat 90×50 mm.',
+    savePng: 'Kartenbild (PNG) speichern', printPdf: 'Drucken / als PDF speichern',
+    fileNote: 'Dateiname',
+    qrHint: 'Adresse eingeben – im weißen Feld erscheint sofort ein echt scanbarer QR-Code.',
+    qrEmpty: 'Adresse eingeben, dann erscheint rechts der QR-Code.',
+    qrLong: 'Die Adresse ist für den QR-Code zu lang. Bitte etwas kürzen.',
+    reset: 'Neu starten', resetQ: 'Alle Eingaben löschen und von vorn beginnen?', yes: 'Löschen', no: 'Behalten',
+    fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
+    foot: 'Eingaben gehen an keinen Server, sondern bleiben nur im Browser dieses Geräts.',
+    manT: 'Anleitung · Fragen', manSub: 'Drei Schritte und häufige Fragen',
+    manS1: 'Firma, Name und Kontakte eintragen – die Vorschau ändert sich sofort. Leere Telefon- oder E-Mail-Zeilen entfallen.',
+    manS2: 'Einen der fünf Stile wählen, dann Logobuchstaben oder ein eigenes Bild hinzufügen.',
+    manS3: 'Kartenbild (PNG) speichern lädt eine Datei mit 1800×1000 px herunter. Für Papier Drucken / als PDF speichern verwenden.',
+    manQ1: 'Wo wird das gespeichert?',
+    manA1: 'Nur im Browser dieses Geräts, nicht auf einem Server, ohne Anmeldung. Beim Löschen der Browserdaten sind die Eingaben weg – die PNG-Datei getrennt aufbewahren.',
+    manQ2: 'Lässt sich das Bild wirklich drucken?',
+    manA2: 'Ja. 1800×1000 px entspricht dem Verhältnis 90×50 mm und geht direkt an die Druckerei. Der Text liegt wegen des Beschnitts etwas innerhalb.',
+    manQ3: 'Wohin führt der QR-Code?',
+    manA3: 'Zu der Adresse im Website-Feld. Ändert sich die Adresse, wird der Code sofort neu erzeugt – bereits gedruckte Karten müssen neu gedruckt werden.',
+    manQ4: 'Auf dem iPhone lässt sich das Bild nicht speichern.',
+    manA4: 'Safari blockiert manchmal Downloads. Drucken → als PDF speichern nutzen oder das Bild lange drücken und in Fotos sichern.',
+    tSaved: 'Gespeichert: {n}', tSaveFail: 'Wenn das Speichern scheitert, Drucken → als PDF speichern nutzen.',
+    tLogoDone: 'Logo hinzugefügt.', tLogoFail: 'Das Bild konnte nicht gelesen werden. Bitte eine andere Datei versuchen.'
+  },
+  vi: {
+    appName: '🪪 Tạo danh thiếp',
+    tagline: 'Chỉ vài ô thông tin là có danh thiếp 90×50mm. Lưu PNG, in hoặc lưu PDF trong một màn hình.',
+    sec1: 'Nội dung trên danh thiếp', sec1s: 'Ô nào để trống sẽ không hiện trên danh thiếp.',
+    lShop: 'Tên cửa hàng · thương hiệu', phShop: 'ví dụ: Quán Pickle',
+    lSlogan: 'Khẩu hiệu', phSlogan: 'ví dụ: Mỗi ngày một ly, thật chậm',
+    lName: 'Tên', phName: 'ví dụ: Kim',
+    lRole: 'Chức danh', phRole: 'ví dụ: Giám đốc · CEO',
+    lPhone: 'Điện thoại', phPhone: 'ví dụ: 010-1234-5678',
+    lEmail: 'Email', phEmail: 'ví dụ: hello@example.com',
+    lSite: 'Trang web · địa chỉ QR', phSite: 'ví dụ: example.com',
+    lLogo: 'Logo', phLogo: 'ví dụ: ☕ hoặc PC',
+    logoPick: 'Tải logo của tôi lên', logoClear: 'Dùng logo mặc định',
+    hiddenNote: 'Điện thoại và email để trống sẽ bị bỏ. Nếu không nhập logo, chữ cái đầu của tên sẽ được dùng.',
+    sec2: 'Kiểu danh thiếp', sec2s: 'Chọn một trong năm kiểu, bản xem trước đổi ngay.',
+    st1: 'Xanh navy hiện đại', st1d: 'Navy đậm · bạc hà',
+    st2: 'Trắng sáng', st2d: 'Ngà · navy',
+    st3: 'Quán cà phê ấm áp', st3d: 'Kem · đất nung',
+    st4: 'Văn phòng tin cậy', st4d: 'Xám đá · xanh dương',
+    st5: 'Sáng tạo tươi mới', st5d: 'Ngọc lục bảo · xanh lá',
+    sec3: 'Xem trước', sec4: 'Lưu · in',
+    sec4s: 'Ảnh được lưu ở 1800×1000px, đúng tỉ lệ in 90×50mm.',
+    savePng: 'Lưu ảnh danh thiếp (PNG)', printPdf: 'In / lưu thành PDF',
+    fileNote: 'Tên tệp',
+    qrHint: 'Nhập địa chỉ là mã QR quét được thật sẽ hiện ngay ở ô trắng bên phải.',
+    qrEmpty: 'Nhập địa chỉ để có mã QR bên phải.',
+    qrLong: 'Địa chỉ quá dài để tạo mã QR. Hãy rút ngắn một chút.',
+    reset: 'Làm lại', resetQ: 'Xóa hết nội dung đã nhập và trở về ban đầu?', yes: 'Xóa', no: 'Giữ lại',
+    fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Đầu trang', bottom: 'Cuối trang',
+    foot: 'Nội dung bạn nhập không gửi lên máy chủ mà chỉ lưu trong trình duyệt của máy này.',
+    manT: 'Hướng dẫn · Hỏi đáp', manSub: 'Ba bước và câu hỏi thường gặp',
+    manS1: 'Nhập tên cửa hàng, tên và liên hệ, bản xem trước đổi ngay. Dòng điện thoại hoặc email trống sẽ biến mất.',
+    manS2: 'Chọn một trong năm kiểu, rồi thêm chữ logo hoặc ảnh của bạn.',
+    manS3: 'Bấm Lưu ảnh danh thiếp (PNG) để tải tệp 1800×1000px. Muốn in giấy, dùng In / lưu thành PDF.',
+    manQ1: 'Lưu ở đâu?',
+    manA1: 'Chỉ trong trình duyệt của máy này, không lên máy chủ và không cần đăng nhập. Xóa dữ liệu trình duyệt là mất, nên hãy giữ tệp PNG.',
+    manQ2: 'Ảnh đã lưu có in thật được không?',
+    manA2: 'Được. 1800×1000px đúng tỉ lệ 90×50mm nên gửi thẳng cho xưởng in. Chữ được đặt hơi vào trong để chừa lề cắt.',
+    manQ3: 'Mã QR dẫn đến đâu?',
+    manA3: 'Đến địa chỉ trong ô trang web. Sửa địa chỉ thì mã QR tạo lại ngay, nên danh thiếp đã in phải in lại.',
+    manQ4: 'Trên iPhone không lưu được ảnh.',
+    manA4: 'Safari đôi khi chặn tải xuống. Hãy dùng In → lưu thành PDF, hoặc nhấn giữ ảnh để lưu vào Ảnh.',
+    tSaved: 'Đã lưu: {n}', tSaveFail: 'Nếu không lưu được, hãy dùng In → lưu thành PDF.',
+    tLogoDone: 'Đã thêm logo.', tLogoFail: 'Không đọc được tệp ảnh này. Hãy thử ảnh khác.'
+  },
+  th: {
+    appName: '🪪 เครื่องทำนามบัตร',
+    tagline: 'กรอกไม่กี่ช่องก็ได้นามบัตรขนาด 90×50 มม. บันทึก PNG พิมพ์ หรือบันทึก PDF ในหน้าเดียว',
+    sec1: 'ข้อความบนนามบัตร', sec1s: 'ช่องที่เว้นว่างจะไม่แสดงบนนามบัตร',
+    lShop: 'ชื่อร้าน · แบรนด์', phShop: 'เช่น คาเฟ่พิกเกิล',
+    lSlogan: 'สโลแกน', phSlogan: 'เช่น วันละแก้ว ค่อย ๆ จิบ',
+    lName: 'ชื่อ', phName: 'เช่น คุณคิม',
+    lRole: 'ตำแหน่ง', phRole: 'เช่น เจ้าของ · CEO',
+    lPhone: 'โทรศัพท์', phPhone: 'เช่น 010-1234-5678',
+    lEmail: 'อีเมล', phEmail: 'เช่น hello@example.com',
+    lSite: 'เว็บไซต์ · ที่อยู่ QR', phSite: 'เช่น example.com',
+    lLogo: 'โลโก้', phLogo: 'เช่น ☕ หรือ PC',
+    logoPick: 'อัปโหลดโลโก้ของฉัน', logoClear: 'ใช้โลโก้เริ่มต้น',
+    hiddenNote: 'ถ้าเว้นโทรศัพท์และอีเมลว่าง บรรทัดนั้นจะหายไป ถ้าไม่ใส่ข้อความโลโก้จะใช้ตัวอักษรแรกของชื่อ',
+    sec2: 'สไตล์นามบัตร', sec2s: 'เลือกหนึ่งในห้าแบบ แล้วตัวอย่างจะเปลี่ยนทันที',
+    st1: 'เนวีสมัยใหม่', st1d: 'เนวีเข้ม · มินต์',
+    st2: 'ขาวสว่าง', st2d: 'งาช้าง · เนวี',
+    st3: 'คาเฟ่ · คราฟต์อบอุ่น', st3d: 'ครีม · เทอร์ราคอตตา',
+    st4: 'ออฟฟิศน่าเชื่อถือ', st4d: 'สเลต · น้ำเงิน',
+    st5: 'ครีเอเตอร์สดใส', st5d: 'มรกต · เขียว',
+    sec3: 'ตัวอย่าง', sec4: 'บันทึก · พิมพ์',
+    sec4s: 'ภาพจะถูกบันทึกที่ 1800×1000px ตามสัดส่วนพิมพ์ 90×50 มม.',
+    savePng: 'บันทึกภาพนามบัตร (PNG)', printPdf: 'พิมพ์ / บันทึกเป็น PDF',
+    fileNote: 'ชื่อไฟล์',
+    qrHint: 'ใส่ที่อยู่แล้ว QR ที่สแกนได้จริงจะปรากฏทันทีในช่องสีขาวด้านขวา',
+    qrEmpty: 'ใส่ที่อยู่เพื่อให้มี QR ทางด้านขวา',
+    qrLong: 'ที่อยู่ยาวเกินไปสำหรับ QR กรุณาย่อให้สั้นลง',
+    reset: 'เริ่มใหม่', resetQ: 'ลบข้อความที่กรอกและกลับไปจุดเริ่มต้นหรือไม่', yes: 'ลบ', no: 'เก็บไว้',
+    fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
+    foot: 'ข้อความที่กรอกจะไม่ถูกส่งไปเซิร์ฟเวอร์ เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น',
+    manT: 'วิธีใช้ · ถามตอบ', manSub: 'สามขั้นตอนและคำถามที่พบบ่อย',
+    manS1: 'กรอกชื่อร้าน ชื่อ และช่องทางติดต่อ ตัวอย่างด้านขวาจะเปลี่ยนทันที บรรทัดโทรศัพท์หรืออีเมลที่ว่างจะหายไป',
+    manS2: 'เลือกหนึ่งในห้าสไตล์ แล้วใส่ตัวอักษรโลโก้หรือภาพของคุณ',
+    manS3: 'กดบันทึกภาพนามบัตร (PNG) เพื่อดาวน์โหลดไฟล์ 1800×1000px ถ้าจะพิมพ์ลงกระดาษใช้พิมพ์ / บันทึกเป็น PDF',
+    manQ1: 'เก็บไว้ที่ไหน',
+    manA1: 'เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้อยู่บนเซิร์ฟเวอร์และไม่ต้องเข้าสู่ระบบ ถ้าล้างข้อมูลเบราว์เซอร์ข้อความจะหาย ควรเก็บไฟล์ PNG ไว้อีกที่',
+    manQ2: 'ภาพที่บันทึกนำไปพิมพ์ได้จริงหรือ',
+    manA2: 'ได้ 1800×1000px คือสัดส่วน 90×50 มม. ส่งให้โรงพิมพ์ได้เลย ตัวอักษรถูกวางเข้ามาเล็กน้อยเพื่อเผื่อการตัดขอบ',
+    manQ3: 'QR ลิงก์ไปที่ไหน',
+    manA3: 'ไปยังที่อยู่ในช่องเว็บไซต์ แก้ที่อยู่แล้ว QR จะสร้างใหม่ทันที นามบัตรที่พิมพ์แล้วจึงต้องพิมพ์ใหม่',
+    manQ4: 'บันทึกภาพบน iPhone ไม่ได้',
+    manA4: 'Safari อาจบล็อกการดาวน์โหลด ใช้ พิมพ์ → บันทึกเป็น PDF หรือกดค้างที่ภาพเพื่อบันทึกลงอัลบั้ม',
+    tSaved: 'บันทึกแล้ว: {n}', tSaveFail: 'ถ้าบันทึกไม่ได้ ให้ใช้ พิมพ์ → บันทึกเป็น PDF',
+    tLogoDone: 'เพิ่มโลโก้แล้ว', tLogoFail: 'อ่านไฟล์ภาพนี้ไม่ได้ กรุณาลองภาพอื่น'
+  },
+  id: {
+    appName: '🪪 Pembuat kartu nama',
+    tagline: 'Beberapa kolom saja, kartu 90×50mm siap. Simpan PNG, cetak, atau simpan PDF di satu layar.',
+    sec1: 'Isi kartu nama', sec1s: 'Kolom yang dikosongkan tidak muncul di kartu.',
+    lShop: 'Nama usaha · merek', phShop: 'mis. Kafe Pickle',
+    lSlogan: 'Slogan', phSlogan: 'mis. Secangkir tiap hari, pelan-pelan',
+    lName: 'Nama', phName: 'mis. Kim',
+    lRole: 'Jabatan', phRole: 'mis. Pemilik · CEO',
+    lPhone: 'Telepon', phPhone: 'mis. 010-1234-5678',
+    lEmail: 'Email', phEmail: 'mis. hello@example.com',
+    lSite: 'Situs web · alamat QR', phSite: 'mis. example.com',
+    lLogo: 'Logo', phLogo: 'mis. ☕ atau PC',
+    logoPick: 'Unggah logo saya', logoClear: 'Pakai logo bawaan',
+    hiddenNote: 'Telepon dan email hilang bila kosong. Bila teks logo kosong, huruf pertama nama dipakai.',
+    sec2: 'Gaya kartu', sec2s: 'Pilih satu dari lima gaya, pratinjau langsung berubah.',
+    st1: 'Navy modern', st1d: 'Navy tua · mint',
+    st2: 'Putih terang', st2d: 'Gading · navy',
+    st3: 'Kafe · studio hangat', st3d: 'Krem · terakota',
+    st4: 'Kantor tepercaya', st4d: 'Slate · biru',
+    st5: 'Kreator segar', st5d: 'Zamrud · hijau',
+    sec3: 'Pratinjau', sec4: 'Simpan · cetak',
+    sec4s: 'Gambar disimpan 1800×1000px, rasio cetak 90×50mm.',
+    savePng: 'Simpan gambar kartu (PNG)', printPdf: 'Cetak / simpan sebagai PDF',
+    fileNote: 'Nama berkas',
+    qrHint: 'Isi alamat, QR yang benar-benar bisa dipindai langsung muncul di panel putih kanan.',
+    qrEmpty: 'Isi alamat agar QR muncul di kanan.',
+    qrLong: 'Alamat terlalu panjang untuk QR. Pendekkan sedikit.',
+    reset: 'Mulai ulang', resetQ: 'Hapus semua isian dan kembali ke awal?', yes: 'Hapus', no: 'Biarkan',
+    fsLab: 'Ukuran teks', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
+    foot: 'Isian Anda tidak dikirim ke server, hanya tersimpan di peramban perangkat ini.',
+    manT: 'Cara pakai · Tanya jawab', manSub: 'Tiga langkah dan pertanyaan umum',
+    manS1: 'Isi nama usaha, nama, dan kontak, pratinjau langsung berubah. Baris telepon atau email yang kosong dihilangkan.',
+    manS2: 'Pilih satu dari lima gaya, lalu tambahkan huruf logo atau gambar Anda sendiri.',
+    manS3: 'Tekan Simpan gambar kartu (PNG) untuk mengunduh berkas 1800×1000px. Untuk kertas gunakan Cetak / simpan sebagai PDF.',
+    manQ1: 'Di mana disimpan?',
+    manA1: 'Hanya di peramban perangkat ini, bukan di server, tanpa masuk akun. Menghapus data peramban membuat isian hilang, jadi simpan berkas PNG-nya.',
+    manQ2: 'Apakah gambarnya bisa dicetak sungguhan?',
+    manA2: 'Bisa. 1800×1000px adalah rasio 90×50mm, jadi bisa langsung dikirim ke percetakan. Teks sedikit ke dalam untuk margin potong.',
+    manQ3: 'QR mengarah ke mana?',
+    manA3: 'Ke alamat di kolom situs web. Mengubah alamat membuat QR dibuat ulang seketika, jadi kartu yang sudah dicetak perlu dicetak lagi.',
+    manQ4: 'Di iPhone gambarnya tidak tersimpan.',
+    manA4: 'Safari kadang memblokir unduhan. Gunakan Cetak → simpan sebagai PDF, atau tekan lama gambarnya untuk menyimpan ke Foto.',
+    tSaved: 'Tersimpan: {n}', tSaveFail: 'Bila gagal menyimpan, gunakan Cetak → simpan sebagai PDF.',
+    tLogoDone: 'Logo ditambahkan.', tLogoFail: 'Berkas gambar tidak terbaca. Coba gambar lain.'
+  },
+  pt: {
+    appName: '🪪 Criador de cartão de visita',
+    tagline: 'Alguns campos e o cartão de 90×50 mm fica pronto. Salve em PNG, imprima ou salve em PDF numa só tela.',
+    sec1: 'O que vai no cartão', sec1s: 'O campo deixado vazio não aparece no cartão.',
+    lShop: 'Nome · marca', phShop: 'ex. Café Pickle',
+    lSlogan: 'Slogan', phSlogan: 'ex. Uma xícara, sem pressa',
+    lName: 'Nome', phName: 'ex. Kim',
+    lRole: 'Cargo', phRole: 'ex. Dono · CEO',
+    lPhone: 'Telefone', phPhone: 'ex. 010-1234-5678',
+    lEmail: 'E-mail', phEmail: 'ex. hello@example.com',
+    lSite: 'Site · endereço do QR', phSite: 'ex. example.com',
+    lLogo: 'Logotipo', phLogo: 'ex. ☕ ou PC',
+    logoPick: 'Enviar meu logotipo', logoClear: 'Usar o logotipo padrão',
+    hiddenNote: 'Telefone e e-mail saem do cartão se ficarem vazios. Sem texto de logotipo, usa-se a primeira letra do nome.',
+    sec2: 'Estilo do cartão', sec2s: 'Escolha um dos cinco estilos e a prévia muda na hora.',
+    st1: 'Azul-marinho moderno', st1d: 'Azul profundo · menta',
+    st2: 'Branco luminoso', st2d: 'Marfim · marinho',
+    st3: 'Café · ateliê quente', st3d: 'Creme · terracota',
+    st4: 'Escritório confiável', st4d: 'Ardósia · azul',
+    st5: 'Criador fresco', st5d: 'Esmeralda · verde',
+    sec3: 'Prévia', sec4: 'Salvar · imprimir',
+    sec4s: 'A imagem é salva em 1800×1000px, a proporção de impressão 90×50 mm.',
+    savePng: 'Salvar imagem (PNG)', printPdf: 'Imprimir / salvar em PDF',
+    fileNote: 'Nome do arquivo',
+    qrHint: 'Digite um endereço e o QR realmente legível aparece na hora no painel branco à direita.',
+    qrEmpty: 'Adicione um endereço para ter o QR à direita.',
+    qrLong: 'O endereço é longo demais para o QR. Encurte um pouco.',
+    reset: 'Começar de novo', resetQ: 'Apagar o que foi digitado e voltar ao início?', yes: 'Apagar', no: 'Manter',
+    fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
+    foot: 'O que você digita não vai para nenhum servidor: fica só no navegador deste aparelho.',
+    manT: 'Como usar · perguntas', manSub: 'Três passos e dúvidas comuns',
+    manS1: 'Preencha o negócio, o nome e os contatos e a prévia muda na hora. Linhas vazias de telefone ou e-mail saem.',
+    manS2: 'Escolha um dos cinco estilos e acrescente uma letra de logotipo ou sua própria imagem.',
+    manS3: 'Toque em Salvar imagem (PNG) para baixar um arquivo de 1800×1000px. Para papel, use Imprimir / salvar em PDF.',
+    manQ1: 'Onde fica salvo?',
+    manA1: 'Só no navegador deste aparelho, não em servidor, sem login. Limpar os dados do navegador apaga o que foi digitado, então guarde o PNG.',
+    manQ2: 'Dá para imprimir de verdade?',
+    manA2: 'Sim. 1800×1000px é a proporção 90×50 mm, então vai direto para a gráfica. O texto fica um pouco para dentro por causa do corte.',
+    manQ3: 'Para onde leva o QR?',
+    manA3: 'Para o endereço do campo de site. Mudar o endereço refaz o QR na hora, então um cartão já impresso precisa ser reimpresso.',
+    manQ4: 'Não consigo salvar a imagem no iPhone.',
+    manA4: 'O Safari às vezes bloqueia o download. Use Imprimir → salvar em PDF, ou toque e segure a imagem para salvar em Fotos.',
+    tSaved: 'Salvo: {n}', tSaveFail: 'Se não salvar, use Imprimir → salvar em PDF.',
+    tLogoDone: 'Logotipo adicionado.', tLogoFail: 'Não foi possível ler essa imagem. Tente outro arquivo.'
+  },
+  it: {
+    appName: '🪪 Creatore di biglietti da visita',
+    tagline: 'Pochi campi e il biglietto 90×50 mm è pronto. Salva in PNG, stampa o salva in PDF in una sola schermata.',
+    sec1: 'Cosa mettere sul biglietto', sec1s: 'I campi lasciati vuoti non compaiono sul biglietto.',
+    lShop: 'Nome · marchio', phShop: 'es. Caffè Pickle',
+    lSlogan: 'Slogan', phSlogan: 'es. Una tazza, con calma',
+    lName: 'Nome', phName: 'es. Kim',
+    lRole: 'Ruolo', phRole: 'es. Titolare · CEO',
+    lPhone: 'Telefono', phPhone: 'es. 010-1234-5678',
+    lEmail: 'Email', phEmail: 'es. hello@example.com',
+    lSite: 'Sito · indirizzo del QR', phSite: 'es. example.com',
+    lLogo: 'Logo', phLogo: 'es. ☕ o PC',
+    logoPick: 'Carica il mio logo', logoClear: 'Usa il logo predefinito',
+    hiddenNote: 'Telefono ed email spariscono se vuoti. Senza testo del logo si usa la prima lettera del nome.',
+    sec2: 'Stile del biglietto', sec2s: 'Scegli uno dei cinque stili: l’anteprima cambia subito.',
+    st1: 'Blu notte moderno', st1d: 'Blu profondo · menta',
+    st2: 'Bianco luminoso', st2d: 'Avorio · blu',
+    st3: 'Caffè · bottega calda', st3d: 'Crema · terracotta',
+    st4: 'Ufficio affidabile', st4d: 'Ardesia · blu',
+    st5: 'Creativo fresco', st5d: 'Smeraldo · verde',
+    sec3: 'Anteprima', sec4: 'Salva · stampa',
+    sec4s: 'L’immagine viene salvata a 1800×1000px, il formato di stampa 90×50 mm.',
+    savePng: 'Salva immagine (PNG)', printPdf: 'Stampa / salva in PDF',
+    fileNote: 'Nome del file',
+    qrHint: 'Inserisci un indirizzo: nel pannello bianco compare subito un QR davvero scansionabile.',
+    qrEmpty: 'Aggiungi un indirizzo per avere il QR a destra.',
+    qrLong: 'L’indirizzo è troppo lungo per il QR. Accorcialo un po’.',
+    reset: 'Ricomincia', resetQ: 'Cancellare quello che hai scritto e tornare all’inizio?', yes: 'Cancella', no: 'Lascia',
+    fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'Inizio', bottom: 'Fine',
+    foot: 'Quello che scrivi non va su un server: resta solo nel browser di questo dispositivo.',
+    manT: 'Come si usa · domande', manSub: 'Tre passi e domande frequenti',
+    manS1: 'Inserisci attività, nome e contatti: l’anteprima cambia subito. Le righe di telefono o email vuote spariscono.',
+    manS2: 'Scegli uno dei cinque stili e aggiungi una lettera di logo o un’immagine tua.',
+    manS3: 'Tocca Salva immagine (PNG) per scaricare un file 1800×1000px. Per la carta usa Stampa / salva in PDF.',
+    manQ1: 'Dove viene salvato?',
+    manA1: 'Solo nel browser di questo dispositivo, non su un server e senza accesso. Cancellando i dati del browser si perde tutto: conserva il PNG.',
+    manQ2: 'L’immagine si può stampare davvero?',
+    manA2: 'Sì. 1800×1000px è il rapporto 90×50 mm, quindi va direttamente in tipografia. Il testo resta un po’ all’interno per il margine di taglio.',
+    manQ3: 'Dove porta il QR?',
+    manA3: 'All’indirizzo del campo sito. Se lo cambi il QR si rifà subito, quindi un biglietto già stampato va ristampato.',
+    manQ4: 'Su iPhone l’immagine non si salva.',
+    manA4: 'Safari a volte blocca il download. Usa Stampa → salva in PDF, oppure tieni premuta l’immagine per salvarla in Foto.',
+    tSaved: 'Salvato: {n}', tSaveFail: 'Se non si salva, usa Stampa → salva in PDF.',
+    tLogoDone: 'Logo aggiunto.', tLogoFail: 'Impossibile leggere questa immagine. Prova un altro file.'
+  },
+  ru: {
+    appName: '🪪 Конструктор визиток',
+    tagline: 'Несколько полей — и визитка 90×50 мм готова. Сохранение PNG, печать или PDF на одном экране.',
+    sec1: 'Что будет на визитке', sec1s: 'Пустые поля на визитку не попадают.',
+    lShop: 'Название · бренд', phShop: 'напр. Кафе Pickle',
+    lSlogan: 'Слоган', phSlogan: 'напр. Одна чашка, не спеша',
+    lName: 'Имя', phName: 'напр. Ким',
+    lRole: 'Должность', phRole: 'напр. Владелец · CEO',
+    lPhone: 'Телефон', phPhone: 'напр. 010-1234-5678',
+    lEmail: 'Эл. почта', phEmail: 'напр. hello@example.com',
+    lSite: 'Сайт · адрес для QR', phSite: 'напр. example.com',
+    lLogo: 'Логотип', phLogo: 'напр. ☕ или PC',
+    logoPick: 'Загрузить свой логотип', logoClear: 'Вернуть обычный логотип',
+    hiddenNote: 'Телефон и почта пропадают, если их не заполнить. Без текста логотипа берётся первая буква названия.',
+    sec2: 'Стиль визитки', sec2s: 'Выберите один из пяти стилей — образец изменится сразу.',
+    st1: 'Современный тёмно-синий', st1d: 'Тёмный синий · мятный',
+    st2: 'Светлый белый', st2d: 'Слоновая кость · синий',
+    st3: 'Тёплое кафе · мастерская', st3d: 'Кремовый · терракота',
+    st4: 'Надёжный офис', st4d: 'Сланец · синий',
+    st5: 'Свежий креатив', st5d: 'Изумруд · зелёный',
+    sec3: 'Предпросмотр', sec4: 'Сохранить · печать',
+    sec4s: 'Изображение сохраняется 1800×1000px — пропорция печати 90×50 мм.',
+    savePng: 'Сохранить изображение (PNG)', printPdf: 'Печать / сохранить в PDF',
+    fileNote: 'Имя файла',
+    qrHint: 'Введите адрес — в белой панели справа сразу появится настоящий QR-код, который можно отсканировать.',
+    qrEmpty: 'Добавьте адрес, и справа появится QR-код.',
+    qrLong: 'Адрес слишком длинный для QR-кода. Немного сократите его.',
+    reset: 'Сначала', resetQ: 'Стереть введённое и начать заново?', yes: 'Стереть', no: 'Оставить',
+    fsLab: 'Размер шрифта', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
+    foot: 'Введённые данные не уходят на сервер, а хранятся только в браузере этого устройства.',
+    manT: 'Как пользоваться · вопросы', manSub: 'Три шага и частые вопросы',
+    manS1: 'Заполните название, имя и контакты — образец меняется сразу. Пустые строки телефона и почты убираются.',
+    manS2: 'Выберите один из пяти стилей и добавьте букву логотипа или своё изображение.',
+    manS3: 'Нажмите «Сохранить изображение (PNG)» — скачается файл 1800×1000px. Для бумаги используйте «Печать / сохранить в PDF».',
+    manQ1: 'Где это хранится?',
+    manA1: 'Только в браузере этого устройства, не на сервере и без входа в аккаунт. Если очистить данные браузера, введённое исчезнет — сохраните PNG отдельно.',
+    manQ2: 'Можно ли по этому изображению печатать?',
+    manA2: 'Да. 1800×1000px — это пропорция 90×50 мм, файл можно сразу отдавать в типографию. Текст стоит чуть внутри от края под обрезку.',
+    manQ3: 'Куда ведёт QR-код?',
+    manA3: 'На адрес из поля «Сайт». При изменении адреса код сразу пересоздаётся, поэтому уже напечатанную визитку нужно печатать снова.',
+    manQ4: 'На iPhone изображение не сохраняется.',
+    manA4: 'Safari иногда блокирует загрузку. Используйте «Печать → сохранить в PDF» или нажмите и удерживайте изображение, чтобы сохранить в «Фото».',
+    tSaved: 'Сохранено: {n}', tSaveFail: 'Если не сохраняется, используйте «Печать → сохранить в PDF».',
+    tLogoDone: 'Логотип добавлен.', tLogoFail: 'Не удалось прочитать этот файл изображения. Попробуйте другой.'
+  },
+  ar: {
+    appName: '🪪 صانع بطاقات العمل',
+    tagline: 'بضعة حقول وتصبح بطاقة 90×50 مم جاهزة. حفظ PNG أو طباعة أو حفظ PDF في شاشة واحدة.',
+    sec1: 'ما توضعه في البطاقة', sec1s: 'الحقل الفارغ لا يظهر في البطاقة.',
+    lShop: 'اسم المتجر · العلامة', phShop: 'مثال: مقهى بيكل',
+    lSlogan: 'الشعار', phSlogan: 'مثال: فنجان كل يوم، ببطء',
+    lName: 'الاسم', phName: 'مثال: كيم',
+    lRole: 'المسمى', phRole: 'مثال: المالك · المدير',
+    lPhone: 'الهاتف', phPhone: 'مثال: 010-1234-5678',
+    lEmail: 'البريد', phEmail: 'مثال: hello@example.com',
+    lSite: 'الموقع · عنوان QR', phSite: 'مثال: example.com',
+    lLogo: 'الشعار المصور', phLogo: 'مثال: ☕ أو PC',
+    logoPick: 'تحميل شعاري', logoClear: 'العودة إلى الشعار الافتراضي',
+    hiddenNote: 'يُحذف الهاتف والبريد إذا تُركا فارغين. وإذا خلا حقل الشعار يُستخدم أول حرف من الاسم.',
+    sec2: 'نمط البطاقة', sec2s: 'اختر واحدًا من خمسة أنماط فيتغيّر العرض فورًا.',
+    st1: 'كحلي عصري', st1d: 'كحلي غامق · نعناعي',
+    st2: 'أبيض ساطع', st2d: 'عاجي · كحلي',
+    st3: 'مقهى · ورشة دافئة', st3d: 'كريمي · طوبي',
+    st4: 'مكتب موثوق', st4d: 'رمادي · أزرق',
+    st5: 'مبدع منعش', st5d: 'زمردي · أخضر',
+    sec3: 'معاينة', sec4: 'حفظ · طباعة',
+    sec4s: 'تُحفظ الصورة بدقة 1800×1000 بكسل، وهي نسبة الطباعة 90×50 مم.',
+    savePng: 'حفظ صورة البطاقة (PNG)', printPdf: 'طباعة / حفظ PDF',
+    fileNote: 'اسم الملف',
+    qrHint: 'أدخل عنوانًا فيظهر فورًا في اللوحة البيضاء رمز QR حقيقي قابل للمسح.',
+    qrEmpty: 'أضف عنوانًا ليظهر رمز QR على اليمين.',
+    qrLong: 'العنوان طويل جدًا لرمز QR. اختصره قليلًا.',
+    reset: 'من البداية', resetQ: 'هل تمسح ما كتبته وتعود إلى البداية؟', yes: 'امسح', no: 'اتركه',
+    fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
+    foot: 'ما تكتبه لا يُرسل إلى خادم، بل يبقى في متصفح هذا الجهاز فقط.',
+    manT: 'طريقة الاستخدام · أسئلة', manSub: 'ثلاث خطوات وأسئلة شائعة',
+    manS1: 'أدخل اسم المتجر والاسم ووسائل التواصل فيتغيّر العرض فورًا. أسطر الهاتف أو البريد الفارغة تُحذف.',
+    manS2: 'اختر واحدًا من خمسة أنماط، ثم أضف حرفًا للشعار أو صورتك.',
+    manS3: 'اضغط حفظ صورة البطاقة (PNG) لتنزيل ملف 1800×1000 بكسل. للطباعة على الورق استخدم طباعة / حفظ PDF.',
+    manQ1: 'أين تُحفظ؟',
+    manA1: 'في متصفح هذا الجهاز فقط، لا على خادم ولا بحساب. مسح بيانات المتصفح يمحو ما كتبته، فاحتفظ بملف PNG.',
+    manQ2: 'هل يمكن الطباعة بالصورة المحفوظة فعلاً؟',
+    manA2: 'نعم. 1800×1000 بكسل هي نسبة 90×50 مم، فترسلها إلى المطبعة مباشرة. النص موضوع إلى الداخل قليلًا لمراعاة هامش القص.',
+    manQ3: 'إلى أين يؤدي رمز QR؟',
+    manA3: 'إلى العنوان المكتوب في حقل الموقع. تغيير العنوان يعيد إنشاء الرمز فورًا، لذا البطاقة المطبوعة تحتاج طباعة جديدة.',
+    manQ4: 'لا تُحفظ الصورة على الآيفون.',
+    manA4: 'قد يمنع Safari التنزيل. استخدم طباعة → حفظ PDF، أو اضغط مطولًا على الصورة لحفظها في الصور.',
+    tSaved: 'تم الحفظ: {n}', tSaveFail: 'إذا لم يتم الحفظ فاستخدم طباعة → حفظ PDF.',
+    tLogoDone: 'أُضيف الشعار.', tLogoFail: 'تعذّرت قراءة ملف الصورة. جرّب صورة أخرى.'
+  },
+  hi: {
+    appName: '🪪 विज़िटिंग कार्ड मेकर',
+    tagline: 'कुछ जानकारी भरें और 90×50mm का कार्ड तैयार। PNG सेव, प्रिंट या PDF — एक ही स्क्रीन पर।',
+    sec1: 'कार्ड पर क्या होगा', sec1s: 'खाली छोड़ा गया खाना कार्ड पर नहीं आता।',
+    lShop: 'दुकान · ब्रांड का नाम', phShop: 'जैसे पिकल कैफ़े',
+    lSlogan: 'टैगलाइन', phSlogan: 'जैसे रोज़ एक कप, आराम से',
+    lName: 'नाम', phName: 'जैसे किम',
+    lRole: 'पद', phRole: 'जैसे मालिक · CEO',
+    lPhone: 'फ़ोन', phPhone: 'जैसे 010-1234-5678',
+    lEmail: 'ईमेल', phEmail: 'जैसे hello@example.com',
+    lSite: 'वेबसाइट · QR पता', phSite: 'जैसे example.com',
+    lLogo: 'लोगो', phLogo: 'जैसे ☕ या PC',
+    logoPick: 'अपना लोगो अपलोड करें', logoClear: 'डिफ़ॉल्ट लोगो रखें',
+    hiddenNote: 'फ़ोन और ईमेल खाली होने पर कार्ड से हट जाते हैं। लोगो अक्षर खाली होने पर नाम का पहला अक्षर आता है।',
+    sec2: 'कार्ड की शैली', sec2s: 'पाँच में से एक चुनें, पूर्वावलोकन तुरंत बदल जाता है।',
+    st1: 'आधुनिक नेवी', st1d: 'गहरा नेवी · मिंट',
+    st2: 'चमकीला सफ़ेद', st2d: 'आइवरी · नेवी',
+    st3: 'गर्म कैफ़े · स्टूडियो', st3d: 'क्रीम · टेराकोटा',
+    st4: 'भरोसेमंद ऑफ़िस', st4d: 'स्लेट · नीला',
+    st5: 'ताज़ा क्रिएटर', st5d: 'एमराल्ड · हरा',
+    sec3: 'पूर्वावलोकन', sec4: 'सेव · प्रिंट',
+    sec4s: 'छवि 1800×1000px में सेव होती है, जो 90×50mm प्रिंट अनुपात है।',
+    savePng: 'कार्ड छवि सेव करें (PNG)', printPdf: 'प्रिंट / PDF सेव करें',
+    fileNote: 'फ़ाइल का नाम',
+    qrHint: 'पता लिखें और दाईं सफ़ेद पट्टी में सचमुच स्कैन होने वाला QR तुरंत बन जाता है।',
+    qrEmpty: 'पता भरने पर दाईं ओर QR बन जाएगा।',
+    qrLong: 'पता QR के लिए बहुत लंबा है। थोड़ा छोटा करें।',
+    reset: 'शुरू से', resetQ: 'भरी जानकारी मिटाकर शुरू से आएँ?', yes: 'मिटाएँ', no: 'रहने दें',
+    fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
+    foot: 'आपकी जानकारी सर्वर पर नहीं जाती, सिर्फ़ इस डिवाइस के ब्राउज़र में रहती है।',
+    manT: 'इस्तेमाल का तरीक़ा · सवाल', manSub: 'तीन चरण और आम सवाल',
+    manS1: 'दुकान, नाम और संपर्क भरें, पूर्वावलोकन तुरंत बदलता है। खाली फ़ोन या ईमेल पंक्तियाँ हट जाती हैं।',
+    manS2: 'पाँच शैलियों में से एक चुनें, फिर लोगो अक्षर या अपनी छवि जोड़ें।',
+    manS3: 'कार्ड छवि सेव करें (PNG) दबाएँ तो 1800×1000px फ़ाइल डाउनलोड होती है। काग़ज़ के लिए प्रिंट / PDF सेव करें चुनें।',
+    manQ1: 'यह कहाँ सेव होता है?',
+    manA1: 'सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं और बिना लॉगिन। ब्राउज़र डेटा मिटाने से जानकारी चली जाती है, इसलिए PNG फ़ाइल अलग रखें।',
+    manQ2: 'सेव की गई छवि से असली प्रिंट होगा?',
+    manA2: 'हाँ। 1800×1000px 90×50mm अनुपात है, सीधे प्रिंटिंग प्रेस को दे सकते हैं। कटाई के हाशिये के लिए अक्षर किनारे से थोड़ा अंदर हैं।',
+    manQ3: 'QR कहाँ ले जाता है?',
+    manA3: 'वेबसाइट खाने में लिखे पते पर। पता बदलने पर QR तुरंत नया बनता है, इसलिए छपे कार्ड फिर छापने पड़ेंगे।',
+    manQ4: 'आईफ़ोन पर छवि सेव नहीं होती।',
+    manA4: 'Safari कभी डाउनलोड रोक देता है। प्रिंट → PDF सेव करें इस्तेमाल करें, या छवि को देर तक दबाकर फ़ोटो में सेव करें।',
+    tSaved: 'सेव हुआ: {n}', tSaveFail: 'सेव न हो तो प्रिंट → PDF सेव करें चुनें।',
+    tLogoDone: 'लोगो जोड़ा गया।', tLogoFail: 'यह छवि फ़ाइल पढ़ी नहीं जा सकी। दूसरी छवि आज़माएँ।'
+  },
+  mn: {
+    appName: '🪪 Нэрийн хуудас хийгч',
+    tagline: 'Хэдхэн талбар бөглөөд 90×50 мм нэрийн хуудас бэлэн. PNG хадгалах, хэвлэх, PDF болгох нь нэг дэлгэцэнд.',
+    sec1: 'Хуудсанд орох мэдээлэл', sec1s: 'Хоосон талбар хуудсанд орохгүй.',
+    lShop: 'Дэлгүүр · брэндийн нэр', phShop: 'жишээ: Пикл кафе',
+    lSlogan: 'Уриа үг', phSlogan: 'жишээ: Өдөрт нэг аяга, аажуухан',
+    lName: 'Нэр', phName: 'жишээ: Ким',
+    lRole: 'Албан тушаал', phRole: 'жишээ: Эзэмшигч · CEO',
+    lPhone: 'Утас', phPhone: 'жишээ: 010-1234-5678',
+    lEmail: 'И-мэйл', phEmail: 'жишээ: hello@example.com',
+    lSite: 'Вэбсайт · QR хаяг', phSite: 'жишээ: example.com',
+    lLogo: 'Лого', phLogo: 'жишээ: ☕ эсвэл PC',
+    logoPick: 'Өөрийн лого оруулах', logoClear: 'Анхны лого руу буцах',
+    hiddenNote: 'Утас, и-мэйл хоосон бол хуудсанд орохгүй. Логоны үсэг хоосон бол нэрний эхний үсэг орно.',
+    sec2: 'Хуудсны загвар', sec2s: 'Таван загвараас нэгийг сонгоход урьдчилсан харагдац шууд өөрчлөгдөнө.',
+    st1: 'Орчин үеийн хөх', st1d: 'Гүн хөх · гаа',
+    st2: 'Гэрэлт цагаан', st2d: 'Зааны ясан · хөх',
+    st3: 'Дулаан кафе · цех', st3d: 'Цайвар шар · теракота',
+    st4: 'Итгэлтэй оффис', st4d: 'Саарал · цэнхэр',
+    st5: 'Шинэлэг бүтээлч', st5d: 'Маргад · ногоон',
+    sec3: 'Урьдчилсан харагдац', sec4: 'Хадгалах · хэвлэх',
+    sec4s: 'Зураг 1800×1000px-ээр хадгалагдана, энэ нь 90×50 мм хэвлэлийн харьцаа.',
+    savePng: 'Хуудсны зураг хадгалах (PNG)', printPdf: 'Хэвлэх / PDF болгож хадгалах',
+    fileNote: 'Файлын нэр',
+    qrHint: 'Хаяг бичвэл баруун цагаан хэсэгт үнэхээр уншигдах QR шууд гарна.',
+    qrEmpty: 'Хаяг оруулбал баруун талд QR гарна.',
+    qrLong: 'Хаяг QR-д хэт урт байна. Бага зэрэг богиносгоно уу.',
+    reset: 'Эхнээс', resetQ: 'Оруулсан мэдээллийг устгаад эхнээс эхлэх үү?', yes: 'Устгах', no: 'Хэвээр',
+    fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээш', bottom: 'Доош',
+    foot: 'Оруулсан мэдээлэл серверт явахгүй, зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана.',
+    manT: 'Хэрхэн ашиглах · Асуулт', manSub: 'Гурван алхам ба түгээмэл асуулт',
+    manS1: 'Дэлгүүр, нэр, холбоо барих мэдээллийг бичвэл баруун талын харагдац шууд өөрчлөгдөнө. Хоосон утас, и-мэйлийн мөр хасагдана.',
+    manS2: 'Таван загвараас нэгийг сонгоод логоны үсэг эсвэл өөрийн зургийг оруулна.',
+    manS3: 'Хуудсны зураг хадгалах (PNG)-ыг дарвал 1800×1000px файл татагдана. Цаасанд хэвлэх бол Хэвлэх / PDF болгож хадгалах-ыг ашиглана.',
+    manQ1: 'Хаана хадгалагдах вэ?',
+    manA1: 'Зөвхөн энэ төхөөрөмжийн хөтөч дээр, серверт биш, нэвтрэх шаардлагагүй. Хөтчийн өгөгдөл устгавал бичсэн зүйл алга болно, PNG файлаа тусад нь хадгална уу.',
+    manQ2: 'Хадгалсан зургаар үнэхээр хэвлэж болох уу?',
+    manA2: 'Болно. 1800×1000px нь 90×50 мм-ийн харьцаа тул хэвлэх газарт шууд өгч болно. Хайчлах зайг бодож үсэг ирмэгээс бага зэрэг дотогш байрлана.',
+    manQ3: 'QR хаашаа хөтлөх вэ?',
+    manA3: 'Вэбсайт талбарт бичсэн хаяг руу. Хаягийг өөрчилбөл QR шууд шинээр үүснэ, тиймээс хэвлэсэн хуудсаа дахин хэвлэх хэрэгтэй.',
+    manQ4: 'iPhone дээр зураг хадгалагдахгүй байна.',
+    manA4: 'Safari заримдаа татахыг хориглодог. Хэвлэх → PDF болгож хадгалах-ыг ашиглах эсвэл зургийг удаан дараад Зурагт хадгална уу.',
+    tSaved: 'Хадгаллаа: {n}', tSaveFail: 'Хадгалагдахгүй бол Хэвлэх → PDF болгож хадгалах-ыг ашиглана уу.',
+    tLogoDone: 'Лого нэмэгдлээ.', tLogoFail: 'Энэ зургийн файлыг уншиж чадсангүй. Өөр зураг туршиж үзээрэй.'
+  }
+};
+</script>
+<script>(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ══════════════════ 기본값 · 상태 ══════════════════ */
+  var CARD_W = 1800, CARD_H = 1000;
+  var FONT_STACK = '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Hiragino Sans","Yu Gothic","Malgun Gothic",sans-serif';
+
+  var DEFAULTS = {
+    shop: '피클 카페', slogan: '매일 한 잔, 천천히', name: '김대표', role: '대표 · CEO',
+    phone: '010-1234-5678', email: 'hello@example.com', site: 'example.com',
+    logoText: '☕', logoImg: '', style: 'navy'
+  };
+  var FIELDS = ['shop', 'slogan', 'name', 'role', 'phone', 'email', 'site', 'logoText'];
+  var state = {};
+
+  function loadState() {
+    FIELDS.forEach(function (k) {
+      var v = store.get('bcard.' + k);
+      state[k] = (v === null) ? DEFAULTS[k] : v;
+    });
+    var st = store.get('bcard.style');
+    state.style = THEMES[st] ? st : DEFAULTS.style;
+    var img = store.get('bcard.logoImg');
+    state.logoImg = img || '';
+  }
+  function saveState(k) {
+    if (k === 'logoImg') store.set('bcard.logoImg', state.logoImg || '');
+    else if (k) store.set('bcard.' + k, state[k] == null ? '' : state[k]);
+    else {
+      FIELDS.forEach(function (f) { store.set('bcard.' + f, state[f] == null ? '' : state[f]); });
+      store.set('bcard.style', state.style);
+      store.set('bcard.logoImg', state.logoImg || '');
+    }
+  }
+
+  /* ══════════════════ 5가지 스타일 ══════════════════ */
+  var THEMES = {
+    navy: {
+      bg1: '#0A1120', bg2: '#123A5A',
+      glow: [18, 96, 84, .58], glow2: [127, 227, 196, .12],
+      frame: 'rgba(127,227,196,.55)',
+      company: '#FFFFFF', slogan: '#A9BACD', name: '#FFFFFF', role: '#B4C3D4', contact: '#E9EFF6',
+      icon: '#8FD8C0', chipBg: '#FFFFFF', chipInk: '#0B1220', chipLine: 'rgba(255,255,255,0)', chipShadow: 'rgba(0,0,0,.40)',
+      panelBg: '#FFFFFF', panelLine: 'rgba(148,163,184,.30)', panelShadow: 'rgba(0,0,0,.34)',
+      caption: '#0B1220', divider: 'rgba(11,18,32,.16)', qrInk: '#0B1220', radius: 40, chipR: 36
+    },
+    light: {
+      bg1: '#FFFDFC', bg2: '#EDF1F4',
+      glow: [150, 226, 200, .22], glow2: [26, 60, 92, .13],
+      frame: 'rgba(14,124,99,.46)',
+      company: '#0B1220', slogan: '#4B5A6B', name: '#0B1220', role: '#3C4A5E', contact: '#1A2434',
+      icon: '#0E7C63', chipBg: '#FFFFFF', chipInk: '#0E7C63', chipLine: 'rgba(148,163,184,.55)', chipShadow: 'rgba(15,27,36,.16)',
+      panelBg: '#FFFFFF', panelLine: 'rgba(148,163,184,.50)', panelShadow: 'rgba(15,27,36,.16)',
+      caption: '#1A2434', divider: 'rgba(26,36,52,.18)', qrInk: '#0B1220', radius: 40, chipR: 36
+    },
+    cafe: {
+      bg1: '#FDF6EC', bg2: '#F4E3CE',
+      glow: [193, 90, 40, .26], glow2: [255, 236, 208, .70],
+      frame: 'rgba(194,87,31,.38)',
+      company: '#3A2A1E', slogan: '#7A5A44', name: '#2E2118', role: '#6B4F3A', contact: '#3A2A1E',
+      icon: '#C2571F', chipBg: '#FFFDF9', chipInk: '#C2571F', chipLine: 'rgba(194,87,31,.32)', chipShadow: 'rgba(58,42,30,.16)',
+      panelBg: '#FFFDF9', panelLine: 'rgba(194,87,31,.24)', panelShadow: 'rgba(58,42,30,.14)',
+      caption: '#3A2A1E', divider: 'rgba(58,42,30,.18)', qrInk: '#2E2118', radius: 40, chipR: 36
+    },
+    office: {
+      bg1: '#F4F8FC', bg2: '#E3ECF7',
+      glow: [37, 99, 235, .18], glow2: [255, 255, 255, .80],
+      frame: 'rgba(29,78,216,.34)',
+      company: '#14233A', slogan: '#4B5C73', name: '#0F1E33', role: '#3E5069', contact: '#1B2B42',
+      icon: '#1D4ED8', chipBg: '#FFFFFF', chipInk: '#1D4ED8', chipLine: 'rgba(29,78,216,.24)', chipShadow: 'rgba(16,35,58,.16)',
+      panelBg: '#FFFFFF', panelLine: 'rgba(29,78,216,.20)', panelShadow: 'rgba(16,35,58,.14)',
+      caption: '#1B2B42', divider: 'rgba(27,43,66,.18)', qrInk: '#0F1E33', radius: 34, chipR: 30
+    },
+    creator: {
+      bg1: '#F2FBF6', bg2: '#DCF1E4',
+      glow: [5, 150, 105, .24], glow2: [255, 255, 240, .85],
+      frame: 'rgba(5,150,105,.34)',
+      company: '#0B3B2E', slogan: '#456B5C', name: '#08322A', role: '#3B6152', contact: '#123A2E',
+      icon: '#059669', chipBg: '#FFFFFF', chipInk: '#047857', chipLine: 'rgba(5,150,105,.26)', chipShadow: 'rgba(8,50,42,.16)',
+      panelBg: '#FFFFFF', panelLine: 'rgba(5,150,105,.22)', panelShadow: 'rgba(8,50,42,.14)',
+      caption: '#123A2E', divider: 'rgba(18,58,46,.18)', qrInk: '#08322A', radius: 46, chipR: 40
+    }
+  };
+  var STYLE_ORDER = ['navy', 'light', 'cafe', 'office', 'creator'];
+
+  /* ══════════════════ 글자 폭 측정 · 크기 맞춤 ══════════════════ */
+  var MCTX = (function () {
+    var c = document.createElement('canvas');
+    c.width = 8; c.height = 8;
+    return c.getContext('2d');
+  })();
+
+  function measureW(s, fs, weight, track) {
+    s = String(s == null ? '' : s);
+    if (!s) return 0;
+    MCTX.font = weight + ' ' + fs + 'px ' + FONT_STACK;
+    var w = MCTX.measureText(s).width;
+    if (track) w += Math.max(0, s.length - 1) * track;
+    return w;
+  }
+  function fitFS(s, maxW, start, min, weight, track) {
+    s = String(s == null ? '' : s);
+    if (!s) return start;
+    if (measureW(s, start, weight, track) <= maxW) return start;
+    var fs = start;
+    while (fs > min) {
+      fs -= 2;
+      if (measureW(s, fs, weight, track) <= maxW) return fs;
+    }
+    return min;
+  }
+
+  /* ══════════════════ QR ══════════════════ */
+  var qrCache = { url: null, m: null, ok: false };
+  function normSite(u) {
+    u = String(u || '').trim();
+    if (!u) return '';
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function prettySite(u) {
+    var s = normSite(u);
+    s = s.replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    return s;
+  }
+  function qrFor() {
+    var url = normSite(state.site);
+    if (!url) { qrCache = { url: '', m: null, ok: false }; return qrCache; }
+    if (qrCache.url === url) return qrCache;
+    var m = null;
+    try { m = QR.encode(url, 'M') || QR.encode(url, 'L'); } catch (e) { m = null; }
+    qrCache = { url: url, m: m, ok: !!m };
+    return qrCache;
+  }
+
+  /* ══════════════════ 아이콘 (선 벡터) ══════════════════ */
+  var ICONS = {
+    phone: 'M7 2.5h10a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3',
+    mail: 'M3.5 6.5h17v11h-17zM3.5 7.5l8.5 6 8.5-6',
+    globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.2 12h17.6M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18'
+  };
+  function iconSVG(kind, color) {
+    var d = ICONS[kind] || ICONS.globe;
+    return '<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="' + color +
+      '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="' + d + '"/></svg>';
+  }
+
+  /* ══════════════════ 명함 배치 계산 (미리보기·PNG 공용) ══════════════════ */
+  function layout(d, t) {
+    var M = 84, gap = 44, panelW = 620;
+    var leftX = M, leftW = CARD_W - 2 * M - panelW - gap, panelX = CARD_W - M - panelW;
+    var bandTop = M, bandH = CARD_H - 2 * M;
+    var out = { texts: [], icons: [], chip: null, panel: null, qr: null, divider: null };
+
+    var chipS = 148;
+    out.chip = { x: leftX, y: bandTop, w: chipS, h: chipS, r: t.chipR };
+
+    var shop = String(d.shop || '').trim();
+    var slogan = String(d.slogan || '').trim();
+    var nm = String(d.name || '').trim();
+    var role = String(d.role || '').trim();
+
+    var rows = [];
+    if (String(d.phone || '').trim()) rows.push({ k: 'phone', s: String(d.phone).trim() });
+    if (String(d.email || '').trim()) rows.push({ k: 'mail', s: String(d.email).trim() });
+    if (String(d.site || '').trim()) rows.push({ k: 'globe', s: prettySite(d.site) });
+
+    var rowH = 66, iconS = 34, textX = leftX + 58, textW = leftW - 58;
+    var rowsTop = bandTop + bandH - rows.length * rowH;
+    var limitY = rows.length ? rowsTop - 26 : bandTop + bandH;
+
+    function place(gapName, nameStart) {
+      var list = [], y = bandTop + chipS + 52;
+      if (shop) {
+        var f1 = fitFS(shop, leftW, 72, 28, 800, 2);
+        list.push({ s: shop, x: leftX, y: y, w: leftW, h: Math.round(f1 * 1.16), fs: f1, weight: 800, color: t.company, track: 2 });
+        y += Math.round(f1 * 1.16) + 6;
+      }
+      if (slogan) {
+        var f2 = fitFS(slogan, leftW, 38, 18, 500, 0);
+        list.push({ s: slogan, x: leftX, y: y, w: leftW, h: Math.round(f2 * 1.36), fs: f2, weight: 500, color: t.slogan, track: 0 });
+        y += Math.round(f2 * 1.36);
+      }
+      var nameTop = y + gapName;
+      var f3 = nm ? fitFS(nm, leftW, nameStart, 44, 800, 6) : nameStart;
+      var nameH = Math.round(f3 * 1.14);
+      if (nm) list.push({ s: nm, x: leftX, y: nameTop, w: leftW, h: nameH, fs: f3, weight: 800, color: t.name, track: 6 });
+      var roleTop = nameTop + (nm ? nameH : 0) + 8;
+      var f4 = role ? fitFS(role, leftW, 46, 20, 500, 0) : 46;
+      var roleH = Math.round(f4 * 1.32);
+      if (role) list.push({ s: role, x: leftX, y: roleTop, w: leftW, h: roleH, fs: f4, weight: 500, color: t.role, track: 0 });
+      var bottom = role ? roleTop + roleH : (nm ? nameTop + nameH : y);
+      return { list: list, bottom: bottom, nameTop: nameTop };
+    }
+
+    var gapName = 40, nameStart = 132, res = place(gapName, nameStart), guard = 0;
+    while (res.bottom > limitY && guard < 40) {
+      guard++;
+      if (gapName > 6) { gapName = Math.max(6, gapName - 8); }
+      else if (nameStart > 62) { nameStart -= 4; }
+      else break;
+      res = place(gapName, nameStart);
+    }
+    out.texts = res.list;
+
+    rows.forEach(function (r, i) {
+      var ry = rowsTop + i * rowH;
+      out.icons.push({ k: r.k, x: leftX, y: ry + (rowH - iconS) / 2, s: iconS, color: t.icon });
+      var fr = fitFS(r.s, textW, 46, 22, 500, 0);
+      out.texts.push({ s: r.s, x: textX, y: ry, w: textW, h: rowH, fs: fr, weight: 500, color: t.contact, track: 0 });
+    });
+
+    out.panel = { x: panelX, y: bandTop, w: panelW, h: bandH, r: t.radius };
+
+    var pad = 92, capH = 34, gapQ = 30;
+    var qrS = Math.min(panelW - 2 * pad, bandH - 2 * pad - capH - gapQ);
+    var innerH = qrS + gapQ + capH;
+    var qy = bandTop + Math.round((bandH - innerH) / 2);
+    var qx = panelX + Math.round((panelW - qrS) / 2);
+    out.qr = { x: qx, y: qy, s: qrS };
+    out.divider = { x1: panelX + pad, x2: panelX + panelW - pad, y: qy + qrS + Math.round(gapQ / 2) };
+    if (String(d.site || '').trim()) {
+      var cap = prettySite(d.site);
+      var fc = fitFS(cap, panelW - 2 * pad, 28, 15, 600, 0);
+      out.texts.push({
+        s: cap, x: panelX + pad, y: qy + qrS + gapQ, w: panelW - 2 * pad, h: capH,
+        fs: fc, weight: 600, color: t.caption, track: 0, center: true
+      });
+    }
+    return out;
+  }
+
+  /* ══════════════════ 미리보기 렌더 (DOM) ══════════════════ */
+  function ux(n) { return 'calc(var(--u) * ' + (Math.round(n * 100) / 100) + ')'; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function bgCSS(t) {
+    function rgba(c) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + c[3] + ')'; }
+    return 'radial-gradient(circle at 90% 5%, ' + rgba(t.glow) + ' 0%, rgba(0,0,0,0) 62%),' +
+      'radial-gradient(circle at 4% 98%, ' + rgba(t.glow2) + ' 0%, rgba(0,0,0,0) 55%),' +
+      'linear-gradient(155deg, ' + t.bg1 + ' 0%, ' + t.bg2 + ' 100%)';
+  }
+  function logoText(d) {
+    var s = String(d.logoText || '').trim();
+    if (!s) s = String(d.shop || '').trim().slice(0, 1);
+    if (!s) s = '·';
+    return s;
+  }
+  function logoFS(s) {
+    var n = s.length;
+    if (n <= 1) return 96;
+    if (n === 2) return 82;
+    if (n === 3) return 60;
+    return 46;
+  }
+
+  var LOGO_EL = null;
+  function setLogoElement() {
+    if (!state.logoImg) { LOGO_EL = null; return; }
+    var im = new Image();
+    im.onload = function () { render(); };
+    im.src = state.logoImg;
+    LOGO_EL = im;
+  }
+
+  function render() {
+    var t = THEMES[state.style] || THEMES.navy;
+    var L = layout(state, t);
+    var card = $('#card');
+    card.style.background = bgCSS(t);
+    card.setAttribute('aria-label', [state.shop, state.name, state.role].filter(Boolean).join(' · ') || '명함');
+    var q = qrFor();
+    var html = '';
+
+    if (t.frame) {
+      html += '<div class="c-frame" style="left:' + ux(22) + ';top:' + ux(22) + ';width:' + ux(CARD_W - 44) +
+        ';height:' + ux(CARD_H - 44) + ';border:' + ux(2) + ' solid ' + t.frame + ';border-radius:' + ux(30) + '"></div>';
+    }
+    html += '<div class="c-panel" style="left:' + ux(L.panel.x) + ';top:' + ux(L.panel.y) + ';width:' + ux(L.panel.w) +
+      ';height:' + ux(L.panel.h) + ';background:' + t.panelBg + ';border-radius:' + ux(L.panel.r) +
+      ';border:' + ux(2) + ' solid ' + t.panelLine + ';box-shadow:0 ' + ux(16) + ' ' + ux(40) + ' ' + t.panelShadow + '"></div>';
+
+    if (q.ok) {
+      html += '<div aria-hidden="true" class="c-qr" style="left:' + ux(L.qr.x) + ';top:' + ux(L.qr.y) +
+        ';width:' + ux(L.qr.s) + ';height:' + ux(L.qr.s) + '">' + QR.svg(q.m, { quiet: 0 }) + '</div>';
+    } else {
+      html += '<div aria-hidden="true" style="left:' + ux(L.qr.x) + ';top:' + ux(L.qr.y) + ';width:' + ux(L.qr.s) +
+        ';height:' + ux(L.qr.s) + ';border:' + ux(2) + ' dashed rgba(120,140,150,.45);border-radius:' + ux(10) + '"></div>';
+    }
+    if (String(state.site || '').trim()) {
+      html += '<div aria-hidden="true" style="left:' + ux(L.divider.x1) + ';top:' + ux(L.divider.y) + ';width:' +
+        ux(L.divider.x2 - L.divider.x1) + ';height:' + ux(1.5) + ';background:' + t.divider + '"></div>';
+    }
+
+    var lt = logoText(state);
+    html += '<div class="c-chip" style="left:' + ux(L.chip.x) + ';top:' + ux(L.chip.y) + ';width:' + ux(L.chip.w) +
+      ';height:' + ux(L.chip.h) + ';border-radius:' + ux(L.chip.r) + ';background:' + t.chipBg +
+      ';border:' + ux(2) + ' solid ' + t.chipLine + ';box-shadow:0 ' + ux(10) + ' ' + ux(24) + ' ' + t.chipShadow + '">';
+    if (state.logoImg) {
+      html += '<img src="' + state.logoImg + '" alt="">';
+    } else {
+      html += '<span style="font-size:' + ux(logoFS(lt)) + ';font-weight:800;color:' + t.chipInk +
+        ';line-height:1;letter-spacing:' + ux(-1) + '">' + esc(lt) + '</span>';
+    }
+    html += '</div>';
+
+    L.texts.forEach(function (e) {
+      html += '<div class="c-t' + (e.center ? ' center' : '') + '" style="left:' + ux(e.x) + ';top:' + ux(e.y) +
+        ';width:' + ux(e.w) + ';height:' + ux(e.h) + ';font-size:' + ux(e.fs) + ';font-weight:' + e.weight +
+        ';color:' + e.color + ';letter-spacing:' + ux(e.track || 0) + ';line-height:1">' + esc(e.s) + '</div>';
+    });
+    L.icons.forEach(function (ic) {
+      html += '<div class="c-ic" style="left:' + ux(ic.x) + ';top:' + ux(ic.y) + ';width:' + ux(ic.s) + ';height:' + ux(ic.s) +
+        ';color:' + ic.color + '">' + iconSVG(ic.k, ic.color) + '</div>';
+    });
+
+    card.innerHTML = html;
+
+    var note = $('#qrNote');
+    if (String(state.site || '').trim() && q.ok) { note.className = ''; note.textContent = L_('qrHint'); }
+    else if (String(state.site || '').trim() && !q.ok) { note.className = 'bad'; note.textContent = L_('qrLong'); }
+    else { note.className = ''; note.textContent = L_('qrEmpty'); }
+    updateFileName();
+  }
+  function L_(k) { return (T[lang] && T[lang][k]) || T.ko[k] || ''; }
+
+  /* ══════════════════ PNG 내보내기 (1800×1000) ══════════════════ */
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.max(0, Math.min(r, w / 2, h / 2));
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function glowAt(ctx, c, x, y, radius) {
+    var g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+    g.addColorStop(0, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + c[3] + ')');
+    g.addColorStop(1, 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+  }
+  function drawTextEl(ctx, e) {
+    var s = String(e.s || '');
+    if (!s) return;
+    ctx.save();
+    ctx.font = e.weight + ' ' + e.fs + 'px ' + FONT_STACK;
+    ctx.fillStyle = e.color;
+    ctx.textBaseline = 'middle';
+    var cy = e.y + e.h / 2, i, x, total, ws;
+    if (e.track) {
+      total = 0; ws = [];
+      for (i = 0; i < s.length; i++) { var w = ctx.measureText(s.charAt(i)).width; ws.push(w); total += w; }
+      total += Math.max(0, s.length - 1) * e.track;
+      x = e.center ? e.x + (e.w - total) / 2 : e.x;
+      ctx.textAlign = 'left';
+      for (i = 0; i < s.length; i++) { ctx.fillText(s.charAt(i), x, cy); x += ws[i] + e.track; }
+    } else {
+      var mw = ctx.measureText(s).width;
+      ctx.textAlign = e.center ? 'center' : 'left';
+      var tx = e.center ? e.x + e.w / 2 : e.x;
+      if (mw > e.w) ctx.fillText(s, tx, cy, e.w); else ctx.fillText(s, tx, cy);
+    }
+    ctx.restore();
+  }
+  function drawIconEl(ctx, ic) {
+    var s = ic.s, x = ic.x, y = ic.y;
+    ctx.save();
+    ctx.strokeStyle = ic.color;
+    ctx.lineWidth = Math.max(1.4, s * 0.085);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    if (ic.k === 'phone') {
+      rr(ctx, x + s * 0.21, y + s * 0.08, s * 0.58, s * 0.84, s * 0.1);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x + s * 0.43, y + s * 0.79);
+      ctx.lineTo(x + s * 0.57, y + s * 0.79);
+      ctx.stroke();
+    } else if (ic.k === 'mail') {
+      ctx.strokeRect(x + s * 0.12, y + s * 0.24, s * 0.76, s * 0.52);
+      ctx.beginPath();
+      ctx.moveTo(x + s * 0.12, y + s * 0.28);
+      ctx.lineTo(x + s * 0.5, y + s * 0.55);
+      ctx.lineTo(x + s * 0.88, y + s * 0.28);
+      ctx.stroke();
+    } else {
+      var cx = x + s / 2, cy = y + s / 2, rr2 = s * 0.36;
+      ctx.beginPath(); ctx.arc(cx, cy, rr2, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx, cy, rr2 * 0.45, rr2, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + s * 0.14, cy); ctx.lineTo(x + s * 0.86, cy); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function drawQR(ctx, m, box, ink) {
+    var n = m.size, s = box.s, cell = s / n;
+    ctx.save();
+    ctx.fillStyle = ink;
+    for (var y = 0; y < n; y++) {
+      for (var x = 0; x < n; x++) {
+        if (m.modules[y][x]) ctx.fillRect(box.x + x * cell, box.y + y * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    }
+    ctx.restore();
+  }
+  function renderCanvas() {
+    var t = THEMES[state.style] || THEMES.navy;
+    var L = layout(state, t);
+    var cv = document.createElement('canvas');
+    cv.width = CARD_W; cv.height = CARD_H;
+    var ctx = cv.getContext('2d');
+    var g = ctx.createLinearGradient(0, 0, CARD_W * 0.55, CARD_H);
+    g.addColorStop(0, t.bg1); g.addColorStop(1, t.bg2);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    glowAt(ctx, t.glow, CARD_W * 0.9, CARD_H * 0.05, CARD_W * 0.62);
+    glowAt(ctx, t.glow2, CARD_W * 0.04, CARD_H * 0.98, CARD_W * 0.55);
+
+    if (t.frame) {
+      ctx.save(); ctx.lineWidth = 2; ctx.strokeStyle = t.frame;
+      rr(ctx, 22, 22, CARD_W - 44, CARD_H - 44, 30); ctx.stroke(); ctx.restore();
+    }
+    ctx.save();
+    ctx.shadowColor = t.panelShadow; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16;
+    ctx.fillStyle = t.panelBg;
+    rr(ctx, L.panel.x, L.panel.y, L.panel.w, L.panel.h, L.panel.r); ctx.fill();
+    ctx.restore();
+    if (t.panelLine) {
+      ctx.save(); ctx.lineWidth = 2; ctx.strokeStyle = t.panelLine;
+      rr(ctx, L.panel.x + 1, L.panel.y + 1, L.panel.w - 2, L.panel.h - 2, L.panel.r - 1); ctx.stroke(); ctx.restore();
+    }
+    var q = qrFor();
+    if (q.ok) drawQR(ctx, q.m, L.qr, t.qrInk);
+    if (String(state.site || '').trim()) {
+      ctx.save(); ctx.fillStyle = t.divider;
+      ctx.fillRect(L.divider.x1, L.divider.y, L.divider.x2 - L.divider.x1, 1.5); ctx.restore();
+    }
+
+    ctx.save();
+    ctx.shadowColor = t.chipShadow; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = t.chipBg;
+    rr(ctx, L.chip.x, L.chip.y, L.chip.w, L.chip.h, L.chip.r); ctx.fill();
+    ctx.restore();
+    ctx.save();
+    ctx.lineWidth = 2; ctx.strokeStyle = t.chipLine;
+    rr(ctx, L.chip.x + 1, L.chip.y + 1, L.chip.w - 2, L.chip.h - 2, L.chip.r - 1); ctx.stroke();
+    ctx.restore();
+    if (state.logoImg && LOGO_EL && LOGO_EL.complete && LOGO_EL.naturalWidth) {
+      var box = L.chip.w * 0.74, boxH = L.chip.h * 0.74;
+      var ra = Math.min(box / LOGO_EL.naturalWidth, boxH / LOGO_EL.naturalHeight);
+      var iw = LOGO_EL.naturalWidth * ra, ih = LOGO_EL.naturalHeight * ra;
+      ctx.drawImage(LOGO_EL, L.chip.x + (L.chip.w - iw) / 2, L.chip.y + (L.chip.h - ih) / 2, iw, ih);
+    } else if (!state.logoImg) {
+      var lt = logoText(state);
+      ctx.save();
+      ctx.font = '800 ' + logoFS(lt) + 'px ' + FONT_STACK;
+      ctx.fillStyle = t.chipInk;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(lt, L.chip.x + L.chip.w / 2, L.chip.y + L.chip.h / 2 + logoFS(lt) * 0.04);
+      ctx.restore();
+    }
+
+    L.texts.forEach(function (e) { drawTextEl(ctx, e); });
+    L.icons.forEach(function (ic) { drawIconEl(ctx, ic); });
+    return cv;
+  }
+
+  function fileName() {
+    var s = String(state.shop || '').trim(), n = String(state.name || '').trim();
+    var base = '명함' + (s ? '_' + s : '') + (n ? '_' + n : '');
+    base = base.replace(/[\\/:*?"<>|\r\n\t]/g, '').replace(/\s+/g, ' ').slice(0, 60).trim();
+    return (base || '명함') + '.png';
+  }
+  function updateFileName() { $('#fileName').textContent = fileName(); }
+
+  function savePNG() {
+    var go = function () {
+      var cv = renderCanvas();
+      var name = fileName();
+      var done = function (blob) {
+        if (!blob) { toast(L_('tSaveFail')); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name; a.rel = 'noopener';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 2000);
+        toast(L_('tSaved').replace('{n}', name));
+      };
+      if (cv.toBlob) cv.toBlob(done, 'image/png');
+      else {
+        try { var d = cv.toDataURL('image/png'); var a2 = document.createElement('a'); a2.href = d; a2.download = name; a2.click(); } catch (e) { toast(L_('tSaveFail')); }
+      }
+    };
+    if (state.logoImg && LOGO_EL && !LOGO_EL.complete) {
+      var once = false;
+      var f = function () { if (once) return; once = true; go(); };
+      LOGO_EL.addEventListener('load', f);
+      LOGO_EL.addEventListener('error', f);
+      setTimeout(f, 700);
+    } else go();
+  }
+
+  /* ══════════════════ 화면 문구 · 언어 ══════════════════ */
+  var lang = 'ko';
+  function setFs(v, save) {
+    v = Math.max(16, Math.min(24, v));
+    if (v === 17) document.documentElement.removeAttribute('data-fs');
+    else document.documentElement.setAttribute('data-fs', String(v));
+    $('#fsVal').textContent = v;
+    if (save) store.set('bcard.fs', String(v));
+  }
+  function renderStyleList() {
+    var box = $('#styleList');
+    box.innerHTML = '';
+    STYLE_ORDER.forEach(function (k, i) {
+      var t = THEMES[k];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'st'; b.setAttribute('data-style', k);
+      b.setAttribute('aria-pressed', state.style === k ? 'true' : 'false');
+      b.innerHTML = '<span class="sw" aria-hidden="true">' +
+        '<span style="background:' + t.bg1 + '"></span>' +
+        '<span style="background:' + t.bg2 + '"></span>' +
+        '<span style="background:' + t.panelBg + '"></span></span>' +
+        '<span class="st-tx"><span class="st-n"></span><span class="st-d"></span></span>' +
+        '<span class="st-ck" aria-hidden="true">✓</span>';
+      b.querySelector('.st-n').textContent = L_('st' + (i + 1));
+      b.querySelector('.st-d').textContent = L_('st' + (i + 1) + 'd');
+      b.addEventListener('click', function () {
+        state.style = k; saveState('style'); renderStyleList(); render();
+        store.set('bcard.style', k);
+      });
+      box.appendChild(b);
+    });
+  }
+  function applyLang(next) {
+    lang = T[next] ? next : 'ko';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    $$('[data-i18n]').forEach(function (el) { el.textContent = L_(el.getAttribute('data-i18n')); });
+    $$('[data-i18n-ph]').forEach(function (el) { el.setAttribute('placeholder', L_(el.getAttribute('data-i18n-ph'))); });
+    $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', L_(el.getAttribute('data-i18n-aria'))); });
+    $('#appTitle').textContent = L_('appName');
+    $('#langSel').value = lang;
+    store.set('bcard.lang', lang);
+    renderStyleList();
+    render();
+  }
+
+  /* ══════════════════ 입력 ══════════════════ */
+  function fmtPhone(v) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    var seoul = d.slice(0, 2) === '02';
+    var a = seoul ? 2 : 3;
+    if (seoul && d.length === 9) return d.slice(0, 2) + '-' + d.slice(2, 5) + '-' + d.slice(5);
+    if (d.length <= a + 4) return d.slice(0, a) + '-' + d.slice(a);
+    return d.slice(0, a) + '-' + d.slice(a, a + 4) + '-' + d.slice(a + 4);
+  }
+  function bindField(id, key, fmt) {
+    var el = $(id);
+    el.value = state[key] || '';
+    el.addEventListener('input', function () {
+      var v = el.value;
+      if (fmt) { v = fmt(v); el.value = v; }
+      state[key] = v;
+      saveState(key);
+      render();
+    });
+    el.addEventListener('blur', function () {
+      if (fmt) { var f = fmt(el.value); el.value = f; state[key] = f; saveState(key); render(); }
+    });
+  }
+
+  /* ══════════════════ 토스트 ══════════════════ */
+  var toastT = null;
+  function toast(msg) {
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+
+  /* ══════════════════ 시작 ══════════════════ */
+  loadState();
+  setLogoElement();
+
+  LANGS.forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p[0]; o.textContent = p[1];
+    $('#langSel').appendChild(o);
+  });
+  var savedLang = store.get('bcard.lang');
+  var startLang = (savedLang && T[savedLang]) ? savedLang : 'ko';
+  var savedFs = store.get('bcard.fs');
+  setFs(savedFs ? +savedFs : 17, false);
+
+  bindField('#fShop', 'shop');
+  bindField('#fSlogan', 'slogan');
+  bindField('#fName', 'name');
+  bindField('#fRole', 'role');
+  bindField('#fPhone', 'phone', fmtPhone);
+  bindField('#fEmail', 'email');
+  bindField('#fSite', 'site');
+  bindField('#fLogo', 'logoText');
+
+  $('#langSel').addEventListener('change', function () { applyLang(this.value); });
+  $('#fsMinus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) - 1, true); });
+  $('#fsPlus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) + 1, true); });
+
+  /* 로고 이미지 */
+  $('#logoPick').addEventListener('click', function () { $('#logoFile').click(); });
+  $('#logoFile').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (!f) return;
+    var fr = new FileReader();
+    fr.onerror = function () { toast(L_('tLogoFail')); };
+    fr.onload = function () {
+      var im = new Image();
+      im.onerror = function () { toast(L_('tLogoFail')); };
+      im.onload = function () {
+        var S = 360;
+        var r = Math.min(S / im.width, S / im.height, 1);
+        var cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(im.width * r));
+        cv.height = Math.max(1, Math.round(im.height * r));
+        var cx = cv.getContext('2d');
+        cx.drawImage(im, 0, 0, cv.width, cv.height);
+        var url;
+        try { url = cv.toDataURL('image/png'); } catch (e) { url = String(fr.result); }
+        state.logoImg = url;
+        saveState('logoImg');
+        setLogoElement();
+        render();
+        toast(L_('tLogoDone'));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  });
+  $('#logoClear').addEventListener('click', function () {
+    state.logoImg = ''; saveState('logoImg'); LOGO_EL = null; render();
+  });
+
+  /* 접이식 섹션 */
+  function bindFold(hd, sec) {
+    $(hd).addEventListener('click', function () {
+      var box = $(sec);
+      var open = box.getAttribute('data-open') === '1';
+      box.setAttribute('data-open', open ? '0' : '1');
+      this.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  }
+  bindFold('#sec1Hd', '#sec1');
+  bindFold('#sec2Hd', '#sec2');
+  $('#manToggle').addEventListener('click', function () {
+    var on = $('#man').getAttribute('data-open') === '1';
+    $('#man').setAttribute('data-open', on ? '0' : '1');
+    this.setAttribute('aria-expanded', on ? 'false' : 'true');
+  });
+
+  /* 저장 · 인쇄 */
+  $('#savePng').addEventListener('click', savePNG);
+  $('#printBtn').addEventListener('click', function () { window.print(); });
+
+  /* 초기화 */
+  $('#resetBtn').addEventListener('click', function () {
+    var ok = window.confirm(L_('resetQ'));
+    if (!ok) return;
+    FIELDS.forEach(function (k) { state[k] = DEFAULTS[k]; });
+    state.style = DEFAULTS.style;
+    state.logoImg = '';
+    LOGO_EL = null;
+    saveState();
+    store.set('bcard.style', state.style);
+    $('#fShop').value = state.shop; $('#fSlogan').value = state.slogan;
+    $('#fName').value = state.name; $('#fRole').value = state.role;
+    $('#fPhone').value = state.phone; $('#fEmail').value = state.email;
+    $('#fSite').value = state.site; $('#fLogo').value = state.logoText;
+    renderStyleList();
+    render();
+    scrollDocTo(0);
+    toast(L_('reset'));
+  });
+
+  /* 상하 이동 표준 v2 — 클램프 → rAF 이동 → 도착 후 재클램프 */
+  var jumpRaf = 0;
+  function scrollRoot() { return document.scrollingElement || document.documentElement; }
+  function maxScroll() {
+    var d = scrollRoot();
+    return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
+  }
+  function syncJump() {
+    var d = scrollRoot(), max = maxScroll();
+    $('#jumpTop').disabled = d.scrollTop <= 2;
+    $('#jumpBottom').disabled = d.scrollTop >= max - 2;
+  }
+  function scrollDocTo(target) {
+    var d = scrollRoot(), max = maxScroll();
+    var to = Math.max(0, Math.min(Math.round(target), max));
+    var from = d.scrollTop;
+    if (jumpRaf) { if (window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || Math.abs(to - from) < 3) { d.scrollTop = to; syncJump(); return; }
+    var prevSB = d.style.scrollBehavior;
+    d.style.scrollBehavior = 'auto';
+    var dur = Math.min(460, 200 + Math.abs(to - from) * .04), t0 = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));
+      if (p < 1) { jumpRaf = requestAnimationFrame(step); return; }
+      jumpRaf = 0;
+      d.style.scrollBehavior = prevSB;
+      d.scrollTop = to;
+      if (d.scrollTop > max) d.scrollTop = max;
+      syncJump();
+    }
+    jumpRaf = requestAnimationFrame(step);
+  }
+  $('#jumpTop').addEventListener('click', function () { scrollDocTo(0); });
+  $('#jumpBottom').addEventListener('click', function () { scrollDocTo(maxScroll()); });
+  window.addEventListener('scroll', syncJump, { passive: true });
+  window.addEventListener('resize', syncJump);
+  if (window.ResizeObserver) new ResizeObserver(syncJump).observe(document.body);
+
+  /* 미리보기 크기 → 디자인 단위(--u) */
+  function setUnit() {
+    var card = $('#card');
+    var w = Math.max(200, card.clientWidth || 340);
+    card.style.setProperty('--u', (w / CARD_W) + 'px');
+  }
+  if (window.ResizeObserver) new ResizeObserver(function () { setUnit(); }).observe($('#stage'));
+  if (window.ResizeObserver) new ResizeObserver(function () { setUnit(); }).observe($('#card'));
+  window.addEventListener('resize', setUnit);
+
+  /* 미리보기 확대 (1× ↔ 2×) */
+  $('#zoomBtn').addEventListener('click', function () {
+    var stage = $('#stage');
+    var z = stage.getAttribute('data-zoom') === '2' ? '1' : '2';
+    stage.setAttribute('data-zoom', z);
+    this.textContent = z === '2' ? '🔍 1×' : '🔍 2×';
+    setUnit();
+  });
+
+  applyLang(startLang);
+  setUnit();
+  syncJump();
+  window.__bcReady = true;
+  window.__bcTest = {
+    state: state,
+    themes: THEMES,
+    fileName: fileName,
+    render: render,
+    qrFor: qrFor,
+    layout: function () { return layout(state, THEMES[state.style]); },
+    T: T
+  };
+})();
+</script>
+</body>
+</html>
