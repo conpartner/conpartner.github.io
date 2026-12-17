@@ -373,7 +373,7 @@
   <section class="hero" aria-label="음성 메모">
     <p class="status" id="statusLine">대기 중 · 아래 버튼을 누르고 말하세요</p>
     <button id="micBtn" type="button" aria-pressed="false">🎙️ 지금 바로 말하기</button>
-    <p class="hint" id="liveHint">말이 끝나면 <b>「저장」</b>이라고 하면 자동으로 저장되고 창이 닫힙니다. 메모가 비어 있을 때는 <b>「3번 복사」·「글씨 크게」</b>처럼 한 마디로 시키면 바로 실행합니다.</p>
+    <p class="hint" id="liveHint">말 끝에 <b>「저장·끝」</b>이라고 하면 저장한 뒤 <b>마이크는 켜진 채로 계속 듣습니다</b>. 이어서 「3번 복사」 같은 명령이나 다음 메모를 말하고, 다 썼으면 <b>「닫아·종료」</b>라고 해서 마이크를 끄고 닫습니다. 메모가 비어 있을 때는 <b>「3번 복사」·「글씨 크게」</b>처럼 한 마디로 시키면 바로 실행합니다.</p>
 
     <div id="liveBox" hidden>
       <p id="liveText"></p>
@@ -474,10 +474,17 @@
     <details class="tog" id="gWords">
       <summary>말로 끝내는 단어와 잘 안 될 때</summary>
       <div class="body">
-        <p>말 끝에 아래 단어를 붙이면 그 단어는 본문에서 빠지고 <b>자동 저장 + 창 닫기</b>가 실행됩니다.</p>
+        <p>말 끝에 아래 단어를 붙이면 그 단어는 본문에서 빠지고 저장됩니다. 저장한 뒤 마이크를 계속 들을지, 끌지에 따라 두 가지로 나뉩니다.</p>
+        <p><b>저장 후 계속 듣기</b> (마이크 켜진 채로 유지)</p>
         <div class="wordlist">
-          <span>저장</span><span>메모 끝</span><span>완료</span><span>닫아</span><span>종료</span><span>끝</span>
+          <span>저장</span><span>메모 끝</span><span>완료</span><span>끝</span>
         </div>
+        <p>메모를 저장한 직후 마이크가 그대로 켜져 있어 <b>「3번 복사」</b> 같은 명령이나 다음 메모를 바로 이어서 말할 수 있습니다.</p>
+        <p><b>마이크 끄기·창 닫기</b></p>
+        <div class="wordlist">
+          <span>닫아</span><span>종료</span><span>그만</span>
+        </div>
+        <p>말한 내용이 있으면 저장한 뒤 마이크를 끄고 창을 닫습니다. 빈 메모 상태에서 이 단어만 말하면 마이크를 끄고 대기 중으로 돌아갑니다.</p>
         <p>창이 닫히지 않는 일반 탭에서는 <b>「저장 완료! 창을 닫아도 됩니다」</b> 안내가 뜨고, 그대로 두셔도 저장은 이미 끝난 상태입니다.</p>
         <p>잘 안 될 때는 이렇게 해 보세요.</p>
         <p>마이크 권한을 허용했는지 확인<br />조용한 곳이나 이어폰 마이크 사용<br />아이폰은 설정 → Safari → 마이크 켜기<br />계속 틀리게 들리면 <b>✍️ 직접 쓰기</b>로 고쳐서 저장</p>
@@ -503,14 +510,14 @@
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
           <span class="man-t" id="wmanPanel-voiceStepT">3단계 사용법</span>
-          <span class="man-s">실행하기 → 말하고 「저장」 → 찾기·복사·백업</span>
+          <span class="man-s">실행하기 → 말하고 「저장·닫아」 → 찾기·복사·백업</span>
         </span>
         <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="man-panel" id="wmanPanel-voiceStep" hidden>
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>실행하기</b> — 「🎙️ 지금 바로 말하기」를 누르거나, 홈 화면 아이콘·Siri 단축어(<span class="kbd">?auto=1</span>)로 열면 마이크가 바로 켜집니다. 처음 한 번은 마이크 허용을 눌러 주세요.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>말하고 「저장」 말하기</b> — 생각을 그대로 말하고 끝에 「저장」이라고 하면 저장되고 창이 닫힙니다. 말로 끝내지 않으면 「⏹ 말 끝, 저장하기」를 누르고 확인 패널에서 「저장」을 누릅니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>말하고 「저장·닫아」 말하기</b> — 생각을 그대로 말하고 끝에 「저장·메모 끝·완료·끝」이라고 하면 저장된 뒤 <b>마이크는 켜진 채로 계속 듣습니다</b>. 이어서 「3번 복사」 같은 명령이나 다음 메모를 말하고, 다 썼으면 「닫아·종료·그만」이라고 해서 마이크를 끄고 닫습니다. 말로 끝내지 않으면 「⏹ 말 끝, 저장하기」를 누르고 확인 패널에서 「저장」을 누릅니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말·날짜(예: 배송, 12-17)나 메모 번호(예: 3, #3, 3번)를 넣어 찾고, 카드의 「📋 복사」로 다른 곳에 붙여 넣습니다. 한 건만 남기려면 카드의 「💾 저장」, 전부 남기려면 「⬇ 텍스트(.txt)로 저장」을 누릅니다.</span></li>
         </ol>
       </div>
@@ -544,8 +551,8 @@
             <p class="man-a">네. 이 화면에는 자동 백업이 없으니, 남길 메모는 「⬇ 텍스트(.txt)로 저장」으로 따로 보관해 주세요. 기기를 바꾸면 메모는 따라오지 않습니다.</p>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「저장」이라고 말했는데 저장이 안 돼요.</span></p>
-            <p class="man-a">끝에 붙인 「저장·완료·메모 끝·닫아·종료·끝」은 본문에서 빠지고 저장이 실행됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「저장」이라고 말했는데 마이크가 꺼져서 「3번 복사」가 안 돼요.</span></p>
+            <p class="man-a">「저장·메모 끝·완료·끝」은 저장한 뒤 <b>마이크가 켜진 채로 계속 듣기</b> 때문에, 바로 이어서 「3번 복사」 같은 명령이나 다음 메모를 말할 수 있습니다. 마이크를 끄고 닫으려면 「닫아·종료·그만」이라고 하세요. 끝에 붙인 이 단어들은 본문에서 빠지고 저장됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
           </div>
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>메모 번호는 지우면 다시 매겨지나요?</span></p>
@@ -598,7 +605,7 @@
         <p class="man-h">전체·모드</p>
         <div class="wordlist"><span>전체 복사</span><span>텍스트 저장</span><span>파일 저장</span><span>직접 쓰기</span><span>취소</span><span>녹음 취소</span></div>
 
-        <p>「저장·완료·닫아·종료·끝」은 지금처럼 문장 끝에서 작동합니다. 말로 시킨 복사·저장이 아이폰에서 막히면 화면 위에 큰 버튼이 뜨고, 한 번 누르면 바로 실행됩니다.</p>
+        <p>문장 끝의 「저장·메모 끝·완료·끝」은 저장 후 계속 듣기, 「닫아·종료·그만」은 마이크를 끄고 닫기로 작동합니다. 말로 시킨 복사·저장이 아이폰에서 막히면 화면 위에 큰 버튼이 뜨고, 한 번 누르면 바로 실행됩니다.</p>
       </div>
     </section>
   </section>
@@ -630,17 +637,25 @@
     function norm(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim(); }
     function pad2(n) { return (n < 10 ? "0" : "") + n; }
 
+    /* 종료어는 두 단계 — 「저장·메모 끝·완료·끝」은 저장 후 계속 듣기(closeAfter:false),
+       「닫아·종료·그만」은 마이크를 끄고 창 닫기(closeAfter:true). */
     function stripEnd(text) {
       var t = norm(text);
-      var re = /(메모\s*끝냄|메모\s*끝|저장|완료|닫아|종료|끝)\s*(해\s*줘|해\s*주세요|해주세요|해|줘요|줘|요)?\s*[.。!?~]*$/;
+      var re = /(메모\s*끝냄|메모\s*끝|저장|완료|닫아|종료|그만|끝)\s*(해\s*줘|해\s*주세요|해주세요|해|줘요|줘|요)?\s*[.。!?~]*$/;
       var m = t.match(re);
-      if (!m) return { text: t, ended: false, token: "" };
+      if (!m) return { text: t, ended: false, token: "", closeAfter: false };
       var head = t.slice(0, m.index);
       var last = head.slice(-1);
       if (head && !/[\s,.;:!?~)\]}>"'」』]/.test(last)) {
-        return { text: t, ended: false, token: "" };
+        return { text: t, ended: false, token: "", closeAfter: false };
       }
-      return { text: head.replace(/[\s,.;:!?~]+$/, ""), ended: true, token: m[1].replace(/\s+/g, " ") };
+      var token = m[1].replace(/\s+/g, " ");
+      return {
+        text: head.replace(/[\s,.;:!?~]+$/, ""),
+        ended: true,
+        token: token,
+        closeAfter: /^(?:닫아|종료|그만)$/.test(token)
+      };
     }
 
     /* 그 자체로 분류를 결정하는 강한 신호는 3점, 나머지 키워드는 1점 */
@@ -1336,7 +1351,7 @@
     b.classList.toggle("listening", on);
     b.setAttribute("aria-pressed", on ? "true" : "false");
     b.textContent = on ? "⏹ 말 끝, 저장하기" : "🎙️ 지금 바로 말하기";
-    setStatus(on ? "듣는 중 … 말이 끝나면 「저장」이라고 하세요" : "대기 중 · 아래 버튼을 누르고 말하세요", on);
+    setStatus(on ? "듣는 중 … 「저장·끝」은 저장 후 계속 듣기, 「닫아·종료」는 마이크 끄고 닫기" : "대기 중 · 아래 버튼을 누르고 말하세요", on);
   }
 
   /* 남아 있던 미확정(interim) 텍스트를 확정 텍스트에 합친다.
@@ -1435,7 +1450,7 @@
     if (!listening) return;
     var whole = VM.norm(finalText);
     var st = VM.stripEnd(whole);
-    if (st.ended) { finishByVoice(st); return; }
+    if (st.ended) { finishByVoice(st, true); return; }
     if (document.hidden) {
       listening = false;
       detach(r);
@@ -1529,16 +1544,43 @@
     banner("들은 내용을 확인하고 저장을 눌러 주세요.", "info");
   }
 
-  function finishByVoice(st) {
+  /* 종료어 처리 — closeAfter:false(저장·메모 끝·완료·끝)는 저장 후 마이크를 켠 채 계속 듣고,
+     closeAfter:true(닫아·종료·그만)는 남은 내용을 저장한 뒤 마이크를 끄고 창을 닫는다.
+     fromEnd: handleEnd(onend)에서 불렸으면 끝난 인스턴스를 새 인스턴스로 다시 켠다. */
+  function finishByVoice(st, fromEnd) {
+    var closeAfter = !!st.closeAfter;
+    var saved = null;
+    if (st.text) saved = addMemo(st.text, null);
+    finalText = ""; interimText = "";
+    renderLive();
+    el("confirmBox").hidden = true;
+
+    if (!closeAfter) {
+      if (saved) banner("#" + saved.seq + " 저장 완료! 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)", "good");
+      else banner("저장할 내용이 없었습니다. 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)", "info");
+      if (fromEnd) {
+        var ended = rec;
+        detach(ended);
+        rec = null;
+        setTimeout(function () {
+          if (!listening) return;
+          if (document.hidden) {
+            listening = false;
+            uiListening(false);
+            banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요.", "info");
+            return;
+          }
+          restartRec();
+        }, 300);
+      }
+      return;
+    }
+
     listening = false;
     stopRec();
     uiListening(false);
-    var saved = null;
-    if (st.text) saved = addMemo(st.text, null);
-    finalText = ""; interimText = ""; renderLive();
-    el("confirmBox").hidden = true;
     if (!saved) {
-      banner("저장할 내용이 없었습니다. 다시 말해 주세요.", "bad");
+      banner("마이크를 끄고 대기 중으로 전환했습니다.", "info");
       return;
     }
     banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")", "good");
