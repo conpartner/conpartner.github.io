@@ -4167,6 +4167,21 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
             <span class="appname" data-i18n="botNav">우리 가게 챗봇</span>
           </a>
         </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/business-card.html" target="_blank" rel="noopener">
+            <span class="appicon ic-e">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2.2" y="8.4" width="15.6" height="9.6" rx="2.2" fill="#fff" opacity=".5"/>
+                <rect x="5.6" y="5" width="16.2" height="10.4" rx="2.2" fill="#fff"/>
+                <rect x="7.8" y="7.4" width="5.4" height="1.6" rx=".8" fill="#000" opacity=".28"/>
+                <rect x="7.8" y="10.2" width="7.6" height="1.3" rx=".65" fill="#000" opacity=".18"/>
+                <rect x="7.8" y="12.4" width="4.6" height="1.3" rx=".65" fill="#000" opacity=".18"/>
+                <rect x="16.8" y="8.5" width="3.4" height="3.4" rx=".7" fill="#000" opacity=".3"/>
+              </svg>
+            </span>
+            <span class="appname" data-i18n="bcardNav">🪪 명함 메이커</span>
+          </a>
+        </li>
         </ul>
       </div>
       <div class="tkgroup" role="group" aria-labelledby="tk-grpDaily">
@@ -18575,6 +18590,10 @@ ko:{
   (function(){
     var B={ko:'우리 가게 챗봇',en:'Shop chatbot',ja:'店のチャット',zh:'店铺聊天','zh-TW':'店面聊天',es:'Chatbot del local',fr:'Chatbot du commerce',de:'Shop-Chatbot',vi:'Chatbot của quán',th:'แชทบอทร้าน',id:'Chatbot toko',pt:'Chatbot do negócio',it:'Chatbot del locale',ru:'Чат-бот заведения',ar:'روبوت المتجر',hi:'दुकान चैटबॉट',mn:'Дэлгүүрийн чатбот'};
     for(var k in B){ if(I18N[k]) I18N[k].botNav = B[k]; }
+  })();
+  (function(){
+    var BC={ko:'🪪 명함 메이커',en:'🪪 Business card maker',ja:'🪪 名刺メーカー',zh:'🪪 名片制作','zh-TW':'🪪 名片製作',es:'🪪 Tarjetas de visita',fr:'🪪 Cartes de visite',de:'🪪 Visitenkarten',vi:'🪪 Tạo danh thiếp',th:'🪪 สร้างนามบัตร',id:'🪪 Kartu nama',pt:'🪪 Cartões de visita',it:'🪪 Biglietti da visita',ru:'🪪 Визитки',ar:'🪪 بطاقات العمل',hi:'🪪 विज़िटिंग कार्ड',mn:'🪪 Нэрийн хуудас'};
+    for(var k in BC){ if(I18N[k]) I18N[k].bcardNav = BC[k]; }
   })();
   applyLang(saved||'ko', false);
 
