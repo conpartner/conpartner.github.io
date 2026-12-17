@@ -2040,6 +2040,7 @@ var T = {
   if (typeof document === 'undefined') return;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var IS_APP = document.documentElement.getAttribute('data-mode') === 'app';
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -2528,16 +2529,19 @@ var T = {
   $('#copyBtn').addEventListener('click', function () {
     var v = $('#linkOut').value;
     if (!v) { toast(L('linkNeed')); return; }
+    copyText(v);
+  });
+
+  function copyText(v) {
     var done = function () { toast(L('copied')); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(v).then(done).catch(fallback);
-    } else fallback();
     function fallback() {
       var el = $('#linkOut');
       el.focus(); el.select();
       try { document.execCommand('copy'); done(); } catch (e) { toast(L('copyFail')); }
     }
-  });
+    if (!IS_APP && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done).catch(fallback);
+    else fallback();
+  }
 
   $('#openGuestBtn').addEventListener('click', function () {
     if (!guestUrl) { $('#makeLinkBtn').click(); return; }
@@ -2566,6 +2570,16 @@ var T = {
   });
 
   /* ── 사용 설명서 · 상하 이동 ─────────────────────────────────────── */
+  (function appTweaks() {
+    if (!IS_APP) return;
+    var ob = $('#openGuestBtn');
+    if (ob) {
+      ob.hidden = true;
+      var duo = ob.parentNode;
+      if (duo) duo.style.gridTemplateColumns = 'minmax(0,1fr)';
+    }
+  })();
+
   $('#manToggle').addEventListener('click', function () {
     var on = $('#man').getAttribute('data-open') === '1';
     $('#man').setAttribute('data-open', on ? '0' : '1');
