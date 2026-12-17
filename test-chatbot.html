@@ -109,6 +109,9 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     add('5칸 수정 → 답변 자동 반영', qaText.indexOf('08:30') >= 0 && qaText.indexOf('수요일') >= 0, '영업시간·휴무가 답변에 반영됨');
 
     /* 5 붙여넣기 자동 정리 */
+    var nameEl = q('#fName');
+    nameEl.value = '';
+    nameEl.dispatchEvent(new Event('input', { bubbles: true }));
     var pa = q('#pasteArea');
     pa.value = sampleText;
     pa.dispatchEvent(new Event('input', { bubbles: true }));
@@ -192,12 +195,27 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
     await load(base + '?t=3');
     add('새로 열어도 입력 유지', q('#fName').value.indexOf('온수 헤어살롱') >= 0, q('#fName').value);
 
-    /* 14 처음부터 */
+    /* 14 처음부터 → 5칸만으로 링크 */
     click(q('#resetBtn'));
     await sleep(200);
     click(q('#confirmYes'));
     await sleep(300);
     add('처음부터 지우기', q('#fName').value === '' && D().querySelectorAll('#qaList .qa').length === 0, '상호명·질문 비움');
+
+    var fill = [['#fName', '온수 분식'], ['#fHours', '매일 10:00-20:00\n매주 일요일 휴무'], ['#fPlace', '서울 구로구 온수동 5-1\n가게 앞 1대'], ['#fContact', '02-000-0000']];
+    fill.forEach(function (p) {
+      var el = q(p[0]); el.value = p[1]; el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    var mName = D().querySelectorAll('#menuList .mrow input')[0];
+    var mPrice = D().querySelectorAll('#menuList .mrow input')[1];
+    mName.value = '김밥'; mName.dispatchEvent(new Event('input', { bubbles: true }));
+    mPrice.value = '3,500원'; mPrice.dispatchEvent(new Event('input', { bubbles: true }));
+    await sleep(800);
+    click(q('#makeLinkBtn'));
+    await sleep(900);
+    var shortLink = q('#linkOut').value;
+    var qrSvg = D().querySelector('#qrBox svg');
+    add('5칸만으로 만든 짧은 링크', shortLink.length < 900 && qrSvg !== null, '길이 ' + shortLink.length + '자 · QR ' + (qrSvg ? qrSvg.getAttribute('viewBox') : '없음'));
 
     /* 15 콘솔 오류 합계 */
     var errs = W().__pberr || [];
