@@ -709,7 +709,12 @@
 
     var h = document.createElement("h3");
     h.textContent = m.title;
-    var sameTitle = VM.norm(m.text) === VM.norm(m.title);
+    /* 제목이 첫 문장과 같으면 본문에서 그 문장을 빼고 이어지는 내용만 보여 준다 */
+    var bodyText = m.text;
+    var base = m.title.replace(/…$/, "");
+    if (!/…$/.test(m.title) && base && m.text.indexOf(base) === 0) {
+      bodyText = m.text.slice(base.length).replace(/^[\s.。!?,·]+/, "");
+    }
 
     var p = document.createElement("p");
     p.className = "txt";
@@ -781,8 +786,8 @@
     });
 
     card.appendChild(top);
-    if (!sameTitle) card.appendChild(h);
-    card.appendChild(p);
+    card.appendChild(h);
+    if (bodyText) card.appendChild(p);
     card.appendChild(edit);
     card.appendChild(acts);
     return card;
