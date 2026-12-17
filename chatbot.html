@@ -2113,7 +2113,7 @@ var T = {
   }
 
   function answerFor(text, tag) {
-    var qa = PB.buildQA(shop);
+    var qa = (shop.qa && shop.qa.length) ? shop.qa : PB.buildQA(shop);
     var a = PB.answer(text, qa, tag);
     return a || null;
   }
