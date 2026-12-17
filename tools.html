@@ -900,6 +900,206 @@ html:lang(ja) .home-title,html:lang(zh) .home-title,html:lang(zh-TW) .home-title
 .jbtn svg{width:13px;height:13px;display:block}
 .jbtn:active{transform:scale(.93)}
 .jbtn[disabled]{opacity:.28;cursor:default}
+
+/* ══════════════════════════════════════════════════════════════
+   💬 도우미 챗봇 & 실전 Q&A 20선 (2026-12-17)
+   우측 하단 플로팅 버튼 → 하단 시트. 글씨 크기는 html 기준(rem)이라
+   상단 가−/가+ 와 함께 커지고 줄어든다. OS 다크 모드에 자동 대응한다.
+   ══════════════════════════════════════════════════════════════ */
+.tkcb-fab,#tkcbRoot{
+  --cb-bg:#FFFFFF;
+  --cb-bg2:#F4F2FD;
+  --cb-card:#FFFFFF;
+  --cb-ink:var(--ink,#1B1740);
+  --cb-body:var(--body,#3B3663);
+  --cb-muted:var(--muted,#6C6690);
+  --cb-line:rgba(79,70,229,.22);
+  --cb-line2:rgba(79,70,229,.40);
+  --cb-accent:#5B4BE0;
+  --cb-accent-2:#4338CA;
+  --cb-on-accent:#FFFFFF;
+  --cb-soft:#EDEBFE;
+  --cb-shadow:0 24px 60px rgba(15,23,42,.34);
+  --cb-scrim:rgba(12,10,28,.52);
+}
+@media (prefers-color-scheme: dark){
+  .tkcb-fab,#tkcbRoot{
+    --cb-bg:#161A2E;
+    --cb-bg2:#1F2440;
+    --cb-card:#1D223B;
+    --cb-ink:#F4F5FF;
+    --cb-body:#D9DCF2;
+    --cb-muted:#A9AFD1;
+    --cb-line:rgba(255,255,255,.16);
+    --cb-line2:rgba(255,255,255,.32);
+    --cb-accent:#9C8CFF;
+    --cb-accent-2:#C3B8FF;
+    --cb-on-accent:#14122B;
+    --cb-soft:rgba(156,140,255,.18);
+    --cb-shadow:0 24px 60px rgba(0,0,0,.58);
+    --cb-scrim:rgba(0,0,0,.66);
+  }
+}
+
+/* ── 플로팅 버튼: 우측 하단, 위아래 이동 단추(.jump) 바로 위 ── */
+.tkcb-fab{
+  font-family:var(--font,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif);
+  position:fixed;right:10px;bottom:calc(14px + env(safe-area-inset-bottom) + 98px);z-index:125;
+  display:inline-flex;align-items:center;gap:6px;
+  min-height:2.55rem;padding:.5rem .95rem;border:0;border-radius:999px;cursor:pointer;
+  background:linear-gradient(158deg,#8F7DFF 0%,#5B4BE0 58%,#3D2FB8 100%);
+  color:#FFFFFF;font-family:inherit;font-size:.84rem;font-weight:800;letter-spacing:-.01em;line-height:1.15;
+  box-shadow:0 10px 24px rgba(67,56,202,.36), inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .12s ease,opacity .16s ease;
+}
+.tkcb-fab-ic{font-size:1.02rem;line-height:1}
+.tkcb-fab:active{transform:translateY(1px) scale(.97)}
+.tkcb-fab[aria-expanded="true"]{opacity:0;pointer-events:none}
+@media (prefers-color-scheme: dark){
+  .tkcb-fab{background:linear-gradient(158deg,#7C6BF2 0%,#5B4BE0 58%,#4133B8 100%);color:#FFFFFF;
+    box-shadow:0 10px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.25)}
+}
+
+/* ── 시트 컨테이너 ── */
+.tkcb-root{position:fixed;inset:0;z-index:130;pointer-events:none;visibility:hidden}
+.tkcb-root[data-open="1"]{pointer-events:auto;visibility:visible}
+.tkcb-scrim{position:absolute;inset:0;background:var(--cb-scrim);opacity:0;transition:opacity .22s ease}
+.tkcb-root[data-open="1"] .tkcb-scrim{opacity:1}
+.tkcb-sheet{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;width:100%;max-width:640px;
+  max-height:min(90dvh,880px);display:flex;flex-direction:column;min-width:0;
+  background:var(--cb-bg);color:var(--cb-body);
+  font-family:var(--font,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif);
+  border-radius:26px 26px 0 0;border:1px solid var(--cb-line);border-bottom:0;
+  box-shadow:var(--cb-shadow);overflow:hidden;
+  transform:translateY(104%);transition:transform .28s cubic-bezier(.22,.8,.3,1);
+}
+.tkcb-root[data-open="1"] .tkcb-sheet{transform:translateY(0)}
+.tkcb-sheet:focus{outline:none}
+@media (prefers-reduced-motion: reduce){
+  .tkcb-sheet,.tkcb-scrim,.tkcb-fab{transition:none}
+  .tkcb-chev{transition:none}
+}
+html.tkcb-lock,body.tkcb-lock{overflow:hidden}
+
+.tkcb-grab{flex:0 0 auto;width:44px;height:5px;border-radius:99px;background:var(--cb-line2);margin:9px auto 2px}
+.tkcb-head{flex:0 0 auto;display:flex;align-items:flex-start;gap:10px;padding:4px 16px 10px}
+.tkcb-title{margin:0;font-size:1.16rem;font-weight:800;letter-spacing:-.02em;color:var(--cb-ink);line-height:1.3}
+.tkcb-sub{margin:4px 0 0;font-size:.78rem;line-height:1.5;color:var(--cb-muted)}
+.tkcb-close{
+  flex:0 0 auto;margin-left:auto;width:2.5rem;height:2.5rem;border-radius:999px;
+  border:1px solid var(--cb-line);background:var(--cb-bg2);color:var(--cb-ink);
+  font-size:1rem;font-weight:800;cursor:pointer;font-family:inherit;line-height:1;padding:0;
+}
+.tkcb-close:active{background:var(--cb-soft)}
+[dir="rtl"] .tkcb-close{margin-left:0;margin-right:auto}
+
+/* ── 검색 ── */
+.tkcb-searchrow{
+  flex:0 0 auto;display:flex;align-items:center;gap:6px;margin:0 16px;
+  padding:0 8px 0 12px;border:2px solid var(--cb-line2);border-radius:16px;background:var(--cb-card);min-height:3rem;
+}
+.tkcb-searchrow:focus-within{border-color:var(--cb-accent);box-shadow:0 0 0 4px var(--cb-soft)}
+.tkcb-searchic{flex:0 0 auto;font-size:1rem;line-height:1;opacity:.85}
+#tkcbSearch{
+  flex:1 1 auto;min-width:0;width:100%;border:0 !important;background:transparent !important;
+  color:var(--cb-ink);font-family:inherit;font-size:1rem;font-weight:700;line-height:1.4;
+  padding:10px 2px;outline:none !important;box-shadow:none !important;caret-color:var(--cb-accent);
+}
+#tkcbSearch:focus{outline:none !important;border:0 !important;box-shadow:none !important}
+#tkcbSearch::placeholder{color:var(--cb-muted);font-weight:600;opacity:1;font-size:.92em}
+#tkcbSearch::-webkit-search-cancel-button,#tkcbSearch::-webkit-search-decoration{display:none}
+.tkcb-clear{
+  flex:0 0 auto;width:2.1rem;height:2.1rem;border-radius:999px;border:0;background:var(--cb-bg2);
+  color:var(--cb-body);font-size:.82rem;font-weight:800;cursor:pointer;font-family:inherit;line-height:1;padding:0;
+}
+.tkcb-kws{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:6px;padding:9px 16px 4px;min-width:0}
+.tkcb-kws::-webkit-scrollbar{display:none}
+.tkcb-kw{
+  flex:0 0 auto;border:1px solid var(--cb-line);background:var(--cb-bg2);color:var(--cb-body);
+  border-radius:999px;padding:6px 11px;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;line-height:1.2;
+}
+.tkcb-kw[aria-pressed="true"]{background:var(--cb-accent);border-color:var(--cb-accent);color:var(--cb-on-accent)}
+
+/* ── 본문 스크롤 영역 ── */
+.tkcb-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 16px 14px}
+.tkcb-guide{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--cb-soft);color:var(--cb-body);font-size:.76rem;line-height:1.55;font-weight:600}
+.tkcb-h{margin:14px 0 8px;font-size:.95rem;font-weight:800;color:var(--cb-ink);letter-spacing:-.01em;line-height:1.35}
+.tkcb-quick .tkcb-h{margin-top:4px}
+.tkcb-quickgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media (min-width:520px){.tkcb-quickgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.tkcb-qb{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:3.1rem;text-align:left;padding:12px 14px;
+  border-radius:16px;border:1.5px solid var(--cb-line2);background:var(--cb-card);color:var(--cb-ink);
+  font-family:inherit;font-size:.95rem;font-weight:800;line-height:1.35;letter-spacing:-.01em;cursor:pointer;
+  box-shadow:0 4px 14px -10px rgba(67,56,202,.55);-webkit-tap-highlight-color:transparent;
+}
+.tkcb-qb:active{background:var(--cb-soft)}
+[dir="rtl"] .tkcb-qb{text-align:right}
+
+/* ── 검색 결과 카드 ── */
+.tkcb-reshd{display:flex;align-items:center;gap:8px;margin-top:4px}
+.tkcb-reshd .tkcb-h{margin:14px 0 8px}
+.tkcb-resclear{
+  margin-left:auto;border:1px solid var(--cb-line);background:var(--cb-bg2);color:var(--cb-body);
+  border-radius:999px;padding:5px 10px;font-family:inherit;font-size:.72rem;font-weight:800;cursor:pointer;line-height:1.25;white-space:nowrap;
+}
+[dir="rtl"] .tkcb-resclear{margin-left:0;margin-right:auto}
+.tkcb-card{border:1.5px solid var(--cb-line);background:var(--cb-card);border-radius:18px;padding:13px 14px 12px;margin:0 0 10px;min-width:0}
+.tkcb-card-t{margin:0 0 6px;font-size:.95rem;font-weight:800;color:var(--cb-ink);line-height:1.42;letter-spacing:-.01em}
+.tkcb-card-b{font-size:.83rem;line-height:1.68;color:var(--cb-body)}
+.tkcb-card-b b{color:var(--cb-ink);font-weight:800}
+.tkcb-card-b p{margin:0 0 6px}
+.tkcb-card-b p:last-child{margin-bottom:0}
+.tkcb-open{
+  display:flex;align-items:center;justify-content:center;width:100%;min-height:2.9rem;margin-top:10px;
+  border-radius:14px;border:0;background:var(--cb-accent);color:var(--cb-on-accent);
+  font-family:inherit;font-size:.9rem;font-weight:800;cursor:pointer;line-height:1.25;padding:8px 12px;
+  -webkit-tap-highlight-color:transparent;
+}
+.tkcb-open:active{filter:brightness(.93)}
+.tkcb-empty{margin:6px 0 4px;padding:14px;border:1.5px dashed var(--cb-line2);border-radius:16px;font-size:.83rem;line-height:1.6;color:var(--cb-body);text-align:center}
+
+/* ── 실전 Q&A 20선 (토글) ── */
+.tkcb-cat{margin:0 0 12px}
+.tkcb-cath{margin:0 0 6px;font-size:.82rem;font-weight:800;color:var(--cb-accent-2);letter-spacing:.01em;line-height:1.4}
+.tkcb-qa-item{border:1.5px solid var(--cb-line);border-radius:16px;background:var(--cb-card);margin:0 0 8px;overflow:hidden}
+.tkcb-qa-item[hidden]{display:none}
+.tkcb-qq{
+  list-style:none;display:flex;align-items:flex-start;gap:8px;padding:12px 13px;cursor:pointer;
+  font-size:.9rem;font-weight:800;color:var(--cb-ink);line-height:1.45;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.tkcb-qq::-webkit-details-marker{display:none}
+.tkcb-qq::marker{content:""}
+.tkcb-qmark{
+  flex:0 0 auto;display:inline-grid;place-items:center;width:1.35rem;height:1.35rem;border-radius:8px;
+  background:var(--cb-soft);color:var(--cb-accent-2);font-size:.74rem;font-weight:800;line-height:1;margin-top:.08rem;
+}
+.tkcb-qt{flex:1 1 auto;min-width:0}
+.tkcb-chev{
+  flex:0 0 auto;width:.6rem;height:.6rem;margin-top:.3rem;border-right:2px solid var(--cb-muted);border-bottom:2px solid var(--cb-muted);
+  transform:rotate(45deg);transition:transform .18s ease;
+}
+.tkcb-qa-item[open] .tkcb-chev{transform:rotate(-135deg)}
+.tkcb-qa-body{padding:0 13px 12px 13px;border-top:1px dashed var(--cb-line);margin-top:0}
+.tkcb-qa-txt{margin:10px 0 0;font-size:.84rem;line-height:1.72;color:var(--cb-body)}
+.tkcb-qa-txt b{color:var(--cb-ink);font-weight:800}
+
+/* ── 전환 퍼널 (시트 하단 고정) ── */
+.tkcb-cta{flex:0 0 auto;border-top:1px solid var(--cb-line);background:var(--cb-bg2);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.tkcb-ctah{margin:0 0 7px;font-size:.76rem;font-weight:800;color:var(--cb-ink);text-align:center}
+.tkcb-ctagrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.tkcb-cta-btn{
+  display:flex;align-items:center;justify-content:center;text-align:center;min-height:2.75rem;padding:7px 8px;
+  border-radius:13px;border:1.5px solid var(--cb-line2);background:var(--cb-card);color:var(--cb-ink);
+  font-size:.78rem;font-weight:800;text-decoration:none;line-height:1.28;border-bottom:1.5px solid var(--cb-line2);
+}
+.tkcb-cta-btn:active{background:var(--cb-soft)}
+.tkcb-cta-main{grid-column:1 / -1;background:var(--cb-accent);border-color:var(--cb-accent);color:var(--cb-on-accent)}
+.tkcb-cta-main:active{background:var(--cb-accent);filter:brightness(.94)}
+.tkcb-note{margin:7px 0 0;font-size:.68rem;line-height:1.4;color:var(--cb-muted);text-align:center}
 </style>
 <style id="theme-lavender">
 /* ══════════════════════════════════════════════════════════════
@@ -9983,6 +10183,252 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   <button class="jbtn" id="jumpTop" type="button" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg><span>Top</span></button>
   <button class="jbtn" id="jumpBottom" type="button" aria-label="맨 아래로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10l6 6 6-6"/></svg><span>Bottom</span></button>
 </div>
+
+<!-- ══ 💬 도우미 챗봇 & 실전 Q&A 20선 (2026-12-17) ═════════════════════════ -->
+<button class="tkcb-fab" id="tkcbFab" type="button" aria-haspopup="dialog" aria-controls="tkcbSheet" aria-expanded="false" aria-label="도구함 도우미 열기">
+  <span class="tkcb-fab-ic" aria-hidden="true">💬</span><span data-i18n="cbFab">도우미</span>
+</button>
+<div class="tkcb-root" id="tkcbRoot" data-open="0" aria-hidden="true">
+  <div class="tkcb-scrim" id="tkcbScrim"></div>
+  <section class="tkcb-sheet" id="tkcbSheet" role="dialog" aria-modal="true" aria-labelledby="tkcbTitle" tabindex="-1">
+    <div class="tkcb-grab" aria-hidden="true"></div>
+    <header class="tkcb-head">
+      <div class="tkcb-headtx">
+        <h2 class="tkcb-title" id="tkcbTitle"><span aria-hidden="true">💬</span> <span data-i18n="cbSheetTitle">도구함 도우미</span></h2>
+        <p class="tkcb-sub" data-i18n="cbSheetSub">고민을 고르거나 키워드로 찾아보세요. 내 숫자로 바로 계산할 도구로 연결해 드립니다.</p>
+      </div>
+      <button class="tkcb-close" id="tkcbClose" type="button" aria-label="닫기"><span aria-hidden="true">✕</span></button>
+    </header>
+    <div class="tkcb-searchrow">
+      <span class="tkcb-searchic" aria-hidden="true">🔍</span>
+      <input class="tkcb-search" id="tkcbSearch" type="search" autocomplete="off" enterkeyhint="search" aria-label="검색어" placeholder="검색: 두루누리, 부가세, 로스율, 임대료…">
+      <button class="tkcb-clear" id="tkcbClear" type="button" aria-label="검색어 지우기" hidden><span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="tkcb-kws" role="group" aria-label="자주 찾는 키워드">
+      <button type="button" class="tkcb-kw" data-q="두루누리" aria-pressed="false"><span data-i18n="cbKw1">두루누리</span></button>
+      <button type="button" class="tkcb-kw" data-q="부가세" aria-pressed="false"><span data-i18n="cbKw2">부가세</span></button>
+      <button type="button" class="tkcb-kw" data-q="로스율" aria-pressed="false"><span data-i18n="cbKw3">로스율</span></button>
+      <button type="button" class="tkcb-kw" data-q="임대료" aria-pressed="false"><span data-i18n="cbKw4">임대료</span></button>
+      <button type="button" class="tkcb-kw" data-q="공동구매" aria-pressed="false"><span data-i18n="cbKw5">공동구매</span></button>
+      <button type="button" class="tkcb-kw" data-q="팩트체크" aria-pressed="false"><span data-i18n="cbKw6">팩트체크</span></button>
+    </div>
+    <div class="tkcb-body" id="tkcbBody">
+      <p class="tkcb-guide" data-i18n="cbQaGuide">질문을 누르면 답이 펼쳐집니다. 답을 본 뒤 「해당 도구 바로 열기 →」로 내 숫자를 넣어 계산해 보세요.</p>
+
+      <section class="tkcb-quick" id="tkcbQuick" aria-labelledby="tkcbQuickH">
+        <h3 class="tkcb-h" id="tkcbQuickH"><span data-i18n="cbQuickH">어떤 게 고민이세요?</span></h3>
+        <div class="tkcb-quickgrid">
+          <button type="button" class="tkcb-qb" data-quick="1"><span data-i18n="cbQuick1">💰 원가·마진 계산이 헷갈려요</span></button>
+          <button type="button" class="tkcb-qb" data-quick="2"><span data-i18n="cbQuick2">👥 직원 월급·지원금 알고 싶어요</span></button>
+          <button type="button" class="tkcb-qb" data-quick="3"><span data-i18n="cbQuick3">🚨 월세·적자 위험한지 볼래요</span></button>
+          <button type="button" class="tkcb-qb" data-quick="4"><span data-i18n="cbQuick4">🏪 프랜차이즈·창업 상담</span></button>
+        </div>
+      </section>
+
+      <section class="tkcb-res" id="tkcbRes" hidden aria-live="polite">
+        <div class="tkcb-reshd">
+          <h3 class="tkcb-h"><span data-i18n="cbResH">찾은 답변</span></h3>
+          <button type="button" class="tkcb-resclear" id="tkcbResClear" data-i18n="cbResClear">검색 지우기</button>
+        </div>
+        <div id="tkcbResList"></div>
+        <p class="tkcb-empty" id="tkcbEmpty" data-i18n="cbResEmpty" hidden>검색 결과가 없습니다. 다른 말로 물어보거나 「검색 지우기」를 눌러 실전 Q&A 20선을 펼쳐 보세요.</p>
+      </section>
+
+      <section class="tkcb-qa" id="tkcbQa" aria-labelledby="tkcbQaH">
+        <h3 class="tkcb-h" id="tkcbQaH"><span data-i18n="cbQaH">실전 Q&A 20선</span></h3>
+
+        <div class="tkcb-cat" data-cb-cat="1">
+          <h4 class="tkcb-cath"><span data-i18n="cbCat1">원가·마진</span></h4>
+
+          <details class="tkcb-qa-item" data-cb-cat="1" data-tool="uc" data-kw="부가세 VAT vat 세금 포함 별도 일반과세자 간이과세자 판매가 원가 계산기 tax included excluded">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">부가세 포함 가격과 별도 가격, 계산기에는 뭘 넣어야 하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">손님에게 받는 판매가가 부가세 포함 금액이면 원가 계산기 3단계에서 <b>과세 유형을 「일반과세자」</b>로 고르세요. 판매가를 1.1로 나눈 실제 수취액과 순이익이 다시 계산됩니다. 간이과세자는 부가세 차감 없이 판매가 그대로 계산합니다. 재료·사입가가 세금계산서상 부가세 별도 금액이면 그 줄의 <b>「부가세 별도(+10%)」</b>를 체크하세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="uc"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="1" data-tool="uc" data-kw="로스율 로스 손실 버리는 양 loss rate waste percent 개수 %">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">로스율은 %로 넣나요, 개수로 넣나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">원가 계산기 2단계(유통·사입은 1단계)의 로스에 <b>% 또는 개수 중 편한 쪽</b>으로 넣으면 됩니다. 예를 들어 100개를 만들고 5개가 버려지면 5%입니다. 로스율을 넣으면 못 팔고 남는 몫까지 1개당 원가에 반영되어 실제에 가까워집니다. 둘 중 하나만 넣으세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="uc"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="1" data-tool="uc" data-kw="최저 판매가 적자 방어선 판매가격 마진율 floor minimum price">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">최저 판매가(적자 방어선)는 어떻게 잡나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">원가 계산기 결과의 <b>「최저 판매가(적자 방어선)」</b>는 수수료를 떼고 원가와 같아지는 가격입니다. 이보다 낮으면 팔수록 손해입니다. 그 위에 목표 마진을 얹어 판매가를 정하고, 마진 계산기에 판매가·원가·카드·배달 수수료·월 고정비를 넣으면 건당 순이익과 하루 필요 판매량까지 나옵니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="uc"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="1" data-tool="t3" data-kw="마진율 마진 계산 공식 판매가 기준 원가 margin rate formula 순이익">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">마진율은 원가 기준인가요, 판매가 기준인가요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">마진 계산기의 마진율은 <b>판매가(매출)에서 원가와 카드·배달 수수료, 포장·부자재를 뺀 금액이 판매가에서 차지하는 비율</b>입니다. 판매가 9,000원·원가 3,500원·수수료 합계 15%·포장 300원이면 건당 순이익은 3,850원, 마진율은 약 42.8%입니다. 부가세·소득세·4대보험은 빼고 계산하므로 정산서에 찍힌 실제 수수료율을 넣어 보세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="t3"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+        </div>
+
+        <div class="tkcb-cat" data-cb-cat="2">
+          <h4 class="tkcb-cath"><span data-i18n="cbCat2">인건비·지원금</span></h4>
+
+          <details class="tkcb-qa-item" data-cb-cat="2" data-tool="labor" data-kw="최저시급 2026 10320 10,320 주휴수당 시급 최저임금 minimum wage hourly">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">2026년 최저시급에 주휴수당까지 넣으면 실제 시급은 얼마인가요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">2026년 최저임금은 <b>시간급 10,320원</b>입니다. 주 15시간 이상 일하면 주휴수당이 붙어, 주 5일·하루 8시간(주 40시간) 기준 월급은 주휴수당을 포함해 <b>약 215만 원</b>이고 이를 209시간으로 나눈 실질 시급은 <b>약 12,384원</b>입니다. 인건비 계산기의 「2026 최저시급 넣기」 버튼으로 시작해 보세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="labor"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="2" data-tool="labor" data-kw="직원 월급 인건비 4대보험 국민연금 건강보험 고용보험 산재보험 퇴직금 주휴수당 payroll employer cost">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">직원 한 명 채용하면 진짜 월 지출은 얼마인가요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">시급에 근무시간만 곱하면 실제 지출을 놓칩니다. 인건비 계산기는 <b>기본급 + 주휴수당 + 사업주 4대보험</b>(국민연금 4.75%, 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험 1.15%, 산재보험 업종별 0.7~1.5%)<b> + 퇴직금 월 충당(1/12)</b>까지 더한 진짜 월 지출과 매출 대비 인건비 비중을 보여 줍니다. 매출 대비 20% 이하 안정, 20~30% 주의, 30% 초과 위험으로 판정합니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="labor"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="2" data-tool="labor" data-kw="두루누리 사회보험료 지원금 고용노동부 10인 미만 270만원 신규가입 80% durunuri insurance subsidy">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">두루누리 사회보험료 지원금은 어떤 조건에서 받나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">두루누리는 <b>10인 미만 사업장</b>, <b>월보수 270만 원 미만</b>, <b>지원신청일 직전 1년간 국민연금·고용보험 가입 이력이 없는 신규가입 근로자</b>가 조건입니다. 국민연금·고용보험료의 <b>80%</b>를 지원합니다. 인건비 계산기의 「고용지원금」에서 조건을 켜면 내 조건에서 1인 월 얼마를 받을 수 있는지 바로 계산해 줍니다. 실제 지급 여부는 기관 심사로 정해집니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="labor"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="2" data-tool="labor" data-kw="퇴직금 퇴사 그만두면 준비 1년 1/12 충당 severance">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">직원이 그만두면 퇴직금은 얼마를 준비해야 하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">퇴직금은 <b>1년 이상 계속 근무한 직원</b>에게 마지막 3개월 평균임금의 30일분 이상을 주는 제도이고, 주 15시간 미만은 대상이 아닙니다. 인건비 계산기는 1년 근속 시 지급액의 <b>1/12</b>을 매월 충당액으로 미리 계산해 넣습니다. 중기부 2026년 폐업 실태조사에서 폐업 시 종업원 퇴직금은 평균 205만 원이었습니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="labor"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+        </div>
+
+        <div class="tkcb-cat" data-cb-cat="3">
+          <h4 class="tkcb-cath"><span data-i18n="cbCat3">임대료·장부</span></h4>
+
+          <details class="tkcb-qa-item" data-cb-cat="3" data-tool="rent" data-kw="임대료 월세 비중 위험선 10% 15% 안전 주의 경보 rent ratio safety">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">매출 대비 임대료는 얼마까지가 안전한가요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">흔히 쓰는 기준은 <b>매출 대비 임대·고정비 비중 10% 이하 안전, 10~15% 주의, 15% 초과 경보</b>입니다. 임대료 레이더에서 월세 + 관리비 + 보증금 월환산(보증금 × 7% ÷ 12)을 월 매출로 나눠 신호등으로 보여 줍니다. 업종과 상권에 따라 달라질 수 있으니 참고 기준으로 보세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="rent"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="3" data-tool="rent" data-kw="적자 위험선 매출 감소 위기 40% 20% 폐업 deficit break even">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">적자로 넘어가는 위험선은 어떻게 보나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">임대료 레이더의 <b>「적자 전환 위험선」</b>은 매출이 몇 % 줄면 공헌이익이 월 고정비를 못 덮어 적자로 돌아서는지를 보여 줍니다. 중기부 2026년 폐업 실태조사에서는 폐업자의 64.4%가 정상 매출보다 <b>40% 이상 줄어든 뒤</b> 폐업을 결심했습니다. 하락 여력이 40% 미만이면 주의, 20% 미만이면 경보입니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="rent"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="3" data-tool="share" data-kw="PIN 함께 쓰기 직원 초대 링크 공유 장부 4자리 share invite code pin">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">장부를 직원과 함께 쓰려면 PIN은 어떻게 쓰나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">홈 화면의 <b>「👥 함께 쓰기 · 실시간 클라우드」</b>에서 사장님이 매장을 만들고, <b>카카오톡 초대 링크(7일 동안 한 번만 쓸 수 있음)</b>와 <b>4자리 PIN</b>으로 직원을 연결하면 수입일기·지출일기·미니 ERP 기록을 실시간으로 함께 봅니다. 기기 자동 백업과 클라우드 동기화로 2중 보관되고, 기록 삭제는 사장님만 할 수 있습니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="share"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="3" data-tool="backup" data-kw="백업 복구 데이터 기기 변경 브라우저 기록 삭제 json 파일 backup restore">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">기기를 바꾸거나 브라우저 기록을 지우면 장부가 사라지나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">홈 맨 아래 <b>「💾 데이터 백업 · 복구」</b>에서 최근 5시점으로 되돌리거나, <b>파일(.json)로 내려받아</b> 새 기기에서 불러올 수 있습니다. 다만 자동 백업은 앱(미니앱)에만 있습니다. 웹 페이지에는 자동 백업이 없으니 중요한 기록은 CSV 내보내기나 메모로 따로 남겨 주세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="backup"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+        </div>
+
+        <div class="tkcb-cat" data-cb-cat="4">
+          <h4 class="tkcb-cath"><span data-i18n="cbCat4">프랜차이즈·상권</span></h4>
+
+          <details class="tkcb-qa-item" data-cb-cat="4" data-tool="factcheck" data-kw="공정위 정보공개서 가맹점 수 변동 평균매출 부담금 3가지 franchise disclosure ftc">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">공정위 정보공개서에서 꼭 봐야 할 3가지는 무엇인가요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">정보공개서에서는 <b>최근 3년 가맹점 수 변동(해지·명의변경 포함)</b>, <b>지역별·면적(3.3㎡)당 평균매출 범위</b>, <b>가맹금·필수품목 공급단가와 인상 조건</b>을 먼저 보세요. 계약 전 정보공개서 원문을 받아 등록번호를 확인하고, <b>14일(자문 시 7일)의 숙고기간</b>을 꼭 지키세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="factcheck"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="4" data-tool="factcheck" data-kw="가맹 계약 서면 체크리스트 예상매출액 영업지역 14일 franchise contract checklist">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">가맹 계약 전에 서면으로 꼭 받아야 하는 것은?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">정보공개서 원문과 등록번호, <b>예상매출액과 산출 근거</b>, <b>영업지역(반경·행정동)</b>, 가맹금 예치 구조, <b>필수품목·공급단가·인상 조건</b>, 최근 3년 가맹점 수·해지·명의변경 건수를 서면으로 받으세요. 프랜차이즈 팩트체크의 <b>「계약 전 서면 체크리스트」 8개</b>로 하나씩 확인할 수 있습니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="factcheck"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="4" data-tool="traffic" data-kw="상권 동네 반경 개업 폐업 생존율 신호등 상권레이더 traffic radar survive">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">우리 동네 상권은 어떻게 확인하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">개업·폐업 신호등에서 매장 주소나 동 이름과 업종, 확인 반경(300m·500m·1km)을 넣으면 최근 1년 개업·폐업과 3년 생존율을 봅니다. 상권레이더에서는 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 확인합니다. 두 도구의 숫자는 예시 자료이니 참고용으로 보고, 실제 조건은 현장에서 꼭 확인하세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="traffic"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="4" data-tool="factcheck" data-kw="프랜차이즈 창업 가맹 직영점 매출 편차 예상매출 franchise startup">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">프랜차이즈를 할지 고민되면 무엇부터 확인해야 하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">브랜드의 <b>가맹점 수가 줄고 있는지</b>, <b>직영점이 있는지</b>, 같은 브랜드 안에서 상·하위 가맹점 <b>매출 편차가 큰지</b>, 예상매출액의 산출 근거를 줬는지를 먼저 확인하세요. 프랜차이즈 팩트체크에는 가상 샘플 8종이 들어 있으니 업종 이름(커피·치킨·분식·베이커리·약차)으로 검색해 범위를 보고, 실제 브랜드는 공정위 가맹사업정보제공시스템에서 정보공개서 원문을 꼭 확인하세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="factcheck"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+        </div>
+
+        <div class="tkcb-cat" data-cb-cat="5">
+          <h4 class="tkcb-cath"><span data-i18n="cbCat5">맞춤 구축·특가몰</span></h4>
+
+          <details class="tkcb-qa-item" data-cb-cat="5" data-tool="home" data-kw="특가몰 공동구매 포장재 비품 소모품 싸게 사장님 mall group buy">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">사장님 특가몰과 공동구매는 어떻게 이용하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">도구함 홈 아래 <b>「🛒 사장님 특가몰 · 공동구매」</b>를 누르면 매장 비품·소모품·포장재를 특가로 볼 수 있습니다. 원가 계산기의 <b>「포장재·비품 원가 줄이기 (사장님 특가몰 →)」</b> 버튼으로도 바로 갈 수 있습니다. 「해당 도구 바로 열기」를 누르면 도구함 홈으로 이동합니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="home"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="5" data-tool="studio" data-kw="맞춤 구축 전용 앱 자동화 제작 의뢰 피클 스튜디오 custom app automation">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">우리 가게 전용 앱이나 자동화를 만들어 줄 수 있나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">네. 피클 스튜디오가 가게 홍보 콘텐츠, AI 활용 컨설팅, 이 도구함 같은 맞춤 도구를 만듭니다. <b>도구함 → ✨ 피클 스튜디오</b> 화면에서 소개를 볼 수 있고, 아래의 <b>📋 무료 15분 진단</b>이나 <b>💬 카톡 1:1 문의</b>로 편하게 의뢰하세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="studio"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="5" data-tool="studio" data-kw="무료 진단 15분 상담 카톡 상담 문의 신청 diagnosis kakao consult">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">무료 진단과 상담은 어떻게 신청하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">챗봇 아래 <b>「📋 무료 15분 진단 받기」</b>를 누르면 진단 설문으로 연결되고, <b>「💬 카톡 1:1 문의」</b>로는 카카오톡 채널에서 바로 질문할 수 있습니다. 15분 진단으로 가게의 병목을 찾고, 필요한 맞춤 구축·콘텐츠 범위를 정한 뒤 견적을 안내합니다.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="studio"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+
+          <details class="tkcb-qa-item" data-cb-cat="5" data-tool="uc" data-kw="포장재 비품 원가 절감 줄이기 포장 부자재 단가 packaging cost">
+            <summary class="tkcb-qq"><span class="tkcb-qmark" aria-hidden="true">Q</span><span class="tkcb-qt">포장재와 비품 원가를 줄이려면 어떻게 해야 하나요?</span><span class="tkcb-chev" aria-hidden="true"></span></summary>
+            <div class="tkcb-qa-body">
+              <p class="tkcb-qa-txt">원가 계산기에서 포장·부자재를 한 건당 금액으로 넣어 보면 1개당 원가와 마진에 얼마나 영향을 주는지 바로 보입니다. 포장재·비품은 <b>「🛒 사장님 특가몰 · 공동구매」</b>에서 특가로 비교해 보고, 원가 계산기의 <b>「포장재·비품 원가 줄이기」</b> 링크도 이용해 보세요.</p>
+              <button type="button" class="tkcb-open" data-tk-tool="uc"><span data-i18n="cbOpenTool">해당 도구 바로 열기 →</span></button>
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+    <footer class="tkcb-cta">
+      <p class="tkcb-ctah" data-i18n="cbCtaH">더 깊이 해결하고 싶다면</p>
+      <div class="tkcb-ctagrid">
+        <a class="tkcb-cta-btn tkcb-cta-main" href="https://conpartner.github.io/diagnosis.html?utm_source=toolkit_chatbot" target="_blank" rel="noopener"><span data-i18n="cbCta1">📋 무료 15분 진단 받기</span></a>
+        <a class="tkcb-cta-btn" href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener"><span data-i18n="cbCta2">💬 카톡 1:1 문의</span></a>
+        <a class="tkcb-cta-btn" href="https://conpartner.github.io/picks.html?utm_source=toolkit_chatbot" target="_blank" rel="noopener"><span data-i18n="cbCta3">🛒 사장님 특가몰</span></a>
+      </div>
+      <p class="tkcb-note" data-i18n="cbNote">미리 준비한 답을 찾아드립니다. 검색어는 저장하지 않습니다.</p>
+    </footer>
+  </section>
+</div>
 <script>
 var I18N = {
 ko:{
@@ -17905,6 +18351,12 @@ ko:{
   for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
 })();
 
+
+/* TK-CB-I18N-2026-12-17 💬 도우미 챗봇 & 실전 Q&A 20선 — 17개국어 */
+(function(){
+  var ADD={"ko":{"cbFab":"도우미","cbFabAria":"도구함 도우미 열기","cbSheetTitle":"도구함 도우미","cbSheetSub":"고민을 고르거나 키워드로 찾아보세요. 내 숫자로 바로 계산할 도구로 연결해 드립니다.","cbSearchPh":"검색: 두루누리, 부가세, 로스율…","cbSearchLabel":"검색어","cbKwLabel":"자주 찾는 키워드","cbKw1":"두루누리","cbKw2":"부가세","cbKw3":"로스율","cbKw4":"임대료","cbKw5":"공동구매","cbKw6":"팩트체크","cbQuickH":"어떤 게 고민이세요?","cbQuick1":"💰 원가·마진 계산이 헷갈려요","cbQuick2":"👥 직원 월급·지원금 알고 싶어요","cbQuick3":"🚨 월세·적자 위험한지 볼래요","cbQuick4":"🏪 프랜차이즈·창업 상담","cbResH":"찾은 답변","cbResClear":"검색 지우기","cbResEmpty":"검색 결과가 없습니다. 다른 말로 물어보거나 「검색 지우기」를 눌러 실전 Q&A 20선을 펼쳐 보세요.","cbQaH":"실전 Q&A 20선","cbQaGuide":"질문을 누르면 답이 펼쳐집니다. 답을 본 뒤 「해당 도구 바로 열기 →」로 내 숫자를 넣어 계산해 보세요.","cbCat1":"원가·마진","cbCat2":"인건비·지원금","cbCat3":"임대료·장부","cbCat4":"프랜차이즈·상권","cbCat5":"맞춤 구축·특가몰","cbOpenTool":"해당 도구 바로 열기 →","cbCtaH":"더 깊이 해결하고 싶다면","cbCta1":"📋 무료 15분 진단 받기","cbCta2":"💬 카톡 1:1 문의","cbCta3":"🛒 사장님 특가몰","cbClose":"닫기","cbNote":"미리 준비한 답을 찾아드립니다. 검색어는 저장하지 않습니다."},"en":{"cbFab":"Helper","cbFabAria":"Open the toolbox helper","cbSheetTitle":"Toolbox Helper","cbSheetSub":"Pick a worry or search by keyword. We'll connect you to the tool that calculates with your own numbers.","cbSearchPh":"Search: Durunuri, VAT, loss rate…","cbSearchLabel":"Search keyword","cbKwLabel":"Popular keywords","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"Loss rate","cbKw4":"Rent","cbKw5":"Group buy","cbKw6":"Fact check","cbQuickH":"What's on your mind?","cbQuick1":"💰 Cost & margin math confuses me","cbQuick2":"👥 I want to know staff pay & subsidies","cbQuick3":"🚨 Is my rent or deficit risky?","cbQuick4":"🏪 Franchise & startup advice","cbResH":"Answers found","cbResClear":"Clear search","cbResEmpty":"No results. Try other words, or press \"Clear search\" to browse the 20 practical Q&As.","cbQaH":"20 practical Q&As","cbQaGuide":"Tap a question to open its answer (questions and answers are in Korean). Then tap the open-tool button to calculate with your own numbers.","cbCat1":"Cost & margin","cbCat2":"Payroll & subsidies","cbCat3":"Rent & bookkeeping","cbCat4":"Franchise & trade area","cbCat5":"Custom tools & deals","cbOpenTool":"Open this tool →","cbCtaH":"Want to go deeper?","cbCta1":"📋 Free 15-min checkup","cbCta2":"💬 KakaoTalk 1:1 chat","cbCta3":"🛒 Owner deals mall","cbClose":"Close","cbNote":"This helper finds prepared answers. Your search words are not saved."},"ja":{"cbFab":"ヘルパー","cbFabAria":"道具箱ヘルパーを開く","cbSheetTitle":"道具箱ヘルパー","cbSheetSub":"お悩みを選ぶかキーワードで検索してください。自分の数字ですぐ計算できる道具へご案内します。","cbSearchPh":"検索：두루누리、消費税、ロス率…","cbSearchLabel":"検索キーワード","cbKwLabel":"よく探すキーワード","cbKw1":"두루누리","cbKw2":"消費税","cbKw3":"ロス率","cbKw4":"家賃","cbKw5":"共同購入","cbKw6":"ファクトチェック","cbQuickH":"どんなことでお困りですか？","cbQuick1":"💰 原価・マージンの計算が分からない","cbQuick2":"👥 従業員の給料・助成金を知りたい","cbQuick3":"🚨 家賃や赤字の危険を見たい","cbQuick4":"🏪 フランチャイズ・開業の相談","cbResH":"見つかった回答","cbResClear":"検索をクリア","cbResEmpty":"検索結果がありません。別の言葉で聞くか、「検索をクリア」を押して実践Q&A 20問をご覧ください。","cbQaH":"実践Q&A 20問","cbQaGuide":"質問をタップすると回答が開きます（質問・回答は韓国語です）。回答を見たらツールを開くボタンで自分の数字を入れて計算してみてください。","cbCat1":"原価・マージン","cbCat2":"人件費・助成金","cbCat3":"家賃・帳簿","cbCat4":"フランチャイズ・商圏","cbCat5":"カスタム構築・特価モール","cbOpenTool":"この道具を開く →","cbCtaH":"もっと深く解決したいなら","cbCta1":"📋 無料15分診断を受ける","cbCta2":"💬 カカオトーク1:1相談","cbCta3":"🛒 オーナー特価モール","cbClose":"閉じる","cbNote":"あらかじめ用意した回答を探してお伝えします。検索語は保存しません。"},"zh":{"cbFab":"助手","cbFabAria":"打开工具箱助手","cbSheetTitle":"工具箱助手","cbSheetSub":"选择您遇到的问题或按关键词搜索。我们会帮您连接到能用自己的数字直接计算的工具。","cbSearchPh":"搜索：두루누리、增值税、损耗率…","cbSearchLabel":"搜索关键词","cbKwLabel":"热门关键词","cbKw1":"두루누리","cbKw2":"增值税","cbKw3":"损耗率","cbKw4":"租金","cbKw5":"团购","cbKw6":"事实核查","cbQuickH":"您遇到什么难题？","cbQuick1":"💰 成本和利润计算搞不清","cbQuick2":"👥 想知道员工工资和补贴","cbQuick3":"🚨 想看看房租和亏损风险","cbQuick4":"🏪 加盟和创业咨询","cbResH":"找到的回答","cbResClear":"清除搜索","cbResEmpty":"没有搜索结果。请换个说法，或点击“清除搜索”查看实战问答20条。","cbQaH":"实战问答20条","cbQaGuide":"点击问题即可展开答案（问题和答案为韩语）。看完答案后，用打开该工具的按钮填入自己的数字试试。","cbCat1":"成本·利润","cbCat2":"人工费·补贴","cbCat3":"租金·账本","cbCat4":"加盟·商圈","cbCat5":"定制开发·特价商城","cbOpenTool":"打开该工具 →","cbCtaH":"想更深入解决？","cbCta1":"📋 领取免费15分钟诊断","cbCta2":"💬 KakaoTalk 1:1 咨询","cbCta3":"🛒 店主特价商城","cbClose":"关闭","cbNote":"助手会为您查找预先准备的答案。搜索词不会被保存。"},"zh-TW":{"cbFab":"助手","cbFabAria":"開啟工具箱助手","cbSheetTitle":"工具箱助手","cbSheetSub":"選擇您遇到的問題或按關鍵字搜尋。我們會為您連接到能用自己的數字直接計算的工具。","cbSearchPh":"搜尋：두루누리、營業稅、損耗率…","cbSearchLabel":"搜尋關鍵字","cbKwLabel":"熱門關鍵字","cbKw1":"두루누리","cbKw2":"營業稅","cbKw3":"損耗率","cbKw4":"租金","cbKw5":"團購","cbKw6":"事實查核","cbQuickH":"您遇到什麼難題？","cbQuick1":"💰 成本和利潤計算搞不清","cbQuick2":"👥 想知道員工薪水和補助","cbQuick3":"🚨 想看看房租和虧損風險","cbQuick4":"🏪 加盟和創業諮詢","cbResH":"找到的回答","cbResClear":"清除搜尋","cbResEmpty":"沒有搜尋結果。請換個說法，或按「清除搜尋」查看實戰問答20則。","cbQaH":"實戰問答20則","cbQaGuide":"點擊問題即可展開答案（問題和答案為韓語）。看完答案後，用開啟該工具的按鈕填入自己的數字試試。","cbCat1":"成本·利潤","cbCat2":"人力費·補助","cbCat3":"租金·帳本","cbCat4":"加盟·商圈","cbCat5":"客製開發·特價商城","cbOpenTool":"開啟該工具 →","cbCtaH":"想更深入解決？","cbCta1":"📋 領取免費15分鐘診斷","cbCta2":"💬 KakaoTalk 1:1 諮詢","cbCta3":"🛒 店主特價商城","cbClose":"關閉","cbNote":"助手會為您查找預先準備的答案。搜尋詞不會被儲存。"},"es":{"cbFab":"Ayuda","cbFabAria":"Abrir la ayuda de la caja de herramientas","cbSheetTitle":"Ayuda de la caja de herramientas","cbSheetSub":"Elige una preocupación o busca por palabra clave. Te llevamos a la herramienta que calcula con tus propios números.","cbSearchPh":"Buscar: Durunuri, IVA, merma…","cbSearchLabel":"Palabra clave","cbKwLabel":"Palabras frecuentes","cbKw1":"Durunuri","cbKw2":"IVA","cbKw3":"Merma","cbKw4":"Alquiler","cbKw5":"Compra conjunta","cbKw6":"Verificación","cbQuickH":"¿Qué te preocupa?","cbQuick1":"💰 Me lío con los cálculos de costo y margen","cbQuick2":"👥 Quiero saber sueldos y subvenciones","cbQuick3":"🚨 ¿Es riesgoso mi alquiler o mi déficit?","cbQuick4":"🏪 Consulta de franquicia y emprendimiento","cbResH":"Respuestas encontradas","cbResClear":"Borrar búsqueda","cbResEmpty":"Sin resultados. Prueba con otras palabras o pulsa «Borrar búsqueda» para ver las 20 preguntas prácticas.","cbQaH":"20 preguntas prácticas","cbQaGuide":"Toca una pregunta para abrir su respuesta (preguntas y respuestas en coreano). Luego usa el botón de abrir herramienta para calcular con tus números.","cbCat1":"Costo y margen","cbCat2":"Nómina y subvenciones","cbCat3":"Alquiler y libros","cbCat4":"Franquicia y zona","cbCat5":"Herramientas a medida y ofertas","cbOpenTool":"Abrir esta herramienta →","cbCtaH":"¿Quieres resolverlo más a fondo?","cbCta1":"📋 Diagnóstico gratuito de 15 min","cbCta2":"💬 Chat 1:1 en KakaoTalk","cbCta3":"🛒 Tienda de ofertas","cbClose":"Cerrar","cbNote":"Esta ayuda encuentra respuestas preparadas. Tus búsquedas no se guardan."},"fr":{"cbFab":"Aide","cbFabAria":"Ouvrir l'aide de la boîte à outils","cbSheetTitle":"Aide de la boîte à outils","cbSheetSub":"Choisissez une préoccupation ou recherchez par mot-clé. Nous vous menons à l'outil qui calcule avec vos propres chiffres.","cbSearchPh":"Rechercher : Durunuri, TVA, perte…","cbSearchLabel":"Mot-clé","cbKwLabel":"Mots-clés fréquents","cbKw1":"Durunuri","cbKw2":"TVA","cbKw3":"Taux de perte","cbKw4":"Loyer","cbKw5":"Achat groupé","cbKw6":"Vérification","cbQuickH":"Qu'est-ce qui vous préoccupe ?","cbQuick1":"💰 Je m'y perds dans le calcul coût et marge","cbQuick2":"👥 Je veux connaître salaires et aides","cbQuick3":"🚨 Mon loyer ou mon déficit est-il risqué ?","cbQuick4":"🏪 Conseil franchise et création","cbResH":"Réponses trouvées","cbResClear":"Effacer la recherche","cbResEmpty":"Aucun résultat. Essayez d'autres mots ou appuyez sur « Effacer la recherche » pour voir les 20 questions pratiques.","cbQaH":"20 questions pratiques","cbQaGuide":"Touchez une question pour ouvrir sa réponse (questions et réponses en coréen). Utilisez ensuite le bouton d'ouverture de l'outil pour calculer avec vos chiffres.","cbCat1":"Coût et marge","cbCat2":"Salaires et aides","cbCat3":"Loyer et comptes","cbCat4":"Franchise et zone","cbCat5":"Outils sur mesure et bons plans","cbOpenTool":"Ouvrir cet outil →","cbCtaH":"Envie d'aller plus loin ?","cbCta1":"📋 Diagnostic gratuit de 15 min","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Bons plans propriétaires","cbClose":"Fermer","cbNote":"Cette aide trouve des réponses préparées. Vos recherches ne sont pas enregistrées."},"de":{"cbFab":"Helfer","cbFabAria":"Werkzeugkasten-Helfer öffnen","cbSheetTitle":"Werkzeugkasten-Helfer","cbSheetSub":"Wählen Sie ein Anliegen oder suchen Sie nach Stichwort. Wir führen Sie zum Werkzeug, das mit Ihren eigenen Zahlen rechnet.","cbSearchPh":"Suchen: Durunuri, MwSt., Verlustquote…","cbSearchLabel":"Suchbegriff","cbKwLabel":"Häufige Stichwörter","cbKw1":"Durunuri","cbKw2":"MwSt.","cbKw3":"Verlustquote","cbKw4":"Miete","cbKw5":"Sammelkauf","cbKw6":"Faktencheck","cbQuickH":"Was beschäftigt Sie?","cbQuick1":"💰 Kosten- und Margenrechnung verwirrt mich","cbQuick2":"👥 Ich will Löhne und Zuschüsse wissen","cbQuick3":"🚨 Ist meine Miete oder mein Defizit riskant?","cbQuick4":"🏪 Franchise- und Gründungsberatung","cbResH":"Gefundene Antworten","cbResClear":"Suche löschen","cbResEmpty":"Keine Treffer. Versuchen Sie andere Wörter oder drücken Sie „Suche löschen“, um die 20 Praxisfragen zu sehen.","cbQaH":"20 Praxisfragen","cbQaGuide":"Tippen Sie auf eine Frage, um die Antwort zu öffnen (Fragen und Antworten auf Koreanisch). Dann rechnen Sie mit der Schaltfläche „Werkzeug öffnen“ mit Ihren Zahlen.","cbCat1":"Kosten & Marge","cbCat2":"Löhne & Zuschüsse","cbCat3":"Miete & Buchhaltung","cbCat4":"Franchise & Standort","cbCat5":"Individuelle Tools & Angebote","cbOpenTool":"Dieses Werkzeug öffnen →","cbCtaH":"Möchten Sie tiefer gehen?","cbCta1":"📋 Kostenlose 15-Minuten-Prüfung","cbCta2":"💬 KakaoTalk 1:1-Chat","cbCta3":"🛒 Inhaber-Angebote","cbClose":"Schließen","cbNote":"Dieser Helfer findet vorbereitete Antworten. Ihre Suchwörter werden nicht gespeichert."},"vi":{"cbFab":"Trợ lý","cbFabAria":"Mở trợ lý hộp công cụ","cbSheetTitle":"Trợ lý hộp công cụ","cbSheetSub":"Hãy chọn nỗi lo hoặc tìm theo từ khóa. Chúng tôi kết nối bạn với công cụ tính bằng chính số liệu của bạn.","cbSearchPh":"Tìm: Durunuri, VAT, tỷ lệ hao hụt…","cbSearchLabel":"Từ khóa tìm kiếm","cbKwLabel":"Từ khóa thường tìm","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"Tỷ lệ hao hụt","cbKw4":"Tiền thuê","cbKw5":"Mua chung","cbKw6":"Kiểm chứng","cbQuickH":"Bạn đang băn khoăn điều gì?","cbQuick1":"💰 Tính giá vốn và biên lợi nhuận rối quá","cbQuick2":"👥 Muốn biết lương và trợ cấp nhân viên","cbQuick3":"🚨 Tiền thuê hoặc lỗ có nguy hiểm không?","cbQuick4":"🏪 Tư vấn nhượng quyền và khởi nghiệp","cbResH":"Câu trả lời tìm thấy","cbResClear":"Xóa tìm kiếm","cbResEmpty":"Không có kết quả. Hãy thử từ khác hoặc nhấn \"Xóa tìm kiếm\" để xem 20 câu hỏi thực tế.","cbQaH":"20 câu hỏi thực tế","cbQaGuide":"Chạm vào câu hỏi để mở câu trả lời (câu hỏi và trả lời bằng tiếng Hàn). Sau đó dùng nút mở công cụ để tính với số liệu của bạn.","cbCat1":"Giá vốn & biên lợi nhuận","cbCat2":"Lương & trợ cấp","cbCat3":"Tiền thuê & sổ sách","cbCat4":"Nhượng quyền & khu vực","cbCat5":"Công cụ riêng & chợ ưu đãi","cbOpenTool":"Mở công cụ này →","cbCtaH":"Muốn giải quyết sâu hơn?","cbCta1":"📋 Nhận chẩn đoán miễn phí 15 phút","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Chợ ưu đãi chủ tiệm","cbClose":"Đóng","cbNote":"Trợ lý tìm sẵn các câu trả lời đã chuẩn bị. Từ khóa tìm kiếm không được lưu."},"th":{"cbFab":"ผู้ช่วย","cbFabAria":"เปิดผู้ช่วยกล่องเครื่องมือ","cbSheetTitle":"ผู้ช่วยกล่องเครื่องมือ","cbSheetSub":"เลือกเรื่องกังวลหรือค้นหาด้วยคำค้น ระบบจะพาไปยังเครื่องมือที่คำนวณด้วยตัวเลขของคุณเอง","cbSearchPh":"ค้นหา: Durunuri, VAT, อัตราสูญเสีย…","cbSearchLabel":"คำค้นหา","cbKwLabel":"คำค้นที่ใช้บ่อย","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"อัตราสูญเสีย","cbKw4":"ค่าเช่า","cbKw5":"ซื้อรวม","cbKw6":"ตรวจสอบข้อเท็จจริง","cbQuickH":"คุณกังวลเรื่องอะไร?","cbQuick1":"💰 คิดต้นทุนและกำไรไม่ถูก","cbQuick2":"👥 อยากรู้เงินเดือนและเงินช่วยเหลือลูกจ้าง","cbQuick3":"🚨 อยากดูว่าเสี่ยงเรื่องค่าเช่าหรือขาดทุนไหม","cbQuick4":"🏪 ปรึกษาแฟรนไชส์และการเริ่มธุรกิจ","cbResH":"คำตอบที่พบ","cbResClear":"ล้างคำค้น","cbResEmpty":"ไม่พบผลลัพธ์ ลองใช้คำอื่น หรือกด \"ล้างคำค้น\" เพื่อดูคำถามปฏิบัติ 20 ข้อ","cbQaH":"คำถามปฏิบัติ 20 ข้อ","cbQaGuide":"แตะคำถามเพื่อเปิดคำตอบ (คำถามและคำตอบเป็นภาษาเกาหลี) จากนั้นใช้ปุ่มเปิดเครื่องมือเพื่อคำนวณด้วยตัวเลขของคุณ","cbCat1":"ต้นทุน·กำไร","cbCat2":"ค่าจ้าง·เงินช่วยเหลือ","cbCat3":"ค่าเช่า·บัญชี","cbCat4":"แฟรนไชส์·ทำเล","cbCat5":"เครื่องมือเฉพาะ·ห้างราคาพิเศษ","cbOpenTool":"เปิดเครื่องมือนี้ →","cbCtaH":"อยากแก้ปัญหาให้ลึกขึ้น?","cbCta1":"📋 รับการตรวจฟรี 15 นาที","cbCta2":"💬 แชท 1:1 KakaoTalk","cbCta3":"🛒 ห้างราคาพิเศษเจ้าของร้าน","cbClose":"ปิด","cbNote":"ผู้ช่วยจะค้นหาคำตอบที่เตรียมไว้ คำค้นของคุณไม่ถูกบันทึก"},"id":{"cbFab":"Asisten","cbFabAria":"Buka asisten kotak alat","cbSheetTitle":"Asisten Kotak Alat","cbSheetSub":"Pilih keluhan atau cari lewat kata kunci. Kami hubungkan ke alat yang menghitung dengan angka Anda sendiri.","cbSearchPh":"Cari: Durunuri, PPN, tingkat susut…","cbSearchLabel":"Kata kunci","cbKwLabel":"Kata kunci populer","cbKw1":"Durunuri","cbKw2":"PPN","cbKw3":"Tingkat susut","cbKw4":"Sewa","cbKw5":"Beli bersama","cbKw6":"Cek fakta","cbQuickH":"Apa yang Anda khawatirkan?","cbQuick1":"💰 Hitungan biaya dan margin membingungkan","cbQuick2":"👥 Ingin tahu gaji dan subsidi karyawan","cbQuick3":"🚨 Apakah sewa atau rugi saya berisiko?","cbQuick4":"🏪 Konsultasi waralaba dan usaha baru","cbResH":"Jawaban ditemukan","cbResClear":"Hapus pencarian","cbResEmpty":"Tidak ada hasil. Coba kata lain atau tekan \"Hapus pencarian\" untuk melihat 20 tanya-jawab praktis.","cbQaH":"20 tanya-jawab praktis","cbQaGuide":"Ketuk pertanyaan untuk membuka jawabannya (pertanyaan dan jawaban dalam bahasa Korea). Lalu gunakan tombol buka alat untuk menghitung dengan angka Anda.","cbCat1":"Biaya & margin","cbCat2":"Gaji & subsidi","cbCat3":"Sewa & pembukuan","cbCat4":"Waralaba & lokasi","cbCat5":"Alat khusus & toko diskon","cbOpenTool":"Buka alat ini →","cbCtaH":"Ingin diselesaikan lebih dalam?","cbCta1":"📋 Diagnosa gratis 15 menit","cbCta2":"💬 Chat 1:1 KakaoTalk","cbCta3":"🛒 Toko diskon pemilik","cbClose":"Tutup","cbNote":"Asisten mencari jawaban yang sudah disiapkan. Kata pencarian Anda tidak disimpan."},"pt":{"cbFab":"Ajuda","cbFabAria":"Abrir a ajuda da caixa de ferramentas","cbSheetTitle":"Ajuda da caixa de ferramentas","cbSheetSub":"Escolha uma preocupação ou pesquise por palavra-chave. Levamos você à ferramenta que calcula com os seus números.","cbSearchPh":"Buscar: Durunuri, imposto, perda…","cbSearchLabel":"Palavra-chave","cbKwLabel":"Palavras frequentes","cbKw1":"Durunuri","cbKw2":"Imposto","cbKw3":"Taxa de perda","cbKw4":"Aluguel","cbKw5":"Compra coletiva","cbKw6":"Checagem de fatos","cbQuickH":"Qual é a sua preocupação?","cbQuick1":"💰 Me confundo com custo e margem","cbQuick2":"👥 Quero saber salários e subsídios","cbQuick3":"🚨 Meu aluguel ou prejuízo é arriscado?","cbQuick4":"🏪 Consulta de franquia e abertura","cbResH":"Respostas encontradas","cbResClear":"Limpar busca","cbResEmpty":"Sem resultados. Tente outras palavras ou toque em \"Limpar busca\" para ver as 20 perguntas práticas.","cbQaH":"20 perguntas práticas","cbQaGuide":"Toque em uma pergunta para abrir a resposta (perguntas e respostas em coreano). Depois use o botão de abrir ferramenta para calcular com seus números.","cbCat1":"Custo e margem","cbCat2":"Salários e subsídios","cbCat3":"Aluguel e livros","cbCat4":"Franquia e região","cbCat5":"Ferramentas sob medida e ofertas","cbOpenTool":"Abrir esta ferramenta →","cbCtaH":"Quer resolver mais a fundo?","cbCta1":"📋 Diagnóstico grátis de 15 min","cbCta2":"💬 Chat 1:1 no KakaoTalk","cbCta3":"🛒 Ofertas do dono","cbClose":"Fechar","cbNote":"Esta ajuda encontra respostas preparadas. Suas buscas não são salvas."},"it":{"cbFab":"Aiuto","cbFabAria":"Apri l'aiuto della cassetta degli attrezzi","cbSheetTitle":"Aiuto della cassetta degli attrezzi","cbSheetSub":"Scegli un dubbio o cerca per parola chiave. Ti portiamo allo strumento che calcola con i tuoi numeri.","cbSearchPh":"Cerca: Durunuri, IVA, tasso di perdita…","cbSearchLabel":"Parola chiave","cbKwLabel":"Parole frequenti","cbKw1":"Durunuri","cbKw2":"IVA","cbKw3":"Tasso di perdita","cbKw4":"Affitto","cbKw5":"Acquisto collettivo","cbKw6":"Verifica dei fatti","cbQuickH":"Qual è il tuo dubbio?","cbQuick1":"💰 I conti di costo e margine mi confondono","cbQuick2":"👥 Voglio sapere stipendi e contributi","cbQuick3":"🚨 Affitto o perdita sono a rischio?","cbQuick4":"🏪 Consulenza franchising e avvio","cbResH":"Risposte trovate","cbResClear":"Cancella ricerca","cbResEmpty":"Nessun risultato. Prova altre parole o premi «Cancella ricerca» per vedere le 20 domande pratiche.","cbQaH":"20 domande pratiche","cbQaGuide":"Tocca una domanda per aprire la risposta (domande e risposte in coreano). Poi usa il pulsante apri strumento per calcolare con i tuoi numeri.","cbCat1":"Costo e margine","cbCat2":"Stipendi e contributi","cbCat3":"Affitto e contabilità","cbCat4":"Franchising e zona","cbCat5":"Strumenti su misura e offerte","cbOpenTool":"Apri questo strumento →","cbCtaH":"Vuoi risolvere più a fondo?","cbCta1":"📋 Diagnosi gratuita di 15 min","cbCta2":"💬 Chat 1:1 su KakaoTalk","cbCta3":"🛒 Offerte del titolare","cbClose":"Chiudi","cbNote":"Questo aiuto trova risposte già pronte. Le tue ricerche non vengono salvate."},"ru":{"cbFab":"Помощник","cbFabAria":"Открыть помощника","cbSheetTitle":"Помощник инструментов","cbSheetSub":"Выберите вопрос или ищите по ключевому слову. Мы направим к инструменту, который считает по вашим цифрам.","cbSearchPh":"Поиск: Durunuri, НДС, потери…","cbSearchLabel":"Поисковый запрос","cbKwLabel":"Частые запросы","cbKw1":"Durunuri","cbKw2":"НДС","cbKw3":"Доля потерь","cbKw4":"Аренда","cbKw5":"Совместная покупка","cbKw6":"Проверка фактов","cbQuickH":"Что вас беспокоит?","cbQuick1":"💰 Путаюсь в расчёте себестоимости и маржи","cbQuick2":"👥 Хочу знать зарплату и субсидии","cbQuick3":"🚨 Рискованна ли аренда или убыток?","cbQuick4":"🏪 Консультация по франшизе и старту","cbResH":"Найденные ответы","cbResClear":"Очистить поиск","cbResEmpty":"Ничего не найдено. Попробуйте другие слова или нажмите «Очистить поиск», чтобы увидеть 20 практических вопросов.","cbQaH":"20 практических вопросов","cbQaGuide":"Нажмите на вопрос, чтобы открыть ответ (вопросы и ответы на корейском). Затем нажмите кнопку открытия инструмента, чтобы посчитать по своим цифрам.","cbCat1":"Себестоимость и маржа","cbCat2":"Зарплата и субсидии","cbCat3":"Аренда и учёт","cbCat4":"Франшиза и район","cbCat5":"Свои инструменты и скидки","cbOpenTool":"Открыть инструмент →","cbCtaH":"Хотите решить глубже?","cbCta1":"📋 Бесплатная диагностика 15 мин","cbCta2":"💬 Чат 1:1 в KakaoTalk","cbCta3":"🛒 Спецпредложения для владельцев","cbClose":"Закрыть","cbNote":"Помощник находит заранее подготовленные ответы. Поисковые запросы не сохраняются."},"ar":{"cbFab":"المساعد","cbFabAria":"فتح مساعد صندوق الأدوات","cbSheetTitle":"مساعد صندوق الأدوات","cbSheetSub":"اختر ما يشغلك أو ابحث بكلمة مفتاحية. سنوصلك بالأداة التي تحسب بأرقامك أنت.","cbSearchPh":"ابحث: Durunuri، ضريبة القيمة المضافة، نسبة الهدر…","cbSearchLabel":"كلمة البحث","cbKwLabel":"كلمات شائعة","cbKw1":"Durunuri","cbKw2":"ضريبة القيمة المضافة","cbKw3":"نسبة الهدر","cbKw4":"الإيجار","cbKw5":"شراء جماعي","cbKw6":"تحقق من الحقائق","cbQuickH":"ما الذي يشغلك؟","cbQuick1":"💰 حسابات التكلفة والهامش تحيّرني","cbQuick2":"👥 أريد معرفة رواتب الموظفين والدعم","cbQuick3":"🚨 هل الإيجار أو الخسارة خطر؟","cbQuick4":"🏪 استشارة الامتياز وبدء المشروع","cbResH":"الإجابات التي وُجدت","cbResClear":"مسح البحث","cbResEmpty":"لا نتائج. جرّب كلمات أخرى أو اضغط «مسح البحث» لعرض 20 سؤالًا عمليًا.","cbQaH":"20 سؤالًا عمليًا","cbQaGuide":"اضغط على السؤال لفتح إجابته (الأسئلة والأجوبة بالكورية). ثم استخدم زر فتح الأداة للحساب بأرقامك.","cbCat1":"التكلفة والهامش","cbCat2":"الأجور والدعم","cbCat3":"الإيجار والدفاتر","cbCat4":"الامتياز والمنطقة","cbCat5":"أدوات مخصصة والعروض","cbOpenTool":"افتح هذه الأداة ←","cbCtaH":"تريد حلًا أعمق؟","cbCta1":"📋 تشخيص مجاني 15 دقيقة","cbCta2":"💬 دردشة 1:1 في KakaoTalk","cbCta3":"🛒 عروض أصحاب المحلات","cbClose":"إغلاق","cbNote":"يساعدك المساعد في إيجاد إجابات جاهزة. لا تُحفظ كلمات البحث."},"hi":{"cbFab":"सहायक","cbFabAria":"टूलबॉक्स सहायक खोलें","cbSheetTitle":"टूलबॉक्स सहायक","cbSheetSub":"अपनी परेशानी चुनें या कीवर्ड से खोजें। हम आपको उस टूल तक पहुँचाते हैं जो आपके अपने आँकड़ों से गणना करता है।","cbSearchPh":"खोजें: Durunuri, VAT, नुकसान दर…","cbSearchLabel":"खोज शब्द","cbKwLabel":"लोकप्रिय कीवर्ड","cbKw1":"Durunuri","cbKw2":"VAT","cbKw3":"नुकसान दर","cbKw4":"किराया","cbKw5":"सामूहिक खरीद","cbKw6":"तथ्य जाँच","cbQuickH":"आपकी क्या परेशानी है?","cbQuick1":"💰 लागत और मार्जिन का हिसाब उलझन भरा है","cbQuick2":"👥 कर्मचारी की तनख्वाह और सब्सिडी जाननी है","cbQuick3":"🚨 किराया या घाटा जोखिम भरा है क्या?","cbQuick4":"🏪 फ्रैंचाइज़ी और नया कारोबार सलाह","cbResH":"मिले उत्तर","cbResClear":"खोज हटाएँ","cbResEmpty":"कोई परिणाम नहीं। दूसरे शब्द आज़माएँ या \"खोज हटाएँ\" दबाकर 20 व्यावहारिक सवाल देखें।","cbQaH":"20 व्यावहारिक सवाल","cbQaGuide":"सवाल पर टैप करें तो जवाब खुलता है (सवाल और जवाब कोरियाई में हैं)। फिर टूल खोलने वाले बटन से अपने आँकड़ों पर गणना करें।","cbCat1":"लागत और मार्जिन","cbCat2":"वेतन और सब्सिडी","cbCat3":"किराया और बहीखाता","cbCat4":"फ्रैंचाइज़ी और बाज़ार क्षेत्र","cbCat5":"अनुकूलित टूल और खास ऑफर","cbOpenTool":"यह टूल खोलें →","cbCtaH":"और गहराई से हल करना चाहते हैं?","cbCta1":"📋 मुफ़्त 15 मिनट की जाँच पाएँ","cbCta2":"💬 KakaoTalk 1:1 चैट","cbCta3":"🛒 मालिक स्पेशल डील्स","cbClose":"बंद करें","cbNote":"यह सहायक तैयार जवाब ढूँढ़ता है। आपके खोज शब्द सहेजे नहीं जाते।"},"mn":{"cbFab":"Туслах","cbFabAria":"Хэрэгслийн хайрцгийн туслахыг нээх","cbSheetTitle":"Хэрэгслийн хайрцгийн туслах","cbSheetSub":"Асуудлаа сонгох эсвэл түлхүүр үгээр хайна уу. Өөрийн тоогоор тооцдог хэрэгсэл рүү таныг хүргэнэ.","cbSearchPh":"Хайх: Durunuri, НӨАТ, алдагдлын хувь…","cbSearchLabel":"Хайх үг","cbKwLabel":"Түгээмэл түлхүүр үг","cbKw1":"Durunuri","cbKw2":"НӨАТ","cbKw3":"Алдагдлын хувь","cbKw4":"Түрээс","cbKw5":"Хамтарсан худалдан авалт","cbKw6":"Баримт шалгалт","cbQuickH":"Юуны тухай санаа зовж байна?","cbQuick1":"💰 Өртөг, ашгийн тооцоо будлиантай байна","cbQuick2":"👥 Ажилтны цалин, тэтгэмжийг мэдмээр байна","cbQuick3":"🚨 Түрээс эсвэл алдагдал эрсдэлтэй юу?","cbQuick4":"🏪 Франчайз, бизнес эхлэх зөвлөгөө","cbResH":"Олдсон хариулт","cbResClear":"Хайлтыг арилгах","cbResEmpty":"Хайлтын үр дүн алга. Өөр үгээр асуугаарай эсвэл «Хайлтыг арилгах» дарж 20 практик асуултыг үзээрэй.","cbQaH":"20 практик асуулт","cbQaGuide":"Асуулт дээр дарахад хариулт нээгдэнэ (асуулт, хариулт солонгосоор). Дараа нь хэрэгсэл нээх товчоор өөрийн тоогоор тооцоолно уу.","cbCat1":"Өртөг ба ашиг","cbCat2":"Цалин ба тэтгэмж","cbCat3":"Түрээс ба данс","cbCat4":"Франчайз ба зах зээл","cbCat5":"Захиалгат хэрэгсэл ба хямд дэлгүүр","cbOpenTool":"Энэ хэрэгслийг нээх →","cbCtaH":"Илүү гүнзгий шийдэх үү?","cbCta1":"📋 Үнэгүй 15 минутын оношилгоо","cbCta2":"💬 KakaoTalk 1:1 чат","cbCta3":"🛒 Эзний хямд дэлгүүр","cbClose":"Хаах","cbNote":"Энэ туслах бэлтгэсэн хариултыг олж өгнө. Хайлтын үг хадгалагдахгүй."}};
+  for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
+})();
 (function(){
   var LS='tk.lang';
   function t(k){ var d=I18N[lang]||I18N.ko; return (d&&d[k]!=null)?d[k]:(I18N.ko[k]||''); }
@@ -34315,6 +34767,325 @@ function boot(){
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 })();
+</script>
+<script id="toolkit-chatbot-js">
+
+/* ══ 💬 도구함 도우미 챗봇 & 실전 Q&A 20선 동작 (2026-12-17) ══════════════
+   · 기존 도구·저장값·화면 전환은 건드리지 않고, 이 덩어리만 덧붙입니다.
+   · 「해당 도구 바로 열기」는 기존 화면 전환(TKOPEN)을 그대로 사용합니다.  */
+(function(){
+  "use strict";
+  var root = document.getElementById("tkcbRoot");
+  if(!root) return;
+  var fab = document.getElementById("tkcbFab");
+  var sheet = document.getElementById("tkcbSheet");
+  var scrim = document.getElementById("tkcbScrim");
+  var closeBtn = document.getElementById("tkcbClose");
+  var input = document.getElementById("tkcbSearch");
+  var clearBtn = document.getElementById("tkcbClear");
+  var quickSec = document.getElementById("tkcbQuick");
+  var resSec = document.getElementById("tkcbRes");
+  var resList = document.getElementById("tkcbResList");
+  var emptyEl = document.getElementById("tkcbEmpty");
+  var qaSec = document.getElementById("tkcbQa");
+  var resClear = document.getElementById("tkcbResClear");
+  var kws = Array.prototype.slice.call(root.querySelectorAll(".tkcb-kw"));
+  var quickBtns = Array.prototype.slice.call(root.querySelectorAll(".tkcb-qb"));
+  var qaEls = Array.prototype.slice.call(root.querySelectorAll(".tkcb-qa-item"));
+  var kwGroup = root.querySelector(".tkcb-kws");
+
+  function esc(s){
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function norm(s){ return String(s == null ? "" : s).toLowerCase().replace(/[\s\u00a0]+/g, " ").trim(); }
+  function plain(html){
+    var d = document.createElement("div");
+    d.innerHTML = String(html || "");
+    return d.textContent || "";
+  }
+  function ct(key){
+    var lang = document.documentElement.lang || "ko";
+    var d = (window.I18N && window.I18N[lang]) || null;
+    var ko = (window.I18N && window.I18N.ko) || {};
+    if(d && d[key] != null && d[key] !== "") return d[key];
+    return ko[key] != null ? ko[key] : "";
+  }
+
+  /* ── 주제별 즉답 카드 (빠른 버튼·키워드 검색 공용) ───────────── */
+  var TOPICS = [
+    { quick:1, tool:"uc",
+      title:"원가는 재료비 총액 ÷ 생산량 한 줄이면 나옵니다",
+      bodyHtml:"<b>원가 계산기</b>를 여세요. 만드는 방식(한 번에 여러 개 생산 또는 1개씩 바로 제조)을 고르고 <b>재료비 전체</b>와 <b>총 생산량</b>(사입이면 사입 금액과 수량)을 넣으면 1개당 원가와 개당 순이익이 바로 나옵니다. 판매가·수수료까지 넣으면 <b>최저 판매가(적자 방어선)</b>과 손익분기 판매량도 보입니다. 재료가 부가세 별도면 그 줄의 「부가세 별도(+10%)」를 체크하세요.",
+      kw:"원가 마진 계산 계산기 재료비 생산량 1개당 원가 로스율 부가세 cost margin unit" },
+    { quick:1, tool:"t3",
+      title:"마진 계산기로 건당 순이익과 하루 필요 판매량까지",
+      bodyHtml:"판매가와 원가, 카드·배달 수수료, 월 고정비를 넣으면 <b>건당 순이익</b>, <b>마진율</b>, <b>월 손익분기</b>, <b>하루 필요 판매량</b>이 바로 나옵니다. 하루 필요 판매량은 한 달 30일 영업 기준입니다.",
+      kw:"마진 계산기 손익분기 하루 필요 판매량 수수료 고정비 margin break even" },
+    { quick:2, tool:"labor",
+      title:"인건비 계산기 하나로 직원의 진짜 월 지출이 보입니다",
+      bodyHtml:"시급에 근무시간만 곱한 월급은 실제 지출이 아닙니다. <b>주휴수당 + 사업주 4대보험 + 퇴직금 1/12 충당</b>까지 더한 진짜 월 지출과 시간당 원가, 매출 대비 인건비 비중을 계산합니다. <b>2026년 최저시급 10,320원</b> 버튼을 누르면 바로 채워집니다.",
+      kw:"직원 월급 인건비 최저시급 10,320 주휴수당 4대보험 퇴직금 wage labor" },
+    { quick:2, tool:"labor",
+      title:"조건에 맞는 고용지원금을 자동으로 찾아 드립니다",
+      bodyHtml:"인건비 계산기의 <b>「고용지원금」</b>에서 만 60세 이상 신규 채용이나 최근 1년 사회보험 가입 이력이 없는 신규 입사자 조건을 켜 보세요. <b>두루누리 사회보험료 지원</b>, 시니어 인턴십 등 내 조건에서 받을 수 있는 지원금과 1인 월 금액을 계산합니다. 더 많은 공고는 「지원금·정부혜택」 탭에서 볼 수 있습니다.",
+      kw:"두루누리 고용지원금 지원금 시니어 인턴십 신규입사자 60세 270만원 subsidy grant" },
+    { quick:3, tool:"rent",
+      title:"임대료 레이더: 매출 대비 임대비 신호등을 3단계로 켭니다",
+      bodyHtml:"지역(서울·수도권·지방)과 상권 규모, 면적, <b>보증금·월세·관리비</b>, 월 평균 매출과 변동비율을 넣으면 <b>매출 대비 임대비 비중(10% 이하 안전·10~15% 주의·15% 초과 경보)</b>, 지역 평균 대비 내 호가, <b>적자 전환 위험선</b>을 신호등으로 보여 줍니다.",
+      kw:"월세 임대료 적자 위험선 10% 15% 신호등 보증금 관리비 rent deficit" },
+    { quick:3, tool:"t2",
+      title:"위험 신호가 켜졌다면 지원금·정책자금을 바로 찾아보세요",
+      bodyHtml:"임대료 레이더의 <b>「위기 지원 바로가기」</b>에서 <b>희망리턴패키지</b>와 <b>경영위기·정책자금</b> 지원금을 검색할 수 있고, <b>「지원금·정부혜택」</b> 탭에서 대상·분야·지역별 공고를 볼 수 있습니다. 신청 전에 공고 원문으로 조건과 마감을 꼭 확인하세요.",
+      kw:"희망리턴패키지 정책자금 경영위기 지원금 대출 지원 support" },
+    { quick:4, tool:"factcheck",
+      title:"프랜차이즈 팩트체크: 계약 전에 3초 비교부터",
+      bodyHtml:"<b>프랜차이즈 팩트체크</b>에서 브랜드명(또는 업종), 지역, 내 매장 평수를 넣으면 가맹점·직영점 수, 연평균 매출 범위, 3.3㎡당 매출, 내 평수로 환산한 매출을 비교합니다. <b>계약 전 서면 체크리스트 8개</b>도 하나씩 점검하세요. 내장된 8종은 가상 샘플이니 실제 브랜드는 공정위 가맹사업정보제공시스템에서 정보공개서 원문을 확인하세요.",
+      kw:"프랜차이즈 창업 정보공개서 가맹점 직영점 평균매출 factcheck franchise" },
+    { quick:4, tool:"traffic",
+      title:"개업·폐업 신호등과 상권레이더로 상권부터 점검하세요",
+      bodyHtml:"<b>개업·폐업 신호등</b>에서 매장 주소나 동 이름과 업종, 확인 반경을 넣으면 최근 1년 개업·폐업과 3년 생존율을 봅니다. <b>상권레이더</b>에서는 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 진단합니다. 숫자는 예시 자료이므로 참고용으로 보세요.",
+      kw:"상권 개업 폐업 생존율 반경 상권레이더 시장 market survive radar" }
+  ];
+
+  /* ── Q&A 20선(화면의 details)을 검색용 자료로 읽는다 ───────── */
+  var QA = qaEls.map(function(el){
+    var q = el.querySelector(".tkcb-qt");
+    var a = el.querySelector(".tkcb-qa-txt");
+    var title = q ? q.textContent : "";
+    var html = a ? a.innerHTML : "";
+    return {
+      title: title,
+      bodyHtml: html,
+      text: plain(html),
+      tool: el.getAttribute("data-tool") || "",
+      cat: el.getAttribute("data-cb-cat") || "",
+      kw: el.getAttribute("data-kw") || "",
+      el: el
+    };
+  });
+  TOPICS.forEach(function(t){ t.text = plain(t.bodyHtml); });
+
+  function hayOf(t){ return norm(t.title + " " + t.text + " " + (t.kw || "")); }
+  QA.forEach(function(t){ t.hay = hayOf(t); });
+  TOPICS.forEach(function(t){ t.hay = hayOf(t); });
+
+  function matches(t, q){
+    if(!q) return false;
+    if(t.hay.indexOf(q) >= 0) return true;
+    var toks = q.split(" ").filter(Boolean);
+    if(toks.length < 2) return false;
+    for(var i = 0; i < toks.length; i++){ if(t.hay.indexOf(toks[i]) < 0) return false; }
+    return true;
+  }
+
+  function cardHtml(r){
+    var label = ct("cbOpenTool") || "해당 도구 바로 열기 →";
+    return '<article class="tkcb-card">' +
+      '<h4 class="tkcb-card-t">' + esc(r.title) + '</h4>' +
+      '<div class="tkcb-card-b">' + r.bodyHtml + '</div>' +
+      '<button type="button" class="tkcb-open" data-tk-tool="' + esc(r.tool) + '">' + esc(label) + '</button>' +
+      '</article>';
+  }
+
+  var state = { canon:"", quick:0 };
+
+  function setChips(){
+    kws.forEach(function(k){
+      var on = !!state.canon && k.getAttribute("data-q") === state.canon;
+      k.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function showResults(list){
+    resList.innerHTML = list.map(cardHtml).join("");
+    var empty = !list.length;
+    emptyEl.hidden = !empty;
+    quickSec.hidden = true;
+    qaSec.hidden = true;
+    resSec.hidden = false;
+    if(resList.scrollTop) resList.scrollTop = 0;
+    try{ resSec.scrollIntoView({ block:"nearest" }); }catch(e){}
+  }
+
+  function showDefault(){
+    resSec.hidden = true;
+    resList.innerHTML = "";
+    emptyEl.hidden = true;
+    quickSec.hidden = false;
+    qaSec.hidden = false;
+  }
+
+  function render(){
+    var raw = input.value;
+    clearBtn.hidden = !raw;
+    var q = norm(raw);
+    if(!q && !state.canon && !state.quick){ showDefault(); setChips(); return; }
+    if(!q){
+      /* 빠른 버튼 또는 키워드 칩 */
+      if(state.quick){
+        var n = state.quick;
+        var res = TOPICS.filter(function(t){ return t.quick === n; });
+        QA.forEach(function(it){ if(it.cat === String(n)) res.push(it); });
+        showResults(res);
+      } else {
+        var cq = norm(state.canon);
+        var out = [];
+        TOPICS.forEach(function(t){ if(matches(t, cq)) out.push(t); });
+        QA.forEach(function(it){ if(matches(it, cq)) out.push(it); });
+        showResults(out);
+      }
+      setChips();
+      return;
+    }
+    state.quick = 0;
+    state.canon = "";
+    var hits = [];
+    TOPICS.forEach(function(t){ if(matches(t, q)) hits.push(t); });
+    QA.forEach(function(it){ if(matches(it, q)) hits.push(it); });
+    showResults(hits);
+    setChips();
+  }
+
+  function resetAll(){
+    input.value = "";
+    state.canon = "";
+    state.quick = 0;
+    clearBtn.hidden = true;
+    render();
+  }
+
+  /* ── 검색·빠른 버튼·키워드 칩 ─────────────────────────────── */
+  input.addEventListener("input", function(){
+    state.canon = "";
+    state.quick = 0;
+    render();
+  });
+  input.addEventListener("keydown", function(ev){
+    if(ev.key === "Enter"){ ev.preventDefault(); try{ input.blur(); }catch(e){} }
+  });
+  clearBtn.addEventListener("click", function(){ resetAll(); try{ input.focus(); }catch(e){} });
+  resClear.addEventListener("click", function(){ resetAll(); });
+  quickBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var n = parseInt(b.getAttribute("data-quick"), 10) || 0;
+      input.value = "";
+      state.canon = "";
+      state.quick = (state.quick === n) ? 0 : n;
+      clearBtn.hidden = true;
+      render();
+    });
+  });
+  kws.forEach(function(k){
+    k.addEventListener("click", function(){
+      var q = k.getAttribute("data-q") || "";
+      input.value = "";
+      state.quick = 0;
+      state.canon = (state.canon === q) ? "" : q;
+      clearBtn.hidden = true;
+      render();
+    });
+  });
+
+  /* ── 시트 열기 / 닫기 ──────────────────────────────────────── */
+  var lastFocus = null;
+  function openSheet(){
+    lastFocus = document.activeElement;
+    root.setAttribute("data-open", "1");
+    root.setAttribute("aria-hidden", "false");
+    fab.setAttribute("aria-expanded", "true");
+    document.documentElement.classList.add("tkcb-lock");
+    document.body.classList.add("tkcb-lock");
+    try{ sheet.focus({ preventScroll:true }); }catch(e){ try{ sheet.focus(); }catch(e2){} }
+  }
+  function closeSheet(){
+    if(root.getAttribute("data-open") !== "1") return;
+    root.setAttribute("data-open", "0");
+    root.setAttribute("aria-hidden", "true");
+    fab.setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("tkcb-lock");
+    document.body.classList.remove("tkcb-lock");
+    try{ if(lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true }); }catch(e){}
+  }
+  fab.addEventListener("click", openSheet);
+  closeBtn.addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function(ev){
+    if(ev.key === "Escape" && root.getAttribute("data-open") === "1"){ closeSheet(); }
+  });
+
+  /* ── 도구 바로 열기 ────────────────────────────────────────── */
+  function activeScreen(){
+    var list = document.querySelectorAll("[data-screen]");
+    for(var i = 0; i < list.length; i++){ if(!list[i].hidden) return list[i]; }
+    return null;
+  }
+  function gotoHome(){
+    var home = document.getElementById("home");
+    if(home && home.hidden){
+      var scr = activeScreen();
+      var b = scr && scr.querySelector("[data-back]");
+      if(b){ b.click(); return true; }
+      if(window.TKOPEN) window.TKOPEN("income");
+      return false;
+    }
+    return false;
+  }
+  function scrollToHomeBlock(id, headId){
+    var head = document.getElementById(headId);
+    if(head && head.getAttribute("aria-expanded") !== "true"){ try{ head.click(); }catch(e){} }
+    var el = document.getElementById(id);
+    if(el){
+      try{ el.scrollIntoView({ behavior:"smooth", block:"start" }); }
+      catch(e){ try{ el.scrollIntoView(); }catch(e2){} }
+    }
+  }
+  function openTool(id){
+    if(!id) return;
+    closeSheet();
+    if(id === "home" || id === "share" || id === "backup"){
+      var wasTool = gotoHome();
+      if(id === "home") return;
+      setTimeout(function(){
+        if(id === "share") scrollToHomeBlock("sh", "shHead");
+        else scrollToHomeBlock("bk", "bkHead");
+      }, wasTool ? 160 : 40);
+      return;
+    }
+    if(typeof window.TKOPEN === "function"){ try{ window.TKOPEN(id); return; }catch(e){} }
+    var card = document.querySelector('[data-open="' + id + '"]');
+    if(card){ try{ card.click(); }catch(e){} }
+  }
+  root.addEventListener("click", function(ev){
+    var t = ev.target;
+    while(t && t !== root && !(t.getAttribute && t.getAttribute("data-tk-tool"))){ t = t.parentNode; }
+    if(t && t !== root && t.getAttribute && t.getAttribute("data-tk-tool")){
+      ev.preventDefault();
+      openTool(t.getAttribute("data-tk-tool"));
+    }
+  });
+
+  /* ── 언어 전환: 17개국어 라벨·안내를 다시 채운다 ───────────── */
+  function syncLang(){
+    if(input){
+      input.setAttribute("placeholder", ct("cbSearchPh") || "검색");
+      input.setAttribute("aria-label", ct("cbSearchLabel") || "검색어");
+    }
+    if(closeBtn) closeBtn.setAttribute("aria-label", ct("cbClose") || "닫기");
+    if(clearBtn) clearBtn.setAttribute("aria-label", ct("cbClose") || "닫기");
+    if(fab) fab.setAttribute("aria-label", ct("cbFabAria") || "도우미");
+    if(kwGroup) kwGroup.setAttribute("aria-label", ct("cbKwLabel") || "자주 찾는 키워드");
+    if(root.getAttribute("data-open") === "1" || !resSec.hidden) render();
+  }
+  try{
+    window.TKAPP = window.TKAPP || {};
+    window.TKAPP["cb"] = { setLang: function(){ try{ syncLang(); }catch(e){} } };
+  }catch(e){}
+
+  syncLang();
+  setChips();
+  window.TKCB = { open: openSheet, close: closeSheet, openTool: openTool, render: render };
+})();
+
 </script>
 <script id="ctrlbar-std-js">
 /* 상단 컨트롤바 실측 높이 → --cb-h (바 아래 고정 막대·앵커 이동 기준) */
