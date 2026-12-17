@@ -9137,8 +9137,8 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     var inBase = cost + fees + pack;
     var base = price > 0 ? price / 1.1 : 0;
     var outVat = price > 0 ? price - base : 0;
-    var inVat = VAT_DEDUCT ? (inBase > 0 ? inBase - inBase / 1.1 : 0) : 0;
-    var payVat = outVat - inVat;
+    var inVat = (price > 0 && VAT_DEDUCT && inBase > 0) ? inBase - inBase / 1.1 : 0;
+    var payVat = price > 0 ? outVat - inVat : 0;    /* 판매가가 비면 부가세 계산도 비운다 */
     var netNo = price > 0 ? contrib : 0;
     var netYes = price > 0 ? (base - (inBase - inVat)) : 0;
     var mNo = price > 0 ? netNo / price * 100 : 0;
