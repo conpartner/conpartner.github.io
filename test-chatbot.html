@@ -43,10 +43,13 @@ iframe{position:fixed;left:-9999px;top:0;width:390px;height:844px;border:0}
 
   var fr = document.getElementById('fr');
   var base = 'https://conpartner.github.io/chatbot.html';
+  var nonce = 0;
   function load(url) {
+    nonce++;
+    var u = url.indexOf('#') >= 0 ? url.replace('#', (url.indexOf('?') >= 0 ? '&' : '?') + 'n=' + nonce + '#') : url + (url.indexOf('?') >= 0 ? '&' : '?') + 'n=' + nonce;
     return new Promise(function (res) {
       fr.onload = function () { setTimeout(res, 350); };
-      fr.src = url;
+      fr.src = u;
     });
   }
   function W() { return fr.contentWindow; }
