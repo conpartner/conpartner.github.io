@@ -258,6 +258,72 @@
     border: 1px solid #f2cdb4; border-radius: 999px; padding: 0.15rem 0.6rem;
   }
 
+  /* ══ 📖 사용 설명서 · Q&A (전 미니앱 공통 표준) ══════════════════ */
+  .manwrap { margin: 1.4rem 0 0; }
+  .manwrap > h2 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--navy); }
+  .man {
+    --man-paper: #fbf9f4; --man-card: #ffffff; --man-line: #e7e1d4; --man-line2: #d9d1bf;
+    --man-ink: #2b2a27; --man-body: #4a4740; --man-muted: #726d62; --man-soft: #f4f0e7;
+    --man-mark: #8a6d3b; --man-mark-soft: #f6efdf;
+    box-sizing: border-box; margin: 0 0 0.6rem; border: 1.5px solid var(--man-line);
+    border-radius: 1rem; background: var(--man-card); overflow: hidden;
+    box-shadow: 0 8px 20px -18px rgba(43, 42, 39, 0.5);
+  }
+  .man * { box-sizing: border-box; }
+  .man ol, .man ul { list-style: none; margin: 0; padding: 0; }
+  .man p { margin: 0; }
+  .man-head {
+    width: 100%; display: flex; align-items: center; gap: 0.55rem;
+    padding: 0.6rem 0.75rem; margin: 0; border: 0; background: none;
+    font: inherit; color: var(--man-ink); text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; min-height: 2.9rem;
+  }
+  .man-head:active { background: var(--man-soft); }
+  .man-head:focus-visible { outline: 3px solid var(--man-line2); outline-offset: -2px; }
+  .man-badge {
+    flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 0.6rem; display: grid; place-items: center;
+    font-size: 1rem; line-height: 1; background: var(--man-mark-soft); border: 1px solid var(--man-line);
+  }
+  .man-ht { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+  .man-t { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--man-ink); word-break: keep-all; }
+  .man-s { font-size: 0.8rem; font-weight: 700; color: var(--man-muted); line-height: 1.4; word-break: keep-all; }
+  .man-chev { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; color: var(--man-muted); transition: transform 0.18s ease; }
+  .man-chev svg { width: 100%; height: 100%; display: block; }
+  .man[data-open="1"] .man-chev { transform: rotate(180deg); }
+  .man-panel { padding: 0 0.75rem 0.8rem; border-top: 1px solid var(--man-line); }
+  .man-panel[hidden] { display: none !important; }
+  .man-h {
+    margin: 0.7rem 0 0; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.04em;
+    color: var(--man-muted); text-transform: uppercase;
+  }
+  .man-steps { margin: 0.45rem 0 0; display: flex; flex-direction: column; gap: 0.35rem; }
+  .man-step {
+    display: flex; align-items: flex-start; gap: 0.5rem;
+    border: 1px solid var(--man-line); border-radius: 0.8rem; background: var(--man-paper); padding: 0.55rem 0.6rem;
+  }
+  .man-no {
+    flex: 0 0 auto; width: 1.2rem; height: 1.2rem; border-radius: 50%;
+    display: grid; place-items: center; font-size: 0.72rem; font-weight: 800; line-height: 1;
+    background: var(--man-mark); color: #ffffff;
+  }
+  .man-tx { flex: 1 1 auto; min-width: 0; font-size: 0.9rem; font-weight: 600; line-height: 1.65; color: var(--man-body); word-break: keep-all; }
+  .man-tx b { color: var(--man-ink); font-weight: 900; }
+  .man-qas { margin: 0.45rem 0 0; display: flex; flex-direction: column; gap: 0.4rem; }
+  .man-qa { border: 1px solid var(--man-line); border-radius: 0.8rem; background: var(--man-paper); padding: 0.55rem 0.6rem; }
+  .man-q {
+    display: flex; align-items: flex-start; gap: 0.35rem;
+    font-size: 0.9rem; font-weight: 800; line-height: 1.5; color: var(--man-ink); word-break: keep-all;
+  }
+  .man-qmk {
+    flex: 0 0 auto; width: 1rem; height: 1rem; border-radius: 0.3rem; display: grid; place-items: center;
+    font-size: 0.65rem; font-weight: 800; line-height: 1; background: var(--man-mark-soft); color: var(--man-mark);
+    margin-top: 0.15rem;
+  }
+  .man-a {
+    margin: 0.3rem 0 0; padding-left: 1.35rem;
+    font-size: 0.86rem; font-weight: 600; line-height: 1.7; color: var(--man-body); word-break: keep-all;
+  }
+
   footer.pf { max-width: 52rem; margin: 0 auto; padding: 0.5rem 1rem 2.5rem; font-size: 0.74rem; color: var(--muted); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -347,6 +413,7 @@
           <li><b>「Siri야, 아이디어 메모」</b>라고 부르면 열리자마자 마이크가 켜집니다. 처음 한 번은 <b>마이크 허용</b>을 눌러 주세요.</li>
         </ol>
         <p>홈 화면 아이콘으로도 쓰고 싶으면 단축어 오른쪽 위 <b>⋯</b> → <b>공유</b> → <b>홈 화면에 추가</b>를 누르면 됩니다.</p>
+        <p><b>매번 마이크 허용 창이 뜨면</b> 아이폰 <b>「설정 → 앱 → Safari → 마이크 → 허용」</b>으로 바꿔 두면 다시 묻지 않습니다.</p>
         <p>자동 시작이 막히면 화면 맨 위 <b>🎙️ 지금 바로 말하기</b> 버튼 한 번만 누르면 바로 녹음이 시작됩니다.</p>
       </div>
     </details>
@@ -387,6 +454,65 @@
       </div>
     </details>
   </section>
+
+  <!-- man:start voice -->
+  <section class="manwrap" aria-label="사용 설명서 · Q&A">
+    <h2>📖 사용 설명서 · Q&amp;A</h2>
+
+    <section class="man" data-man="voice-step" data-open="0" aria-labelledby="wmanPanel-voiceStepT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-voiceStep">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="wmanPanel-voiceStepT">3단계 사용법</span>
+          <span class="man-s">실행하기 → 말하고 「저장」 → 찾기·복사·백업</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="wmanPanel-voiceStep" hidden>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>실행하기</b> — 「🎙️ 지금 바로 말하기」를 누르거나, 홈 화면 아이콘·Siri 단축어(<span class="kbd">?auto=1</span>)로 열면 마이크가 바로 켜집니다. 처음 한 번은 마이크 허용을 눌러 주세요.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>말하고 「저장」 말하기</b> — 생각을 그대로 말하고 끝에 「저장」이라고 하면 저장되고 창이 닫힙니다. 말로 끝내지 않으면 「⏹ 말 끝, 저장하기」를 누르고 확인 패널에서 「저장」을 누릅니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말이나 날짜(예: 배송, 12-17)를 넣어 찾고, 카드의 「📋 복사」로 다른 곳에 붙여 넣습니다. 남길 메모는 「⬇ 텍스트(.txt)로 저장」으로 백업합니다.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="man" data-man="voice-qa" data-open="0" aria-labelledby="wmanPanel-voiceQaT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-voiceQa">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="wmanPanel-voiceQaT">자주 묻는 질문 (Q&amp;A)</span>
+          <span class="man-s">마이크 허용 · 말이 끊길 때 · 저장 위치 · 백업</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="wmanPanel-voiceQa" hidden>
+        <div class="man-qas">
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>마이크를 켤 때마다 허용 창이 떠요.</span></p>
+            <p class="man-a">아이폰은 「설정 → 앱 → Safari → 마이크 → 허용」으로 바꾸면 다시 묻지 않습니다. 안드로이드 크롬은 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꿉니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>말하다 멈추면 앞에서 한 말이 사라지나요?</span></p>
+            <p class="man-a">아이폰 사파리는 잠깐 침묵해도 인식을 멈추는데, 이 화면은 그 자리에서 다시 듣고 이미 들은 말을 그대로 이어 붙입니다. 그래도 비어 있으면 조용한 곳에서 또박또박 말하거나 「✍️ 직접 쓰기」로 적어 주세요.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>메모는 어디에 저장되나요?</span></p>
+            <p class="man-a">서버가 아니라 이 기기의 이 브라우저에만 저장됩니다. 로그인도 없고, 말한 내용이 밖으로 나가지 않습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>브라우저 기록을 지우면 메모도 사라지나요?</span></p>
+            <p class="man-a">네. 이 화면에는 자동 백업이 없으니, 남길 메모는 「⬇ 텍스트(.txt)로 저장」으로 따로 보관해 주세요. 기기를 바꾸면 메모는 따라오지 않습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「저장」이라고 말했는데 저장이 안 돼요.</span></p>
+            <p class="man-a">끝에 붙인 「저장·완료·메모 끝·닫아·종료·끝」은 본문에서 빠지고 저장이 실행됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+  <!-- man:end voice -->
 </div>
 
 <footer class="pf">
@@ -819,6 +945,7 @@
   /* ── 음성 인식 ─────────────────────────────────────────────── */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, listening = false, finalText = "", interimText = "";
+  var autoStart = false;
 
   function renderLive() {
     var box = el("liveBox"), txt = el("liveText");
@@ -846,9 +973,147 @@
     setStatus(on ? "듣는 중 … 말이 끝나면 「저장」이라고 하세요" : "대기 중 · 아래 버튼을 누르고 말하세요", on);
   }
 
+  /* 남아 있던 미확정(interim) 텍스트를 확정 텍스트에 합친다.
+     iOS Safari는 침묵이 조금만 길어도 onend를 먼저 보내므로, 여기서 합치지 않으면
+     마지막 구간의 말이 통째로 사라진다. */
+  function mergeInterim() {
+    var t = VM.norm(interimText);
+    if (t) finalText = VM.norm(finalText + " " + t);
+    interimText = "";
+  }
+
+  function detach(r) {
+    if (!r) return;
+    try { r.onresult = null; r.onerror = null; r.onend = null; } catch (e) { /* noop */ }
+  }
+
   function stopRec() {
-    if (!rec) return;
-    try { rec.onend = null; rec.onerror = null; rec.onresult = null; rec.stop(); } catch (e) { /* noop */ }
+    var r = rec;
+    rec = null;
+    if (!r) return;
+    detach(r);
+    try { r.stop(); } catch (e) { /* noop */ }
+  }
+
+  /* iOS Safari(webkitSpeechRecognition)는 한 번 끝난 인스턴스에 다시 start() 하면
+     먹통이 되거나 InvalidStateError를 던진다. 그래서 재시작마다 새 인스턴스를 만든다.
+     finalText는 초기화하지 않고 그대로 이어 붙인다. */
+  function buildRec() {
+    if (!SR) return null;
+    var r;
+    try { r = new SR(); } catch (e) { return null; }
+    r.lang = "ko-KR";
+    r.continuous = true;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+
+    r.onresult = function (e) {
+      if (rec !== r) return;                 /* 이미 교체된 옛 인스턴스의 늦은 결과는 버린다 */
+      var interim = "", hasFinal = false;
+      for (var i = e.resultIndex; i < e.results.length; i++) {
+        var res = e.results[i];
+        var t = res[0] ? res[0].transcript : "";
+        if (res.isFinal) { hasFinal = true; finalText = (finalText + " " + t).replace(/\s+/g, " ").trim(); }
+        else interim += t;
+      }
+      interimText = interim.replace(/\s+/g, " ").trim();
+      renderLive();
+      if (hasFinal) {
+        var whole = (finalText + " " + interimText).trim();
+        var st = VM.stripEnd(whole);
+        if (st.ended && listening) finishByVoice(st);
+      }
+    };
+
+    r.onerror = function (e) {
+      if (rec !== r) return;
+      var code = (e && e.error) || "";
+      if (code === "no-speech" || code === "aborted") return;
+      listening = false;
+      detach(r);
+      rec = null;
+      uiListening(false);
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        banner("브라우저가 마이크를 막았습니다. 주소창의 마이크 권한을 허용하고, 위의 🎙️ 버튼을 한 번 눌러 주세요.", autoStart ? "info" : "bad");
+      } else if (code === "audio-capture") {
+        banner("마이크를 찾지 못했습니다. 이어폰 마이크를 확인하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      } else if (code === "network") {
+        banner("음성 인식 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", "bad");
+      } else {
+        banner("음성 인식에 문제가 생겼습니다(" + code + "). 다시 한 번 눌러 주세요.", "bad");
+      }
+    };
+
+    r.onend = function () { handleEnd(r); };
+    return r;
+  }
+
+  /* onend — 남은 미확정 텍스트를 확정본에 합친 뒤,
+     종료어면 저장·종료하고, 화면이 꺼져 있으면 재시작하지 않고 대기로 돌린다. */
+  function handleEnd(r) {
+    if (rec !== r) return;                   /* 정지·교체된 뒤 도착한 늦은 onend는 무시 */
+    mergeInterim();
+    renderLive();
+    if (!listening) return;
+    var whole = VM.norm(finalText);
+    var st = VM.stripEnd(whole);
+    if (st.ended) { finishByVoice(st); return; }
+    if (document.hidden) {
+      listening = false;
+      detach(r);
+      rec = null;
+      uiListening(false);
+      if (whole) openConfirm(whole);
+      banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요.", "info");
+      return;
+    }
+    setTimeout(function () {
+      if (!listening) return;
+      if (document.hidden) {
+        listening = false;
+        uiListening(false);
+        var rest = VM.norm(finalText);
+        if (rest) openConfirm(rest);
+        banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요.", "info");
+        return;
+      }
+      restartRec();
+    }, 300);
+  }
+
+  /* 끝난 인스턴스를 재사용하지 않고 새 인스턴스로 다시 듣는다 */
+  function restartRec() {
+    var r = buildRec();
+    if (!r) {
+      listening = false;
+      uiListening(false);
+      banner("마이크를 켜지 못했습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      return false;
+    }
+    rec = r;
+    try { r.start(); return true; }
+    catch (e) { detach(r); rec = null; }
+    /* 앞 인스턴스가 마이크를 아직 놓지 않은 순간이면 새 인스턴스로 한 번 더 시도한다 */
+    var again = buildRec();
+    if (again) {
+      rec = again;
+      try { again.start(); return true; }
+      catch (e2) { detach(again); rec = null; }
+    }
+    listening = false;
+    uiListening(false);
+    banner("마이크를 다시 켜지 못했습니다. 🎙️ 버튼을 한 번 눌러 주세요.", "bad");
+    return false;
+  }
+
+  /* 들은 내용을 확인 패널로 넘기고 실시간 칸을 비운다 */
+  function openConfirm(body) {
+    pendingCat = VM.classify(body);
+    el("confirmText").value = body;
+    catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
+    el("confirmBox").hidden = false;
+    finalText = ""; interimText = ""; renderLive();
+    try { el("confirmText").focus(); } catch (e) { /* noop */ }
   }
 
   function startListening(isAuto) {
@@ -859,80 +1124,29 @@
       return false;
     }
     if (listening) return true;
+    autoStart = !!isAuto;
     finalText = ""; interimText = "";
     renderLive();
-    try {
-      rec = new SR();
-    } catch (e) {
-      banner("마이크를 켜지 못했습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
-      return false;
-    }
-    rec.lang = "ko-KR";
-    rec.continuous = true;
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-
-    rec.onresult = function (e) {
-      var interim = "", hasFinal = false;
-      for (var i = e.resultIndex; i < e.results.length; i++) {
-        var r = e.results[i];
-        var t = r[0] ? r[0].transcript : "";
-        if (r.isFinal) { hasFinal = true; finalText = (finalText + " " + t).replace(/\s+/g, " ").trim(); }
-        else interim += t;
-      }
-      interimText = interim.replace(/\s+/g, " ").trim();
-      renderLive();
-      if (hasFinal) {
-        var whole = (finalText + " " + interimText).trim();
-        var st = VM.stripEnd(whole);
-        if (st.ended) finishByVoice(st);
-      }
-    };
-    rec.onerror = function (e) {
-      var code = (e && e.error) || "";
-      if (code === "no-speech" || code === "aborted") return;
-      listening = false;
-      uiListening(false);
-      if (code === "not-allowed" || code === "service-not-allowed") {
-        banner("브라우저가 마이크를 막았습니다. 주소창의 마이크 권한을 허용하고, 위의 🎙️ 버튼을 한 번 눌러 주세요.", isAuto ? "info" : "bad");
-      } else if (code === "audio-capture") {
-        banner("마이크를 찾지 못했습니다. 이어폰 마이크를 확인하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
-      } else if (code === "network") {
-        banner("음성 인식 서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.", "bad");
-      } else {
-        banner("음성 인식에 문제가 생겼습니다(" + code + "). 다시 한 번 눌러 주세요.", "bad");
-      }
-    };
-    rec.onend = function () {
-      if (!listening) return;
-      setTimeout(function () { if (listening) { try { rec.start(); } catch (e) { /* noop */ } } }, 300);
-    };
-
     listening = true;
     uiListening(true);
-    try { rec.start(); }
-    catch (e) { listening = false; uiListening(false); banner("마이크를 켜지 못했습니다. 🎙️ 버튼을 다시 눌러 주세요.", "bad"); return false; }
+    if (!restartRec()) return false;
     return true;
   }
 
   function stopManual() {
     if (!listening) return;
     listening = false;
+    mergeInterim();
     stopRec();
     uiListening(false);
-    var st = VM.stripEnd((finalText + " " + interimText).trim());
-    var body = st.ended ? st.text : VM.norm(finalText + " " + interimText);
+    var st = VM.stripEnd(VM.norm(finalText));
+    var body = st.text;
     if (!body) {
       finalText = ""; interimText = ""; renderLive();
       banner("들린 말이 없습니다. 조금 더 가까이에서 다시 말하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
       return;
     }
-    pendingCat = VM.classify(body);
-    el("confirmText").value = body;
-    catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
-    el("confirmBox").hidden = false;
-    finalText = ""; interimText = ""; renderLive();
-    el("confirmText").focus();
+    openConfirm(body);
     banner("들은 내용을 확인하고 저장을 눌러 주세요.", "info");
   }
 
@@ -1008,6 +1222,16 @@
       else startListening(false);
     });
 
+    /* 화면이 꺼지거나 다른 앱으로 옮겨가면 마이크를 깔끔히 놓는다.
+       onend를 보내지 않는 브라우저를 위해 안전장치를 함께 둔다. */
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden || !listening) return;
+      var r = rec;
+      if (!r) return;
+      try { r.stop(); } catch (e) { /* 아래 안전장치가 처리한다 */ }
+      setTimeout(function () { if (listening && rec === r) handleEnd(r); }, 400);
+    });
+
     el("confirmSave").addEventListener("click", function () {
       var t = el("confirmText").value;
       var m = addMemo(t, pendingCat);
@@ -1059,6 +1283,32 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+<script>
+/* 📖 사용 설명서 · Q&A 토글 (전 미니앱 공통 표준) */
+(function () {
+  function bind() {
+    var heads = document.querySelectorAll(".man-head");
+    for (var i = 0; i < heads.length; i++) {
+      (function (h) {
+        if (h.getAttribute("data-man-bound")) return;
+        h.setAttribute("data-man-bound", "1");
+        h.addEventListener("click", function () {
+          var id = h.getAttribute("aria-controls");
+          var p = id ? document.getElementById(id) : null;
+          var open = h.getAttribute("aria-expanded") === "true";
+          h.setAttribute("aria-expanded", open ? "false" : "true");
+          var box = h.parentNode;
+          while (box && box.className && String(box.className).indexOf("man") < 0) box = box.parentNode;
+          if (box && box.setAttribute) box.setAttribute("data-open", open ? "0" : "1");
+          if (p) p.hidden = open;
+        });
+      })(heads[i]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
 })();
 </script>
 </body>
