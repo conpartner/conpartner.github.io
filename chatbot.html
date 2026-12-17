@@ -62,24 +62,50 @@ a{color:var(--accent2)}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px calc(124px + env(safe-area-inset-bottom))}
 .k{font-family:var(--display);font-weight:400}
 
-/* ── 상단 바 ───────────────────────────────────────────────────────── */
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);
+/* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
+   1행 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO' / 2행 3칸 균등 검정 알약 37px
+   이 앱은 접이식이 없어 첫 칸에 '초기화'를 두었습니다(칸 수·크기·색은 표준과 동일). */
+.top{position:sticky;top:0;z-index:60;background:rgba(255,251,246,.96);
   -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
-.top-in{max-width:680px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:6px;font-size:min(.7rem,3.05vw);font-weight:800;letter-spacing:.14em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
-.cell{display:flex;align-items:center;justify-content:center;gap:2px;height:42px;min-width:0;
-  border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);padding:0 4px}
-.fsb{width:34px;height:32px;border:0;background:transparent;border-radius:9px;font-weight:800;font-size:1rem;
-  display:flex;align-items:center;justify-content:center;line-height:1}
-.fsb i{font-style:normal;font-size:.8em;vertical-align:super;margin-left:1px}
-.fsb:active{background:var(--accent-soft)}
-.fsv{font-size:min(.8rem,3.5vw);font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
-.langsel{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  padding:0 6px;font-size:min(.72rem,3.25vw);font-weight:700;color:var(--ink);appearance:none;text-align:center}
-.resetb{width:100%;height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  border-bottom:1px solid var(--line);padding:calc(7px + env(safe-area-inset-top)) 16px 7px}
+.top-in{max-width:680px;margin:0 auto;display:grid;gap:8px;min-width:0}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.tkback{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;text-decoration:none;border:0;
+  border:1px solid rgba(234,88,12,.34);background:#FFFFFF;border-radius:999px;
+  padding:5px 12px 5px 9px;color:#C2410C;font-size:min(.74rem,3.5vw);font-weight:800;line-height:1.2;
+  white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.tkback svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.tkback:active{background:#FFF2E8}
+html[dir="rtl"] .tkback svg{transform:scaleX(-1)}
+.brand{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;
+  font-family:var(--mono);font-size:min(.62rem,3.05vw);font-weight:700;letter-spacing:.1em;color:#EA580C;
+  background:#FFF2E8;border:1px solid rgba(234,88,12,.24);border-radius:999px;
+  padding:4px 10px 4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > *{min-width:0;width:100%;height:37px;min-height:37px;max-height:37px;
+  background:#0B1220;border:1px solid #0B1220;color:#fff;border-radius:999px;
+  font-size:min(13px,3.35vw);font-weight:800;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(2,6,23,.14);padding:0 6px;overflow:hidden;white-space:nowrap}
+.pill{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pill > .ell{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill:active{background:#1B2942;border-color:#1B2942}
+.pill[aria-pressed="true"]{background:#1B2942;border-color:#1B2942}
+.fsgrp{display:flex;align-items:center;justify-content:center;gap:1px;padding:0 2px}
+.fsb{flex:0 0 auto;border:0;background:transparent;height:31px;padding:0 3px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:min(.76rem,3.7vw);font-weight:800;color:#fff;
+  line-height:1;white-space:nowrap}
+.fsb i{font-style:normal;font-size:min(.62rem,3.2vw);vertical-align:super;margin-left:1px}
+.fsb:active{background:rgba(255,255,255,.22);border-radius:999px}
+.fsb:disabled{opacity:.34;cursor:default}
+.fsv{flex:0 0 auto;min-width:1.6em;direction:ltr;text-align:center;font-family:var(--mono);
+  font-size:min(11px,2.9vw);font-weight:700;color:#E2E8F0;font-variant-numeric:tabular-nums}
+.langsel{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;cursor:pointer;
+  padding:0 16px 0 6px;font-size:min(13px,3.35vw);font-weight:800;color:#fff;
+  background-color:#0B1220;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center;background-size:9px 9px}
+html[dir="rtl"] .langsel{background-position:left 6px center;padding:0 6px 0 16px}
+.langsel option{color:#0B1220;background:#fff}
 
 /* ── 제목 ──────────────────────────────────────────────────────────── */
 .hero{padding:20px 0 4px}
@@ -283,15 +309,18 @@ body[data-mode="guest"]{background:var(--bg)}
 <div class="editor">
   <div class="top">
     <div class="top-in">
-      <div class="brand">🤖 PICKLE STUDIO · SHOP CHATBOT</div>
+      <div class="tb-top">
+        <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="toolbox">도구함</span></a>
+        <span class="brand">🧰 PICKLE STUDIO</span>
+      </div>
       <div class="ctrls">
-        <div class="cell" role="group" aria-label="글씨 크기">
+        <button class="pill" type="button" id="resetBtn" data-i18n="reset">처음부터</button>
+        <div class="fsgrp" role="group" aria-label="글씨 크기">
           <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
           <span class="fsv" id="fsVal">17</span>
           <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
         </div>
         <select class="langsel" id="langSel" aria-label="언어"></select>
-        <button class="resetb" type="button" id="resetBtn" data-i18n="reset">처음부터</button>
       </div>
     </div>
   </div>
@@ -1208,7 +1237,7 @@ var LANGS = [
 var T = {
   ko: {
     appName: '우리 가게 전용 챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
-    fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
+    toolbox: '도구함', fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
     step1h: '업종을 고르면 질문과 답변이 바로 채워집니다', step1s: '우리 가게와 다른 시간·메뉴만 고치면 끝입니다.',
     tplCafe: '카페·디저트', tplFood: '식당·배달', tplBeauty: '미용·네일', tplRetail: '공방·소매', tplTea: '생활약차',
@@ -1258,7 +1287,7 @@ var T = {
   },
   en: {
     appName: 'Make a chatbot for your shop', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
-    fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
+    toolbox: 'Toolkit', fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
     step1h: 'Pick your business type and the questions fill in', step1s: 'Then change only the hours and menu that differ from ours.',
     tplCafe: 'Cafe · dessert', tplFood: 'Restaurant · delivery', tplBeauty: 'Hair · nail', tplRetail: 'Craft · retail', tplTea: 'Herbal tea',
@@ -1308,7 +1337,7 @@ var T = {
   },
   ja: {
     appName: 'うちの店専用チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
-    fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
+    toolbox: '道具箱', fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
     reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
     step1h: '業種を選ぶと質問と答えがすぐ入ります', step1s: 'うちの店と違う時間とメニューだけ直せば終わりです。',
     tplCafe: 'カフェ・スイーツ', tplFood: '飲食店・配達', tplBeauty: '美容・ネイル', tplRetail: '工房・小売', tplTea: '生活薬茶',
@@ -1358,7 +1387,7 @@ var T = {
   },
   zh: {
     appName: '我的店铺专用聊天机器人', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
-    fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
+    toolbox: '工具箱', fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
     reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
     step1h: '选择行业，问题和答案立即填好', step1s: '只需改成本店的时间和菜单即可。',
     tplCafe: '咖啡·甜品', tplFood: '餐厅·外卖', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活药茶',
@@ -1408,7 +1437,7 @@ var T = {
   },
   'zh-TW': {
     appName: '我的店面專用聊天機器人', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
-    fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
+    toolbox: '工具箱', fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
     reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
     step1h: '選擇行業，問題與答案立即填好', step1s: '只要改成自家店的時間與菜單就好。',
     tplCafe: '咖啡·甜點', tplFood: '餐廳·外送', tplBeauty: '美容·美甲', tplRetail: '工坊·零售', tplTea: '生活藥茶',
@@ -1458,7 +1487,7 @@ var T = {
   },
   es: {
     appName: 'Crea un chatbot para tu local', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
-    fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
+    toolbox: 'Herramientas', fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
     step1h: 'Elige el sector y las preguntas se rellenan solas', step1s: 'Luego cambia solo el horario y el menú que no coincidan.',
     tplCafe: 'Café · postres', tplFood: 'Restaurante · reparto', tplBeauty: 'Peluquería · uñas', tplRetail: 'Taller · tienda', tplTea: 'Infusiones herbales',
@@ -1508,7 +1537,7 @@ var T = {
   },
   fr: {
     appName: 'Créez un chatbot pour votre commerce', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
-    fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
+    toolbox: 'Outils', fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
     step1h: 'Choisissez votre activité et les questions se remplissent', step1s: 'Ne changez ensuite que les horaires et le menu qui diffèrent.',
     tplCafe: 'Café · desserts', tplFood: 'Restaurant · livraison', tplBeauty: 'Coiffure · ongles', tplRetail: 'Atelier · boutique', tplTea: 'Infusions',
@@ -1558,7 +1587,7 @@ var T = {
   },
   de: {
     appName: 'Chatbot für dein Geschäft erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
-    fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
+    toolbox: 'Werkzeuge', fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
     step1h: 'Branche wählen und Fragen füllen sich', step1s: 'Danach nur Öffnungszeiten und Karte anpassen, die abweichen.',
     tplCafe: 'Café · Dessert', tplFood: 'Restaurant · Lieferung', tplBeauty: 'Friseur · Nägel', tplRetail: 'Werkstatt · Laden', tplTea: 'Kräutertee',
@@ -1608,7 +1637,7 @@ var T = {
   },
   vi: {
     appName: 'Tạo chatbot riêng cho quán', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
-    fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
+    toolbox: 'Hộp công cụ', fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
     reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
     step1h: 'Chọn ngành hàng là câu hỏi được điền ngay', step1s: 'Sau đó chỉ sửa giờ và thực đơn khác với quán mình.',
     tplCafe: 'Cà phê · tráng miệng', tplFood: 'Quán ăn · giao hàng', tplBeauty: 'Tóc · móng', tplRetail: 'Xưởng · bán lẻ', tplTea: 'Trà thảo mộc',
@@ -1658,7 +1687,7 @@ var T = {
   },
   th: {
     appName: 'สร้างแชทบอทสำหรับร้านของคุณ', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
-    fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
+    toolbox: 'กล่องเครื่องมือ', fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
     step1h: 'เลือกประเภทธุรกิจ คำถามจะถูกเติมให้ทันที', step1s: 'จากนั้นแก้แค่เวลาและเมนูที่ต่างจากร้านเรา',
     tplCafe: 'คาเฟ่·ของหวาน', tplFood: 'ร้านอาหาร·เดลิเวอรี', tplBeauty: 'ผม·เล็บ', tplRetail: 'งานฝีมือ·ค้าปลีก', tplTea: 'ชาสมุนไพร',
@@ -1708,7 +1737,7 @@ var T = {
   },
   id: {
     appName: 'Buat chatbot khusus toko Anda', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
-    fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
+    toolbox: 'Kotak alat', fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
     step1h: 'Pilih jenis usaha, pertanyaan langsung terisi', step1s: 'Lalu ubah hanya jam dan menu yang berbeda dari toko Anda.',
     tplCafe: 'Kafe · camilan', tplFood: 'Restoran · antar', tplBeauty: 'Rambut · kuku', tplRetail: 'Kriya · ritel', tplTea: 'Teh herbal',
@@ -1758,7 +1787,7 @@ var T = {
   },
   pt: {
     appName: 'Crie um chatbot para o seu negócio', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
-    fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
+    toolbox: 'Ferramentas', fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
     step1h: 'Escolha o ramo e as perguntas são preenchidas', step1s: 'Depois mude só o horário e o menu que forem diferentes.',
     tplCafe: 'Café · sobremesas', tplFood: 'Restaurante · entrega', tplBeauty: 'Cabelo · unhas', tplRetail: 'Ateliê · loja', tplTea: 'Chás de ervas',
@@ -1808,7 +1837,7 @@ var T = {
   },
   it: {
     appName: 'Crea un chatbot per il tuo locale', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
-    fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
+    toolbox: 'Strumenti', fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
     reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
     step1h: 'Scegli il settore e le domande si compilano', step1s: 'Poi cambia solo orari e menu diversi dal tuo locale.',
     tplCafe: 'Caffè · dolci', tplFood: 'Ristorante · consegna', tplBeauty: 'Capelli · unghie', tplRetail: 'Bottega · negozio', tplTea: 'Tisane',
@@ -1858,7 +1887,7 @@ var T = {
   },
   ru: {
     appName: 'Чат-бот для вашего заведения', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
-    fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
+    toolbox: 'Инструменты', fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
     step1h: 'Выберите тип заведения — вопросы заполнятся сразу', step1s: 'Останется поправить только часы и меню, которые отличаются.',
     tplCafe: 'Кафе · десерты', tplFood: 'Ресторан · доставка', tplBeauty: 'Парикмахерская · ногти', tplRetail: 'Мастерская · магазин', tplTea: 'Травяные чаи',
@@ -1908,7 +1937,7 @@ var T = {
   },
   ar: {
     appName: 'أنشئ روبوت محادثة لمتجرك', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
-    fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
+    toolbox: 'الأدوات', fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
     step1h: 'اختر نوع النشاط فتمتلئ الأسئلة فورًا', step1s: 'بعدها عدّل فقط الساعات والقائمة المختلفة عن متجرك.',
     tplCafe: 'مقهى · حلويات', tplFood: 'مطعم · توصيل', tplBeauty: 'شعر · أظافر', tplRetail: 'ورشة · تجزئة', tplTea: 'شاي أعشاب',
@@ -1958,7 +1987,7 @@ var T = {
   },
   hi: {
     appName: 'अपनी दुकान के लिए चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
-    fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
+    toolbox: 'टूलबॉक्स', fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
     step1h: 'धंधे का प्रकार चुनें, सवाल तुरंत भर जाते हैं', step1s: 'फिर सिर्फ़ अपनी दुकान के समय और मेन्यू बदलें।',
     tplCafe: 'कैफ़े · मिठाई', tplFood: 'रेस्टोरेंट · डिलीवरी', tplBeauty: 'बाल · नाखून', tplRetail: 'कारीगरी · दुकान', tplTea: 'जड़ी-बूटी चाय',
@@ -2008,7 +2037,7 @@ var T = {
   },
   mn: {
     appName: 'Дэлгүүрийнхээ чатботыг хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
-    fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
+    toolbox: 'Хэрэгсэл', fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
     reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',
     step1h: 'Салбараа сонгоход асуултууд шууд бөглөгдөнө', step1s: 'Дараа нь дэлгүүрээсээ ялгаатай цаг, цэсийг л засна.',
     tplCafe: 'Кафе · амттан', tplFood: 'Ресторан · хүргэлт', tplBeauty: 'Үс · хумс', tplRetail: 'Урлал · жижиг худалдаа', tplTea: 'Ургамлын цай',

@@ -53,33 +53,55 @@ a{color:var(--accent2)}
 .wrap{max-width:700px;margin:0 auto;padding:calc(14px + 0px) 14px calc(104px + env(safe-area-inset-bottom))}
 .k{font-family:var(--display);font-weight:400}
 
-/* ── 상단 바 ───────────────────────────────────────────────────────── */
-.top{position:sticky;top:0;z-index:40;background:#F6F9F8;background:color-mix(in srgb,var(--paper) 93%,transparent);
+/* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
+   1행: 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO' (양끝 정렬, 둥근 알약)
+   2행: 모두 펼치기 | 가− 18 가+ | 언어 — 3칸 균등, 높이 37px, 검정 알약 #0B1220
+   상단 고정(sticky) + 얇은 하단 경계선. 앱 기능·색은 그대로, 이 바만 모든 앱이 같다. */
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
   -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
-  border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 14px 8px}
-.top-in{max-width:700px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:6px;font-size:min(.68rem,3.05vw);font-weight:800;letter-spacing:.12em;
-  color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}
-.ctrls > *{min-width:0;width:100%;height:42px;max-height:42px}
-.cell{display:flex;align-items:center;justify-content:center;gap:1px;border:1.5px solid var(--line2);
-  border-radius:13px;background:var(--bg2);padding:0 3px}
-.fsb{width:34px;height:32px;border:0;background:transparent;border-radius:9px;font-weight:800;font-size:1rem;
-  display:flex;align-items:center;justify-content:center;line-height:1}
-.fsb i{font-style:normal;font-size:.8em;vertical-align:super;margin-left:1px}
-.fsb:active{background:var(--accent-soft)}
-.fsv{font-size:min(.8rem,3.5vw);font-weight:800;color:var(--muted);min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
-.langsel{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  padding:0 6px;font-size:min(.72rem,3.25vw);font-weight:700;color:var(--ink);appearance:none;text-align:center}
-.resetb{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;
+  border-bottom:1px solid var(--line);padding:calc(7px + env(safe-area-inset-top)) 14px 7px}
+.top-in{max-width:700px;margin:0 auto;display:grid;gap:8px;min-width:0}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.tkback{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;text-decoration:none;border:0;
+  border:1px solid rgba(234,88,12,.34);background:#FFFFFF;border-radius:999px;
+  padding:5px 12px 5px 9px;color:#C2410C;font-size:min(.74rem,3.5vw);font-weight:800;line-height:1.2;
+  white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.tkback svg{width:12px;height:12px;display:block;flex:0 0 auto}
+.tkback:active{background:#FFF2E8}
+html[dir="rtl"] .tkback svg{transform:scaleX(-1)}
+.brand{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;
+  font-family:var(--mono);font-size:min(.62rem,3.05vw);font-weight:700;letter-spacing:.1em;color:#EA580C;
+  background:#FFF2E8;border:1px solid rgba(234,88,12,.24);border-radius:999px;
+  padding:4px 10px 4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:none}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > *{min-width:0;width:100%;height:37px;min-height:37px;max-height:37px;
+  background:#0B1220;border:1px solid #0B1220;color:#fff;border-radius:999px;
+  font-size:min(13px,3.35vw);font-weight:800;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(2,6,23,.14);padding:0 6px;overflow:hidden;white-space:nowrap}
+.pill{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pill > .ell{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill:active{background:#1B2942;border-color:#1B2942}
+.pill[aria-pressed="true"]{background:#1B2942;border-color:#1B2942}
+.fsgrp{display:flex;align-items:center;justify-content:center;gap:1px;padding:0 2px}
+.fsb{flex:0 0 auto;border:0;background:transparent;height:31px;padding:0 3px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:min(.76rem,3.7vw);font-weight:800;color:#fff;
+  line-height:1;white-space:nowrap}
+.fsb i{font-style:normal;font-size:min(.62rem,3.2vw);vertical-align:super;margin-left:1px}
+.fsb:active{background:rgba(255,255,255,.22);border-radius:999px}
+.fsb:disabled{opacity:.34;cursor:default}
+.fsv{flex:0 0 auto;min-width:1.6em;direction:ltr;text-align:center;font-family:var(--mono);
+  font-size:min(11px,2.9vw);font-weight:700;color:#E2E8F0;font-variant-numeric:tabular-nums}
+.langsel{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;cursor:pointer;
+  padding:0 16px 0 6px;font-size:min(13px,3.35vw);font-weight:800;color:#fff;
+  background-color:#0B1220;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 6px center;background-size:9px 9px}
+html[dir="rtl"] .langsel{background-position:left 6px center;padding:0 6px 0 16px}
+.langsel option{color:#0B1220;background:#fff}
+.resetb{height:37px;border:1px solid var(--line2);border-radius:999px;background:var(--bg2);
+  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 10px;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 .resetb:active{background:var(--accent-soft);color:var(--accent2)}
-.expb{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
-  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--accent2);padding:0 4px;overflow:hidden;
-  text-overflow:ellipsis;white-space:nowrap}
-.expb:active{background:var(--accent-soft)}
-.expb[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
 .resRow{margin-top:14px;display:flex;justify-content:flex-end}
 
 /* ── 제목 ──────────────────────────────────────────────────────────── */
@@ -254,10 +276,13 @@ a{color:var(--accent2)}
 
 <div class="top">
   <div class="top-in">
-    <div class="brand">🪪 PICKLE STUDIO · BUSINESS CARD</div>
+    <div class="tb-top">
+      <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="toolbox">도구함</span></a>
+      <span class="brand">🧰 PICKLE STUDIO</span>
+    </div>
     <div class="ctrls">
-      <button class="expb" type="button" id="expandAll" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
-      <div class="cell" role="group" aria-label="글씨 크기" id="fsGroup">
+      <button class="pill" type="button" id="expandAll" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기" id="fsGroup">
         <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
         <span class="fsv" id="fsVal">17</span>
         <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
@@ -780,7 +805,7 @@ var T = {
     qrEmpty: '주소를 넣으면 오른쪽에 QR이 생깁니다.',
     qrLong: '주소가 너무 길어 QR을 만들지 못했습니다. 조금 짧게 바꿔 주세요.',
     reset: '초기화', resetQ: '입력한 내용을 지우고 처음 상태로 돌아갈까요?', yes: '지우기', no: '그대로 두기',
-    fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
+    toolbox: '도구함', fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     foot: '입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.',
     manT: '사용 설명서 · Q&A', manSub: '3단계 사용법과 자주 묻는 질문',
     manS1: '상호·이름·연락처를 넣으면 오른쪽 미리보기가 바로 바뀝니다. 전화·이메일을 비우면 그 줄이 빠집니다.',
@@ -830,7 +855,7 @@ var T = {
     qrEmpty: 'Add an address to get a QR code on the right.',
     qrLong: 'The address is too long for a QR code. Please shorten it a little.',
     reset: 'Start over', resetQ: 'Clear what you entered and go back to the start?', yes: 'Clear', no: 'Keep it',
-    fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
+    toolbox: 'Toolkit', fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     foot: 'What you enter is not sent to a server; it stays in this device’s browser only.',
     manT: 'How to use · Q&A', manSub: 'Three steps and common questions',
     manS1: 'Fill in the business, name and contacts and the preview changes as you type. Empty phone or email lines are dropped.',
@@ -880,7 +905,7 @@ var T = {
     qrEmpty: 'アドレスを入れると右に QR ができます。',
     qrLong: 'アドレスが長すぎて QR を作れません。少し短くしてください。',
     reset: '最初から', resetQ: '入力した内容を消して最初の状態に戻しますか？', yes: '消す', no: 'そのまま',
-    fsLab: '文字サイズ', langLab: '言語', top: '先頭', bottom: '最後',
+    toolbox: '道具箱', fsLab: '文字サイズ', langLab: '言語', top: '先頭', bottom: '最後',
     foot: '入力した内容はサーバーに送られず、この端末のブラウザだけに保存されます。',
     manT: '使い方・Q&A', manSub: '3 ステップとよくある質問',
     manS1: '店名・名前・連絡先を入れると右のプレビューがすぐ変わります。電話・メールを空欄にすると行が消えます。',
@@ -930,7 +955,7 @@ var T = {
     qrEmpty: '填入地址后右侧就会出现 QR 码。',
     qrLong: '地址太长，无法生成 QR 码。请稍微缩短。',
     reset: '重来', resetQ: '要清空已填内容，回到开始状态吗？', yes: '清空', no: '保留',
-    fsLab: '字号', langLab: '语言', top: '顶部', bottom: '底部',
+    toolbox: '工具箱', fsLab: '字号', langLab: '语言', top: '顶部', bottom: '底部',
     foot: '填写的内容不会发到服务器，只保存在这台设备的浏览器里。',
     manT: '使用说明 · 问答', manSub: '三步用法与常见问题',
     manS1: '填入店名、姓名和联系方式，右侧预览会马上改变。电话、邮箱留空时那一行会消失。',
@@ -980,7 +1005,7 @@ var T = {
     qrEmpty: '填入網址，右側就會出現 QR 碼。',
     qrLong: '網址太長，無法產生 QR 碼。請稍微縮短。',
     reset: '重來', resetQ: '要清空已填內容，回到一開始嗎？', yes: '清空', no: '保留',
-    fsLab: '字級', langLab: '語言', top: '最上方', bottom: '最下方',
+    toolbox: '工具箱', fsLab: '字級', langLab: '語言', top: '最上方', bottom: '最下方',
     foot: '填寫的內容不會送到伺服器，只存在這台裝置的瀏覽器裡。',
     manT: '使用說明 · 問答', manSub: '三個步驟與常見問題',
     manS1: '填入店名、姓名與聯絡方式，右側預覽馬上改變。電話或電子郵件留空時那一行會消失。',
@@ -1030,7 +1055,7 @@ var T = {
     qrEmpty: 'Añade una dirección para tener el QR a la derecha.',
     qrLong: 'La dirección es demasiado larga para el QR. Acórtala un poco.',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar lo escrito y volver al inicio?', yes: 'Borrar', no: 'Dejarlo',
-    fsLab: 'Tamaño del texto', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
+    toolbox: 'Herramientas', fsLab: 'Tamaño del texto', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     foot: 'Lo que escribes no se envía a ningún servidor: queda solo en el navegador de este dispositivo.',
     manT: 'Cómo se usa · preguntas', manSub: 'Tres pasos y dudas frecuentes',
     manS1: 'Escribe el negocio, el nombre y los contactos y la vista previa cambia al momento. Las líneas vacías de teléfono o correo se quitan.',
@@ -1080,7 +1105,7 @@ var T = {
     qrEmpty: 'Ajoutez une adresse pour obtenir le QR à droite.',
     qrLong: 'L’adresse est trop longue pour le QR. Raccourcissez-la un peu.',
     reset: 'Recommencer', resetQ: 'Effacer ce qui est saisi et revenir au début ?', yes: 'Effacer', no: 'Garder',
-    fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
+    toolbox: 'Outils', fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     foot: 'Ce que vous saisissez n’est pas envoyé à un serveur : cela reste dans le navigateur de cet appareil.',
     manT: 'Mode d’emploi · questions', manSub: 'Trois étapes et questions fréquentes',
     manS1: 'Renseignez le commerce, le nom et les contacts : l’aperçu change aussitôt. Les lignes téléphone ou e-mail vides sont retirées.',
@@ -1130,7 +1155,7 @@ var T = {
     qrEmpty: 'Adresse eingeben, dann erscheint rechts der QR-Code.',
     qrLong: 'Die Adresse ist für den QR-Code zu lang. Bitte etwas kürzen.',
     reset: 'Neu starten', resetQ: 'Alle Eingaben löschen und von vorn beginnen?', yes: 'Löschen', no: 'Behalten',
-    fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
+    toolbox: 'Werkzeuge', fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     foot: 'Eingaben gehen an keinen Server, sondern bleiben nur im Browser dieses Geräts.',
     manT: 'Anleitung · Fragen', manSub: 'Drei Schritte und häufige Fragen',
     manS1: 'Firma, Name und Kontakte eintragen – die Vorschau ändert sich sofort. Leere Telefon- oder E-Mail-Zeilen entfallen.',
@@ -1180,7 +1205,7 @@ var T = {
     qrEmpty: 'Nhập địa chỉ để có mã QR bên phải.',
     qrLong: 'Địa chỉ quá dài để tạo mã QR. Hãy rút ngắn một chút.',
     reset: 'Làm lại', resetQ: 'Xóa hết nội dung đã nhập và trở về ban đầu?', yes: 'Xóa', no: 'Giữ lại',
-    fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Đầu trang', bottom: 'Cuối trang',
+    toolbox: 'Hộp công cụ', fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Đầu trang', bottom: 'Cuối trang',
     foot: 'Nội dung bạn nhập không gửi lên máy chủ mà chỉ lưu trong trình duyệt của máy này.',
     manT: 'Hướng dẫn · Hỏi đáp', manSub: 'Ba bước và câu hỏi thường gặp',
     manS1: 'Nhập tên cửa hàng, tên và liên hệ, bản xem trước đổi ngay. Dòng điện thoại hoặc email trống sẽ biến mất.',
@@ -1230,7 +1255,7 @@ var T = {
     qrEmpty: 'ใส่ที่อยู่เพื่อให้มี QR ทางด้านขวา',
     qrLong: 'ที่อยู่ยาวเกินไปสำหรับ QR กรุณาย่อให้สั้นลง',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความที่กรอกและกลับไปจุดเริ่มต้นหรือไม่', yes: 'ลบ', no: 'เก็บไว้',
-    fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
+    toolbox: 'กล่องเครื่องมือ', fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     foot: 'ข้อความที่กรอกจะไม่ถูกส่งไปเซิร์ฟเวอร์ เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น',
     manT: 'วิธีใช้ · ถามตอบ', manSub: 'สามขั้นตอนและคำถามที่พบบ่อย',
     manS1: 'กรอกชื่อร้าน ชื่อ และช่องทางติดต่อ ตัวอย่างด้านขวาจะเปลี่ยนทันที บรรทัดโทรศัพท์หรืออีเมลที่ว่างจะหายไป',
@@ -1280,7 +1305,7 @@ var T = {
     qrEmpty: 'Isi alamat agar QR muncul di kanan.',
     qrLong: 'Alamat terlalu panjang untuk QR. Pendekkan sedikit.',
     reset: 'Mulai ulang', resetQ: 'Hapus semua isian dan kembali ke awal?', yes: 'Hapus', no: 'Biarkan',
-    fsLab: 'Ukuran teks', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
+    toolbox: 'Kotak alat', fsLab: 'Ukuran teks', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     foot: 'Isian Anda tidak dikirim ke server, hanya tersimpan di peramban perangkat ini.',
     manT: 'Cara pakai · Tanya jawab', manSub: 'Tiga langkah dan pertanyaan umum',
     manS1: 'Isi nama usaha, nama, dan kontak, pratinjau langsung berubah. Baris telepon atau email yang kosong dihilangkan.',
@@ -1330,7 +1355,7 @@ var T = {
     qrEmpty: 'Adicione um endereço para ter o QR à direita.',
     qrLong: 'O endereço é longo demais para o QR. Encurte um pouco.',
     reset: 'Começar de novo', resetQ: 'Apagar o que foi digitado e voltar ao início?', yes: 'Apagar', no: 'Manter',
-    fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
+    toolbox: 'Ferramentas', fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     foot: 'O que você digita não vai para nenhum servidor: fica só no navegador deste aparelho.',
     manT: 'Como usar · perguntas', manSub: 'Três passos e dúvidas comuns',
     manS1: 'Preencha o negócio, o nome e os contatos e a prévia muda na hora. Linhas vazias de telefone ou e-mail saem.',
@@ -1380,7 +1405,7 @@ var T = {
     qrEmpty: 'Aggiungi un indirizzo per avere il QR a destra.',
     qrLong: 'L’indirizzo è troppo lungo per il QR. Accorcialo un po’.',
     reset: 'Ricomincia', resetQ: 'Cancellare quello che hai scritto e tornare all’inizio?', yes: 'Cancella', no: 'Lascia',
-    fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'Inizio', bottom: 'Fine',
+    toolbox: 'Strumenti', fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'Inizio', bottom: 'Fine',
     foot: 'Quello che scrivi non va su un server: resta solo nel browser di questo dispositivo.',
     manT: 'Come si usa · domande', manSub: 'Tre passi e domande frequenti',
     manS1: 'Inserisci attività, nome e contatti: l’anteprima cambia subito. Le righe di telefono o email vuote spariscono.',
@@ -1430,7 +1455,7 @@ var T = {
     qrEmpty: 'Добавьте адрес, и справа появится QR-код.',
     qrLong: 'Адрес слишком длинный для QR-кода. Немного сократите его.',
     reset: 'Сначала', resetQ: 'Стереть введённое и начать заново?', yes: 'Стереть', no: 'Оставить',
-    fsLab: 'Размер шрифта', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
+    toolbox: 'Инструменты', fsLab: 'Размер шрифта', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     foot: 'Введённые данные не уходят на сервер, а хранятся только в браузере этого устройства.',
     manT: 'Как пользоваться · вопросы', manSub: 'Три шага и частые вопросы',
     manS1: 'Заполните название, имя и контакты — образец меняется сразу. Пустые строки телефона и почты убираются.',
@@ -1480,7 +1505,7 @@ var T = {
     qrEmpty: 'أضف عنوانًا ليظهر رمز QR على اليمين.',
     qrLong: 'العنوان طويل جدًا لرمز QR. اختصره قليلًا.',
     reset: 'من البداية', resetQ: 'هل تمسح ما كتبته وتعود إلى البداية؟', yes: 'امسح', no: 'اتركه',
-    fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
+    toolbox: 'الأدوات', fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     foot: 'ما تكتبه لا يُرسل إلى خادم، بل يبقى في متصفح هذا الجهاز فقط.',
     manT: 'طريقة الاستخدام · أسئلة', manSub: 'ثلاث خطوات وأسئلة شائعة',
     manS1: 'أدخل اسم المتجر والاسم ووسائل التواصل فيتغيّر العرض فورًا. أسطر الهاتف أو البريد الفارغة تُحذف.',
@@ -1530,7 +1555,7 @@ var T = {
     qrEmpty: 'पता भरने पर दाईं ओर QR बन जाएगा।',
     qrLong: 'पता QR के लिए बहुत लंबा है। थोड़ा छोटा करें।',
     reset: 'शुरू से', resetQ: 'भरी जानकारी मिटाकर शुरू से आएँ?', yes: 'मिटाएँ', no: 'रहने दें',
-    fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
+    toolbox: 'टूलबॉक्स', fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     foot: 'आपकी जानकारी सर्वर पर नहीं जाती, सिर्फ़ इस डिवाइस के ब्राउज़र में रहती है।',
     manT: 'इस्तेमाल का तरीक़ा · सवाल', manSub: 'तीन चरण और आम सवाल',
     manS1: 'दुकान, नाम और संपर्क भरें, पूर्वावलोकन तुरंत बदलता है। खाली फ़ोन या ईमेल पंक्तियाँ हट जाती हैं।',
@@ -1580,7 +1605,7 @@ var T = {
     qrEmpty: 'Хаяг оруулбал баруун талд QR гарна.',
     qrLong: 'Хаяг QR-д хэт урт байна. Бага зэрэг богиносгоно уу.',
     reset: 'Эхнээс', resetQ: 'Оруулсан мэдээллийг устгаад эхнээс эхлэх үү?', yes: 'Устгах', no: 'Хэвээр',
-    fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээш', bottom: 'Доош',
+    toolbox: 'Хэрэгсэл', fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээш', bottom: 'Доош',
     foot: 'Оруулсан мэдээлэл серверт явахгүй, зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана.',
     manT: 'Хэрхэн ашиглах · Асуулт', manSub: 'Гурван алхам ба түгээмэл асуулт',
     manS1: 'Дэлгүүр, нэр, холбоо барих мэдээллийг бичвэл баруун талын харагдац шууд өөрчлөгдөнө. Хоосон утас, и-мэйлийн мөр хасагдана.',

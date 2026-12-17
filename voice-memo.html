@@ -65,20 +65,63 @@
     outline-offset: 2px;
   }
 
-  .topbar { background: var(--navy); color: #fff; }
-  .topbar-inner {
-    max-width: 52rem; margin: 0 auto; padding: 0.6rem 1rem;
-    display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  /* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
+     1행 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO' / 2행 3칸 균등 검정 알약 37px
+     이 앱은 한국어 전용이라 오른쪽 칸은 '한국어' 배지입니다. */
+  .top {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(7px + env(safe-area-inset-top)) 1rem 7px;
   }
-  .topbar b { font-size: 1.05rem; line-height: 1.35; }
-  .topbar .sub { font-size: 0.76rem; color: #ffd5c2; line-height: 1.4; }
-  .topbar .spacer { margin-left: auto; }
-  .fsbtn {
-    font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-    background: rgba(255, 255, 255, 0.16); color: #fff; border: 0; border-radius: 0.5rem;
-    padding: 0.4rem 0.7rem; min-height: 2.2rem; white-space: nowrap;
+  .top-in {
+    max-width: 52rem; margin: 0 auto;
+    display: grid; gap: 8px; min-width: 0;
   }
-  .fsbtn:hover { background: rgba(255, 255, 255, 0.28); }
+  .tb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .tkback {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+    text-decoration: none; border: 1px solid rgba(234, 88, 12, 0.34); background: #FFFFFF; border-radius: 999px;
+    padding: 5px 12px 5px 9px; color: #C2410C; font-size: min(0.74rem, 3.5vw); font-weight: 800; line-height: 1.2;
+    white-space: nowrap; letter-spacing: -0.01em; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .tkback svg { width: 12px; height: 12px; display: block; flex: 0 0 auto; }
+  .tkback:active { background: #FFF2E8; }
+  .top .brand {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-width: 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: min(0.62rem, 3.05vw); font-weight: 700; letter-spacing: 0.1em; color: #EA580C;
+    background: #FFF2E8; border: 1px solid rgba(234, 88, 12, 0.24); border-radius: 999px;
+    padding: 4px 10px 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
+  }
+  .ctrls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; min-width: 0; }
+  .ctrls > * {
+    min-width: 0; width: 100%; height: 37px; min-height: 37px; max-height: 37px;
+    background: #0B1220; border: 1px solid #0B1220; color: #fff; border-radius: 999px;
+    font-size: min(13px, 3.35vw); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.14); padding: 0 6px; overflow: hidden; white-space: nowrap;
+  }
+  .pill { display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; }
+  .pill > .ell { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill:active { background: #1B2942; border-color: #1B2942; }
+  .pill[aria-pressed="true"] { background: #1B2942; border-color: #1B2942; }
+  .langbadge { display: flex; align-items: center; justify-content: center; cursor: default; }
+  .fsgrp { display: flex; align-items: center; justify-content: center; gap: 1px; padding: 0 2px; }
+  .fsb {
+    flex: 0 0 auto; border: 0; background: transparent; height: 31px; padding: 0 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: min(0.76rem, 3.7vw); font-weight: 800; color: #fff; line-height: 1; white-space: nowrap;
+    font-family: inherit;
+  }
+  .fsb i { font-style: normal; font-size: min(0.62rem, 3.2vw); vertical-align: super; margin-left: 1px; }
+  .fsb:active { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+  .fsb:disabled { opacity: 0.34; cursor: default; }
+  .fsv {
+    flex: 0 0 auto; min-width: 1.6em; direction: ltr; text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: min(11px, 2.9vw); font-weight: 700; color: #E2E8F0; font-variant-numeric: tabular-nums;
+  }
 
   .wrap { max-width: 52rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
 
@@ -358,13 +401,21 @@
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <b>🎙️ 음성 메모장</b>
-    <span class="sub">피클 스튜디오 · 말하면 기록됩니다</span>
-    <span class="spacer"></span>
-    <button class="fsbtn" type="button" id="fsDown" aria-label="글씨 작게">가− 작게</button>
-    <button class="fsbtn" type="button" id="fsUp" aria-label="글씨 크게">가+ 크게</button>
+<div class="top">
+  <div class="top-in">
+    <div class="tb-top">
+      <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도구함</span></a>
+      <span class="brand">🧰 PICKLE STUDIO</span>
+    </div>
+    <div class="ctrls">
+      <button class="pill" type="button" id="foldAll" aria-pressed="false"><span class="ell" id="foldAllTx">모두 펼치기</span></button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" type="button" id="fsDown" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">18</span>
+        <button class="fsb" type="button" id="fsUp" aria-label="가+">가<i>+</i></button>
+      </div>
+      <span class="langbadge" aria-label="언어: 한국어">한국어</span>
+    </div>
   </div>
 </div>
 
@@ -1237,6 +1288,8 @@
   function setFs(v) {
     FS = Math.max(16, Math.min(28, v));
     document.documentElement.style.fontSize = FS + "px";
+    var fsv = document.getElementById("fsVal");
+    if (fsv) fsv.textContent = String(FS);
     try { localStorage.setItem(FSKEY, String(FS)); } catch (e) { /* noop */ }
     return FS;
   }
@@ -1596,6 +1649,28 @@
     setFs(Number(localStorage.getItem(FSKEY)) || 18);
     el("fsUp").addEventListener("click", function () { setFs(FS + 2); });
     el("fsDown").addEventListener("click", function () { setFs(FS - 2); });
+
+    /* 표준 상단바 — 모두 펼치기 / 모두 접기 (4개 안내 토글) */
+    var fb = el("foldAll"), fbx = el("foldAllTx");
+    function syncFold() {
+      var ds = Array.prototype.slice.call(document.querySelectorAll("details.tog"));
+      if (!ds.length) return;
+      var all = ds.every(function (d) { return d.open; });
+      fb.setAttribute("aria-pressed", all ? "true" : "false");
+      fbx.textContent = all ? "모두 접기" : "모두 펼치기";
+    }
+    if (fb) {
+      fb.addEventListener("click", function () {
+        var ds = Array.prototype.slice.call(document.querySelectorAll("details.tog"));
+        var all = ds.every(function (d) { return d.open; });
+        ds.forEach(function (d) { d.open = !all; });
+        syncFold();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll("details.tog"), function (d) {
+        d.addEventListener("toggle", syncFold);
+      });
+      syncFold();
+    }
 
     /* 필터·검색 */
     el("searchInput").addEventListener("input", render);
