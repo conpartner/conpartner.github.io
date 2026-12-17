@@ -931,6 +931,7 @@
     el("confirmText").value = body;
     catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
     el("confirmBox").hidden = false;
+    finalText = ""; interimText = ""; renderLive();
     el("confirmText").focus();
     banner("들은 내용을 확인하고 저장을 눌러 주세요.", "info");
   }
