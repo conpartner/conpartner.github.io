@@ -200,6 +200,13 @@ strong{color:var(--ink)}
 .ic-e{background:var(--grad-teal)}
 .ic-f{background:var(--grad-pink)}
 .ic-g{background:var(--grad-signal)}
+/* 🌐 홈페이지 만들기(테스트) 카드 — 이름 + 작은 테스트 배지 (2026-12-17) */
+.applbl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 5px;min-width:0;width:100%}
+.appbadge{
+  flex:0 0 auto;font-size:.58rem;line-height:1;font-weight:800;letter-spacing:.01em;
+  padding:3px 5px;border-radius:5px;white-space:nowrap;
+  background:#FEF3C7;color:#92400E;border:1px solid #F5D48A;
+}
 
 .home-note{
   margin:18px 0 0;display:flex;gap:9px;align-items:flex-start;
@@ -4152,6 +4159,24 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
             </span>
             <span class="appname" data-i18n="app5">쇼츠 스튜디오</span>
           </button>
+        </li>
+        <li>
+          <a class="appitem" href="https://conpartner.github.io/site-maker.html" target="_blank" rel="noopener">
+            <span class="appicon ic-c">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="2.8" y="3.6" width="18.4" height="16.8" rx="3.2" fill="#fff"/>
+                <path d="M2.8 8.2h18.4" stroke="#000" stroke-opacity=".22" stroke-width="1.5"/>
+                <circle cx="5.7" cy="5.95" r=".8" fill="#000" opacity=".3"/>
+                <circle cx="8.2" cy="5.95" r=".8" fill="#000" opacity=".3"/>
+                <circle cx="12" cy="14.7" r="3.3" fill="none" stroke="#1D4ED8" stroke-width="1.55" opacity=".85"/>
+                <path d="M8.7 14.7h6.6M12 11.4c1.55 1.9 1.55 4.7 0 6.6M12 11.4c-1.55 1.9-1.55 4.7 0 6.6" fill="none" stroke="#1D4ED8" stroke-width="1.3" opacity=".85"/>
+              </svg>
+            </span>
+            <span class="applbl">
+              <span class="appname" data-i18n="siteMakerNav">🌐 홈페이지 만들기</span>
+              <span class="appbadge" data-i18n="testBadge">테스트</span>
+            </span>
+          </a>
         </li>
         <li>
           <a class="appitem" href="https://conpartner.github.io/chatbot.html?utm_source=toolkit" target="_blank" rel="noopener">
@@ -18594,6 +18619,13 @@ ko:{
   (function(){
     var BC={ko:'🪪 명함 메이커',en:'🪪 Business card maker',ja:'🪪 名刺メーカー',zh:'🪪 名片制作','zh-TW':'🪪 名片製作',es:'🪪 Tarjetas de visita',fr:'🪪 Cartes de visite',de:'🪪 Visitenkarten',vi:'🪪 Tạo danh thiếp',th:'🪪 สร้างนามบัตร',id:'🪪 Kartu nama',pt:'🪪 Cartões de visita',it:'🪪 Biglietti da visita',ru:'🪪 Визитки',ar:'🪪 بطاقات العمل',hi:'🪪 विज़िटिंग कार्ड',mn:'🪪 Нэрийн хуудас'};
     for(var k in BC){ if(I18N[k]) I18N[k].bcardNav = BC[k]; }
+  })();
+  /* 🌐 홈페이지 만들기(테스트) 카드 이름·테스트 배지 — 17개국어 (2026-12-17) */
+  (function(){
+    var SN={ko:'🌐 홈페이지 만들기',en:'🌐 Shop website',ja:'🌐 ホームページ作成',zh:'🌐 制作店铺网站','zh-TW':'🌐 製作店鋪網站',es:'🌐 Web del local',fr:'🌐 Site du commerce',de:'🌐 Shop-Website',vi:'🌐 Tạo website',th:'🌐 สร้างเว็บไซต์ร้าน',id:'🌐 Buat situs web',pt:'🌐 Site do negócio',it:'🌐 Sito del locale',ru:'🌐 Сайт магазина',ar:'🌐 موقع المتجر',hi:'🌐 दुकान की वेबसाइट',mn:'🌐 Дэлгүүрийн вэбсайт'};
+    var TB={ko:'테스트',en:'Test',ja:'テスト',zh:'测试','zh-TW':'測試',es:'Prueba',fr:'Test',de:'Test',vi:'Thử nghiệm',th:'ทดสอบ',id:'Uji coba',pt:'Teste',it:'Prova',ru:'Тест',ar:'تجريبي',hi:'परीक्षण',mn:'Туршилт'};
+    for(var k in SN){ if(I18N[k]) I18N[k].siteMakerNav = SN[k]; }
+    for(var t in TB){ if(I18N[t]) I18N[t].testBadge = TB[t]; }
   })();
   applyLang(saved||'ko', false);
 
