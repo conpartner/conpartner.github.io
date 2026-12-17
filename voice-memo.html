@@ -185,11 +185,11 @@
     border: 1.5px solid var(--line-strong); border-radius: 0.7rem; padding: 0.55rem 0.7rem;
     background: #fff; min-height: 2.7rem;
   }
-  .filters { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.55rem 0 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.55rem 0 0; }
   .fch {
-    font: inherit; font-size: 0.8rem; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 0.76rem; font-weight: 800; cursor: pointer;
     border: 1.5px solid var(--line-strong); background: #fff; color: var(--navy);
-    border-radius: 999px; padding: 0.32rem 0.7rem; min-height: 2.15rem;
+    border-radius: 999px; padding: 0.3rem 0.6rem; min-height: 2.1rem; white-space: nowrap;
   }
   .fch[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
   .meta { margin: 0.55rem 0 0; font-size: 0.78rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
@@ -709,6 +709,7 @@
 
     var h = document.createElement("h3");
     h.textContent = m.title;
+    var sameTitle = VM.norm(m.text) === VM.norm(m.title);
 
     var p = document.createElement("p");
     p.className = "txt";
@@ -780,7 +781,7 @@
     });
 
     card.appendChild(top);
-    card.appendChild(h);
+    if (!sameTitle) card.appendChild(h);
     card.appendChild(p);
     card.appendChild(edit);
     card.appendChild(acts);
