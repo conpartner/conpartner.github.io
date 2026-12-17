@@ -35314,5 +35314,289 @@ else boot();
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
+<!-- vman:start 🔊 음성 매뉴얼 (전 앱·미니앱 공통 표준 · 2026-12-17) -->
+<style>
+.vman-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.62rem 0 .1rem}
+.vman-btn{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;
+  padding:.5rem .95rem;border:1.5px solid #C9B98F;border-radius:999px;
+  background:#FFFDF6;color:#4A3A16;font-family:inherit;font-size:.8rem;font-weight:800;line-height:1.15;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;word-break:keep-all;
+}
+.vman-btn:active{transform:translateY(1px)}
+.vman-btn:focus-visible{outline:3px solid #D9CBA4;outline-offset:2px}
+.vman-btn[data-on="1"]{background:#4A3A16;border-color:#4A3A16;color:#FFFDF6}
+.vman-ico{font-size:.92rem;line-height:1}
+.vman-note{
+  flex:1 1 100%;margin:.1rem 0 0;padding:.44rem .6rem;
+  font-size:.76rem;font-weight:700;line-height:1.5;color:#8A5A2B;word-break:keep-all;
+  background:#FDF1E3;border:1px solid #F0D6BC;border-radius:.7rem;
+}
+.vman-note[hidden]{display:none}
+</style>
+<script>
+;(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
+  var TX = {
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web." },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.' }
+  };
+  var VOICE = {
+    ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
+    es: 'es-ES', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', id: 'id-ID',
+    pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', ar: 'ar-SA', hi: 'hi-IN', mn: 'mn-MN'
+  };
+
+  /* 한국어 단일 앱은 data-vman-lang="ko" 로 고정 */
+  var FIX = document.documentElement.getAttribute('data-vman-lang') || '';
+
+  function key() {
+    var l = FIX || document.documentElement.getAttribute('lang') || 'ko';
+    if (TX[l]) return l;
+    var low = String(l).toLowerCase();
+    if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-hant') return 'zh-TW';
+    var base = low.split('-')[0];
+    for (var k in TX) { if (k.toLowerCase() === base) return k; }
+    return 'ko';
+  }
+  function T() { return TX[key()] || TX.ko; }
+  function sayLang() { return VOICE[key()] || 'ko-KR'; }
+
+  function supported() {
+    try {
+      return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+    } catch (e) { return false; }
+  }
+
+  /* ── 설명서 글 뽑기 (렌더링과 무관하게 텍스트 노드로) ────────────── */
+  function grab(root) {
+    var out = [];
+    (function walk(n) {
+      if (!n) return;
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      if (n.classList && (n.classList.contains('vman-bar') || n.classList.contains('man-no') || n.classList.contains('man-qmk'))) return;
+      var block = /^(LI|P|DT|DD|DIV|OL|UL|DL|H1|H2|H3|H4|H5|H6|SECTION|TABLE|TR|BR)$/.test(tag);
+      if (block) out.push('\n');
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+      if (block) out.push('\n');
+    })(root);
+
+    var text = out.join('').replace(/[\s\u00a0]+/g, ' ');
+    var lines = [];
+    text.split('\n').forEach(function (s) {
+      s = s.replace(/^[\s·•\-–—]+/, '').replace(/\s+$/, '').trim();
+      if (s) lines.push(s);
+    });
+    /* 긴 줄은 문장 단위로 나눠 엔진 한도에서 잘리지 않게 */
+    var chunks = [];
+    lines.forEach(function (line) {
+      while (line.length > 180) {
+        var cut = Math.max(line.lastIndexOf('. ', 180), line.lastIndexOf('。', 180), line.lastIndexOf('؟ ', 180), line.lastIndexOf('! ', 180));
+        if (cut < 60) cut = 180;
+        chunks.push(line.slice(0, cut + 1).trim());
+        line = line.slice(cut + 1).trim();
+      }
+      if (line) chunks.push(line);
+    });
+    return chunks;
+  }
+
+  function pickVoice(code) {
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      var want = code.toLowerCase(), base = want.split('-')[0];
+      for (var i = 0; i < list.length; i++) { if (String(list[i].lang || '').toLowerCase() === want) return list[i]; }
+      for (var j = 0; j < list.length; j++) { if (String(list[j].lang || '').toLowerCase().split('-')[0] === base) return list[j]; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ── 상태 ──────────────────────────────────────────────────────── */
+  var cur = { btn: null, note: null, token: 0, timer: 0, started: false, watchdog: 0 };
+
+  function paint(btn) {
+    var t = T();
+    var tx = btn.querySelector('.vman-tx'), ico = btn.querySelector('.vman-ico');
+    var on = btn.getAttribute('data-on') === '1';
+    if (tx) tx.textContent = on ? t.stop : t.listen;
+    if (ico) ico.textContent = on ? '⏹' : '🔊';
+    btn.setAttribute('aria-label', (on ? '⏹ ' : '🔊 ') + (on ? t.stop : t.listen));
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function relabelAll() {
+    var list = document.querySelectorAll('.vman-btn');
+    for (var i = 0; i < list.length; i++) paint(list[i]);
+    var notes = document.querySelectorAll('.vman-note');
+    for (var j = 0; j < notes.length; j++) { if (!notes[j].hidden) notes[j].textContent = T().no; }
+  }
+
+  function clearTimers() {
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = 0; }
+    if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; }
+  }
+
+  function reset(btn) {
+    if (!btn) return;
+    btn.setAttribute('data-on', '0');
+    paint(btn);
+  }
+
+  function stop(keepNote) {
+    cur.token++;
+    clearTimers();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (cur.btn) reset(cur.btn);
+    cur.btn = null; cur.note = null; cur.started = false;
+    if (!keepNote) {
+      var notes = document.querySelectorAll('.vman-note');
+      for (var i = 0; i < notes.length; i++) notes[i].hidden = true;
+    }
+  }
+
+  function unsupported(btn, note) {
+    stop(false);
+    if (note) { note.textContent = T().no; note.hidden = false; }
+    if (btn) reset(btn);
+  }
+
+  function start(btn, note, panel) {
+    var chunks = grab(panel);
+    if (!chunks.length) return;
+    cur.btn = btn; cur.note = note; cur.started = false;
+    var my = ++cur.token;
+    var code = sayLang(), voice = pickVoice(code), i = 0;
+
+    btn.setAttribute('data-on', '1');
+    paint(btn);
+    if (note) note.hidden = true;
+
+    cur.watchdog = setTimeout(function () {
+      if (my !== cur.token) return;
+      var sy = window.speechSynthesis;
+      if (!cur.started && !(sy && (sy.speaking || sy.pending))) unsupported(btn, note);
+    }, 1800);
+
+    function next() {
+      if (my !== cur.token) return;
+      if (i >= chunks.length) { stop(false); return; }
+      var u;
+      try { u = new window.SpeechSynthesisUtterance(chunks[i++]); }
+      catch (e) { unsupported(btn, note); return; }
+      u.lang = code;
+      if (voice) u.voice = voice;
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      u.onstart = function () { cur.started = true; if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; } };
+      u.onend = function () { if (my !== cur.token) return; cur.timer = setTimeout(next, 110); };
+      u.onerror = function (ev) {
+        if (my !== cur.token) return;
+        var err = (ev && ev.error) || '';
+        if (err === 'interrupted' || err === 'canceled') return;
+        unsupported(btn, note);
+      };
+      try { window.speechSynthesis.speak(u); }
+      catch (e) { unsupported(btn, note); }
+    }
+    next();
+  }
+
+  /* ── 버튼 심기 ─────────────────────────────────────────────────── */
+  function inject() {
+    var panels = document.querySelectorAll('.man-panel, .manb');
+    for (var i = 0; i < panels.length; i++) {
+      (function (panel) {
+        if (panel.querySelector('.vman-bar')) return;
+        var bar = document.createElement('div');
+        bar.className = 'vman-bar';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'vman-btn'; btn.setAttribute('data-on', '0');
+        var ico = document.createElement('span');
+        ico.className = 'vman-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '🔊';
+        var tx = document.createElement('span');
+        tx.className = 'vman-tx'; tx.textContent = T().listen;
+        btn.appendChild(ico); btn.appendChild(tx);
+        btn.setAttribute('aria-label', '🔊 ' + T().listen);
+        btn.setAttribute('aria-pressed', 'false');
+
+        var note = document.createElement('p');
+        note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
+        note.textContent = T().no;
+
+        bar.appendChild(btn); bar.appendChild(note);
+        panel.insertBefore(bar, panel.firstChild);
+        paint(btn);
+
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (btn.getAttribute('data-on') === '1') { stop(false); return; }
+          stop(true);
+          if (!supported()) { unsupported(btn, note); return; }
+          start(btn, note, panel);
+        });
+
+        /* 토글이 닫히면 즉시 정지 */
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (panel.hasAttribute('hidden') && cur.btn === btn) stop(false);
+          }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+        }
+      })(panels[i]);
+    }
+  }
+
+  /* ── 정지 조건: 토글 누름 · 페이지 닫힘 · 탭 전환 ──────────────── */
+  document.addEventListener('click', function (ev) {
+    if (!cur.btn) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.vman-btn')) return;
+    if (t.closest('.man-head, .manh, .tg-head, [aria-controls]')) stop(false);
+  }, true);
+
+  window.addEventListener('pagehide', function () { stop(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') stop(false);
+  });
+  window.addEventListener('beforeunload', function () { stop(false); });
+
+  /* ── 언어 전환 시 문구 갱신 ───────────────────────────────────── */
+  if (window.MutationObserver) {
+    new MutationObserver(function () { relabelAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  window.VoiceManual = {
+    refresh: function () { inject(); relabelAll(); },
+    stop: function () { stop(false); }
+  };
+
+  function boot() { inject(); relabelAll(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- vman:end -->
+
 </body>
 </html>

@@ -75,6 +75,12 @@ a{color:var(--accent2)}
   font-size:min(.74rem,3.3vw);font-weight:800;color:var(--muted);padding:0 4px;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
 .resetb:active{background:var(--accent-soft);color:var(--accent2)}
+.expb{height:42px;border:1.5px solid var(--line2);border-radius:13px;background:var(--bg2);
+  font-size:min(.74rem,3.3vw);font-weight:800;color:var(--accent2);padding:0 4px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.expb:active{background:var(--accent-soft)}
+.expb[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.resRow{margin-top:14px;display:flex;justify-content:flex-end}
 
 /* ── 제목 ──────────────────────────────────────────────────────────── */
 .hero{padding:18px 0 2px}
@@ -128,6 +134,10 @@ a{color:var(--accent2)}
 #logoFile{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .warnline{margin:9px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
 .warnline b{color:var(--accent2)}
+.snsRows{margin-top:7px;display:flex;flex-direction:column;gap:7px}
+.snsRow{display:flex;gap:7px;align-items:stretch;min-width:0}
+.snsRow .snsCh{flex:0 0 38%;min-width:0}
+.snsRow .snsAd{flex:1 1 auto;min-width:0}
 
 /* ── 스타일 칩 ─────────────────────────────────────────────────────── */
 .styles{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:2px}
@@ -246,13 +256,13 @@ a{color:var(--accent2)}
   <div class="top-in">
     <div class="brand">🪪 PICKLE STUDIO · BUSINESS CARD</div>
     <div class="ctrls">
+      <button class="expb" type="button" id="expandAll" aria-pressed="false" data-i18n="expandAll">모두 펼치기</button>
       <div class="cell" role="group" aria-label="글씨 크기" id="fsGroup">
         <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
         <span class="fsv" id="fsVal">17</span>
         <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
       </div>
       <select class="langsel" id="langSel" aria-label="언어"></select>
-      <button class="resetb" type="button" id="resetBtn" data-i18n="reset">초기화</button>
     </div>
   </div>
 </div>
@@ -316,8 +326,36 @@ a{color:var(--accent2)}
           </div>
           <p class="warnline" data-i18n="hiddenNote">전화번호와 이메일은 비우면 명함에서 빠집니다.</p>
         </div>
+        <div class="field">
+          <label class="lab" for="fSns1Ch" data-i18n="lSns">SNS 주소 (최대 3개 · 선택)</label>
+          <div class="snsRows">
+            <div class="snsRow">
+              <input class="inp snsCh" id="fSns1Ch" type="text" list="snsChList" maxlength="16"
+                     data-i18n-ph="phSnsCh" placeholder="채널명 (예: 유튜브)">
+              <input class="inp snsAd" id="fSns1Ad" type="text" inputmode="url" maxlength="60"
+                     data-i18n-ph="phSnsAd" placeholder="주소·아이디 (예: @myshop)">
+            </div>
+            <div class="snsRow">
+              <input class="inp snsCh" id="fSns2Ch" type="text" list="snsChList" maxlength="16"
+                     data-i18n-ph="phSnsCh" placeholder="채널명 (예: 인스타)">
+              <input class="inp snsAd" id="fSns2Ad" type="text" inputmode="url" maxlength="60"
+                     data-i18n-ph="phSnsAd" placeholder="주소·아이디 (예: @myshop)">
+            </div>
+            <div class="snsRow">
+              <input class="inp snsCh" id="fSns3Ch" type="text" list="snsChList" maxlength="16"
+                     data-i18n-ph="phSnsCh" placeholder="채널명 (예: 틱톡)">
+              <input class="inp snsAd" id="fSns3Ad" type="text" inputmode="url" maxlength="60"
+                     data-i18n-ph="phSnsAd" placeholder="주소·아이디 (예: @myshop)">
+            </div>
+          </div>
+          <datalist id="snsChList"></datalist>
+          <p class="warnline" data-i18n="snsHint">선택 사항입니다. 비워 둔 줄은 명함에서 빠지고, 모두 비우면 구분선과 SNS 없이 QR만 가운데에 놓입니다.</p>
+        </div>
+        <div class="resRow">
+          <button class="lbtn" type="button" id="resetBtn" data-i18n="reset">초기화</button>
+        </div>
       </div></div>
-    </section>
+    </section>'
 
     <!-- 2 스타일 -->
     <section class="sec" id="sec2" data-open="1">
@@ -383,6 +421,7 @@ a{color:var(--accent2)}
           <dt data-i18n="manQ2"></dt><dd data-i18n="manA2"></dd>
           <dt data-i18n="manQ3"></dt><dd data-i18n="manA3"></dd>
           <dt data-i18n="manQ4"></dt><dd data-i18n="manA4"></dd>
+          <dt data-i18n="manQ5"></dt><dd data-i18n="manA5"></dd>
         </dl>
       </div>
     </section>
@@ -755,6 +794,11 @@ var T = {
     manA3: '웹사이트 칸에 넣은 주소로 연결됩니다. 주소를 고치면 QR도 바로 새로 만들어지니, 이미 인쇄한 명함은 다시 인쇄해야 합니다.',
     manQ4: '아이폰에서 이미지 저장이 안 돼요.',
     manA4: '사파리는 내려받기를 막는 경우가 있습니다. 인쇄하기 → PDF로 저장을 쓰거나, 저장된 이미지를 길게 눌러 사진 앱에 저장해 주세요.',
+    lSns: 'SNS 주소 (최대 3개 · 선택)', phSnsCh: '채널명 (예: 유튜브)', phSnsAd: '주소·아이디 (예: @myshop)',
+    expandAll: '모두 펼치기', collapseAll: '모두 접기',
+    snsHint: '선택 사항입니다. 비워 둔 줄은 명함에서 빠지고, 모두 비우면 구분선과 SNS 없이 QR만 가운데에 놓입니다.',
+    manQ5: 'SNS 주소는 어떻게 넣나요?',
+    manA5: '1번 내용 칸 맨 아래 SNS 3줄에 채널명과 주소를 넣습니다. 채널명은 목록에서 고르거나 직접 적고, 주소는 @아이디든 전체 주소든 그대로 적으면 됩니다. 오른쪽 QR 패널 아래에 「채널명 : 주소」 형식으로 들어가고, 비워 둔 줄은 자동으로 빠집니다. 모두 비우면 구분선 없이 QR만 가운데에 놓입니다.',
     tSaved: '저장했습니다: {n}', tSaveFail: '저장이 안 되면 인쇄하기 → PDF로 저장을 써 주세요.',
     tLogoDone: '로고 이미지를 넣었습니다.', tLogoFail: '이미지 파일을 읽지 못했습니다. 다른 사진으로 해 보세요.'
   },
@@ -800,6 +844,11 @@ var T = {
     manA3: 'To the address in the website field. Editing the address rebuilds the QR at once, so a card already printed needs printing again.',
     manQ4: 'Saving does not work on my iPhone.',
     manA4: 'Safari sometimes blocks downloads. Use Print → save as PDF, or press and hold the image to save it to Photos.',
+    lSns: 'Social links (up to 3, optional)', phSnsCh: 'Channel (e.g. YouTube)', phSnsAd: 'Address or ID (e.g. @myshop)',
+    expandAll: 'Expand all', collapseAll: 'Collapse all',
+    snsHint: 'Optional. A line left empty is left off the card; leave all three empty and only the QR sits in the centre.',
+    manQ5: 'How do I add my social links?',
+    manA5: 'In the last block of section 1, fill up to three SNS lines with a channel name and an address. Pick a channel from the list or type your own, and write the address as @id or a full link. Each line appears under the QR panel as channel : address, and empty lines drop out. With all three empty, only the QR sits in the centre.',
     tSaved: 'Saved: {n}', tSaveFail: 'If saving fails, use Print → save as PDF.',
     tLogoDone: 'Logo image added.', tLogoFail: 'That image could not be read. Please try another file.'
   },
@@ -845,6 +894,11 @@ var T = {
     manA3: 'ウェブサイト欄のアドレスにつながります。アドレスを直すと QR もすぐ作り直されるので、印刷済みの名刺は刷り直してください。',
     manQ4: 'iPhone で画像が保存できません。',
     manA4: 'Safari がダウンロードを止めることがあります。「印刷 → PDF に保存」を使うか、画像を長押しして写真に保存してください。',
+    lSns: 'SNSリンク(最大3つ・任意)', phSnsCh: 'チャンネル名(例: YouTube)', phSnsAd: 'アドレス・ID(例: @myshop)',
+    expandAll: 'すべて開く', collapseAll: 'すべて閉じる',
+    snsHint: '任意です。空の行は名刺に入りません。すべて空にすると区切り線もSNSも入らず、QRだけが中央に置かれます。',
+    manQ5: 'SNSのアドレスはどう入れますか？',
+    manA5: '1番の内容欄の一番下、SNS 3行にチャンネル名とアドレスを入れます。チャンネル名は一覧から選ぶか直接入力し、アドレスは@IDでもURLでも構いません。右のQRパネルの下に「チャンネル名 : アドレス」で入り、空の行は自動で抜けます。すべて空ならQRだけが中央に置かれます。',
     tSaved: '保存しました: {n}', tSaveFail: '保存できないときは「印刷 → PDF に保存」を使ってください。',
     tLogoDone: 'ロゴ画像を入れました。', tLogoFail: '画像を読めませんでした。別の写真で試してください。'
   },
@@ -890,6 +944,11 @@ var T = {
     manA3: '通向网站格子里填的地址。改了地址 QR 会马上重做，所以已经印好的名片需要重印。',
     manQ4: 'iPhone 上存不了图片。',
     manA4: 'Safari 有时会阻止下载。请用「打印 → 存为 PDF」，或者长按图片存到相册。',
+    lSns: '社交链接（最多 3 个，可选）', phSnsCh: '渠道名（例：YouTube）', phSnsAd: '地址或账号（例：@myshop）',
+    expandAll: '全部展开', collapseAll: '全部收起',
+    snsHint: '可选。留空的行不会出现在名片上；全部留空时只有二维码居中显示。',
+    manQ5: '怎么添加社交链接？',
+    manA5: '在「1. 名片内容」最下方的 3 行社交链接里填写渠道名和地址。渠道名可从列表选择或自行输入，地址填 @账号或完整链接都可以。每条会以「渠道名 : 地址」显示在二维码面板下方，留空的行自动省略；全部留空时只有二维码居中。',
     tSaved: '已保存：{n}', tSaveFail: '存不下来的话，请用「打印 → 存为 PDF」。',
     tLogoDone: '已放入标志图片。', tLogoFail: '读不出这个图片文件，请换一张试试。'
   },
@@ -935,6 +994,11 @@ var T = {
     manA3: '連到網站欄位填的網址。改了網址 QR 會立刻重做，所以已經印好的名片需要重印。',
     manQ4: 'iPhone 上存不了圖片。',
     manA4: 'Safari 有時會阻擋下載。請用列印 → 存成 PDF，或長按圖片存到相簿。',
+    lSns: '社群連結（最多 3 個，選填）', phSnsCh: '頻道名（例：YouTube）', phSnsAd: '網址或帳號（例：@myshop）',
+    expandAll: '全部展開', collapseAll: '全部收合',
+    snsHint: '選填。留空的行不會出現在名片上；全部留空時只有 QR 置中顯示。',
+    manQ5: '怎麼加入社群連結？',
+    manA5: '在「1. 名片內容」最下方的 3 行社群連結填入頻道名與網址。頻道名可從清單選擇或自行輸入，網址填 @帳號或完整連結皆可。每筆會以「頻道名 : 網址」顯示在 QR 面板下方，留空的行自動省略；全部留空時只有 QR 置中。',
     tSaved: '已儲存：{n}', tSaveFail: '存不下來時，請用列印 → 存成 PDF。',
     tLogoDone: '已加入標誌圖片。', tLogoFail: '讀不到這個圖片檔，請換一張試試。'
   },
@@ -980,6 +1044,11 @@ var T = {
     manA3: 'A la dirección del campo del sitio web. Si la cambias, el QR se rehace al instante, así que una tarjeta ya impresa hay que reimprimirla.',
     manQ4: 'En mi iPhone no se guarda la imagen.',
     manA4: 'Safari a veces bloquea la descarga. Usa Imprimir → guardar en PDF, o mantén pulsada la imagen para guardarla en Fotos.',
+    lSns: 'Enlaces sociales (hasta 3, opcional)', phSnsCh: 'Canal (ej. YouTube)', phSnsAd: 'Dirección o ID (ej. @myshop)',
+    expandAll: 'Abrir todo', collapseAll: 'Cerrar todo',
+    snsHint: 'Opcional. Una línea vacía no aparece en la tarjeta; si dejas las tres vacías, solo el QR queda al centro.',
+    manQ5: '¿Cómo añado mis enlaces sociales?',
+    manA5: 'En el último bloque de la sección 1 escribe hasta tres líneas SNS con el canal y la dirección. Elige el canal de la lista o escríbelo, y pon la dirección como @usuario o el enlace completo. Cada línea aparece bajo el panel del QR como canal : dirección, y las líneas vacías se omiten. Si dejas las tres vacías, el QR queda solo en el centro.',
     tSaved: 'Guardado: {n}', tSaveFail: 'Si no se guarda, usa Imprimir → guardar en PDF.',
     tLogoDone: 'Logotipo añadido.', tLogoFail: 'No se pudo leer esa imagen. Prueba con otro archivo.'
   },
@@ -1025,6 +1094,11 @@ var T = {
     manA3: 'À l’adresse du champ site web. Si vous la modifiez, le QR est refait aussitôt : une carte déjà imprimée doit être réimprimée.',
     manQ4: 'L’enregistrement ne marche pas sur mon iPhone.',
     manA4: 'Safari bloque parfois le téléchargement. Utilisez Imprimer → enregistrer en PDF, ou appuyez longuement sur l’image pour l’enregistrer dans Photos.',
+    lSns: 'Liens sociaux (3 max, facultatif)', phSnsCh: 'Canal (ex. YouTube)', phSnsAd: 'Adresse ou identifiant (ex. @myshop)',
+    expandAll: 'Tout ouvrir', collapseAll: 'Tout fermer',
+    snsHint: 'Facultatif. Une ligne vide est omise de la carte ; si les trois sont vides, seul le QR reste au centre.',
+    manQ5: 'Comment ajouter mes liens sociaux ?',
+    manA5: 'Dans le dernier bloc de la section 1, remplissez jusqu à trois lignes SNS avec un nom de canal et une adresse. Choisissez le canal dans la liste ou saisissez-le, et mettez le @identifiant ou le lien complet. Chaque ligne apparaît sous le panneau du QR au format canal : adresse, et les lignes vides sont omises. Si les trois sont vides, seul le QR reste au centre.',
     tSaved: 'Enregistré : {n}', tSaveFail: 'Si l’enregistrement échoue, utilisez Imprimer → enregistrer en PDF.',
     tLogoDone: 'Logo ajouté.', tLogoFail: 'Cette image n’a pas pu être lue. Essayez un autre fichier.'
   },
@@ -1070,6 +1144,11 @@ var T = {
     manA3: 'Zu der Adresse im Website-Feld. Ändert sich die Adresse, wird der Code sofort neu erzeugt – bereits gedruckte Karten müssen neu gedruckt werden.',
     manQ4: 'Auf dem iPhone lässt sich das Bild nicht speichern.',
     manA4: 'Safari blockiert manchmal Downloads. Drucken → als PDF speichern nutzen oder das Bild lange drücken und in Fotos sichern.',
+    lSns: 'Social-Links (max. 3, optional)', phSnsCh: 'Kanal (z. B. YouTube)', phSnsAd: 'Adresse oder ID (z. B. @myshop)',
+    expandAll: 'Alle öffnen', collapseAll: 'Alle schließen',
+    snsHint: 'Optional. Leere Zeilen erscheinen nicht auf der Karte; bleiben alle drei leer, steht nur der QR mittig.',
+    manQ5: 'Wie trage ich meine Social-Links ein?',
+    manA5: 'Im letzten Block von Abschnitt 1 tragen Sie bis zu drei SNS-Zeilen mit Kanal und Adresse ein. Den Kanal wählen Sie aus der Liste oder tippen ihn selbst, die Adresse als @ID oder vollständigen Link. Jede Zeile erscheint unter dem QR-Feld als Kanal : Adresse, leere Zeilen entfallen. Bleiben alle drei leer, steht der QR allein in der Mitte.',
     tSaved: 'Gespeichert: {n}', tSaveFail: 'Wenn das Speichern scheitert, Drucken → als PDF speichern nutzen.',
     tLogoDone: 'Logo hinzugefügt.', tLogoFail: 'Das Bild konnte nicht gelesen werden. Bitte eine andere Datei versuchen.'
   },
@@ -1115,6 +1194,11 @@ var T = {
     manA3: 'Đến địa chỉ trong ô trang web. Sửa địa chỉ thì mã QR tạo lại ngay, nên danh thiếp đã in phải in lại.',
     manQ4: 'Trên iPhone không lưu được ảnh.',
     manA4: 'Safari đôi khi chặn tải xuống. Hãy dùng In → lưu thành PDF, hoặc nhấn giữ ảnh để lưu vào Ảnh.',
+    lSns: 'Liên kết mạng xã hội (tối đa 3, không bắt buộc)', phSnsCh: 'Tên kênh (ví dụ YouTube)', phSnsAd: 'Địa chỉ hoặc ID (ví dụ @myshop)',
+    expandAll: 'Mở tất cả', collapseAll: 'Đóng tất cả',
+    snsHint: 'Không bắt buộc. Dòng để trống sẽ không hiện trên danh thiếp; bỏ trống cả ba thì chỉ còn QR ở giữa.',
+    manQ5: 'Thêm liên kết mạng xã hội thế nào?',
+    manA5: 'Ở cuối mục 1, điền tối đa ba dòng SNS gồm tên kênh và địa chỉ. Chọn kênh trong danh sách hoặc tự nhập, địa chỉ ghi @id hay liên kết đầy đủ đều được. Mỗi dòng hiện dưới khung QR dạng kênh : địa chỉ, dòng bỏ trống sẽ tự ẩn. Bỏ trống cả ba thì chỉ còn QR ở giữa.',
     tSaved: 'Đã lưu: {n}', tSaveFail: 'Nếu không lưu được, hãy dùng In → lưu thành PDF.',
     tLogoDone: 'Đã thêm logo.', tLogoFail: 'Không đọc được tệp ảnh này. Hãy thử ảnh khác.'
   },
@@ -1160,6 +1244,11 @@ var T = {
     manA3: 'ไปยังที่อยู่ในช่องเว็บไซต์ แก้ที่อยู่แล้ว QR จะสร้างใหม่ทันที นามบัตรที่พิมพ์แล้วจึงต้องพิมพ์ใหม่',
     manQ4: 'บันทึกภาพบน iPhone ไม่ได้',
     manA4: 'Safari อาจบล็อกการดาวน์โหลด ใช้ พิมพ์ → บันทึกเป็น PDF หรือกดค้างที่ภาพเพื่อบันทึกลงอัลบั้ม',
+    lSns: 'ลิงก์โซเชียล (สูงสุด 3 รายการ ไม่บังคับ)', phSnsCh: 'ชื่อช่อง (เช่น YouTube)', phSnsAd: 'ที่อยู่หรือไอดี (เช่น @myshop)',
+    expandAll: 'เปิดทั้งหมด', collapseAll: 'ปิดทั้งหมด',
+    snsHint: 'ไม่บังคับ บรรทัดที่เว้นว่างจะไม่แสดงบนนามบัตร ถ้าเว้นทั้งสามจะเหลือเฉพาะ QR อยู่ตรงกลาง',
+    manQ5: 'เพิ่มลิงก์โซเชียลอย่างไร',
+    manA5: 'ที่ส่วนท้ายของหัวข้อ 1 กรอกได้ถึง 3 บรรทัด คือชื่อช่องและที่อยู่ เลือกช่องจากรายการหรือพิมพ์เอง ที่อยู่ใส่ @ไอดี หรือลิงก์เต็มก็ได้ แต่ละบรรทัดจะแสดงใต้กรอบ QR เป็น ชื่อช่อง : ที่อยู่ บรรทัดที่เว้นว่างจะถูกตัดออก ถ้าเว้นทั้งสามจะเหลือเฉพาะ QR ตรงกลาง',
     tSaved: 'บันทึกแล้ว: {n}', tSaveFail: 'ถ้าบันทึกไม่ได้ ให้ใช้ พิมพ์ → บันทึกเป็น PDF',
     tLogoDone: 'เพิ่มโลโก้แล้ว', tLogoFail: 'อ่านไฟล์ภาพนี้ไม่ได้ กรุณาลองภาพอื่น'
   },
@@ -1205,6 +1294,11 @@ var T = {
     manA3: 'Ke alamat di kolom situs web. Mengubah alamat membuat QR dibuat ulang seketika, jadi kartu yang sudah dicetak perlu dicetak lagi.',
     manQ4: 'Di iPhone gambarnya tidak tersimpan.',
     manA4: 'Safari kadang memblokir unduhan. Gunakan Cetak → simpan sebagai PDF, atau tekan lama gambarnya untuk menyimpan ke Foto.',
+    lSns: 'Tautan sosial (maks. 3, opsional)', phSnsCh: 'Nama kanal (mis. YouTube)', phSnsAd: 'Alamat atau ID (mis. @myshop)',
+    expandAll: 'Buka semua', collapseAll: 'Tutup semua',
+    snsHint: 'Opsional. Baris kosong tidak muncul di kartu; jika ketiganya kosong, hanya QR di tengah.',
+    manQ5: 'Bagaimana menambah tautan sosial?',
+    manA5: 'Di akhir bagian 1, isi hingga tiga baris SNS berisi nama kanal dan alamat. Pilih kanal dari daftar atau ketik sendiri, alamat bisa @id atau tautan lengkap. Setiap baris tampil di bawah panel QR sebagai kanal : alamat, baris kosong otomatis hilang. Jika ketiganya kosong, hanya QR di tengah.',
     tSaved: 'Tersimpan: {n}', tSaveFail: 'Bila gagal menyimpan, gunakan Cetak → simpan sebagai PDF.',
     tLogoDone: 'Logo ditambahkan.', tLogoFail: 'Berkas gambar tidak terbaca. Coba gambar lain.'
   },
@@ -1250,6 +1344,11 @@ var T = {
     manA3: 'Para o endereço do campo de site. Mudar o endereço refaz o QR na hora, então um cartão já impresso precisa ser reimpresso.',
     manQ4: 'Não consigo salvar a imagem no iPhone.',
     manA4: 'O Safari às vezes bloqueia o download. Use Imprimir → salvar em PDF, ou toque e segure a imagem para salvar em Fotos.',
+    lSns: 'Links sociais (até 3, opcional)', phSnsCh: 'Canal (ex. YouTube)', phSnsAd: 'Endereço ou ID (ex. @myshop)',
+    expandAll: 'Abrir tudo', collapseAll: 'Fechar tudo',
+    snsHint: 'Opcional. Uma linha vazia não aparece no cartão; se as três ficarem vazias, só o QR fica no centro.',
+    manQ5: 'Como adiciono meus links sociais?',
+    manA5: 'No fim da seção 1, preencha até três linhas SNS com o canal e o endereço. Escolha o canal na lista ou digite, e o endereço pode ser @id ou o link completo. Cada linha aparece sob o painel do QR como canal : endereço, e linhas vazias saem. Se as três ficarem vazias, só o QR fica no centro.',
     tSaved: 'Salvo: {n}', tSaveFail: 'Se não salvar, use Imprimir → salvar em PDF.',
     tLogoDone: 'Logotipo adicionado.', tLogoFail: 'Não foi possível ler essa imagem. Tente outro arquivo.'
   },
@@ -1295,6 +1394,11 @@ var T = {
     manA3: 'All’indirizzo del campo sito. Se lo cambi il QR si rifà subito, quindi un biglietto già stampato va ristampato.',
     manQ4: 'Su iPhone l’immagine non si salva.',
     manA4: 'Safari a volte blocca il download. Usa Stampa → salva in PDF, oppure tieni premuta l’immagine per salvarla in Foto.',
+    lSns: 'Link social (max 3, facoltativo)', phSnsCh: 'Canale (es. YouTube)', phSnsAd: 'Indirizzo o ID (es. @myshop)',
+    expandAll: 'Apri tutto', collapseAll: 'Chiudi tutto',
+    snsHint: 'Facoltativo. Una riga vuota non compare sul biglietto; se le tre sono vuote resta solo il QR al centro.',
+    manQ5: 'Come aggiungo i link social?',
+    manA5: 'In fondo alla sezione 1 compila fino a tre righe SNS con nome del canale e indirizzo. Scegli il canale dalla lista o scrivilo, e metti @id o il link completo. Ogni riga compare sotto il riquadro del QR come canale : indirizzo e le righe vuote spariscono. Se le tre sono vuote resta solo il QR al centro.',
     tSaved: 'Salvato: {n}', tSaveFail: 'Se non si salva, usa Stampa → salva in PDF.',
     tLogoDone: 'Logo aggiunto.', tLogoFail: 'Impossibile leggere questa immagine. Prova un altro file.'
   },
@@ -1340,6 +1444,11 @@ var T = {
     manA3: 'На адрес из поля «Сайт». При изменении адреса код сразу пересоздаётся, поэтому уже напечатанную визитку нужно печатать снова.',
     manQ4: 'На iPhone изображение не сохраняется.',
     manA4: 'Safari иногда блокирует загрузку. Используйте «Печать → сохранить в PDF» или нажмите и удерживайте изображение, чтобы сохранить в «Фото».',
+    lSns: 'Ссылки на соцсети (до 3, необязательно)', phSnsCh: 'Название канала (напр. YouTube)', phSnsAd: 'Адрес или ID (напр. @myshop)',
+    expandAll: 'Раскрыть всё', collapseAll: 'Свернуть всё',
+    snsHint: 'Необязательно. Пустая строка не попадёт на визитку; если оставить все три пустыми, останется только QR по центру.',
+    manQ5: 'Как добавить ссылки на соцсети?',
+    manA5: 'В конце раздела 1 заполните до трёх строк SNS: название канала и адрес. Канал выберите из списка или впишите свой, адрес укажите как @id или полной ссылкой. Каждая строка появится под полем QR в виде канал : адрес, пустые строки исчезнут. Если все три пусты, останется только QR по центру.',
     tSaved: 'Сохранено: {n}', tSaveFail: 'Если не сохраняется, используйте «Печать → сохранить в PDF».',
     tLogoDone: 'Логотип добавлен.', tLogoFail: 'Не удалось прочитать этот файл изображения. Попробуйте другой.'
   },
@@ -1385,6 +1494,11 @@ var T = {
     manA3: 'إلى العنوان المكتوب في حقل الموقع. تغيير العنوان يعيد إنشاء الرمز فورًا، لذا البطاقة المطبوعة تحتاج طباعة جديدة.',
     manQ4: 'لا تُحفظ الصورة على الآيفون.',
     manA4: 'قد يمنع Safari التنزيل. استخدم طباعة → حفظ PDF، أو اضغط مطولًا على الصورة لحفظها في الصور.',
+    lSns: 'روابط التواصل (حتى 3، اختياري)', phSnsCh: 'اسم القناة (مثال: YouTube)', phSnsAd: 'العنوان أو المعرّف (مثال: @myshop)',
+    expandAll: 'فتح الكل', collapseAll: 'إغلاق الكل',
+    snsHint: 'اختياري. السطر الفارغ لا يظهر على البطاقة؛ وإذا تركت الثلاثة فارغة يبقى رمز QR في الوسط فقط.',
+    manQ5: 'كيف أضيف روابط التواصل؟',
+    manA5: 'في آخر القسم 1 املأ حتى ثلاثة أسطر SNS باسم القناة والعنوان. اختر القناة من القائمة أو اكتبها، والعنوان ضعه كـ @id أو رابط كامل. يظهر كل سطر تحت لوحة QR بصيغة القناة : العنوان، والأسطر الفارغة تُحذف. وإذا تركت الثلاثة فارغة يبقى رمز QR وحده في الوسط.',
     tSaved: 'تم الحفظ: {n}', tSaveFail: 'إذا لم يتم الحفظ فاستخدم طباعة → حفظ PDF.',
     tLogoDone: 'أُضيف الشعار.', tLogoFail: 'تعذّرت قراءة ملف الصورة. جرّب صورة أخرى.'
   },
@@ -1430,6 +1544,11 @@ var T = {
     manA3: 'वेबसाइट खाने में लिखे पते पर। पता बदलने पर QR तुरंत नया बनता है, इसलिए छपे कार्ड फिर छापने पड़ेंगे।',
     manQ4: 'आईफ़ोन पर छवि सेव नहीं होती।',
     manA4: 'Safari कभी डाउनलोड रोक देता है। प्रिंट → PDF सेव करें इस्तेमाल करें, या छवि को देर तक दबाकर फ़ोटो में सेव करें।',
+    lSns: 'सोशल लिंक (अधिकतम 3, वैकल्पिक)', phSnsCh: 'चैनल नाम (उदा. YouTube)', phSnsAd: 'पता या आईडी (उदा. @myshop)',
+    expandAll: 'सब खोलें', collapseAll: 'सब बंद करें',
+    snsHint: 'वैकल्पिक। खाली पंक्ति कार्ड पर नहीं आती; तीनों खाली छोड़ें तो सिर्फ़ QR बीच में रहता है।',
+    manQ5: 'सोशल लिंक कैसे जोड़ें?',
+    manA5: 'खंड 1 के अंत में तीन SNS पंक्तियों तक चैनल नाम और पता भरें। चैनल सूची से चुनें या खुद लिखें, पता @आईडी या पूरा लिंक कुछ भी चलेगा। हर पंक्ति QR पैनल के नीचे चैनल : पता के रूप में दिखती है और खाली पंक्तियाँ हट जाती हैं। तीनों खाली रहें तो सिर्फ़ QR बीच में रहता है।',
     tSaved: 'सेव हुआ: {n}', tSaveFail: 'सेव न हो तो प्रिंट → PDF सेव करें चुनें।',
     tLogoDone: 'लोगो जोड़ा गया।', tLogoFail: 'यह छवि फ़ाइल पढ़ी नहीं जा सकी। दूसरी छवि आज़माएँ।'
   },
@@ -1475,6 +1594,11 @@ var T = {
     manA3: 'Вэбсайт талбарт бичсэн хаяг руу. Хаягийг өөрчилбөл QR шууд шинээр үүснэ, тиймээс хэвлэсэн хуудсаа дахин хэвлэх хэрэгтэй.',
     manQ4: 'iPhone дээр зураг хадгалагдахгүй байна.',
     manA4: 'Safari заримдаа татахыг хориглодог. Хэвлэх → PDF болгож хадгалах-ыг ашиглах эсвэл зургийг удаан дараад Зурагт хадгална уу.',
+    lSns: 'Сошиал холбоос (хамгийн ихдээ 3, сонголтоор)', phSnsCh: 'Сувгийн нэр (жишээ: YouTube)', phSnsAd: 'Хаяг эсвэл ID (жишээ: @myshop)',
+    expandAll: 'Бүгдийг нээх', collapseAll: 'Бүгдийг хаах',
+    snsHint: 'Сонголтоор. Хоосон мөр картанд орохгүй; гурвыг хоосон орхивол QR төвдөө үлдэнэ.',
+    manQ5: 'Сошиал холбоосоо хэрхэн нэмэх вэ?',
+    manA5: '1-р хэсгийн төгсгөлд SNS-ийн гурван мөрөнд сувгийн нэр, хаягийг бичнэ. Сувгийг жагсаалтаас сонгох эсвэл өөрөө бичиж, хаягийг @id эсвэл бүтэн холбоосоор бичнэ. Мөр бүр QR самбарын доор суваг : хаяг гэж харагдах ба хоосон мөрийг автоматаар хасна. Гурвыг хоосон орхивол QR төвдөө үлдэнэ.',
     tSaved: 'Хадгаллаа: {n}', tSaveFail: 'Хадгалагдахгүй бол Хэвлэх → PDF болгож хадгалах-ыг ашиглана уу.',
     tLogoDone: 'Лого нэмэгдлээ.', tLogoFail: 'Энэ зургийн файлыг уншиж чадсангүй. Өөр зураг туршиж үзээрэй.'
   }
@@ -1502,6 +1626,7 @@ var T = {
     logoText: '☕', logoImg: '', style: 'navy'
   };
   var FIELDS = ['shop', 'slogan', 'name', 'role', 'phone', 'email', 'site', 'logoText'];
+  var SNS_N = 3;                       /* SNS 3줄 — localStorage bcard.sns1~3 (JSON {c,a}) */
   var state = {};
 
   function loadState() {
@@ -1513,6 +1638,12 @@ var T = {
     state.style = THEMES[st] ? st : DEFAULTS.style;
     var img = store.get('bcard.logoImg');
     state.logoImg = img || '';
+    state.sns = [];
+    for (var i = 1; i <= SNS_N; i++) {
+      var row = { c: '', a: '' }, raw = store.get('bcard.sns' + i);
+      if (raw) { try { var o = JSON.parse(raw); row.c = String(o.c || ''); row.a = String(o.a || ''); } catch (e) {} }
+      state.sns.push(row);
+    }
   }
   function saveState(k) {
     if (k === 'logoImg') store.set('bcard.logoImg', state.logoImg || '');
@@ -1521,7 +1652,23 @@ var T = {
       FIELDS.forEach(function (f) { store.set('bcard.' + f, state[f] == null ? '' : state[f]); });
       store.set('bcard.style', state.style);
       store.set('bcard.logoImg', state.logoImg || '');
+      saveSnsAll();
     }
+  }
+  function saveSns(i) {
+    var r = state.sns[i] || { c: '', a: '' };
+    store.set('bcard.sns' + (i + 1), JSON.stringify({ c: r.c || '', a: r.a || '' }));
+  }
+  function saveSnsAll() { for (var i = 0; i < SNS_N; i++) saveSns(i); }
+  function snsList(d) {
+    var out = [];
+    ((d && d.sns) || []).forEach(function (r) {
+      var a = String((r && r.a) || '').trim();
+      if (!a) return;
+      var c = String((r && r.c) || '').trim();
+      out.push(c ? c + ' : ' + a : a);
+    });
+    return out;
   }
 
   /* ══════════════════ 5가지 스타일 ══════════════════ */
@@ -1704,19 +1851,41 @@ var T = {
 
     out.panel = { x: panelX, y: bandTop, w: panelW, h: bandH, r: t.radius };
 
+    var sns = snsList(d);
+    var hasSite = !!String(d.site || '').trim();
+
     var pad = 92, capH = 34, gapQ = 30;
-    var qrS = Math.min(panelW - 2 * pad, bandH - 2 * pad - capH - gapQ);
-    var innerH = qrS + gapQ + capH;
+    var snsLH = 44, snsGap = 12;
+    var snsH = sns.length ? snsGap + sns.length * snsLH : 0;
+    var below = (hasSite || sns.length) ? gapQ : 0;
+    if (hasSite) below += capH;
+    below += snsH;
+    var qrS = Math.min(panelW - 2 * pad, bandH - 2 * pad - below);
+    qrS = Math.max(220, qrS);
+    var innerH = qrS + below;
     var qy = bandTop + Math.round((bandH - innerH) / 2);
     var qx = panelX + Math.round((panelW - qrS) / 2);
     out.qr = { x: qx, y: qy, s: qrS };
-    out.divider = { x1: panelX + pad, x2: panelX + panelW - pad, y: qy + qrS + Math.round(gapQ / 2) };
-    if (String(d.site || '').trim()) {
+    out.divider = null;
+    if (hasSite || sns.length) {
+      out.divider = { x1: panelX + pad, x2: panelX + panelW - pad, y: qy + qrS + Math.round(gapQ / 2) };
+    }
+    if (hasSite) {
       var cap = prettySite(d.site);
       var fc = fitFS(cap, panelW - 2 * pad, 28, 15, 600, 0);
       out.texts.push({
         s: cap, x: panelX + pad, y: qy + qrS + gapQ, w: panelW - 2 * pad, h: capH,
         fs: fc, weight: 600, color: t.caption, track: 0, center: true
+      });
+    }
+    if (sns.length) {
+      var sy0 = qy + qrS + gapQ + (hasSite ? capH : 0) + snsGap;
+      sns.forEach(function (s, i) {
+        var fs2 = fitFS(s, panelW - 2 * pad, 30, 16, 600, 0);
+        out.texts.push({
+          s: s, x: panelX + pad, y: sy0 + i * snsLH, w: panelW - 2 * pad, h: snsLH,
+          fs: fs2, weight: 600, color: t.caption, track: 0, center: true
+        });
       });
     }
     return out;
@@ -1780,7 +1949,7 @@ var T = {
       html += '<div aria-hidden="true" style="left:' + ux(L.qr.x) + ';top:' + ux(L.qr.y) + ';width:' + ux(L.qr.s) +
         ';height:' + ux(L.qr.s) + ';border:' + ux(2) + ' dashed rgba(120,140,150,.45);border-radius:' + ux(10) + '"></div>';
     }
-    if (String(state.site || '').trim()) {
+    if (L.divider) {
       html += '<div aria-hidden="true" style="left:' + ux(L.divider.x1) + ';top:' + ux(L.divider.y) + ';width:' +
         ux(L.divider.x2 - L.divider.x1) + ';height:' + ux(1.5) + ';background:' + t.divider + '"></div>';
     }
@@ -1925,7 +2094,7 @@ var T = {
     }
     var q = qrFor();
     if (q.ok) drawQR(ctx, q.m, L.qr, t.qrInk);
-    if (String(state.site || '').trim()) {
+    if (L.divider) {
       ctx.save(); ctx.fillStyle = t.divider;
       ctx.fillRect(L.divider.x1, L.divider.y, L.divider.x2 - L.divider.x1, 1.5); ctx.restore();
     }
@@ -2037,7 +2206,26 @@ var T = {
     $('#langSel').value = lang;
     store.set('bcard.lang', lang);
     renderStyleList();
+    fillSnsCh();
+    syncExpandAll();
     render();
+  }
+
+  /* SNS 채널명 제안 목록 (선택·직접 입력 둘 다 가능) */
+  var SNS_CH = {
+    ko: ['유튜브', '인스타', '틱톡', '카톡채널', '블로그', '페이스북', 'X'],
+    en: ['YouTube', 'Instagram', 'TikTok', 'KakaoTalk Channel', 'Blog', 'Facebook', 'X']
+  };
+  function fillSnsCh() {
+    var box = $('#snsChList');
+    if (!box) return;
+    var list = SNS_CH[lang] || SNS_CH.en;
+    box.innerHTML = '';
+    list.forEach(function (n) {
+      var o = document.createElement('option');
+      o.value = n;
+      box.appendChild(o);
+    });
   }
 
   /* ══════════════════ 입력 ══════════════════ */
@@ -2098,6 +2286,22 @@ var T = {
   bindField('#fSite', 'site');
   bindField('#fLogo', 'logoText');
 
+  /* SNS 3줄 (선택) — 입력할 때마다 저장·미리보기 갱신 */
+  for (var sn = 0; sn < SNS_N; sn++) {
+    (function (i) {
+      var ce = $('#fSns' + (i + 1) + 'Ch'), ae = $('#fSns' + (i + 1) + 'Ad');
+      ce.value = state.sns[i].c; ae.value = state.sns[i].a;
+      function onSns() {
+        state.sns[i].c = ce.value; state.sns[i].a = ae.value;
+        saveSns(i); render();
+      }
+      ce.addEventListener('input', onSns);
+      ae.addEventListener('input', onSns);
+      ae.addEventListener('blur', onSns);
+    })(sn);
+  }
+  fillSnsCh();
+
   $('#langSel').addEventListener('change', function () { applyLang(this.value); });
   $('#fsMinus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) - 1, true); });
   $('#fsPlus').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) + 1, true); });
@@ -2144,6 +2348,7 @@ var T = {
       var open = box.getAttribute('data-open') === '1';
       box.setAttribute('data-open', open ? '0' : '1');
       this.setAttribute('aria-expanded', open ? 'false' : 'true');
+      syncExpandAll();
     });
   }
   bindFold('#sec1Hd', '#sec1');
@@ -2152,7 +2357,33 @@ var T = {
     var on = $('#man').getAttribute('data-open') === '1';
     $('#man').setAttribute('data-open', on ? '0' : '1');
     this.setAttribute('aria-expanded', on ? 'false' : 'true');
+    syncExpandAll();
   });
+
+  /* 상단바 첫 칸 — 모두 펼치기 / 모두 접기 (전 접이식 토글) */
+  var expandAllBtn = $('#expandAll');
+  function foldSections() {
+    return Array.prototype.slice.call(document.querySelectorAll('.sec[data-open], .man[data-open]'));
+  }
+  function syncExpandAll() {
+    if (!expandAllBtn) return;
+    var list = foldSections(), allOpen = list.length > 0;
+    list.forEach(function (s) { if (s.getAttribute('data-open') !== '1') allOpen = false; });
+    expandAllBtn.setAttribute('aria-pressed', allOpen ? 'true' : 'false');
+    expandAllBtn.textContent = L_(allOpen ? 'collapseAll' : 'expandAll');
+  }
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener('click', function () {
+      var list = foldSections(), allOpen = list.length > 0;
+      list.forEach(function (s) { if (s.getAttribute('data-open') !== '1') allOpen = false; });
+      list.forEach(function (s) {
+        s.setAttribute('data-open', allOpen ? '0' : '1');
+        var hd = s.querySelector('.sec-hd, .manh');
+        if (hd) hd.setAttribute('aria-expanded', allOpen ? 'false' : 'true');
+      });
+      syncExpandAll();
+    });
+  }
 
   /* 저장 · 인쇄 */
   $('#savePng').addEventListener('click', savePNG);
@@ -2166,6 +2397,13 @@ var T = {
     state.style = DEFAULTS.style;
     state.logoImg = '';
     LOGO_EL = null;
+    state.sns = [];
+    for (var rs = 0; rs < SNS_N; rs++) state.sns.push({ c: '', a: '' });
+    saveSnsAll();
+    for (var rv = 0; rv < SNS_N; rv++) {
+      $('#fSns' + (rv + 1) + 'Ch').value = '';
+      $('#fSns' + (rv + 1) + 'Ad').value = '';
+    }
     saveState();
     store.set('bcard.style', state.style);
     $('#fShop').value = state.shop; $('#fSlogan').value = state.slogan;
@@ -2249,10 +2487,296 @@ var T = {
     fileName: fileName,
     render: render,
     qrFor: qrFor,
+    renderCanvas: renderCanvas,
+    snsList: snsList,
     layout: function () { return layout(state, THEMES[state.style]); },
     T: T
   };
 })();
 </script>
+<!-- vman:start 🔊 음성 매뉴얼 (전 앱·미니앱 공통 표준 · 2026-12-17) -->
+<style>
+.vman-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.62rem 0 .1rem}
+.vman-btn{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;
+  padding:.5rem .95rem;border:1.5px solid #C9B98F;border-radius:999px;
+  background:#FFFDF6;color:#4A3A16;font-family:inherit;font-size:.8rem;font-weight:800;line-height:1.15;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;word-break:keep-all;
+}
+.vman-btn:active{transform:translateY(1px)}
+.vman-btn:focus-visible{outline:3px solid #D9CBA4;outline-offset:2px}
+.vman-btn[data-on="1"]{background:#4A3A16;border-color:#4A3A16;color:#FFFDF6}
+.vman-ico{font-size:.92rem;line-height:1}
+.vman-note{
+  flex:1 1 100%;margin:.1rem 0 0;padding:.44rem .6rem;
+  font-size:.76rem;font-weight:700;line-height:1.5;color:#8A5A2B;word-break:keep-all;
+  background:#FDF1E3;border:1px solid #F0D6BC;border-radius:.7rem;
+}
+.vman-note[hidden]{display:none}
+</style>
+<script>
+;(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
+  var TX = {
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web." },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.' }
+  };
+  var VOICE = {
+    ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
+    es: 'es-ES', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', id: 'id-ID',
+    pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', ar: 'ar-SA', hi: 'hi-IN', mn: 'mn-MN'
+  };
+
+  /* 한국어 단일 앱은 data-vman-lang="ko" 로 고정 */
+  var FIX = document.documentElement.getAttribute('data-vman-lang') || '';
+
+  function key() {
+    var l = FIX || document.documentElement.getAttribute('lang') || 'ko';
+    if (TX[l]) return l;
+    var low = String(l).toLowerCase();
+    if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-hant') return 'zh-TW';
+    var base = low.split('-')[0];
+    for (var k in TX) { if (k.toLowerCase() === base) return k; }
+    return 'ko';
+  }
+  function T() { return TX[key()] || TX.ko; }
+  function sayLang() { return VOICE[key()] || 'ko-KR'; }
+
+  function supported() {
+    try {
+      return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+    } catch (e) { return false; }
+  }
+
+  /* ── 설명서 글 뽑기 (렌더링과 무관하게 텍스트 노드로) ────────────── */
+  function grab(root) {
+    var out = [];
+    (function walk(n) {
+      if (!n) return;
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      if (n.classList && (n.classList.contains('vman-bar') || n.classList.contains('man-no') || n.classList.contains('man-qmk'))) return;
+      var block = /^(LI|P|DT|DD|DIV|OL|UL|DL|H1|H2|H3|H4|H5|H6|SECTION|TABLE|TR|BR)$/.test(tag);
+      if (block) out.push('\n');
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+      if (block) out.push('\n');
+    })(root);
+
+    var text = out.join('').replace(/[\s\u00a0]+/g, ' ');
+    var lines = [];
+    text.split('\n').forEach(function (s) {
+      s = s.replace(/^[\s·•\-–—]+/, '').replace(/\s+$/, '').trim();
+      if (s) lines.push(s);
+    });
+    /* 긴 줄은 문장 단위로 나눠 엔진 한도에서 잘리지 않게 */
+    var chunks = [];
+    lines.forEach(function (line) {
+      while (line.length > 180) {
+        var cut = Math.max(line.lastIndexOf('. ', 180), line.lastIndexOf('。', 180), line.lastIndexOf('؟ ', 180), line.lastIndexOf('! ', 180));
+        if (cut < 60) cut = 180;
+        chunks.push(line.slice(0, cut + 1).trim());
+        line = line.slice(cut + 1).trim();
+      }
+      if (line) chunks.push(line);
+    });
+    return chunks;
+  }
+
+  function pickVoice(code) {
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      var want = code.toLowerCase(), base = want.split('-')[0];
+      for (var i = 0; i < list.length; i++) { if (String(list[i].lang || '').toLowerCase() === want) return list[i]; }
+      for (var j = 0; j < list.length; j++) { if (String(list[j].lang || '').toLowerCase().split('-')[0] === base) return list[j]; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ── 상태 ──────────────────────────────────────────────────────── */
+  var cur = { btn: null, note: null, token: 0, timer: 0, started: false, watchdog: 0 };
+
+  function paint(btn) {
+    var t = T();
+    var tx = btn.querySelector('.vman-tx'), ico = btn.querySelector('.vman-ico');
+    var on = btn.getAttribute('data-on') === '1';
+    if (tx) tx.textContent = on ? t.stop : t.listen;
+    if (ico) ico.textContent = on ? '⏹' : '🔊';
+    btn.setAttribute('aria-label', (on ? '⏹ ' : '🔊 ') + (on ? t.stop : t.listen));
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function relabelAll() {
+    var list = document.querySelectorAll('.vman-btn');
+    for (var i = 0; i < list.length; i++) paint(list[i]);
+    var notes = document.querySelectorAll('.vman-note');
+    for (var j = 0; j < notes.length; j++) { if (!notes[j].hidden) notes[j].textContent = T().no; }
+  }
+
+  function clearTimers() {
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = 0; }
+    if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; }
+  }
+
+  function reset(btn) {
+    if (!btn) return;
+    btn.setAttribute('data-on', '0');
+    paint(btn);
+  }
+
+  function stop(keepNote) {
+    cur.token++;
+    clearTimers();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (cur.btn) reset(cur.btn);
+    cur.btn = null; cur.note = null; cur.started = false;
+    if (!keepNote) {
+      var notes = document.querySelectorAll('.vman-note');
+      for (var i = 0; i < notes.length; i++) notes[i].hidden = true;
+    }
+  }
+
+  function unsupported(btn, note) {
+    stop(false);
+    if (note) { note.textContent = T().no; note.hidden = false; }
+    if (btn) reset(btn);
+  }
+
+  function start(btn, note, panel) {
+    var chunks = grab(panel);
+    if (!chunks.length) return;
+    cur.btn = btn; cur.note = note; cur.started = false;
+    var my = ++cur.token;
+    var code = sayLang(), voice = pickVoice(code), i = 0;
+
+    btn.setAttribute('data-on', '1');
+    paint(btn);
+    if (note) note.hidden = true;
+
+    cur.watchdog = setTimeout(function () {
+      if (my !== cur.token) return;
+      var sy = window.speechSynthesis;
+      if (!cur.started && !(sy && (sy.speaking || sy.pending))) unsupported(btn, note);
+    }, 1800);
+
+    function next() {
+      if (my !== cur.token) return;
+      if (i >= chunks.length) { stop(false); return; }
+      var u;
+      try { u = new window.SpeechSynthesisUtterance(chunks[i++]); }
+      catch (e) { unsupported(btn, note); return; }
+      u.lang = code;
+      if (voice) u.voice = voice;
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      u.onstart = function () { cur.started = true; if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; } };
+      u.onend = function () { if (my !== cur.token) return; cur.timer = setTimeout(next, 110); };
+      u.onerror = function (ev) {
+        if (my !== cur.token) return;
+        var err = (ev && ev.error) || '';
+        if (err === 'interrupted' || err === 'canceled') return;
+        unsupported(btn, note);
+      };
+      try { window.speechSynthesis.speak(u); }
+      catch (e) { unsupported(btn, note); }
+    }
+    next();
+  }
+
+  /* ── 버튼 심기 ─────────────────────────────────────────────────── */
+  function inject() {
+    var panels = document.querySelectorAll('.man-panel, .manb');
+    for (var i = 0; i < panels.length; i++) {
+      (function (panel) {
+        if (panel.querySelector('.vman-bar')) return;
+        var bar = document.createElement('div');
+        bar.className = 'vman-bar';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'vman-btn'; btn.setAttribute('data-on', '0');
+        var ico = document.createElement('span');
+        ico.className = 'vman-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '🔊';
+        var tx = document.createElement('span');
+        tx.className = 'vman-tx'; tx.textContent = T().listen;
+        btn.appendChild(ico); btn.appendChild(tx);
+        btn.setAttribute('aria-label', '🔊 ' + T().listen);
+        btn.setAttribute('aria-pressed', 'false');
+
+        var note = document.createElement('p');
+        note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
+        note.textContent = T().no;
+
+        bar.appendChild(btn); bar.appendChild(note);
+        panel.insertBefore(bar, panel.firstChild);
+        paint(btn);
+
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (btn.getAttribute('data-on') === '1') { stop(false); return; }
+          stop(true);
+          if (!supported()) { unsupported(btn, note); return; }
+          start(btn, note, panel);
+        });
+
+        /* 토글이 닫히면 즉시 정지 */
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (panel.hasAttribute('hidden') && cur.btn === btn) stop(false);
+          }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+        }
+      })(panels[i]);
+    }
+  }
+
+  /* ── 정지 조건: 토글 누름 · 페이지 닫힘 · 탭 전환 ──────────────── */
+  document.addEventListener('click', function (ev) {
+    if (!cur.btn) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.vman-btn')) return;
+    if (t.closest('.man-head, .manh, .tg-head, [aria-controls]')) stop(false);
+  }, true);
+
+  window.addEventListener('pagehide', function () { stop(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') stop(false);
+  });
+  window.addEventListener('beforeunload', function () { stop(false); });
+
+  /* ── 언어 전환 시 문구 갱신 ───────────────────────────────────── */
+  if (window.MutationObserver) {
+    new MutationObserver(function () { relabelAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  window.VoiceManual = {
+    refresh: function () { inject(); relabelAll(); },
+    stop: function () { stop(false); }
+  };
+
+  function boot() { inject(); relabelAll(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- vman:end -->
+
 </body>
 </html>
