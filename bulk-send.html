@@ -1,0 +1,1849 @@
+<!doctype html>
+<html lang="ko" data-wide data-bs-rev="bulk-send-2026-12-19">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>📣 단체 발송 — 단체 문자 0원·단체 카톡 알림톡 비교와 고객 명단 관리 | 피클 스튜디오</title>
+<meta name="description" content="소상공인을 위한 단체 발송 도구입니다. 단체 문자(0원)와 단체 카톡(Make + 알림톡)을 비교하고, 예상 비용 계산기와 고객 명단(직접 입력·붙여넣기·CSV)을 한 화면에서 관리합니다." />
+<meta name="keywords" content="단체 문자, 단체 발송, 알림톡, 친구톡, 카카오 비즈니스 채널, Make, 구글 시트, 소상공인, 피클 스튜디오" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="canonical" href="https://conpartner.github.io/bulk-send.html" />
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#1D4ED8" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
+<meta property="og:title" content="📣 단체 발송 — 단체 문자 0원·단체 카톡 비교와 고객 명단 관리" />
+<meta property="og:description" content="단체 문자는 0원, 단체 카톡은 건당 7~30원. 예상 비용 계산기와 고객 명단을 한 화면에서." />
+<meta property="og:url" content="https://conpartner.github.io/bulk-send.html" />
+<meta property="og:locale" content="ko_KR" />
+<script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
+window.__bserr = [];
+window.addEventListener('error', function (e) { window.__bserr.push(String(e.message || 'error')); });
+window.addEventListener('unhandledrejection', function (e) { window.__bserr.push('promise: ' + String(e.reason)); });
+</script>
+<script src="assets/analytics.js?v=20261218" defer></script>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f9ff;
+    --surface: #ffffff;
+    --card: #ffffff;
+    --card2: #eef4ff;
+    --ink: #101827;
+    --body: #2b3648;
+    --muted: #5c6779;
+    --line: rgba(16, 24, 39, 0.11);
+    --line-strong: rgba(29, 78, 216, 0.18);
+    --accent: #2563eb;
+    --accent2: #1e40af;
+    --accent-soft: #e8f0ff;
+    --accent-line: rgba(37, 99, 235, 0.34);
+    --kakao: #fee500;
+    --kakao-ink: #3c1e1e;
+    --warn: #9a3412;
+    --warn-soft: #fff4e8;
+    --warn-line: #f3c9a6;
+    --ok: #15803d;
+    --ok-soft: #e9f7ee;
+    --no: #a3221b;
+    --no-soft: #fdeceb;
+    --radius: 20px;
+    --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", Pretendard, "Noto Sans KR", "Hiragino Sans", "Yu Gothic", "Malgun Gothic", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; font-size: 17px; }
+  html[data-fs="16"] { font-size: 16px; } html[data-fs="18"] { font-size: 18px; } html[data-fs="19"] { font-size: 19px; }
+  html[data-fs="20"] { font-size: 20px; } html[data-fs="21"] { font-size: 21px; } html[data-fs="22"] { font-size: 22px; }
+  html[data-fs="23"] { font-size: 23px; } html[data-fs="24"] { font-size: 24px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--body); font-family: var(--font); font-size: 1rem;
+    line-height: 1.7; overflow-wrap: break-word; word-break: keep-all;
+    background-image:
+      repeating-linear-gradient(135deg, rgba(37, 99, 235, 0.055) 0 1px, rgba(37, 99, 235, 0) 1px 11px),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0, rgba(246, 249, 255, 0.72) 520px);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  img, svg { max-width: 100%; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  input, textarea, select { font: inherit; color: var(--ink); }
+  a { color: var(--accent2); }
+
+  /* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
+     1행 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO'(누르면 홈페이지 새 창) / 2행 3칸 균등 검정 알약 37px
+     이 앱은 한국어 전용이라 오른쪽 칸은 '한국어' 배지입니다. */
+  .top {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(255, 255, 255, 0.97);
+    -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--line);
+    padding: calc(7px + env(safe-area-inset-top)) 14px 7px;
+  }
+  .top-in { max-width: 700px; margin: 0 auto; display: grid; gap: 8px; min-width: 0; }
+  .tb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .tkback {
+    display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+    text-decoration: none; border: 1px solid rgba(234, 88, 12, 0.34); background: #FFFFFF; border-radius: 999px;
+    padding: 5px 12px 5px 9px; color: #C2410C; font-size: min(0.74rem, 3.5vw); font-weight: 800; line-height: 1.2;
+    white-space: nowrap; letter-spacing: -0.01em; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+  .tkback svg { width: 12px; height: 12px; display: block; flex: 0 0 auto; }
+  .tkback:active { background: #FFF2E8; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; min-width: 0;
+    font-family: var(--mono); font-size: min(0.62rem, 3.05vw); font-weight: 700; letter-spacing: 0.1em; color: #EA580C;
+    background: #FFF2E8; border: 1px solid rgba(234, 88, 12, 0.24); border-radius: 999px;
+    padding: 4px 10px 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
+  }
+  .ctrls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; min-width: 0; }
+  .ctrls > * {
+    min-width: 0; width: 100%; height: 37px; min-height: 37px; max-height: 37px;
+    background: #0B1220; border: 1px solid #0B1220; color: #fff; border-radius: 999px;
+    font-size: min(13px, 3.35vw); font-weight: 800; line-height: 1; letter-spacing: -0.01em;
+    box-shadow: 0 1px 2px rgba(2, 6, 23, 0.14); padding: 0 6px; overflow: hidden; white-space: nowrap;
+  }
+  .pill { display: flex; align-items: center; justify-content: center; cursor: pointer; font-family: inherit; }
+  .pill > .ell { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pill:active { background: #1B2942; border-color: #1B2942; }
+  .pill[aria-pressed="true"] { background: #1B2942; border-color: #1B2942; }
+  .langbadge { display: flex; align-items: center; justify-content: center; cursor: default; }
+  .fsgrp { display: flex; align-items: center; justify-content: center; gap: 1px; padding: 0 2px; }
+  .fsb {
+    flex: 0 0 auto; border: 0; background: transparent; height: 31px; padding: 0 3px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: min(0.76rem, 3.7vw); font-weight: 800; color: #fff; line-height: 1; white-space: nowrap; font-family: inherit;
+  }
+  .fsb i { font-style: normal; font-size: min(0.62rem, 3.2vw); vertical-align: super; margin-left: 1px; }
+  .fsb:active { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+  .fsb:disabled { opacity: 0.34; cursor: default; }
+  .fsv {
+    flex: 0 0 auto; min-width: 1.6em; direction: ltr; text-align: center; font-family: var(--mono);
+    font-size: min(11px, 2.9vw); font-weight: 700; color: #E2E8F0; font-variant-numeric: tabular-nums;
+  }
+
+  .wrap { max-width: 700px; margin: 0 auto; padding: 14px 14px calc(104px + env(safe-area-inset-bottom)); }
+  @media (min-width: 760px) {
+    html[data-wide] .wrap { max-width: 880px; }
+    html[data-wide] .top-in { max-width: 880px; }
+  }
+  .pg-ttl { margin: 4px 0 0; font-size: 1.56rem; line-height: 1.28; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .pg-sub { margin: 6px 0 0; font-size: 0.84rem; font-weight: 700; color: var(--muted); line-height: 1.6; }
+  .quicknote {
+    margin: 12px 0 0; padding: 10px 12px; border: 1.5px solid var(--accent-line); border-radius: 14px;
+    background: var(--accent-soft); color: var(--accent2); font-size: 0.8rem; font-weight: 800; line-height: 1.6;
+  }
+
+  /* ── 접이식 섹션 ───────────────────────────────────────────────────── */
+  .sec {
+    margin: 12px 0 0; background: var(--card); border: 1.5px solid var(--line); border-top: 3px solid var(--accent-line);
+    border-radius: var(--radius); overflow: hidden; box-shadow: 0 1px 0 rgba(16, 24, 39, 0.03);
+  }
+  .sec-hd { display: flex; align-items: flex-start; gap: 9px; width: 100%; border: 0; background: transparent; text-align: left; padding: 13px 14px; }
+  .sec-hd:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: -3px; }
+  .sec-n {
+    flex: 0 0 auto; width: 28px; height: 28px; margin-top: 1px; border-radius: 9px; background: var(--accent-soft); color: var(--accent2);
+    font-size: 0.92rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+  }
+  .sec-ht { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .sec-t { margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--ink); line-height: 1.35; display: block; }
+  .sec-s { margin: 2px 0 0; font-size: 0.76rem; font-weight: 700; color: var(--muted); line-height: 1.45; display: block; }
+  .sec-hd .arw { flex: 0 0 auto; align-self: center; color: var(--muted); font-size: 0.84rem; transition: transform 0.2s; }
+  .sec[data-open="0"] .sec-hd .arw { transform: rotate(-90deg); }
+  .sec-bd { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 0.26s ease; }
+  .sec[data-open="0"] .sec-bd { grid-template-rows: 0fr; }
+  .sec-bd > .sec-in { overflow: hidden; min-height: 0; padding: 0 14px 15px; }
+  .sec[data-open="0"] .sec-bd > .sec-in { padding-top: 0; padding-bottom: 0; }
+
+  /* ── 공통 블록 ─────────────────────────────────────────────────────── */
+  .note { margin: 8px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.6; }
+  .note b { color: var(--ink); }
+  .gcard { margin: 10px 0 0; border: 1.5px solid var(--line); border-radius: 14px; background: var(--bg); padding: 11px 12px; }
+  .gcard:first-child { margin-top: 0; }
+  .gcard-h { display: flex; align-items: flex-start; gap: 7px; font-size: 0.86rem; font-weight: 800; color: var(--ink); line-height: 1.45; }
+  .gico { flex: 0 0 auto; }
+  .gcard p { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.65; color: var(--body); }
+  .gcard p b, .gcard li b { color: var(--accent2); }
+  .plain { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+  .plain li { font-size: 0.8rem; line-height: 1.6; color: var(--body); padding-left: 12px; position: relative; }
+  .plain li::before { content: ""; position: absolute; left: 2px; top: 0.64em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .warnbox {
+    margin: 11px 0 0; padding: 10px 12px; border: 1.5px solid var(--warn-line); border-radius: 13px;
+    background: var(--warn-soft); color: var(--warn); font-size: 0.78rem; font-weight: 700; line-height: 1.6;
+  }
+  .warnbox b { font-weight: 900; }
+  .tipbox { margin: 10px 0 0; padding: 10px 12px; border: 1.5px solid var(--accent-line); border-radius: 13px; background: var(--accent-soft); color: var(--accent2); font-size: 0.78rem; font-weight: 700; line-height: 1.6; }
+
+  /* ── 비교 표 ───────────────────────────────────────────────────────── */
+  .tblwrap { border: 1.5px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .tbl { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 0.74rem; line-height: 1.55; }
+  .tbl th, .tbl td { padding: 8px 6px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .tbl thead th { background: var(--accent-soft); color: var(--accent2); font-size: 0.74rem; font-weight: 800; }
+  .tbl tbody th { font-size: 0.74rem; font-weight: 800; color: var(--ink); background: var(--bg); }
+  .tbl tbody tr:last-child th, .tbl tbody tr:last-child td { border-bottom: 0; }
+  .tbl td b { color: var(--accent2); }
+  .tbl col.c1 { width: 22%; } .tbl col.c2 { width: 39%; } .tbl col.c3 { width: 39%; }
+
+  /* ── 입력 ──────────────────────────────────────────────────────────── */
+  .field { margin-top: 12px; }
+  .lab { display: block; font-size: 0.8rem; font-weight: 800; color: var(--ink); margin: 0 0 5px; }
+  .inp {
+    width: 100%; border: 1.5px solid var(--line-strong); border-radius: 13px; background: var(--surface); color: var(--ink);
+    padding: 11px 12px; font-size: 0.92rem; line-height: 1.55; min-height: 46px; caret-color: var(--accent);
+  }
+  textarea.inp { resize: vertical; min-height: 96px; }
+  .inp::placeholder { color: var(--muted); opacity: 0.78; }
+  .inp:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); outline-offset: 0; }
+  .inrow { display: flex; gap: 8px; align-items: center; min-width: 0; }
+  .inrow > .grow { flex: 1 1 auto; min-width: 0; }
+  .unit { font-size: 0.82rem; font-weight: 800; color: var(--muted); flex: 0 0 auto; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); height: 34px; }
+  .chk { display: flex; align-items: flex-start; gap: 8px; font-size: 0.82rem; font-weight: 700; color: var(--body); margin: 10px 0 0; line-height: 1.5; }
+  .chk input[type="checkbox"] { flex: 0 0 auto; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+  .polnote { margin: 6px 0 0; font-size: 0.74rem; font-weight: 800; color: var(--accent2); line-height: 1.5; }
+  .polnote[hidden] { display: none; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 14px;
+    border: 0; border-radius: 13px; background: var(--accent); color: #fff; font-size: 0.84rem; font-weight: 800;
+    text-decoration: none; text-align: center; line-height: 1.3; box-shadow: 0 5px 14px rgba(37, 99, 235, 0.2); cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost { background: var(--surface); color: var(--accent2); border: 1.5px solid var(--line-strong); box-shadow: none; }
+  .btn.sub { background: var(--accent-soft); color: var(--accent2); border: 1.5px solid var(--accent-line); box-shadow: none; }
+  .btn.sm { min-height: 40px; padding: 6px 11px; font-size: 0.78rem; border-radius: 12px; }
+  .btn.off, .btn[aria-disabled="true"] { background: #c7d0de; color: #fff; box-shadow: none; border-color: transparent; }
+  .btn.block { width: 100%; }
+  .btn.kakao { background: var(--kakao); color: var(--kakao-ink); border: 1.5px solid #e6cf00; box-shadow: none; }
+
+  /* ── 비용 계산기 ───────────────────────────────────────────────────── */
+  .calc { margin: 14px 0 0; border: 1.5px solid var(--accent-line); border-radius: 16px; background: var(--card2); padding: 12px; }
+  .calc-t { margin: 0; font-size: 0.92rem; font-weight: 900; color: var(--accent2); }
+  .calc-out { margin: 12px 0 0; background: #fff; border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 12px; }
+  .cout-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .cout-row + .cout-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+  .cout-k { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+  .cout-v { font-size: 1.22rem; font-weight: 900; color: var(--accent2); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .cout-v.small { font-size: 0.8rem; font-weight: 800; text-align: right; color: var(--ok); }
+  .cout-v.small.paid { color: var(--warn); }
+  .cout-s { margin: 4px 0 0; font-size: 0.74rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── 고객 명단 ─────────────────────────────────────────────────────── */
+  .tog { border: 1.5px solid var(--line); border-radius: 13px; background: var(--bg); margin: 10px 0 0; overflow: hidden; }
+  .tog > summary {
+    cursor: pointer; list-style: none; display: flex; align-items: flex-start; gap: 6px; padding: 11px 12px;
+    font-size: 0.84rem; font-weight: 800; color: var(--ink); line-height: 1.45; min-height: 46px;
+  }
+  .tog > summary::-webkit-details-marker { display: none; }
+  .tog > summary::before { content: "▸"; color: var(--accent); flex: 0 0 auto; line-height: 1.45; }
+  .tog[open] > summary::before { content: "▾"; }
+  .tog > summary:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: -3px; }
+  .tog > .body { padding: 0 12px 12px; border-top: 1px dashed var(--line); }
+  .tog > .body > .note:first-child { margin-top: 9px; }
+
+  .dbhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .dbhead b { font-size: 0.9rem; font-weight: 900; color: var(--ink); }
+  .dbcount { font-size: 0.78rem; font-weight: 800; color: var(--accent2); }
+  .selbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
+  .selbar .chk { margin: 0; }
+  .selbar span { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
+  .dblist { margin: 8px 0 0; display: flex; flex-direction: column; gap: 7px; }
+  .dbrow { display: flex; align-items: flex-start; gap: 9px; border: 1.5px solid var(--line); border-radius: 13px; background: var(--bg); padding: 9px 10px; }
+  .dbchk { flex: 0 0 auto; width: 20px; height: 20px; margin: 3px 0 0; accent-color: var(--accent); }
+  .dbmain { flex: 1 1 auto; min-width: 0; }
+  .dbtop { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; min-width: 0; }
+  .dbname { font-size: 0.9rem; font-weight: 800; color: var(--ink); }
+  .dbphone { font-family: var(--mono); font-size: 0.78rem; font-weight: 700; color: var(--accent2); direction: ltr; unicode-bidi: isolate; }
+  .dbbadges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+  .badge { display: inline-flex; align-items: center; font-size: 0.7rem; font-weight: 800; border-radius: 999px; padding: 1px 8px; border: 1px solid transparent; line-height: 1.5; white-space: nowrap; }
+  .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: #bce0c8; }
+  .badge.no { background: var(--no-soft); color: var(--no); border-color: #f0bdb7; }
+  .badge.st { background: var(--accent-soft); color: var(--accent2); border-color: var(--accent-line); }
+  .badge.done { background: #e7f6ec; color: var(--ok); border-color: #a7dcb9; }
+  .dbmemo { margin: 4px 0 0; font-size: 0.76rem; color: var(--muted); line-height: 1.55; white-space: pre-line; }
+  .delbtn { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font-size: 0.86rem; line-height: 1; }
+  .delbtn:active { background: var(--no-soft); }
+  .empty { margin: 9px 0 0; padding: 14px 12px; border: 2px dashed var(--line-strong); border-radius: 13px; text-align: center; color: var(--muted); font-size: 0.8rem; line-height: 1.6; }
+  .empty[hidden] { display: none; }
+
+  .tlist { margin: 8px 0 0; display: flex; flex-direction: column; gap: 6px; }
+  .trow { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); padding: 7px 9px; min-height: 44px; }
+  .tchk { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--accent); }
+  .tname { flex: 0 0 auto; font-size: 0.84rem; font-weight: 800; color: var(--ink); }
+  .tphone { flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; color: var(--muted); direction: ltr; unicode-bidi: isolate; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .srow { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); padding: 8px 9px; }
+  .sinfo { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+  .sinfo b { font-size: 0.84rem; font-weight: 800; color: var(--ink); line-height: 1.3; }
+  .sinfo span { font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+
+  .prev { margin: 6px 0 0; border: 1.5px solid var(--line-strong); border-radius: 14px; background: #fff; padding: 11px 12px; font-size: 0.88rem; line-height: 1.65; color: var(--ink); white-space: pre-line; min-height: 54px; }
+  .prev.muted { color: var(--muted); }
+  .steps4 { margin: 9px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .steps4 li { border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 9px 11px; }
+  .steps4 b { display: block; font-size: 0.8rem; font-weight: 800; color: var(--accent2); margin-bottom: 2px; }
+  .steps4 span { display: block; font-size: 0.78rem; line-height: 1.6; color: var(--body); }
+
+  /* ── 📖 사용 설명서 · Q&A (전 미니앱 공통 표준) ─────────────────────── */
+  .man {
+    --man-paper: #f7faff; --man-card: #ffffff; --man-line: #d9e3f5; --man-line2: #c3d3ef;
+    --man-ink: #1b2436; --man-body: #3b4659; --man-muted: #667085; --man-soft: #eef4ff;
+    --man-mark: #1e40af; --man-mark-soft: #e3ecff;
+    margin: 12px 0 0; border: 1.5px solid var(--man-line); border-radius: 1.15rem; background: var(--man-card); overflow: hidden;
+  }
+  .man * { box-sizing: border-box; }
+  .man ol, .man ul { list-style: none; margin: 0; padding: 0; }
+  .man p { margin: 0; }
+  .man-head {
+    width: 100%; display: flex; align-items: flex-start; gap: 9px; padding: 13px 14px; margin: 0; border: 0; background: none;
+    font: inherit; color: var(--man-ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .man-head:active { background: var(--man-soft); }
+  .man-head:focus-visible { outline: 3px solid var(--man-line2); outline-offset: -2px; }
+  .man-badge { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; font-size: 1rem; line-height: 1; background: var(--man-mark-soft); border: 1px solid var(--man-line); }
+  .man-ht { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .man-t { font-size: 0.92rem; font-weight: 800; color: var(--man-ink); line-height: 1.35; }
+  .man-s { font-size: 0.74rem; font-weight: 700; color: var(--man-muted); line-height: 1.4; }
+  .man-chev { flex: 0 0 auto; width: 1.05rem; height: 1.05rem; margin-top: 4px; color: var(--man-muted); transition: transform 0.18s ease; }
+  .man-chev svg { width: 100%; height: 100%; display: block; }
+  .man[data-open="1"] .man-chev { transform: rotate(180deg); }
+  .man-panel { padding: 0 14px 15px; border-top: 1px solid var(--man-line); }
+  .man-panel[hidden] { display: none !important; }
+  .man-panel .vman-bar { display: block; margin: 12px 0 12px; }
+  .man-panel .vman-btn { display: flex; width: 100%; justify-content: center; min-height: 44px; border-radius: 13px; border: 1.5px solid var(--accent-line); background: var(--accent-soft); color: var(--accent2); font-size: 0.82rem; font-weight: 800; }
+  .man-panel .vman-btn[data-on="1"] { background: #0B1220; border-color: #0B1220; color: #fff; }
+  .man-h { margin: 0.7rem 0 0; font-size: 0.78rem; font-weight: 900; letter-spacing: 0.03em; color: var(--man-muted); }
+  .man-steps { margin: 0.45rem 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .man-step { display: flex; align-items: flex-start; gap: 8px; border: 1.5px solid var(--man-line); border-radius: 13px; background: var(--man-paper); padding: 9px 11px; }
+  .man-no { flex: 0 0 auto; width: 1.3rem; height: 1.3rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.74rem; font-weight: 800; line-height: 1; background: var(--man-mark); color: #fff; }
+  .man-tx { flex: 1 1 auto; min-width: 0; font-size: 0.8rem; font-weight: 600; line-height: 1.65; color: var(--man-body); }
+  .man-tx b { color: var(--man-ink); font-weight: 900; }
+  .dep { margin-top: 11px; border: 1.5px solid var(--man-line2); border-radius: 13px; background: var(--man-mark-soft); padding: 10px 11px; }
+  .dep b { display: block; font-size: 0.8rem; color: var(--man-mark); font-weight: 800; margin-bottom: 4px; }
+  .dep ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; counter-reset: depn; }
+  .dep ol li { counter-increment: depn; position: relative; padding-left: 16px; font-size: 0.78rem; font-weight: 600; line-height: 1.6; color: var(--man-body); }
+  .dep ol li::before { content: counter(depn) "."; position: absolute; left: 0; font-weight: 800; color: var(--man-mark); }
+  .dep p { margin: 6px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--man-mark); line-height: 1.5; }
+  .man-qas { margin: 0.45rem 0 0; display: flex; flex-direction: column; gap: 9px; }
+  .man-qa { border: 1.5px solid var(--man-line); border-radius: 13px; background: var(--man-paper); padding: 9px 11px; }
+  .man-q { display: flex; align-items: flex-start; gap: 6px; font-size: 0.79rem; font-weight: 800; line-height: 1.5; color: var(--man-ink); }
+  .man-qmk { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; border-radius: 0.3rem; display: grid; place-items: center; font-size: 0.66rem; font-weight: 800; line-height: 1; background: var(--man-mark-soft); color: var(--man-mark); margin-top: 0.1rem; }
+  .man-a { margin: 3px 0 0; padding-left: 1.3rem; font-size: 0.76rem; font-weight: 600; line-height: 1.65; color: var(--man-body); }
+
+  footer.pf { max-width: 700px; margin: 0 auto; padding: 0 14px calc(20px + env(safe-area-inset-bottom)); font-size: 0.72rem; color: var(--muted); line-height: 1.6; text-align: center; }
+  @media (min-width: 760px) { html[data-wide] footer.pf { max-width: 880px; } }
+
+  /* ── 상하 이동 (표준 v2) ───────────────────────────────────────────── */
+  .jump { position: fixed; right: 14px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50; display: flex; flex-direction: column; gap: 8px; }
+  .jump button { width: 44px; height: 40px; border-radius: 13px; border: 1.5px solid var(--line-strong); background: var(--surface); color: var(--accent2); font-size: 0.9rem; font-weight: 900; box-shadow: 0 4px 14px rgba(16, 24, 39, 0.14); }
+  .jump button:disabled { opacity: 0.4; cursor: default; }
+
+  /* ── 토스트 ────────────────────────────────────────────────────────── */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px);
+    background: #0B1220; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 10px 16px; border-radius: 999px;
+    opacity: 0; transition: opacity 0.2s, transform 0.2s; pointer-events: none; z-index: 400; max-width: 88vw; text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 359px) {
+    .pg-ttl { font-size: 1.36rem; }
+    .tbl, .tbl thead th, .tbl tbody th { font-size: 0.68rem; }
+    .sec-t { font-size: 0.92rem; }
+    .sec-n { width: 25px; height: 25px; font-size: 0.84rem; }
+    .cout-v { font-size: 1.08rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="top">
+  <div class="top-in">
+    <div class="tb-top">
+      <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도구함</span></a>
+      <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
+    </div>
+    <div class="ctrls">
+      <button class="pill" type="button" id="foldAll" aria-pressed="false"><span class="ell" id="foldAllTx">모두 펼치기</span></button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" type="button" id="fsDown" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" type="button" id="fsUp" aria-label="가+">가<i>+</i></button>
+      </div>
+      <span class="langbadge" aria-label="언어: 한국어">한국어</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <h1 class="pg-ttl">📣 단체 발송</h1>
+  <p class="pg-sub">단체 문자는 0원, 단체 카톡은 건당 7~30원. 우리 가게에 맞는 방법을 고르고 고객 명단을 한곳에서 관리하세요.</p>
+  <p class="quicknote">① 방법 비교 → ② 비용 계산 → ③ 고객 명단 → ④ 문자 또는 카톡 발송. 각 항목은 눌러서 펼칩니다.</p>
+
+  <!-- ══ 1. 비교 ══ -->
+  <section class="sec" id="secCmp" data-open="0">
+    <button class="sec-hd" type="button" id="secCmpHd" aria-expanded="false" aria-controls="secCmpBd">
+      <span class="sec-n" aria-hidden="true">⚖️</span>
+      <span class="sec-ht"><span class="sec-t">단체 문자(0원) vs 단체 카톡(Make + 알림톡) 한눈에 비교</span><span class="sec-s">비용 · 발송 한도 · 수신 신뢰도/차단 위험 · 필요 준비물 · 추천 상황</span></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="sec-bd" id="secCmpBd"><div class="sec-in">
+      <div class="tblwrap">
+        <table class="tbl">
+          <colgroup><col class="c1" /><col class="c2" /><col class="c3" /></colgroup>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">📱 단체 문자 (0원)</th><th scope="col">💬 단체 카톡 (Make + 알림톡)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">비용</th>
+              <td><b>0원</b><br />휴대폰 요금제에 포함된 문자로 보내면 추가 비용이 없습니다.</td>
+              <td>카카오 채널 개설·유지 <b>0원</b>, Make <b>월 1,000회까지 무료</b>.<br />알림톡 <b>건당 약 7~13원</b>, 친구톡(텍스트·이미지) <b>건당 약 15~30원</b>(선불 충전).</td>
+            </tr>
+            <tr>
+              <th scope="row">발송 한도</th>
+              <td>통신사 스팸 기준 <b>하루 약 500건</b>. 넘으면 차단될 수 있습니다.</td>
+              <td>대행사 약관 안에서 대량 발송이 가능합니다. Make 무료 플랜은 <b>월 1,000회 작업</b>까지이고, 넘으면 Core 플랜 월 약 $9~$10.59입니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">수신 신뢰도 · 차단 위험</th>
+              <td>모르는 번호로 보이면 스팸으로 느끼기 쉽고 차단·신고 위험이 있습니다. 문자 끝에 <b>(무료수신거부)</b> 안내가 필요합니다.</td>
+              <td>카카오톡 <b>채널 이름과 프로필</b>로 표시되어 신뢰도가 높습니다. 단, 광고성 문구는 친구톡으로 보내야 하고 수신거부·차단 위험은 함께 관리해야 합니다.</td>
+            </tr>
+            <tr>
+              <th scope="row">필요 준비물</th>
+              <td>휴대폰만 있으면 됩니다. 가입·사업자등록증·충전이 필요 없습니다.</td>
+              <td>사업자등록증, 카카오 비즈니스 채널, 발송 대행사(솔라피·알리고 등) 선불 충전, 구글 시트, Make 계정.</td>
+            </tr>
+            <tr>
+              <th scope="row">추천 상황</th>
+              <td>수십 명에게 가끔, <b>비용 없이</b> 영업 공지·안부·임시 휴무를 알릴 때.</td>
+              <td>단골 수백 명에게 <b>정기적으로</b> 예약 안내·주문 확인·이벤트·생일 쿠폰을 보낼 때.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">처음에는 📱 단체 문자(0원)로 시작하고, 보내는 분이 100명을 넘고 자주 보낼 일이 생기면 💬 단체 카톡으로 옮기는 순서가 안전합니다.</p>
+    </div></div>
+  </section>
+
+  <!-- ══ 2. 비용 가이드 + 계산기 ══ -->
+  <section class="sec" id="secCost" data-open="0">
+    <button class="sec-hd" type="button" id="secCostHd" aria-expanded="false" aria-controls="secCostBd">
+      <span class="sec-n" aria-hidden="true">💰</span>
+      <span class="sec-ht"><span class="sec-t">발생 비용 &amp; 결제 방식 완벽 가이드 + 예상 비용 계산기</span><span class="sec-s">카카오 채널 0원 · Make 무료/유료 · 대행사 선불 충전 단가</span></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="sec-bd" id="secCostBd"><div class="sec-in">
+      <div class="gcard">
+        <div class="gcard-h"><span class="gico" aria-hidden="true">💛</span><b>카카오 비즈니스 채널 — 개설·유지 0원</b></div>
+        <p>사업자등록증만 있으면 카카오 비즈니스 채널을 무료로 개설하고 계속 무료로 유지합니다. 채널을 만들면 손님에게 채널 이름과 프로필이 표시되어 문자보다 신뢰가 높습니다.</p>
+      </div>
+      <div class="gcard">
+        <div class="gcard-h"><span class="gico" aria-hidden="true">🔁</span><b>Make (자동화 연결) — 월 1,000회 작업까지 무료, 초과 시 Core 플랜 월 약 $9~$10.59</b></div>
+        <p>구글 시트에 명단을 넣고 Make가 한 줄씩 읽어 대행사로 보내는 자동화입니다. 월 1,000회 작업(Operations)까지 <b>무료(0원)</b>이고, 초과하면 Core 플랜 월 약 $9~$10.59를 해외 결제 가능한 신용·체크카드로 등록합니다. 소규모 매장은 무료 플랜만으로 충분합니다.</p>
+      </div>
+      <div class="gcard">
+        <div class="gcard-h"><span class="gico" aria-hidden="true">💳</span><b>카카오톡 발송 대행(솔라피·알리고 등) — 선불 충전식</b></div>
+        <p><b>결제 방식</b>은 선불 충전식입니다. <b>최소 1만 원</b>부터 신용카드·계좌이체·무통장입금으로 예치금을 충전하고 <b>발송한 건수만큼만 차감</b>되며 월 고정비는 0원입니다.</p>
+        <ul class="plain">
+          <li><b>알림톡</b> 건당 약 <b>7~13원</b> (100명 약 700~1,300원). 예약·주문 확인 같은 정보성 안내용이며 <b>템플릿 사전 심사</b>가 필요합니다.</li>
+          <li><b>친구톡(텍스트·이미지)</b> 건당 약 <b>15~30원</b>. 채널 친구 대상 광고·이벤트용입니다.</li>
+        </ul>
+      </div>
+
+      <div class="calc">
+        <h3 class="calc-t">🧮 예상 비용 계산기</h3>
+        <div class="field">
+          <label class="lab" for="calcRange">발송 인원수 (슬라이더로 고르거나 아래에 직접 입력)</label>
+          <input type="range" id="calcRange" min="1" max="2000" step="1" value="100" aria-label="발송 인원수 슬라이더" />
+          <div class="inrow">
+            <input class="inp grow" type="number" id="calcCount" inputmode="numeric" min="1" max="100000" value="100" aria-label="발송 인원수 직접 입력" />
+            <span class="unit">명</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lab" for="calcType">발송 유형</label>
+          <select class="inp" id="calcType">
+            <option value="sms">📱 문자 — 0원</option>
+            <option value="alim" selected>💬 알림톡 — 건당 약 7~13원</option>
+            <option value="ftxt">💬 친구톡 텍스트 — 건당 약 15~25원</option>
+            <option value="fimg">💬 친구톡 이미지 — 건당 약 20~30원</option>
+          </select>
+        </div>
+        <div class="calc-out" id="calcOut" aria-live="polite"></div>
+        <p class="note">대행사 단가는 부가세(VAT) 별도 기준이며 대량 할인·계약 조건에 따라 달라질 수 있습니다. Make는 1명 발송에 작업 1회를 쓰는 것으로 계산했습니다.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ══ 3. 고객 데이터베이스 ══ -->
+  <section class="sec" id="secDb" data-open="0">
+    <button class="sec-hd" type="button" id="secDbHd" aria-expanded="false" aria-controls="secDbBd">
+      <span class="sec-n" aria-hidden="true">👥</span>
+      <span class="sec-ht"><span class="sec-t">고객 데이터베이스(DB) 관리</span><span class="sec-s">직접 입력 · 엑셀·구글 시트 붙여넣기 · CSV 업로드 (이 기기에 저장)</span></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="sec-bd" id="secDbBd"><div class="sec-in">
+      <p class="note" id="dbSummary">저장된 고객 0명 · 수신동의 0명</p>
+
+      <details class="tog" id="togManual">
+        <summary>① ✍️ 직접 입력 — 이름 · 전화번호 · 메모 · 수신동의</summary>
+        <div class="body">
+          <div class="field">
+            <label class="lab" for="inName">이름</label>
+            <input class="inp" id="inName" type="text" autocomplete="off" placeholder="예) 김하늘" />
+          </div>
+          <div class="field">
+            <label class="lab" for="inPhone">전화번호 (숫자만 입력해도 자동으로 하이픈이 붙습니다)</label>
+            <input class="inp" id="inPhone" type="tel" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="예) 02-123-4567 또는 휴대폰 번호" />
+          </div>
+          <div class="field">
+            <label class="lab" for="inMemo">메모 (자동 문장부호·오탈자 검수)</label>
+            <textarea class="inp" id="inMemo" rows="2" placeholder="예) 단골 고객, 점심 메뉴 안내 희망"></textarea>
+            <p class="polnote" id="inMemoNote" role="status" hidden></p>
+          </div>
+          <label class="chk"><input type="checkbox" id="inConsent" checked /> 수신동의 받음 (문자·카톡 받기로 한 분만 체크)</label>
+          <div class="btnrow"><button class="btn block" type="button" id="btnAdd">➕ 명단에 추가</button></div>
+        </div>
+      </details>
+
+      <details class="tog" id="togPaste">
+        <summary>② 📋 엑셀·구글 시트 복사/붙여넣기 — 이름, 전화번호 여러 줄 한 번에</summary>
+        <div class="body">
+          <p class="note">엑셀·구글 시트에서 <b>이름</b>과 <b>전화번호</b> 두 칸을 복사해 아래에 붙여넣으면 한 번에 명단으로 들어갑니다. 탭·쉼표로 구분하며 같은 전화번호는 중복으로 넣지 않습니다.</p>
+          <textarea class="inp" id="pasteBox" rows="4" placeholder="예) 한 줄에 한 명&#10;김하늘	(전화번호)&#10;박서준	(전화번호)"></textarea>
+          <label class="chk"><input type="checkbox" id="pasteConsent" checked /> 붙여넣은 분들은 수신동의를 받은 분들입니다</label>
+          <div class="btnrow"><button class="btn block" type="button" id="btnParse">📋 붙여넣은 명단 불러오기</button></div>
+          <p class="polnote" id="pasteNote" role="status" hidden></p>
+        </div>
+      </details>
+
+      <details class="tog" id="togCsv">
+        <summary>③ 📁 CSV 업로드 &amp; Make·구글 시트 연동용 표준 CSV 템플릿</summary>
+        <div class="body">
+          <p class="note">표준 CSV는 <b>이름,전화번호,수신동의,발송상태</b> 4칸입니다. 구글 시트에 그대로 올리거나 Make의 입력 파일로 쓰고, 이 도구에서 명단을 내보내거나 불러올 때도 같은 형식을 씁니다.</p>
+          <div class="btnrow"><button class="btn sub" type="button" id="btnTemplate">⬇️ 표준 CSV 템플릿 받기</button><button class="btn sub" type="button" id="btnExport">⬆️ 현재 명단 CSV로 내보내기</button></div>
+          <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden />
+          <div class="btnrow"><button class="btn ghost block" type="button" id="btnImport">📂 CSV 파일 불러오기</button></div>
+          <p class="polnote" id="csvNote" role="status" hidden></p>
+          <p class="note" id="csvFileNote"></p>
+          <p class="note">전화번호는 숫자만 적어도 됩니다. 엑셀이 앞의 0을 지우면 셀 서식을 「텍스트」로 바꿔 주세요. 템플릿에는 예시 한 줄이 들어 있습니다.</p>
+        </div>
+      </details>
+
+      <div class="dbhead"><b>고객 명단</b><span class="dbcount" id="dbCount">0명</span></div>
+      <div class="btnrow">
+        <button class="btn sm sub" type="button" id="btnSample">🧪 샘플 5건 불러오기</button>
+        <button class="btn sm ghost" type="button" id="btnClearAll">🗑️ 전체 비우기</button>
+      </div>
+      <div class="selbar">
+        <label class="chk"><input type="checkbox" id="selAll" /> 전체 선택</label>
+        <span id="selCount">선택 0명</span>
+      </div>
+      <div id="dbList" class="dblist"></div>
+      <p class="empty" id="dbEmpty">아직 고객이 없습니다. ① 직접 입력, ② 붙여넣기, ③ CSV, 🧪 샘플 5건 중 하나로 명단을 만들어 보세요.</p>
+    </div></div>
+  </section>
+
+  <!-- ══ 4-①. 단체 문자 ══ -->
+  <section class="sec" id="secSms" data-open="0">
+    <button class="sec-hd" type="button" id="secSmsHd" aria-expanded="false" aria-controls="secSmsBd">
+      <span class="sec-n" aria-hidden="true">①</span>
+      <span class="sec-ht"><span class="sec-t">📱 단체 문자 발송 (0원)</span><span class="sec-s">휴대폰 문자 앱으로 선택한 분에게 보냅니다 · 추가 비용 0원</span></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="sec-bd" id="secSmsBd"><div class="sec-in">
+      <div class="field">
+        <span class="lab">대상자 체크 선택</span>
+        <div class="btnrow" style="margin-top:0">
+          <button class="btn sm sub" type="button" id="smsSelConsent">✅ 수신동의 전체 선택</button>
+          <button class="btn sm ghost" type="button" id="smsSelNone">선택 해제</button>
+        </div>
+        <div id="smsTargets" class="tlist"></div>
+        <p class="note" id="smsTargetCount">선택 0명 · 발송 가능(수신동의) 0명</p>
+      </div>
+      <div class="field">
+        <label class="lab" for="smsBody">문자 내용 ([이름] 을 넣으면 이름으로 바뀝니다)</label>
+        <textarea class="inp" id="smsBody" rows="4" placeholder="예) [이름]님, 오늘 저녁 8시까지 정상 영업합니다."></textarea>
+        <p class="polnote" id="smsPolishNote" role="status" hidden></p>
+        <div class="btnrow">
+          <button class="btn sm sub" type="button" id="smsPolish">✨ 문장 다듬기</button>
+          <button class="btn sm ghost" type="button" id="smsSample">예시 문구 넣기</button>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="smsOptout" checked /> 문자 끝에 <b>(무료수신거부)</b> 안내 문구 넣기</label>
+      <p class="note" id="smsLen">0자</p>
+      <div class="field">
+        <span class="lab">미리보기</span>
+        <div class="prev muted" id="smsPreview">문자 내용을 적으면 여기에 미리보기가 나옵니다.</div>
+      </div>
+      <div class="btnrow">
+        <a class="btn block off" id="btnSmsNext" href="#" role="button" aria-disabled="true">📱 일괄 발송 — 보낼 분을 먼저 체크하세요</a>
+      </div>
+      <p class="note" id="smsProgress">선택한 수신동의 고객 0명</p>
+      <div class="field">
+        <span class="lab">개별 발송</span>
+        <div id="smsList" class="tlist"></div>
+      </div>
+      <div class="warnbox">⚠️ 통신사는 하루 약 <b>500건</b>을 넘는 문자를 스팸으로 차단할 수 있습니다. 수신동의를 받은 분에게만, 꼭 필요한 안내만 보내세요.</div>
+      <details class="tog" id="togShortcut">
+        <summary>🍎 아이폰 단축어 연동 안내 — 여러 명에게 연달아 보내기</summary>
+        <div class="body">
+          <ol class="steps4">
+            <li><b>1. 단축어 앱에서 새 단축어 만들기</b><span>아이폰 「단축어」 앱 → 오른쪽 위 + → 「동작 추가」에서 「메시지 보내기」를 고릅니다.</span></li>
+            <li><b>2. 받는 사람과 내용 넣기</b><span>받는 사람 칸에 명단의 번호를 하나씩 넣고, 내용 칸에 위 문자 문구를 붙여넣습니다. [이름]은 그분 이름으로 바꿔 넣습니다.</span></li>
+            <li><b>3. 실행하고 보내기</b><span>실행하면 메시지 앱이 열리고 「보내기」만 누르면 됩니다. 여러 명은 「반복」 동작으로 명단을 돌리거나, 이 화면의 「일괄 발송 — 다음 1명에게 보내기」를 차례로 누르는 방법이 가장 확실합니다.</span></li>
+            <li><b>4. 하루 발송량 지키기</b><span>통신사 스팸 기준(하루 약 500건)에 걸리지 않도록 하루 발송량을 나눠 보내세요.</span></li>
+          </ol>
+        </div>
+      </details>
+    </div></div>
+  </section>
+
+  <!-- ══ 4-②. 단체 카톡 ══ -->
+  <section class="sec" id="secKakao" data-open="0">
+    <button class="sec-hd" type="button" id="secKakaoHd" aria-expanded="false" aria-controls="secKakaoBd">
+      <span class="sec-n" aria-hidden="true">②</span>
+      <span class="sec-ht"><span class="sec-t">💬 단체 카톡 발송 (Make + 알림톡)</span><span class="sec-s">카카오 채널 0원 → 선불 충전 → 구글 시트 4칸 → Make 연결</span></span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="sec-bd" id="secKakaoBd"><div class="sec-in">
+      <details class="tog" id="togKakaoGuide">
+        <summary>🗺️ 4단계 설정 가이드 — 채널 개설부터 Make 연결까지</summary>
+        <div class="body">
+          <ol class="steps4">
+            <li><b>1단계 · 카카오 비즈니스 채널 개설 (0원)</b><span>사업자등록증을 준비해 카카오 비즈니스 채널을 무료로 만듭니다. 개설·유지 비용은 0원입니다.</span></li>
+            <li><b>2단계 · 발송 대행사 선불 충전</b><span>솔라피·알리고 같은 발송 대행사에 최소 1만 원부터 충전합니다. 알림톡 7~13원, 친구톡 15~30원이며, 알림톡은 정보성 템플릿을 미리 심사받습니다.</span></li>
+            <li><b>3단계 · 구글 시트 4칸 DB 연동</b><span>③에서 받은 표준 CSV 템플릿(<b>이름,전화번호,수신동의,발송상태</b>)을 구글 시트에 올립니다. 열 제목과 순서는 바꾸지 마세요.</span></li>
+            <li><b>4단계 · Make 시나리오 연결</b><span>Make에서 Google Sheets(새 행) → 발송 대행사 모듈 순서로 시나리오를 만들고, 발송상태를 「발송함」으로 바꾸는 단계를 넣습니다. 월 1,000회 작업까지 무료입니다.</span></li>
+          </ol>
+        </div>
+      </details>
+
+      <div class="field">
+        <label class="lab" for="kakaoBody">템플릿 문구 작성 ([이름] 치환 · 정보성 안내 문구)</label>
+        <textarea class="inp" id="kakaoBody" rows="4" placeholder="예) [이름]님, 예약하신 시간을 알려드립니다."></textarea>
+        <p class="polnote" id="kakaoPolishNote" role="status" hidden></p>
+        <div class="btnrow">
+          <button class="btn sm sub" type="button" id="kakaoPolish">✨ 문장 다듬기</button>
+          <button class="btn sm sub" type="button" id="kakaoCopy">📋 복사</button>
+          <button class="btn sm ghost" type="button" id="kakaoSample">예시 문구 넣기</button>
+        </div>
+      </div>
+      <p class="note" id="kakaoLen">0자</p>
+      <div class="field">
+        <span class="lab">미리보기</span>
+        <div class="prev muted" id="kakaoPreview">템플릿 문구를 적으면 [이름]이 이름으로 바뀐 미리보기가 나옵니다.</div>
+      </div>
+      <div class="warnbox">💬 알림톡은 <b>정보성 템플릿</b>만 심사를 통과합니다. 혜택·할인·이벤트처럼 광고성 문구는 <b>친구톡</b>으로 보내야 합니다.</div>
+    </div></div>
+  </section>
+
+  <!-- ══ 사용 설명서 · Q&A ══ -->
+  <section class="man" id="man" data-man="bulk-send" data-open="0">
+    <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel">
+      <span class="man-badge" aria-hidden="true">📖</span>
+      <span class="man-ht">
+        <span class="man-t">사용 설명서 · Q&amp;A</span>
+        <span class="man-s">3단계 사용법과 자주 묻는 질문</span>
+      </span>
+      <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    </button>
+    <div class="man-panel" id="manPanel" hidden>
+      <p class="man-h">3단계 간단 사용법</p>
+      <ol class="man-steps">
+        <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>고객 명단을 만듭니다.</b> ① 직접 입력, ② 엑셀·구글 시트 붙여넣기, ③ CSV 불러오기 중 편한 방법을 쓰고, 수신동의 여부를 꼭 체크합니다.</span></li>
+        <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>보낼 분을 체크하고 방법을 고릅니다.</b> 📱 단체 문자(0원)는 휴대폰 문자 앱으로 보내고, 💬 단체 카톡은 Make와 알림톡으로 보냅니다.</span></li>
+        <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>문구를 다듬고 보냅니다.</b> ✨ 문장 다듬기를 누르면 문장부호와 흔한 오타를 고쳐 주고, 미리보기에서 [이름]이 이름으로 바뀐 모습을 확인한 뒤 보냅니다.</span></li>
+      </ol>
+      <div class="dep">
+        <b>핵심 팁</b>
+        <ol>
+          <li>처음에는 0원인 단체 문자로 시작하고, 보낼 분이 100명을 넘고 자주 보낼 일이 생기면 단체 카톡으로 옮기세요.</li>
+          <li>명단은 이 기기 브라우저에만 저장됩니다. ③ CSV의 「현재 명단 CSV로 내보내기」로 백업해 두세요.</li>
+          <li>수신동의를 받은 분에게만 보내고, 문자 끝에 (무료수신거부) 안내를 넣으세요.</li>
+        </ol>
+        <p>통신사 스팸 기준은 하루 약 500건입니다.</p>
+      </div>
+      <p class="man-h">자주 묻는 질문</p>
+      <div class="man-qas">
+        <div class="man-qa">
+          <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>넣은 명단은 어디에 저장되나요?</span></div>
+          <p class="man-a">서버가 아니라 이 기기 브라우저(localStorage)에만 저장됩니다. 로그인도 없고 명단이 기기 밖으로 나가지 않습니다.</p>
+        </div>
+        <div class="man-qa">
+          <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>기기를 바꾸거나 잘못 지우면 어떻게 복구하나요?</span></div>
+          <p class="man-a">③ CSV의 「현재 명단 CSV로 내보내기」로 파일을 받아 두고, 새 기기에서 「CSV 파일 불러오기」로 다시 넣으면 됩니다. 브라우저 기록을 지우면 저장된 명단도 사라지니 중요한 명단은 꼭 CSV로 백업하세요.</p>
+        </div>
+        <div class="man-qa">
+          <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>실제로 얼마가 드나요?</span></div>
+          <p class="man-a">단체 문자는 휴대폰 요금제에 포함된 문자로 보내면 0원입니다. 알림톡은 건당 약 7~13원, 친구톡(텍스트·이미지)은 건당 약 15~30원이고 대행사 예치금에서 차감됩니다. Make는 월 1,000회까지 무료이고 초과 시 Core 플랜 월 약 $9~$10.59입니다. 예상 비용 계산기에서 바로 계산해 보세요.</p>
+        </div>
+        <div class="man-qa">
+          <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>수신거부·스팸 차단은 어떻게 피하나요?</span></div>
+          <p class="man-a">꼭 수신동의를 받은 분에게만 보내고, 문자 끝에 (무료수신거부) 안내를 넣으세요. 통신사는 하루 약 500건을 넘는 문자를 차단할 수 있으니 하루 발송량을 나눠 보내세요. 알림톡은 정보성 템플릿 심사를 통과해야 합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="pf">
+    피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」<br />
+    고객 명단과 문구는 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.
+  </footer>
+</div>
+
+<div class="jump">
+  <button type="button" id="jumpTop" aria-label="맨 위">⌃</button>
+  <button type="button" id="jumpBottom" aria-label="맨 아래">⌄</button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var store = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ══════════════════ 자동 문장부호·오탈자 검수 (개발 표준 2-9 · 음성 메모장 VM.polish 와 같은 규칙) ══════════════════ */
+  var POLISH_RULES = [
+    [/않돼/g, "안 돼"],
+    [/않되(?=$|[\s.,?!…~)\]"'」』])/g, "안 돼"],
+    [/않되/g, "안 되"],
+    [/않됩/g, "안 됩"], [/않된/g, "안 된"], [/않될/g, "안 될"], [/않됨/g, "안 됨"],
+    [/안돼/g, "안 돼"],
+    [/안되요/g, "안 돼요"],
+    [/안되서/g, "안 돼서"],
+    [/안되(?=$|[\s.,?!…~)\]"'」』])/g, "안 돼"],
+    [/안되/g, "안 되"],
+    [/안됩/g, "안 됩"], [/안된/g, "안 된"], [/안될/g, "안 될"], [/안됨/g, "안 됨"], [/안됌/g, "안 됨"],
+    [/되요/g, "돼요"],
+    [/됬/g, "됐"],
+    [/됀/g, "된"],
+    [/됌/g, "됨"],
+    [/할께/g, "할게"], [/갈께/g, "갈게"], [/볼께/g, "볼게"], [/줄께/g, "줄게"],
+    [/드릴께/g, "드릴게"], [/올께/g, "올게"], [/먹을께/g, "먹을게"], [/들릴께/g, "들릴게"],
+    [/살께/g, "살게"], [/있을께/g, "있을게"], [/할껄/g, "할걸"],
+    [/몇일/g, "며칠"],
+    [/금새/g, "금세"],
+    [/어떻해/g, "어떡해"],
+    [/어의없/g, "어이없"],
+    [/설레임/g, "설렘"],
+    [/웬지/g, "왠지"],
+    [/왠만하면/g, "웬만하면"],
+    [/일일히/g, "일일이"],
+    [/마춰/g, "맞춰"], [/마추/g, "맞추"],
+    [/역활/g, "역할"],
+    [/갯수/g, "개수"],
+    [/오랫만/g, "오랜만"],
+    [/하십시요/g, "하십시오"],
+    [/뵈요/g, "봬요"],
+    [/할려고/g, "하려고"], [/갈려고/g, "가려고"], [/볼려고/g, "보려고"],
+    [/않해/g, "안 해"], [/않하고/g, "안 하고"], [/않하다/g, "안 하다"], [/않할/g, "안 할"],
+    [/있슴/g, "있음"], [/없슴/g, "없음"]
+  ];
+
+  function polishQuestion(body) {
+    var t = String(body || "").replace(/[\s"')\]}>」』]+$/, "");
+    if (!t) return false;
+    if (/(?:어머니|언니|할머니|아줌마|고모|이모|아까)$/.test(t)) return false;
+    if (/(?:까|나요|가요|은지|는지|인지|냐|니|어때|뭐야|뭐지|뭐니|뭐냐|뭐요|뭐예요|얼마|얼마야|얼마지|얼마요|얼마나|어디|어디야|어디지|어디요|어디예요|언제|언제야|언제지|언제요|언제예요|누구|누구야|누구지|누구니|누구냐|누구요|누구예요|왜|왜요|왜지|왜야|무슨|어떻게|어떤지|어느|맞지|맞나요|맞나|있나|있나요|없나|없나요|할래|할래요|줄래|줄래요|인가요|일까요|할까요|될까요|을까|ㄹ까|을래|ㄹ래|거니|거냐|건가요|건가|인지요|는지요|던가요|던가|는가요|는가|은가요|은가|몇\s?(?:시|개|명|번|원|살|층|월|일|년)(?:야|지|요|이야|인가요|인가|예요)?)$/.test(t)) return true;
+    if (/(?:는지|인지|던지)/.test(t) || /(?:모르겠|알\s*겠|상관없|괜찮)/.test(t)) return false;
+    return /(^|\s)(?:뭐|뭘|뭐가|누가|누구|왜|어디서|어디|언제|얼마나|얼마|어떻게|무슨)(?=\s|$|[?.!])/.test(t);
+  }
+
+  function polishPunct(text, count) {
+    var lines = String(text).split("\n");
+    for (var li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      if (!line || !/[가-힣A-Za-z]/.test(line)) continue;
+      var segs = [], start = 0, i = 0;
+      while (i < line.length) {
+        var ch = line.charAt(i);
+        if (ch === "." || ch === "?" || ch === "!" || ch === "…" || ch === "。") {
+          var j = i;
+          while (j + 1 < line.length && /[.!?…。]/.test(line.charAt(j + 1))) j++;
+          var next = line.charAt(j + 1);
+          var boundary = (ch === ".") ? (!next || /\s/.test(next)) : true;
+          if (boundary) { segs.push(line.slice(start, j + 1)); start = j + 1; }
+          i = j + 1;
+        } else i++;
+      }
+      if (start < line.length) segs.push(line.slice(start));
+      var out = "";
+      for (var k = 0; k < segs.length; k++) {
+        var seg = segs[k];
+        var m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        var lead = m[1], body = m[2], tail = m[3];
+        if (body && !/[.!?…。~)\]}""'」』ㅋㅎ,:;\-]$/.test(body) && !/^(?:https?:\/\/|www\.)/i.test(body)) {
+          var last = body.charCodeAt(body.length - 1);
+          if (last < 0xD800 && !(last >= 0x2190 && last <= 0x2BFF)) {
+            out += lead + body + (polishQuestion(body) ? "?" : ".") + tail;
+            count.punct += 1;
+            continue;
+          }
+        }
+        out += seg;
+      }
+      lines[li] = out;
+    }
+    return lines.join("\n");
+  }
+
+  function polish(src) {
+    var t = String(src == null ? "" : src);
+    var count = { typo: 0, punct: 0 };
+    var i, re;
+    for (i = 0; i < POLISH_RULES.length; i++) {
+      re = POLISH_RULES[i][0];
+      t = t.replace(re, (function (to) {
+        return function (m) { if (m !== to) count.typo += 1; return to; };
+      })(POLISH_RULES[i][1]));
+    }
+    t = t.replace(/바래(?![다진졌져ㅆ])/g, function (m, off, str) {
+      var pre = str.slice(Math.max(0, off - 4), off);
+      if (/(?:색|빛|햇볕|햇빛|옅|옷)\s*이?\s*$/.test(pre)) return m;
+      count.typo += 1;
+      return "바라";
+    });
+    t = t.replace(/[ \t]+/g, " ").replace(/[ \t]*\n[ \t]*/g, "\n");
+    t = t.replace(/([가-힣A-Za-z0-9])\s+([,.?!…])/g, function (m, a, b) { count.typo += 1; return a + b; });
+    t = t.replace(/,{2,}/g, function () { count.typo += 1; return ","; });
+    t = t.replace(/…{2,}/g, function () { count.typo += 1; return "…"; });
+    t = t.replace(/\.{4,}/g, function () { count.typo += 1; return "…"; });
+    t = t.split("\n").map(function (s) { return s.replace(/^\s+|\s+$/g, ""); }).join("\n");
+    t = polishPunct(t, count);
+    t = t.replace(/[ \t]+/g, " ").replace(/[ \t]*\n[ \t]*/g, "\n").replace(/^\s+|\s+$/g, "");
+    return { text: t, fixes: count.typo + count.punct, typo: count.typo, punct: count.punct };
+  }
+
+  function polishNoteText(r, force) {
+    if (r.fixes > 0) return "✨ 자동 다듬기 " + r.fixes + "건 (문장부호 " + r.punct + " · 오탈자·띄어쓰기 " + r.typo + ")";
+    return force ? "✨ 다듬을 내용이 없습니다." : "";
+  }
+  function runPolish(el, noteEl, onChange, force) {
+    var r = polish(el.value);
+    if (r.text !== el.value) el.value = r.text;
+    if (noteEl) {
+      var msg = polishNoteText(r, force);
+      /* blur(force=false)에서 다듬을 것이 없으면 안내를 그대로 둔다 — 안내가 사라지며 버튼이 움직여 클릭이 빗나가는 것을 막는다 */
+      if (msg) { noteEl.hidden = false; noteEl.textContent = msg; }
+      else if (force) { noteEl.hidden = false; noteEl.textContent = '✨ 다듬을 내용이 없습니다.'; }
+    }
+    if (onChange) onChange(r);
+    return r;
+  }
+  function bindPolish(el, noteEl, onChange) {
+    if (!el) return;
+    el.addEventListener('compositionstart', function () { el.dataset.composing = '1'; });
+    el.addEventListener('compositionend', function () { delete el.dataset.composing; });
+    el.addEventListener('blur', function () {
+      if (el.dataset.composing === '1') return;
+      runPolish(el, noteEl, onChange, false);
+    });
+  }
+
+  /* ══════════════════ 전화번호 자동 하이픈 ══════════════════ */
+  function fmtPhone(v) {
+    var d = String(v || '').replace(/\D/g, '');
+    if (d.slice(0, 2) === '82') d = '0' + d.slice(2);
+    d = d.slice(0, 11);
+    if (d.length <= 3) return d;
+    var a = d.slice(0, 2) === '02' ? 2 : 3;
+    if (d.length <= a + 4) return d.slice(0, a) + '-' + d.slice(a);
+    return d.slice(0, a) + '-' + d.slice(a, a + 4) + '-' + d.slice(a + 4);
+  }
+
+  /* ══════════════════ 상태 · 저장 ══════════════════ */
+  var DB_KEY = 'pickle.bulksend.db', SEL_KEY = 'pickle.bulksend.sel', SMS_KEY = 'pickle.bulksend.sms',
+      KAKAO_KEY = 'pickle.bulksend.kakao', OPT_KEY = 'pickle.bulksend.optout', FS_KEY = 'pickle.bulksend.fs';
+  var db = [];
+  var selected = {};
+
+  function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function normStatus(s) { return String(s || '').indexOf('발송') >= 0 ? '발송함' : '대기'; }
+  function normContact(c) {
+    var cs = c.consent;
+    var consent = (cs === true || cs === 1 || cs === '1' || cs === '동의' || cs === 'Y' || cs === 'y' || cs === 'true' || cs === '받음');
+    return {
+      id: String(c.id || uid()), name: String(c.name || '').trim() || '고객', phone: fmtPhone(c.phone),
+      memo: String(c.memo || ''), consent: consent, status: normStatus(c.status)
+    };
+  }
+  function loadDb() {
+    db = [];
+    try {
+      var raw = JSON.parse(store.get(DB_KEY) || '[]');
+      if (Array.isArray(raw)) raw.forEach(function (c) { if (c && c.phone) db.push(normContact(c)); });
+    } catch (e) { db = []; }
+    try {
+      var s = JSON.parse(store.get(SEL_KEY) || '{}');
+      selected = (s && typeof s === 'object') ? s : {};
+    } catch (e) { selected = {}; }
+    var ids = {}; db.forEach(function (c) { ids[c.id] = 1; });
+    for (var k in selected) { if (!ids[k]) delete selected[k]; }
+  }
+  function saveDb() { store.set(DB_KEY, JSON.stringify(db)); }
+  function saveSel() { store.set(SEL_KEY, JSON.stringify(selected)); }
+
+  function addContacts(list, defaultConsent) {
+    var existing = {};
+    db.forEach(function (c) { existing[String(c.phone).replace(/\D/g, '')] = 1; });
+    var added = 0, dup = 0, invalid = 0;
+    (list || []).forEach(function (item) {
+      if (!item) return;
+      var name = String(item.name == null ? '' : item.name).trim();
+      var digits = String(item.phone == null ? '' : item.phone).replace(/\D/g, '');
+      if (digits.slice(0, 2) === '82') digits = '0' + digits.slice(2);
+      if (digits.length < 8) { invalid++; return; }
+      if (existing[digits]) { dup++; return; }
+      var consent = (typeof item.consent === 'boolean') ? item.consent : !!defaultConsent;
+      db.push({ id: uid(), name: name || '고객', phone: fmtPhone(digits), memo: String(item.memo || ''),
+        consent: consent, status: (item.status === '발송함' ? '발송함' : '대기') });
+      existing[digits] = 1; added++;
+    });
+    if (added) { saveDb(); renderAll(); }
+    return { added: added, dup: dup, invalid: invalid };
+  }
+  function deleteContact(id) {
+    db = db.filter(function (c) { return c.id !== id; });
+    delete selected[id];
+    saveDb(); saveSel(); renderAll();
+  }
+  function markSent(id) {
+    var c = db.filter(function (x) { return x.id === id; })[0];
+    if (!c || c.status === '발송함') return;
+    c.status = '발송함'; saveDb(); renderAll();
+  }
+
+  function isSel(id) { return !!selected[id]; }
+  function toggleSel(id, on) { if (on) selected[id] = 1; else delete selected[id]; saveSel(); renderAll(); }
+  function selectedContacts() { return db.filter(function (c) { return isSel(c.id); }); }
+  function selectedConsent() { return db.filter(function (c) { return isSel(c.id) && c.consent; }); }
+
+  /* ══════════════════ 토스트 ══════════════════ */
+  var toastT = null;
+  function toast(msg) {
+    var el = $('#toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('on');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function () { el.classList.remove('on'); }, 2800);
+  }
+
+  /* ══════════════════ 예상 비용 계산기 ══════════════════ */
+  var MAKE_FREE = 1000;
+  var RATES = {
+    sms: { lo: 0, hi: 0 }, alim: { lo: 7, hi: 13 }, ftxt: { lo: 15, hi: 25 }, fimg: { lo: 20, hi: 30 }
+  };
+  function fnum(n) { return Number(n).toLocaleString('ko-KR'); }
+  function calcCost(count, type) {
+    var r = RATES[type] || RATES.sms;
+    count = Math.max(0, Math.floor(Number(count) || 0));
+    return {
+      count: count, type: type, lo: count * r.lo, hi: count * r.hi, rateLo: r.lo, rateHi: r.hi,
+      makePaid: (type !== 'sms') && count > MAKE_FREE, makeOps: count
+    };
+  }
+  function renderCalc() {
+    var ci = $('#calcCount'), ty = $('#calcType'), out = $('#calcOut');
+    if (!ci || !ty || !out) return;
+    var count = Math.floor(Number(ci.value) || 0);
+    if (count < 1) count = 1;
+    if (count > 100000) count = 100000;
+    var type = ty.value;
+    var c = calcCost(count, type);
+    var amount, sub, makeTxt, makeCls;
+    if (type === 'sms') {
+      amount = '0원';
+      sub = '휴대폰 문자 앱으로 보내 추가 비용이 없습니다. (요금제에 포함된 문자 기준)';
+      makeTxt = '사용 안 함 — Make 없이 휴대폰 문자 앱으로 보내므로 0원';
+      makeCls = 'free';
+    } else {
+      amount = (c.lo === c.hi ? fnum(c.lo) : fnum(c.lo) + '~' + fnum(c.hi)) + '원';
+      sub = fnum(count) + '명 × 건당 ' + c.rateLo + '~' + c.rateHi + '원 · 대행사 선불 예치금에서 차감';
+      if (!c.makePaid) { makeTxt = '무료 플랜 범위 안 (월 1,000회까지 0원) · ' + fnum(count) + '회 / 1,000회'; makeCls = 'free'; }
+      else { makeTxt = '무료 한도 초과 — Core 플랜 월 약 $9~$10.59 · ' + fnum(count) + '회'; makeCls = 'paid'; }
+    }
+    out.textContent = '';
+    var l1 = document.createElement('div'); l1.className = 'cout-row';
+    var k1 = document.createElement('span'); k1.className = 'cout-k'; k1.textContent = '총 예상 실비';
+    var v1 = document.createElement('b'); v1.className = 'cout-v'; v1.id = 'calcTotal'; v1.textContent = amount;
+    l1.appendChild(k1); l1.appendChild(v1);
+    var s1 = document.createElement('p'); s1.className = 'cout-s'; s1.id = 'calcSub'; s1.textContent = sub;
+    var l2 = document.createElement('div'); l2.className = 'cout-row';
+    var k2 = document.createElement('span'); k2.className = 'cout-k'; k2.textContent = 'Make (자동화)';
+    var v2 = document.createElement('b'); v2.className = 'cout-v small ' + makeCls; v2.id = 'calcMake'; v2.textContent = makeTxt;
+    l2.appendChild(k2); l2.appendChild(v2);
+    out.appendChild(l1); out.appendChild(s1); out.appendChild(l2);
+  }
+  function syncCalcCount(from) {
+    var ci = $('#calcCount'), rg = $('#calcRange');
+    var n = Math.floor(Number(ci.value) || 0);
+    if (n < 1) n = 1;
+    if (n > 100000) n = 100000;
+    if (from === 'number') { rg.value = String(Math.min(2000, Math.max(1, n))); }
+    renderCalc();
+  }
+
+  /* ══════════════════ 고객 명단 화면 ══════════════════ */
+  function renderDbList() {
+    var box = $('#dbList'); if (!box) return;
+    box.textContent = '';
+    db.forEach(function (c) {
+      var row = document.createElement('div'); row.className = 'dbrow'; row.setAttribute('data-id', c.id);
+      var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'dbchk'; cb.checked = isSel(c.id);
+      cb.setAttribute('aria-label', c.name + ' 선택');
+      cb.addEventListener('change', function () { toggleSel(c.id, cb.checked); });
+      var main = document.createElement('div'); main.className = 'dbmain';
+      var top = document.createElement('div'); top.className = 'dbtop';
+      var nm = document.createElement('b'); nm.className = 'dbname'; nm.textContent = c.name;
+      var ph = document.createElement('span'); ph.className = 'dbphone'; ph.textContent = c.phone;
+      top.appendChild(nm); top.appendChild(ph);
+      var badges = document.createElement('div'); badges.className = 'dbbadges';
+      var b1 = document.createElement('span'); b1.className = 'badge ' + (c.consent ? 'ok' : 'no'); b1.textContent = c.consent ? '수신동의' : '미동의';
+      var b2 = document.createElement('span'); b2.className = 'badge ' + (c.status === '발송함' ? 'done' : 'st'); b2.textContent = c.status;
+      badges.appendChild(b1); badges.appendChild(b2);
+      main.appendChild(top); main.appendChild(badges);
+      if (c.memo) { var mm = document.createElement('p'); mm.className = 'dbmemo'; mm.textContent = c.memo; main.appendChild(mm); }
+      var del = document.createElement('button'); del.type = 'button'; del.className = 'delbtn';
+      del.setAttribute('aria-label', c.name + ' 삭제'); del.textContent = '🗑️';
+      del.addEventListener('click', function () { deleteContact(c.id); toast(c.name + '님을 명단에서 지웠습니다.'); });
+      row.appendChild(cb); row.appendChild(main); row.appendChild(del);
+      box.appendChild(row);
+    });
+    var empty = $('#dbEmpty'); if (empty) empty.hidden = db.length > 0;
+    var cons = db.filter(function (c) { return c.consent; }).length;
+    var sum = $('#dbSummary'); if (sum) sum.textContent = '저장된 고객 ' + db.length + '명 · 수신동의 ' + cons + '명';
+    var cnt = $('#dbCount'); if (cnt) cnt.textContent = db.length + '명';
+    var selN = db.filter(function (c) { return isSel(c.id); }).length;
+    var sc = $('#selCount'); if (sc) sc.textContent = '선택 ' + selN + '명';
+    var all = $('#selAll');
+    if (all) { all.checked = db.length > 0 && selN === db.length; all.indeterminate = selN > 0 && selN < db.length; all.disabled = db.length === 0; }
+  }
+
+  function smsHref(phone, body) {
+    var ios = /iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+    return 'sms:' + String(phone).replace(/[^\d+]/g, '') + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body);
+  }
+  function smsBodyValue() { var el = $('#smsBody'); return el ? el.value : ''; }
+  function composeSms(c) {
+    var body = smsBodyValue().replace(/\[이름\]/g, (c && c.name) ? c.name : '고객');
+    var opt = $('#smsOptout');
+    if (opt && opt.checked) body = body.replace(/\s+$/, '') + '\n(무료수신거부)';
+    return body;
+  }
+
+  function renderTargets() {
+    var tbox = $('#smsTargets');
+    if (tbox) {
+      tbox.textContent = '';
+      if (!db.length) {
+        var pe = document.createElement('p'); pe.className = 'note'; pe.textContent = '명단이 비어 있습니다. 위 ③ 고객 데이터베이스에서 먼저 명단을 만들어 주세요.';
+        tbox.appendChild(pe);
+      }
+      db.forEach(function (c) {
+        var lab = document.createElement('label'); lab.className = 'trow';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'tchk'; cb.checked = isSel(c.id);
+        cb.setAttribute('aria-label', c.name + ' 선택');
+        cb.addEventListener('change', function () { toggleSel(c.id, cb.checked); });
+        var nm = document.createElement('span'); nm.className = 'tname'; nm.textContent = c.name;
+        var ph = document.createElement('span'); ph.className = 'tphone'; ph.textContent = c.phone;
+        var bd = document.createElement('span'); bd.className = 'badge ' + (c.consent ? 'ok' : 'no'); bd.textContent = c.consent ? '동의' : '미동의';
+        lab.appendChild(cb); lab.appendChild(nm); lab.appendChild(ph); lab.appendChild(bd);
+        tbox.appendChild(lab);
+      });
+    }
+
+    var lbox = $('#smsList');
+    if (lbox) {
+      lbox.textContent = '';
+      var sc = selectedConsent();
+      if (!sc.length) {
+        var pn = document.createElement('p'); pn.className = 'note';
+        pn.textContent = '선택한 수신동의 고객이 없습니다. 위 대상자에서 보낼 분을 체크해 주세요.';
+        lbox.appendChild(pn);
+      }
+      sc.forEach(function (c) {
+        var row = document.createElement('div'); row.className = 'srow';
+        var info = document.createElement('div'); info.className = 'sinfo';
+        var b = document.createElement('b'); b.textContent = c.name;
+        var sp = document.createElement('span'); sp.textContent = c.phone + ' · ' + c.status;
+        info.appendChild(b); info.appendChild(sp);
+        var a = document.createElement('a'); a.className = 'btn sm sub'; a.setAttribute('data-smssend', c.id);
+        a.textContent = '📱 문자 보내기';
+        a.href = smsHref(c.phone, composeSms(c));
+        row.appendChild(info); row.appendChild(a);
+        lbox.appendChild(row);
+      });
+    }
+  }
+
+  function updateSmsUi() {
+    var selC = selectedConsent(), selAllC = selectedContacts();
+    var tc = $('#smsTargetCount');
+    if (tc) tc.textContent = '선택 ' + selAllC.length + '명 · 발송 가능(수신동의) ' + selC.length + '명' +
+      (selAllC.length > selC.length ? ' · 수신동의 없어 제외 ' + (selAllC.length - selC.length) + '명' : '');
+
+    var raw = smsBodyValue();
+    var pt = selC[0] || selAllC[0] || db[0] || null;
+    var pv = $('#smsPreview');
+    if (pv) {
+      if (!raw.trim()) { pv.className = 'prev muted'; pv.textContent = '문자 내용을 적으면 여기에 미리보기가 나옵니다.'; }
+      else {
+        pv.className = 'prev';
+        pv.textContent = composeSms(pt) + (pt ? '' : '\n\n(명단에 고객이 없어 이름 자리에 「고객」으로 표시했습니다.)');
+      }
+    }
+    var ln = $('#smsLen');
+    if (ln) {
+      var outLen = raw.trim() ? composeSms(pt).length : 0;
+      ln.textContent = outLen + '자' + (outLen > 90 ? ' · 90자 초과(긴 문자 LMS 기준, 통신사 요금·발송 방식이 달라질 수 있음)' : ' · 90자 이내(SMS)');
+    }
+
+    var nextA = $('#btnSmsNext'), prog = $('#smsProgress');
+    if (!nextA) return;
+    var doneN = selC.filter(function (c) { return c.status === '발송함'; }).length;
+    var next = null;
+    for (var i = 0; i < selC.length; i++) { if (selC[i].status !== '발송함') { next = selC[i]; break; } }
+    if (!selC.length) {
+      nextA.setAttribute('href', '#'); nextA.setAttribute('aria-disabled', 'true'); nextA.classList.add('off'); delete nextA.dataset.nextId;
+      nextA.textContent = '📱 일괄 발송 — 보낼 분을 먼저 체크하세요';
+      if (prog) prog.textContent = '선택한 수신동의 고객 0명';
+    } else if (!raw.trim()) {
+      nextA.setAttribute('href', '#'); nextA.setAttribute('aria-disabled', 'true'); nextA.classList.add('off'); delete nextA.dataset.nextId;
+      nextA.textContent = '📱 일괄 발송 — 먼저 문자 내용을 적어 주세요';
+      if (prog) prog.textContent = '선택한 수신동의 고객 ' + selC.length + '명 · 문자 내용을 적으면 보낼 수 있습니다';
+    } else if (!next) {
+      nextA.setAttribute('href', '#'); nextA.setAttribute('aria-disabled', 'true'); nextA.classList.add('off'); delete nextA.dataset.nextId;
+      nextA.textContent = '📱 모든 대상 발송 완료 (' + selC.length + '명)';
+      if (prog) prog.textContent = '선택한 수신동의 고객 ' + selC.length + '명 중 ' + doneN + '명 발송함';
+    } else {
+      nextA.setAttribute('href', smsHref(next.phone, composeSms(next)));
+      nextA.setAttribute('aria-disabled', 'false'); nextA.classList.remove('off'); nextA.dataset.nextId = next.id;
+      nextA.textContent = '📱 일괄 발송 — 다음 ' + next.name + '님 (' + (doneN + 1) + '/' + selC.length + ')';
+      if (prog) prog.textContent = '선택한 수신동의 고객 ' + selC.length + '명 중 ' + doneN + '명 발송함 · 다음: ' + next.name + '님';
+    }
+  }
+
+  function updateKakaoUi() {
+    var tb = $('#kakaoBody'); if (!tb) return;
+    var raw = tb.value;
+    var pt = db[0] || null;
+    var out = raw.replace(/\[이름\]/g, pt ? pt.name : '고객');
+    var pv = $('#kakaoPreview');
+    if (pv) {
+      if (!raw.trim()) { pv.className = 'prev muted'; pv.textContent = '템플릿 문구를 적으면 [이름]이 이름으로 바뀐 미리보기가 나옵니다.'; }
+      else { pv.className = 'prev'; pv.textContent = out; }
+    }
+    var ln = $('#kakaoLen');
+    if (ln) ln.textContent = (raw.trim() ? out.length : 0) + '자 · 알림톡은 정보성 안내 문구만 심사를 통과합니다.';
+  }
+
+  function renderAll() { renderDbList(); renderTargets(); updateSmsUi(); updateKakaoUi(); }
+
+  /* ══════════════════ 명단 입력 ① 직접 입력 ══════════════════ */
+  function bindDirectInput() {
+    var name = $('#inName'), phone = $('#inPhone'), memo = $('#inMemo'), cons = $('#inConsent'), note = $('#inMemoNote');
+    phone.addEventListener('input', function () { var v = fmtPhone(phone.value); if (v !== phone.value) phone.value = v; });
+    phone.addEventListener('blur', function () { phone.value = fmtPhone(phone.value); });
+    bindPolish(memo, note, null);
+    $('#btnAdd').addEventListener('click', function () {
+      var nm = name.value.trim();
+      var ph = fmtPhone(phone.value);
+      if (!nm) { toast('이름을 적어 주세요.'); name.focus(); return; }
+      if (ph.replace(/\D/g, '').length < 8) { toast('전화번호를 정확히 적어 주세요.'); phone.focus(); return; }
+      var mm = '';
+      if (memo.value.trim()) { var r = runPolish(memo, note, null, false); mm = r.text; }
+      var res = addContacts([{ name: nm, phone: ph, memo: mm, consent: !!cons.checked }], false);
+      if (res.added) {
+        toast(nm + '님을 명단에 추가했습니다. (' + res.added + '명)');
+        name.value = ''; phone.value = ''; memo.value = ''; note.hidden = true;
+      } else if (res.dup) toast('이미 같은 번호가 명단에 있습니다.');
+      else toast('전화번호를 정확히 적어 주세요.');
+    });
+  }
+
+  /* ══════════════════ 명단 입력 ② 붙여넣기 ══════════════════ */
+  function parsePaste(text) {
+    var rows = [];
+    String(text || '').split(/\r?\n/).forEach(function (line) {
+      var s = line.replace(/^\s+|\s+$/g, '').replace(/\u00a0/g, ' ');
+      if (!s) return;
+      if (/^이름\s*[\t,;]?\s*(?:전화번호|연락처|휴대폰|번호|phone|tel)?\s*$/i.test(s)) return;
+      var m = s.match(/^(.+?)\s*(?:\t+|\s*[,;]\s*|\s{2,})\s*(\+?[\d][\d\-\. ]*)$/);
+      if (!m) m = s.match(/^([^\t,;]+?)\s+(\+?\d[\d\-]*)$/);
+      if (!m) { rows.push({ name: s, phone: '' }); return; }
+      var nm = m[1].replace(/^["']|["']$/g, '').trim();
+      if (/^(?:이름|성명|name)$/i.test(nm)) return;
+      rows.push({ name: nm, phone: m[2] });
+    });
+    return rows;
+  }
+  function bindPaste() {
+    $('#btnParse').addEventListener('click', function () {
+      var box = $('#pasteBox'); var note = $('#pasteNote');
+      var rows = parsePaste(box.value);
+      if (!rows.length) { note.hidden = false; note.textContent = '붙여넣은 내용이 없습니다.'; return; }
+      var r = addContacts(rows, !!$('#pasteConsent').checked);
+      note.hidden = false;
+      note.textContent = '추가 ' + r.added + '명' + (r.dup ? ' · 중복 ' + r.dup + '명 제외' : '') + (r.invalid ? ' · 전화번호 없음/형식 오류 ' + r.invalid + '명 제외' : '');
+      if (r.added) { box.value = ''; toast(r.added + '명을 명단에 추가했습니다.'); }
+    });
+  }
+
+  /* ══════════════════ 명단 입력 ③ CSV ══════════════════ */
+  function csvCell(v) {
+    var s = String(v == null ? '' : v);
+    return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+  function exportCsvText() {
+    var lines = ['이름,전화번호,수신동의,발송상태'];
+    db.forEach(function (c) {
+      lines.push([csvCell(c.name), csvCell(c.phone.replace(/\D/g, '')), c.consent ? '동의' : '미동의', c.status].join(','));
+    });
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+  function templateCsvText() {
+    return '\ufeff' + ['이름,전화번호,수신동의,발송상태', '예시이름,01000000001,동의,대기'].join('\r\n') + '\r\n';
+  }
+  function parseCsv(text) {
+    var s = String(text || '').replace(/^\ufeff/, '');
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i);
+      if (q) {
+        if (ch === '"') { if (s.charAt(i + 1) === '"') { cur += '"'; i++; } else q = false; }
+        else cur += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(cur); cur = ''; }
+      else if (ch === '\r') { /* skip */ }
+      else if (ch === '\n') { row.push(cur); cur = ''; rows.push(row); row = []; }
+      else cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (x) { return String(x).trim() !== ''; }); });
+  }
+  function rowsToContacts(rows) {
+    var out = [];
+    rows.forEach(function (r, idx) {
+      var a = String(r[0] == null ? '' : r[0]).trim();
+      var b = String(r[1] == null ? '' : r[1]).trim();
+      if (idx === 0 && /이름|성명|name/i.test(a) && /전화|phone|번호/i.test(b)) return;
+      var cTxt = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
+      var sTxt = String(r[3] == null ? '' : r[3]).trim();
+      var consent = (cTxt === '동의' || cTxt === 'y' || cTxt === 'yes' || cTxt === '네' || cTxt === '1' || cTxt === 'true' || cTxt === '받음');
+      out.push({ name: a, phone: b, consent: consent, status: sTxt.indexOf('발송') >= 0 ? '발송함' : '대기' });
+    });
+    return out;
+  }
+  function downloadText(name, text, mime) {
+    var blob = new Blob([text], { type: (mime || 'text/plain') + ';charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function bindCsv() {
+    $('#btnTemplate').addEventListener('click', function () {
+      downloadText('단체발송_표준CSV_템플릿.csv', templateCsvText(), 'text/csv');
+      toast('표준 CSV 템플릿을 내려받았습니다.');
+    });
+    $('#btnExport').addEventListener('click', function () {
+      if (!db.length) { toast('내보낼 명단이 없습니다.'); return; }
+      downloadText('단체발송_고객명단.csv', exportCsvText(), 'text/csv');
+      toast(db.length + '명의 명단을 CSV로 내려받았습니다.');
+    });
+    $('#btnImport').addEventListener('click', function () { $('#csvFile').click(); });
+    $('#csvFile').addEventListener('change', function () {
+      var f = this.files && this.files[0]; this.value = '';
+      if (!f) return;
+      var fr = new FileReader(); var note = $('#csvNote');
+      fr.onload = function () {
+        var rows = parseCsv(String(fr.result || ''));
+        var r = addContacts(rowsToContacts(rows), false);
+        note.hidden = false;
+        note.textContent = 'CSV 불러오기 — 추가 ' + r.added + '명' + (r.dup ? ' · 중복 ' + r.dup + '명 제외' : '') + (r.invalid ? ' · 형식 오류 ' + r.invalid + '명 제외' : '');
+        toast(r.added + '명을 명단에 추가했습니다.');
+      };
+      fr.onerror = function () { note.hidden = false; note.textContent = '파일을 읽지 못했습니다.'; };
+      fr.readAsText(f, 'utf-8');
+      var fnote = $('#csvFileNote'); if (fnote) fnote.textContent = '선택한 파일: ' + f.name;
+    });
+  }
+
+  function bindDbActions() {
+    var SAMPLE = [
+      { name: '김하늘', phone: '01000000001', memo: '단골 고객. 점심 메뉴 안내를 받고 싶다고 하심', consent: true, status: '대기' },
+      { name: '박서준', phone: '01000000002', memo: '주말 예약 손님', consent: true, status: '대기' },
+      { name: '이지은', phone: '01000000003', memo: '', consent: true, status: '대기' },
+      { name: '최민수', phone: '01000000004', memo: '수신동의 안 함. 광고성 문자 보내지 말 것', consent: false, status: '대기' },
+      { name: '정다은', phone: '01000000005', memo: '생일 쿠폰 안내 예정', consent: true, status: '대기' }
+    ];
+    $('#btnSample').addEventListener('click', function () {
+      // 이미 같은 번호가 있으면 중복으로 넣지 않는다
+      var r = addContacts(SAMPLE.map(function (x) { return { name: x.name, phone: x.phone, memo: x.memo, consent: x.consent, status: x.status }; }), false);
+      toast(r.added ? '테스트용 샘플 ' + r.added + '건을 불러왔습니다.' : '샘플 5건이 이미 명단에 있습니다.');
+    });
+    $('#btnClearAll').addEventListener('click', function () {
+      if (!db.length) { toast('비울 명단이 없습니다.'); return; }
+      if (!window.confirm('고객 명단 ' + db.length + '명을 모두 비울까요? 되돌릴 수 없습니다.')) return;
+      db = []; selected = {}; saveDb(); saveSel(); renderAll();
+      toast('명단을 모두 비웠습니다.');
+    });
+    $('#selAll').addEventListener('change', function () {
+      var on = this.checked;
+      selected = {};
+      if (on) db.forEach(function (c) { selected[c.id] = 1; });
+      saveSel(); renderAll();
+    });
+  }
+
+  /* ══════════════════ 문자 · 카톡 ══════════════════ */
+  function bindSms() {
+    var body = $('#smsBody'), opt = $('#smsOptout'), note = $('#smsPolishNote');
+    var saved = store.get(SMS_KEY); if (saved !== null) body.value = saved;
+    var os = store.get(OPT_KEY); if (os === '0') opt.checked = false;
+
+    body.addEventListener('input', function () { store.set(SMS_KEY, body.value); updateSmsUi(); });
+    opt.addEventListener('change', function () { store.set(OPT_KEY, opt.checked ? '1' : '0'); updateSmsUi(); });
+    bindPolish(body, note, function () { store.set(SMS_KEY, body.value); updateSmsUi(); });
+    $('#smsPolish').addEventListener('click', function () {
+      runPolish(body, note, function () { store.set(SMS_KEY, body.value); updateSmsUi(); }, true);
+    });
+    $('#smsSample').addEventListener('click', function () {
+      body.value = '[이름]님, 안녕하세요!\n오늘은 저녁 8시까지 정상 영업합니다.\n방문 예약은 이 번호로 전화 주세요.';
+      store.set(SMS_KEY, body.value); note.hidden = true; updateSmsUi();
+      toast('예시 문구를 넣었습니다. 고쳐서 쓰세요.');
+    });
+    $('#smsSelConsent').addEventListener('click', function () {
+      selected = {};
+      db.forEach(function (c) { if (c.consent) selected[c.id] = 1; });
+      saveSel(); renderAll();
+      toast('수신동의한 분 ' + db.filter(function (c) { return c.consent; }).length + '명을 선택했습니다.');
+    });
+    $('#smsSelNone').addEventListener('click', function () {
+      selected = {}; saveSel(); renderAll();
+    });
+    $('#btnSmsNext').addEventListener('click', function (e) {
+      if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); toast('보낼 수신동의 고객과 문자 내용을 먼저 확인해 주세요.'); return; }
+      var id = this.dataset.nextId;
+      setTimeout(function () { markSent(id); }, 60);
+    });
+    $('#smsList').addEventListener('click', function (e) {
+      var t = e.target;
+      var a = (t && t.closest) ? t.closest('a[data-smssend]') : null;
+      if (!a) return;
+      var id = a.getAttribute('data-smssend');
+      setTimeout(function () { markSent(id); }, 60);
+    });
+  }
+
+  function legacyCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy'); document.body.removeChild(ta); done(!!ok);
+    } catch (e) { done(false); }
+  }
+  function copyText(text, okMsg) {
+    var done = function (ok) { toast(ok ? (okMsg || '복사했습니다.') : '복사가 막혔어요. 문구를 길게 눌러 복사해 주세요.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { legacyCopy(text, done); });
+    } else legacyCopy(text, done);
+  }
+
+  function bindKakao() {
+    var body = $('#kakaoBody'), note = $('#kakaoPolishNote');
+    var saved = store.get(KAKAO_KEY); if (saved !== null) body.value = saved;
+    body.addEventListener('input', function () { store.set(KAKAO_KEY, body.value); updateKakaoUi(); });
+    bindPolish(body, note, function () { store.set(KAKAO_KEY, body.value); updateKakaoUi(); });
+    $('#kakaoPolish').addEventListener('click', function () {
+      runPolish(body, note, function () { store.set(KAKAO_KEY, body.value); updateKakaoUi(); }, true);
+    });
+    $('#kakaoSample').addEventListener('click', function () {
+      body.value = '[이름]님, 예약하신 시간을 알려드립니다.\n예약 시간은 오늘 오후 7시입니다.\n시간을 지켜 주시면 감사하겠습니다.';
+      store.set(KAKAO_KEY, body.value); note.hidden = true; updateKakaoUi();
+      toast('예시 문구를 넣었습니다. 고쳐서 쓰세요.');
+    });
+    $('#kakaoCopy').addEventListener('click', function () {
+      if (!body.value.trim()) { toast('복사할 템플릿 문구가 없습니다.'); return; }
+      copyText(body.value, '템플릿 문구를 복사했습니다.');
+    });
+  }
+
+  /* ══════════════════ 접이식 토글 — 모두 펼치기 / 모두 접기 ══════════════════ */
+  function setSecOpen(sec, on) {
+    sec.setAttribute('data-open', on ? '1' : '0');
+    var hd = sec.querySelector('.sec-hd');
+    if (hd) hd.setAttribute('aria-expanded', on ? 'true' : 'false');
+    if (!on) $$('details.tog', sec).forEach(function (d) { d.open = false; });
+  }
+  function setManOpen(sec, on) {
+    var h = sec.querySelector('.man-head');
+    var p = h ? document.getElementById(h.getAttribute('aria-controls')) : null;
+    if (h) h.setAttribute('aria-expanded', on ? 'true' : 'false');
+    sec.setAttribute('data-open', on ? '1' : '0');
+    if (p) p.hidden = !on;
+  }
+  function allToggleStates() {
+    var out = [];
+    $$('.sec[data-open]').forEach(function (s) {
+      out.push({ open: function () { return s.getAttribute('data-open') === '1'; }, set: function (v) { setSecOpen(s, v); } });
+    });
+    $$('details.tog').forEach(function (d) {
+      out.push({ open: function () { return !!d.open; }, set: function (v) { d.open = v; } });
+    });
+    $$('.man').forEach(function (s) {
+      out.push({ open: function () { var h = s.querySelector('.man-head'); return !!(h && h.getAttribute('aria-expanded') === 'true'); }, set: function (v) { setManOpen(s, v); } });
+    });
+    return out;
+  }
+  function syncFold() {
+    var fb = $('#foldAll'), fbx = $('#foldAllTx');
+    if (!fb) return;
+    var st = allToggleStates(); if (!st.length) return;
+    var all = st.every(function (x) { return x.open(); });
+    fb.setAttribute('aria-pressed', all ? 'true' : 'false');
+    if (fbx) fbx.textContent = all ? '모두 접기' : '모두 펼치기';
+  }
+  function toggleAll() {
+    var st = allToggleStates();
+    var all = st.length && st.every(function (x) { return x.open(); });
+    st.forEach(function (x) { x.set(!all); });
+    syncFold();
+  }
+  function bindToggles() {
+    $$('.sec-hd').forEach(function (hd) {
+      hd.addEventListener('click', function () {
+        var sec = hd.closest('.sec');
+        var open = sec.getAttribute('data-open') === '1';
+        setSecOpen(sec, !open);
+        syncFold();
+      });
+    });
+    $$('details.tog').forEach(function (d) { d.addEventListener('toggle', syncFold); });
+    $$('.man-head').forEach(function (h) { h.addEventListener('click', function () { setTimeout(syncFold, 0); }); });
+    var fb = $('#foldAll'); if (fb) fb.addEventListener('click', toggleAll);
+  }
+
+  /* ══════════════════ 글씨 크기 (16~24px) ══════════════════ */
+  function setFs(v, save) {
+    v = Math.max(16, Math.min(24, Math.round(Number(v) || 17)));
+    if (v === 17) document.documentElement.removeAttribute('data-fs');
+    else document.documentElement.setAttribute('data-fs', String(v));
+    var fv = $('#fsVal'); if (fv) fv.textContent = String(v);
+    if (save) store.set(FS_KEY, String(v));
+    if (window.requestAnimationFrame) requestAnimationFrame(syncJump);
+    return v;
+  }
+
+  /* ══════════════════ 상하 이동 표준 v2 — 클램프 → rAF 이동 → 도착 후 재클램프 ══════════════════ */
+  var jumpRaf = 0;
+  function scrollRoot() { return document.scrollingElement || document.documentElement; }
+  function maxScroll() {
+    var d = scrollRoot();
+    return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
+  }
+  function syncJump() {
+    var d = scrollRoot(), max = maxScroll();
+    var t = $('#jumpTop'), b = $('#jumpBottom');
+    if (t) t.disabled = d.scrollTop <= 2;
+    if (b) b.disabled = d.scrollTop >= max - 2;
+  }
+  function scrollDocTo(target) {
+    var d = scrollRoot(), max = maxScroll();
+    var to = Math.max(0, Math.min(Math.round(target), max));
+    var from = d.scrollTop;
+    if (jumpRaf) { if (window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || Math.abs(to - from) < 3) { d.scrollTop = to; syncJump(); return; }
+    var prevSB = d.style.scrollBehavior;
+    d.style.scrollBehavior = 'auto';
+    var dur = Math.min(460, 200 + Math.abs(to - from) * .04), t0 = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));
+      if (p < 1) { jumpRaf = requestAnimationFrame(step); return; }
+      jumpRaf = 0;
+      d.style.scrollBehavior = prevSB;
+      d.scrollTop = to;
+      if (d.scrollTop > max) d.scrollTop = max;
+      syncJump();
+    }
+    jumpRaf = requestAnimationFrame(step);
+  }
+
+  /* ══════════════════ 시작 ══════════════════ */
+  function boot() {
+    loadDb();
+    bindDirectInput();
+    bindPaste();
+    bindCsv();
+    bindDbActions();
+    bindSms();
+    bindKakao();
+    bindToggles();
+    renderCalc();
+    renderAll();
+    syncFold();
+    syncJump();
+
+    var savedFs = store.get(FS_KEY);
+    setFs(savedFs ? +savedFs : 17, false);
+    $('#fsDown').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) - 1, true); });
+    $('#fsUp').addEventListener('click', function () { setFs((+$('#fsVal').textContent || 17) + 1, true); });
+
+    var rg = $('#calcRange'), ci = $('#calcCount'), ty = $('#calcType');
+    rg.addEventListener('input', function () { ci.value = rg.value; renderCalc(); });
+    ci.addEventListener('input', function () { syncCalcCount('number'); });
+    ci.addEventListener('blur', function () {
+      var n = Math.floor(Number(ci.value) || 0);
+      if (n < 1) n = 1; if (n > 100000) n = 100000;
+      ci.value = String(n); rg.value = String(Math.min(2000, Math.max(1, n))); renderCalc();
+    });
+    ty.addEventListener('change', renderCalc);
+
+    $('#jumpTop').addEventListener('click', function () { scrollDocTo(0); });
+    $('#jumpBottom').addEventListener('click', function () { scrollDocTo(maxScroll()); });
+    window.addEventListener('scroll', syncJump, { passive: true });
+    window.addEventListener('resize', syncJump);
+    if (window.ResizeObserver) new ResizeObserver(syncJump).observe(document.body);
+
+    window.__bsReady = true;
+    window.__bs = {
+      polish: polish, fmtPhone: fmtPhone, calcCost: calcCost, smsHref: smsHref, composeSms: composeSms,
+      parsePaste: parsePaste, parseCsv: parseCsv, rowsToContacts: rowsToContacts, exportCsvText: exportCsvText, templateCsvText: templateCsvText,
+      addContacts: addContacts, markSent: markSent, toggleSel: toggleSel, renderAll: renderAll, renderCalc: renderCalc,
+      db: function () { return db; }, selected: function () { return selected; }
+    };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+
+<script>
+/* 📖 사용 설명서 · Q&A 토글 (전 미니앱 공통 표준) */
+(function () {
+  function bind() {
+    var heads = document.querySelectorAll(".man-head");
+    for (var i = 0; i < heads.length; i++) {
+      (function (h) {
+        if (h.getAttribute("data-man-bound")) return;
+        h.setAttribute("data-man-bound", "1");
+        h.addEventListener("click", function () {
+          var id = h.getAttribute("aria-controls");
+          var p = id ? document.getElementById(id) : null;
+          var open = h.getAttribute("aria-expanded") === "true";
+          h.setAttribute("aria-expanded", open ? "false" : "true");
+          var box = h.parentNode;
+          while (box && box.className && String(box.className).indexOf("man") < 0) box = box.parentNode;
+          if (box && box.setAttribute) box.setAttribute("data-open", open ? "0" : "1");
+          if (p) p.hidden = open;
+        });
+      })(heads[i]);
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bind);
+  else bind();
+})();
+</script>
+<!-- vman:start 🔊 음성 매뉴얼 (전 앱·미니앱 공통 표준 · 2026-12-17) -->
+<style>
+.vman-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.62rem 0 .1rem}
+.vman-btn{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;
+  padding:.5rem .95rem;border:1.5px solid #C9B98F;border-radius:999px;
+  background:#FFFDF6;color:#4A3A16;font-family:inherit;font-size:.8rem;font-weight:800;line-height:1.15;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;word-break:keep-all;
+}
+.vman-btn:active{transform:translateY(1px)}
+.vman-btn:focus-visible{outline:3px solid #D9CBA4;outline-offset:2px}
+.vman-btn[data-on="1"]{background:#4A3A16;border-color:#4A3A16;color:#FFFDF6}
+.vman-ico{font-size:.92rem;line-height:1}
+.vman-note{
+  flex:1 1 100%;margin:.1rem 0 0;padding:.44rem .6rem;
+  font-size:.76rem;font-weight:700;line-height:1.5;color:#8A5A2B;word-break:keep-all;
+  background:#FDF1E3;border:1px solid #F0D6BC;border-radius:.7rem;
+}
+.vman-note[hidden]{display:none}
+</style>
+<script>
+;(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
+  var TX = {
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web." },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.' }
+  };
+  var VOICE = {
+    ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
+    es: 'es-ES', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', id: 'id-ID',
+    pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', ar: 'ar-SA', hi: 'hi-IN', mn: 'mn-MN'
+  };
+
+  /* 한국어 단일 앱은 data-vman-lang="ko" 로 고정 */
+  var FIX = document.documentElement.getAttribute('data-vman-lang') || '';
+
+  function key() {
+    var l = FIX || document.documentElement.getAttribute('lang') || 'ko';
+    if (TX[l]) return l;
+    var low = String(l).toLowerCase();
+    if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-hant') return 'zh-TW';
+    var base = low.split('-')[0];
+    for (var k in TX) { if (k.toLowerCase() === base) return k; }
+    return 'ko';
+  }
+  function T() { return TX[key()] || TX.ko; }
+  function sayLang() { return VOICE[key()] || 'ko-KR'; }
+
+  function supported() {
+    try {
+      return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+    } catch (e) { return false; }
+  }
+
+  /* ── 설명서 글 뽑기 (렌더링과 무관하게 텍스트 노드로) ────────────── */
+  function grab(root) {
+    var out = [];
+    (function walk(n) {
+      if (!n) return;
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      if (n.classList && (n.classList.contains('vman-bar') || n.classList.contains('man-no') || n.classList.contains('man-qmk'))) return;
+      var block = /^(LI|P|DT|DD|DIV|OL|UL|DL|H1|H2|H3|H4|H5|H6|SECTION|TABLE|TR|BR)$/.test(tag);
+      if (block) out.push('\n');
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+      if (block) out.push('\n');
+    })(root);
+
+    var text = out.join('').replace(/[\s\u00a0]+/g, ' ');
+    var lines = [];
+    text.split('\n').forEach(function (s) {
+      s = s.replace(/^[\s·•\-–—]+/, '').replace(/\s+$/, '').trim();
+      if (s) lines.push(s);
+    });
+    /* 긴 줄은 문장 단위로 나눠 엔진 한도에서 잘리지 않게 */
+    var chunks = [];
+    lines.forEach(function (line) {
+      while (line.length > 180) {
+        var cut = Math.max(line.lastIndexOf('. ', 180), line.lastIndexOf('。', 180), line.lastIndexOf('؟ ', 180), line.lastIndexOf('! ', 180));
+        if (cut < 60) cut = 180;
+        chunks.push(line.slice(0, cut + 1).trim());
+        line = line.slice(cut + 1).trim();
+      }
+      if (line) chunks.push(line);
+    });
+    return chunks;
+  }
+
+  function pickVoice(code) {
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      var want = code.toLowerCase(), base = want.split('-')[0];
+      for (var i = 0; i < list.length; i++) { if (String(list[i].lang || '').toLowerCase() === want) return list[i]; }
+      for (var j = 0; j < list.length; j++) { if (String(list[j].lang || '').toLowerCase().split('-')[0] === base) return list[j]; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ── 상태 ──────────────────────────────────────────────────────── */
+  var cur = { btn: null, note: null, token: 0, timer: 0, started: false, watchdog: 0 };
+
+  function paint(btn) {
+    var t = T();
+    var tx = btn.querySelector('.vman-tx'), ico = btn.querySelector('.vman-ico');
+    var on = btn.getAttribute('data-on') === '1';
+    if (tx) tx.textContent = on ? t.stop : t.listen;
+    if (ico) ico.textContent = on ? '⏹' : '🔊';
+    btn.setAttribute('aria-label', (on ? '⏹ ' : '🔊 ') + (on ? t.stop : t.listen));
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function relabelAll() {
+    var list = document.querySelectorAll('.vman-btn');
+    for (var i = 0; i < list.length; i++) paint(list[i]);
+    var notes = document.querySelectorAll('.vman-note');
+    for (var j = 0; j < notes.length; j++) { if (!notes[j].hidden) notes[j].textContent = T().no; }
+  }
+
+  function clearTimers() {
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = 0; }
+    if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; }
+  }
+
+  function reset(btn) {
+    if (!btn) return;
+    btn.setAttribute('data-on', '0');
+    paint(btn);
+  }
+
+  function stop(keepNote) {
+    cur.token++;
+    clearTimers();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (cur.btn) reset(cur.btn);
+    cur.btn = null; cur.note = null; cur.started = false;
+    if (!keepNote) {
+      var notes = document.querySelectorAll('.vman-note');
+      for (var i = 0; i < notes.length; i++) notes[i].hidden = true;
+    }
+  }
+
+  function unsupported(btn, note) {
+    stop(false);
+    if (note) { note.textContent = T().no; note.hidden = false; }
+    if (btn) reset(btn);
+  }
+
+  function start(btn, note, panel) {
+    var chunks = grab(panel);
+    if (!chunks.length) return;
+    cur.btn = btn; cur.note = note; cur.started = false;
+    var my = ++cur.token;
+    var code = sayLang(), voice = pickVoice(code), i = 0;
+
+    btn.setAttribute('data-on', '1');
+    paint(btn);
+    if (note) note.hidden = true;
+
+    cur.watchdog = setTimeout(function () {
+      if (my !== cur.token) return;
+      var sy = window.speechSynthesis;
+      if (!cur.started && !(sy && (sy.speaking || sy.pending))) unsupported(btn, note);
+    }, 2500);
+
+    function next() {
+      if (my !== cur.token) return;
+      if (i >= chunks.length) { stop(false); return; }
+      var u;
+      try { u = new window.SpeechSynthesisUtterance(chunks[i++]); }
+      catch (e) { unsupported(btn, note); return; }
+      u.lang = code;
+      if (voice) u.voice = voice;
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      u.onstart = function () { cur.started = true; if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; } };
+      u.onend = function () { if (my !== cur.token) return; cur.timer = setTimeout(next, 110); };
+      u.onerror = function (ev) {
+        if (my !== cur.token) return;
+        var err = (ev && ev.error) || '';
+        if (err === 'interrupted' || err === 'canceled') return;
+        unsupported(btn, note);
+      };
+      try { window.speechSynthesis.speak(u); }
+      catch (e) { unsupported(btn, note); }
+    }
+    next();
+  }
+
+  /* ── 버튼 심기 ─────────────────────────────────────────────────── */
+  function inject() {
+    var panels = document.querySelectorAll('.man-panel, .manb');
+    for (var i = 0; i < panels.length; i++) {
+      (function (panel) {
+        if (panel.querySelector('.vman-bar')) return;
+        var bar = document.createElement('div');
+        bar.className = 'vman-bar';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'vman-btn'; btn.setAttribute('data-on', '0');
+        var ico = document.createElement('span');
+        ico.className = 'vman-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '🔊';
+        var tx = document.createElement('span');
+        tx.className = 'vman-tx'; tx.textContent = T().listen;
+        btn.appendChild(ico); btn.appendChild(tx);
+        btn.setAttribute('aria-label', '🔊 ' + T().listen);
+        btn.setAttribute('aria-pressed', 'false');
+
+        var note = document.createElement('p');
+        note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
+        note.textContent = T().no;
+
+        bar.appendChild(btn); bar.appendChild(note);
+        panel.insertBefore(bar, panel.firstChild);
+        paint(btn);
+
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (btn.getAttribute('data-on') === '1') { stop(false); return; }
+          stop(true);
+          if (!supported()) { unsupported(btn, note); return; }
+          start(btn, note, panel);
+        });
+
+        /* 토글이 닫히면 즉시 정지 */
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (panel.hasAttribute('hidden') && cur.btn === btn) stop(false);
+          }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+        }
+      })(panels[i]);
+    }
+  }
+
+  /* ── 정지 조건: 토글 누름 · 페이지 닫힘 · 탭 전환 ──────────────── */
+  document.addEventListener('click', function (ev) {
+    if (!cur.btn) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.vman-btn')) return;
+    if (t.closest('.man-head, .manh, .tg-head, [aria-controls]')) stop(false);
+  }, true);
+
+  window.addEventListener('pagehide', function () { stop(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') stop(false);
+  });
+  window.addEventListener('beforeunload', function () { stop(false); });
+
+  /* ── 언어 전환 시 문구 갱신 ───────────────────────────────────── */
+  if (window.MutationObserver) {
+    new MutationObserver(function () { relabelAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  window.VoiceManual = {
+    refresh: function () { inject(); relabelAll(); },
+    stop: function () { stop(false); }
+  };
+
+  function boot() { inject(); relabelAll(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- vman:end -->
+</body>
+</html>
