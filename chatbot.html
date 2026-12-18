@@ -487,6 +487,7 @@ body[data-mode="guest"]{background:var(--bg)}
     </section>
 
     <p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
+    <p class="foot" data-i18n="statsNote" style="margin-top:4px">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
   </div>
 
   <div class="jump">
@@ -1296,7 +1297,7 @@ var T = {
     manQ4: '내용을 고치면 링크도 바뀌나요?', manA4: '네. 고친 뒤 링크 만들기를 다시 눌러 새 링크와 QR을 만들어 주세요. 이미 붙여 둔 QR은 예전 내용으로 열립니다.',
     manQ5: '음성 입력(마이크)이 안 돼요.', manA5: '마이크를 처음 쓰면 화면에 뜨는 「허용」을 눌러 주세요. 한 번 거절했다면 아이폰은 「설정 → 앱 → Safari → 마이크 → 허용」, 안드로이드는 주소창 왼쪽 자물쇠 → 마이크 → 허용으로 바꾸면 됩니다. 그래도 마이크 버튼이 보이지 않으면 이 브라우저가 음성 입력을 지원하지 않는 것이니, 키보드의 마이크(받아쓰기)로 말해도 똑같이 자동 정리됩니다.',
     saveNote: '적은 내용은 이 기기 브라우저에만 저장됩니다. 손님에게는 링크에 담긴 정보만 보입니다.',
-    del: '삭제', delQ: '이 줄을 지울까요?'
+    del: '삭제', delQ: '이 줄을 지울까요?', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
   en: {
     appName: 'Make a chatbot for your shop', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
@@ -1346,7 +1347,7 @@ var T = {
     manQ4: 'Does the link change when I edit?', manA4: 'Yes. Tap Make the customer link again for a new link and QR. A QR already printed opens the older version.',
     manQ5: 'Voice input (microphone) does not work.', manA5: 'The first time you use the microphone, tap “Allow” when the screen asks. If you declined before, on iPhone open Settings → Apps → Safari → Microphone → Allow, and on Android the lock icon at the left of the address bar → Microphone → Allow. If the microphone button is still missing, this browser does not support voice input: talking into the keyboard microphone (dictation) is sorted out the same way.',
     saveNote: 'What you write stays in this device’s browser only. Customers see only what the link carries.',
-    del: 'Delete', delQ: 'Delete this line?'
+    del: 'Delete', delQ: 'Delete this line?', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
   ja: {
     appName: 'うちの店専用チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
@@ -1396,7 +1397,7 @@ var T = {
     manQ4: '内容を直すとリンクも変わりますか？', manA4: 'はい。直したあとお客様用リンクをもう一度押して新しいリンクとQRを作ってください。貼ってあるQRは前の内容で開きます。',
     manQ5: '音声入力（マイク）が使えません。', manA5: 'マイクを初めて使うときは、画面に出る「許可」を押してください。一度断った場合は、iPhone は「設定 → アプリ → Safari → マイク → 許可」、Android はアドレスバー左の鍵アイコン → マイク → 許可に変えます。それでもマイクボタンが出ないときは、このブラウザが音声入力に対応していません。キーボードのマイク（音声入力）で話しても同じように自動整理されます。',
     saveNote: '入力した内容はこの端末のブラウザにだけ保存されます。お客様にはリンクに入った情報だけが見えます。',
-    del: '削除', delQ: 'この行を消しますか？'
+    del: '削除', delQ: 'この行を消しますか？', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
   zh: {
     appName: '我的店铺专用聊天机器人', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
@@ -1446,7 +1447,7 @@ var T = {
     manQ4: '修改内容链接也会变吗？', manA4: '会。修改后再点一次制作顾客链接，生成新的链接和二维码。已经贴出的二维码会打开旧内容。',
     manQ5: '语音输入（麦克风）不能用。', manA5: '第一次使用麦克风时，请按屏幕上出现的「允许」。如果之前拒绝过，iPhone 可在「设置 → App → Safari → 麦克风 → 允许」中修改，安卓可点地址栏左侧的锁形图标 → 麦克风 → 允许。如果仍看不到麦克风按钮，说明此浏览器不支持语音输入，用键盘上的麦克风（听写）说话也会一样自动整理。',
     saveNote: '填写的内容只保存在本机浏览器。顾客只会看到链接里的信息。',
-    del: '删除', delQ: '要删除这一行吗？'
+    del: '删除', delQ: '要删除这一行吗？', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
   'zh-TW': {
     appName: '我的店面專用聊天機器人', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
@@ -1496,7 +1497,7 @@ var T = {
     manQ4: '修改內容連結也會變嗎？', manA4: '會。修改後再按一次製作顧客連結，產生新的連結與QR碼。已貼出的QR碼會開啟舊內容。',
     manQ5: '語音輸入（麥克風）不能用。', manA5: '第一次使用麥克風時，請按畫面上出現的「允許」。如果之前拒絕過，iPhone 可在「設定 → App → Safari → 麥克風 → 允許」中修改，Android 可點網址列左側的鎖頭圖示 → 麥克風 → 允許。如果仍看不到麥克風按鈕，表示此瀏覽器不支援語音輸入，用鍵盤上的麥克風（聽寫）說話也一樣會自動整理。',
     saveNote: '填寫的內容只保存在本機瀏覽器。顧客只會看到連結裡的資訊。',
-    del: '刪除', delQ: '要刪除這一行嗎？'
+    del: '刪除', delQ: '要刪除這一行嗎？', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
   es: {
     appName: 'Crea un chatbot para tu local', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
@@ -1546,7 +1547,7 @@ var T = {
     manQ4: '¿Cambia el enlace si edito?', manA4: 'Sí. Pulsa otra vez Crear enlace para clientes y tendrás un enlace y QR nuevos. Un QR ya pegado abre la versión anterior.',
     manQ5: 'La entrada de voz (micrófono) no funciona.', manA5: 'La primera vez que uses el micrófono, pulsa «Permitir» cuando aparezca en pantalla. Si lo rechazaste antes, en iPhone ve a Ajustes → Apps → Safari → Micrófono → Permitir, y en Android al candado de la barra de direcciones → Micrófono → Permitir. Si aun así no aparece el botón del micrófono, este navegador no admite entrada de voz: hablar por el micrófono del teclado (dictado) se ordena igual.',
     saveNote: 'Lo que escribes queda solo en el navegador de este dispositivo. Los clientes ven solo lo que lleva el enlace.',
-    del: 'Borrar', delQ: '¿Borrar esta línea?'
+    del: 'Borrar', delQ: '¿Borrar esta línea?', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
   fr: {
     appName: 'Créez un chatbot pour votre commerce', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
@@ -1596,7 +1597,7 @@ var T = {
     manQ4: 'Le lien change-t-il si je modifie ?', manA4: 'Oui. Appuyez de nouveau sur Créer le lien client pour un nouveau lien et QR. Un QR déjà posé ouvre l’ancienne version.',
     manQ5: 'La saisie vocale (micro) ne fonctionne pas.', manA5: 'La première fois, appuyez sur « Autoriser » quand l’écran le demande. Si vous avez refusé, sur iPhone : Réglages → Apps → Safari → Micro → Autoriser ; sur Android : le cadenas à gauche de la barre d’adresse → Micro → Autoriser. Si le bouton micro reste absent, ce navigateur ne gère pas la saisie vocale : dicter avec le micro du clavier donne le même résultat.',
     saveNote: 'Ce que vous écrivez reste dans le navigateur de cet appareil. Les clients ne voient que ce que porte le lien.',
-    del: 'Supprimer', delQ: 'Supprimer cette ligne ?'
+    del: 'Supprimer', delQ: 'Supprimer cette ligne ?', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
   de: {
     appName: 'Chatbot für dein Geschäft erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
@@ -1646,7 +1647,7 @@ var T = {
     manQ4: 'Ändert sich der Link beim Bearbeiten?', manA4: 'Ja. Tippe erneut auf Kundenlink erstellen für neuen Link und QR. Ein schon aufgehängter QR öffnet die alte Fassung.',
     manQ5: 'Die Spracheingabe (Mikrofon) funktioniert nicht.', manA5: 'Beim ersten Mal tippen Sie auf „Erlauben“, wenn das Fenster fragt. Haben Sie früher abgelehnt: iPhone Einstellungen → Apps → Safari → Mikrofon → Erlauben, Android das Schloss links in der Adressleiste → Mikrofon → Erlauben. Fehlt der Mikrofonknopf weiterhin, unterstützt dieser Browser keine Spracheingabe – über das Mikrofon der Tastatur (Diktat) wird genauso aufgeräumt.',
     saveNote: 'Was du schreibst, bleibt nur im Browser dieses Geräts. Kunden sehen nur, was der Link trägt.',
-    del: 'Löschen', delQ: 'Diese Zeile löschen?'
+    del: 'Löschen', delQ: 'Diese Zeile löschen?', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
   vi: {
     appName: 'Tạo chatbot riêng cho quán', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
@@ -1696,7 +1697,7 @@ var T = {
     manQ4: 'Sửa nội dung thì link có đổi?', manA4: 'Có. Bấm lại Tạo link cho khách để có link và QR mới. QR đã dán sẽ mở nội dung cũ.',
     manQ5: 'Nhập bằng giọng nói (micro) không dùng được.', manA5: 'Lần đầu dùng micro, hãy bấm “Cho phép” khi màn hình hỏi. Nếu đã từ chối, trên iPhone vào Cài đặt → Ứng dụng → Safari → Micro → Cho phép; trên Android bấm ổ khóa bên trái thanh địa chỉ → Micro → Cho phép. Nếu vẫn không thấy nút micro, trình duyệt này không hỗ trợ nhập giọng nói: nói bằng micro của bàn phím (đọc chính tả) cũng được tự động sắp xếp như vậy.',
     saveNote: 'Nội dung chỉ lưu trong trình duyệt của thiết bị này. Khách chỉ thấy thông tin trong link.',
-    del: 'Xóa', delQ: 'Xóa dòng này?'
+    del: 'Xóa', delQ: 'Xóa dòng này?', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
   th: {
     appName: 'สร้างแชทบอทสำหรับร้านของคุณ', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
@@ -1746,7 +1747,7 @@ var T = {
     manQ4: 'แก้เนื้อหาแล้วลิงก์เปลี่ยนไหม', manA4: 'เปลี่ยน กดสร้างลิงก์สำหรับลูกค้าอีกครั้งเพื่อสร้างลิงก์และ QR ใหม่ QR ที่ติดไว้จะเปิดเนื้อหาเดิม',
     manQ5: 'ป้อนเสียง (ไมโครโฟน) ใช้ไม่ได้', manA5: 'ครั้งแรกที่ใช้ไมโครโฟน ให้กด “อนุญาต” เมื่อมีหน้าต่างถามขึ้นมา ถ้าเคยกดปฏิเสธไว้ iPhone ไปที่ ตั้งค่า → แอป → Safari → ไมโครโฟน → อนุญาต ส่วน Android กดไอคอนกุญแจซ้ายของแถบที่อยู่ → ไมโครโฟน → อนุญาต ถ้ายังไม่เห็นปุ่มไมโครโฟน เบราว์เซอร์นี้ไม่รองรับการป้อนเสียง พูดผ่านไมโครโฟนของคีย์บอร์ด (พิมพ์ด้วยเสียง) ก็จัดให้อัตโนมัติเหมือนกัน',
     saveNote: 'ข้อความที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ลูกค้าเห็นเพียงข้อมูลในลิงก์',
-    del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่'
+    del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
   id: {
     appName: 'Buat chatbot khusus toko Anda', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
@@ -1796,7 +1797,7 @@ var T = {
     manQ4: 'Tautan berubah bila saya ubah isi?', manA4: 'Ya. Tekan lagi Buat tautan pelanggan untuk tautan dan QR baru. QR yang sudah ditempel membuka versi lama.',
     manQ5: 'Input suara (mikrofon) tidak berfungsi.', manA5: 'Saat pertama memakai mikrofon, tekan “Izinkan” ketika muncul di layar. Kalau pernah menolak, di iPhone buka Setelan → Aplikasi → Safari → Mikrofon → Izinkan; di Android tekan ikon gembok di kiri bilah alamat → Mikrofon → Izinkan. Kalau tombol mikrofon tetap tidak muncul, peramban ini tidak mendukung input suara: berbicara lewat mikrofon papan ketik (dikte) juga dirapikan dengan cara yang sama.',
     saveNote: 'Isian hanya tersimpan di peramban perangkat ini. Pelanggan hanya melihat info di dalam tautan.',
-    del: 'Hapus', delQ: 'Hapus baris ini?'
+    del: 'Hapus', delQ: 'Hapus baris ini?', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
   pt: {
     appName: 'Crie um chatbot para o seu negócio', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
@@ -1846,7 +1847,7 @@ var T = {
     manQ4: 'O link muda se eu editar?', manA4: 'Sim. Toque outra vez em Criar link para clientes para um link e QR novos. Um QR já colado abre a versão antiga.',
     manQ5: 'A entrada de voz (microfone) não funciona.', manA5: 'Na primeira vez, toque em “Permitir” quando aparecer na tela. Se recusou antes, no iPhone vá em Ajustes → Apps → Safari → Microfone → Permitir; no Android, toque no cadeado à esquerda da barra de endereço → Microfone → Permitir. Se o botão do microfone continuar sem aparecer, este navegador não oferece entrada de voz: falar pelo microfone do teclado (ditado) é organizado do mesmo jeito.',
     saveNote: 'O que escreve fica apenas no navegador deste aparelho. Os clientes veem só o que o link carrega.',
-    del: 'Excluir', delQ: 'Excluir esta linha?'
+    del: 'Excluir', delQ: 'Excluir esta linha?', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
   it: {
     appName: 'Crea un chatbot per il tuo locale', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
@@ -1896,7 +1897,7 @@ var T = {
     manQ4: 'Il link cambia se modifico?', manA4: 'Sì. Tocca di nuovo Crea link per i clienti per un nuovo link e QR. Un QR già esposto apre la versione vecchia.',
     manQ5: 'L’input vocale (microfono) non funziona.', manA5: 'La prima volta tocca «Consenti» quando compare la richiesta. Se hai rifiutato, su iPhone vai in Impostazioni → App → Safari → Microfono → Consenti; su Android tocca il lucchetto a sinistra della barra degli indirizzi → Microfono → Consenti. Se il pulsante del microfono non compare, questo browser non supporta l’input vocale: dettare con il microfono della tastiera funziona allo stesso modo.',
     saveNote: 'Quello che scrivi resta solo nel browser di questo dispositivo. I clienti vedono solo ciò che porta il link.',
-    del: 'Elimina', delQ: 'Eliminare questa riga?'
+    del: 'Elimina', delQ: 'Eliminare questa riga?', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
   ru: {
     appName: 'Чат-бот для вашего заведения', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
@@ -1946,7 +1947,7 @@ var T = {
     manQ4: 'Ссылка изменится при правках?', manA4: 'Да. Нажмите «Создать ссылку для гостей» ещё раз — будут новая ссылка и QR. Уже расклеенный QR откроет старую версию.',
     manQ5: 'Голосовой ввод (микрофон) не работает.', manA5: 'При первом использовании нажмите «Разрешить» в появившемся окне. Если вы отказали раньше: на iPhone — Настройки → Приложения → Safari → Микрофон → Разрешить; на Android — значок замка слева в адресной строке → Микрофон → Разрешить. Если кнопка микрофона так и не появилась, этот браузер не поддерживает голосовой ввод: диктовка через микрофон клавиатуры тоже автоматически разбирается.',
     saveNote: 'Написанное хранится только в браузере этого устройства. Гости видят лишь то, что несёт ссылка.',
-    del: 'Удалить', delQ: 'Удалить эту строку?'
+    del: 'Удалить', delQ: 'Удалить эту строку?', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
   ar: {
     appName: 'أنشئ روبوت محادثة لمتجرك', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
@@ -1996,7 +1997,7 @@ var T = {
     manQ4: 'هل يتغير الرابط إن عدّلت؟', manA4: 'نعم. اضغط إنشاء رابط العميل مرة أخرى لرابط ورمز QR جديدين. رمز QR الملصق يفتح النسخة القديمة.',
     manQ5: 'الإدخال الصوتي (الميكروفون) لا يعمل.', manA5: 'عند استخدام الميكروفون أول مرة اضغط «السماح» عند ظهور الطلب. إن كنت قد رفضت سابقًا: على الآيفون الإعدادات → التطبيقات → Safari → الميكروفون → السماح، وعلى أندرويد أيقونة القفل يسار شريط العنوان → الميكروفون → السماح. وإذا لم يظهر زر الميكروفون فالمتصفح لا يدعم الإدخال الصوتي: والكلام عبر ميكروفون لوحة المفاتيح (الإملاء) يُرتَّب تلقائيًا بالطريقة نفسها.',
     saveNote: 'ما تكتبه يبقى في متصفح هذا الجهاز فقط. يرى العملاء ما يحمله الرابط فقط.',
-    del: 'حذف', delQ: 'حذف هذا السطر؟'
+    del: 'حذف', delQ: 'حذف هذا السطر؟', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
   hi: {
     appName: 'अपनी दुकान के लिए चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
@@ -2046,7 +2047,7 @@ var T = {
     manQ4: 'बदलाव करने पर लिंक बदलेगा?', manA4: 'हाँ। फिर से ग्राहक लिंक बनाएँ दबाकर नया लिंक और QR बनाएँ। पहले लगा QR पुराना विवरण खोलेगा।',
     manQ5: 'आवाज़ से लिखना (माइक) काम नहीं कर रहा।', manA5: 'माइक पहली बार इस्तेमाल करने पर स्क्रीन पर दिखने वाले “अनुमति दें” को दबाएँ। पहले मना किया था तो iPhone में सेटिंग्स → ऐप्स → Safari → माइक्रोफ़ोन → अनुमति दें, और Android में पता-पट्टी के बाएँ ताले के निशान → माइक्रोफ़ोन → अनुमति दें चुनें। फिर भी माइक बटन न दिखे तो यह ब्राउज़र आवाज़ से लिखना नहीं देता: कीबोर्ड के माइक (डिक्टेशन) से बोलने पर भी वैसे ही अपने-आप क्रम में लग जाता है।',
     saveNote: 'लिखा हुआ सिर्फ़ इस डिवाइस के ब्राउज़र में रहता है। ग्राहक सिर्फ़ लिंक में भरी जानकारी देखते हैं।',
-    del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?'
+    del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
   mn: {
     appName: 'Дэлгүүрийнхээ чатботыг хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
@@ -2096,7 +2097,7 @@ var T = {
     manQ4: 'Засвар хийвэл холбоос өөрчлөгдөх үү?', manA4: 'Тийм. Дахин Харилцагчийн холбоос хийх дарж шинэ холбоос, QR авна. Наасан QR хуучин агуулгыг нээнэ.',
     manQ5: 'Дуугаар бичих (микрофон) ажиллахгүй байна.', manA5: 'Микрофоныг анх ашиглах үед дэлгэцэнд гарсан «Зөвшөөрөх»-ийг дарна уу. Өмнө нь татгалзсан бол iPhone дээр Тохиргоо → Апп → Safari → Микрофон → Зөвшөөрөх, Android дээр хаягийн мөрний зүүн талын цоожны тэмдэг → Микрофон → Зөвшөөрөх-ийг сонгоно. Микрофоны товч гарахгүй бол энэ хөтөч дуугаар бичихийг дэмжихгүй байна: гарны микрофоноор (диктовк) ярьсан ч мөн адил автоматаар эмхэтгэгдэнэ.',
     saveNote: 'Бичсэн зүйл зөвхөн энэ төхөөрөмжийн хөтөч дээр үлдэнэ. Харилцагчид зөвхөн холбоос дахь мэдээллийг харна.',
-    del: 'Устгах', delQ: 'Энэ мөрийг устгах уу?'
+    del: 'Устгах', delQ: 'Энэ мөрийг устгах уу?', statsNote: 'Зочны тоог күүкигүйгээр нэр, хаяггүйгээр тоолно.'
   }
 };
 

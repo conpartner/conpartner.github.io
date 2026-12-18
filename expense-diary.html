@@ -1259,6 +1259,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <a href="https://conpartner.github.io" target="_blank" rel="noopener" data-i18n="fHome">홈페이지</a>
     </nav>
     <p class="fnote" data-i18n="footNote">지출일기 · 1인기업과 소상공인의 매일 지출 기록. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다.</p>
+    <p class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
   </footer>
 </div>
 
@@ -1360,7 +1361,7 @@ ko:{
  selRow:'이 기록 선택',
  bulkDel:'선택 삭제 ({n}건)',
  bulkAsk:'선택한 {n}건을 삭제할까요?',
- bulkDone:'선택한 {n}건을 삭제했습니다'},
+ bulkDone:'선택한 {n}건을 삭제했습니다', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'},
 en:{
  appName:'Expense Diary',
  intro:'Record and manage every expense like a daily diary, so a one-person business or small shop misses nothing',
@@ -1425,7 +1426,7 @@ en:{
  selRow:'Select this entry',
  bulkDel:'Delete selected ({n})',
  bulkAsk:'Delete the {n} selected entries?',
- bulkDone:'Deleted {n} selected entries'},
+ bulkDone:'Deleted {n} selected entries', statsNote: 'Visitor counts are collected anonymously without cookies.'},
 ja:{
  appName:'支出ダイアリー',
  intro:'ひとり起業家や小規模事業者の支出を、毎日日記のように記録して管理',
@@ -1490,7 +1491,7 @@ ja:{
  selRow:'この記録を選択',
  bulkDel:'選択を削除（{n}件）',
  bulkAsk:'選択した{n}件を削除しますか？',
- bulkDone:'選択した{n}件を削除しました'},
+ bulkDone:'選択した{n}件を削除しました', statsNote: '訪問数はクッキーを使わず匿名で集計します。'},
 zh:{
  appName:'支出日记',
  intro:'让一人企业和小微商户像写日记一样每天记录支出，不漏一笔',
@@ -1555,7 +1556,7 @@ zh:{
  selRow:'选择此记录',
  bulkDel:'删除所选（{n}条）',
  bulkAsk:'要删除选中的 {n} 条吗？',
- bulkDone:'已删除选中的 {n} 条'},
+ bulkDone:'已删除选中的 {n} 条', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'},
 "zh-TW":{
  appName:"支出日記", intro:"一人公司或小微商家不漏記每筆費用，像日記一樣每天記錄與管理", goal:"減少漏記支出或手寫錯誤，讓管理更輕鬆", goalLab:"目標", langLab:"語言",
  expandAll:"全部展開", expandAllOff:"全部收合", todayLab:"今天", sumLab:"合計",
@@ -1592,7 +1593,7 @@ zh:{
  selRow:'選擇此紀錄',
  bulkDel:'刪除所選（{n}筆）',
  bulkAsk:'要刪除選取的 {n} 筆嗎？',
- bulkDone:'已刪除選取的 {n} 筆'},
+ bulkDone:'已刪除選取的 {n} 筆', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'},
 es:{
  appName:"Diario de gastos",
  intro:"Anota y gestiona cada gasto como un diario, para que un negocio unipersonal o una pequeña tienda no pierda ninguno",
@@ -1648,7 +1649,7 @@ es:{
  selRow:'Seleccionar este registro',
  bulkDel:'Borrar seleccionados ({n})',
  bulkAsk:'¿Borrar los {n} registros seleccionados?',
- bulkDone:'Se borraron {n} registros'},
+ bulkDone:'Se borraron {n} registros', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'},
 fr:{
  appName:"Journal des dépenses",
  intro:"Notez et gérez chaque dépense comme un journal, pour qu'une entreprise individuelle ou un petit commerce n'en oublie aucune",
@@ -1703,7 +1704,7 @@ fr:{
  selRow:'Sélectionner cette entrée',
  bulkDel:'Supprimer la sélection ({n})',
  bulkAsk:'Supprimer les {n} entrées sélectionnées ?',
- bulkDone:'{n} entrées supprimées'},
+ bulkDone:'{n} entrées supprimées', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'},
 de:{
  appName:"Ausgabentagebuch",
  intro:"Erfassen und verwalten Sie jede Ausgabe wie in einem Tagebuch, damit Einzelunternehmen und kleine Läden nichts übersehen",
@@ -1757,7 +1758,7 @@ de:{
  selRow:'Diesen Eintrag auswählen',
  bulkDel:'Auswahl löschen ({n})',
  bulkAsk:'Die {n} ausgewählten Einträge löschen?',
- bulkDone:'{n} Einträge gelöscht'},
+ bulkDone:'{n} Einträge gelöscht', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'},
 vi:{
  appName:"Nhật ký chi tiêu",
  intro:"Ghi và quản lý từng khoản chi như một cuốn nhật ký, để hộ kinh doanh một người hay cửa hàng nhỏ không bỏ sót khoản nào",
@@ -1811,7 +1812,7 @@ vi:{
  selRow:'Chọn mục này',
  bulkDel:'Xóa mục đã chọn ({n})',
  bulkAsk:'Xóa {n} mục đã chọn?',
- bulkDone:'Đã xóa {n} mục'},
+ bulkDone:'Đã xóa {n} mục', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'},
 th:{
  appName:"บันทึกค่าใช้จ่าย",
  intro:"บันทึกและจัดการทุกค่าใช้จ่ายเหมือนไดอารี่รายวัน ธุรกิจคนเดียวหรือร้านเล็กจะไม่หลุดค่าใช้จ่ายใด",
@@ -1861,7 +1862,7 @@ th:{
  selRow:'เลือกรายการนี้',
  bulkDel:'ลบที่เลือก ({n})',
  bulkAsk:'ลบ {n} รายการที่เลือกหรือไม่',
- bulkDone:'ลบแล้ว {n} รายการ'},
+ bulkDone:'ลบแล้ว {n} รายการ', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'},
 id:{
  appName:"Buku Catatan Pengeluaran",
  intro:"Catat dan kelola setiap pengeluaran seperti buku harian, agar usaha perorangan atau toko kecil tidak melewatkan satu pun",
@@ -1914,7 +1915,7 @@ id:{
  selRow:'Pilih catatan ini',
  bulkDel:'Hapus pilihan ({n})',
  bulkAsk:'Hapus {n} catatan terpilih?',
- bulkDone:'{n} catatan dihapus'},
+ bulkDone:'{n} catatan dihapus', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'},
 pt:{
  appName:"Diário de gastos",
  intro:"Registre e gerencie cada gasto como um diário, para que um negócio individual ou uma loja pequena não perca nenhum",
@@ -1967,7 +1968,7 @@ pt:{
  selRow:'Selecionar este registo',
  bulkDel:'Eliminar selecionados ({n})',
  bulkAsk:'Eliminar os {n} registos selecionados?',
- bulkDone:'{n} registos eliminados'},
+ bulkDone:'{n} registos eliminados', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'},
 it:{
  appName:"Diario delle spese",
  intro:"Registra e gestisci ogni spesa come un diario, così un'attività individuale o un piccolo negozio non ne perde nessuna",
@@ -2023,7 +2024,7 @@ it:{
  selRow:'Seleziona questa voce',
  bulkDel:'Elimina selezionati ({n})',
  bulkAsk:'Eliminare {n} voci selezionate?',
- bulkDone:'Eliminate {n} voci'},
+ bulkDone:'Eliminate {n} voci', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'},
 ru:{
  appName:"Дневник расходов",
  intro:"Записывайте и ведите каждый расход как дневник, чтобы ИП или небольшой магазин ничего не упустил",
@@ -2079,7 +2080,7 @@ ru:{
  selRow:'Выбрать эту запись',
  bulkDel:'Удалить выбранные ({n})',
  bulkAsk:'Удалить выбранные записи ({n})?',
- bulkDone:'Удалено записей: {n}'},
+ bulkDone:'Удалено записей: {n}', statsNote: 'Число посещений считается анонимно, без файлов cookie.'},
 ar:{
  appName:"مفكرة المصروفات",
  intro:"سجّل كل مصروف وأدره كأنه مفكرة يومية، حتى لا يفوت صاحب عمل فردي أو متجر صغير أي مصروف",
@@ -2128,7 +2129,7 @@ ar:{
  selRow:'تحديد هذا السجل',
  bulkDel:'حذف المحدد ({n})',
  bulkAsk:'هل تحذف {n} سجلًا محددًا؟',
- bulkDone:'تم حذف {n} سجلًا'},
+ bulkDone:'تم حذف {n} سجلًا', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'},
 hi:{
  appName:"खर्च डायरी",
  intro:"हर खर्च को डायरी की तरह रोज़ दर्ज करें और संभालें, ताकि एक व्यक्ति का कारोबार या छोटी दुकान कोई खर्च न छूटे",
@@ -2177,7 +2178,7 @@ hi:{
  selRow:'यह प्रविष्टि चुनें',
  bulkDel:'चुने हुए हटाएँ ({n})',
  bulkAsk:'चुनी हुई {n} प्रविष्टियाँ हटाएँ?',
- bulkDone:'{n} प्रविष्टियाँ हटाई गईं'},
+ bulkDone:'{n} प्रविष्टियाँ हटाई गईं', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'},
 mn:{
 appName:'Зардлын өдрийн тэмдэглэл',
 intro:'Нэг хүний бизнес, жижиг дэлгүүрийн зардлыг орхихгүй, өдөр бүр өдрийн тэмдэглэл мэт бүртгэж удирдана',
@@ -2328,7 +2329,7 @@ footNote:'Зардлын өдрийн тэмдэглэл · Нэг хүний б
  selRow:'Энэ бичлэгийг сонгох',
  bulkDel:'Сонгосныг устгах ({n})',
  bulkAsk:'Сонгосон {n} бичлэгийг устгах уу?',
- bulkDone:'Сонгосон {n} бичлэгийг устгалаа'}
+ bulkDone:'Сонгосон {n} бичлэгийг устгалаа', statsNote: 'Зочны тоог күүкигүйгээр нэр, хаяггүйгээр тоолно.'}
 }/* mani18n:start */
 ;(function(){var M={"ko":{"manTitle":"사용 설명서 · Q&A","manSub":"3단계 사용법과 자주 묻는 질문","manStepH":"3단계 간단 사용법","manQH":"자주 묻는 질문","manQSave":"넣은 값은 어디에 저장되나요?","manASave":"서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.","wManQBak":"브라우저 기록을 지우면 입력한 값도 사라지나요?","wManABak":"이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.","expense_s1":"품목 선택에서 기존 품목을 고르거나, 「새 품목 입력」 칸에 새 품목명을 그대로 적습니다.","expense_s2":"단가·수량·결제수단을 넣으면 합계가 바로 계산되고, 같은 품목명은 하나로 묶여 품목별 현황에 쌓입니다.","expense_s3":"목록에서 기록을 고치거나, 왼쪽 체크박스로 골라 「선택 삭제」로 한꺼번에 지웁니다. 오늘 합계는 미니 ERP에 자동으로 더해집니다.","expense_q1":"새 품목은 어떻게 추가하나요?","expense_a1":"품목 칸에 새 이름을 적고 저장하면, 다음 입력부터 품목 선택 목록에 바로 나옵니다.","expense_q2":"기록을 여러 건 한꺼번에 지울 수 있나요?","expense_a2":"목록 위 「전체 선택」을 켜거나 각 줄의 체크박스를 고른 뒤 「선택 삭제 (N건)」을 누르면 한 번에 지워집니다."},"en":{"manTitle":"User guide · Q&A","manSub":"Three steps and the questions people ask most","manStepH":"Three simple steps","manQH":"Frequently asked","manQSave":"Where is what I enter saved?","manASave":"In this device's browser only, not on a server. There is no login, and nothing leaves the device.","wManQBak":"Does clearing my browser data erase what I entered?","wManABak":"This screen has no automatic backup. Clearing browser data erases your entries too, so keep important records with the screen's CSV export or in a note.","expense_s1":"Pick an existing item from the item list, or type a new name in the New item box.","expense_s2":"Enter price, quantity and payment method and the total is calculated at once; entries with the same item name are grouped in the by-item view.","expense_s3":"Edit an entry in the list, or tick the box on the left and use Delete selected to remove several at once. Today's total is added to the mini ERP automatically.","expense_q1":"How do I add a new item?","expense_a1":"Type the new name in the item box and save. It appears in the item list from the next entry on.","expense_q2":"Can I delete several entries at once?","expense_a2":"Turn on Select all above the list, or tick the boxes you want, then tap Delete selected (N)."},"ja":{"manTitle":"使い方ガイド · Q&A","manSub":"3ステップの使い方とよくある質問","manStepH":"3ステップかんたん使い方","manQH":"よくある質問","manQSave":"入力した値はどこに保存されますか？","manASave":"サーバーではなく、この端末のブラウザにだけ保存されます。ログインも不要で、外に出ることはありません。","wManQBak":"ブラウザの履歴を消すと入力した値も消えますか？","wManABak":"この画面には自動バックアップがありません。ブラウザのデータを消すと入力した値も消えるため、大切な記録は画面の書き出し(CSV)やメモに残してください。","expense_s1":"品目一覧から既存の品目を選ぶか、「新しい品目を入力」欄に新しい名前を入れます。","expense_s2":"単価・数量・支払方法を入れると合計がすぐ計算され、同じ品目名は一つにまとまって品目別状況にたまります。","expense_s3":"一覧で記録を直したり、左のチェックボックスで選んで「選択を削除」でまとめて消せます。 今日の合計はミニERPに自動で加算されます。","expense_q1":"新しい品目はどう追加しますか？","expense_a1":"品目の欄に新しい名前を入れて保存すると、次から品目一覧に出てきます。","expense_q2":"記録をまとめて削除できますか？","expense_a2":"一覧上の「すべて選択」をオンにするか各行のチェックを入れて、「選択を削除（N件）」を押すと一度に消えます。"},"zh":{"manTitle":"使用说明 · Q&A","manSub":"三步上手与常见问题","manStepH":"三步简单用法","manQH":"常见问题","manQSave":"填写的内容保存在哪里？","manASave":"只保存在这台设备的浏览器里，不在服务器上。无需登录，也不会外传。","wManQBak":"清除浏览器记录后，填写的内容会消失吗？","wManABak":"本页面没有自动备份。清除浏览器数据会把填写的内容一起清掉，重要记录请用页面的导出(CSV)或另行记下。","expense_s1":"在品目列表中选择已有品目，或在「新增品目」栏直接输入新名称。","expense_s2":"填写单价、数量和付款方式后会立即算出合计，同名品目会合并计入品目统计。","expense_s3":"在列表中修改记录，或勾选左侧复选框后用「删除所选」一次删除。 今日合计会自动加到迷你 ERP。","expense_q1":"如何新增品目？","expense_a1":"在品目栏输入新名称并保存，下次起就会出现在品目列表中。","expense_q2":"可以一次删除多条记录吗？","expense_a2":"打开列表上方的「全选」或勾选各行的复选框，再按「删除所选（N条）」即可一次删除。"},"zh-TW":{"manTitle":"使用說明 · Q&A","manSub":"三步上手與常見問題","manStepH":"三步簡單用法","manQH":"常見問題","manQSave":"填寫的內容保存在哪裡？","manASave":"只保存在這台裝置的瀏覽器裡，不在伺服器上。無需登入，也不會外傳。","wManQBak":"清除瀏覽器記錄後，填寫的內容會消失嗎？","wManABak":"本頁面沒有自動備份。清除瀏覽器資料會把填寫的內容一起清掉，重要記錄請用頁面的匯出(CSV)或另行記下。","expense_s1":"在品項清單中選擇既有品項，或在「新增品項」欄直接輸入新名稱。","expense_s2":"填寫單價、數量和付款方式後會立即算出合計，同名品項會合併計入品項統計。","expense_s3":"在清單中修改紀錄，或勾選左側核取方塊後用「刪除所選」一次刪除。 今日合計會自動加到迷你 ERP。","expense_q1":"如何新增品項？","expense_a1":"在品項欄輸入新名稱並儲存，下次起就會出現在品項清單中。","expense_q2":"可以一次刪除多筆紀錄嗎？","expense_a2":"開啟清單上方的「全選」或勾選各列的核取方塊，再按「刪除所選（N筆）」即可一次刪除。"},"es":{"manTitle":"Guía de uso · Preguntas","manSub":"Tres pasos y las dudas más frecuentes","manStepH":"Tres pasos sencillos","manQH":"Preguntas frecuentes","manQSave":"¿Dónde se guarda lo que escribo?","manASave":"Solo en el navegador de este dispositivo, no en un servidor. Sin registro y sin salir del dispositivo.","wManQBak":"Si borro los datos del navegador, ¿se pierde lo que escribí?","wManABak":"Esta pantalla no tiene copia automática. Si borras los datos del navegador se borra lo escrito, así que guarda lo importante con la exportación CSV o en una nota.","expense_s1":"Elige un artículo de la lista o escribe un nombre nuevo en el campo Nuevo artículo.","expense_s2":"Al poner precio, cantidad y medio de pago, el total se calcula al momento; los artículos con el mismo nombre se agrupan en la vista por artículo.","expense_s3":"Edita un registro en la lista o marca la casilla de la izquierda y usa Borrar seleccionados para quitar varios a la vez. El total de hoy se suma al mini ERP solo.","expense_q1":"¿Cómo añado un artículo nuevo?","expense_a1":"Escribe el nombre nuevo en el campo del artículo y guarda. Aparecerá en la lista desde la siguiente vez.","expense_q2":"¿Puedo borrar varios registros a la vez?","expense_a2":"Activa Seleccionar todo sobre la lista o marca las casillas que quieras y pulsa Borrar seleccionados (N)."},"fr":{"manTitle":"Guide d'utilisation · Questions","manSub":"Trois étapes et les questions les plus fréquentes","manStepH":"Trois étapes simples","manQH":"Questions fréquentes","manQSave":"Où sont enregistrées mes saisies ?","manASave":"Uniquement dans le navigateur de cet appareil, pas sur un serveur. Sans compte, et rien ne sort de l'appareil.","wManQBak":"Si j'efface les données du navigateur, mes saisies disparaissent-elles ?","wManABak":"Cet écran n'a pas de sauvegarde automatique. Effacer les données du navigateur efface aussi vos saisies : gardez l'essentiel avec l'export CSV ou dans une note.","expense_s1":"Choisissez un article dans la liste ou saisissez un nouveau nom dans le champ Nouvel article.","expense_s2":"Prix, quantité et moyen de paiement saisis, le total se calcule aussitôt ; les articles de même nom sont regroupés dans la vue par article.","expense_s3":"Modifiez une entrée dans la liste, ou cochez la case à gauche et utilisez Supprimer la sélection pour en retirer plusieurs d’un coup. Le total du jour s'ajoute au mini ERP automatiquement.","expense_q1":"Comment ajouter un nouvel article ?","expense_a1":"Saisissez le nouveau nom dans le champ de l’article et enregistrez : il apparaît dans la liste dès la fois suivante.","expense_q2":"Peut-on supprimer plusieurs entrées d’un coup ?","expense_a2":"Activez Tout sélectionner au-dessus de la liste ou cochez les lignes voulues, puis touchez Supprimer la sélection (N)."},"de":{"manTitle":"Bedienungsanleitung · Q&A","manSub":"Drei Schritte und die häufigsten Fragen","manStepH":"Drei einfache Schritte","manQH":"Häufige Fragen","manQSave":"Wo werden meine Eingaben gespeichert?","manASave":"Nur im Browser dieses Geräts, nicht auf einem Server. Ohne Anmeldung, und nichts verlässt das Gerät.","wManQBak":"Verschwinden meine Eingaben, wenn ich Browserdaten lösche?","wManABak":"Diese Seite hat keine automatische Sicherung. Beim Löschen der Browserdaten verschwinden auch die Eingaben. Wichtiges daher über den CSV-Export oder als Notiz festhalten.","expense_s1":"Wählen Sie einen vorhandenen Posten aus der Liste oder tippen Sie einen neuen Namen ins Feld Neuer Posten.","expense_s2":"Preis, Menge und Zahlungsart eingegeben – die Summe steht sofort; gleiche Postennamen werden in der Postenübersicht zusammengefasst.","expense_s3":"Bearbeiten Sie einen Eintrag in der Liste, oder setzen Sie das Kästchen links und löschen Sie mehrere mit Auswahl löschen auf einmal. Die heutige Summe fließt automatisch ins Mini-ERP.","expense_q1":"Wie lege ich einen neuen Posten an?","expense_a1":"Neuen Namen ins Postenfeld tippen und speichern – ab der nächsten Eingabe steht er in der Liste.","expense_q2":"Kann ich mehrere Einträge auf einmal löschen?","expense_a2":"Aktivieren Sie Alle auswählen über der Liste oder setzen Sie die Kästchen der Zeilen und tippen Sie Auswahl löschen (N)."},"vi":{"manTitle":"Hướng dẫn sử dụng · Hỏi đáp","manSub":"Ba bước dùng và các câu hỏi thường gặp","manStepH":"Ba bước đơn giản","manQH":"Câu hỏi thường gặp","manQSave":"Dữ liệu tôi nhập được lưu ở đâu?","manASave":"Chỉ trong trình duyệt của thiết bị này, không lên máy chủ. Không cần đăng nhập và không gửi ra ngoài.","wManQBak":"Xoá dữ liệu trình duyệt có mất phần đã nhập không?","wManABak":"Trang này không có sao lưu tự động. Xoá dữ liệu trình duyệt sẽ mất cả phần đã nhập, nên hãy giữ ghi chép quan trọng bằng xuất CSV hoặc ghi chú riêng.","expense_s1":"Chọn mục có sẵn trong danh sách hoặc gõ tên mới vào ô Nhập mục mới.","expense_s2":"Nhập đơn giá, số lượng và cách thanh toán là tổng được tính ngay; các mục cùng tên được gộp trong phần theo mục.","expense_s3":"Sửa một mục trong danh sách, hoặc tích ô bên trái rồi dùng Xóa mục đã chọn để xóa nhiều mục một lần. Tổng hôm nay tự cộng vào mini ERP.","expense_q1":"Thêm mục mới bằng cách nào?","expense_a1":"Gõ tên mới vào ô mục rồi lưu; lần nhập sau mục đó sẽ có trong danh sách.","expense_q2":"Có xóa nhiều mục một lúc được không?","expense_a2":"Bật Chọn tất cả phía trên danh sách hoặc tích từng ô rồi bấm Xóa mục đã chọn (N)."},"th":{"manTitle":"คู่มือใช้งาน · ถาม-ตอบ","manSub":"วิธีใช้ 3 ขั้นและคำถามที่พบบ่อย","manStepH":"วิธีใช้ 3 ขั้น","manQH":"คำถามที่พบบ่อย","manQSave":"ข้อมูลที่กรอกถูกเก็บไว้ที่ไหน?","manASave":"เก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น ไม่ได้ส่งไปเซิร์ฟเวอร์ ไม่ต้องล็อกอิน และไม่ส่งออกไปข้างนอก","wManQBak":"ถ้าล้างข้อมูลเบราว์เซอร์ ข้อมูลที่กรอกจะหายไหม?","wManABak":"หน้านี้ไม่มีการสำรองอัตโนมัติ การล้างข้อมูลเบราว์เซอร์จะลบข้อมูลที่กรอกด้วย จึงควรเก็บบันทึกสำคัญด้วยการส่งออก CSV หรือจดไว้ที่อื่น","expense_s1":"เลือกรายการที่มีอยู่ในรายการ หรือพิมพ์ชื่อใหม่ในช่อง พิมพ์รายการใหม่","expense_s2":"ใส่ราคาต่อหน่วย จำนวน และวิธีชำระเงิน แล้วยอดรวมจะคำนวณทันที รายการชื่อเดียวกันจะรวมในสรุปตามรายการ","expense_s3":"แก้ไขรายการในรายการ หรือติ๊กช่องด้านซ้ายแล้วกด ลบที่เลือก เพื่อลบหลายรายการพร้อมกัน ยอดวันนี้จะถูกบวกเข้ามินิ ERP เอง","expense_q1":"เพิ่มรายการใหม่ได้อย่างไร","expense_a1":"พิมพ์ชื่อใหม่ในช่องรายการแล้วบันทึก ครั้งถัดไปจะปรากฏในรายการ","expense_q2":"ลบหลายรายการพร้อมกันได้ไหม","expense_a2":"เปิด เลือกทั้งหมด เหนือรายการ หรือติ๊กช่องที่ต้องการ แล้วกด ลบที่เลือก (N)"},"id":{"manTitle":"Panduan pemakaian · Tanya jawab","manSub":"Tiga langkah dan pertanyaan yang paling sering muncul","manStepH":"Tiga langkah singkat","manQH":"Pertanyaan umum","manQSave":"Data yang saya isi disimpan di mana?","manASave":"Hanya di browser perangkat ini, bukan di server. Tanpa login, dan tidak keluar dari perangkat.","wManQBak":"Kalau data browser dihapus, isian saya ikut hilang?","wManABak":"Layar ini tidak punya cadangan otomatis. Menghapus data browser ikut menghapus isian, jadi simpan catatan penting lewat ekspor CSV atau catatan terpisah.","expense_s1":"Pilih item yang sudah ada di daftar, atau ketik nama baru di kolom Item baru.","expense_s2":"Isi harga, jumlah dan cara bayar, total langsung dihitung; item dengan nama sama digabung di ringkasan per item.","expense_s3":"Ubah catatan di daftar, atau centang kotak di kiri lalu pakai Hapus pilihan untuk menghapus beberapa sekaligus. Total hari ini otomatis masuk ke mini ERP.","expense_q1":"Bagaimana menambah item baru?","expense_a1":"Ketik nama baru di kolom item lalu simpan; mulai entri berikutnya item muncul di daftar.","expense_q2":"Bisa menghapus beberapa catatan sekaligus?","expense_a2":"Aktifkan Pilih semua di atas daftar atau centang kotak yang diinginkan, lalu tekan Hapus pilihan (N)."},"pt":{"manTitle":"Guia de uso · Perguntas","manSub":"Três passos e as dúvidas mais comuns","manStepH":"Três passos simples","manQH":"Perguntas frequentes","manQSave":"Onde ficam os dados que eu preencho?","manASave":"Só no navegador deste aparelho, não em um servidor. Sem login e nada sai do aparelho.","wManQBak":"Se eu limpar os dados do navegador, o que preenchi some?","wManABak":"Esta tela não tem backup automático. Limpar os dados do navegador apaga também o que foi preenchido, então guarde o que importa na exportação CSV ou em uma nota.","expense_s1":"Escolha um item já existente na lista ou escreva um nome novo no campo Novo item.","expense_s2":"Com preço, quantidade e forma de pagamento, o total é calculado na hora; itens com o mesmo nome ficam juntos no resumo por item.","expense_s3":"Edite um registo na lista ou marque a caixa à esquerda e use Eliminar selecionados para apagar vários de uma vez. O total de hoje entra no mini ERP automaticamente.","expense_q1":"Como adiciono um item novo?","expense_a1":"Escreva o nome novo no campo do item e guarde; a partir do próximo registo aparece na lista.","expense_q2":"Posso eliminar vários registos de uma vez?","expense_a2":"Ative Selecionar tudo acima da lista ou marque as caixas e toque em Eliminar selecionados (N)."},"it":{"manTitle":"Guida all'uso · Domande","manSub":"Tre passi e le domande più frequenti","manStepH":"Tre passi semplici","manQH":"Domande frequenti","manQSave":"Dove vengono salvati i dati che inserisco?","manASave":"Solo nel browser di questo dispositivo, non su un server. Senza accesso e senza uscire dal dispositivo.","wManQBak":"Se cancello i dati del browser, spariscono anche i dati inseriti?","wManABak":"Questa schermata non ha backup automatico. Cancellare i dati del browser cancella anche gli inserimenti: conserva ciò che conta con l'esportazione CSV o in una nota.","expense_s1":"Scegli una voce già presente nell’elenco o scrivi un nome nuovo nel campo Nuova voce.","expense_s2":"Con prezzo, quantità e metodo di pagamento il totale si calcola subito; le voci con lo stesso nome si uniscono nella vista per voce.","expense_s3":"Modifica una voce nell’elenco, oppure spunta la casella a sinistra e usa Elimina selezionati per toglierne più di una insieme. Il totale di oggi entra da solo nel mini ERP.","expense_q1":"Come aggiungo una nuova voce?","expense_a1":"Scrivi il nome nuovo nel campo della voce e salva: dalla volta dopo compare nell’elenco.","expense_q2":"Posso eliminare più voci insieme?","expense_a2":"Attiva Seleziona tutto sopra l’elenco o spunta le caselle, poi tocca Elimina selezionati (N)."},"ru":{"manTitle":"Руководство · Вопросы","manSub":"Три шага и частые вопросы","manStepH":"Три простых шага","manQH":"Частые вопросы","manQSave":"Где сохраняются введённые данные?","manASave":"Только в браузере этого устройства, не на сервере. Без входа, и ничего не уходит наружу.","wManQBak":"Если очистить данные браузера, введённое пропадёт?","wManABak":"На этом экране нет автосохранения. Очистка данных браузера удалит и введённое, поэтому важное дублируйте через экспорт CSV или в заметках.","expense_s1":"Выберите пункт из списка или впишите новое название в поле Новый пункт.","expense_s2":"Укажите цену, количество и способ оплаты — сумма посчитается сразу; пункты с одинаковым названием объединяются в сводке.","expense_s3":"Исправьте запись в списке или отметьте флажок слева и нажмите Удалить выбранные, чтобы убрать несколько сразу. Сегодняшний итог сам попадает в мини-ERP.","expense_q1":"Как добавить новый пункт?","expense_a1":"Впишите новое название в поле пункта и сохраните — со следующего ввода он появится в списке.","expense_q2":"Можно удалить несколько записей сразу?","expense_a2":"Включите Выбрать все над списком или отметьте нужные флажки и нажмите Удалить выбранные (N)."},"ar":{"manTitle":"دليل الاستخدام · أسئلة وأجوبة","manSub":"ثلاث خطوات والأسئلة الأكثر شيوعًا","manStepH":"ثلاث خطوات بسيطة","manQH":"أسئلة شائعة","manQSave":"أين تُحفظ البيانات التي أُدخلها؟","manASave":"في متصفح هذا الجهاز فقط، وليس على خادم. بلا تسجيل دخول، ولا شيء يخرج من الجهاز.","wManQBak":"إذا مسحت بيانات المتصفح، هل تُمسح البيانات التي أدخلتها؟","wManABak":"لا يوجد نسخ احتياطي تلقائي في هذه الشاشة. مسح بيانات المتصفح يمسح ما أدخلته أيضًا، لذا احفظ المهم بتصدير CSV أو في ملاحظة.","expense_s1":"اختر بندًا موجودًا من القائمة أو اكتب اسمًا جديدًا في حقل إدخال بند جديد.","expense_s2":"أدخل السعر والكمية وطريقة الدفع ليُحسب المجموع فورًا، وتُجمع البنود المتشابهة في ملخص البنود.","expense_s3":"عدّل سجلًا في القائمة، أو حدّد المربع على اليسار ثم استخدم حذف المحدد لحذف عدة سجلات دفعة واحدة. إجمالي اليوم يُضاف إلى ERP المصغّر تلقائيًا.","expense_q1":"كيف أضيف بندًا جديدًا؟","expense_a1":"اكتب الاسم الجديد في حقل البند ثم احفظ، وسيظهر في القائمة من الإدخال التالي.","expense_q2":"هل يمكن حذف عدة سجلات دفعة واحدة؟","expense_a2":"فعّل تحديد الكل أعلى القائمة أو حدّد المربعات المطلوبة ثم اضغط حذف المحدد (N)."},"hi":{"manTitle":"उपयोग गाइड · सवाल-जवाब","manSub":"तीन कदम और सबसे आम सवाल","manStepH":"तीन आसान कदम","manQH":"आम सवाल","manQSave":"मैं जो भरता हूँ वह कहाँ सेव होता है?","manASave":"सिर्फ़ इस डिवाइस के ब्राउज़र में, सर्वर पर नहीं। कोई लॉगिन नहीं और कुछ बाहर नहीं जाता।","wManQBak":"ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी चला जाएगा?","wManABak":"इस स्क्रीन में ऑटो बैकअप नहीं है। ब्राउज़र डेटा मिटाने पर भरा हुआ डेटा भी मिट जाएगा, इसलिए ज़रूरी रिकॉर्ड CSV एक्सपोर्ट या अलग नोट में रखें।","expense_s1":"सूची से मौजूदा मद चुनें या नया मद दर्ज करें खाने में नया नाम लिखें।","expense_s2":"दाम, मात्रा और भुगतान का तरीका भरते ही कुल तुरंत जुड़ जाता है; एक ही नाम की मदें मद-वार सारांश में एक साथ जुड़ती हैं।","expense_s3":"सूची में प्रविष्टि सुधारें, या बाईं ओर का चेकबॉक्स चुनकर चुने हुए हटाएँ से कई एक साथ हटाएँ। आज का कुल अपने आप मिनी ERP में जुड़ता है।","expense_q1":"नया मद कैसे जोड़ें?","expense_a1":"मद के खाने में नया नाम लिखकर सहेजें; अगली बार से वह सूची में दिखेगा।","expense_q2":"कई प्रविष्टियाँ एक साथ हटा सकते हैं?","expense_a2":"सूची के ऊपर सभी चुनें चालू करें या पंक्तियों के चेकबॉक्स चुनें, फिर चुने हुए हटाएँ (N) दबाएँ।"},"mn":{"manTitle":"Хэрэглэх заавар · Асуулт хариулт","manSub":"Гурван алхам ба түгээмэл асуултууд","manStepH":"Гурван энгийн алхам","manQH":"Түгээмэл асуулт","manQSave":"Бичсэн мэдээлэл хаана хадгалагдах вэ?","manASave":"Зөвхөн энэ төхөөрөмжийн хөтөч дээр хадгалагдана, серверт биш. Нэвтрэх шаардлагагүй бөгөөд гадагш гарахгүй.","wManQBak":"Хөтчийн өгөгдөл устгавал бичсэн зүйл ч устах уу?","wManABak":"Энэ дэлгэц автоматаар нөөцлөхгүй. Хөтчийн өгөгдөл устгахад бичсэн зүйл ч устана. Тиймээс чухал бүртгэлээ CSV экспорт эсвэл тэмдэглэлээр тусад нь хадгална уу.","expense_s1":"Жагсаалтаас байгаа зүйлийг сонгох эсвэл Шинэ зүйл оруулах талбарт шинэ нэрийг бичнэ.","expense_s2":"Нэгж үнэ, тоо, төлбөрийн хэлбэрийг оруулахад нийт дүн шууд бодогдож, ижил нэртэй зүйлс нэгтгэгдэнэ.","expense_s3":"Жагсаалтаас бичлэг засах, эсвэл зүүн талын нүдийг тэмдэглээд Сонгосныг устгах-аар олныг нэг дор устгана. Өнөөдрийн нийлбэр мини ERP-д автоматаар нэмэгдэнэ.","expense_q1":"Шинэ зүйлийг хэрхэн нэмэх вэ?","expense_a1":"Зүйлийн талбарт шинэ нэрийг бичээд хадгалбал дараагийн оруулгаас жагсаалтад гарна.","expense_q2":"Олон бичлэгийг нэг дор устгаж болох уу?","expense_a2":"Жагсаалтын дээрх Бүгдийг сонгох-ыг асаах эсвэл мөрүүдийн нүдийг тэмдэглээд Сонгосныг устгах (N)-ыг дарна."}};for(var c in M){ if(!I18N[c]) I18N[c]={}; for(var k in M[c]) I18N[c][k]=M[c][k]; }})();
 /* mani18n:end */;

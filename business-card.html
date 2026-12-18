@@ -466,6 +466,7 @@ html[dir="rtl"] .langsel{background-position:left 6px center;padding:0 6px 0 16p
   </div>
 
   <p class="foot" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
+  <p class="foot" data-i18n="statsNote" style="margin-top:4px">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
 </div>
 
 <div class="jump">
@@ -838,7 +839,7 @@ var T = {
     manQ5: 'SNS 주소는 어떻게 넣나요?',
     manA5: '1번 내용 칸 맨 아래 SNS 3줄에 채널명과 주소를 넣습니다. 채널명은 목록에서 고르거나 직접 적고, 주소는 @아이디든 전체 주소든 그대로 적으면 됩니다. 오른쪽 QR 패널 아래에 「채널명 : 주소」 형식으로 들어가고, 비워 둔 줄은 자동으로 빠집니다. 모두 비우면 구분선 없이 QR만 가운데에 놓입니다.',
     tSaved: '저장했습니다: {n}', tSaveFail: '저장이 안 되면 인쇄하기 → PDF로 저장을 써 주세요.',
-    tLogoDone: '로고 이미지를 넣었습니다.', tLogoFail: '이미지 파일을 읽지 못했습니다. 다른 사진으로 해 보세요.'
+    tLogoDone: '로고 이미지를 넣었습니다.', tLogoFail: '이미지 파일을 읽지 못했습니다. 다른 사진으로 해 보세요.', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
   en: {
     appName: '🪪 Business card maker',
@@ -888,7 +889,7 @@ var T = {
     manQ5: 'How do I add my social links?',
     manA5: 'In the last block of section 1, fill up to three SNS lines with a channel name and an address. Pick a channel from the list or type your own, and write the address as @id or a full link. Each line appears under the QR panel as channel : address, and empty lines drop out. With all three empty, only the QR sits in the centre.',
     tSaved: 'Saved: {n}', tSaveFail: 'If saving fails, use Print → save as PDF.',
-    tLogoDone: 'Logo image added.', tLogoFail: 'That image could not be read. Please try another file.'
+    tLogoDone: 'Logo image added.', tLogoFail: 'That image could not be read. Please try another file.', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
   ja: {
     appName: '🪪 名刺メーカー',
@@ -938,7 +939,7 @@ var T = {
     manQ5: 'SNSのアドレスはどう入れますか？',
     manA5: '1番の内容欄の一番下、SNS 3行にチャンネル名とアドレスを入れます。チャンネル名は一覧から選ぶか直接入力し、アドレスは@IDでもURLでも構いません。右のQRパネルの下に「チャンネル名 : アドレス」で入り、空の行は自動で抜けます。すべて空ならQRだけが中央に置かれます。',
     tSaved: '保存しました: {n}', tSaveFail: '保存できないときは「印刷 → PDF に保存」を使ってください。',
-    tLogoDone: 'ロゴ画像を入れました。', tLogoFail: '画像を読めませんでした。別の写真で試してください。'
+    tLogoDone: 'ロゴ画像を入れました。', tLogoFail: '画像を読めませんでした。別の写真で試してください。', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
   zh: {
     appName: '🪪 名片制作',
@@ -988,7 +989,7 @@ var T = {
     manQ5: '怎么添加社交链接？',
     manA5: '在「1. 名片内容」最下方的 3 行社交链接里填写渠道名和地址。渠道名可从列表选择或自行输入，地址填 @账号或完整链接都可以。每条会以「渠道名 : 地址」显示在二维码面板下方，留空的行自动省略；全部留空时只有二维码居中。',
     tSaved: '已保存：{n}', tSaveFail: '存不下来的话，请用「打印 → 存为 PDF」。',
-    tLogoDone: '已放入标志图片。', tLogoFail: '读不出这个图片文件，请换一张试试。'
+    tLogoDone: '已放入标志图片。', tLogoFail: '读不出这个图片文件，请换一张试试。', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
   'zh-TW': {
     appName: '🪪 名片製作',
@@ -1038,7 +1039,7 @@ var T = {
     manQ5: '怎麼加入社群連結？',
     manA5: '在「1. 名片內容」最下方的 3 行社群連結填入頻道名與網址。頻道名可從清單選擇或自行輸入，網址填 @帳號或完整連結皆可。每筆會以「頻道名 : 網址」顯示在 QR 面板下方，留空的行自動省略；全部留空時只有 QR 置中。',
     tSaved: '已儲存：{n}', tSaveFail: '存不下來時，請用列印 → 存成 PDF。',
-    tLogoDone: '已加入標誌圖片。', tLogoFail: '讀不到這個圖片檔，請換一張試試。'
+    tLogoDone: '已加入標誌圖片。', tLogoFail: '讀不到這個圖片檔，請換一張試試。', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
   es: {
     appName: '🪪 Creador de tarjetas',
@@ -1088,7 +1089,7 @@ var T = {
     manQ5: '¿Cómo añado mis enlaces sociales?',
     manA5: 'En el último bloque de la sección 1 escribe hasta tres líneas SNS con el canal y la dirección. Elige el canal de la lista o escríbelo, y pon la dirección como @usuario o el enlace completo. Cada línea aparece bajo el panel del QR como canal : dirección, y las líneas vacías se omiten. Si dejas las tres vacías, el QR queda solo en el centro.',
     tSaved: 'Guardado: {n}', tSaveFail: 'Si no se guarda, usa Imprimir → guardar en PDF.',
-    tLogoDone: 'Logotipo añadido.', tLogoFail: 'No se pudo leer esa imagen. Prueba con otro archivo.'
+    tLogoDone: 'Logotipo añadido.', tLogoFail: 'No se pudo leer esa imagen. Prueba con otro archivo.', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
   fr: {
     appName: '🪪 Créateur de cartes de visite',
@@ -1138,7 +1139,7 @@ var T = {
     manQ5: 'Comment ajouter mes liens sociaux ?',
     manA5: 'Dans le dernier bloc de la section 1, remplissez jusqu à trois lignes SNS avec un nom de canal et une adresse. Choisissez le canal dans la liste ou saisissez-le, et mettez le @identifiant ou le lien complet. Chaque ligne apparaît sous le panneau du QR au format canal : adresse, et les lignes vides sont omises. Si les trois sont vides, seul le QR reste au centre.',
     tSaved: 'Enregistré : {n}', tSaveFail: 'Si l’enregistrement échoue, utilisez Imprimer → enregistrer en PDF.',
-    tLogoDone: 'Logo ajouté.', tLogoFail: 'Cette image n’a pas pu être lue. Essayez un autre fichier.'
+    tLogoDone: 'Logo ajouté.', tLogoFail: 'Cette image n’a pas pu être lue. Essayez un autre fichier.', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
   de: {
     appName: '🪪 Visitenkarten-Maker',
@@ -1188,7 +1189,7 @@ var T = {
     manQ5: 'Wie trage ich meine Social-Links ein?',
     manA5: 'Im letzten Block von Abschnitt 1 tragen Sie bis zu drei SNS-Zeilen mit Kanal und Adresse ein. Den Kanal wählen Sie aus der Liste oder tippen ihn selbst, die Adresse als @ID oder vollständigen Link. Jede Zeile erscheint unter dem QR-Feld als Kanal : Adresse, leere Zeilen entfallen. Bleiben alle drei leer, steht der QR allein in der Mitte.',
     tSaved: 'Gespeichert: {n}', tSaveFail: 'Wenn das Speichern scheitert, Drucken → als PDF speichern nutzen.',
-    tLogoDone: 'Logo hinzugefügt.', tLogoFail: 'Das Bild konnte nicht gelesen werden. Bitte eine andere Datei versuchen.'
+    tLogoDone: 'Logo hinzugefügt.', tLogoFail: 'Das Bild konnte nicht gelesen werden. Bitte eine andere Datei versuchen.', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
   vi: {
     appName: '🪪 Tạo danh thiếp',
@@ -1238,7 +1239,7 @@ var T = {
     manQ5: 'Thêm liên kết mạng xã hội thế nào?',
     manA5: 'Ở cuối mục 1, điền tối đa ba dòng SNS gồm tên kênh và địa chỉ. Chọn kênh trong danh sách hoặc tự nhập, địa chỉ ghi @id hay liên kết đầy đủ đều được. Mỗi dòng hiện dưới khung QR dạng kênh : địa chỉ, dòng bỏ trống sẽ tự ẩn. Bỏ trống cả ba thì chỉ còn QR ở giữa.',
     tSaved: 'Đã lưu: {n}', tSaveFail: 'Nếu không lưu được, hãy dùng In → lưu thành PDF.',
-    tLogoDone: 'Đã thêm logo.', tLogoFail: 'Không đọc được tệp ảnh này. Hãy thử ảnh khác.'
+    tLogoDone: 'Đã thêm logo.', tLogoFail: 'Không đọc được tệp ảnh này. Hãy thử ảnh khác.', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
   th: {
     appName: '🪪 เครื่องทำนามบัตร',
@@ -1288,7 +1289,7 @@ var T = {
     manQ5: 'เพิ่มลิงก์โซเชียลอย่างไร',
     manA5: 'ที่ส่วนท้ายของหัวข้อ 1 กรอกได้ถึง 3 บรรทัด คือชื่อช่องและที่อยู่ เลือกช่องจากรายการหรือพิมพ์เอง ที่อยู่ใส่ @ไอดี หรือลิงก์เต็มก็ได้ แต่ละบรรทัดจะแสดงใต้กรอบ QR เป็น ชื่อช่อง : ที่อยู่ บรรทัดที่เว้นว่างจะถูกตัดออก ถ้าเว้นทั้งสามจะเหลือเฉพาะ QR ตรงกลาง',
     tSaved: 'บันทึกแล้ว: {n}', tSaveFail: 'ถ้าบันทึกไม่ได้ ให้ใช้ พิมพ์ → บันทึกเป็น PDF',
-    tLogoDone: 'เพิ่มโลโก้แล้ว', tLogoFail: 'อ่านไฟล์ภาพนี้ไม่ได้ กรุณาลองภาพอื่น'
+    tLogoDone: 'เพิ่มโลโก้แล้ว', tLogoFail: 'อ่านไฟล์ภาพนี้ไม่ได้ กรุณาลองภาพอื่น', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
   id: {
     appName: '🪪 Pembuat kartu nama',
@@ -1338,7 +1339,7 @@ var T = {
     manQ5: 'Bagaimana menambah tautan sosial?',
     manA5: 'Di akhir bagian 1, isi hingga tiga baris SNS berisi nama kanal dan alamat. Pilih kanal dari daftar atau ketik sendiri, alamat bisa @id atau tautan lengkap. Setiap baris tampil di bawah panel QR sebagai kanal : alamat, baris kosong otomatis hilang. Jika ketiganya kosong, hanya QR di tengah.',
     tSaved: 'Tersimpan: {n}', tSaveFail: 'Bila gagal menyimpan, gunakan Cetak → simpan sebagai PDF.',
-    tLogoDone: 'Logo ditambahkan.', tLogoFail: 'Berkas gambar tidak terbaca. Coba gambar lain.'
+    tLogoDone: 'Logo ditambahkan.', tLogoFail: 'Berkas gambar tidak terbaca. Coba gambar lain.', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
   pt: {
     appName: '🪪 Criador de cartão de visita',
@@ -1388,7 +1389,7 @@ var T = {
     manQ5: 'Como adiciono meus links sociais?',
     manA5: 'No fim da seção 1, preencha até três linhas SNS com o canal e o endereço. Escolha o canal na lista ou digite, e o endereço pode ser @id ou o link completo. Cada linha aparece sob o painel do QR como canal : endereço, e linhas vazias saem. Se as três ficarem vazias, só o QR fica no centro.',
     tSaved: 'Salvo: {n}', tSaveFail: 'Se não salvar, use Imprimir → salvar em PDF.',
-    tLogoDone: 'Logotipo adicionado.', tLogoFail: 'Não foi possível ler essa imagem. Tente outro arquivo.'
+    tLogoDone: 'Logotipo adicionado.', tLogoFail: 'Não foi possível ler essa imagem. Tente outro arquivo.', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
   it: {
     appName: '🪪 Creatore di biglietti da visita',
@@ -1438,7 +1439,7 @@ var T = {
     manQ5: 'Come aggiungo i link social?',
     manA5: 'In fondo alla sezione 1 compila fino a tre righe SNS con nome del canale e indirizzo. Scegli il canale dalla lista o scrivilo, e metti @id o il link completo. Ogni riga compare sotto il riquadro del QR come canale : indirizzo e le righe vuote spariscono. Se le tre sono vuote resta solo il QR al centro.',
     tSaved: 'Salvato: {n}', tSaveFail: 'Se non si salva, usa Stampa → salva in PDF.',
-    tLogoDone: 'Logo aggiunto.', tLogoFail: 'Impossibile leggere questa immagine. Prova un altro file.'
+    tLogoDone: 'Logo aggiunto.', tLogoFail: 'Impossibile leggere questa immagine. Prova un altro file.', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
   ru: {
     appName: '🪪 Конструктор визиток',
@@ -1488,7 +1489,7 @@ var T = {
     manQ5: 'Как добавить ссылки на соцсети?',
     manA5: 'В конце раздела 1 заполните до трёх строк SNS: название канала и адрес. Канал выберите из списка или впишите свой, адрес укажите как @id или полной ссылкой. Каждая строка появится под полем QR в виде канал : адрес, пустые строки исчезнут. Если все три пусты, останется только QR по центру.',
     tSaved: 'Сохранено: {n}', tSaveFail: 'Если не сохраняется, используйте «Печать → сохранить в PDF».',
-    tLogoDone: 'Логотип добавлен.', tLogoFail: 'Не удалось прочитать этот файл изображения. Попробуйте другой.'
+    tLogoDone: 'Логотип добавлен.', tLogoFail: 'Не удалось прочитать этот файл изображения. Попробуйте другой.', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
   ar: {
     appName: '🪪 صانع بطاقات العمل',
@@ -1538,7 +1539,7 @@ var T = {
     manQ5: 'كيف أضيف روابط التواصل؟',
     manA5: 'في آخر القسم 1 املأ حتى ثلاثة أسطر SNS باسم القناة والعنوان. اختر القناة من القائمة أو اكتبها، والعنوان ضعه كـ @id أو رابط كامل. يظهر كل سطر تحت لوحة QR بصيغة القناة : العنوان، والأسطر الفارغة تُحذف. وإذا تركت الثلاثة فارغة يبقى رمز QR وحده في الوسط.',
     tSaved: 'تم الحفظ: {n}', tSaveFail: 'إذا لم يتم الحفظ فاستخدم طباعة → حفظ PDF.',
-    tLogoDone: 'أُضيف الشعار.', tLogoFail: 'تعذّرت قراءة ملف الصورة. جرّب صورة أخرى.'
+    tLogoDone: 'أُضيف الشعار.', tLogoFail: 'تعذّرت قراءة ملف الصورة. جرّب صورة أخرى.', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
   hi: {
     appName: '🪪 विज़िटिंग कार्ड मेकर',
@@ -1588,7 +1589,7 @@ var T = {
     manQ5: 'सोशल लिंक कैसे जोड़ें?',
     manA5: 'खंड 1 के अंत में तीन SNS पंक्तियों तक चैनल नाम और पता भरें। चैनल सूची से चुनें या खुद लिखें, पता @आईडी या पूरा लिंक कुछ भी चलेगा। हर पंक्ति QR पैनल के नीचे चैनल : पता के रूप में दिखती है और खाली पंक्तियाँ हट जाती हैं। तीनों खाली रहें तो सिर्फ़ QR बीच में रहता है।',
     tSaved: 'सेव हुआ: {n}', tSaveFail: 'सेव न हो तो प्रिंट → PDF सेव करें चुनें।',
-    tLogoDone: 'लोगो जोड़ा गया।', tLogoFail: 'यह छवि फ़ाइल पढ़ी नहीं जा सकी। दूसरी छवि आज़माएँ।'
+    tLogoDone: 'लोगो जोड़ा गया।', tLogoFail: 'यह छवि फ़ाइल पढ़ी नहीं जा सकी। दूसरी छवि आज़माएँ।', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
   mn: {
     appName: '🪪 Нэрийн хуудас хийгч',
@@ -1638,7 +1639,7 @@ var T = {
     manQ5: 'Сошиал холбоосоо хэрхэн нэмэх вэ?',
     manA5: '1-р хэсгийн төгсгөлд SNS-ийн гурван мөрөнд сувгийн нэр, хаягийг бичнэ. Сувгийг жагсаалтаас сонгох эсвэл өөрөө бичиж, хаягийг @id эсвэл бүтэн холбоосоор бичнэ. Мөр бүр QR самбарын доор суваг : хаяг гэж харагдах ба хоосон мөрийг автоматаар хасна. Гурвыг хоосон орхивол QR төвдөө үлдэнэ.',
     tSaved: 'Хадгаллаа: {n}', tSaveFail: 'Хадгалагдахгүй бол Хэвлэх → PDF болгож хадгалах-ыг ашиглана уу.',
-    tLogoDone: 'Лого нэмэгдлээ.', tLogoFail: 'Энэ зургийн файлыг уншиж чадсангүй. Өөр зураг туршиж үзээрэй.'
+    tLogoDone: 'Лого нэмэгдлээ.', tLogoFail: 'Энэ зургийн файлыг уншиж чадсангүй. Өөр зураг туршиж үзээрэй.', statsNote: 'Зочны тоог күүкигүйгээр нэр, хаяггүйгээр тоолно.'
   }
 };
 </script>
