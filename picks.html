@@ -294,16 +294,6 @@
     background: #FFF2E8; border: 1px solid rgba(234, 88, 12, 0.24); border-radius: 999px;
     padding: 4px 10px 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
   }
-  /* 2026-12-19 피클 앱으로 복귀 — 시범 버튼(상단바 1행 오른쪽, 🧰 PICKLE STUDIO 옆) */
-  .tb-top .brand { margin-left: auto; }
-  .pback {
-    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 0;
-    text-decoration: none; background: #C2410C; border: 1px solid #C2410C; border-radius: 999px;
-    padding: 5px 8px 5px 6px; color: #FFFFFF; font-size: min(.66rem, 3.05vw); font-weight: 800; line-height: 1.2;
-    white-space: nowrap; letter-spacing: -0.02em; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-  }
-  .pback:active { background: #9A3412; border-color: #9A3412; }
-  @media (max-width: 340px) { .pback { font-size: 2.9vw; padding: 5px 7px 5px 5px; letter-spacing: -0.03em; } }
   .ctrls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; min-width: 0; }
   .ctrls > * {
     min-width: 0; width: 100%; height: 37px; min-height: 37px; max-height: 37px;
@@ -529,6 +519,12 @@
   .feat-media { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f3f1ec; overflow: hidden; }
   .feat-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .feat.is-closed .feat-media img { filter: grayscale(.85); opacity: .55; }
+  /* 2026-12-19 상품 사진·제목 클릭 → 보러 가기와 같은 상품 페이지로 이동 (사진 위 투명 링크, 배지·사진 크기는 그대로) */
+  .feat-media-link { position: absolute; inset: 0; z-index: 2; display: block; border-bottom: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .feat-media-link:hover, .feat-media-link:focus { border-bottom: 0; }
+  .feat-media-link:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+  .feat-title-link { color: inherit; border-bottom: 0; }
+  .feat-title-link:hover, .feat-title-link:focus { color: inherit; border-bottom: 0; }
   /* 2026-12-19 특가 1호·2호 배지 — 토마토 레드 사선 스티커 플래그 + 왼쪽 톱니 별(SVG starburst) */
   .feat-no {
     position: absolute; left: 8px; top: 8px; z-index: 1;
@@ -686,7 +682,6 @@
     <div class="tb-top">
       <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도구함</span></a>
       <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
-      <a class="pback" href="pickle://">🥒 피클 앱으로</a>
     </div>
     <div class="ctrls">
       <button class="pill" type="button" id="expandAll" aria-pressed="false"><span class="ell" id="expandAllTx">모두 펼치기</span></button>
@@ -772,9 +767,10 @@
   <div class="feat-media">
     <img src="assets/mandou.jpg" alt="장인의주방 호떡 군만두 960g 2개 상품 이미지" width="640" height="640" loading="eager" decoding="async">
     <span class="feat-no"><svg class="fn-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1 L13.5 7.4 L18.5 3.1 L15.9 9.2 L22.5 8.6 L16.8 12 L22.5 15.4 L15.9 14.8 L18.5 20.9 L13.5 16.6 L12 23 L10.5 16.6 L5.5 20.9 L8.1 14.8 L1.5 15.4 L7.2 12 L1.5 8.6 L8.1 9.2 L5.5 3.1 L10.5 7.4 Z"/></svg>특가 1호</span>
+    <a class="feat-media-link" href="https://toss.shopping/_m/9IGuMLQ1" target="_blank" rel="noopener noreferrer" aria-label="장인의주방 호떡 군만두 960g 2개 상품 페이지 새 창에서 보기"></a>
   </div>
   <div class="feat-info">
-    <h2 id="feat-title-mandou">장인의주방 호떡 군만두, 960g, 2개</h2>
+    <h2 id="feat-title-mandou"><a class="feat-title-link" href="https://toss.shopping/_m/9IGuMLQ1" target="_blank" rel="noopener noreferrer">장인의주방 호떡 군만두, 960g, 2개</a></h2>
     <span class="feat-key">기간 한정 특가</span>
     <div class="feat-meta">
       <span class="feat-src">토스쇼핑</span>
@@ -803,9 +799,10 @@
   <div class="feat-media">
     <img src="assets/sparkle-water.jpg" alt="스파클 생수 무라벨 500ml 40병 상품 이미지" width="640" height="640" loading="eager" decoding="async">
     <span class="feat-no"><svg class="fn-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1 L13.5 7.4 L18.5 3.1 L15.9 9.2 L22.5 8.6 L16.8 12 L22.5 15.4 L15.9 14.8 L18.5 20.9 L13.5 16.6 L12 23 L10.5 16.6 L5.5 20.9 L8.1 14.8 L1.5 15.4 L7.2 12 L1.5 8.6 L8.1 9.2 L5.5 3.1 L10.5 7.4 Z"/></svg>특가 2호</span>
+    <a class="feat-media-link" href="https://toss.shopping/_m/NGHmOZb5" target="_blank" rel="noopener noreferrer" aria-label="스파클 생수 무라벨 500ml 40병 상품 페이지 새 창에서 보기"></a>
   </div>
   <div class="feat-info">
-    <h2 id="feat-title-water">스파클 생수 무라벨, 500ml, 40병</h2>
+    <h2 id="feat-title-water"><a class="feat-title-link" href="https://toss.shopping/_m/NGHmOZb5" target="_blank" rel="noopener noreferrer">스파클 생수 무라벨, 500ml, 40병</a></h2>
     <span class="feat-key is-green">병당 154원 초가성비</span>
     <div class="feat-meta">
       <span class="feat-src">토스쇼핑</span>
@@ -1632,6 +1629,8 @@
     renderRegistry(card, product, reg);
     var isEntry = code === itemCode;
     var cta = card.querySelector(".feat-cta");
+    var mediaLink = card.querySelector(".feat-media-link");
+    var titleLink = card.querySelector(".feat-title-link");
     var chEl = card.querySelector(".feat-ch");
 
     /* ⓪ 등록 상품은 등록 기간 표시·만료 마감 없이 계속 활성 상태로 유지 (2026-12-19 대표님 지시) */
@@ -1652,10 +1651,11 @@
       } catch (e) {}
     }
 
-    /* 클릭 기록 — 채널별 유입 성과를 피클이 확인할 수 있게 남깁니다 */
-    if (cta && cta.tagName === "A") {
-      cta.setAttribute("data-channel", channelCode || "direct");
-      cta.addEventListener("click", function () {
+    /* 클릭 기록 — 채널별 유입 성과를 피클이 확인할 수 있게 남깁니다 (보러 가기 · 상품 사진 · 상품 제목 모두 같은 기록) */
+    [cta, mediaLink, titleLink].forEach(function (el) {
+      if (!el || el.tagName !== "A") return;
+      el.setAttribute("data-channel", channelCode || "direct");
+      el.addEventListener("click", function () {
         try {
           var key = "ps_picks_clicks";
           var log = JSON.parse(localStorage.getItem(key) || "[]");
@@ -1665,7 +1665,7 @@
           localStorage.setItem(key, JSON.stringify(log));
         } catch (e) {}
       });
-    }
+    });
   });
 })();
 </script>
