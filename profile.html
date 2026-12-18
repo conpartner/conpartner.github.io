@@ -67,9 +67,10 @@ input,textarea{caret-color:var(--caret)}
   border-radius:13px;pointer-events:none;
 }
 .id-top{display:flex;align-items:center;gap:8px;margin:2px 0 10px;min-width:0}
+/* 상단 PICKLE STUDIO 배지 → 피클 스튜디오 홈페이지 링크 (2026-12-18) */
 .brand{
   font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.14em;
-  color:var(--accent-2);white-space:nowrap;flex:0 0 auto;
+  color:var(--accent-2);white-space:nowrap;flex:0 0 auto;text-decoration:none;cursor:pointer;
 }
 .id-line{flex:1 1 auto;min-width:8px;height:1px;background:linear-gradient(90deg,rgba(168,130,60,.42),rgba(168,130,60,.06))}
 .id-mark{
@@ -558,7 +559,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   <header class="hero">
     <div class="idcard">
       <div class="id-top">
-        <span class="brand">PICKLE STUDIO</span>
+        <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">PICKLE STUDIO</a>
         <span class="id-line" aria-hidden="true"></span>
         <span class="id-mark" data-i18n="ttl">자기 소개</span>
       </div>

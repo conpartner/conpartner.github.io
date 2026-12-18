@@ -144,12 +144,14 @@ strong,b{color:var(--ink);font-weight:800}
 
 /* ── 상단: 브랜드 + 3칸 균등 컨트롤 ─────────────────────── */
 .topbar{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+/* 상단 PICKLE STUDIO 배지 → 피클 스튜디오 홈페이지 링크 (2026-12-18) */
 .brand{
   display:inline-flex;align-items:center;gap:6px;justify-self:start;min-width:0;
   font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.1em;
   color:var(--accent);background:var(--accent-soft);
   border:1px solid rgba(37,99,235,.26);border-radius:999px;
   padding:4px 10px 4px 8px;white-space:nowrap;
+  text-decoration:none;cursor:pointer;
 }
 .ctrls{
   display:grid;
@@ -921,7 +923,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
   </div>
 
   <div class="topbar">
-    <span class="brand">📡 PICKLE STUDIO</span>
+    <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">📡 PICKLE STUDIO</a>
 
     <div class="ctrls">
       <button class="pill" id="expandAll" type="button" aria-pressed="false">

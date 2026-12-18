@@ -91,12 +91,14 @@ a:active{opacity:.72}
 @media (min-width:560px){
   .topbar{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px}
 }
+/* 상단 PICKLE STUDIO 배지 → 피클 스튜디오 홈페이지 링크 (2026-12-18) */
 .brand{
   display:inline-flex;align-items:center;gap:6px;justify-self:start;min-width:0;max-width:100%;
   font-size:min(.62rem,3vw);font-weight:800;letter-spacing:.06em;
   color:var(--leaf);background:var(--leaf-soft);
   border:1px solid rgba(46,107,79,.24);border-radius:999px;
   padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-decoration:none;cursor:pointer;
 }
 .ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
 .ctrls > *{
@@ -375,7 +377,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
 
   <!-- ── 상단 컨트롤바 ─────────────────────────────────────── -->
   <div class="topbar">
-    <span class="brand" data-i18n="top.brand">🍵 생활약차 파트너십 · PICKLE STUDIO</span>
+    <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener" data-i18n="top.brand">🍵 생활약차 파트너십 · PICKLE STUDIO</a>
     <div class="ctrls">
       <button class="pill" id="expandAll" type="button" aria-pressed="true" data-i18n-aria="top.expand" aria-label="모두 접기">
         <span id="expandAllT" data-i18n="top.collapse">모두 접기</span>
