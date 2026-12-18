@@ -284,8 +284,11 @@
   .memo .mmeta { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--muted); min-width: 0; }
   .memo .mtime { font-size: 0.76rem; color: var(--muted); }
   .memo .mtitle { grid-column: 1; font-size: 0.98rem; font-weight: 800; color: var(--ink); line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
-  .memo .mchev { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.05rem; line-height: 1; color: var(--accent); transition: transform 0.18s ease; }
-  .memo[data-open="1"] .mchev { transform: rotate(180deg); }
+  /* 2026-12-19 우측 토글 표기 확대 — 28px 원형 배지 + 굵은 셰브론(열림 시 오렌지) */
+  .memo .mchev { grid-column: 2; grid-row: 1 / span 2; align-self: center; flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #1C2D46; color: #fff; box-shadow: 0 2px 6px rgba(16, 24, 39, 0.16); line-height: 1; transition: transform 0.18s ease, background-color 0.18s ease; }
+  .memo .mchev svg { width: 16px; height: 16px; display: block; }
+  .memo .mchev svg path { stroke-width: 3; }
+  .memo[data-open="1"] .mchev { transform: rotate(180deg); background: #EA580C; }
   .memo .mbody { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--line-strong); }
   .memo .mbody[hidden] { display: none; }
   .memo .mbody .acts { margin-top: 0.6rem; }
@@ -324,7 +327,7 @@
     min-height: 2.2rem; display: block; padding: 0.25rem 0; line-height: 1.5;
   }
   details.tog > summary::-webkit-details-marker { display: none; }
-  details.tog > summary::before { content: "▸ "; color: var(--accent); margin-right: 0.15rem; }
+  details.tog > summary::before { content: "▸ "; color: var(--accent); margin-right: 0.2rem; font-size: 1.12rem; font-weight: 900; }
   details.tog[open] > summary::before { content: "▾ "; }
   details.tog .body { padding-top: 0.45rem; font-size: 0.88rem; border-top: 1px dashed var(--line); margin-top: 0.35rem; }
   details.tog ol { margin: 0.3rem 0 0.4rem; padding-left: 1.25rem; }
@@ -370,9 +373,13 @@
   .man-ht { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
   .man-t { font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; color: var(--man-ink); word-break: keep-all; }
   .man-s { font-size: 0.8rem; font-weight: 700; color: var(--man-muted); line-height: 1.4; word-break: keep-all; }
-  .man-chev { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; color: var(--man-muted); transition: transform 0.18s ease; }
-  .man-chev svg { width: 100%; height: 100%; display: block; }
-  .man[data-open="1"] .man-chev { transform: rotate(180deg); }
+  .man-chev { flex: 0 0 auto; width: 28px; height: 28px; margin-top: 0; align-self: center; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #1C2D46; color: #fff; box-shadow: 0 2px 6px rgba(16, 24, 39, 0.16); transition: transform 0.18s ease, background-color 0.18s ease; }
+  .man-chev svg { width: 16px; height: 16px; display: block; }
+  .man-chev svg path { stroke-width: 3; }
+  .man[data-open="1"] .man-chev { transform: rotate(180deg); background: #EA580C; }
+  @media (max-width: 359px) {
+    .memo .mchev, .man-chev { width: 26px; height: 26px; }
+  }
   .man-panel { padding: 0 0.75rem 0.8rem; border-top: 1px solid var(--man-line); }
   .man-panel[hidden] { display: none !important; }
   .man-h {
@@ -1462,7 +1469,7 @@
     var isOpen = !!openMap[m.id];
     card.setAttribute("data-open", isOpen ? "1" : "0");
 
-    /* 접이식 헤더: [#N] + 분류 배지 + 시각 + 요약 제목 + 셰브론(▾) */
+    /* 접이식 헤더: [#N] + 분류 배지 + 시각 + 요약 제목 + 셰브론 배지 */
     var head = document.createElement("button");
     head.type = "button";
     head.className = "mhead";
@@ -1493,7 +1500,7 @@
     var chev = document.createElement("span");
     chev.className = "mchev";
     chev.setAttribute("aria-hidden", "true");
-    chev.textContent = "▾";
+    chev.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>';
 
     head.appendChild(meta);
     head.appendChild(h);
