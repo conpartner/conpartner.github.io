@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-vm-rev="vm-polish-2026-12-18">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -69,8 +69,8 @@
      1행 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO'(누르면 홈페이지 새 창) / 2행 3칸 균등 검정 알약 37px
      이 앱은 한국어 전용이라 오른쪽 칸은 '한국어' 배지입니다. */
   .top {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(255, 255, 255, 0.96);
+    position: sticky; top: 0; z-index: 200;
+    background: #ffffff;
     -webkit-backdrop-filter: saturate(180%) blur(12px); backdrop-filter: saturate(180%) blur(12px);
     border-bottom: 1px solid var(--line);
     padding: calc(7px + env(safe-area-inset-top)) 1rem 7px;
@@ -273,7 +273,22 @@
   .memo[data-cat="할일"] { border-left-color: var(--todo); }
   .memo[data-cat="사업"] { border-left-color: var(--biz); }
   .memo[data-cat="생활"] { border-left-color: var(--life); }
-  .memo .top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--muted); }
+  /* ── 메모 카드 접이식 토글 (2026-12-18) — 카드 헤더 클래스는 mhead (상단바 .top 과 분리) ── */
+  .memo .mhead {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.5rem; row-gap: 0.32rem;
+    width: 100%; min-height: 2.6rem; align-items: center; padding: 0; border: 0; background: transparent;
+    text-align: left; font-family: inherit; color: inherit; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .memo .mhead:active { opacity: 0.78; }
+  .memo .mmeta { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; font-size: 0.76rem; color: var(--muted); min-width: 0; }
+  .memo .mtime { font-size: 0.76rem; color: var(--muted); }
+  .memo .mtitle { grid-column: 1; font-size: 0.98rem; font-weight: 800; color: var(--ink); line-height: 1.42; word-break: keep-all; overflow-wrap: anywhere; }
+  .memo .mchev { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: 1.05rem; line-height: 1; color: var(--accent); transition: transform 0.18s ease; }
+  .memo[data-open="1"] .mchev { transform: rotate(180deg); }
+  .memo .mbody { margin-top: 0.55rem; padding-top: 0.55rem; border-top: 1px dashed var(--line-strong); }
+  .memo .mbody[hidden] { display: none; }
+  .memo .mbody .acts { margin-top: 0.6rem; }
   .memo .num {
     font-size: 0.82rem; font-weight: 900; line-height: 1.2; color: #8a4a25;
     background: #fff3e8; border: 1px solid #f2cdb4; border-radius: 999px; padding: 0.14rem 0.55rem;
@@ -395,6 +410,18 @@
   [data-man="voice-cmd"] .man-h { font-size: 0.86rem; color: #5b5347; letter-spacing: 0.02em; margin-top: 0.85rem; }
   [data-man="voice-cmd"] .man-tx { font-size: 0.92rem; }
 
+  /* ── 복사 차단 알림 팝업(모달) ─────────────────────────────── */
+  .modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 1rem; background: rgba(15, 23, 42, 0.55); }
+  .modal[hidden] { display: none; }
+  .modal-card { width: 100%; max-width: 30rem; max-height: calc(100dvh - 2rem); overflow: auto; background: #fff; border-radius: 1rem; border: 1.5px solid var(--line-strong); box-shadow: 0 18px 40px rgba(15, 23, 42, 0.3); padding: 1rem; }
+  .modal-card h2 { margin: 0 0 0.35rem; font-size: 1.05rem; font-weight: 900; color: var(--navy); }
+  .modal-card p { margin: 0 0 0.55rem; font-size: 0.86rem; color: var(--body); line-height: 1.6; }
+  .modal-card textarea { width: 100%; min-height: 7.5rem; font: inherit; font-size: 0.95rem; line-height: 1.6; color: var(--ink); border: 1.5px solid var(--line-strong); border-radius: 0.7rem; padding: 0.6rem 0.7rem; background: #fffdfa; }
+  .modal-card .acts { margin-top: 0.65rem; }
+  .modal-card .act.primary { flex: 1 1 100%; min-height: 3.2rem; font-size: 1rem; border-radius: 0.75rem; }
+  #copyModalNote { margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 700; color: #8a4a25; }
+  #copyModalNote[hidden] { display: none; }
+
   footer.pf { max-width: 52rem; margin: 0 auto; padding: 0.5rem 1rem 2.5rem; font-size: 0.74rem; color: var(--muted); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -443,6 +470,7 @@
       <div class="cats" id="confirmCats" role="group" aria-label="분류 선택"></div>
       <div class="acts">
         <button class="act primary" type="button" id="confirmSave">저장</button>
+        <button class="act" type="button" id="confirmPolish">✨ 문장 다듬기</button>
         <button class="act" type="button" id="confirmCancel">버리기</button>
       </div>
     </div>
@@ -457,6 +485,7 @@
       <div class="cats" id="typeCats" role="group" aria-label="분류 선택"></div>
       <div class="acts">
         <button class="act primary" type="button" id="typeSave">저장</button>
+        <button class="act" type="button" id="typePolish">✨ 문장 다듬기</button>
         <button class="act" type="button" id="typeCancel">닫기</button>
       </div>
     </div>
@@ -583,8 +612,11 @@
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>실행하기</b> — 「🎙️ 지금 바로 말하기」를 누르거나, 홈 화면 아이콘·Siri 단축어(<span class="kbd">?auto=1</span>)로 열면 마이크가 바로 켜집니다. 처음 한 번은 마이크 허용을 눌러 주세요. 단축어 주소를 <span class="kbd">?add=…</span> 로 만들면 열자마자 그 말이 메모로 저장됩니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>말하고 「저장·닫아」 말하기</b> — 생각을 그대로 말하고 끝에 「저장·메모 끝·완료·끝」이라고 하면 저장된 뒤 <b>마이크는 켜진 채로 계속 듣습니다</b>. 이어서 「3번 복사」 같은 명령이나 다음 메모를 말하고, 다 썼으면 「닫아·종료·그만」이라고 해서 마이크를 끄고 닫습니다. 말로 끝내지 않으면 「⏹ 말 끝, 저장하기」를 누르고 확인 패널에서 「저장」을 누릅니다.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말·날짜(예: 배송, 12-17)나 메모 번호(예: 3, #3, 3번)를 넣어 찾고, 카드의 「📋 복사」로 다른 곳에 붙여 넣습니다. 한 건만 남기려면 카드의 「💾 저장」, 전부 남기려면 「⬇ 텍스트(.txt)로 저장」을 누릅니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>찾기·복사·백업하기</b> — 「찾기」에 낱말·날짜(예: 배송, 12-17)나 메모 번호(예: 3, #3, 3번)를 넣어 찾고, 메모 카드 제목을 누르면 펼쳐지는 본문 아래의 「📋 복사」로 다른 곳에 붙여 넣습니다. 한 건만 남기려면 펼친 카드의 「💾 저장」, 전부 남기려면 「⬇ 텍스트(.txt)로 저장」을 누릅니다. 카드는 기본으로 접혀 있고, 위쪽 「모두 펼치기」로 한 번에 펼칠 수 있습니다.</span></li>
         </ol>
+        <p class="man-h">문장부호·오탈자 자동 검수와 카드 제목</p>
+        <p>저장할 때 문장 끝에 마침표(.)를 자동으로 붙이고, 질문(「~까」·「~나요」·「~어때」·「뭐야」·「언제」 등)에는 물음표(?)를 붙입니다. 「되요→돼요」·「할께→할게」·「몇일→며칠」처럼 흔한 맞춤법·띄어쓰기·겹친 공백도 자동으로 고치고, 몇 건을 다듬었는지 화면 위 안내로 알려 줍니다. 이미 마침표·물음표·느낌표가 있으면 그대로 두고, 한글 입력 조합 중에는 글자를 건드리지 않습니다.</p>
+        <p>메모 카드 제목은 본문 앞부분을 그대로 자르지 않고, 서두 군더더기와 끝맺음 요청 어미를 걷어 낸 <b>핵심 요약</b>으로 자동으로 붙입니다. 메모 카드는 기본으로 접혀 있고, 제목을 누르면 본문과 「복사·저장·고치기·삭제」 버튼이 펼쳐집니다.</p>
       </div>
     </section>
 
@@ -617,7 +649,7 @@
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
           <span class="man-t" id="wmanPanel-voiceQaT">자주 묻는 질문 (Q&amp;A)</span>
-          <span class="man-s">마이크 허용 · 말이 끊길 때 · 단축어 · 저장 위치 · 백업</span>
+          <span class="man-s">마이크 허용 · 문장부호·오탈자 · 단축어 · 저장 위치 · 백업</span>
         </span>
         <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
@@ -659,6 +691,18 @@
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>뒷면 탭으로 열었는데 저장이 안 되거나 두 번 쌓여요.</span></p>
             <p class="man-a">주소에 <span class="kbd">?add=</span> 뒤로 받아쓴 말이 실려 있어야 저장됩니다. 단축어 「URL」 동작에서 주소 뒤에 <b>받아쓴 텍스트 변수</b>를 꼭 붙여 주세요. 저장되면 화면 위에 「단축어로 메모 #3 저장됨」 안내가 뜨고, 저장 직후 주소에서 <span class="kbd">?add=…</span> 를 스스로 지우므로 같은 화면을 새로고침해도 또 쌓이지 않습니다. 안내가 뜨지 않으면 말이 비어 있었는지 먼저 확인해 주세요.</p>
           </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>말한 내용에 마침표를 안 찍었는데 괜찮나요?</span></p>
+            <p class="man-a">저장할 때 문장 끝에 마침표(.)를 자동으로 붙이고, 「~까」「~나요」「~어때」 같은 질문에는 물음표(?)를 붙입니다. 이미 마침표·물음표·느낌표가 있으면 그대로 둡니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>오탈자도 저절로 고쳐지나요?</span></p>
+            <p class="man-a">네. 「되요 → 돼요」, 「할께 → 할게」, 「몇일 → 며칠」처럼 흔한 맞춤법·띄어쓰기와 겹친 공백은 저장할 때 자동으로 고치고, 몇 건을 다듬었는지 위쪽 안내로 알려 줍니다. 직접 쓰는 칸에서는 「✨ 문장 다듬기」 버튼으로 바로 다듬을 수도 있습니다. 한글을 조합하는 중에는 글자를 건드리지 않습니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>복사가 막혔다며 팝업이 떠요.</span></p>
+            <p class="man-a">아이폰 사파리는 말로 시킨 복사를 보안 때문에 막습니다. 이럴 때 화면 가운데 팝업이 뜨고 복사할 글이 미리 선택되어 있습니다. 팝업의 「📋 여기를 눌러 복사하기」를 한 번 누르거나, 선택된 글을 길게 눌러 「복사」를 누르면 됩니다.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -677,7 +721,7 @@
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>번호는 한 번 붙으면 그대로</b> — 메모를 남긴 순서대로 #1, #2, #3 이 붙습니다. 하나를 지워도 나머지 번호는 바뀌지 않아 예전에 봐 둔 번호로 계속 부를 수 있습니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>번호로 찾기</b> — 「찾기」 칸에 <span class="kbd">3</span> 또는 <span class="kbd">#3</span> 또는 <span class="kbd">3번</span>을 넣으면 #3 메모만 보입니다.</span></li>
-          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>번호째 복사·저장</b> — 카드의 「📋 복사」와 「💾 저장」은 맨 앞에 <span class="kbd">[#3]</span> 이 붙어 나옵니다. 저장한 파일 이름은 <span class="kbd">음성메모_#3_2026-12-17.txt</span> 입니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>번호째 복사·저장</b> — 펼친 카드의 「📋 복사」와 「💾 저장」은 맨 앞에 <span class="kbd">[#3]</span> 이 붙어 나옵니다. 저장한 파일 이름은 <span class="kbd">음성메모_#3_2026-12-17.txt</span> 입니다.</span></li>
         </ol>
 
         <p class="man-h">말로 시키는 명령어</p>
@@ -709,6 +753,19 @@
   피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」<br />
   음성 인식은 브라우저(Web Speech API)가 처리하며, 인식 결과는 기기 안에만 저장됩니다.
 </footer>
+
+<div class="modal" id="copyModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <h2 id="copyModalTitle">복사가 막혔어요</h2>
+    <p id="copyModalMsg">브라우저 보안 정책으로 자동 복사가 막혔습니다. 아래 글을 선택해 두었으니 길게 눌러 「복사」를 누르거나, 아래 버튼을 한 번 눌러 주세요.</p>
+    <textarea id="copyModalText" readonly aria-label="복사할 내용"></textarea>
+    <p id="copyModalNote" role="status" hidden></p>
+    <div class="acts">
+      <button class="act primary" type="button" id="copyModalBtn">📋 여기를 눌러 복사하기</button>
+      <button class="act" type="button" id="copyModalClose">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script id="vm">
 (function () {
@@ -779,12 +836,178 @@
       return best.score > 0 ? best.cat : "아이디어";
     }
 
+    /* ── 제목 자동 요약 (2026-12-18) ─────────────────────────────
+       본문 앞부분을 그대로 잘라 제목과 본문이 두 번 반복되던 문제를 없앤다.
+       서두 군더더기와 끝맺음 요청 어미를 걷어 내고 핵심 구절만 1줄(18~24자 내외)로 남긴다. */
+    var TITLE_HEAD = /^(?:어+|음+|아+|그냥|그|저기|뭐|일단|그래서|그러니까|그리고|자|좀|약간|제가|내가|우리)\s+/;
+    var TITLE_NOUN = [[/만들어$/, "만들기"], [/넣어$/, "넣기"], [/붙여$/, "붙이기"], [/고쳐$/, "고치기"], [/바꿔$/, "바꾸기"], [/지워$/, "지우기"], [/알려$/, "알리기"], [/보여$/, "보여 주기"], [/추가해$/, "추가하기"], [/정리해$/, "정리하기"], [/기록\s*해$/, "기록하기"]];
     function makeTitle(text) {
       var t = norm(text);
       if (!t) return "제목 없는 메모";
       var first = t.split(/[.?!。\n]/)[0].trim() || t;
-      if (first.length > 30) first = first.slice(0, 30).trim() + "…";
-      return first;
+      var s = first, k, prev, asked = false;
+      /* 1) 서두 군더더기 (어·음·그 …, 「음성 메모를 하면」, 「그 내용을 파악해서」) */
+      for (k = 0; k < 4; k++) {
+        prev = s;
+        s = s.replace(TITLE_HEAD, "");
+        s = s.replace(/^음성(?:을)?\s*메모(?:를|가|는|도)?\s*(?:하면|할\s*때|할때|해서|해\s*주면|해주면|하면은|해|하는\s*김에|하고)\s*/, "음성 메모 ");
+        s = s.replace(/(?:그|이|해당)?\s*내용을?\s*(?:파악해서|파악\s*해|파악하고|정리해서|정리\s*해|정리하고|요약해서|요약\s*해|요약하고|이해해서|이해\s*해)\s*/, "");
+        s = s.replace(/\s+/g, " ").trim();
+        if (s === prev) break;
+      }
+      /* 2) 끝맺음 요청 어미 (「~주면 좋겠어」·「~해줘」·「~해주세요」…) */
+      for (k = 0; k < 4; k++) {
+        prev = s;
+        s = s.replace(/(?:을|를|이|가)?\s*(?:해\s*)?(?:주면|주시면)\s*좋겠[^\s]*$/, function () { asked = true; return ""; });
+        s = s.replace(/\s*좋겠(?:어요|어|다|습니다|네요|네)?$/, function () { asked = true; return ""; });
+        s = s.replace(/\s*좋을\s*(?:것\s*)?같(?:아요|아|다)?$/, function () { asked = true; return ""; });
+        s = s.replace(/\s*(?:해\s*주세요|해\s*줘요|해\s*줘|해주세요|해줘요|해줘|주세요|주셔요|바라요|바래요|바래|바랍니다|부탁해요|부탁해|부탁드려요|부탁드립니다|할게요|할께요|할게|할래요|할래|하자고|하자)$/, function () { asked = true; return ""; });
+        s = s.replace(/\s*(?:해야겠|어야겠|아야겠|고\s*싶)(?:어요|어|다)$/, function () { asked = true; return ""; });
+        s = s.trim();
+        if (s === prev) break;
+      }
+      /* 3) 요청을 걷어 낸 뒤 남은 「~면」은 「~기」로, 「만들어」는 「만들기」로 */
+      if (asked) {
+        var mm = s.match(/^([\s\S]*?)([가-힣]+)(으면|하면|면)$/);
+        var NOUNS = /^(?:화면|장면|측면|표면|내면|외면|전면|후면)$/;
+        if (mm && !NOUNS.test(mm[2]) && mm[2].length >= 2) s = mm[1] + mm[2].slice(0, mm[2].length - mm[3].length) + "기";
+        for (k = 0; k < TITLE_NOUN.length; k++) s = s.replace(TITLE_NOUN[k][0], TITLE_NOUN[k][1]);
+        s = s.replace(/\s*(?:해|하고|해서|하여)$/, "");
+      }
+      /* 4) 군더더기 부사 · 끝에 남은 조사 정리 */
+      s = s.replace(/\s*(?:간단히|간단하게|쉽게|빠르게|깔끔하게|보기\s*좋게|알아서|자동으로|알맞게|적절히)\s*/g, " ");
+      s = s.replace(/\s+/g, " ").trim().replace(/(?:을|를)$/, "").trim();
+      if (!s) s = first;
+      if (s.length > 24) {
+        var cut = s.slice(0, 24);
+        var sp = cut.lastIndexOf(" ");
+        if (sp >= 12) cut = cut.slice(0, sp);
+        cut = cut.replace(/(?:을|를|이|가|은|는|의|에|로|와|과)\s*$/, "");
+        s = cut.replace(/[\s,]+$/, "") + "…";
+      }
+      return s;
+    }
+
+    /* ── 자동 문장부호·오탈자 검수 (모든 미니앱 텍스트 입력 표준 · 2026-12-18) ──
+       자유 서술 텍스트 상자(메모 입력·수정)의 입력 완료·저장 시 한 번 거쳐 간다.
+       · 흔한 맞춤법·오탈자·띄어쓰기·겹친 공백과 구두점을 안전한 규칙으로 교정
+       · 문장 끝에 종결 부호(. ? ! …)가 없으면 의문문은 ?, 그 외는 . 을 붙임
+       · 이미 있는 부호는 중복 부여하지 않으며, 다시 돌려도 결과가 같다(멱등) */
+    var POLISH_RULES = [
+      [/않돼/g, "안 돼"],
+      [/않되(?=$|[\s.,?!…~)\]"'」』])/g, "안 돼"],
+      [/않되/g, "안 되"],
+      [/않됩/g, "안 됩"], [/않된/g, "안 된"], [/않될/g, "안 될"], [/않됨/g, "안 됨"],
+      [/안돼/g, "안 돼"],
+      [/안되요/g, "안 돼요"],
+      [/안되서/g, "안 돼서"],
+      [/안되(?=$|[\s.,?!…~)\]"'」』])/g, "안 돼"],
+      [/안되/g, "안 되"],
+      [/안됩/g, "안 됩"], [/안된/g, "안 된"], [/안될/g, "안 될"], [/안됨/g, "안 됨"], [/안됌/g, "안 됨"],
+      [/되요/g, "돼요"],
+      [/됬/g, "됐"],
+      [/됀/g, "된"],
+      [/됌/g, "됨"],
+      [/할께/g, "할게"], [/갈께/g, "갈게"], [/볼께/g, "볼게"], [/줄께/g, "줄게"],
+      [/드릴께/g, "드릴게"], [/올께/g, "올게"], [/먹을께/g, "먹을게"], [/들릴께/g, "들릴게"],
+      [/살께/g, "살게"], [/있을께/g, "있을게"], [/할껄/g, "할걸"],
+      [/몇일/g, "며칠"],
+      [/금새/g, "금세"],
+      [/어떻해/g, "어떡해"],
+      [/어의없/g, "어이없"],
+      [/설레임/g, "설렘"],
+      [/웬지/g, "왠지"],
+      [/왠만하면/g, "웬만하면"],
+      [/일일히/g, "일일이"],
+      [/마춰/g, "맞춰"], [/마추/g, "맞추"],
+      [/역활/g, "역할"],
+      [/갯수/g, "개수"],
+      [/오랫만/g, "오랜만"],
+      [/하십시요/g, "하십시오"],
+      [/뵈요/g, "봬요"],
+      [/할려고/g, "하려고"], [/갈려고/g, "가려고"], [/볼려고/g, "보려고"],
+      [/않해/g, "안 해"], [/않하고/g, "안 하고"], [/않하다/g, "안 하다"], [/않할/g, "안 할"],
+      [/있슴/g, "있음"], [/없슴/g, "없음"]
+    ];
+
+    function polishQuestion(body) {
+      var t = String(body || "").replace(/[\s"')\]}>」』]+$/, "");
+      if (!t) return false;
+      if (/(?:어머니|언니|할머니|아줌마|고모|이모|아까)$/.test(t)) return false;
+      if (/(?:까|나요|가요|은지|는지|인지|냐|니|어때|뭐야|뭐지|뭐니|뭐냐|뭐요|뭐예요|얼마|얼마야|얼마지|얼마요|얼마나|어디|어디야|어디지|어디요|어디예요|언제|언제야|언제지|언제요|언제예요|누구|누구야|누구지|누구니|누구냐|누구요|누구예요|왜|왜요|왜지|왜야|무슨|어떻게|어떤지|어느|맞지|맞나요|맞나|있나|있나요|없나|없나요|할래|할래요|줄래|줄래요|인가요|일까요|할까요|될까요|을까|ㄹ까|을래|ㄹ래|거니|거냐|건가요|건가|인지요|는지요|던가요|던가|는가요|는가|은가요|은가|몇\s?(?:시|개|명|번|원|살|층|월|일|년)(?:야|지|요|이야|인가요|인가|예요)?)$/.test(t)) return true;
+      /* 의문사(뭐·왜·어디·언제·누구·얼마·어떻게·무슨)가 홀로 쓰였으면 의문문으로 본다.
+         단 「~는지/~인지」 간접 의문문이나 「모르겠다」 같은 서술어가 있으면 의문문이 아니다. */
+      if (/(?:는지|인지|던지)/.test(t) || /(?:모르겠|알\s*겠|상관없|괜찮)/.test(t)) return false;
+      return /(^|\s)(?:뭐|뭘|뭐가|누가|누구|왜|어디서|어디|언제|얼마나|얼마|어떻게|무슨)(?=\s|$|[?.!])/.test(t);
+    }
+
+    function polishPunct(text, count) {
+      var lines = String(text).split("\n");
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        if (!line || !/[가-힣A-Za-z]/.test(line)) continue;
+        var segs = [], start = 0, i = 0;
+        while (i < line.length) {
+          var ch = line.charAt(i);
+          if (ch === "." || ch === "?" || ch === "!" || ch === "…" || ch === "。") {
+            var j = i;
+            while (j + 1 < line.length && /[.!?…。]/.test(line.charAt(j + 1))) j++;
+            var next = line.charAt(j + 1);
+            var boundary = (ch === ".") ? (!next || /\s/.test(next)) : true;
+            if (boundary) { segs.push(line.slice(start, j + 1)); start = j + 1; }
+            i = j + 1;
+          } else i++;
+        }
+        if (start < line.length) segs.push(line.slice(start));
+        var out = "";
+        for (var k = 0; k < segs.length; k++) {
+          var seg = segs[k];
+          var m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+          var lead = m[1], body = m[2], tail = m[3];
+          if (body && !/[.!?…。~)\]}"'」』ㅋㅎ,:;\-]$/.test(body) && !/^(?:https?:\/\/|www\.)/i.test(body)) {
+            var last = body.charCodeAt(body.length - 1);
+            if (last < 0xD800 && !(last >= 0x2190 && last <= 0x2BFF)) {
+              out += lead + body + (polishQuestion(body) ? "?" : ".") + tail;
+              count.punct += 1;
+              continue;
+            }
+          }
+          out += seg;
+        }
+        lines[li] = out;
+      }
+      return lines.join("\n");
+    }
+
+    function polish(src) {
+      var t = String(src == null ? "" : src);
+      var count = { typo: 0, punct: 0 };
+      var i, re;
+      /* 1) 흔한 맞춤법·오탈자 사전 */
+      for (i = 0; i < POLISH_RULES.length; i++) {
+        re = POLISH_RULES[i][0];
+        t = t.replace(re, (function (to) {
+          return function (m) { if (m !== to) count.typo += 1; return to; };
+        })(POLISH_RULES[i][1]));
+      }
+      /* 2) 「바래 → 바라」 — 색·빛이 바래는 뜻일 때는 그대로 둔다 */
+      t = t.replace(/바래(?![다진졌져ㅆ])/g, function (m, off, str) {
+        var pre = str.slice(Math.max(0, off - 4), off);
+        if (/(?:색|빛|햇볕|햇빛|옅|옷)\s*이?\s*$/.test(pre)) return m;
+        count.typo += 1;
+        return "바라";
+      });
+      /* 3) 겹친 공백·구두점 정리 */
+      t = t.replace(/[ \t]+/g, " ").replace(/[ \t]*\n[ \t]*/g, "\n");
+      t = t.replace(/([가-힣A-Za-z0-9])\s+([,.?!…])/g, function (m, a, b) { count.typo += 1; return a + b; });
+      t = t.replace(/,{2,}/g, function () { count.typo += 1; return ","; });
+      t = t.replace(/…{2,}/g, function () { count.typo += 1; return "…"; });
+      t = t.replace(/\.{4,}/g, function () { count.typo += 1; return "…"; });
+      t = t.split("\n").map(function (s) { return s.replace(/^\s+|\s+$/g, ""); }).join("\n");
+      /* 4) 문장 끝 자동 문장부호 */
+      t = polishPunct(t, count);
+      t = t.replace(/[ \t]+/g, " ").replace(/[ \t]*\n[ \t]*/g, "\n").replace(/^\s+|\s+$/g, "");
+      return { text: t, fixes: count.typo + count.punct, typo: count.typo, punct: count.punct };
     }
 
     function dayKey(ts) {
@@ -942,7 +1165,8 @@
       CATS: CATS, norm: norm, pad2: pad2, stripEnd: stripEnd, classify: classify, score: score,
       makeTitle: makeTitle, dayKey: dayKey, fmtDay: fmtDay, fmtTime: fmtTime,
       parseQuery: parseQuery, matches: matches, exportText: exportText, copyBlock: copyBlock,
-      seqNo: seqNo, seqTag: seqTag, itemBlock: itemBlock, cmdNumber: cmdNumber, parseCommand: parseCommand
+      seqNo: seqNo, seqTag: seqTag, itemBlock: itemBlock, cmdNumber: cmdNumber, parseCommand: parseCommand,
+      polish: polish, polishQuestion: polishQuestion
     };
   })();
 
@@ -958,8 +1182,10 @@
   var el = function (id) { return document.getElementById(id); };
 
   var seqAssigned = false;
+  var titleUpdated = false;
+  var openMap = {};
   var memos = load();
-  if (seqAssigned) persist();
+  if (seqAssigned || titleUpdated) persist();
   var catFilter = "전체";
   var draftCat = "아이디어";
   var pendingCat = "아이디어";
@@ -972,10 +1198,12 @@
       var arr = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(arr)) return [];
       var list = arr.filter(function (m) { return m && typeof m.text === "string"; }).map(function (m) {
+        var autoTitle = VM.makeTitle(m.text);
+        if (m.title !== autoTitle) titleUpdated = true;
         return {
           id: m.id || ("m" + Math.random().toString(36).slice(2, 9)),
           text: m.text,
-          title: m.title || VM.makeTitle(m.text),
+          title: autoTitle,
           cat: (VM.CATS.indexOf(m.cat) >= 0 ? m.cat : "아이디어"),
           ts: Number(m.ts) || Date.now(),
           seq: Number(m.seq) > 0 ? Math.floor(Number(m.seq)) : 0
@@ -1009,6 +1237,53 @@
     b.hidden = false;
   }
   function hideBanner() { el("banner").hidden = true; }
+
+  /* ── 텍스트 입력 자동 다듬기 도우미 (문장부호·오탈자 검수) ─────── */
+  var polishSeen = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
+  function seenCount(node) { try { return (polishSeen && polishSeen.get(node)) || 0; } catch (e) { return 0; } }
+  function addSeen(node, n) { try { if (polishSeen && n) polishSeen.set(node, seenCount(node) + n); } catch (e) { /* noop */ } }
+  function resetSeen(node) { try { if (polishSeen) polishSeen.set(node, 0); } catch (e) { /* noop */ } }
+  function polishNote(n) { return n > 0 ? " · 문장부호·오탈자 " + n + "건 자동 다듬기" : ""; }
+  function polishWord(pr) {
+    var parts = [];
+    if (pr.punct) parts.push("문장부호 " + pr.punct + "곳");
+    if (pr.typo) parts.push("오탈자 " + pr.typo + "곳");
+    return parts.join(" · ");
+  }
+  /* 한글 조합(isComposing) 중에는 절대 덮어쓰지 않는다. 저장·버튼 시점에 한 번 다듬는다. */
+  function polishFieldText(ta) {
+    if (!ta) return { text: "", fixes: 0, total: 0, punct: 0, typo: 0 };
+    if (ta.getAttribute("data-composing") === "1") {
+      return { text: ta.value, fixes: 0, total: seenCount(ta), punct: 0, typo: 0 };
+    }
+    var cur = ta.value;
+    var pr = VM.polish(cur);
+    if (pr.text !== cur) ta.value = pr.text;
+    var total = seenCount(ta) + pr.fixes;
+    resetSeen(ta);
+    return { text: ta.value, fixes: pr.fixes, total: total, punct: pr.punct, typo: pr.typo };
+  }
+  function attachPolish(ta) {
+    if (!ta) return;
+    ta.addEventListener("compositionstart", function () { ta.setAttribute("data-composing", "1"); });
+    ta.addEventListener("compositionend", function () { ta.removeAttribute("data-composing"); });
+    ta.addEventListener("blur", function () {
+      if (ta.getAttribute("data-composing") === "1") return;
+      var cur = ta.value;
+      var pr = VM.polish(cur);
+      if (pr.fixes > 0) {
+        ta.value = pr.text;
+        addSeen(ta, pr.fixes);
+        banner("문장부호·오탈자를 " + pr.fixes + "건 다듬었습니다. (" + polishWord(pr) + ")", "info");
+      }
+    });
+  }
+  function polishNow(ta) {
+    var pf = polishFieldText(ta);
+    if (pf.fixes > 0) banner("문장부호·오탈자를 " + pf.fixes + "건 다듬었습니다. (" + polishWord(pf) + ")", "good");
+    else banner("이미 문장부호와 오탈자가 깔끔합니다.", "info");
+    return pf;
+  }
 
   function setStatus(msg, live) {
     var s = el("statusLine");
@@ -1049,9 +1324,67 @@
       seq: nextSeq()
     };
     memos.unshift(memo);
+    openMap[memo.id] = true;   /* 방금 저장한 메모는 확인하기 편하게 펼쳐 둔다 (기존 메모는 기본 닫힘) */
     persist();
     render();
     return memo;
+  }
+
+  /* ── 접이식 토글 한꺼번에 제어 (메모 카드 · 사용 설명서 · 기기별 안내) ── */
+  function setManOpen(sec, on) {
+    var h = sec.querySelector(".man-head");
+    var p = h ? document.getElementById(h.getAttribute("aria-controls")) : null;
+    if (h) h.setAttribute("aria-expanded", on ? "true" : "false");
+    sec.setAttribute("data-open", on ? "1" : "0");
+    if (p) p.hidden = !on;
+  }
+  function setCardOpen(card, on) {
+    card.setAttribute("data-open", on ? "1" : "0");
+    var h = card.querySelector(".mhead");
+    if (h) h.setAttribute("aria-expanded", on ? "true" : "false");
+    var b = card.querySelector(".mbody");
+    if (b) b.hidden = !on;
+  }
+  function allToggleStates() {
+    var out = [];
+    var ds = document.querySelectorAll("details.tog");
+    for (var i = 0; i < ds.length; i++) {
+      (function (d) { out.push({ open: function () { return !!d.open; }, set: function (v) { d.open = v; } }); })(ds[i]);
+    }
+    var mans = document.querySelectorAll(".man");
+    for (var j = 0; j < mans.length; j++) {
+      (function (s) {
+        out.push({
+          open: function () { var h = s.querySelector(".man-head"); return !!(h && h.getAttribute("aria-expanded") === "true"); },
+          set: function (v) { setManOpen(s, v); }
+        });
+      })(mans[j]);
+    }
+    var cards = document.querySelectorAll(".memo");
+    for (var k = 0; k < cards.length; k++) {
+      (function (c) {
+        out.push({
+          open: function () { return c.getAttribute("data-open") === "1"; },
+          set: function (v) { setCardOpen(c, v); openMap[c.getAttribute("data-id")] = v; }
+        });
+      })(cards[k]);
+    }
+    return out;
+  }
+  function syncFold() {
+    var fb = el("foldAll"), fbx = el("foldAllTx");
+    if (!fb) return;
+    var st = allToggleStates();
+    if (!st.length) return;
+    var all = st.every(function (x) { return x.open(); });
+    fb.setAttribute("aria-pressed", all ? "true" : "false");
+    if (fbx) fbx.textContent = all ? "모두 접기" : "모두 펼치기";
+  }
+  function toggleAll() {
+    var st = allToggleStates();
+    var all = st.length && st.every(function (x) { return x.open(); });
+    st.forEach(function (x) { x.set(!all); });
+    syncFold();
   }
 
   /* ── 필터·검색 ─────────────────────────────────────────────── */
@@ -1094,6 +1427,7 @@
         ? "조건에 맞는 메모가 없습니다. 검색어나 날짜를 바꿔 보세요."
         : "아직 메모가 없습니다. 위의 🎙️ 지금 바로 말하기를 누르고 말해 보세요.";
       listEl.appendChild(e);
+      syncFold();
       return;
     }
 
@@ -1117,6 +1451,7 @@
       listEl.appendChild(day);
       groups[k].forEach(function (m) { listEl.appendChild(cardEl(m)); });
     });
+    syncFold();
   }
 
   function cardEl(m) {
@@ -1124,9 +1459,18 @@
     card.className = "memo";
     card.setAttribute("data-cat", m.cat);
     card.setAttribute("data-id", m.id);
+    var isOpen = !!openMap[m.id];
+    card.setAttribute("data-open", isOpen ? "1" : "0");
 
-    var top = document.createElement("div");
-    top.className = "top";
+    /* 접이식 헤더: [#N] + 분류 배지 + 시각 + 요약 제목 + 셰브론(▾) */
+    var head = document.createElement("button");
+    head.type = "button";
+    head.className = "mhead";
+    head.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    head.setAttribute("aria-controls", "mb-" + m.id);
+
+    var meta = document.createElement("span");
+    meta.className = "mmeta";
     var num = document.createElement("span");
     num.className = "num";
     num.textContent = "#" + m.seq;
@@ -1137,23 +1481,33 @@
     tag.setAttribute("data-cat", m.cat);
     tag.textContent = m.cat;
     var time = document.createElement("span");
+    time.className = "mtime";
     time.textContent = VM.fmtTime(m.ts);
-    top.appendChild(num);
-    top.appendChild(tag);
-    top.appendChild(time);
+    meta.appendChild(num);
+    meta.appendChild(tag);
+    meta.appendChild(time);
 
-    var h = document.createElement("h3");
+    var h = document.createElement("span");
+    h.className = "mtitle";
     h.textContent = m.title;
-    /* 제목이 첫 문장과 같으면 본문에서 그 문장을 빼고 이어지는 내용만 보여 준다 */
-    var bodyText = m.text;
-    var base = m.title.replace(/…$/, "");
-    if (!/…$/.test(m.title) && base && m.text.indexOf(base) === 0) {
-      bodyText = m.text.slice(base.length).replace(/^[\s.。!?,·]+/, "");
-    }
+    var chev = document.createElement("span");
+    chev.className = "mchev";
+    chev.setAttribute("aria-hidden", "true");
+    chev.textContent = "▾";
+
+    head.appendChild(meta);
+    head.appendChild(h);
+    head.appendChild(chev);
+
+    /* 펼친 본문: 전체 메모 본문 + 복사·저장·고치기·삭제 */
+    var body = document.createElement("div");
+    body.className = "mbody";
+    body.id = "mb-" + m.id;
+    body.hidden = !isOpen;
 
     var p = document.createElement("p");
     p.className = "txt";
-    p.textContent = bodyText;
+    p.textContent = m.text;
 
     var edit = document.createElement("div");
     edit.className = "editwrap";
@@ -1162,6 +1516,7 @@
     ta.className = "free";
     ta.value = m.text;
     ta.setAttribute("aria-label", "메모 고치기");
+    attachPolish(ta);
     var ecats = document.createElement("div");
     ecats.className = "cats";
     var ecur = m.cat;
@@ -1187,6 +1542,16 @@
     bDel.type = "button"; bDel.className = "act danger"; bDel.textContent = "🗑️ 삭제"; bDel.setAttribute("data-act", "del");
     acts.appendChild(bCopy); acts.appendChild(bSave); acts.appendChild(bEdit); acts.appendChild(bDel);
 
+    body.appendChild(p);
+    body.appendChild(edit);
+    body.appendChild(acts);
+
+    head.addEventListener("click", function () {
+      var next = card.getAttribute("data-open") !== "1";
+      setCardOpen(card, next);
+      openMap[m.id] = next;
+      syncFold();
+    });
     bCopy.addEventListener("click", function () {
       doCopy(VM.itemBlock(m), "#" + m.seq + " 「" + m.title + "」를 복사했습니다.");
     });
@@ -1206,28 +1571,27 @@
       edit.hidden = true; p.hidden = false;
     });
     eSave.addEventListener("click", function () {
-      var nt = VM.norm(ta.value);
+      var pf = polishFieldText(ta);
+      var nt = VM.norm(pf.text);
       if (!nt) { banner("내용이 비어 있습니다.", "bad"); return; }
       m.text = nt;
       m.title = VM.makeTitle(nt);
       m.cat = ecur;
       persist();
       render();
-      banner("고친 내용을 저장했습니다.", "good");
+      banner("고친 내용을 저장했습니다." + polishNote(pf.total), "good");
     });
     bDel.addEventListener("click", function () {
       if (!window.confirm("이 메모를 지울까요? 되돌릴 수 없습니다.")) return;
       memos = memos.filter(function (x) { return x.id !== m.id; });
+      delete openMap[m.id];
       persist();
       render();
       banner("메모를 지웠습니다.", "info");
     });
 
-    card.appendChild(top);
-    card.appendChild(h);
-    if (bodyText) card.appendChild(p);
-    card.appendChild(edit);
-    card.appendChild(acts);
+    card.appendChild(head);
+    card.appendChild(body);
     return card;
   }
 
@@ -1299,11 +1663,35 @@
     el("bigTap").hidden = false;
   }
 
+  /* ── 복사 차단 알림 팝업(모달) ───────────────────────────────
+     navigator.clipboard·execCommand 가 보안 정책으로 막히면(아이폰 사파리 음성 콜백 등)
+     화면 가운데 팝업을 띄우고 복사할 글을 미리 선택해 둔다. 한 번 누르면 다시 복사한다. */
+  var COPY_MODAL_TEXT = "";
+  function openCopyModal(text) {
+    COPY_MODAL_TEXT = text || "";
+    var box = el("copyModal");
+    if (!box) return;
+    var ta = el("copyModalText");
+    ta.value = COPY_MODAL_TEXT;
+    el("copyModalNote").hidden = true;
+    el("copyModalNote").textContent = "";
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(function () {
+      try { ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) { /* noop */ }
+    }, 30);
+  }
+  function closeCopyModal() {
+    var box = el("copyModal");
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.body.style.overflow = "";
+  }
   function doCopy(text, okMsg) {
     return copyText(text).then(function (ok) {
-      if (ok) { hideBigTap(); banner(okMsg, "good"); return true; }
-      showBigTap("copy", text, "");
-      banner("브라우저가 자동 복사를 막았습니다. 아래 「여기를 눌러 복사하기」를 한 번 눌러 주세요.", "bad");
+      if (ok) { hideBigTap(); closeCopyModal(); banner(okMsg, "good"); return true; }
+      openCopyModal(text);
+      banner("브라우저가 자동 복사를 막았습니다. 팝업에서 한 번만 눌러 주세요.", "bad");
       return false;
     });
   }
@@ -1551,8 +1939,8 @@
       detach(r);
       rec = null;
       uiListening(false);
-      if (whole) openConfirm(whole);
-      banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요.", "info");
+      var pr1 = whole ? openConfirm(whole) : null;
+      banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요." + (pr1 && pr1.fixes > 0 ? " (문장부호·오탈자 " + pr1.fixes + "건 자동 다듬기)" : ""), "info");
       return;
     }
     setTimeout(function () {
@@ -1561,8 +1949,8 @@
         listening = false;
         uiListening(false);
         var rest = VM.norm(finalText);
-        if (rest) openConfirm(rest);
-        banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요.", "info");
+        var pr2 = rest ? openConfirm(rest) : null;
+        banner("화면이 꺼지거나 다른 앱으로 옮겨가 녹음을 멈췄습니다. 이어서 하려면 🎙️ 버튼을 눌러 주세요." + (pr2 && pr2.fixes > 0 ? " (문장부호·오탈자 " + pr2.fixes + "건 자동 다듬기)" : ""), "info");
         return;
       }
       restartRec();
@@ -1596,12 +1984,18 @@
 
   /* 들은 내용을 확인 패널로 넘기고 실시간 칸을 비운다 */
   function openConfirm(body) {
-    pendingCat = VM.classify(body);
-    el("confirmText").value = body;
+    /* 확인창으로 넘길 때 문장부호·오탈자를 한 번 자동으로 다듬는다 */
+    var pr = VM.polish(body);
+    var shown = pr.text || body;
+    pendingCat = VM.classify(shown);
+    el("confirmText").value = shown;
+    resetSeen(el("confirmText"));
+    if (pr.fixes > 0) addSeen(el("confirmText"), pr.fixes);
     catChips(el("confirmCats"), pendingCat, function (c) { pendingCat = c; });
     el("confirmBox").hidden = false;
     finalText = ""; interimText = ""; renderLive();
     try { el("confirmText").focus(); } catch (e) { /* noop */ }
+    return pr;
   }
 
   function startListening(isAuto) {
@@ -1635,8 +2029,8 @@
       banner("들린 말이 없습니다. 조금 더 가까이에서 다시 말하거나 ✍️ 직접 쓰기로 적어 주세요.", "bad");
       return;
     }
-    openConfirm(body);
-    banner("들은 내용을 확인하고 저장을 눌러 주세요.", "info");
+    var pr = openConfirm(body);
+    banner("들은 내용을 확인하고 저장을 눌러 주세요." + (pr.fixes > 0 ? " (문장부호·오탈자 " + pr.fixes + "건 자동 다듬기)" : ""), "info");
   }
 
   /* 종료어 처리 — closeAfter:false(저장·메모 끝·완료·끝)는 저장 후 마이크를 켠 채 계속 듣고,
@@ -1644,14 +2038,15 @@
      fromEnd: handleEnd(onend)에서 불렸으면 끝난 인스턴스를 새 인스턴스로 다시 켠다. */
   function finishByVoice(st, fromEnd) {
     var closeAfter = !!st.closeAfter;
-    var saved = null;
-    if (st.text) saved = addMemo(st.text, null);
+    var saved = null, prV = null;
+    if (st.text) { prV = VM.polish(st.text); saved = addMemo(prV.text, null); }
+    var vnote = polishNote(prV ? prV.fixes : 0);
     finalText = ""; interimText = "";
     renderLive();
     el("confirmBox").hidden = true;
 
     if (!closeAfter) {
-      if (saved) banner("#" + saved.seq + " 저장 완료! 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)", "good");
+      if (saved) banner("#" + saved.seq + " 저장 완료! 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)" + vnote, "good");
       else banner("저장할 내용이 없었습니다. 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)", "info");
       if (fromEnd) {
         var ended = rec;
@@ -1678,10 +2073,10 @@
       banner("마이크를 끄고 대기 중으로 전환했습니다.", "info");
       return;
     }
-    banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")", "good");
+    banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")" + vnote, "good");
     try { window.close(); } catch (e) { /* 일반 탭은 닫히지 않음 */ }
     setTimeout(function () {
-      if (!document.hidden) banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")", "good");
+      if (!document.hidden) banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")" + vnote, "good");
     }, 400);
   }
 
@@ -1692,27 +2087,39 @@
     el("fsUp").addEventListener("click", function () { setFs(FS + 2); });
     el("fsDown").addEventListener("click", function () { setFs(FS - 2); });
 
-    /* 표준 상단바 — 모두 펼치기 / 모두 접기 (4개 안내 토글) */
-    var fb = el("foldAll"), fbx = el("foldAllTx");
-    function syncFold() {
-      var ds = Array.prototype.slice.call(document.querySelectorAll("details.tog"));
-      if (!ds.length) return;
-      var all = ds.every(function (d) { return d.open; });
-      fb.setAttribute("aria-pressed", all ? "true" : "false");
-      fbx.textContent = all ? "모두 접기" : "모두 펼치기";
-    }
+    /* 표준 상단바 — 모두 펼치기 / 모두 접기 (메모 카드 · 사용 설명서 · Q&A · 기기별 안내 토글 전체) */
+    var fb = el("foldAll");
     if (fb) {
-      fb.addEventListener("click", function () {
-        var ds = Array.prototype.slice.call(document.querySelectorAll("details.tog"));
-        var all = ds.every(function (d) { return d.open; });
-        ds.forEach(function (d) { d.open = !all; });
-        syncFold();
-      });
+      fb.addEventListener("click", toggleAll);
       Array.prototype.forEach.call(document.querySelectorAll("details.tog"), function (d) {
         d.addEventListener("toggle", syncFold);
       });
+      document.addEventListener("click", function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest(".man-head")) setTimeout(syncFold, 0);
+      });
       syncFold();
     }
+    /* 텍스트 입력 상자 — 조합 중에는 건드리지 않고, 입력을 마칠 때(blur) 자동으로 다듬는다 */
+    attachPolish(el("confirmText"));
+    attachPolish(el("typeText"));
+    el("confirmPolish").addEventListener("click", function () { polishNow(el("confirmText")); });
+    el("typePolish").addEventListener("click", function () { polishNow(el("typeText")); });
+    /* 복사 차단 팝업(모달) */
+    el("copyModalBtn").addEventListener("click", function () {
+      var text = COPY_MODAL_TEXT;
+      if (!text) { closeCopyModal(); return; }
+      var ta = el("copyModalText");
+      copyText(text).then(function (ok) {
+        if (ok) { closeCopyModal(); banner("복사했습니다.", "good"); return; }
+        try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) { /* noop */ }
+        el("copyModalNote").textContent = "아직 자동 복사가 막힙니다. 위 글을 길게 눌러 「복사」를 눌러 주세요.";
+        el("copyModalNote").hidden = false;
+      });
+    });
+    el("copyModalClose").addEventListener("click", closeCopyModal);
+    el("copyModal").addEventListener("click", function (e) { if (e.target === el("copyModal")) closeCopyModal(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeCopyModal(); });
 
     /* 필터·검색 */
     el("searchInput").addEventListener("input", render);
@@ -1787,12 +2194,12 @@
     });
 
     el("confirmSave").addEventListener("click", function () {
-      var t = el("confirmText").value;
-      var m = addMemo(t, pendingCat);
+      var pf = polishFieldText(el("confirmText"));
+      var m = addMemo(pf.text, pendingCat);
       el("confirmBox").hidden = true;
       finalText = ""; interimText = ""; renderLive();
       if (!m) { banner("저장할 내용이 없습니다.", "bad"); return; }
-      banner("저장했습니다. (" + m.cat + " · " + m.title + ")", "good");
+      banner("저장했습니다. (" + m.cat + " · " + m.title + ")" + polishNote(pf.total), "good");
     });
     el("confirmCancel").addEventListener("click", function () {
       el("confirmBox").hidden = true;
@@ -1810,11 +2217,11 @@
       }
     });
     el("typeSave").addEventListener("click", function () {
-      var t = el("typeText").value;
-      var m = addMemo(t, typeCat);
+      var pf = polishFieldText(el("typeText"));
+      var m = addMemo(pf.text, typeCat);
       if (!m) { banner("내용을 적어 주세요.", "bad"); return; }
-      el("typeText").value = "";
-      banner("저장했습니다. (" + m.cat + " · " + m.title + ")", "good");
+      el("typeText").value = ""; resetSeen(el("typeText"));
+      banner("저장했습니다. (" + m.cat + " · " + m.title + ")" + polishNote(pf.total), "good");
     });
     el("typeCancel").addEventListener("click", function () {
       el("typeBox").hidden = true;
@@ -1838,9 +2245,10 @@
       var addCat = VM.norm(qs.get("cat") || "");
       if (VM.CATS.indexOf(addCat) < 0) addCat = "";
       if (addText) {
-        var addedMemo = addMemo(addText, addCat);
+        var addPr = VM.polish(addText);
+        var addedMemo = addMemo(addPr.text, addCat);
         if (addedMemo) {
-          banner("단축어로 메모 #" + addedMemo.seq + " 저장됨 · " + addedMemo.cat + " · " + addedMemo.title, "good");
+          banner("단축어로 메모 #" + addedMemo.seq + " 저장됨 · " + addedMemo.cat + " · " + addedMemo.title + polishNote(addPr.fixes), "good");
         }
       } else {
         banner("단축어로 받은 내용이 비어 있어 저장하지 않았습니다.", "bad");
