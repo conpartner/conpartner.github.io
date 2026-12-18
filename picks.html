@@ -178,13 +178,6 @@
     font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
     color: #fff; background: var(--accent); padding: 4px 11px; border-radius: 999px;
   }
-  .feat-exp {
-    margin-left: auto; white-space: nowrap;
-    font-size: 12.5px; font-weight: 800; color: #a83f10;
-    background: #ffe4d2; border: 1px solid #f3c6ab;
-    padding: 4px 11px; border-radius: 999px;
-  }
-  .feat.is-closed .feat-exp { color: var(--muted); background: #eceae5; border-color: var(--line-strong); }
   .feat-body { display: flex; gap: 14px; align-items: flex-start; }
   .feat-img {
     flex: 0 0 104px; width: 104px; height: 104px; overflow: hidden;
@@ -207,7 +200,6 @@
   .feat-btn:hover { background: #12203a; border-bottom: 0; }
   .feat-btn[aria-disabled="true"] { background: #c9ccd3; cursor: default; }
   .feat-btn[aria-disabled="true"]:hover { background: #c9ccd3; }
-  .feat-period { font-size: 0.73529rem; color: var(--muted); }
   .feat-ch {
     display: block; margin: 11px 0 0;
     font-size: 0.73529rem; line-height: 1.6; color: var(--navy); background: #fff;
@@ -352,7 +344,6 @@
   .feat-meta { gap: 4px; margin-bottom: 7px; }
   .feat-meta .bd { font-size: 0.64706rem; padding: 3px 8px; }
   .feat-acts { gap: 6px 10px; margin-bottom: 8px; }
-  .feat-period { font-size: 0.67647rem; }
   details.feat-more, details.feat-ad { border: 1px solid var(--line); border-radius: 10px; background: #fff; margin-top: 6px; }
   details.feat-more > summary, details.feat-ad > summary {
     list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 6px;
@@ -420,7 +411,6 @@
   /* 공동구매·특가 상품 (맨 위) */
   .shop-sec { margin: 2px 0 0; scroll-margin-top: calc(var(--tb-h) + 64px); }
   .picks > .feat { min-width: 0; }
-  .feat-period { white-space: normal; }
   .sec-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; }
   .sec-head h2 { margin: 0; font-size: 1.1176rem; line-height: 1.35; letter-spacing: -0.02em; color: var(--navy); }
   .sec-head .cnt { font-size: 0.70588rem; font-weight: 800; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
@@ -536,17 +526,8 @@
     color: #fff; background: rgba(11, 18, 32, 0.82);
     padding: 3px 6px; border-radius: 6px;
   }
-  .feat-exp {
-    position: absolute; right: 5px; top: 5px; z-index: 1; margin: 0;
-    font-size: 9.5px; font-weight: 800; line-height: 1.2; white-space: nowrap;
-    color: #fff; background: #e53433;
-    padding: 3px 6px; border-radius: 6px; border: 0;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
-  }
-  .feat.is-closed .feat-exp { background: #6b7280; color: #fff; }
   @media (max-width: 359px) {
     .feat-no { font-size: 9px; padding: 2px 5px; left: 4px; top: 4px; }
-    .feat-exp { font-size: 9px; padding: 2px 5px; right: 4px; top: 4px; }
   }
   .feat-info { display: flex; flex-direction: column; flex: 1 1 auto; padding: 7px 8px 0; min-width: 0; }
   /* 상세 보기 펼침 — 카드가 한 줄 전체를 차지해 사진·기본 정보 아래에 설명이 카드 폭 전체로 펼쳐짐 */
@@ -610,7 +591,6 @@
   .feat-facts b { color: var(--navy); margin-right: 4px; }
   .feat-facts .bd { font-size: 0.55882rem; padding: 1px 5px; vertical-align: 0; white-space: normal; }
   .feat-facts .pick-cat { font-size: 0.55882rem; padding: 1px 6px; margin: 0; }
-  .feat-more-body .feat-period { display: block; color: var(--muted); font-size: 0.61765rem; }
   .feat .feat-exc { margin: 0 0 6px; padding: 5px 7px; font-size: 0.61765rem; line-height: 1.5; border-radius: 8px; }
   .feat .pick-ad { margin: 0; padding-top: 5px; border-top: 1px dashed var(--line); font-size: 0.58824rem; line-height: 1.5; color: #8a909b; overflow-wrap: anywhere; }
   .feat .pick-ad.idline { margin-top: 4px; padding-top: 5px; }
@@ -769,7 +749,6 @@
   <div class="feat-media">
     <img src="assets/mandou.jpg" alt="장인의주방 호떡 군만두 960g 2개 상품 이미지" width="640" height="640" loading="eager" decoding="async">
     <span class="feat-no">특가 1호</span>
-    <span class="feat-exp" id="feat-exp">~12.20까지</span>
   </div>
   <div class="feat-info">
     <h2 id="feat-title-mandou">장인의주방 호떡 군만두, 960g, 2개</h2>
@@ -786,12 +765,11 @@
   <details class="feat-more">
     <summary><span>상세 보기</span></summary>
     <div class="feat-more-body">
-      <div class="tx feat-why">960g 두 봉지 구성입니다. 매장에서 곁들이는 간단한 메뉴나 집에서 데워 먹는 한 끼로 쓰기 좋고, 유효기간이 짧은 특가 상품이라 기간 안에만 안내합니다.</div>
+      <div class="tx feat-why">960g 두 봉지 구성입니다. 매장에서 곁들이는 간단한 메뉴나 집에서 데워 먹는 한 끼로 쓰기 좋습니다.</div>
       <ul class="feat-facts">
         <li><b>평점</b><span class="bd bd-star">★ 5.0 평점 검증</span> 판매처 표기 · 기준 4.7 이상</li>
-        <li><b>혜택</b><span class="bd bd-hot">기간 한정 특가</span> 기간 안에만 안내</li>
+        <li><b>혜택</b><span class="bd bd-hot">기간 한정 특가</span></li>
         <li><b>단가</b><span class="bd bd-unit">1개(960g)당 단가</span></li>
-        <li><b>기간</b><span class="feat-period" id="feat-period">진행 기간 2026.12.13 ~ 2026.12.20</span></li>
       </ul>
       <div class="tx pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 토스쇼핑으로부터 일정 수수료를 받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.</div>
       <div class="tx pick-ad idline">이 상품은 외부 제휴(식별 불가)로 관리합니다. 누가 구매했는지는 토스쇼핑이 알려 주지 않으며, 피클 스튜디오는 정산 합계만 확인합니다.</div>
@@ -802,7 +780,6 @@
   <div class="feat-media">
     <img src="assets/sparkle-water.jpg" alt="스파클 생수 무라벨 500ml 40병 상품 이미지" width="640" height="640" loading="eager" decoding="async">
     <span class="feat-no">특가 2호</span>
-    <span class="feat-exp">~12.23까지</span>
   </div>
   <div class="feat-info">
     <h2 id="feat-title-water">스파클 생수 무라벨, 500ml, 40병</h2>
@@ -819,13 +796,12 @@
   <details class="feat-more">
     <summary><span>상세 보기</span></summary>
     <div class="feat-more-body">
-      <div class="tx feat-why">매장 탕비 공간과 손님 응대용으로 매일 채워 넣는 생수입니다. 500ml 40병 묶음 구성이라 1병당 단가로 비교하기 좋고, 라벨을 뗄 필요 없는 무라벨 병이라 분리수거도 간단합니다. 토스쇼핑 공식 판매자 스파클이 판매하는 상품으로, 기간 안에만 안내합니다.</div>
+      <div class="tx feat-why">매장 탕비 공간과 손님 응대용으로 매일 채워 넣는 생수입니다. 500ml 40병 묶음 구성이라 1병당 단가로 비교하기 좋고, 라벨을 뗄 필요 없는 무라벨 병이라 분리수거도 간단합니다. 토스쇼핑 공식 판매자 스파클이 판매하는 상품입니다.</div>
       <ul class="feat-facts">
         <li><b>분류</b><span class="pick-cat">매장 탕비·음료</span></li>
         <li><b>평점</b><span class="bd bd-star">★ 4.8 평점 검증</span> 판매처 표기 · 기준 4.7 이상</li>
         <li><b>리뷰</b><span class="bd bd-review">리뷰 1.8만+ 사장님 원픽</span> 기준 30건 이상 통과</li>
         <li><b>단가</b><span class="bd bd-unit">병당 154원 초가성비</span> 500ml 40병 기준</li>
-        <li><b>기간</b><span class="feat-period">진행 기간 2026.12.16 ~ 2026.12.23</span></li>
       </ul>
       <div class="tx pick-ad">이 카드의 상품 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 토스쇼핑으로부터 일정 수수료를 받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.</div>
       <div class="tx pick-ad idline">이 상품은 외부 제휴(식별 불가)로 관리합니다. 누가 구매했는지는 토스쇼핑이 알려 주지 않으며, 피클 스튜디오는 정산 합계만 확인합니다.</div>
@@ -1409,9 +1385,9 @@
     <span class="chev" aria-hidden="true"></span>
   </summary>
   <div class="tog-body">
-<div class="tx cat-lead">지금 링크가 열려 있는 공동구매 상품입니다. 기간이 정해진 상품은 기간이 지나면 카드가 <b>마감</b>으로 바뀌고 링크가 잠깁니다. 무엇을 어떤 순서로 올릴지는 매장에서 반복되는 불편을 기준으로 피클 스튜디오가 정하고, 수수료가 높다는 이유로 순서를 바꾸지 않습니다.</div>
+<div class="tx cat-lead">지금 링크가 열려 있는 공동구매 상품입니다. 무엇을 어떤 순서로 올릴지는 매장에서 반복되는 불편을 기준으로 피클 스튜디오가 정하고, 수수료가 높다는 이유로 순서를 바꾸지 않습니다.</div>
 <div class="tx cat-lead">공동구매는 판매처와 <b>최소 수량·일정·정산 조건</b>을 확인한 상품만 올립니다. 아직 조건을 확인하지 않은 상품은 카드로 만들지 않고, 확인이 끝나면 이 자리에 하나씩 추가합니다.</div>
-<div class="tx pick-note"><b>공동구매 상품이 하나인 이유.</b> 판매처와 최소 수량·정산 조건을 확인한 상품만 카드로 올립니다. 조건 확인이 끝나면 이 자리에 카드가 늘어나고, 기간이 끝난 카드는 마감으로 남겨 둡니다. 새 상품을 먼저 보고 싶으면 <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>로 알려 주세요.</div>
+<div class="tx pick-note"><b>공동구매 상품이 하나인 이유.</b> 판매처와 최소 수량·정산 조건을 확인한 상품만 카드로 올립니다. 조건 확인이 끝나면 이 자리에 카드가 늘어납니다. 새 상품을 먼저 보고 싶으면 <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널</a>로 알려 주세요.</div>
   </div>
 </details>
 <details class="tog gen" id="how-to-read">
@@ -1422,7 +1398,7 @@
   </summary>
   <div class="tog-body">
 
-    <div class="tx"><b>이 페이지를 읽는 방법.</b> 공동구매 상품 카드는 기간과 판매처를, 추천 장비 카드는 ① 어떤 상황에서 쓰는지, ② 살 때 무엇을 확인하면 되는지, ③ 어느 피클 에피소드에서 다뤘는지가 함께 적혀 있습니다. 가격, 재고, 배송은 판매처 사정에 따라 달라지므로 이 페이지에 숫자로 적지 않았습니다. 구매 전 판매처 화면에서 확인해 주세요.</div>
+    <div class="tx"><b>이 페이지를 읽는 방법.</b> 공동구매 상품 카드는 판매처를, 추천 장비 카드는 ① 어떤 상황에서 쓰는지, ② 살 때 무엇을 확인하면 되는지, ③ 어느 피클 에피소드에서 다뤘는지가 함께 적혀 있습니다. 가격, 재고, 배송은 판매처 사정에 따라 달라지므로 이 페이지에 숫자로 적지 않았습니다. 구매 전 판매처 화면에서 확인해 주세요.</div>
     <div class="tx" style="margin-bottom:0;"><b>링크가 아직 없는 이유.</b> 제휴 프로그램 가입과 링크 발급이 1단계 작업으로 남아 있습니다. 그전까지는 각 카드의 <b>해설 보기</b>를 눌러 해당 회차의 상세 글을 먼저 보실 수 있습니다. 빈 링크나 엉뚱한 주소로 보내지 않으려고 버튼을 잠가 두었습니다.</div>
   
   </div>
@@ -1508,10 +1484,10 @@
   </button>
 </div>
 <script>
-/* 어필리에이터 정책 — 상품 데이터·유효기간·유입 경로 처리
-   ① 유효기간: 1호 mandou 2026-12-13 + 7일 = 2026-12-20, 2호 water 2026-12-16 + 7일 = 2026-12-23(한국시간). 만료일이 지나면 '마감'으로 전환하고 링크를 잠급니다. 만료 하루 전(1호 2026-12-19, 2호 2026-12-22) 알림은 피클이 아침 브리핑에서 확인합니다.
-   ② 유입 경로: ?item=상품코드&utm_source=youtube|ig|kakao|band|tiktok|daangn|pickle_app — 어느 상품·어느 채널로 들어왔는지 화면에 표시하고, 보러 가기 클릭을 기록합니다.
-   ③ 구매자 식별: 외부 제휴는 식별 불가(구분 '외부제휴(식별불가)'), 직접 관리 품목은 시트에서 따로 관리합니다.
+/* 어필리에이터 정책 — 상품 데이터·유입 경로 처리
+   ⓪ 등록 기간: 카드에 등록 기간(만료일)을 표시하지 않고 상시 유지합니다(2026-12-19 대표님 지시). 만료로 인한 마감 전환·링크 잠금은 없습니다.
+   ① 유입 경로: ?item=상품코드&utm_source=youtube|ig|kakao|band|tiktok|daangn|pickle_app — 어느 상품·어느 채널로 들어왔는지 화면에 표시하고, 보러 가기 클릭을 기록합니다.
+   ② 구매자 식별: 외부 제휴는 식별 불가(구분 '외부제휴(식별불가)'), 직접 관리 품목은 시트에서 따로 관리합니다.
    상품을 더할 때는 PRODUCTS에 항목을 추가하고 카드의 data-item과 맞춥니다. */
 (function () {
   "use strict";
@@ -1580,9 +1556,6 @@
       benefitVerified: true,
       ceoApproved: true,
       approvalNote: "대표님 1호 상품 직접 지정 · 리뷰 수·가격 비교 확인 전 예외 승인",
-      start: "2026-12-13",
-      expires: "2026-12-20",
-      alertOn: "2026-12-19",
       kind: "외부제휴(식별불가)",
       url: "https://toss.shopping/_m/9IGuMLQ1"
     },
@@ -1599,9 +1572,6 @@
       benefitVerified: true,
       ceoApproved: true,
       approvalNote: "대표님 2호 상품 지정 · 공통 기준 충족",
-      start: "2026-12-16",
-      expires: "2026-12-23",
-      alertOn: "2026-12-22",
       kind: "외부제휴(식별불가)",
       url: "https://toss.shopping/_m/NGHmOZb5"
     }
@@ -1612,19 +1582,10 @@
     pickle_app: "피클 스튜디오 미니앱"
   };
 
-  function kstToday() {
-    return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  }
-  function mmdd(iso) {
-    var p = iso.split("-");
-    return Number(p[1]) + "." + Number(p[2]);
-  }
-
   var params = new URLSearchParams(window.location.search);
   var itemCode = (params.get("item") || "").toLowerCase();
   var channelCode = (params.get("utm_source") || "").toLowerCase();
   var channelName = CHANNELS[channelCode] || "";
-  var today = kstToday();
   var cards = document.querySelectorAll(".feat[data-item]");
 
   Array.prototype.forEach.call(cards, function (card) {
@@ -1647,26 +1608,10 @@
     }
     renderRegistry(card, product, reg);
     var isEntry = code === itemCode;
-    var closed = today > product.expires;
-    var expEl = card.querySelector(".feat-exp");
     var cta = card.querySelector(".feat-cta");
-    var periodEl = card.querySelector(".feat-period");
     var chEl = card.querySelector(".feat-ch");
 
-    /* ① 유효기간 자동 처리 — 모든 상품 카드 */
-    if (closed) {
-      card.classList.add("is-closed");
-      if (expEl) expEl.textContent = "모집 마감";
-      if (periodEl) periodEl.textContent = "진행 기간 " + product.start.replace(/-/g, ".") + " ~ " + product.expires.replace(/-/g, ".") + " (종료)";
-      if (cta) {
-        cta.removeAttribute("href");
-        cta.removeAttribute("target");
-        cta.setAttribute("aria-disabled", "true");
-        cta.textContent = "마감된 상품";
-      }
-    } else if (expEl) {
-      expEl.textContent = "~" + mmdd(product.expires) + "까지";
-    }
+    /* ⓪ 등록 상품은 등록 기간 표시·만료 마감 없이 계속 활성 상태로 유지 (2026-12-19 대표님 지시) */
 
     if (!isEntry) return;
 
@@ -1688,7 +1633,6 @@
     if (cta && cta.tagName === "A") {
       cta.setAttribute("data-channel", channelCode || "direct");
       cta.addEventListener("click", function () {
-        if (closed) return;
         try {
           var key = "ps_picks_clicks";
           var log = JSON.parse(localStorage.getItem(key) || "[]");
