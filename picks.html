@@ -175,8 +175,7 @@
   .feat.is-closed { background: #f5f4f1; border-color: var(--line-strong); }
   .feat-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
   .feat-no {
-    font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
-    color: #fff; background: var(--accent); padding: 4px 11px; border-radius: 999px;
+    font-weight: 800; letter-spacing: 0.02em; color: #fff;
   }
   .feat-body { display: flex; gap: 14px; align-items: flex-start; }
   .feat-img {
@@ -295,6 +294,16 @@
     background: #FFF2E8; border: 1px solid rgba(234, 88, 12, 0.24); border-radius: 999px;
     padding: 4px 10px 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none;
   }
+  /* 2026-12-19 피클 앱으로 복귀 — 시범 버튼(상단바 1행 오른쪽, 🧰 PICKLE STUDIO 옆) */
+  .tb-top .brand { margin-left: auto; }
+  .pback {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; min-width: 0;
+    text-decoration: none; background: #C2410C; border: 1px solid #C2410C; border-radius: 999px;
+    padding: 5px 8px 5px 6px; color: #FFFFFF; font-size: min(.66rem, 3.05vw); font-weight: 800; line-height: 1.2;
+    white-space: nowrap; letter-spacing: -0.02em; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  }
+  .pback:active { background: #9A3412; border-color: #9A3412; }
+  @media (max-width: 340px) { .pback { font-size: 2.9vw; padding: 5px 7px 5px 5px; letter-spacing: -0.03em; } }
   .ctrls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; min-width: 0; }
   .ctrls > * {
     min-width: 0; width: 100%; height: 37px; min-height: 37px; max-height: 37px;
@@ -520,14 +529,27 @@
   .feat-media { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #f3f1ec; overflow: hidden; }
   .feat-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .feat.is-closed .feat-media img { filter: grayscale(.85); opacity: .55; }
+  /* 2026-12-19 특가 1호·2호 배지 — 토마토 레드 사선 스티커 플래그 + 왼쪽 톱니 별(SVG starburst) */
   .feat-no {
-    position: absolute; left: 5px; top: 5px; z-index: 1;
-    font-size: 9.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2;
-    color: #fff; background: rgba(11, 18, 32, 0.82);
-    padding: 3px 6px; border-radius: 6px;
+    position: absolute; left: 8px; top: 8px; z-index: 1;
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 10px; font-weight: 900; letter-spacing: 0.01em; line-height: 1;
+    color: #fff; white-space: nowrap;
+    background: linear-gradient(135deg, #FF3B30 0%, #DC2626 100%);
+    border: 1.5px solid rgba(255, 255, 255, .92);
+    border-radius: 4px 11px 11px 4px;
+    padding: 4px 8px 4px 5px;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, .38);
+    transform: rotate(-2.5deg);
+    transform-origin: 0 0;
+  }
+  .feat-no .fn-star {
+    width: 11px; height: 11px; flex: 0 0 auto; display: block;
+    color: #FFE45C; filter: drop-shadow(0 1px 1px rgba(120, 0, 0, .35));
   }
   @media (max-width: 359px) {
-    .feat-no { font-size: 9px; padding: 2px 5px; left: 4px; top: 4px; }
+    .feat-no { font-size: 9.5px; padding: 3px 7px 3px 4px; left: 6px; top: 6px; gap: 2px; }
+    .feat-no .fn-star { width: 10px; height: 10px; }
   }
   .feat-info { display: flex; flex-direction: column; flex: 1 1 auto; padding: 7px 8px 0; min-width: 0; }
   /* 상세 보기 펼침 — 카드가 한 줄 전체를 차지해 사진·기본 정보 아래에 설명이 카드 폭 전체로 펼쳐짐 */
@@ -664,6 +686,7 @@
     <div class="tb-top">
       <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도구함</span></a>
       <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
+      <a class="pback" href="pickle://">🥒 피클 앱으로</a>
     </div>
     <div class="ctrls">
       <button class="pill" type="button" id="expandAll" aria-pressed="false"><span class="ell" id="expandAllTx">모두 펼치기</span></button>
@@ -748,7 +771,7 @@
 <div class="feat" id="feat-mandou" data-item="mandou" aria-labelledby="feat-title-mandou" data-cats="deal">
   <div class="feat-media">
     <img src="assets/mandou.jpg" alt="장인의주방 호떡 군만두 960g 2개 상품 이미지" width="640" height="640" loading="eager" decoding="async">
-    <span class="feat-no">특가 1호</span>
+    <span class="feat-no"><svg class="fn-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1 L13.5 7.4 L18.5 3.1 L15.9 9.2 L22.5 8.6 L16.8 12 L22.5 15.4 L15.9 14.8 L18.5 20.9 L13.5 16.6 L12 23 L10.5 16.6 L5.5 20.9 L8.1 14.8 L1.5 15.4 L7.2 12 L1.5 8.6 L8.1 9.2 L5.5 3.1 L10.5 7.4 Z"/></svg>특가 1호</span>
   </div>
   <div class="feat-info">
     <h2 id="feat-title-mandou">장인의주방 호떡 군만두, 960g, 2개</h2>
@@ -779,7 +802,7 @@
 <div class="feat" id="feat-water" data-item="water" aria-labelledby="feat-title-water" data-cats="deal drink">
   <div class="feat-media">
     <img src="assets/sparkle-water.jpg" alt="스파클 생수 무라벨 500ml 40병 상품 이미지" width="640" height="640" loading="eager" decoding="async">
-    <span class="feat-no">특가 2호</span>
+    <span class="feat-no"><svg class="fn-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1 L13.5 7.4 L18.5 3.1 L15.9 9.2 L22.5 8.6 L16.8 12 L22.5 15.4 L15.9 14.8 L18.5 20.9 L13.5 16.6 L12 23 L10.5 16.6 L5.5 20.9 L8.1 14.8 L1.5 15.4 L7.2 12 L1.5 8.6 L8.1 9.2 L5.5 3.1 L10.5 7.4 Z"/></svg>특가 2호</span>
   </div>
   <div class="feat-info">
     <h2 id="feat-title-water">스파클 생수 무라벨, 500ml, 40병</h2>
