@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EP.10 상세 해설 | 우리 가게 원가 계산기! 피클AI랑 대화로 뚝딱 만들었습니다! — 총 재료비와 총 생산량만 넣으면 1병당 원가 — 피클 스튜디오</title>
+<meta name="description" content="사과잼 35병을 만들고도 한 병 원가를 모르면 열심히 만들수록 손해일 수 있습니다. 총 재료비와 총 생산량만 넣으면 1병당 원가가 바로 나오는 무료 원가 계산기를 피클 AI와 대화로 10분 만에 만들었습니다. 직접 생산·유통·사입 자동 구분, 로스율·부가세·적자 방어 최저 판매가까지. 설치·회원가입·로그인 없이 링크만 열면 무료입니다." />
+<meta name="keywords" content="피클스튜디오, 피클AI, AI비서, ThinkAndImagine, 1인기업, 소상공인, 원가계산기, 원가계산, 1개당원가, 로스율, 부가세, 최저판매가, 손익분기, 사과잼, 수제청, 공방, 무료도구" />
+<meta name="author" content="피클 스튜디오 (Pickle Studio)" />
+<link rel="canonical" href="https://conpartner.github.io/ep10.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)" />
+<meta property="og:title" content="EP.10 상세 해설 | 우리 가게 원가 계산기! 피클AI랑 대화로 뚝딱 만들었습니다!" />
+<meta property="og:description" content="총 재료비와 총 생산량만 넣으면 1병당 원가가 바로. 로스율·부가세·적자 방어 최저 판매가까지 계산하는 무료 원가 계산기. 대화로 10분 만에 만들었습니다." />
+<meta property="og:url" content="https://conpartner.github.io/ep10.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png" />
+<link rel="stylesheet" href="guide.css" />
+<style>
+  /* EP.10 전용 최소 추가 스타일 — EP.07과 같은 골격 */
+  .topbar .brand { display: flex; align-items: center; gap: 8px; }
+  .topbar .brand img { width: 30px; height: 30px; padding: 3px; background: #fff8f0; border-radius: 9px; display: block; object-fit: contain; }
+  .ep-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+  .ep-top .ep-tag { margin-bottom: 0; }
+  .ep-logo { height: 58px; width: auto; display: block; flex: none; }
+  @media (max-width: 480px) { .ep-logo { height: 44px; } }
+  .say { margin: 0 0 16px; padding: 14px 18px; border-left: 4px solid var(--accent); background: #fffaf5; border-radius: 4px 12px 12px 4px; font-size: 16px; }
+  .say b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
+  .say q { quotes: "“" "”"; color: var(--navy); font-weight: 700; }
+  .say small { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; font-weight: 400; }
+  .video-box { margin: 18px 0 26px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; background: var(--bg); }
+  .video-box summary { cursor: pointer; font-weight: 800; color: var(--navy); font-size: 15.5px; }
+  .video-box .frame { margin: 12px auto 0; position: relative; width: 100%; max-width: 320px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
+  .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 20px; }
+  @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+  .split > div { border-radius: 14px; padding: 16px 18px; font-size: 15.5px; }
+  .split .in { background: #f6f8fc; border: 1px solid var(--line); }
+  .split .out { background: #f4fbf6; border: 1px solid #cde8d6; }
+  .split h4 { margin: 0 0 8px; font-size: 16px; }
+  .split .in h4 { color: var(--navy); }
+  .split .out h4 { color: #1d7a45; }
+  .split ol { margin: 0; padding-left: 1.2em; font-size: 15.5px; }
+  .msg { margin: 0 0 20px; }
+  .msg p { margin: 0 0 8px; }
+  .cta p strong, .cta p em { color: #fff; background: none; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "우리 가게 원가 계산기! 피클AI랑 대화로 뚝딱 만들었습니다! — 총 재료비와 총 생산량만 넣으면 1병당 원가 (EP.10 상세 해설)",
+  "description": "총 재료비와 총 생산량만 넣으면 1병당 원가가 바로 나오는 무료 원가 계산기. 직접 생산·유통·사입 자동 구분, 로스율·부가세·적자 방어 최저 판매가, 대화로 10분 만에 제작.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-16",
+  "author": { "@type": "Organization", "name": "피클 스튜디오 (Pickle Studio)", "url": "https://conpartner.github.io" },
+  "publisher": { "@type": "Organization", "name": "피클 스튜디오 (Pickle Studio)", "logo": { "@type": "ImageObject", "url": "https://conpartner.github.io/assets/pickle-studio-logo.png" } },
+  "mainEntityOfPage": "https://conpartner.github.io/ep10.html",
+  "video": {
+    "@type": "VideoObject",
+    "name": "우리 가게 원가 계산기! 피클AI랑 대화로 뚝딱 만들었습니다! | #Shorts",
+    "description": "총 재료비와 총 생산량만 넣으면 1병당 원가. 로스율·부가세·적자 방어 최저 판매가까지 계산하는 무료 원가 계산기를 대화로 10분 만에 만들었습니다.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/VAU-_2TM3tE/maxresdefault.jpg",
+    "uploadDate": "2026-12-16",
+    "duration": "PT41S",
+    "embedUrl": "https://www.youtube.com/embed/VAU-_2TM3tE",
+    "contentUrl": "https://youtube.com/shorts/VAU-_2TM3tE"
+  }
+}
+</script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./"><img src="assets/pickle-studio-mark.png" alt="" width="30" height="30" />피클 <span>스튜디오</span></a>
+    <a class="home" href="./">← 홈으로</a>
+  </div>
+</div>
+
+<div class="wrap">
+<article>
+  <header class="ep-head">
+    <div class="ep-top">
+      <span class="ep-tag">EP.10 상세 해설 · 피클 AI 활용법</span>
+      <img class="ep-logo" src="assets/pickle-studio-logo.png" alt="피클 스튜디오 (Pickle Studio) 로고" width="142" height="139" />
+    </div>
+    <h1>우리 가게 원가 계산기!<br />피클AI랑 대화로 뚝딱 만들었습니다!</h1>
+    <p class="lead">사과잼 35병을 만들고도 <strong>“한 병에 얼마 남는지”</strong> 답을 못 하는 사장님이 많습니다. 재료비는 영수증에 흩어져 있고, 병값·라벨값은 따로 나가고, 팔 때는 카드 수수료와 부가세가 또 빠집니다. 이번 편에서는 <strong>총 재료비와 총 생산량</strong>만 넣으면 1병당 원가가 바로 나오는 무료 원가 계산기를, <strong>AI 비서와 대화로 10분 만에</strong> 만든 이야기를 풀어 보겠습니다.</p>
+    <div class="meta">
+      <span>쇼츠 <b>41초 · 유튜브 공개</b></span>
+      <span>카테고리 <b>소상공인·도구</b></span>
+      <span>영상 <a href="https://youtube.com/shorts/VAU-_2TM3tE" target="_blank" rel="noopener">유튜브에서 보기</a></span>
+      <span>글 <b>2026. 12. 16.</b> 정리</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    <h2>한눈에 보기</h2>
+    <ol>
+      <li><strong>총 재료비와 총 생산량만 넣으면 1병당 원가가 바로</strong> 나옵니다. 판매 단위(150ml)까지 넣으면 총 ml 기준으로도 계산됩니다.</li>
+      <li>직접 만드는 가게는 <strong>‘직접 생산’</strong>, 사입해서 파는 가게는 <strong>‘유통·사입’</strong>을 고르면 입력 칸이 알아서 바뀝니다.</li>
+      <li><strong>로스율</strong> — 버리거나 못 팔고 남는 양까지 반영합니다. 폐기·불량·증발을 빼고 계산하면 원가는 늘 실제보다 낮게 나옵니다.</li>
+      <li><strong>부가세</strong> — 재료비가 별도인지, 판매가가 포함인지에 따라 실제 수취액이 달라집니다. <strong>최저 판매가</strong> — 이 가격보다 낮게 팔면 적자라는 방어선입니다.</li>
+      <li>피클 AI와 <strong>대화로 10분 만에</strong> 만들었습니다. 설치·회원가입·로그인 없이 링크만 열면 무료이고, 넣은 값은 서버로 가지 않습니다.</li>
+      <li>영상과 이 글의 사과잼 예시(<strong>총 재료비 102,340원 → 1병당 2,924원</strong>)는 모두 <strong>가상 예시</strong>입니다. 실제 가게의 원가·매출이 아닙니다.</li>
+    </ol>
+  </div>
+
+  <details class="video-box">
+    <summary>쇼츠로 먼저 보기 (41초)</summary>
+    <div class="frame">
+      <iframe src="https://www.youtube.com/embed/VAU-_2TM3tE" title="EP.10 쇼츠 — 우리 가게 원가 계산기! 피클AI랑 대화로 뚝딱 만들었습니다!" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </details>
+
+  <nav class="toc" aria-label="목차">
+    <p>이 글의 순서</p>
+    <ol>
+      <li><a href="#why">원가가 안 보이는 이유</a></li>
+      <li><a href="#make">대화로 10분 만에 만든 원가 계산기</a></li>
+      <li><a href="#input">입력은 두 칸 — 총 재료비와 총 생산량</a></li>
+      <li><a href="#mode">직접 생산·유통·사입 자동 구분</a></li>
+      <li><a href="#three">로스율·부가세·적자 방어 최저 판매가</a></li>
+      <li><a href="#example">사과잼 35병 예시 — 1병당 2,924원</a></li>
+      <li><a href="#free">무료 공개 — 설치·로그인 없음, 값은 기기에만</a></li>
+      <li><a href="#line">지켜야 할 선 — 실제 원가·판매가</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#prev">EP.09 다시 보기</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="why"><span class="num">01</span>원가가 안 보이는 이유</h2>
+  <p>사과잼 35병을 만들었는데 <em>“이거 한 병에 원가가 얼마지?”</em>에서 멈춥니다. 150ml 한 병씩 역산하면 막막하기 때문입니다. 재료비는 영수증에 흩어져 있고, 병값·라벨값은 따로 나가고, 팔 때는 카드 수수료와 부가세가 또 빠집니다.</p>
+  <div class="table-scroll">
+    <table>
+      <caption>원가가 안 보이는 다섯 가지 이유</caption>
+      <thead><tr><th>이유</th><th>무슨 일이 생기나</th></tr></thead>
+      <tbody>
+        <tr><td>재료비가 흩어져 있음</td><td>사과·설탕·레몬즙·병값이 여러 영수증에 나뉨</td></tr>
+        <tr><td>포장·부자재가 따로</td><td>병값·라벨값을 재료비에서 빠뜨림</td></tr>
+        <tr><td>로스(버림)를 안 셈</td><td>폐기·불량·증발을 빼고 계산해 원가가 실제보다 낮게 나옴</td></tr>
+        <tr><td>부가세가 섞임</td><td>재료비 별도·판매가 포함이 뒤섞여 실제 수취액이 안 보임</td></tr>
+        <tr><td>팔 때 빠지는 돈</td><td>카드 수수료·부가세를 빼면 남는 돈이 달라짐</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>원가는 “팔고 난 다음에야 아는 것”이 되기 쉽습니다. 그래서 <strong>만들기 전에, 한 병 기준으로</strong> 바로 보이게 하자고 만든 도구가 원가 계산기입니다.</p>
+
+  <h2 id="make"><span class="num">02</span>대화로 10분 만에 만든 원가 계산기</h2>
+  <p>영상에서 피클이 말합니다. <em>“그래서 AI 비서랑 대화해서 사장님 전용 원가 계산기를 바로 만들었습니다. 10분 만에요!”</em></p>
+  <p>커다란 개발 계획도, 코딩도 필요 없었습니다. <strong>무엇을 넣으면 무엇이 나와야 하는지</strong>를 말로 정리해 시켰고, 화면이 10분 만에 나왔습니다.</p>
+  <ol class="steps">
+    <li>
+      <h4>말로 시키기</h4>
+      <p>“우리 가게 원가 계산기 만들어 줘”에서 시작했습니다.</p>
+    </li>
+    <li>
+      <h4>원하는 계산을 말로 정리하기</h4>
+      <p>1병당 원가, 직접 생산·유통·사입 구분, 로스율·부가세·최저 판매가까지 — 필요한 계산을 차례로 말했습니다.</p>
+    </li>
+    <li>
+      <h4>10분 만에 화면이 나옴</h4>
+      <p>설치·로그인 없는 웹 도구로 바로 쓸 수 있는 계산기가 만들어졌습니다.</p>
+    </li>
+  </ol>
+  <div class="say"><b>이렇게 말하면</b><q>우리 가게 원가 계산기 만들어 줘. 총 재료비와 총 생산량만 넣으면 1병당 원가가 나오고, 직접 생산·유통·사입을 고를 수 있고, 로스율·부가세·최저 판매가까지 계산되게.</q><small>원하는 결과의 모양을 처음부터 말하는 것이 요령입니다.</small></div>
+
+  <h2 id="input"><span class="num">03</span>입력은 두 칸 — 총 재료비와 총 생산량</h2>
+  <p>영상의 설명 그대로입니다. <em>“총 재료비와 총 생산량만 넣으면 끝!”</em> 1병당 원가를 구하는 공식은 간단합니다.</p>
+  <p style="font-weight:800; color:var(--navy);">총 재료비 ÷ 총 생산량 = 1병당 원가</p>
+  <ol class="steps">
+    <li>
+      <h4>총 재료비 넣기</h4>
+      <p>이번 작업에 쓴 재료를 한 줄씩 적고 총 재료비를 넣습니다.</p>
+    </li>
+    <li>
+      <h4>총 생산량 넣기</h4>
+      <p>다 만든 뒤 몇 병(또는 총 몇 ml) 나왔는지 넣습니다.</p>
+    </li>
+    <li>
+      <h4>1병당 원가가 바로</h4>
+      <p>판매 단위(150ml)까지 넣으면 총 ml 기준으로도 1병당 원가가 바로 나옵니다.</p>
+    </li>
+  </ol>
+  <div class="table-scroll">
+    <table>
+      <caption>입력 칸과 결과 (사과잼 150ml 35병 예시 — 가상 예시)</caption>
+      <thead><tr><th>입력·결과</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td>총 재료비</td><td>102,340원</td></tr>
+        <tr><td>총 생산량</td><td>35병 (150ml × 35 = 5,250ml)</td></tr>
+        <tr><td>판매 단위</td><td>150ml</td></tr>
+        <tr><td><strong>1병당 원가</strong></td><td><strong>2,924원</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="mode"><span class="num">04</span>직접 생산·유통·사입 자동 구분</h2>
+  <p>영상의 설명입니다. <em>“제조업·유통업 자동 구분에…”</em> 직접 만드는 가게는 <strong>‘직접 생산’</strong>, 사입해서 파는 가게는 <strong>‘유통·사입’</strong>을 고르면 <strong>입력 칸이 알아서 바뀝니다.</strong></p>
+  <div class="split">
+    <div class="in">
+      <h4>직접 생산</h4>
+      <ol>
+        <li>재료를 사서 직접 만들어 파는 가게</li>
+        <li>총 재료비와 총 생산량을 넣습니다</li>
+        <li>1개당 제조원가가 나옵니다</li>
+      </ol>
+    </div>
+    <div class="out">
+      <h4>유통·사입</h4>
+      <ol>
+        <li>만들어 놓은 상품을 사입해 파는 가게</li>
+        <li>사입 금액과 수량을 넣습니다</li>
+        <li>1개당 원가가 나옵니다</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2 id="three"><span class="num">05</span>로스율·부가세·적자 방어 최저 판매가</h2>
+  <p>영상의 마지막 기능 소개입니다. <em>“로스율·부가세·적자 방어 최저 판매가까지!”</em> 1병당 원가에 이 세 가지를 더 계산합니다.</p>
+  <ol class="steps">
+    <li>
+      <h4>로스율</h4>
+      <p>만들거나 사입한 뒤 <strong>버려지거나 못 팔고 남는 양</strong>입니다. 폐기·불량·증발을 빼고 계산하면 원가는 늘 실제보다 낮게 나옵니다. 로스율을 넣으면 1개당 원가가 <strong>실제에 가까워집니다.</strong></p>
+    </li>
+    <li>
+      <h4>부가세</h4>
+      <p>재료비가 <strong>부가세 별도</strong>인지, 판매가가 <strong>부가세 포함</strong>인지에 따라 실제 수취액이 달라집니다. 그 차이를 함께 계산합니다.</p>
+    </li>
+    <li>
+      <h4>최저 판매가</h4>
+      <p><strong>이 가격보다 낮게 팔면 적자라는 방어선</strong>입니다. 가격을 정하기 전에 한 번 계산해 두면 손해를 막을 수 있습니다.</p>
+    </li>
+  </ol>
+
+  <h2 id="example"><span class="num">06</span>사과잼 35병 예시 — 1병당 2,924원</h2>
+  <p>영상 속 예시는 사과잼 150ml 35병입니다. 영상에서 사장님이 묻습니다. <em>“그럼 한 병 원가는요?”</em> 피클의 답은 <em>“사과잼 35병이면 2,924원!”</em>입니다.</p>
+  <div class="table-scroll">
+    <table>
+      <caption>사과잼 150ml 35병 — 가상 예시</caption>
+      <thead><tr><th>항목</th><th>값</th></tr></thead>
+      <tbody>
+        <tr><td>재료</td><td>사과 9kg · 설탕 4kg · 레몬즙 1L · 유리병 150ml 35개</td></tr>
+        <tr><td>총 재료비</td><td>102,340원 (포장·부자재 0으로 둔 계산)</td></tr>
+        <tr><td>총 생산량</td><td>150ml × 35병 = 5,250ml</td></tr>
+        <tr><td>총 생산비</td><td>102,340원</td></tr>
+        <tr><td><strong>1병당 원가</strong></td><td><strong>102,340 ÷ 35 = 2,924원</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <span class="note-title">숫자는 실제 가게의 금액이 아닙니다</span>
+    <p>이 예시는 계산기를 설명하기 위한 <strong>가상 프리셋</strong>입니다. 실제 매장의 원가·매출이 아닙니다. 여러분의 가게에서는 표의 숫자 자리에 <strong>이번 작업의 총 재료비와 총 생산량</strong>을 넣으면 됩니다. 로스율·부가세·최저 판매가도 매장 상황에 맞게 넣어 보세요.</p>
+  </div>
+
+  <h2 id="free"><span class="num">07</span>무료 공개 — 설치·로그인 없음, 값은 기기에만</h2>
+  <p>원가 계산기는 <strong>소상공인 전용 도구함(tools.html)</strong>의 <strong>원가 계산기</strong>에서 바로 씁니다. 설치도, 회원가입도, 로그인도 없습니다. 링크만 열면 바로 계산되고, <strong>무료</strong>입니다. 넣은 값은 <strong>서버로 가지 않고</strong> 기기의 브라우저 저장소에만 남습니다.</p>
+  <div class="table-scroll">
+    <table>
+      <caption>준비물과 비용</caption>
+      <thead><tr><th>항목</th><th>원가 계산기</th></tr></thead>
+      <tbody>
+        <tr><td>쓰는 곳</td><td>도구함(tools.html)의 ‘원가 계산기’</td></tr>
+        <tr><td>설치</td><td>없음 — 링크만 열면 됨</td></tr>
+        <tr><td>회원가입·로그인</td><td>없음</td></tr>
+        <tr><td>비용</td><td>무료</td></tr>
+        <tr><td>넣은 값</td><td>서버로 보내지 않고 그 화면의 저장소에만 남음</td></tr>
+        <tr><td>만드는 데 걸린 시간</td><td>대화로 10분</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="line"><span class="num">08</span>지켜야 할 선 — 실제 원가·판매가</h2>
+  <div class="warn">
+    <span class="note-title">맡겨도 되는 일과 직접 해야 하는 일</span>
+    <p><strong>원가 계산, 로스율·부가세 넣어 보기, 최저 판매가 확인</strong>은 말로 맡겨도 됩니다. 다만 <strong>가격 결정·발주·결제</strong>는 직접 하세요. 계산기 결과는 판단을 돕는 참고값이니, 실제 판매가를 정하기 전에 내역을 한 번 더 확인하는 편이 안전합니다.</p>
+  </div>
+  <p>또 하나, <strong>화면을 공유할 때</strong>입니다. 원가 계산기 화면을 캡처해 누군가에게 보낼 때는 거래처 이름·실제 원가·판매가가 함께 찍히지 않았는지 확인하세요. 넣은 값이 서버로 가지 않더라도, 캡처한 이미지는 내가 보내는 순간 밖으로 나갑니다.</p>
+  <p>이 글과 영상의 사과잼 숫자(<strong>102,340원 · 35병 · 2,924원</strong>)는 모두 <strong>가상 예시</strong>입니다. 이 글은 <strong>2026년 12월 기준</strong>으로 정리했습니다.</p>
+
+  <h2 id="faq"><span class="num">09</span>자주 묻는 질문</h2>
+  <div class="faq">
+    <details>
+      <summary>원가 계산기는 어디서 쓰나요?</summary>
+      <div class="a"><p>피클 스튜디오 웹사이트의 <strong>소상공인 전용 도구함(tools.html)</strong>에서 ‘원가 계산기’를 열면 됩니다. 무료이고, 링크만 열면 바로 계산됩니다.</p></div>
+    </details>
+    <details>
+      <summary>설치나 회원가입이 필요한가요?</summary>
+      <div class="a"><p>아닙니다. 설치도 회원가입도 로그인도 없습니다. 넣은 값은 서버로 보내지 않고 그 화면의 저장소에만 남습니다.</p></div>
+    </details>
+    <details>
+      <summary>무엇을 넣어야 하나요?</summary>
+      <div class="a"><p><strong>총 재료비</strong>와 <strong>총 생산량</strong>만 넣으면 1병당 원가가 바로 나옵니다. 판매 단위(150ml)까지 넣으면 총 ml 기준으로도 계산됩니다.</p></div>
+    </details>
+    <details>
+      <summary>직접 생산과 유통·사입은 무엇이 다른가요?</summary>
+      <div class="a"><p>직접 만드는 가게는 <strong>‘직접 생산’</strong>, 사입해서 파는 가게는 <strong>‘유통·사입’</strong>을 고르면 입력 칸이 알아서 바뀝니다. 직접 생산은 총 재료비와 총 생산량, 유통·사입은 사입 금액과 수량을 넣습니다.</p></div>
+    </details>
+    <details>
+      <summary>로스율이 뭔가요?</summary>
+      <div class="a"><p>만들거나 사입한 뒤 <strong>버려지거나 못 팔고 남는 양</strong>입니다. 폐기·불량·증발을 빼고 계산하면 원가는 늘 실제보다 낮게 나오기 때문에, 로스율을 넣어야 원가가 실제에 가까워집니다.</p></div>
+    </details>
+    <details>
+      <summary>부가세와 최저 판매가는 어떻게 계산되나요?</summary>
+      <div class="a"><p>부가세는 재료비가 <strong>별도</strong>인지 판매가가 <strong>포함</strong>인지에 따라 실제 수취액을 계산합니다. 최저 판매가는 <strong>이 가격보다 낮게 팔면 적자</strong>라는 방어선을 보여 줍니다.</p></div>
+    </details>
+    <details>
+      <summary>사과잼 35병·2,924원은 실제 가게 금액인가요?</summary>
+      <div class="a"><p>아닙니다. 계산기를 설명하기 위한 <strong>가상 예시</strong>입니다. 실제 매장의 원가·매출이 아닙니다. 이 글은 2026년 12월 기준으로 정리했습니다.</p></div>
+    </details>
+    <details>
+      <summary>만드는 데 얼마나 걸렸나요?</summary>
+      <div class="a"><p>피클 AI와 대화로 <strong>10분</strong> 만에 만들었습니다. 원하는 결과의 모양을 말로 정리해 시키는 것이 시작이었습니다.</p></div>
+    </details>
+  </div>
+
+  <h2 id="prev"><span class="num">10</span>EP.09 다시 보기</h2>
+  <p>EP.09는 “AI로 예약이 안되시나요? 이렇게 해보세요!!”였습니다. ‘AI 비서’ 대신 ‘대표님 비서 피클’로 호칭, 단골·룸·인원·도착 시간, 대표 메뉴 선주문, 결정이 필요하면 끊고 확인 후 재통화 — AI 비서에게 식당 예약을 맡기는 네 가지 지침을 정리했습니다. 원가 계산기처럼 <strong>가게의 반복 업무</strong>를 말로 맡기는 흐름은 이어집니다.</p>
+  <p><a href="ep9.html">→ EP.09 상세 해설 읽기 : AI로 예약이 안되시나요? 이렇게 해보세요!!</a></p>
+
+  <section class="cta" id="contact">
+    <div>
+      <h2>우리 가게 원가, 지금 계산해 보세요</h2>
+      <p>설치도 로그인도 없이 <strong>무료 원가 계산기</strong>를 지금 바로 써 보세요. 가게에 필요한 다른 무료 도구도 도구함에 모아 두었습니다. 내 가게 전용 도구를 대화로 만들고 싶다면 무료 15분 진단에서 같이 정리해 드립니다.</p>
+      <div class="links">
+        <a class="primary" href="tools.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep10">무료 원가 계산기 바로 쓰기</a>
+        <a href="https://conpartner.github.io/diagnosis.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep10">1단계 무료 15분 진단 신청</a>
+        <a href="ebook.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep10">전자책 보기</a>
+        <a href="checklist.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep10">무료 체크리스트 받기</a>
+        <a href="https://pf.kakao.com/_ZyZxmX" target="_blank" rel="noopener">카카오톡 채널 상담</a>
+        <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a>
+        <a href="https://www.youtube.com/@AI-shortcontents" target="_blank" rel="noopener">유튜브</a>
+        <a href="./">웹사이트</a>
+      </div>
+    </div>
+    <div class="qr">
+      <img src="qr.png" alt="피클 스튜디오 웹사이트로 이동하는 QR 코드" width="148" height="189" loading="lazy" />
+      <span>스마트폰 카메라로 스캔</span>
+    </div>
+  </section>
+
+  <p style="margin:26px 0 0; font-size:15px; color:var(--muted);">원가 계산기 결과는 가격을 정하기 전에 확인하는 참고값입니다. 함께 쓰는 도구는 <a href="tools.html">소상공인 전용 도구함</a>에서 볼 수 있습니다.</p>
+
+  <div class="pager">
+    <a href="ep9.html"><small>이전 글 · EP.09</small>AI로 예약이 안되시나요? 이렇게 해보세요!!</a>
+    <a href="./"><small>피클 스튜디오</small>홈으로 돌아가기</a>
+  </div>
+
+  <p class="slogan-line">THINK AND IMAGINE.</p>
+</article>
+</div>
+
+<footer class="site-foot">
+  © 2026 피클 스튜디오 (Pickle Studio) · Think and imagine.
+  <span class="tags">#피클스튜디오 #피클AI #AI비서 #ThinkAndImagine #1인기업 #소상공인 #원가계산기 #원가계산 #로스율 #부가세 #최저판매가 #사과잼 #수제청 #무료도구 #꿀팁</span>
+</footer>
+</body>
+</html>

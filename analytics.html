@@ -116,7 +116,7 @@
   var SB_KEY="sb_publishable_oHe0FAYnxgMlXKnX1C3Kag_h0fGVcsl";
   var K="ps.webstats.key";
   var $=function(id){return document.getElementById(id);};
-  var state={days:30,rows:[]};
+  var state={days:30,rows:[],today:""};
 
   var TOOLS={uc:"원가 계산기",t3:"마진 계산기",labor:"인건비 계산기",rent:"임대료·적자 점검",share:"함께 쓰기",backup:"데이터 백업·복구",
     factcheck:"프랜차이즈 사실확인",traffic:"개업·폐업 신호등",home:"사장님 특가몰",studio:"맞춤 구축 문의",
@@ -158,9 +158,9 @@
         clicks[l]=(clicks[l]||0)+x.hits;
       }
     });
-    var today=new Date();today.setHours(0,0,0,0);
+    var todayKey=state.today||fmt(new Date());
     $("kpis").innerHTML=[
-      ["조회",views],["도구 · 링크 클릭",clk],["오늘 조회",byday[fmt(today)]||0]
+      ["조회",views],["도구 · 링크 클릭",clk],["오늘 조회",byday[todayKey]||0]
     ].map(function(k){return '<div class="kpi"><div class="v">'+k[1].toLocaleString()+'</div><div class="l">'+k[0]+'</div></div>';}).join("");
 
     var keys=Object.keys(byday).sort();
@@ -195,6 +195,7 @@
       if(!d||!d.rows) throw new Error("응답이 비어 있습니다.");
       try{localStorage.setItem(K,key);}catch(e){}
       state.rows=d.rows;
+      if(d.today) state.today=String(d.today);
       msg("불러왔습니다. 최근 "+d.days+"일 기록입니다.");
       $("span").textContent="기준: 최근 "+d.days+"일 · 수집한 날짜 "+Object.keys(d.rows.reduce(function(a,x){a[x.day]=1;return a;},{})).length+"일";
       render();
