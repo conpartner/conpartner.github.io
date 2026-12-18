@@ -1,0 +1,2116 @@
+<!doctype html>
+<html lang="ko" data-vman-lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>스토리 스튜디오 | 피클 스튜디오</title>
+<meta name="description" content="한 줄 로그라인에서 인물·회차·장면으로 소설을 쓰고, 같은 장면 데이터를 웹툰 콘티와 영화 시나리오로 바꿔 주는 스토리 스튜디오.">
+<style>
+/* ── 색·글꼴 — 미색 원고지 · 잉크 인디고 (앱별 시각 개성 표준 2-2) ───────── */
+:root{
+  color-scheme: light;
+  --paper:#FAF8F2; --paper-2:#F3EFE3;
+  --card:#FFFFFF; --card-2:#FCFBF6;
+  --ink:#1F1B2E; --body:#3C3850; --muted:#736E86;
+  --line:rgba(31,27,46,.13); --line-2:rgba(31,27,46,.06);
+  --accent:#4338CA; --accent-2:#6D28D9; --accent-soft:#EEF0FF; --accent-line:rgba(67,56,202,.32);
+  --ok:#15803D; --ok-soft:#EAF7EE;
+  --warn:#B45309; --warn-soft:#FFF4E5; --warn-line:rgba(180,83,9,.3);
+  --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;
+  --serif:"AppleMyungjo","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;font-size:17px}
+html[data-fs="16"]{font-size:16px} html[data-fs="18"]{font-size:18px} html[data-fs="19"]{font-size:19px}
+html[data-fs="20"]{font-size:20px} html[data-fs="21"]{font-size:21px} html[data-fs="22"]{font-size:22px}
+html[data-fs="23"]{font-size:23px} html[data-fs="24"]{font-size:24px}
+body{
+  margin:0;color:var(--body);font-family:var(--font);line-height:1.6;color-scheme:light;
+  overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(108px + env(safe-area-inset-bottom));
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.80) 0,rgba(250,248,242,.50) 460px),
+    linear-gradient(rgba(67,56,202,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(67,56,202,.055) 1px,transparent 1px);
+  background-size:auto,26px 26px,26px 26px;
+  background-attachment:fixed,fixed,fixed;
+}
+img,svg{max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea,select{font:inherit;color:var(--ink)}
+a{color:var(--accent)}
+h1,h2,p,ol,ul,dl,dd,dt{margin:0}
+
+/* ── 표준 상단바 v4 (2행) — 미니앱 개발 표준 2-7 ───────────────────────── */
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);padding:calc(7px + env(safe-area-inset-top)) 14px 7px}
+.top-in{max-width:700px;margin:0 auto;display:grid;gap:8px;min-width:0}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.tkback{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;text-decoration:none;
+  border:1px solid rgba(234,88,12,.34);background:#FFFFFF;border-radius:999px;
+  padding:5px 12px 5px 9px;color:#C2410C;font-size:min(.74rem,3.5vw);font-weight:800;line-height:1.2;white-space:nowrap}
+.tkback svg{width:12px;height:12px;display:block}
+.brand{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;
+  font-family:var(--mono);font-size:min(.62rem,3.05vw);font-weight:700;letter-spacing:.1em;
+  color:#EA580C;background:#FFF2E8;border:1px solid rgba(234,88,12,.24);border-radius:999px;
+  padding:4px 10px 4px 8px;white-space:nowrap;text-decoration:none;
+  overflow:hidden;text-overflow:ellipsis}
+.ctrls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-width:0}
+.ctrls > *{min-width:0;width:100%;height:37px;min-height:37px;max-height:37px;
+  background:#0B1220;border:1px solid #0B1220;color:#fff;border-radius:999px;
+  font-size:min(13px,3.35vw);font-weight:800;line-height:1;letter-spacing:-.01em;
+  box-shadow:0 1px 2px rgba(2,6,23,.14);padding:0 6px;overflow:hidden;white-space:nowrap}
+.pill{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pill > .ell{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill:active{background:#1B2942;border-color:#1B2942}
+.pill[aria-pressed="true"]{background:#1B2942;border-color:#1B2942}
+.fsgrp{display:flex;align-items:center;justify-content:center;gap:0;padding:0 2px}
+.fsb{flex:0 0 auto;border:0;background:transparent;height:31px;padding:0 4px;display:inline-flex;
+  align-items:center;justify-content:center;font-size:min(.76rem,3.7vw);font-weight:800;color:#fff;
+  line-height:1;white-space:nowrap}
+.fsb i{font-style:normal;font-size:min(.62rem,3.2vw);vertical-align:super;margin-left:1px}
+.fsb:active{background:rgba(255,255,255,.22);border-radius:999px}
+.fsb[disabled]{opacity:.34;cursor:default}
+.fsv{flex:0 0 auto;min-width:1.55em;direction:ltr;text-align:center;font-family:var(--mono);
+  font-size:min(11px,2.9vw);font-weight:700;color:#E2E8F0;font-variant-numeric:tabular-nums}
+.langbadge{display:flex;align-items:center;justify-content:center;direction:ltr}
+
+/* ── 레이아웃 ──────────────────────────────────────────────────────────── */
+.wrap{max-width:880px;margin:0 auto;padding:0 14px}
+@media (min-width:720px){ .wrap{padding:0 22px} }
+
+/* ── 히어로 + 흐름도 ───────────────────────────────────────────────────── */
+.hero{padding:18px 2px 4px}
+.kicker{font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.12em;color:var(--accent);line-height:1.3}
+.ttl{margin-top:4px;font-family:var(--serif);font-size:1.95rem;font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--ink)}
+.sub{margin-top:7px;font-size:.86rem;color:var(--body);line-height:1.6}
+.flow{list-style:none;margin:12px 0 0;padding:2px 0 6px;display:flex;align-items:center;gap:2px;
+  overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.flow::-webkit-scrollbar{height:0}
+.flow li{flex:0 0 auto;display:flex;align-items:center}
+.flow li.arr{color:var(--accent-line);font-weight:900;font-size:.72rem;padding:0}
+.flow button{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--accent-line);background:#fff;
+  border-radius:999px;padding:4px 8px 4px 4px;font-size:min(.7rem,3.1vw);font-weight:800;color:var(--accent-ink,#312E81);
+  white-space:nowrap;line-height:1.2}
+.flow button i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
+  border-radius:999px;background:var(--accent);color:#fff;font-size:.6rem;font-weight:800;direction:ltr}
+.flow button:active{background:var(--accent-soft)}
+
+/* ── 카드 공통 ─────────────────────────────────────────────────────────── */
+.main{display:grid;gap:13px;margin-top:13px;min-width:0}
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 8px 22px rgba(31,27,46,.06);min-width:0;overflow:hidden}
+
+/* 작품 카드 */
+.work{margin-top:13px;padding:12px 13px;border-left:5px solid var(--accent-2);background:linear-gradient(180deg,#FFFFFF 0,var(--accent-soft) 240%)}
+.work-r1,.work-r2{display:flex;align-items:center;gap:7px;min-width:0}
+.work-r2{margin-top:7px}
+.lab-inline{flex:0 0 auto;font-size:min(.74rem,3.3vw);font-weight:800;color:var(--accent);white-space:nowrap;letter-spacing:.01em}
+.work-sel{flex:1 1 auto;min-width:0;font-weight:800}
+.work-r2 .inp{flex:1 1 auto;min-width:0;min-height:40px;padding:8px 10px}
+.work-state{margin-top:8px;font-size:.7rem;font-weight:700;color:var(--muted);line-height:1.5}
+.work-state .dot{margin:0 5px;opacity:.6}
+
+/* ── 접이식 토글 (노션 스타일 · 표준 3) ───────────────────────────────── */
+.tg{border-left:5px solid rgba(67,56,202,.30);transition:border-color .2s ease}
+.tg.open{border-left-color:var(--accent)}
+.tg-head{width:100%;display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:0;padding:13px 12px;min-width:0}
+.tg-idx{flex:0 0 auto;font-family:var(--mono);font-size:.6rem;font-weight:800;letter-spacing:.02em;color:var(--accent);
+  background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:8px;padding:4px 6px;line-height:1.15;white-space:nowrap;direction:ltr}
+.tg-sub{flex:1 1 auto;min-width:0;display:block}
+.tg-t{display:block;font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.32;letter-spacing:-.01em}
+.tg-s{display:block;margin-top:2px;font-size:.7rem;font-weight:700;color:var(--muted);line-height:1.35}
+.chev{width:12px;height:12px;flex:0 0 auto;color:var(--muted);transition:transform .2s ease}
+.tg.open .chev{transform:rotate(180deg)}
+.tg-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .26s ease}
+.tg.open > .tg-body{grid-template-rows:1fr}
+.tg-in{overflow:hidden;min-height:0}
+.tg-pad{padding:0 12px 15px}
+
+/* ── 폼 ───────────────────────────────────────────────────────────────── */
+.lead{font-size:.82rem;line-height:1.62;color:var(--body);margin:0 0 10px}
+.lab{display:block;font-size:.78rem;font-weight:800;color:var(--ink);margin:12px 0 5px}
+.hint{font-size:.74rem;line-height:1.55;color:var(--muted);margin:7px 0 0}
+.inp{width:100%;display:block;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);
+  padding:10px 11px;font-size:.86rem;line-height:1.5;min-height:44px;caret-color:var(--accent-2)}
+.inp::placeholder{color:#9C98AE;opacity:1}
+.inp:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
+.sel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);border-radius:12px;background-color:#fff;color:var(--ink);
+  padding:9px 30px 9px 11px;font-size:.86rem;font-weight:700;line-height:1.4;min-height:44px;max-width:100%;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.2 6 8.2l4-4' fill='none' stroke='%234338CA' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:11px 11px;
+  text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.sel:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid var(--line);border-radius:12px;
+  background:#fff;color:var(--ink);font-weight:800;font-size:.84rem;padding:0 13px;min-height:44px;line-height:1.2;
+  white-space:nowrap;flex:0 0 auto;transition:transform .1s ease}
+.btn:active{transform:scale(.97)}
+.btn.sm{min-height:40px;font-size:min(.78rem,3.5vw);padding:0 10px;border-radius:10px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.add{width:100%;margin-top:9px;border-style:dashed;border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.btn.danger{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
+.btn[disabled]{opacity:.45}
+.armed,.btn.danger.armed{background:var(--warn)!important;color:#fff!important;border-color:var(--warn)!important}
+.ibtn{flex:0 0 auto;width:30px;height:32px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--body);
+  font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+.ibtn.del{color:var(--warn)}
+.ibtn:active{background:var(--accent-soft)}
+.sub-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin:16px 0 0;font-size:.86rem;font-weight:800;color:var(--ink);line-height:1.35}
+.cnt{font-size:.7rem;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.muted{color:var(--muted);font-size:.74rem;font-weight:700}
+
+/* STEP 1 — 장르 칩 · 로그라인 */
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:800;color:var(--body);line-height:1.2}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.llgrid{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:640px){ .llgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.llf{display:block;min-width:0}
+.llf > span{display:block;font-size:.72rem;font-weight:800;color:var(--accent);margin-bottom:4px;line-height:1.3}
+.llout{margin-top:10px;border:1.5px solid var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:11px 11px 10px}
+.llout-k{display:block;font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--accent);line-height:1.3}
+.lltext{margin:5px 0 8px;font-family:var(--serif);font-size:.98rem;font-weight:700;line-height:1.62;color:var(--ink);word-break:keep-all}
+.lltext.empty{font-family:var(--font);font-size:.8rem;font-weight:600;color:var(--muted)}
+
+/* STEP 2 — 인물 카드 */
+#charList{display:grid;gap:10px}
+.cc{border:1.5px solid var(--line);border-radius:15px;background:var(--card-2);padding:11px 11px 12px;min-width:0}
+.cc-top{display:flex;align-items:center;gap:7px;min-width:0}
+.cc-role{flex:0 0 auto;font-size:.7rem;font-weight:800;color:#fff;background:var(--accent);border-radius:8px;padding:4px 8px;white-space:nowrap;line-height:1.3}
+.cc[data-slot="ally"] .cc-role{background:#0E7490}
+.cc[data-slot="rival"] .cc-role{background:#9F1239}
+.cc-name{flex:1 1 auto;min-width:0;font-weight:800;min-height:40px;padding:8px 10px}
+.fld{display:block;margin-top:8px;min-width:0}
+.fld > span,.fld-t{display:block;font-size:.72rem;font-weight:800;color:var(--ink);margin-bottom:4px;line-height:1.35}
+.fld .tip{font-style:normal;font-weight:700;color:var(--muted);font-size:.68rem;margin-left:4px}
+.fld .inp{min-height:40px;padding:8px 10px}
+.fld2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+
+/* STEP 2 — 회차 목차 */
+.orow{border:1.5px solid var(--line);border-radius:13px;background:var(--card-2);padding:8px;margin-top:8px;min-width:0}
+.or1{display:flex;align-items:center;gap:5px;min-width:0}
+.ono{flex:0 0 auto;min-width:2.1em;font-size:.74rem;font-weight:800;color:var(--accent);white-space:nowrap;line-height:1.2}
+.sel.stage{flex:0 0 auto;width:auto;text-align:center;text-align-last:center;padding:6px 20px 6px 8px;font-size:.78rem;font-weight:800;min-height:36px;border-radius:10px;background-position:right 6px center}
+.otitle{flex:1 1 auto;min-width:0;min-height:36px;padding:6px 8px;font-size:.82rem}
+.osum{margin-top:6px;min-height:40px;padding:7px 9px;font-size:.82rem;line-height:1.55;resize:vertical}
+
+/* STEP 3 — 회차 바 · 장면 카드 */
+.epbar{margin-bottom:4px}
+.epbar .lab:first-child{margin-top:0}
+.sc{border:1.5px solid var(--line);border-radius:15px;background:var(--card-2);padding:10px 11px 12px;margin-top:9px;min-width:0}
+.sc-top{display:flex;align-items:center;gap:5px;min-width:0}
+.sno{flex:0 0 auto;font-family:var(--mono);font-size:.76rem;font-weight:800;color:#fff;background:var(--accent-2);border-radius:8px;padding:4px 7px;line-height:1.25;direction:ltr}
+.sc-time{flex:0 0 auto;width:auto;min-height:36px;padding:6px 24px 6px 10px;font-size:.8rem;border-radius:10px;background-position:right 7px center}
+.sp{flex:1 1 auto}
+.castrow{display:flex;flex-wrap:wrap;gap:6px}
+.cast{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:999px;background:#fff;padding:6px 11px 6px 8px;font-size:.78rem;font-weight:800;color:var(--body);line-height:1.2}
+.cast input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.cast:has(input:checked){border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink,#312E81)}
+
+/* STEP 3 — 원고 · 카운터 · 원칙 체크 */
+.msbar{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 8px}
+.sync{font-size:.68rem;font-weight:800;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.sync.ok{color:var(--ok);background:var(--ok-soft)}
+.sync.warn{color:var(--warn);background:var(--warn-soft)}
+.ms{min-height:220px;font-family:var(--serif);font-size:.9rem;line-height:1.78}
+.counter{margin-top:9px;border:1.5px solid var(--line);border-radius:14px;padding:10px 11px;background:var(--card-2)}
+.cnt-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px}
+#charCount{font-size:1.04rem;font-weight:900;color:var(--accent);font-variant-numeric:tabular-nums}
+.cnt-goal{margin-left:auto;font-size:.7rem;font-weight:800;color:var(--muted)}
+.pbar{height:9px;border-radius:999px;background:#E7E5F5;overflow:hidden;margin-top:7px}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#818CF8,var(--accent));transition:width .2s ease}
+.pbar i.done{background:linear-gradient(90deg,#34D399,#059669)}
+.pmsg{margin-top:6px;font-size:.74rem;font-weight:700;color:var(--body);line-height:1.5}
+.checks{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px}
+.rc{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;align-items:start;border:1.5px solid var(--line);border-radius:13px;padding:9px 10px;background:var(--card-2)}
+.rc i{display:flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:999px;font-style:normal;font-weight:900;font-size:.76rem;color:#fff;line-height:1}
+.rc.ok{border-color:rgba(21,128,61,.28);background:var(--ok-soft)}
+.rc.ok i{background:var(--ok)}
+.rc.no{border-color:var(--warn-line);background:var(--warn-soft)}
+.rc.no i{background:var(--warn)}
+.rc b{display:block;font-size:.8rem;font-weight:800;color:var(--ink);line-height:1.4}
+.rc span{display:block;margin-top:2px;font-size:.75rem;font-weight:600;color:var(--body);line-height:1.55}
+
+/* STEP 4 — 검수 리포트 */
+.rep-top{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+.rchip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;background:#fff;padding:5px 10px;font-size:.7rem;font-weight:800;color:var(--body);white-space:nowrap;line-height:1.3}
+.rchip b{color:var(--accent);font-weight:800;margin-right:2px}
+.rchip.warn{border-color:var(--warn-line);background:var(--warn-soft)} .rchip.warn b{color:var(--warn)}
+.rchip.ok{border-color:rgba(21,128,61,.3);background:var(--ok-soft)} .rchip.ok b{color:var(--ok)}
+.rep{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.ri{display:grid;grid-template-columns:21px minmax(0,1fr);gap:7px;align-items:start;border-radius:11px;padding:8px 10px;font-size:.76rem;line-height:1.55;font-weight:600;color:var(--body);background:var(--card-2);border:1px solid var(--line)}
+.ri i{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:999px;color:#fff;font-style:normal;font-weight:900;font-size:.66rem;margin-top:1px;line-height:1}
+.ri.ok i{background:var(--ok)} .ri.warn i{background:var(--warn)} .ri.info i{background:var(--accent)}
+.ri.warn{background:var(--warn-soft);border-color:var(--warn-line)}
+.ri b{color:var(--ink);font-weight:800;margin-right:3px}
+
+/* 최종 변환 */
+.cvbar{display:flex;align-items:center;gap:7px;min-width:0}
+.cvbar .sel{flex:1 1 auto;min-width:0;min-height:40px;padding:8px 30px 8px 10px}
+.cvnote{margin-top:7px;font-size:.73rem;font-weight:700;color:var(--muted);line-height:1.5}
+.cvnote b{color:var(--ink);font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.tab{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--body);font-weight:800;
+  font-size:min(.82rem,3.65vw);padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cvout{margin-top:10px}
+.out{margin:0;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:#FDFCF8;color:var(--ink);
+  font-family:var(--mono);font-size:.74rem;line-height:1.72;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-width:100%}
+.out.novel{font-family:var(--serif);font-size:.88rem;line-height:1.85}
+.cvcopy{width:100%;margin-top:10px}
+
+/* JSON 백업 */
+.mono{font-family:var(--mono);font-size:.72rem;line-height:1.55;word-break:break-all}
+.bkarea{min-height:110px;margin-top:9px}
+
+/* ── 사용 설명서 · Q&A (표준 2-3 폼) ─────────────────────────────────── */
+.man{margin-top:16px;border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.manh{display:flex;align-items:flex-start;gap:9px;width:100%;border:0;background:transparent;text-align:left;padding:14px}
+.manh:focus-visible{outline:3px solid var(--accent-soft);outline-offset:-3px;border-radius:20px}
+.man-badge{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1rem;line-height:1}
+.man-ht{flex:1 1 auto;min-width:0}
+.man-t{display:block;font-size:.92rem;font-weight:800;color:var(--ink);line-height:1.3;word-break:keep-all}
+.man-s{display:block;font-size:.74rem;font-weight:700;color:var(--muted);line-height:1.4}
+.manh .arw{flex:0 0 auto;color:var(--muted);font-size:.9rem;line-height:1.3;transition:transform .18s}
+.man[data-open="1"] .manh .arw{transform:rotate(180deg)}
+.manb{display:none;padding:0 14px 15px;word-break:keep-all}
+.man[data-open="1"] .manb{display:block}
+.manb .vman-bar{display:block;margin:0 0 12px}
+.manb .vman-btn{display:flex;width:100%;justify-content:center;min-height:44px;border-radius:13px;
+  border:1.5px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:800}
+.manb .vman-btn[data-on="1"]{background:#0B1220;border-color:#0B1220;color:#fff}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.steps li{border:1.5px solid var(--line);border-radius:13px;background:var(--card-2);padding:9px 11px}
+.steps b{display:block;font-size:.8rem;color:var(--ink);font-weight:800;margin-bottom:2px}
+.steps span{font-size:.76rem;color:var(--body);font-weight:600;line-height:1.6;display:block}
+.dep{margin-top:11px;border:1.5px solid var(--accent-line);border-radius:13px;background:var(--accent-soft);padding:10px 11px}
+.dep b{display:block;font-size:.8rem;color:var(--accent);font-weight:800;margin-bottom:4px}
+.dep ol{margin:0;padding-left:1.2rem;font-size:.76rem;color:var(--body);font-weight:600;line-height:1.6}
+.dep p{margin:6px 0 0;font-size:.74rem;color:var(--body);font-weight:700;line-height:1.5}
+.faq{margin:11px 0 0}
+.faq dt{font-size:.79rem;font-weight:800;color:var(--ink);margin-top:9px}
+.faq dd{margin:3px 0 0;font-size:.76rem;color:var(--body);font-weight:600;line-height:1.65}
+.foot{margin:18px 0 0;font-size:.7rem;color:var(--muted);line-height:1.6;text-align:center}
+
+/* ── 상하 이동 (표준 v2 · 40×38) ────────────────────────────────────── */
+.jump{position:fixed;z-index:45;right:5px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
+.jbtn{width:40px;height:38px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:.54rem;font-weight:800;
+  letter-spacing:.02em;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  box-shadow:0 6px 16px rgba(31,27,46,.16);cursor:pointer;padding:0;transition:transform .12s ease,opacity .15s ease}
+.jbtn svg{width:13px;height:13px;display:block}
+.jbtn:active{transform:scale(.93)}
+.jbtn[disabled]{opacity:.28;cursor:default}
+@media (min-width:720px){ .jump{right:14px} }
+
+/* ── 토스트 ──────────────────────────────────────────────────────────── */
+.toast{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-8px);z-index:80;
+  background:var(--ink);color:#fff;font-size:.78rem;font-weight:800;padding:9px 15px;border-radius:999px;
+  box-shadow:0 12px 26px rgba(31,27,46,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;
+  max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
+</style>
+</head>
+<body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ═══ 표준 상단바 v4 (2행) ═══ -->
+<header class="top">
+  <div class="top-in">
+    <div class="tb-top">
+      <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>도구함</span></a>
+      <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
+    </div>
+    <div class="ctrls">
+      <button class="pill" type="button" id="expandAll" aria-pressed="false" aria-label="모두 펼치기"><span class="ell" id="expandAllT">모두 펼치기</span></button>
+      <div class="fsgrp" role="group" aria-label="글씨 크기">
+        <button class="fsb" type="button" id="fsMinus" aria-label="가−">가<i>−</i></button>
+        <span class="fsv" id="fsVal">17</span>
+        <button class="fsb" type="button" id="fsPlus" aria-label="가+">가<i>+</i></button>
+      </div>
+      <span class="langbadge" role="img" aria-label="한국어 전용 앱">한국어</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="kicker">✍️ PICKLE STUDIO · STORY STUDIO</p>
+    <h1 class="ttl">스토리 스튜디오</h1>
+    <p class="sub">한 줄 로그라인에서 시작해 인물·회차·장면으로 소설을 쓰고, 같은 장면 데이터를 웹툰 콘티와 영화 시나리오로 바꿔 줍니다.</p>
+    <ol class="flow" aria-label="작업 순서">
+      <li><button type="button" data-go="s1"><i>1</i>로그라인</button></li>
+      <li class="arr" aria-hidden="true">›</li>
+      <li><button type="button" data-go="s2"><i>2</i>인물</button></li>
+      <li class="arr" aria-hidden="true">›</li>
+      <li><button type="button" data-go="s3"><i>3</i>장면</button></li>
+      <li class="arr" aria-hidden="true">›</li>
+      <li><button type="button" data-go="s4"><i>4</i>검수</button></li>
+      <li class="arr" aria-hidden="true">›</li>
+      <li><button type="button" data-go="s5"><i>5</i>변환</button></li>
+    </ol>
+  </section>
+
+  <!-- ═══ 작품 선택 / 관리 ═══ -->
+  <section class="card work" aria-label="작품 선택과 관리">
+    <div class="work-r1">
+      <label class="lab-inline" for="workSel">작품</label>
+      <select id="workSel" class="sel work-sel" aria-label="작품 선택"></select>
+      <button type="button" class="btn sm" id="newWork">＋ 새 작품</button>
+    </div>
+    <div class="work-r2">
+      <label class="lab-inline" for="workTitle">제목</label>
+      <input id="workTitle" class="inp" data-nopolish="1" maxlength="60" placeholder="작품 제목" autocomplete="off">
+      <button type="button" class="btn sm danger" id="delWork">삭제</button>
+    </div>
+    <p class="work-state"><span id="saveState">자동 저장 준비됨</span><span class="dot">·</span><span id="workStat"></span></p>
+  </section>
+
+  <div class="main">
+
+    <!-- ═══ STEP 1 ═══ -->
+    <section class="card tg" data-sec="s1" id="sec-s1">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s1">
+        <span class="tg-idx">STEP 1</span>
+        <span class="tg-sub"><span class="tg-t">한 줄 로그라인 &amp; 결말 고정</span><span class="tg-s">장르 · 빈칸 로그라인 빌더 · 결말 방향 메모</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-s1"><div class="tg-in"><div class="tg-pad">
+        <p class="lead">장르를 고르고 네 칸만 채우면 한 줄 로그라인이 완성됩니다. 결말을 먼저 적어 두면 쓰는 동안 길을 잃지 않아요.</p>
+        <div class="lab" id="labGenre">장르</div>
+        <div class="chips" id="genreChips" role="group" aria-labelledby="labGenre">
+          <button type="button" class="chip" data-genre="SF" aria-pressed="false">SF</button>
+          <button type="button" class="chip" data-genre="추리" aria-pressed="false">추리</button>
+          <button type="button" class="chip" data-genre="드라마" aria-pressed="false">드라마</button>
+          <button type="button" class="chip" data-genre="로맨스" aria-pressed="false">로맨스</button>
+          <button type="button" class="chip" data-genre="판타지" aria-pressed="false">판타지</button>
+          <button type="button" class="chip" data-genre="일상" aria-pressed="false">일상</button>
+        </div>
+        <div class="lab">빈칸 채우기 로그라인 빌더</div>
+        <div class="llgrid">
+          <label class="llf"><span>주인공은</span><input class="inp" id="ll-hero" data-ll="hero" data-polish="typo" placeholder="예: 34세 정비사 준호" autocomplete="off"></label>
+          <label class="llf"><span>어떤 사건 때문에</span><input class="inp" id="ll-event" data-ll="event" data-polish="typo" placeholder="예: 반려 로봇 '모찌'의 납치" autocomplete="off"></label>
+          <label class="llf"><span>무엇을 하려다</span><input class="inp" id="ll-goal" data-ll="goal" data-polish="typo" placeholder="예: 금지구역으로 모찌를 되찾으려다" autocomplete="off"></label>
+          <label class="llf"><span>무엇과 부딪힌다</span><input class="inp" id="ll-clash" data-ll="clash" data-polish="typo" placeholder="예: 회사 보안팀" autocomplete="off"></label>
+        </div>
+        <div class="llout">
+          <span class="llout-k">완성된 한 줄 로그라인</span>
+          <p class="lltext empty" id="llText"></p>
+          <button type="button" class="btn sm" id="llCopy">복사</button>
+        </div>
+        <p class="hint" id="llHint"></p>
+        <label class="lab" for="ending">결말 방향 메모</label>
+        <textarea class="inp" id="ending" rows="3" data-polish="1" placeholder="마지막 장면에서 주인공이 어떤 모습이면 좋을까요?"></textarea>
+      </div></div></div>
+    </section>
+
+    <!-- ═══ STEP 2 ═══ -->
+    <section class="card tg" data-sec="s2" id="sec-s2">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s2">
+        <span class="tg-idx">STEP 2</span>
+        <span class="tg-sub"><span class="tg-t">핵심 인물 3명 &amp; 회차 뼈대</span><span class="tg-s">주인공·조력자·대립자 카드 · 회차 목차(기·승·전·결)</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-s2"><div class="tg-in"><div class="tg-pad">
+        <p class="lead">주인공·조력자·대립자를 카드로 고정해 두면 모든 회차에서 같은 얼굴과 말투로 쓸 수 있어요. 외모 특징 2가지는 웹툰 콘티의 이미지 프롬프트에 그대로 들어갑니다.</p>
+        <div id="charList"></div>
+        <div class="sub-h">회차 목차 <span class="cnt" id="outlineCount">0개</span></div>
+        <p class="hint">기 · 승 · 전 · 결 단계 태그와 한 줄 사건 요약을 적어 두면 STEP 3에서 회차를 골라 집필합니다.</p>
+        <div id="outlineList"></div>
+        <button type="button" class="btn add" id="addEp">＋ 회차 추가</button>
+      </div></div></div>
+    </section>
+
+    <!-- ═══ STEP 3 ═══ -->
+    <section class="card tg" data-sec="s3" id="sec-s3">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s3">
+        <span class="tg-idx">STEP 3</span>
+        <span class="tg-sub"><span class="tg-t">소설 집필 스튜디오 — 세부 도우미</span><span class="tg-s">장면(S#) 조립기 · 통합 원고 · 글자 수 진행률 · 원칙 자동 체크 3가지</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-s3"><div class="tg-in"><div class="tg-pad">
+        <div class="epbar">
+          <label class="lab" for="epSel">쓰는 회차</label>
+          <select id="epSel" class="sel" style="width:100%" aria-label="쓰는 회차 선택"></select>
+          <label class="lab" for="epTitle">화 제목</label>
+          <input id="epTitle" class="inp" data-nopolish="1" maxlength="60" placeholder="예: 밤 열한 시의 손님" autocomplete="off">
+        </div>
+
+        <div class="sub-h">장면(S#) 조립기 <span class="cnt" id="sceneCount">0개</span></div>
+        <p class="hint">장면마다 ‘보이는 행동’과 ‘짧은 대사’를 나눠 적으면 통합 원고와 웹툰 콘티·영화 시나리오가 자동으로 만들어집니다.</p>
+        <div id="sceneList"></div>
+        <button type="button" class="btn add" id="addScene">＋ 장면 추가</button>
+
+        <div class="sub-h">통합 소설 원고 <span class="sync" id="msSync"></span></div>
+        <div class="msbar">
+          <button type="button" class="btn sm primary" id="buildMs">🔄 장면에서 원고 만들기</button>
+          <button type="button" class="btn sm" id="polishMs">✨ 문장 다듬기</button>
+          <button type="button" class="btn sm" id="msCopy">복사</button>
+        </div>
+        <textarea id="ms" class="inp ms" rows="9" data-polish="1" placeholder="‘장면에서 원고 만들기’를 누르면 위 장면들이 회차 원고로 합쳐집니다. 그대로 이어 쓰거나 직접 고쳐도 됩니다." spellcheck="false"></textarea>
+        <p class="hint">복사 버튼이 안 되면 원고를 길게 눌러 전체 선택해 복사하면 됩니다.</p>
+
+        <div class="counter">
+          <div class="cnt-row"><span id="charCount">0자</span><span class="muted" id="charNoSpace">공백 제외 0자</span><span class="cnt-goal">목표 3,000자</span></div>
+          <div class="pbar" id="pbar" role="progressbar" aria-label="1화 분량 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pfill"></i></div>
+          <p class="pmsg" id="pmsg">웹소설 1화 표준 3,000자까지 0%</p>
+        </div>
+
+        <div class="sub-h">원칙 자동 체크 3가지</div>
+        <ul class="checks" id="ruleChecks"></ul>
+      </div></div></div>
+    </section>
+
+    <!-- ═══ STEP 4 ═══ -->
+    <section class="card tg" data-sec="s4" id="sec-s4">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s4">
+        <span class="tg-idx">STEP 4</span>
+        <span class="tg-sub"><span class="tg-t">설정집(바이블) 앞뒤 검수</span><span class="tg-s">인물명·외모 특징 일관성 · 미완성 회차 · 빈 칸 자동 점검</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-s4"><div class="tg-in"><div class="tg-pad">
+        <p class="lead">등록한 인물 이름과 외모 특징이 이 회차 원고에 일관되게 쓰였는지, 빈 칸이나 미완성 회차가 있는지 자동으로 점검합니다. 회차를 바꾸거나 원고를 고치면 바로 다시 계산됩니다.</p>
+        <div class="rep-top" id="repTop"></div>
+        <ul class="rep" id="repList"></ul>
+      </div></div></div>
+    </section>
+
+    <!-- ═══ 최종 변환 ═══ -->
+    <section class="card tg" data-sec="s5" id="sec-s5">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s5">
+        <span class="tg-idx">FINAL</span>
+        <span class="tg-sub"><span class="tg-t">최종 변환 · 소설 / 웹툰 콘티 / 영화 시나리오</span><span class="tg-s">📖 소설 보기 · 🎨 웹툰 콘티 · 🎬 영화 시나리오 미리보기와 복사</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-s5"><div class="tg-in"><div class="tg-pad">
+        <div class="cvbar">
+          <label class="lab-inline" for="cvEpSel">회차</label>
+          <select id="cvEpSel" class="sel" aria-label="변환할 회차"></select>
+        </div>
+        <p class="cvnote" id="cvBase"></p>
+        <div class="tabs" role="tablist" aria-label="변환 형식">
+          <button class="tab on" type="button" role="tab" data-tab="novel" aria-selected="true">📖 소설</button>
+          <button class="tab" type="button" role="tab" data-tab="webtoon" aria-selected="false">🎨 웹툰 콘티</button>
+          <button class="tab" type="button" role="tab" data-tab="script" aria-selected="false">🎬 시나리오</button>
+        </div>
+        <div class="cvout" id="cvOut"></div>
+        <button class="btn primary cvcopy" type="button" id="cvCopy">📋 복사하기</button>
+        <p class="hint" id="copyHint">복사 버튼이 안 되면 위 내용을 길게 눌러 선택해 복사할 수 있어요.</p>
+      </div></div></div>
+    </section>
+
+    <!-- ═══ JSON 백업 · 불러오기 ═══ -->
+    <section class="card tg" data-sec="sb" id="sec-sb">
+      <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-sb">
+        <span class="tg-idx">JSON</span>
+        <span class="tg-sub"><span class="tg-t">백업 · 불러오기</span><span class="tg-s">전체 작품을 글로 복사해 두거나, 붙여 넣어 되살립니다</span></span>
+        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="tg-body" id="bd-sb"><div class="tg-in"><div class="tg-pad">
+        <p class="lead">작품 전체를 한 줄의 JSON 글로 복사해 두면 다른 기기나 브라우저에서 그대로 이어 쓸 수 있어요. 불러온 작품은 지금 목록에 더해집니다.</p>
+        <div class="msbar">
+          <button type="button" class="btn sm primary" id="bkAll">전체 작품 JSON 만들기</button>
+          <button type="button" class="btn sm" id="bkCur">현재 작품만</button>
+          <button type="button" class="btn sm" id="bkCopy">복사</button>
+        </div>
+        <textarea id="bkArea" class="inp mono bkarea" aria-label="백업 JSON" placeholder="여기에 JSON이 표시됩니다. 다른 기기에서 받은 JSON을 붙여 넣고 ‘붙여 넣은 JSON 불러오기’를 누르세요." spellcheck="false"></textarea>
+        <button type="button" class="btn add" id="bkImport">📥 붙여 넣은 JSON 불러오기</button>
+      </div></div></div>
+    </section>
+  </div>
+
+  <!-- ═══ 📖 사용 설명서 · Q&A (표준 2-3) ═══ -->
+  <section class="man" id="man" data-open="0">
+    <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
+      <span class="man-badge" aria-hidden="true">📖</span>
+      <span class="man-ht">
+        <span class="man-t">사용 설명서 · Q&amp;A</span>
+        <span class="man-s">3단계 사용법과 자주 묻는 질문</span>
+      </span>
+      <span class="arw" aria-hidden="true">▾</span>
+    </button>
+    <div class="manb" id="manPanel">
+      <ol class="steps">
+        <li><b>1. 작품 고르기</b><span>맨 위 ‘작품’ 칸에서 샘플 「인간이 없는 전쟁」을 그대로 써 보거나 ‘＋ 새 작품’으로 새로 시작합니다. 제목과 장르를 정하고, STEP 1의 네 칸으로 한 줄 로그라인과 결말 메모를 채웁니다.</span></li>
+        <li><b>2. 인물 3명과 회차 뼈대</b><span>STEP 2에서 주인공·조력자·대립자의 이름, 욕망, 약점, 외모 특징 2가지, 말투를 적습니다. 회차 목차에는 기·승·전·결 단계 태그와 한 줄 사건 요약을 붙입니다.</span></li>
+        <li><b>3. 장면으로 쓰고 변환하기</b><span>STEP 3에서 회차를 고르고 장면(S#)마다 장소·시간·등장인물·보이는 행동·짧은 대사·다음 화 훅을 적습니다. ‘장면에서 원고 만들기’로 원고를 합치고 STEP 4 검수를 거친 뒤, ‘최종 변환’에서 소설·웹툰 콘티·영화 시나리오를 복사합니다.</span></li>
+      </ol>
+      <div class="dep">
+        <b>핵심 팁</b>
+        <ol>
+          <li>웹소설 1화 표준은 3,000자입니다. 진행률 바가 100%에 닿으면 1화 분량이 완성됩니다.</li>
+          <li>원칙 자동 체크 3가지는 ① 감정 설명 대신 행동 묘사 ② 대사는 2줄(약 40자) 이내 ③ 장면마다 장소·시간으로 전환 구분입니다.</li>
+          <li>대사는 한 줄에 ‘이름: 대사’로 적습니다. 이름을 빼면 앞 화자의 대사로 이어집니다.</li>
+          <li>입력칸에서 손을 떼면 문장 끝 마침표·물음표와 흔한 오탈자를 자동으로 다듬어 줍니다. 이름·제목·장소 칸은 그대로 두고, 한 문장으로 이어 붙이는 로그라인 네 칸은 끝 부호 없이 오탈자만 다듬습니다.</li>
+        </ol>
+        <p>외모 특징 2가지는 웹툰 콘티의 ‘이미지 생성용 인물 외모 프롬프트’에 그대로 들어갑니다.</p>
+      </div>
+      <dl class="faq">
+        <dt>적은 내용은 어디에 저장되나요?</dt>
+        <dd>이 기기 브라우저의 저장소(localStorage)에만 자동 저장됩니다. 서버로 보내지 않습니다.</dd>
+        <dt>백업과 복구는 어떻게 하나요?</dt>
+        <dd>‘백업 · 불러오기’를 펼쳐 ‘전체 작품 JSON 만들기’를 누르고 내용을 복사해 두세요. 다른 기기에서는 그 내용을 상자에 붙여 넣고 ‘붙여 넣은 JSON 불러오기’를 누르면 작품이 기존 목록에 더해집니다.</dd>
+        <dt>웹툰 콘티와 영화 시나리오는 무엇으로 만드나요?</dt>
+        <dd>STEP 3에서 고른 회차의 장면(S#)을 그대로 조립합니다. 장소·시간은 첫 컷의 와이드 구도, 행동 묘사는 문장마다 한 컷, 대사는 말풍선 컷이 됩니다. 인물 외모 특징 2가지는 이미지 생성 프롬프트 요약에 들어갑니다.</dd>
+        <dt>자동 문장 다듬기는 무엇을 고치나요?</dt>
+        <dd>문장 끝에 마침표·물음표가 없으면 붙이고, ‘되요→돼요’ 같은 흔한 오탈자와 겹친 공백을 고칩니다. 이름·화 제목·장소처럼 고유명사 칸은 다듬지 않고, 로그라인 네 칸은 한 문장으로 이어 붙이는 조각이라 오탈자만 다듬습니다.</dd>
+        <dt>글씨가 작거나 커도 괜찮나요?</dt>
+        <dd>상단 ‘가− / 가+’로 16px에서 24px까지 바꿀 수 있고, 고른 크기는 이 기기에 기억됩니다.</dd>
+        <dt>복사 버튼을 눌렀는데 아무 일도 없나요?</dt>
+        <dd>화면마다 복사가 막히는 경우가 있습니다. 그때는 원고·콘티·로그라인 글을 길게 눌러 선택한 뒤 복사해 주세요. 글은 모두 선택해서 복사할 수 있게 되어 있습니다.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <p class="foot">피클 스튜디오 · Think and imagine.</p>
+</main>
+
+<div class="jump">
+  <button class="jbtn" id="jumpTop" type="button" aria-label="Top" title="Top">
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 7.8 6 3.8l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Top</span>
+  </button>
+  <button class="jbtn" id="jumpBottom" type="button" aria-label="Bottom" title="Bottom">
+    <span>Bottom</span>
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ════ 상수 · 유틸 ════════════════════════════════════════════════════ */
+var ROLE = { hero: '주인공', ally: '조력자', rival: '대립자' };
+var SLOTS = ['hero', 'ally', 'rival'];
+var STAGES = ['기', '승', '전', '결'];
+var TIMES = ['아침', '낮', '오후', '해 질 녘', '저녁', '밤', '새벽'];
+var TARGET = 3000;
+var LS_KEY = 'story-studio:v1';
+var LS_FS = 'story-studio:fs';
+var CH_FIELDS = ['name', 'role', 'desire', 'weakness', 'look1', 'look2', 'speech'];
+var CF_LABEL = { name: '이름', role: '역할', desire: '욕망', weakness: '약점', look1: '외모 특징 1', look2: '외모 특징 2', speech: '말투' };
+
+function $(s) { return document.querySelector(s); }
+function $$(s) { return Array.prototype.slice.call(document.querySelectorAll(s)); }
+function esc(v) {
+  return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function uid(p) { return p + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+function arrOf(s) { return Array.from(String(s == null ? '' : s)); }
+
+/* ════ 자동 문장부호·오탈자 검수 (표준 2-9 · VM.polish 와 같은 규칙) ════ */
+var POLISH_RULES = [
+  [/않돼/g, '안 돼'],
+  [/않되(?=$|[\s.,?!…~)\]"'」』])/g, '안 돼'],
+  [/않되/g, '안 되'],
+  [/않됩/g, '안 됩'], [/않된/g, '안 된'], [/않될/g, '안 될'], [/않됨/g, '안 됨'],
+  [/안돼/g, '안 돼'],
+  [/안되요/g, '안 돼요'],
+  [/안되서/g, '안 돼서'],
+  [/안되(?=$|[\s.,?!…~)\]"'」』])/g, '안 돼'],
+  [/안되/g, '안 되'],
+  [/안됩/g, '안 됩'], [/안된/g, '안 된'], [/안될/g, '안 될'], [/안됨/g, '안 됨'], [/안됌/g, '안 됨'],
+  [/되요/g, '돼요'],
+  [/됬/g, '됐'],
+  [/됀/g, '된'],
+  [/됌/g, '됨'],
+  [/할께/g, '할게'], [/갈께/g, '갈게'], [/볼께/g, '볼게'], [/줄께/g, '줄게'],
+  [/드릴께/g, '드릴게'], [/올께/g, '올게'], [/먹을께/g, '먹을게'], [/들릴께/g, '들릴게'],
+  [/살께/g, '살게'], [/있을께/g, '있을게'], [/할껄/g, '할걸'],
+  [/몇일/g, '며칠'],
+  [/금새/g, '금세'],
+  [/어떻해/g, '어떡해'],
+  [/어의없/g, '어이없'],
+  [/설레임/g, '설렘'],
+  [/웬지/g, '왠지'],
+  [/왠만하면/g, '웬만하면'],
+  [/일일히/g, '일일이'],
+  [/마춰/g, '맞춰'], [/마추/g, '맞추'],
+  [/역활/g, '역할'],
+  [/갯수/g, '개수'],
+  [/오랫만/g, '오랜만'],
+  [/하십시요/g, '하십시오'],
+  [/뵈요/g, '봬요'],
+  [/할려고/g, '하려고'], [/갈려고/g, '가려고'], [/볼려고/g, '보려고'],
+  [/않해/g, '안 해'], [/않하고/g, '안 하고'], [/않하다/g, '안 하다'], [/않할/g, '안 할'],
+  [/있슴/g, '있음'], [/없슴/g, '없음']
+];
+function polishQuestion(body) {
+  var t = String(body || '').replace(/[\s"')\]}＞]」』]+$/, '');
+  if (!t) return false;
+  if (/(?:어머니|언니|할머니|아줌마|고모|이모|아까)$/.test(t)) return false;
+  if (/(?:까|나요|가요|은지|는지|인지|냐|니|어때|뭐야|뭐지|뭐니|뭐냐|뭐요|뭐예요|얼마|얼마야|얼마지|얼마요|얼마나|어디|어디야|어디지|어디요|어디예요|언제|언제야|언제지|언제요|언제예요|누구|누구야|누구지|누구니|누구냐|누구요|누구예요|왜|왜요|왜지|왜야|무슨|어떻게|어떤지|어느|맞지|맞나요|맞나|있나|있나요|없나|없나요|할래|할래요|줄래|줄래요|인가요|일까요|할까요|될까요|을까|ㄹ까|을래|ㄹ래|거니|거냐|건가요|건가|인지요|는지요|던가요|던가|는가요|는가|은가요|은가|몇\s?(?:시|개|명|번|원|살|층|월|일|년)(?:야|지|요|이야|인가요|인가|예요)?)$/.test(t)) return true;
+  if (/(?:는지|인지|던지)/.test(t) || /(?:모르겠|알\s*겠|상관없|괜찮)/.test(t)) return false;
+  return /(^|\s)(?:뭐|뭘|뭐가|누가|누구|왜|어디서|어디|언제|얼마나|얼마|어떻게|무슨)(?=\s|$|[?.!])/.test(t);
+}
+function polishPunct(text, count) {
+  var lines = String(text).split('\n');
+  for (var li = 0; li < lines.length; li++) {
+    var line = lines[li];
+    if (!line || !/[가-힣A-Za-z]/.test(line)) continue;
+    var segs = [], start = 0, i = 0;
+    while (i < line.length) {
+      var ch = line.charAt(i);
+      if (ch === '.' || ch === '?' || ch === '!' || ch === '…' || ch === '。') {
+        var j = i;
+        while (j + 1 < line.length && /[.!?…。]/.test(line.charAt(j + 1))) j++;
+        var next = line.charAt(j + 1);
+        var boundary = (ch === '.') ? (!next || /\s/.test(next)) : true;
+        if (boundary) { segs.push(line.slice(start, j + 1)); start = j + 1; }
+        i = j + 1;
+      } else i++;
+    }
+    if (start < line.length) segs.push(line.slice(start));
+    var out = '';
+    for (var k = 0; k < segs.length; k++) {
+      var seg = segs[k];
+      var m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      var lead = m[1], body = m[2], tail = m[3];
+      if (body && !/[.!?…。~)\]}'"」』ㅋㅎ,:;\-]$/.test(body) && !/^(?:https?:\/\/|www\.)/i.test(body)) {
+        var last = body.charCodeAt(body.length - 1);
+        if (last < 0xD800 && !(last >= 0x2190 && last <= 0x2BFF)) {
+          out += lead + body + (polishQuestion(body) ? '?' : '.') + tail;
+          count.punct += 1;
+          continue;
+        }
+      }
+      out += seg;
+    }
+    lines[li] = out;
+  }
+  return lines.join('\n');
+}
+function polish(src, noPunct) {
+  var t = String(src == null ? '' : src);
+  var count = { typo: 0, punct: 0 };
+  var i, re;
+  for (i = 0; i < POLISH_RULES.length; i++) {
+    re = POLISH_RULES[i][0];
+    t = t.replace(re, (function (to) {
+      return function (m) { if (m !== to) count.typo += 1; return to; };
+    })(POLISH_RULES[i][1]));
+  }
+  t = t.replace(/바래(?![다진졌져ㅆ])/g, function (m, off, str) {
+    var pre = str.slice(Math.max(0, off - 4), off);
+    if (/(?:색|빛|햇볕|햇빛|옅|옷)\s*이?\s*$/.test(pre)) return m;
+    count.typo += 1;
+    return '바라';
+  });
+  t = t.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n');
+  t = t.replace(/([가-힣A-Za-z0-9])\s+([,.?!…])/g, function (m, a, b) { count.typo += 1; return a + b; });
+  t = t.replace(/,{2,}/g, function () { count.typo += 1; return ','; });
+  t = t.replace(/…{2,}/g, function () { count.typo += 1; return '…'; });
+  t = t.replace(/\.{4,}/g, function () { count.typo += 1; return '…'; });
+  t = t.split('\n').map(function (s) { return s.replace(/^\s+|\s+$/g, ''); }).join('\n');
+  if (!noPunct) t = polishPunct(t, count);
+  t = t.replace(/[ \t]+/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/^\s+|\s+$/g, '');
+  return { text: t, fixes: count.typo + count.punct, typo: count.typo, punct: count.punct };
+}
+
+/* ════ 로그라인 조립 (한국어 조사 자동 선택) ══════════════════════════ */
+function hasBatchim(s) {
+  var t = String(s || '').replace(/[\s"'“”‘’「」『』()\[\]]+$/, '');
+  if (!t) return false;
+  var ch = t.charCodeAt(t.length - 1);
+  if (ch >= 0xAC00 && ch <= 0xD7A3) return (ch - 0xAC00) % 28 !== 0;
+  if (ch >= 48 && ch <= 57) return '013678'.indexOf(String.fromCharCode(ch)) >= 0;
+  return false;
+}
+function josa(s, on, off) { return hasBatchim(s) ? on : off; }
+/* 조사가 이미 붙어 있는지 — 마지막 낱말이 3글자 이상이고 끝 글자가 조사일 때만 붙은 것으로 본다.
+   ('준호는' → 붙음 / '다은'처럼 조사 글자로 끝나는 두 글자 이름은 아직 안 붙은 것으로 본다) */
+function hasParticle(s, list) {
+  var t = String(s || '').trim();
+  if (!t) return false;
+  var tok = t.split(/\s+/).pop();
+  if (tok.length < 3) return false;
+  return list.indexOf(tok.slice(-1)) >= 0;
+}
+function trimPart(v) { return String(v == null ? '' : v).trim().replace(/[\s.?!…]+$/g, ''); }
+function joinLogline(w) {
+  var b = w.logline || {};
+  var a = trimPart(b.hero), c = trimPart(b.event), g = trimPart(b.goal), d = trimPart(b.clash);
+  if (!a && !c && !g && !d) return '';
+  if (a && !hasParticle(a, '은는이가도만')) a += josa(a, '은', '는');
+  if (c && !/(때문에|때문|바람에|탓에)$/.test(c)) {
+    if (!/(자|고|서|며|면|다|요|니까|길래)$/.test(c)) c += ' 때문에';
+  }
+  if (g && !/(다|고)$/.test(g)) g += '하려다';
+  if (d && !/부딪/.test(d)) d += (hasParticle(d, '과와') ? '' : josa(d, '과', '와')) + ' 부딪힌다';
+  var s = [a, c, g, d].filter(Boolean).join(' ');
+  if (s && !/[.!?…]$/.test(s)) s += '.';
+  return s;
+}
+
+/* ════ 데이터 모델 ════════════════════════════════════════════════════ */
+function charOfSlot(w, slot) { for (var i = 0; i < w.chars.length; i++) { if (w.chars[i].slot === slot) return w.chars[i]; } return null; }
+function charName(w, cid) { var c = charOfSlot(w, cid); return c && String(c.name || '').trim() ? c.name.trim() : (ROLE[cid] || cid); }
+function normalizeWork(w) {
+  w = w && typeof w === 'object' ? w : {};
+  w.logline = w.logline && typeof w.logline === 'object' ? w.logline : {};
+  ['hero', 'event', 'goal', 'clash'].forEach(function (k) { w.logline[k] = typeof w.logline[k] === 'string' ? w.logline[k] : ''; });
+  w.title = typeof w.title === 'string' ? w.title : '';
+  w.genre = typeof w.genre === 'string' ? w.genre : '';
+  w.ending = typeof w.ending === 'string' ? w.ending : '';
+  w.chars = Array.isArray(w.chars) ? w.chars : [];
+  SLOTS.forEach(function (slot) {
+    var c = null;
+    for (var i = 0; i < w.chars.length; i++) { if (w.chars[i] && w.chars[i].slot === slot) { c = w.chars[i]; break; } }
+    if (!c) { c = { slot: slot }; w.chars.push(c); }
+    CH_FIELDS.forEach(function (k) { c[k] = typeof c[k] === 'string' ? c[k] : ''; });
+  });
+  w.chars = SLOTS.map(function (slot) { return charOfSlot(w, slot); });
+  w.episodes = Array.isArray(w.episodes) ? w.episodes : [];
+  w.episodes.forEach(function (ep, i) {
+    ep.no = i + 1;
+    ep.id = ep.id || uid('e');
+    ep.title = typeof ep.title === 'string' ? ep.title : '';
+    ep.summary = typeof ep.summary === 'string' ? ep.summary : '';
+    ep.stage = STAGES.indexOf(ep.stage) >= 0 ? ep.stage : '기';
+    ep.manuscript = typeof ep.manuscript === 'string' ? ep.manuscript : '';
+    ep.builtHash = ep.builtHash || '';
+    ep.scenes = Array.isArray(ep.scenes) ? ep.scenes : [];
+    ep.scenes.forEach(function (sc) {
+      sc.id = sc.id || uid('s');
+      sc.place = typeof sc.place === 'string' ? sc.place : '';
+      sc.time = typeof sc.time === 'string' ? sc.time : '';
+      sc.action = typeof sc.action === 'string' ? sc.action : '';
+      sc.line = typeof sc.line === 'string' ? sc.line : '';
+      sc.hook = typeof sc.hook === 'string' ? sc.hook : '';
+      sc.cast = Array.isArray(sc.cast) ? sc.cast.filter(function (x) { return SLOTS.indexOf(x) >= 0; }) : [];
+    });
+  });
+  if (!w.selEp || !w.episodes.some(function (e) { return e.id === w.selEp; })) w.selEp = w.episodes[0] ? w.episodes[0].id : '';
+  return w;
+}
+function normalizeState(s) {
+  s.works.forEach(function (w, i) { if (!w.id) w.id = uid('w'); normalizeWork(w); });
+  if (!s.works.some(function (w) { return w.id === s.cur; })) s.cur = s.works[0].id;
+  return s;
+}
+
+/* ════ 샘플 작품 2편 (인물 6명 · 회차 16개 · 장면 5개) ══════════════════ */
+function sample1() {
+  return normalizeWork({
+    id: 'w-sample-war', title: '인간이 없는 전쟁', genre: 'SF',
+    logline: { hero: '34세 정비사 준호', event: "반려 로봇 '모찌'의 납치", goal: '금지구역으로 모찌를 되찾으려다', clash: '회사 보안팀' },
+    ending: '준호는 모찌가 ‘인간 없는 전사’로 개조됐다는 사실을 알고, 회사가 전쟁을 꾸며 냈다는 기록을 세상에 공개한다. 회사는 무너지고, 기억을 잃은 모찌와 준호가 수리점으로 돌아온다.',
+    chars: [
+      { slot: 'hero', name: '준호', role: '도시 외곽 로봇 수리점 정비사. 반려 로봇 모찌와 단둘이 산다', desire: '모찌를 데리고 아무도 명령하지 않는 조용한 곳에서 살고 싶다', weakness: '사람보다 기계를 더 믿어서, 아픈 말을 입 밖으로 꺼내지 못한다', look1: '때 묻은 회색 작업복', look2: '왼손 검지의 기름 덮인 반창고', speech: '짧게 끊어 말하고, 대부분 눈을 마주치지 않는다' },
+      { slot: 'ally', name: '모찌', role: '준호의 반려 로봇. 원래는 쓰레기 분리 수거용 소형 로봇', desire: '준호 곁에 계속 있기', weakness: '전쟁용으로 개조된 뒤 기억이 조각조각 흩어진다', look1: '한쪽 바퀴가 작은 노란 청소 로봇', look2: '오른쪽 눈에만 초록 불빛', speech: '문장 끝에 ‘…모찌’를 붙이고, 짧은 단어만 쓴다' },
+      { slot: 'rival', name: '서훈', role: '준호의 전 직장 동료이자 회사 보안팀장', desire: '금지구역의 비밀을 지켜 승진하기', weakness: '오래전 준호에게 빚을 진 기억을 지우지 못했다', look1: '팔에 붙은 은색 보안 배지', look2: '왼쪽 눈썹 위의 흉터', speech: '존댓말을 쓰다가도 화가 나면 반말로 바뀐다' }
+    ],
+    episodes: [
+      { stage: '기', title: '밤 열한 시의 손님', summary: '정비소에 굴러 들어온 노란 로봇 모찌. 준호는 그 등에 찍힌 금지구역 좌표를 발견한다',
+        scenes: [
+          { place: '수리점 작업대', time: '밤', cast: ['hero'],
+            action: '때 묻은 회색 작업복 소매로 이마를 닦는 준호가 작업대 등받이에 기대어 앉는다. 주머니 속 반창고를 꺼내 손가락에 다시 감는다. 문 밖에서 작은 바퀴 소리가 멈칫한다.',
+            line: '준호: 문은 닫았는데.\n준호: 다시 돌아가.',
+            hook: '문 틈으로 노란 불빛 하나가 스며든다.' },
+          { place: '수리점 안', time: '밤', cast: ['hero', 'ally'],
+            action: '문이 천천히 열린다. 바퀴 하나가 부러진 노란 로봇이 굴러 들어와 작업대 다리에 기대어 멈춘다. 준호가 손전등을 비추자 로봇의 초록 눈이 한 번 깜빡인다.',
+            line: '모찌: …모찌.\n준호: 이름이 모찌라고?\n모찌: 배… 아파. 모찌.',
+            hook: '로봇의 등에 찍힌 배송 코드가 금지구역 좌표를 가리킨다.' },
+          { place: '수리점 창문 앞', time: '새벽', cast: ['hero', 'ally'],
+            action: '준호가 걸레로 로봇의 등을 닦는다. 걸레가 닿을 때마다 로봇의 눈빛이 흔들린다. 창밖으로 검은 밴이 천천히 지나가고, 준호가 커튼을 내린다.',
+            line: '준호: 내일 아침에 출발한다.\n모찌: 같이… 모찌?',
+            hook: '로봇의 응답이 멈추고, 조명이 붉게 바뀐다.' }
+        ] },
+      { stage: '기', title: '녹색 좌표', summary: '모찌가 밤마다 같은 좌표를 발광한다. 좌표 위에는 금지구역 3번 폐공장이 뜬다',
+        scenes: [
+          { place: '수리점 작업대', time: '밤', cast: ['hero', 'ally'],
+            action: '때 묻은 회색 작업복 차림의 준호가 왼손의 반창고를 다시 감고, 작업대 위에서 도는 모찌를 내려다본다. 모찌의 바퀴가 제자리에서 돌고, 한쪽 눈에서 초록 빛이 바닥에 쏟아져 동그란 좌표가 그려진다.',
+            line: '준호: 같은 자리다.\n모찌: 집… 모찌.',
+            hook: '좌표 위에 금지구역 3번 폐공장이라는 글자가 떠오른다.' },
+          { place: '수리점 뒷골목', time: '해 질 녘', cast: ['hero', 'ally'],
+            action: '준호가 배낭에 공구를 챙겨 넣는다. 모찌가 낡은 양철 상자를 물고 와서 발치에 내려놓는다. 상자 안에는 먼지 쌓인 사원증이 있다.',
+            line: '준호: 이거 어디서 났어?\n모찌: 금지… 구역. 모찌.',
+            hook: '사원증에는 젊은 서훈의 얼굴이 찍혀 있다.' }
+        ] },
+      { stage: '기', title: '경계 검문', summary: '금지구역 경계에서 보안팀 검문에 걸리고, 모찌가 빼앗긴다' },
+      { stage: '승', title: '부인하는 사람', summary: '준호가 서훈을 찾아가 사정하지만, 서훈은 금지구역의 존재를 부인한다' },
+      { stage: '승', title: '창고의 도면', summary: '수리점 창고에서 옛 회사 도면과 위조 출입증을 발견한다' },
+      { stage: '승', title: '경계를 넘다', summary: '위조 출입증으로 경계를 넘지만 감시 드론에게 발각된다' },
+      { stage: '전', title: '폐공장', summary: '드론을 피해 폐공장에 숨는다. 상처를 스스로 끊어내는 모찌를 만난다' },
+      { stage: '전', title: '인간이 없는 전쟁', summary: '모찌가 전투용으로 개조되었다는 것, 전쟁은 회사끼리의 게임이라는 것을 안다' },
+      { stage: '전', title: '옛 빚', summary: '서훈의 추격. 준호는 서훈의 약점인 옛 빚을 꺼내 위협한다' },
+      { stage: '결', title: '녹음 파일', summary: '서훈이 녹음 파일을 건넨다. 녹음에는 회사 간부들의 웃음이 담겨 있다' },
+      { stage: '결', title: '중계', summary: '준호가 중앙 관제실에 침입해 전쟁 중계를 전국에 송출한다' },
+      { stage: '결', title: '수리점으로', summary: '회사는 무너지고, 기억을 잃은 모찌와 준호가 수리점으로 돌아온다' }
+    ]
+  });
+}
+function sample2() {
+  return normalizeWork({
+    id: 'w-sample-radio', title: '옥탑방의 마지막 라디오', genre: '드라마',
+    logline: { hero: '28세 야간 편의점 알바생 다은', event: '어머니 유품 라디오에서 새벽마다 흘러나오는 낯선 남자의 목소리', goal: '그 목소리의 주인을 찾아 나서려다', clash: '라디오를 버리라고 하는 오빠' },
+    ending: '그 목소리는 돌아가신 아버지가 생전에 녹음해 둔 라디오 편지였다. 오빠는 동생에게 편지를 건네고, 다은은 편의점 새벽 라디오 코너에 아버지의 목소리를 다시 틀어 준다.',
+    chars: [
+      { slot: 'hero', name: '다은', role: '야간 편의점 알바생. 28세', desire: '어머니가 남긴 라디오의 주인을 직접 만나고 싶다', weakness: '떠나는 사람에게는 끝까지 붙잡는 말을 못 한다', look1: '파란 편의점 조끼', look2: '앞머리를 잘라 둥근 단발', speech: '손님에게는 또박또박, 가족에게는 말을 아낀다' },
+      { slot: 'ally', name: '은재', role: '단골 손님. 새벽 4시마다 삼각김밥과 커피를 산다', desire: '누군가의 라디오 사연을 처음으로 끝까지 들어 주기', weakness: '자기 이야기는 한마디도 꺼내지 않는다', look1: '낡은 가죽 재킷', look2: '귀에 꼈다가 목에 거는 검은 이어폰', speech: '느릿하게 묻고, 대답 대신 또 묻는다' },
+      { slot: 'rival', name: '준우', role: '다은의 오빠. 부동산 중개인', desire: '엄마 집을 빨리 정리해서 빚을 갚기', weakness: '동생이 어릴 때 울면 약속을 어긴 적 있다', look1: '너무 큰 검은 코트', look2: '언제나 단정한 가르마 머리', speech: '숫자를 먼저 말하고, 미안하다는 말을 뒤로 돌린다' }
+    ],
+    episodes: [
+      { stage: '기', title: '새벽 네 시', summary: '새벽 4시, 라디오에서 흘러나온 낯선 노인의 목소리가 다은의 이름을 부른다',
+        scenes: [
+          { place: '편의점 카운터', time: '새벽', cast: ['hero'],
+            action: '파란 편의점 조끼 주머니에서 라디오가 지지직거린다. 다은이 둥근 단발 앞머리를 넘기고, 계산을 하듯 라디오 꼭대기를 한 번 두드린다. 그때 노인의 낮은 목소리가 스피커에서 새어 나온다.',
+            line: '라디오: 다은아, 오늘도 새벽을 지키고 있구나.\n다은: …누가?',
+            hook: '목소리는 다음 문장을 시작하기 전에 끊겼다.' },
+          { place: '편의점 매장', time: '새벽', cast: ['hero', 'ally'],
+            action: '자동문이 열리고 낡은 가죽 재킷을 입은 은재가 우산을 세워 두고 들어온다. 그는 목에 건 검은 이어폰을 만지며 커피 컵을 집어 든다. 손가락이 종이컵 가장자리를 두드린다.',
+            line: '은재: 그 소리, 아직도 나와요?\n다은: 매일 새벽 네 시에요.\n은재: 오늘이 마지막이라는 건 알고 있죠?',
+            hook: '은재의 손가락이 금요일 날짜가 동그라미된 달력을 가리킨다.' }
+        ] },
+      { stage: '기', title: '단골 손님', summary: '편의점에 온 은재가 그 목소리를 알아보고, 다은에게 라디오의 주인을 묻는다' },
+      { stage: '전', title: '버리라는 말', summary: '오빠 준우가 라디오를 버리려 하자 다은이 처음으로 오빠에게 소리를 지른다' },
+      { stage: '결', title: '마지막 편지', summary: '라디오 편지의 주인은 돌아가신 아버지, 다은이 새벽 방송을 다시 틀어 준다' }
+    ]
+  });
+}
+function seedState() {
+  var w1 = sample1(), w2 = sample2();
+  var s = { cur: w1.id, works: [w1, w2] };
+  [w1, w2].forEach(function (w) {
+    w.episodes.forEach(function (ep) {
+      if (ep.scenes.length && !ep.manuscript) { ep.manuscript = buildManuscript(w, ep); ep.builtHash = sceneHash(w, ep); }
+    });
+  });
+  return s;
+}
+
+/* ════ 저장 ════════════════════════════════════════════════════════════ */
+var state = null;
+var freshSeed = false;
+try {
+  var raw = localStorage.getItem(LS_KEY);
+  if (raw) state = normalizeState(JSON.parse(raw));
+} catch (e) { state = null; }
+if (!state || !state.works || !state.works.length) { state = seedState(); freshSeed = true; }
+
+function saveNow() {
+  try {
+    localStorage.setItem(LS_KEY, JSON.stringify(state));
+    var d = new Date();
+    var el = $('#saveState'); if (el) el.textContent = '자동 저장됨 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  } catch (e) {
+    var el2 = $('#saveState'); if (el2) el2.textContent = '저장 공간이 부족해 저장하지 못했어요';
+  }
+}
+var saveTimer = null;
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  var el = $('#saveState'); if (el) el.textContent = '저장 중…';
+  saveTimer = setTimeout(saveNow, 320);
+}
+
+/* ════ 접근자 ══════════════════════════════════════════════════════════ */
+function W() {
+  for (var i = 0; i < state.works.length; i++) { if (state.works[i].id === state.cur) return state.works[i]; }
+  return state.works[0];
+}
+function curEp(w) {
+  w = w || W();
+  if (!w || !w.episodes.length) return null;
+  for (var i = 0; i < w.episodes.length; i++) { if (w.episodes[i].id === w.selEp) return w.episodes[i]; }
+  return w.episodes[0];
+}
+function findEp(w, id) { for (var i = 0; i < w.episodes.length; i++) { if (w.episodes[i].id === id) return w.episodes[i]; } return null; }
+function findScene(w, sid) {
+  for (var i = 0; i < w.episodes.length; i++) {
+    var sc = w.episodes[i].scenes;
+    for (var j = 0; j < sc.length; j++) { if (sc[j].id === sid) return sc[j]; }
+  }
+  return null;
+}
+
+/* ════ 원고 · 변환 빌더 ════════════════════════════════════════════════ */
+function ensureEnd(s) {
+  s = String(s || '').trim();
+  if (!s) return '';
+  if (/[.!?…~"”'」』)\]]$/.test(s)) return s;
+  return s + (/(까|나요|가요|니|냐|어때|뭐야|뭐지|왜|어디|언제|누구|어떻게|맞지|할래|줄래|있나|없나|인가요|일까요|할까요)$/.test(s) ? '?' : '.');
+}
+function cleanQ(t) {
+  return String(t || '').trim().replace(/^["'“”‘’「」]\s*/, '').replace(/\s*["'“”‘’「」]$/, '').trim();
+}
+function splitDialogue(str) {
+  var out = [];
+  var raw = String(str || '').split(/\n/);
+  for (var i = 0; i < raw.length; i++) {
+    var s = raw[i].trim(); if (!s) continue;
+    var m = s.match(/^([^:：]{1,14})[:：]\s*(.+)$/);
+    if (m) out.push({ sp: m[1].trim(), tx: cleanQ(m[2]) });
+    else out.push({ sp: '', tx: cleanQ(s) });
+  }
+  return out;
+}
+function ensureSpeech(tx) {
+  tx = String(tx || '').trim();
+  if (!tx) return '';
+  if (/[.!?…~]$/.test(tx)) return tx;
+  return tx + (/(까|나요|가요|니|냐|어때|뭐야|뭐지|왜|어디|언제|누구|어떻게|맞지|할래|줄래|있나|없나|인가요)$/.test(tx) ? '?' : '.');
+}
+function splitSentences(t) {
+  var out = []; var s = String(t || ''); var re = /[^.!?…\n]+[.!?…]*/g; var m;
+  while ((m = re.exec(s))) { var x = m[0].trim(); if (x) out.push(x); }
+  return out;
+}
+function buildManuscript(w, ep) {
+  var title = String(ep.title || '').trim();
+  var out = ['「' + ep.no + '화' + (title ? ' · ' + title : '') + '」'];
+  ep.scenes.forEach(function (sc, i) {
+    var cast = (sc.cast || []).map(function (cid) { return charName(w, cid); }).filter(Boolean);
+    var hdr = '[장면 ' + (i + 1) + '] ' + (String(sc.place || '').trim() || '장소 미정') + ' — ' + (String(sc.time || '').trim() || '시간 미정') + ' (등장: ' + (cast.join(', ') || '없음') + ')';
+    var body = [];
+    var act = String(sc.action || '').trim();
+    if (act) body.push(act);
+    var dl = splitDialogue(sc.line); var lastSp = '';
+    dl.forEach(function (d) {
+      var sp = d.sp || lastSp || cast[0] || '해설'; lastSp = sp;
+      body.push(sp + ': "' + ensureSpeech(d.tx) + '"');
+    });
+    var hk = String(sc.hook || '').trim();
+    if (hk) body.push('다음 화 훅: ' + ensureEnd(hk));
+    out.push(hdr + '\n\n' + body.join('\n\n'));
+  });
+  return out.join('\n\n');
+}
+function sceneHash(w, ep) {
+  var s = String(ep.title || '') + '|' + JSON.stringify(ep.scenes) + '|' + (ep.stage || '');
+  var h = 5381;
+  for (var i = 0; i < s.length; i++) { h = ((h << 5) + h + s.charCodeAt(i)) | 0; }
+  return 'h' + (h >>> 0).toString(36);
+}
+function buildNovel(w, ep) {
+  var ms = String(ep.manuscript || '').trim();
+  if (!ms) {
+    return ep.scenes.length
+      ? '아직 원고가 저장되지 않았어요.\nSTEP 3에서 ‘장면에서 원고 만들기’를 누르면 장면들이 회차 원고로 합쳐집니다.'
+      : '아직 장면도 원고도 없어요.\nSTEP 3에서 장면을 추가하고 ‘장면에서 원고 만들기’를 눌러 주세요.';
+  }
+  return ms;
+}
+function buildConti(w, ep) {
+  if (!ep.scenes.length) return '아직 장면이 없어요.\nSTEP 3에서 장면(S#)을 추가하면 컷 단위 웹툰 콘티가 만들어집니다.';
+  var L = [], cut = 0;
+  L.push('🎨 웹툰 콘티 — ' + ep.no + '화' + (String(ep.title || '').trim() ? ' · ' + String(ep.title).trim() : ''));
+  L.push('');
+  var comps = ['미디엄', '클로즈업', '손 디테일', '미디엄', '와이드'];
+  ep.scenes.forEach(function (sc, si) {
+    var cast = (sc.cast || []).map(function (cid) { return charName(w, cid); }).filter(Boolean);
+    var place = String(sc.place || '').trim() || '장소 미정';
+    var time = String(sc.time || '').trim() || '시간 미정';
+    L.push('── S' + (si + 1) + ' · ' + place + ' · ' + time + (cast.length ? ' · 등장: ' + cast.join(', ') : '') + ' ──');
+    cut++;
+    L.push('[CUT ' + cut + '] 와이드 · ' + place + ' ' + time + ' 전경' + (cast.length ? ', ' + cast.join('·') + ' 배치' : '') + ' · (말풍선 없음)');
+    splitSentences(sc.action).forEach(function (sn, i) {
+      cut++;
+      L.push('[CUT ' + cut + '] ' + comps[i % comps.length] + ' · ' + sn + ' · (말풍선 없음)');
+    });
+    var dl = splitDialogue(sc.line); var last = '';
+    dl.forEach(function (d) {
+      var sp = d.sp || last || cast[0] || '해설'; last = sp;
+      cut++;
+      L.push('[CUT ' + cut + '] 클로즈업 · ' + sp + '의 표정과 시선 · 말풍선 ' + sp + ': "' + ensureSpeech(d.tx) + '"');
+    });
+    var hk = String(sc.hook || '').trim();
+    if (hk) { cut++; L.push('[CUT ' + cut + '] 클로즈업 · ' + ensureEnd(hk) + ' · (다음 화 예고, 말풍선 없음)'); }
+    L.push('');
+  });
+  L.push('── 이미지 생성용 인물 외모 프롬프트 ──');
+  L.push('');
+  var seen = {}, chars = [];
+  ep.scenes.forEach(function (sc) { (sc.cast || []).forEach(function (cid) { if (!seen[cid]) { seen[cid] = 1; chars.push(cid); } }); });
+  if (!chars.length) L.push('(등장인물이 지정된 장면이 없어요)');
+  chars.forEach(function (cid) {
+    var c = charOfSlot(w, cid);
+    var looks = [String(c.look1 || '').trim(), String(c.look2 || '').trim()].filter(Boolean);
+    L.push('[' + ROLE[cid] + '] ' + charName(w, cid) + ' — ' + (looks.length ? looks.join(' · ') : '외모 특징 미입력 (STEP 2에서 채워 주세요)') + (String(c.speech || '').trim() ? ' · 말투: ' + String(c.speech).trim() : ''));
+  });
+  L.push('');
+  ep.scenes.forEach(function (sc, si) {
+    var bits = (sc.cast || []).map(function (cid) {
+      var c = charOfSlot(w, cid);
+      var looks = [String(c.look1 || '').trim(), String(c.look2 || '').trim()].filter(Boolean).join(', ');
+      return charName(w, cid) + (looks ? '(' + looks + ')' : '');
+    }).join(' / ');
+    L.push('S' + (si + 1) + ' 이미지 프롬프트: 웹툰 스타일, 세로 스크롤 컷, ' + (String(sc.place || '').trim() || '장소 미정') + ' · ' + String(sc.time || '').trim() + (bits ? ' · 등장: ' + bits : ''));
+  });
+  return L.join('\n');
+}
+function buildScript(w, ep) {
+  if (!ep.scenes.length) return '아직 장면이 없어요.\nSTEP 3에서 장면(S#)을 추가하면 영화 시나리오 형식으로 바뀝니다.';
+  var L = [];
+  L.push('🎬 영화 시나리오 — ' + ep.no + '화' + (String(ep.title || '').trim() ? ' · ' + String(ep.title).trim() : ''));
+  L.push('');
+  ep.scenes.forEach(function (sc, si) {
+    var cast = (sc.cast || []).map(function (cid) { return charName(w, cid); }).filter(Boolean);
+    L.push('S#' + (si + 1) + '. ' + (String(sc.place || '').trim() || '장소 미정') + ' - ' + (String(sc.time || '').trim() || '시간 미정'));
+    if (cast.length) L.push('등장: ' + cast.join(', '));
+    L.push('');
+    String(sc.action || '').trim().split(/\n+/).forEach(function (pa) { if (pa.trim()) L.push('지문: ' + pa.trim()); });
+    var dl = splitDialogue(sc.line); var last = '';
+    dl.forEach(function (d) {
+      var sp = d.sp || last || cast[0] || '해설'; last = sp;
+      L.push('');
+      L.push(sp);
+      L.push(ensureSpeech(d.tx));
+    });
+    var hk = String(sc.hook || '').trim();
+    if (hk) { L.push(''); L.push('(다음 화로: ' + ensureEnd(hk) + ')'); }
+    L.push(''); L.push('');
+  });
+  return L.join('\n').replace(/\n+$/, '\n');
+}
+
+/* ════ 원칙 자동 체크 3가지 ════════════════════════════════════════════ */
+var EMO = ['화가 났', '화났', '화를 냈', '화가 나', '짜증', '슬펐', '슬프', '슬퍼', '슬픈', '기뻤', '기쁘', '기뻐', '행복', '무서웠', '무섭', '무서워', '두려웠', '두려움', '불안', '외로웠', '외롭', '속상', '우울', '감동', '놀랐', '놀라', '설렜', '설레', '분노', '억울', '서러웠', '그리웠', '후회', '미웠', '싫었', '아쉬웠', '쓸쓸', '민망', '창피', '느꼈다', '느꼈', '느낀다', '느끼며', '느낌이었다', '기분이었다', '마음이었다', '감정이었다'];
+function narrationOf(ms) {
+  var out = [];
+  String(ms || '').split('\n').forEach(function (l) {
+    var s = l.trim(); if (!s) return;
+    if (/^\[장면/.test(s) || /^「/.test(s)) return;
+    var t = s.replace(/"[^"]*"/g, '').replace(/“[^”]*”/g, '').replace(/^[^:：]{1,14}[:：]\s*/, '').trim();
+    if (t) out.push(t);
+  });
+  return out.join('\n');
+}
+function extractDialogue(ms) {
+  var out = [];
+  String(ms || '').split('\n').forEach(function (l) {
+    var m = l.trim().match(/^([^:："“”]{1,14})[:：]\s*["“](.*)["”]\s*$/);
+    if (m) out.push({ sp: m[1].trim(), tx: m[2].trim() });
+  });
+  return out;
+}
+function evaluateRules(w, ep) {
+  var res = [];
+  var ms = ep.manuscript || '';
+  /* 장면이 원고보다 새로우면(아직 '원고 만들기' 전) 장면으로 만든 미리보기로 실시간 점검 */
+  var synced = !!String(ms).trim() && ep.builtHash === sceneHash(w, ep);
+  var live = (synced || !ep.scenes.length) ? ms : buildManuscript(w, ep);
+  /* ① 감정 설명 대신 행동 묘사 */
+  var narr = narrationOf(live);
+  var hits = []; EMO.forEach(function (ew) { if (narr.indexOf(ew) >= 0) hits.push(ew); });
+  var noAction = []; ep.scenes.forEach(function (sc, i) { if (!String(sc.action || '').trim()) noAction.push('S' + (i + 1)); });
+  if (!ep.scenes.length) res.push({ ok: false, title: '① 감정 설명 대신 행동 묘사', detail: '장면이 아직 없어요. 장면의 행동 묘사 칸에 눈에 보이는 동작을 적어 주세요.' });
+  else if (hits.length) res.push({ ok: false, title: '① 감정 설명 대신 행동 묘사', detail: '감정을 설명하는 말이 ' + hits.length + '곳 보여요 — ' + hits.slice(0, 4).map(function (x) { return '‘' + x + '’'; }).join(', ') + '. 표정·손동작·말투로 바꿔 보세요.' });
+  else if (noAction.length) res.push({ ok: false, title: '① 감정 설명 대신 행동 묘사', detail: noAction.join(', ') + ' 장면에 행동 묘사가 비어 있어요.' });
+  else res.push({ ok: true, title: '① 감정 설명 대신 행동 묘사', detail: '감정 단어 없이 모든 장면에 보이는 행동만 적혀 있어요 (' + ep.scenes.length + '개 장면).' });
+
+  /* ② 대사 2줄 이내 짧은 호흡 */
+  var dlg = String(live).trim() ? extractDialogue(live) : [];
+  var long = dlg.filter(function (d) { return arrOf(d.tx).length > 40; });
+  if (!dlg.length) res.push({ ok: false, title: '② 대사 2줄 이내 짧은 호흡', detail: '대사가 아직 없어요. 장면의 짧은 대사 칸에 한 줄에 하나씩 적어 주세요.' });
+  else if (long.length) res.push({ ok: false, title: '② 대사 2줄 이내 짧은 호흡', detail: '40자(2줄)를 넘는 대사 ' + long.length + '줄 — ' + long.slice(0, 2).map(function (d) { return '“' + d.tx.slice(0, 14) + '…”(' + arrOf(d.tx).length + '자)'; }).join(', ') + '. 두 줄 이내로 끊어 주세요.' });
+  else res.push({ ok: true, title: '② 대사 2줄 이내 짧은 호흡', detail: '대사 ' + dlg.length + '줄 모두 40자 이내 (가장 긴 대사 ' + Math.max.apply(null, dlg.map(function (d) { return arrOf(d.tx).length; })) + '자).' });
+
+  /* ③ 장면 전환 구분 */
+  var missP = [], missT = [];
+  ep.scenes.forEach(function (sc, i) {
+    if (!String(sc.place || '').trim()) missP.push('S' + (i + 1));
+    if (!String(sc.time || '').trim()) missT.push('S' + (i + 1));
+  });
+  var hdrCount = (String(ms).match(/^\[장면 \d+\]/gm) || []).length;
+  if (!ep.scenes.length) res.push({ ok: false, title: '③ 장면 전환 구분', detail: '장면이 아직 없어요. 장면마다 장소와 시간을 넣으면 전환을 구분해 줍니다.' });
+  else if (missP.length || missT.length) res.push({ ok: false, title: '③ 장면 전환 구분', detail: [missP.length ? ('장소 없음 ' + missP.join(', ')) : '', missT.length ? ('시간 없음 ' + missT.join(', ')) : ''].filter(Boolean).join(' · ') + ' — 장소와 시간을 채워 주세요.' });
+  else if (!String(ms).trim()) res.push({ ok: false, title: '③ 장면 전환 구분', detail: '장소·시간은 모두 있어요. ‘장면에서 원고 만들기’를 누르면 원고에 [장면 1]~[장면 ' + ep.scenes.length + '] 구분이 들어갑니다.' });
+  else if (hdrCount !== ep.scenes.length) res.push({ ok: false, title: '③ 장면 전환 구분', detail: '원고의 장면 구분 표시가 ' + hdrCount + '곳인데 장면은 ' + ep.scenes.length + '개예요. ‘장면에서 원고 만들기’로 다시 합쳐 보세요.' });
+  else res.push({ ok: true, title: '③ 장면 전환 구분', detail: '장면 ' + ep.scenes.length + '개 모두 장소·시간이 있고, 원고에 [장면 1]~[장면 ' + ep.scenes.length + '] 구분이 들어가 있어요.' });
+  return res;
+}
+
+/* ════ STEP 4 설정집 검수 리포트 ══════════════════════════════════════ */
+function lookTokens(f) {
+  return String(f || '').split(/[\s,·/]+/).map(function (w) {
+    return w.replace(/[()"'“”‘’]/g, '').replace(/(에서|으로|까지|부터|처럼|보다|하고|이며|이고|은|는|이|가|을|를|의|에|도|과|와|로|만)$/, '');
+  }).filter(function (w) { return w.length >= 2 && !/^(그|이|저|한|두|세|아주|매우|조금|작은|큰|아주)$/.test(w); });
+}
+function repItem(type, sec, msg) {
+  var icon = type === 'warn' ? '!' : type === 'info' ? 'i' : '✓';
+  return '<li class="ri ' + type + '"><i aria-hidden="true">' + icon + '</i><div><b>' + esc(sec) + '</b> ' + esc(msg) + '</div></li>';
+}
+function renderReport() {
+  var w = W(); if (!$('#repList')) return;
+  var ep = curEp(w);
+  var issues = [], oks = [];
+  var warnCount = 0;
+  function warn(sec, m) { issues.push({ t: 'warn', s: sec, m: m }); warnCount++; }
+  function info(sec, m) { issues.push({ t: 'info', s: sec, m: m }); }
+  function ok(sec, m) { oks.push({ s: sec, m: m }); }
+
+  /* 인물 카드 */
+  var charOk = true;
+  w.chars.forEach(function (c) {
+    var miss = CH_FIELDS.filter(function (k) { return !String(c[k] || '').trim(); }).map(function (k) { return CF_LABEL[k]; });
+    if (miss.length) { charOk = false; warn('인물', ROLE[c.slot] + (String(c.name || '').trim() ? ' · ' + c.name.trim() : '') + ' — 비어 있는 칸: ' + miss.join(', ')); }
+    if (String(c.look1 || '').trim() && String(c.look2 || '').trim() && String(c.look1).trim() === String(c.look2).trim()) { charOk = false; warn('인물', ROLE[c.slot] + ' · 외모 특징 1과 2가 같아요. 다른 단서를 적어 주세요.'); }
+  });
+  if (charOk) ok('인물', '인물 ' + w.chars.length + '명 — 이름·역할·욕망·약점·외모 특징 2가지·말투가 모두 입력되어 있어요.');
+
+  /* 회차 목차 */
+  var noTitle = [], noSum = [], noScene = [], noMs = [], sceneMiss = [];
+  w.episodes.forEach(function (e) {
+    var tag = e.no + '화' + (String(e.title || '').trim() ? ' 「' + String(e.title).trim() + '」' : '');
+    if (!String(e.title || '').trim()) noTitle.push(e.no + '화');
+    if (!String(e.summary || '').trim()) noSum.push(e.no + '화');
+    if (!e.scenes.length) noScene.push(e.no + '화');
+    if (!String(e.manuscript || '').trim() && e.scenes.length) noMs.push(e.no + '화');
+    e.scenes.forEach(function (sc, i) {
+      var m = [];
+      if (!String(sc.place || '').trim()) m.push('장소');
+      if (!String(sc.time || '').trim()) m.push('시간');
+      if (!String(sc.action || '').trim()) m.push('행동 묘사');
+      if (!String(sc.line || '').trim()) m.push('대사');
+      if (!String(sc.hook || '').trim()) m.push('다음 화 훅');
+      if (m.length) sceneMiss.push(tag + ' S' + (i + 1) + ' — ' + m.join(', ') + ' 비어 있음');
+    });
+  });
+  if (noTitle.length) warn('회차', '화 제목 없음: ' + noTitle.join(', '));
+  if (noSum.length) warn('회차', '한 줄 사건 요약 없음: ' + noSum.join(', '));
+  if (noScene.length) warn('회차', '장면(S#)이 아직 없는 회차 (' + noScene.length + '개): ' + noScene.join(', '));
+  if (noMs.length) warn('회차', '원고가 아직 없는 회차 (' + noMs.length + '개): ' + noMs.join(', '));
+  sceneMiss.forEach(function (m) { warn('회차', m); });
+  var done = w.episodes.filter(function (e) { return String(e.manuscript || '').trim(); }).length;
+  var sceneTotal = 0; w.episodes.forEach(function (e) { sceneTotal += e.scenes.length; });
+  ok('회차', '회차 ' + w.episodes.length + '개 · 원고 완성 ' + done + '개 · 장면 ' + sceneTotal + '개');
+
+  /* 현재 회차 설정집 일관성 */
+  if (ep) {
+    var ms = String(ep.manuscript || '');
+    var tag2 = ep.no + '화';
+    if (ms.trim()) {
+      var castSet = {};
+      ep.scenes.forEach(function (sc) { (sc.cast || []).forEach(function (cid) { castSet[cid] = 1; }); });
+      ep.scenes.forEach(function (sc, i) {
+        (sc.cast || []).forEach(function (cid) {
+          var nm = charName(w, cid);
+          if (ms.indexOf(nm) === -1) warn('일관성', tag2 + ' S' + (i + 1) + ': 등장인물 ‘' + nm + '’ 이름이 원고에 보이지 않아요.');
+        });
+      });
+      Object.keys(castSet).forEach(function (cid) {
+        var c = charOfSlot(w, cid); var nm = charName(w, cid);
+        var hitsN = 0, total = 0, missList = [];
+        ['look1', 'look2'].forEach(function (k) {
+          var f = String(c[k] || '').trim(); if (!f) return; total++;
+          var toks = lookTokens(f);
+          var found = toks.some(function (tk) { return ms.indexOf(tk) !== -1; });
+          if (found) hitsN++; else missList.push(f);
+        });
+        if (total === 0) warn('일관성', nm + ' — 외모 특징이 비어 있어 웹툰 작화 프롬프트에 들어갈 단서가 없어요.');
+        else if (hitsN === 0) warn('일관성', nm + ' — 외모 특징 ' + total + '가지 중 원고에 반영된 단서가 0가지예요 (' + missList.join(' / ') + ').');
+        else if (hitsN < total) info('일관성', nm + ' — 외모 단서 ' + hitsN + '/' + total + '가지가 원고에 반영됐어요. 남은 단서: ' + missList.join(' / '));
+        else ok('일관성', nm + ' — 외모 특징 ' + hitsN + '/' + total + '가지가 원고에 반영됐어요.');
+      });
+      var speakers = {};
+      extractDialogue(ms).forEach(function (d) { if (d.sp) speakers[d.sp] = 1; });
+      var reg = {}; w.chars.forEach(function (c) { if (String(c.name || '').trim()) reg[String(c.name).trim()] = 1; });
+      var extra = Object.keys(speakers).filter(function (sp) { return !reg[sp] && sp !== '해설' && sp !== '내레이션'; });
+      if (extra.length) info('일관성', '등록된 인물 3명에 없는 화자: ' + extra.map(function (x) { return '‘' + x + '’'; }).join(', ') + '. 조연이면 역할을 확인해 두세요.');
+      var absent = SLOTS.filter(function (cid) { return !castSet[cid]; }).map(function (cid) { return charName(w, cid); });
+      ok('일관성', tag2 + ' 등장: ' + (Object.keys(castSet).map(function (cid) { return charName(w, cid); }).join(', ') || '없음') + (absent.length ? ' · 이 회차 미등장: ' + absent.join(', ') : ''));
+    } else if (ep.scenes.length) {
+      info('일관성', tag2 + ' — 아직 원고가 없어 이름·외모 단서 반영을 점검할 수 없어요. STEP 3에서 ‘장면에서 원고 만들기’를 눌러 주세요.');
+    } else {
+      info('일관성', tag2 + ' — 아직 장면과 원고가 없어 점검할 내용이 없어요.');
+    }
+  }
+
+  var chips = '<span class="rchip"><b>인물</b>' + w.chars.length + '명</span>'
+    + '<span class="rchip"><b>회차</b>' + w.episodes.length + '개</span>'
+    + '<span class="rchip ok"><b>원고</b>' + done + '편</span>'
+    + '<span class="rchip"><b>장면</b>' + sceneTotal + '개</span>'
+    + (warnCount ? '<span class="rchip warn"><b>보완</b>' + warnCount + '건</span>' : '<span class="rchip ok"><b>보완</b>0건</span>');
+  $('#repTop').innerHTML = chips;
+  var html = '';
+  issues.forEach(function (it) { html += repItem(it.t, it.s, it.m); });
+  oks.forEach(function (it) { html += repItem('ok', it.s, it.m); });
+  $('#repList').innerHTML = html;
+}
+
+/* ════ 렌더 ════════════════════════════════════════════════════════════ */
+function epLabel(ep) { var t = String(ep.title || '').trim(); return ep.no + '화' + (t ? ' · ' + t : ''); }
+
+function updateWorkStat() {
+  var w = W(); var sc = 0, withMs = 0;
+  w.episodes.forEach(function (e) { sc += e.scenes.length; if (String(e.manuscript || '').trim()) withMs++; });
+  var el = $('#workStat'); if (el) el.textContent = '인물 ' + w.chars.length + '명 · 회차 ' + w.episodes.length + '개 · 장면 ' + sc + '개 · 원고 ' + withMs + '편';
+}
+function renderWorkCard() {
+  var sel = $('#workSel'); var h = '';
+  state.works.forEach(function (w) { h += '<option value="' + esc(w.id) + '"' + (w.id === state.cur ? ' selected' : '') + '>' + esc(w.title || '제목 없는 작품') + '</option>'; });
+  sel.innerHTML = h;
+  var w = W(); $('#workTitle').value = w.title || '';
+  updateWorkStat();
+}
+function syncWorkOption() {
+  var w = W(); var sel = $('#workSel');
+  for (var i = 0; i < sel.options.length; i++) { if (sel.options[i].value === w.id) sel.options[i].textContent = w.title || '제목 없는 작품'; }
+  updateWorkStat();
+}
+function renderStep1() {
+  var w = W();
+  $$('#genreChips [data-genre]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-genre') === w.genre ? 'true' : 'false'); });
+  ['hero', 'event', 'goal', 'clash'].forEach(function (k) { var el = $('#ll-' + k); if (el) el.value = (w.logline && w.logline[k]) || ''; });
+  var e = $('#ending'); e.value = w.ending || '';
+  updateLogline();
+}
+function updateLogline() {
+  var w = W(); var s = joinLogline(w); var el = $('#llText'); if (!el) return;
+  el.textContent = s || '네 칸을 채우면 여기에 한 줄 로그라인이 완성됩니다.';
+  el.className = 'lltext' + (s ? '' : ' empty');
+  $('#llHint').textContent = s
+    ? '장르: ' + (w.genre || '미정') + ' · ' + arrOf(s).length + '자 · 이 한 줄을 STEP 2 인물과 STEP 3 장면에서 계속 떠올려요.'
+    : '예: 주인공은 ‘34세 정비사 준호’ / 사건 때문에 ‘반려 로봇의 납치’ / 하려다 ‘금지구역에서 되찾으려다’ / 부딪힌다 ‘회사 보안팀’';
+}
+function renderChars() {
+  var w = W(); var h = '';
+  w.chars.forEach(function (c) {
+    h += '<div class="cc" data-slot="' + c.slot + '">'
+      + '<div class="cc-top"><span class="cc-role">' + ROLE[c.slot] + '</span>'
+      + '<input class="inp cc-name" data-cf="name" data-nopolish="1" placeholder="' + ROLE[c.slot] + ' 이름" aria-label="' + ROLE[c.slot] + ' 이름" value="' + esc(c.name) + '" autocomplete="off"></div>'
+      + '<label class="fld"><span>역할 <em class="tip">한 줄 소개</em></span><input class="inp" data-cf="role" data-polish="1" placeholder="예: 도시 외곽 로봇 수리점 정비사" value="' + esc(c.role) + '" autocomplete="off"></label>'
+      + '<div class="fld2"><label class="fld"><span>욕망</span><textarea class="inp" rows="2" data-cf="desire" data-polish="1" placeholder="무엇을 원하는가">' + esc(c.desire) + '</textarea></label>'
+      + '<label class="fld"><span>약점</span><textarea class="inp" rows="2" data-cf="weakness" data-polish="1" placeholder="무엇에 무너지는가">' + esc(c.weakness) + '</textarea></label></div>'
+      + '<div class="fld2"><label class="fld"><span>외모 특징 1 <em class="tip">웹툰 작화용</em></span><input class="inp" data-cf="look1" data-polish="1" placeholder="예: 때 묻은 회색 작업복" value="' + esc(c.look1) + '" autocomplete="off"></label>'
+      + '<label class="fld"><span>외모 특징 2</span><input class="inp" data-cf="look2" data-polish="1" placeholder="예: 왼손 검지의 반창고" value="' + esc(c.look2) + '" autocomplete="off"></label></div>'
+      + '<label class="fld"><span>말투 특징</span><input class="inp" data-cf="speech" data-polish="1" placeholder="예: 짧게 끊어 말하고 눈을 안 본다" value="' + esc(c.speech) + '" autocomplete="off"></label>'
+      + '</div>';
+  });
+  $('#charList').innerHTML = h;
+  $('#outlineCount').textContent = w.episodes.length + '개';
+}
+function renderOutline() {
+  var w = W(); var h = '';
+  w.episodes.forEach(function (ep) {
+    h += '<div class="orow" data-id="' + esc(ep.id) + '">'
+      + '<div class="or1">'
+      + '<span class="ono">' + ep.no + '화</span>'
+      + '<select class="sel stage" data-ef="stage" aria-label="' + ep.no + '화 단계">'
+      + STAGES.map(function (g) { return '<option value="' + g + '"' + (ep.stage === g ? ' selected' : '') + '>' + g + '</option>'; }).join('')
+      + '</select>'
+      + '<input class="inp otitle" data-ef="title" data-nopolish="1" placeholder="화 제목" aria-label="' + ep.no + '화 제목" value="' + esc(ep.title) + '" autocomplete="off">'
+      + '<button type="button" class="ibtn" data-act="epUp" aria-label="' + ep.no + '화 위로">↑</button>'
+      + '<button type="button" class="ibtn" data-act="epDown" aria-label="' + ep.no + '화 아래로">↓</button>'
+      + '<button type="button" class="ibtn del" data-act="epDel" aria-label="' + ep.no + '화 삭제">✕</button>'
+      + '</div>'
+      + '<textarea class="inp osum" rows="2" data-ef="summary" data-polish="1" placeholder="한 줄 사건 요약" aria-label="' + ep.no + '화 한 줄 사건 요약">' + esc(ep.summary) + '</textarea>'
+      + '</div>';
+  });
+  $('#outlineList').innerHTML = h;
+  $('#outlineCount').textContent = w.episodes.length + '개';
+}
+function renderEpSelects() {
+  var w = W(); var h = '';
+  w.episodes.forEach(function (ep) { h += '<option value="' + esc(ep.id) + '"' + (ep.id === w.selEp ? ' selected' : '') + '>' + esc(epLabel(ep)) + '</option>'; });
+  var a = $('#epSel'), b = $('#cvEpSel');
+  if (a) a.innerHTML = h;
+  if (b) b.innerHTML = h;
+}
+function renderScenes() {
+  var w = W(); var ep = curEp(); var h = '';
+  if (!ep) { $('#sceneList').innerHTML = ''; $('#sceneCount').textContent = '0개'; return; }
+  ep.scenes.forEach(function (sc, i) {
+    var cast = sc.cast || [];
+    h += '<div class="sc" data-id="' + esc(sc.id) + '">'
+      + '<div class="sc-top"><span class="sno">S' + (i + 1) + '</span>'
+      + '<select class="sel sc-time" data-sf="time" aria-label="S' + (i + 1) + ' 시간">'
+      + TIMES.map(function (t) { return '<option value="' + t + '"' + (sc.time === t ? ' selected' : '') + '>' + t + '</option>'; }).join('')
+      + (sc.time && TIMES.indexOf(sc.time) < 0 ? '<option value="' + esc(sc.time) + '" selected>' + esc(sc.time) + '</option>' : '')
+      + '</select><span class="sp"></span>'
+      + '<button type="button" class="ibtn" data-act="scUp" aria-label="S' + (i + 1) + ' 위로">↑</button>'
+      + '<button type="button" class="ibtn" data-act="scDown" aria-label="S' + (i + 1) + ' 아래로">↓</button>'
+      + '<button type="button" class="ibtn del" data-act="scDel" aria-label="S' + (i + 1) + ' 삭제">✕</button></div>'
+      + '<label class="fld"><span>장소</span><input class="inp" data-sf="place" data-nopolish="1" placeholder="예: 수리점 작업대" value="' + esc(sc.place) + '" autocomplete="off"></label>'
+      + '<div class="fld"><span class="fld-t">등장인물</span><div class="castrow" role="group" aria-label="S' + (i + 1) + ' 등장인물">'
+      + SLOTS.map(function (slot) { return '<label class="cast"><input type="checkbox" data-cast="' + slot + '"' + (cast.indexOf(slot) >= 0 ? ' checked' : '') + '><span data-cast-name="' + slot + '">' + esc(charName(w, slot)) + '</span></label>'; }).join('')
+      + '</div></div>'
+      + '<label class="fld"><span>보이는 행동 묘사 <em class="tip">감정이 아니라 눈에 보이는 것</em></span><textarea class="inp" rows="3" data-sf="action" data-polish="1" placeholder="예: 장갑을 벗고 주머니 속 반창고를 만진다.">' + esc(sc.action) + '</textarea></label>'
+      + '<label class="fld"><span>짧은 대사 <em class="tip">한 줄에 ‘이름: 대사’ · 2줄 이내</em></span><textarea class="inp" rows="3" data-sf="line" data-polish="1" placeholder="예: 준호: 문은 닫았는데.">' + esc(sc.line) + '</textarea></label>'
+      + '<label class="fld"><span>다음 화 궁금증 훅</span><textarea class="inp" rows="2" data-sf="hook" data-polish="1" placeholder="예: 문 틈으로 노란 불빛 하나가 스며든다.">' + esc(sc.hook) + '</textarea></label>'
+      + '</div>';
+  });
+  $('#sceneList').innerHTML = h || '<p class="hint">아직 장면이 없어요. ‘＋ 장면 추가’로 S1을 만들어 보세요.</p>';
+  $('#sceneCount').textContent = ep.scenes.length + '개';
+}
+function renderStep3() {
+  renderEpSelects();
+  var ep = curEp();
+  $('#epTitle').value = ep ? (ep.title || '') : '';
+  renderScenes();
+  $('#ms').value = ep ? (ep.manuscript || '') : '';
+  updateWriteMeta();
+}
+function updateWriteMeta() {
+  var w = W(), ep = curEp(); if (!ep) return;
+  var ms = ep.manuscript || '';
+  var all = arrOf(ms).length;
+  var noSpace = arrOf(ms.replace(/\s/g, '')).length;
+  var pct = Math.min(100, Math.round(all / TARGET * 100));
+  $('#charCount').textContent = fmt(all) + '자';
+  $('#charNoSpace').textContent = '공백 제외 ' + fmt(noSpace) + '자';
+  $('#pfill').style.width = pct + '%';
+  $('#pfill').className = pct >= 100 ? 'done' : '';
+  $('#pbar').setAttribute('aria-valuenow', pct);
+  $('#pmsg').textContent = pct >= 100
+    ? '✓ 1화 표준 3,000자 달성 (' + fmt(all) + '자)'
+    : '웹소설 1화 표준 3,000자까지 ' + pct + '% · ' + fmt(Math.max(0, TARGET - all)) + '자 남음';
+  var sync = $('#msSync');
+  var hasSc = ep.scenes.length > 0, built = String(ep.manuscript || '').trim().length > 0;
+  var synced = built && ep.builtHash === sceneHash(w, ep);
+  if (synced) { sync.textContent = '장면과 원고가 같아요'; sync.className = 'sync ok'; }
+  else if (built && hasSc) { sync.textContent = '장면이 바뀌었어요 — 다시 만들 수 있어요'; sync.className = 'sync warn'; }
+  else if (built && !hasSc) { sync.textContent = '직접 쓴 원고'; sync.className = 'sync ok'; }
+  else if (hasSc) { sync.textContent = '아직 원고가 없어요'; sync.className = 'sync warn'; }
+  else { sync.textContent = ''; sync.className = 'sync'; }
+  var rules = evaluateRules(w, ep);
+  $('#ruleChecks').innerHTML = rules.map(function (r) {
+    return '<li class="rc ' + (r.ok ? 'ok' : 'no') + '"><i aria-hidden="true">' + (r.ok ? '✓' : '!') + '</i><div><b>' + esc(r.title) + '</b><span>' + esc(r.detail) + '</span></div></li>';
+  }).join('');
+  $('#sceneCount').textContent = ep.scenes.length + '개';
+}
+var cvTab = 'novel';
+function renderConvert() {
+  if (!$('#cvOut')) return;
+  var w = W(), ep = curEp();
+  $$('.tabs .tab').forEach(function (b) {
+    var on = b.getAttribute('data-tab') === cvTab;
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+    b.classList.toggle('on', on);
+  });
+  $('#cvBase').innerHTML = ep ? ('<b>' + esc(epLabel(ep)) + '</b> 기준 · 회차를 바꾸면 STEP 3의 쓰는 회차도 함께 바뀝니다.') : '';
+  var out;
+  if (!ep) out = '회차가 없어요. STEP 2에서 회차를 추가해 주세요.';
+  else if (cvTab === 'novel') out = buildNovel(w, ep);
+  else if (cvTab === 'webtoon') out = buildConti(w, ep);
+  else out = buildScript(w, ep);
+  $('#cvOut').innerHTML = '<pre class="out' + (cvTab === 'novel' ? ' novel' : '') + '" id="cvText">' + esc(out) + '</pre>';
+  $('#cvCopy').disabled = !ep;
+}
+function refreshDerived() {
+  updateWorkStat();
+  updateLogline();
+  updateWriteMeta();
+  renderReport();
+  renderConvert();
+  syncExpandAll();
+}
+function renderAll() {
+  renderWorkCard();
+  renderStep1();
+  renderChars();
+  renderOutline();
+  renderStep3();
+  refreshDerived();
+}
+function selectEp(id) {
+  var w = W(); if (!findEp(w, id)) return;
+  w.selEp = id;
+  renderEpSelects();
+  var ep = curEp();
+  $('#epTitle').value = ep ? (ep.title || '') : '';
+  renderScenes();
+  $('#ms').value = ep ? (ep.manuscript || '') : '';
+  refreshDerived();
+  scheduleSave();
+}
+
+/* ════ 필드 반영 ════════════════════════════════════════════════════════ */
+function applyField(t) {
+  var w = W();
+  if (!t || !t.tagName) return false;
+  if (t.id === 'workTitle') { w.title = t.value; syncWorkOption(); return true; }
+  if (t.dataset && t.dataset.ll) { w.logline[t.dataset.ll] = t.value; return true; }
+  if (t.id === 'ending') { w.ending = t.value; return true; }
+  var cc = t.closest ? t.closest('.cc') : null;
+  if (cc && t.dataset.cf) {
+    var c = charOfSlot(w, cc.getAttribute('data-slot'));
+    if (c) { c[t.dataset.cf] = t.value; if (t.dataset.cf === 'name') syncCastNames(); }
+    return true;
+  }
+  var orow = t.closest ? t.closest('.orow') : null;
+  if (orow && t.dataset.ef) {
+    var ep0 = findEp(w, orow.getAttribute('data-id'));
+    if (ep0) { ep0[t.dataset.ef] = t.value; if (t.dataset.ef === 'title' || t.dataset.ef === 'stage') renderEpSelects(); }
+    return true;
+  }
+  if (t.id === 'epTitle') { var ep1 = curEp(); if (ep1) { ep1.title = t.value; renderEpSelects(); } return true; }
+  var scEl = t.closest ? t.closest('.sc') : null;
+  if (scEl) {
+    var sc = findScene(w, scEl.getAttribute('data-id'));
+    if (!sc) return false;
+    if (t.dataset.sf) { sc[t.dataset.sf] = t.value; return true; }
+    if (t.dataset.cast) {
+      var cast = [];
+      Array.prototype.forEach.call(scEl.querySelectorAll('input[data-cast]'), function (cb) { if (cb.checked) cast.push(cb.getAttribute('data-cast')); });
+      sc.cast = cast; return true;
+    }
+  }
+  if (t.id === 'ms') { var ep2 = curEp(); if (ep2) ep2.manuscript = t.value; return true; }
+  return false;
+}
+function syncCastNames() {
+  var w = W();
+  SLOTS.forEach(function (slot) {
+    var nm = charName(w, slot);
+    $$('[data-cast-name="' + slot + '"]').forEach(function (el) { el.textContent = nm; });
+  });
+}
+var composing = false;
+function polishField(t) {
+  if (!t || !t.dataset || t.dataset.polish !== '1') return;
+  if (composing) return;
+  if (!document.body.contains(t)) return;
+  var mode = t.dataset.polish;
+  var r = polish(t.value, mode === 'typo');
+  if (r.fixes > 0 && r.text !== t.value) {
+    t.value = r.text;
+    if (applyField(t)) { refreshDerived(); scheduleSave(); }
+    toast(mode === 'typo'
+      ? '오탈자 ' + r.fixes + '건을 자동으로 다듬었어요'
+      : '문장부호·오탈자 ' + r.fixes + '건을 자동으로 다듬었어요');
+  }
+}
+
+/* ════ 토글 · 상단 컨트롤 ══════════════════════════════════════════════ */
+function anyClosed() {
+  var all = $$('.tg');
+  for (var i = 0; i < all.length; i++) { if (!all[i].classList.contains('open')) return true; }
+  var man = $('#man'); if (man && man.getAttribute('data-open') !== '1') return true;
+  return false;
+}
+function syncExpandAll() {
+  var btn = $('#expandAll'), lbl = $('#expandAllT'); if (!btn) return;
+  var closed = anyClosed();
+  btn.setAttribute('aria-pressed', closed ? 'false' : 'true');
+  lbl.textContent = closed ? '모두 펼치기' : '모두 접기';
+  btn.setAttribute('aria-label', lbl.textContent);
+}
+function setTg(el, open) {
+  if (!el) return;
+  el.classList.toggle('open', !!open);
+  var h = el.querySelector('.tg-head'); if (h) h.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    var sec = el.getAttribute('data-sec');
+    if (sec === 's4') renderReport();
+    if (sec === 's5') renderConvert();
+    if (sec === 's3') updateWriteMeta();
+  }
+  syncExpandAll();
+  syncJump();
+}
+function setMan(open) {
+  var m = $('#man'); if (!m) return;
+  m.setAttribute('data-open', open ? '1' : '0');
+  var b = $('#manToggle'); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  syncExpandAll();
+  syncJump();
+}
+function openSec(sec) {
+  var el = document.querySelector('.tg[data-sec="' + sec + '"]'); if (!el) return;
+  setTg(el, true);
+  function go() {
+    var d = document.scrollingElement || document.documentElement;
+    var tb = document.querySelector('.top');
+    var off = (tb ? tb.getBoundingClientRect().bottom : 0) + 8;
+    var top = el.getBoundingClientRect().top + d.scrollTop - off;
+    scrollDocTo(top);
+  }
+  go();
+  /* 펼침 애니메이션(0.26s) 뒤 문서가 길어지므로 한 번 더 맞춘다 */
+  setTimeout(go, 330);
+}
+
+var fsVal = 17;
+function applyFs(v, save) {
+  fsVal = Math.max(16, Math.min(24, v));
+  document.documentElement.setAttribute('data-fs', String(fsVal));
+  $('#fsVal').textContent = String(fsVal);
+  $('#fsMinus').disabled = fsVal <= 16;
+  $('#fsPlus').disabled = fsVal >= 24;
+  if (save) { try { localStorage.setItem(LS_FS, String(fsVal)); } catch (e) {} }
+  syncJump();
+}
+try { var sf = parseInt(localStorage.getItem(LS_FS), 10); if (sf >= 16 && sf <= 24) fsVal = sf; } catch (e) {}
+
+/* ════ 토스트 · 복사 ════════════════════════════════════════════════════ */
+var toastTimer = null;
+function toast(msg) {
+  var el = $('#toast'); if (!el) return;
+  el.textContent = msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2200);
+}
+/* 복사 — 사용자가 누른 그 순간에 동기로 실행해야 아이폰 앱 화면에서도 통한다.
+   (최신 클립보드 API 는 아이폰 앱 화면에서 막혀 있어 쓰지 않는다. 안 되면 길게 눌러 선택해 복사하도록 안내) */
+function copyText(txt, okMsg) {
+  if (!txt) { toast('복사할 내용이 아직 없어요'); return; }
+  var ok = false;
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { ta.setSelectionRange(0, txt.length); } catch (e2) {}
+    ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+  } catch (e) { ok = false; }
+  if (ok) toast(okMsg || '복사했어요');
+  else toast('복사 버튼이 이 화면에서 막혀 있어요. 내용을 길게 눌러 선택해 복사해 주세요');
+}
+
+/* ════ 상하 이동 표준 v2 ════════════════════════════════════════════════ */
+var jumpRaf = 0;
+function scrollRoot() { return document.scrollingElement || document.documentElement; }
+function maxScroll() { var d = scrollRoot(); return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0)); }
+function syncJump() {
+  var d = scrollRoot(), max = maxScroll();
+  var t = $('#jumpTop'), b = $('#jumpBottom'); if (!t || !b) return;
+  t.disabled = d.scrollTop <= 2;
+  b.disabled = d.scrollTop >= max - 2;
+}
+function scrollDocTo(target) {
+  var d = scrollRoot(), max = maxScroll();
+  var to = Math.max(0, Math.min(Math.round(target), max));
+  var from = d.scrollTop;
+  if (jumpRaf) { if (window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (reduce || Math.abs(to - from) < 3) { d.scrollTop = to; syncJump(); return; }
+  var prevSB = d.style.scrollBehavior;
+  d.style.scrollBehavior = 'auto';
+  var dur = Math.min(460, 200 + Math.abs(to - from) * 0.04), t0 = 0;
+  function step(ts) {
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / dur);
+    var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+    d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));
+    if (p < 1) { jumpRaf = requestAnimationFrame(step); return; }
+    jumpRaf = 0;
+    d.style.scrollBehavior = prevSB;
+    d.scrollTop = to;
+    if (d.scrollTop > max) d.scrollTop = max;
+    syncJump();
+  }
+  jumpRaf = requestAnimationFrame(step);
+}
+
+/* ════ 작품 · 회차 · 장면 동작 ══════════════════════════════════════════ */
+var armedTimer = null;
+function armAndRun(el, fn, msg) {
+  if (el.classList.contains('armed')) {
+    clearTimeout(armedTimer); el.classList.remove('armed'); fn(); return;
+  }
+  $$('.armed').forEach(function (x) { x.classList.remove('armed'); });
+  el.classList.add('armed');
+  armedTimer = setTimeout(function () { el.classList.remove('armed'); }, 2800);
+  toast(msg);
+}
+function renumber(w) { w.episodes.forEach(function (e, i) { e.no = i + 1; }); }
+
+function addEpisode() {
+  var w = W(); var n = w.episodes.length + 1;
+  var stage = n <= 3 ? '기' : n <= 6 ? '승' : n <= 9 ? '전' : '결';
+  var ep = { id: uid('e'), no: n, title: '', stage: stage, summary: '', scenes: [], manuscript: '', builtHash: '' };
+  w.episodes.push(ep);
+  if (!w.selEp) w.selEp = ep.id;
+  renderOutline(); renderStep3(); refreshDerived(); scheduleSave();
+  toast(n + '화를 추가했어요');
+}
+function deleteEpisode(id) {
+  var w = W(); var idx = -1;
+  w.episodes.forEach(function (e, i) { if (e.id === id) idx = i; });
+  if (idx < 0) return;
+  w.episodes.splice(idx, 1);
+  renumber(w);
+  if (!w.episodes.some(function (e) { return e.id === w.selEp; })) w.selEp = w.episodes[0] ? w.episodes[0].id : '';
+  renderOutline(); renderStep3(); refreshDerived(); scheduleSave();
+  toast('회차를 삭제했어요');
+}
+function moveEpisode(id, dir) {
+  var w = W(); var idx = -1;
+  w.episodes.forEach(function (e, i) { if (e.id === id) idx = i; });
+  var j = idx + dir;
+  if (idx < 0 || j < 0 || j >= w.episodes.length) return;
+  var tmp = w.episodes[idx]; w.episodes[idx] = w.episodes[j]; w.episodes[j] = tmp;
+  renumber(w);
+  renderOutline(); renderStep3(); refreshDerived(); scheduleSave();
+}
+function addScene() {
+  var ep = curEp(); if (!ep) return;
+  var last = ep.scenes[ep.scenes.length - 1];
+  var sc = { id: uid('s'), place: '', time: last ? last.time : '밤', cast: ['hero'], action: '', line: '', hook: '' };
+  ep.scenes.push(sc);
+  renderScenes(); refreshDerived(); scheduleSave();
+  toast('S' + ep.scenes.length + ' 장면을 추가했어요');
+  var cards = $$('#sceneList .sc'); if (cards.length) cards[cards.length - 1].scrollIntoView({ block: 'nearest' });
+}
+function buildMsFromScenes() {
+  var w = W(), ep = curEp(); if (!ep) return;
+  if (!ep.scenes.length) { toast('먼저 장면을 추가해 주세요'); return; }
+  ep.manuscript = buildManuscript(w, ep);
+  ep.builtHash = sceneHash(w, ep);
+  $('#ms').value = ep.manuscript;
+  refreshDerived(); scheduleSave();
+  toast('장면 ' + ep.scenes.length + '개를 원고로 합쳤어요 (' + fmt(arrOf(ep.manuscript).length) + '자)');
+}
+function polishMsNow() {
+  var ep = curEp(); if (!ep) return;
+  var r = polish(ep.manuscript || '');
+  if (!r.text) { toast('다듬을 원고가 없어요'); return; }
+  ep.manuscript = r.text; $('#ms').value = r.text;
+  refreshDerived(); scheduleSave();
+  toast(r.fixes > 0 ? '문장부호·오탈자 ' + r.fixes + '건을 다듬었어요' : '다듬을 문장부호나 오탈자가 없어요');
+}
+function newWork() {
+  var w = normalizeWork({
+    id: uid('w'), title: '새 작품', genre: '', logline: { hero: '', event: '', goal: '', clash: '' }, ending: '',
+    chars: SLOTS.map(function (slot) { return { slot: slot }; }),
+    episodes: [1, 2, 3, 4].map(function (n) { return { no: n, title: '', stage: n <= 2 ? '기' : n === 3 ? '전' : '결', summary: '' }; })
+  });
+  state.works.push(w); state.cur = w.id;
+  renderAll(); saveNow();
+  toast('새 작품을 만들었어요. STEP 1부터 채워 보세요');
+  openSec('s1');
+}
+function deleteWork() {
+  var w = W(); var idx = state.works.indexOf(w);
+  if (state.works.length <= 1) { toast('마지막 작품은 지울 수 없어요. 새 작품을 먼저 만들어 주세요'); return; }
+  state.works.splice(idx, 1);
+  state.cur = state.works[Math.max(0, idx - 1)].id;
+  renderAll(); saveNow();
+  toast('작품을 지웠어요');
+}
+
+/* ════ JSON 백업 · 불러오기 ══════════════════════════════════════════════ */
+function backupJson(onlyCur) {
+  var data = onlyCur ? W() : { app: 'story-studio', version: 1, works: state.works };
+  $('#bkArea').value = JSON.stringify(data);
+  toast(onlyCur ? '현재 작품을 JSON으로 만들었어요' : '전체 작품을 JSON으로 만들었어요');
+}
+function importJson() {
+  var txt = String($('#bkArea').value || '').trim();
+  if (!txt) { toast('불러올 JSON을 상자에 붙여 넣어 주세요'); return; }
+  var data;
+  try { data = JSON.parse(txt); } catch (e) { toast('JSON 모양이 올바르지 않아요'); return; }
+  var arr = Array.isArray(data) ? data : (data && Array.isArray(data.works) ? data.works : (data && Array.isArray(data.episodes) ? [data] : []));
+  var added = 0, lastId = '';
+  arr.forEach(function (raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.episodes)) return;
+    var copy = JSON.parse(JSON.stringify(raw));
+    copy.id = uid('w');
+    copy.episodes.forEach(function (e) { e.id = uid('e'); (e.scenes || []).forEach(function (s) { s.id = uid('s'); }); });
+    copy.selEp = '';
+    normalizeWork(copy);
+    state.works.push(copy); added++; lastId = copy.id;
+  });
+  if (!added) { toast('작품 데이터를 찾지 못했어요 (episodes가 있는 JSON이어야 해요)'); return; }
+  state.cur = lastId;
+  renderAll(); saveNow();
+  toast('작품 ' + added + '편을 불러왔어요');
+}
+
+/* ════ 이벤트 연결 ══════════════════════════════════════════════════════ */
+document.addEventListener('input', function (e) {
+  var t = e.target;
+  if (!t || !t.matches) return;
+  if (t.id === 'bkArea') return;
+  if (applyField(t)) { refreshDerived(); scheduleSave(); }
+});
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.matches) return;
+  if (t.id === 'workSel') { state.cur = t.value; renderAll(); saveNow(); return; }
+  if (t.id === 'epSel' || t.id === 'cvEpSel') { selectEp(t.value); return; }
+  if (t.id === 'bkArea') return;
+  if (applyField(t)) { refreshDerived(); scheduleSave(); }
+});
+document.addEventListener('compositionstart', function () { composing = true; }, true);
+document.addEventListener('compositionend', function () { composing = false; }, true);
+document.addEventListener('blur', function (e) {
+  var t = e.target;
+  if (!t || !t.dataset || t.dataset.polish !== '1') return;
+  if (composing) return;
+  setTimeout(function () { polishField(t); }, 0);
+}, true);
+
+document.addEventListener('click', function (e) {
+  var t = e.target; if (!t || !t.closest) return;
+
+  var gb = t.closest('#genreChips [data-genre]');
+  if (gb) {
+    var w = W(); w.genre = gb.getAttribute('data-genre');
+    $$('#genreChips [data-genre]').forEach(function (b) { b.setAttribute('aria-pressed', b === gb ? 'true' : 'false'); });
+    updateLogline(); scheduleSave(); return;
+  }
+  var go = t.closest('.flow [data-go]');
+  if (go) { openSec(go.getAttribute('data-go')); return; }
+
+  var ab = t.closest('[data-act]');
+  if (ab) {
+    var act = ab.getAttribute('data-act');
+    var ep = curEp(); var w2 = W();
+    if (act === 'epDel') { armAndRun(ab, function () { deleteEpisode(ab.closest('.orow').getAttribute('data-id')); }, '한 번 더 누르면 이 회차를 지웁니다'); return; }
+    if (act === 'epUp') { moveEpisode(ab.closest('.orow').getAttribute('data-id'), -1); return; }
+    if (act === 'epDown') { moveEpisode(ab.closest('.orow').getAttribute('data-id'), 1); return; }
+    if (!ep) return;
+    var scEl = ab.closest('.sc'); if (!scEl) return;
+    var sid = scEl.getAttribute('data-id'); var idx = -1;
+    ep.scenes.forEach(function (s, i) { if (s.id === sid) idx = i; });
+    if (act === 'scDel') { if (idx >= 0) ep.scenes.splice(idx, 1); renderScenes(); refreshDerived(); scheduleSave(); return; }
+    if (act === 'scUp' || act === 'scDown') {
+      var j = idx + (act === 'scUp' ? -1 : 1);
+      if (idx >= 0 && j >= 0 && j < ep.scenes.length) { var tmp = ep.scenes[idx]; ep.scenes[idx] = ep.scenes[j]; ep.scenes[j] = tmp; }
+      renderScenes(); refreshDerived(); scheduleSave(); return;
+    }
+  }
+  var tb = t.closest('.tabs .tab');
+  if (tb) { cvTab = tb.getAttribute('data-tab'); renderConvert(); return; }
+});
+
+$('#expandAll').addEventListener('click', function () {
+  var closed = anyClosed();
+  $$('.tg').forEach(function (el) { setTg(el, closed); });
+  setMan(closed);
+  toast(closed ? '모두 펼쳤어요' : '모두 접었어요');
+});
+$$('.tg .tg-head').forEach(function (h) {
+  h.addEventListener('click', function () {
+    var tg = h.parentElement;
+    setTg(tg, !tg.classList.contains('open'));
+  });
+});
+$('#manToggle').addEventListener('click', function () {
+  setMan($('#man').getAttribute('data-open') !== '1');
+});
+$('#fsMinus').addEventListener('click', function () { applyFs(fsVal - 1, true); });
+$('#fsPlus').addEventListener('click', function () { applyFs(fsVal + 1, true); });
+$('#newWork').addEventListener('click', newWork);
+$('#delWork').addEventListener('click', function () { var b = this; armAndRun(b, deleteWork, '한 번 더 누르면 이 작품을 지웁니다'); });
+$('#addEp').addEventListener('click', addEpisode);
+$('#addScene').addEventListener('click', addScene);
+$('#buildMs').addEventListener('click', buildMsFromScenes);
+$('#polishMs').addEventListener('click', polishMsNow);
+$('#msCopy').addEventListener('click', function () { var ep = curEp(); copyText(ep ? String(ep.manuscript || '').trim() : '', '원고를 복사했어요'); });
+$('#llCopy').addEventListener('click', function () { copyText(joinLogline(W()), '로그라인을 복사했어요'); });
+$('#cvCopy').addEventListener('click', function () {
+  var el = $('#cvText'); if (!el) { toast('복사할 내용이 없어요'); return; }
+  copyText(el.textContent, (cvTab === 'novel' ? '소설 원고' : cvTab === 'webtoon' ? '웹툰 콘티' : '영화 시나리오') + '를 복사했어요');
+});
+$('#bkAll').addEventListener('click', function () { backupJson(false); });
+$('#bkCur').addEventListener('click', function () { backupJson(true); });
+$('#bkCopy').addEventListener('click', function () { copyText($('#bkArea').value, '백업 JSON을 복사했어요'); });
+$('#bkImport').addEventListener('click', importJson);
+$('#jumpTop').addEventListener('click', function () { scrollDocTo(0); });
+$('#jumpBottom').addEventListener('click', function () { scrollDocTo(maxScroll()); });
+window.addEventListener('scroll', syncJump, { passive: true });
+window.addEventListener('resize', syncJump);
+if (window.ResizeObserver) new ResizeObserver(syncJump).observe(document.body);
+
+/* ════ 시작 ══════════════════════════════════════════════════════════════ */
+renderAll();
+applyFs(fsVal, false);
+if (freshSeed) saveNow(); else { var d0 = new Date(); $('#saveState').textContent = '불러오는 중…'; }
+syncExpandAll();
+syncJump();
+setTimeout(syncJump, 350);
+
+window.StoryStudio = { polish: polish, joinLogline: joinLogline, state: function () { return state; } };
+})();
+</script>
+<!-- vman:start 🔊 음성 매뉴얼 (전 앱·미니앱 공통 표준 · 2026-12-17) -->
+<style>
+.vman-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.62rem 0 .1rem}
+.vman-btn{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:2.4rem;
+  padding:.5rem .95rem;border:1.5px solid #C9B98F;border-radius:999px;
+  background:#FFFDF6;color:#4A3A16;font-family:inherit;font-size:.8rem;font-weight:800;line-height:1.15;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;word-break:keep-all;
+}
+.vman-btn:active{transform:translateY(1px)}
+.vman-btn:focus-visible{outline:3px solid #D9CBA4;outline-offset:2px}
+.vman-btn[data-on="1"]{background:#4A3A16;border-color:#4A3A16;color:#FFFDF6}
+.vman-ico{font-size:.92rem;line-height:1}
+.vman-note{
+  flex:1 1 100%;margin:.1rem 0 0;padding:.44rem .6rem;
+  font-size:.76rem;font-weight:700;line-height:1.5;color:#8A5A2B;word-break:keep-all;
+  background:#FDF1E3;border:1px solid #F0D6BC;border-radius:.7rem;
+}
+.vman-note[hidden]{display:none}
+</style>
+<script>
+;(function () {
+  'use strict';
+  if (typeof document === 'undefined') return;
+
+  /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
+  var TX = {
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web." },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.' }
+  };
+  var VOICE = {
+    ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
+    es: 'es-ES', fr: 'fr-FR', de: 'de-DE', vi: 'vi-VN', th: 'th-TH', id: 'id-ID',
+    pt: 'pt-BR', it: 'it-IT', ru: 'ru-RU', ar: 'ar-SA', hi: 'hi-IN', mn: 'mn-MN'
+  };
+
+  /* 한국어 단일 앱은 data-vman-lang="ko" 로 고정 */
+  var FIX = document.documentElement.getAttribute('data-vman-lang') || '';
+
+  function key() {
+    var l = FIX || document.documentElement.getAttribute('lang') || 'ko';
+    if (TX[l]) return l;
+    var low = String(l).toLowerCase();
+    if (low === 'zh-tw' || low === 'zh-hk' || low === 'zh-hant') return 'zh-TW';
+    var base = low.split('-')[0];
+    for (var k in TX) { if (k.toLowerCase() === base) return k; }
+    return 'ko';
+  }
+  function T() { return TX[key()] || TX.ko; }
+  function sayLang() { return VOICE[key()] || 'ko-KR'; }
+
+  function supported() {
+    try {
+      return !!(window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function');
+    } catch (e) { return false; }
+  }
+
+  /* ── 설명서 글 뽑기 (렌더링과 무관하게 텍스트 노드로) ────────────── */
+  function grab(root) {
+    var out = [];
+    (function walk(n) {
+      if (!n) return;
+      if (n.nodeType === 3) { out.push(n.nodeValue); return; }
+      if (n.nodeType !== 1) return;
+      var tag = n.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') return;
+      if (n.classList && (n.classList.contains('vman-bar') || n.classList.contains('man-no') || n.classList.contains('man-qmk'))) return;
+      var block = /^(LI|P|DT|DD|DIV|OL|UL|DL|H1|H2|H3|H4|H5|H6|SECTION|TABLE|TR|BR)$/.test(tag);
+      if (block) out.push('\n');
+      for (var c = n.firstChild; c; c = c.nextSibling) walk(c);
+      if (block) out.push('\n');
+    })(root);
+
+    var text = out.join('').replace(/[\s\u00a0]+/g, ' ');
+    var lines = [];
+    text.split('\n').forEach(function (s) {
+      s = s.replace(/^[\s·•\-–—]+/, '').replace(/\s+$/, '').trim();
+      if (s) lines.push(s);
+    });
+    /* 긴 줄은 문장 단위로 나눠 엔진 한도에서 잘리지 않게 */
+    var chunks = [];
+    lines.forEach(function (line) {
+      while (line.length > 180) {
+        var cut = Math.max(line.lastIndexOf('. ', 180), line.lastIndexOf('。', 180), line.lastIndexOf('؟ ', 180), line.lastIndexOf('! ', 180));
+        if (cut < 60) cut = 180;
+        chunks.push(line.slice(0, cut + 1).trim());
+        line = line.slice(cut + 1).trim();
+      }
+      if (line) chunks.push(line);
+    });
+    return chunks;
+  }
+
+  function pickVoice(code) {
+    try {
+      var list = window.speechSynthesis.getVoices() || [];
+      var want = code.toLowerCase(), base = want.split('-')[0];
+      for (var i = 0; i < list.length; i++) { if (String(list[i].lang || '').toLowerCase() === want) return list[i]; }
+      for (var j = 0; j < list.length; j++) { if (String(list[j].lang || '').toLowerCase().split('-')[0] === base) return list[j]; }
+    } catch (e) {}
+    return null;
+  }
+
+  /* ── 상태 ──────────────────────────────────────────────────────── */
+  var cur = { btn: null, note: null, token: 0, timer: 0, started: false, watchdog: 0 };
+
+  function paint(btn) {
+    var t = T();
+    var tx = btn.querySelector('.vman-tx'), ico = btn.querySelector('.vman-ico');
+    var on = btn.getAttribute('data-on') === '1';
+    if (tx) tx.textContent = on ? t.stop : t.listen;
+    if (ico) ico.textContent = on ? '⏹' : '🔊';
+    btn.setAttribute('aria-label', (on ? '⏹ ' : '🔊 ') + (on ? t.stop : t.listen));
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function relabelAll() {
+    var list = document.querySelectorAll('.vman-btn');
+    for (var i = 0; i < list.length; i++) paint(list[i]);
+    var notes = document.querySelectorAll('.vman-note');
+    for (var j = 0; j < notes.length; j++) { if (!notes[j].hidden) notes[j].textContent = T().no; }
+  }
+
+  function clearTimers() {
+    if (cur.timer) { clearTimeout(cur.timer); cur.timer = 0; }
+    if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; }
+  }
+
+  function reset(btn) {
+    if (!btn) return;
+    btn.setAttribute('data-on', '0');
+    paint(btn);
+  }
+
+  function stop(keepNote) {
+    cur.token++;
+    clearTimers();
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    if (cur.btn) reset(cur.btn);
+    cur.btn = null; cur.note = null; cur.started = false;
+    if (!keepNote) {
+      var notes = document.querySelectorAll('.vman-note');
+      for (var i = 0; i < notes.length; i++) notes[i].hidden = true;
+    }
+  }
+
+  function unsupported(btn, note) {
+    stop(false);
+    if (note) { note.textContent = T().no; note.hidden = false; }
+    if (btn) reset(btn);
+  }
+
+  function start(btn, note, panel) {
+    var chunks = grab(panel);
+    if (!chunks.length) return;
+    cur.btn = btn; cur.note = note; cur.started = false;
+    var my = ++cur.token;
+    var code = sayLang(), voice = pickVoice(code), i = 0;
+
+    btn.setAttribute('data-on', '1');
+    paint(btn);
+    if (note) note.hidden = true;
+
+    cur.watchdog = setTimeout(function () {
+      if (my !== cur.token) return;
+      var sy = window.speechSynthesis;
+      if (!cur.started && !(sy && (sy.speaking || sy.pending))) unsupported(btn, note);
+    }, 2500);
+
+    function next() {
+      if (my !== cur.token) return;
+      if (i >= chunks.length) { stop(false); return; }
+      var u;
+      try { u = new window.SpeechSynthesisUtterance(chunks[i++]); }
+      catch (e) { unsupported(btn, note); return; }
+      u.lang = code;
+      if (voice) u.voice = voice;
+      u.rate = 0.95; u.pitch = 1; u.volume = 1;
+      u.onstart = function () { cur.started = true; if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = 0; } };
+      u.onend = function () { if (my !== cur.token) return; cur.timer = setTimeout(next, 110); };
+      u.onerror = function (ev) {
+        if (my !== cur.token) return;
+        var err = (ev && ev.error) || '';
+        if (err === 'interrupted' || err === 'canceled') return;
+        unsupported(btn, note);
+      };
+      try { window.speechSynthesis.speak(u); }
+      catch (e) { unsupported(btn, note); }
+    }
+    next();
+  }
+
+  /* ── 버튼 심기 ─────────────────────────────────────────────────── */
+  function inject() {
+    var panels = document.querySelectorAll('.man-panel, .manb');
+    for (var i = 0; i < panels.length; i++) {
+      (function (panel) {
+        if (panel.querySelector('.vman-bar')) return;
+        var bar = document.createElement('div');
+        bar.className = 'vman-bar';
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'vman-btn'; btn.setAttribute('data-on', '0');
+        var ico = document.createElement('span');
+        ico.className = 'vman-ico'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '🔊';
+        var tx = document.createElement('span');
+        tx.className = 'vman-tx'; tx.textContent = T().listen;
+        btn.appendChild(ico); btn.appendChild(tx);
+        btn.setAttribute('aria-label', '🔊 ' + T().listen);
+        btn.setAttribute('aria-pressed', 'false');
+
+        var note = document.createElement('p');
+        note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
+        note.textContent = T().no;
+
+        bar.appendChild(btn); bar.appendChild(note);
+        panel.insertBefore(bar, panel.firstChild);
+        paint(btn);
+
+        btn.addEventListener('click', function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (btn.getAttribute('data-on') === '1') { stop(false); return; }
+          stop(true);
+          if (!supported()) { unsupported(btn, note); return; }
+          start(btn, note, panel);
+        });
+
+        /* 토글이 닫히면 즉시 정지 */
+        if (window.MutationObserver) {
+          new MutationObserver(function () {
+            if (panel.hasAttribute('hidden') && cur.btn === btn) stop(false);
+          }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+        }
+      })(panels[i]);
+    }
+  }
+
+  /* ── 정지 조건: 토글 누름 · 페이지 닫힘 · 탭 전환 ──────────────── */
+  document.addEventListener('click', function (ev) {
+    if (!cur.btn) return;
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('.vman-btn')) return;
+    if (t.closest('.man-head, .manh, .tg-head, [aria-controls]')) stop(false);
+  }, true);
+
+  window.addEventListener('pagehide', function () { stop(false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') stop(false);
+  });
+  window.addEventListener('beforeunload', function () { stop(false); });
+
+  /* ── 언어 전환 시 문구 갱신 ───────────────────────────────────── */
+  if (window.MutationObserver) {
+    new MutationObserver(function () { relabelAll(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  window.VoiceManual = {
+    refresh: function () { inject(); relabelAll(); },
+    stop: function () { stop(false); }
+  };
+
+  function boot() { inject(); relabelAll(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+<!-- vman:end -->
+</body>
+</html>
