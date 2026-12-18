@@ -433,6 +433,31 @@
   .intro-tog { margin-top: 2px; }
   .intro-tog > summary, .disc-tog > summary { padding: 9px 12px; min-height: 44px; }
   .intro-tog .tog-body .lead { margin: 0; font-size: 14px; }
+
+  /* 우측 하단 상하 이동 (⌃ Top / ⌄ Bottom) — 개발 표준 2-1 스크롤 표준 v2 */
+  .jump {
+    position: fixed; z-index: 190; right: 5px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .jbtn {
+    width: 40px; height: 38px; border-radius: 13px;
+    border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.9);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    color: var(--navy); font-family: inherit; font-size: 0.54rem; font-weight: 800;
+    letter-spacing: 0.02em; line-height: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+    box-shadow: 0 6px 16px rgba(23, 26, 33, 0.14); cursor: pointer; padding: 0;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .jbtn svg { width: 13px; height: 13px; display: block; }
+  .jbtn:active { transform: scale(0.93); }
+  .jbtn[disabled] { opacity: 0.28; cursor: default; }
+  .jbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (min-width: 720px) { .jump { right: 14px; } }
+  /* 고정 버튼이 마지막 문구(해시태그)를 덮지 않을 만큼만 하단 여백 확보 */
+  .picks-foot { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 </style><script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1272,6 +1297,18 @@
   <div class="tx pf-copy" style="margin-top:6px;">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
   <span class="tags">#피클스튜디오 #피클AI #AI비서 #ThinkAndImagine #1인기업 #소상공인AI #공동구매 #매장장비 #업무도구 #생활꿀템 #AI활용법 #업무자동화</span>
 </footer>
+
+<!-- 우측 하단 상하 이동 (⌃ Top / ⌄ Bottom) — 개발 표준 2-1 스크롤 표준 v2 -->
+<div class="jump" id="jump">
+  <button class="jbtn" id="jumpTop" type="button" aria-label="Top" title="Top">
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 7.8 6 3.8l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Top</span>
+  </button>
+  <button class="jbtn" id="jumpBottom" type="button" aria-label="Bottom" title="Bottom">
+    <span>Bottom</span>
+    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</div>
 <script>
 /* 어필리에이터 정책 — 상품 데이터·유효기간·유입 경로 처리
    ① 유효기간: 1호 mandou 2026-12-13 + 7일 = 2026-12-20, 2호 water 2026-12-16 + 7일 = 2026-12-23(한국시간). 만료일이 지나면 '마감'으로 전환하고 링크를 잠급니다. 만료 하루 전(1호 2026-12-19, 2호 2026-12-22) 알림은 피클이 아침 브리핑에서 확인합니다.
@@ -1562,6 +1599,58 @@
   }
   openHash();
   window.addEventListener("hashchange", openHash);
+})();
+</script>
+<script>
+/* 상하 이동 Top/Bottom — 개발 표준 2-1 스크롤 표준 v2 (2026-12-13)
+   ① 목표를 실제 최대 스크롤로 클램프 ② 엔진 smooth 대신 rAF로 직접 이동
+   ③ 도착 후 0~max로 재클램프 ④ ResizeObserver로 토글 펼침·접힘 시 버튼 상태 동기화 */
+(function () {
+  "use strict";
+  var topBtn = document.getElementById("jumpTop");
+  var botBtn = document.getElementById("jumpBottom");
+  if (!topBtn || !botBtn) return;
+  function scrollRoot() { return document.scrollingElement || document.documentElement; }
+  function maxScroll() {
+    var d = scrollRoot();
+    return Math.max(0, d.scrollHeight - (d.clientHeight || window.innerHeight || 0));
+  }
+  var jumpRaf = 0;
+  function syncJump() {
+    var d = scrollRoot(), max = maxScroll();
+    topBtn.disabled = d.scrollTop <= 2;
+    botBtn.disabled = d.scrollTop >= max - 2;
+  }
+  function scrollDocTo(target) {
+    var d = scrollRoot(), max = maxScroll();
+    var to = Math.max(0, Math.min(Math.round(target), max));   // ① 클램프
+    var from = d.scrollTop;
+    if (jumpRaf) { if (window.cancelAnimationFrame) window.cancelAnimationFrame(jumpRaf); else clearTimeout(jumpRaf); jumpRaf = 0; }
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || Math.abs(to - from) < 3) { d.scrollTop = to; syncJump(); return; }
+    var prevSB = d.style.scrollBehavior;
+    d.style.scrollBehavior = 'auto';
+    var dur = Math.min(460, 200 + Math.abs(to - from) * .04), t0 = 0;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      var e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      d.scrollTop = Math.max(0, Math.min(max, from + (to - from) * e));   // ② rAF 이동
+      if (p < 1) { jumpRaf = requestAnimationFrame(step); return; }
+      jumpRaf = 0;
+      d.style.scrollBehavior = prevSB;
+      d.scrollTop = to;
+      if (d.scrollTop > max) d.scrollTop = max;   // ③ 도착 후 재클램프
+      syncJump();
+    }
+    jumpRaf = requestAnimationFrame(step);
+  }
+  topBtn.addEventListener('click', function () { scrollDocTo(0); });
+  botBtn.addEventListener('click', function () { scrollDocTo(maxScroll()); });   // scrollHeight가 아니라 max
+  window.addEventListener('scroll', syncJump, { passive: true });
+  window.addEventListener('resize', syncJump);
+  if (window.ResizeObserver) { new ResizeObserver(syncJump).observe(document.body); }   // ④ 토글 펼침 대응
+  syncJump();
 })();
 </script>
 </body>
