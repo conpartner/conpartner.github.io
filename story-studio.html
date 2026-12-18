@@ -1355,7 +1355,16 @@ function renderStep3() {
   updateWriteMeta();
 }
 function updateWriteMeta() {
-  var w = W(), ep = curEp(); if (!ep) return;
+  var w = W(), ep = curEp();
+  if (!ep) {
+    $('#charCount').textContent = '0자'; $('#charNoSpace').textContent = '공백 제외 0자';
+    $('#pfill').style.width = '0%'; $('#pbar').setAttribute('aria-valuenow', '0');
+    $('#pmsg').textContent = '웹소설 1화 표준 3,000자까지 0%';
+    $('#msSync').textContent = ''; $('#msSync').className = 'sync';
+    $('#sceneCount').textContent = '0개';
+    $('#ruleChecks').innerHTML = '<li class="rc no"><i aria-hidden="true">!</i><div><b>점검할 회차가 없어요</b><span>STEP 2의 회차 목차에서 ‘＋ 회차 추가’를 눌러 주세요.</span></div></li>';
+    return;
+  }
   var ms = ep.manuscript || '';
   var all = arrOf(ms).length;
   var noSpace = arrOf(ms.replace(/\s/g, '')).length;
