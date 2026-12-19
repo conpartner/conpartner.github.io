@@ -1267,7 +1267,28 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     </div>
   </section>
 
-  <footer class="foot">
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=expense-diary&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">매장 비품·소모품 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<footer class="foot">
     <p class="fbrand">피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
     <nav class="flinks" aria-label="피클 스튜디오 연락처">
       <a id="footMail" href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a>
@@ -1314,7 +1335,7 @@ var PERIODS = ['day','week','month','quarter','half','year'];
 
 /* ── 문구 ────────────────────────────────────────────────── */
 var I18N = {
-ko:{
+ko:{"picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·소모품 특가 보기", 
  appName:'지출일기',
  intro:'1인기업이나 소상공인의 비용 지출을 놓치지 않고 매일 일기처럼 입력하고 관리',
  goal:'지출 내역 작성을 잊어버리고 누락하거나 수기로 작성 시 오류 등을 줄이고 쉽게 관리',
@@ -1379,7 +1400,7 @@ ko:{
  bulkDel:'선택 삭제 ({n}건)',
  bulkAsk:'선택한 {n}건을 삭제할까요?',
  bulkDone:'선택한 {n}건을 삭제했습니다', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'},
-en:{
+en:{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & consumables", 
  appName:'Expense Diary',
  intro:'Record and manage every expense like a daily diary, so a one-person business or small shop misses nothing',
  goal:'Fewer forgotten entries and hand-written mistakes, with spending that stays easy to manage',
@@ -1444,7 +1465,7 @@ en:{
  bulkDel:'Delete selected ({n})',
  bulkAsk:'Delete the {n} selected entries?',
  bulkDone:'Deleted {n} selected entries', statsNote: 'Visitor counts are collected anonymously without cookies.'},
-ja:{
+ja:{"picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・消耗品の特価を見る", 
  appName:'支出ダイアリー',
  intro:'ひとり起業家や小規模事業者の支出を、毎日日記のように記録して管理',
  goal:'記入漏れや手書きのミスを減らし、支出管理をかんたんに',
@@ -1509,7 +1530,7 @@ ja:{
  bulkDel:'選択を削除（{n}件）',
  bulkAsk:'選択した{n}件を削除しますか？',
  bulkDone:'選択した{n}件を削除しました', statsNote: '訪問数はクッキーを使わず匿名で集計します。'},
-zh:{
+zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与耗材特价", 
  appName:'支出日记',
  intro:'让一人企业和小微商户像写日记一样每天记录支出，不漏一笔',
  goal:'减少漏记和手写错误，让支出管理更省心',
@@ -1574,7 +1595,7 @@ zh:{
  bulkDel:'删除所选（{n}条）',
  bulkAsk:'要删除选中的 {n} 条吗？',
  bulkDone:'已删除选中的 {n} 条', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'},
-"zh-TW":{
+"zh-TW":{"picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與耗材特價", 
  appName:"支出日記", intro:"一人公司或小微商家不漏記每筆費用，像日記一樣每天記錄與管理", goal:"減少漏記支出或手寫錯誤，讓管理更輕鬆", goalLab:"目標", langLab:"語言",
  expandAll:"全部展開", expandAllOff:"全部收合", todayLab:"今天", sumLab:"合計",
  entryHead:"支出記錄", sec1:"支出品項與金額", sec1Meta:"必填", sec2:"支出週期", sec3:"支出目的與用途",
@@ -1611,7 +1632,7 @@ zh:{
  bulkDel:'刪除所選（{n}筆）',
  bulkAsk:'要刪除選取的 {n} 筆嗎？',
  bulkDone:'已刪除選取的 {n} 筆', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'},
-es:{
+es:{"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y consumibles", 
  appName:"Diario de gastos",
  intro:"Anota y gestiona cada gasto como un diario, para que un negocio unipersonal o una pequeña tienda no pierda ninguno",
  goal:"Menos gastos olvidados y menos errores al escribir a mano, con un control sencillo", goalLab:"Objetivo",
@@ -1667,7 +1688,7 @@ es:{
  bulkDel:'Borrar seleccionados ({n})',
  bulkAsk:'¿Borrar los {n} registros seleccionados?',
  bulkDone:'Se borraron {n} registros', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'},
-fr:{
+fr:{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les consommables", 
  appName:"Journal des dépenses",
  intro:"Notez et gérez chaque dépense comme un journal, pour qu'une entreprise individuelle ou un petit commerce n'en oublie aucune",
  goal:"Moins d'oublis et moins d'erreurs de saisie, avec des dépenses faciles à gérer", goalLab:"Objectif",
@@ -1722,7 +1743,7 @@ fr:{
  bulkDel:'Supprimer la sélection ({n})',
  bulkAsk:'Supprimer les {n} entrées sélectionnées ?',
  bulkDone:'{n} entrées supprimées', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'},
-de:{
+de:{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Verbrauchsmaterial", 
  appName:"Ausgabentagebuch",
  intro:"Erfassen und verwalten Sie jede Ausgabe wie in einem Tagebuch, damit Einzelunternehmen und kleine Läden nichts übersehen",
  goal:"Weniger vergessene Ausgaben und weniger Fehler beim Abschreiben, einfach zu verwalten", goalLab:"Ziel",
@@ -1776,7 +1797,7 @@ de:{
  bulkDel:'Auswahl löschen ({n})',
  bulkAsk:'Die {n} ausgewählten Einträge löschen?',
  bulkDone:'{n} Einträge gelöscht', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'},
-vi:{
+vi:{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật tư cửa hàng", 
  appName:"Nhật ký chi tiêu",
  intro:"Ghi và quản lý từng khoản chi như một cuốn nhật ký, để hộ kinh doanh một người hay cửa hàng nhỏ không bỏ sót khoản nào",
  goal:"Ít quên khoản chi và ít sai khi ghi tay hơn, quản lý nhẹ nhàng", goalLab:"Mục tiêu", langLab:"Ngôn ngữ",
@@ -1830,7 +1851,7 @@ vi:{
  bulkDel:'Xóa mục đã chọn ({n})',
  bulkAsk:'Xóa {n} mục đã chọn?',
  bulkDone:'Đã xóa {n} mục', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'},
-th:{
+th:{"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และวัสดุสิ้นเปลืองร้าน", 
  appName:"บันทึกค่าใช้จ่าย",
  intro:"บันทึกและจัดการทุกค่าใช้จ่ายเหมือนไดอารี่รายวัน ธุรกิจคนเดียวหรือร้านเล็กจะไม่หลุดค่าใช้จ่ายใด",
  goal:"ลืมบันทึกน้อยลง ผิดพลาดจากการจดมือน้อยลง และจัดการได้ง่าย", goalLab:"เป้าหมาย", langLab:"ภาษา",
@@ -1880,7 +1901,7 @@ th:{
  bulkDel:'ลบที่เลือก ({n})',
  bulkAsk:'ลบ {n} รายการที่เลือกหรือไม่',
  bulkDone:'ลบแล้ว {n} รายการ', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'},
-id:{
+id:{"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & bahan habis pakai", 
  appName:"Buku Catatan Pengeluaran",
  intro:"Catat dan kelola setiap pengeluaran seperti buku harian, agar usaha perorangan atau toko kecil tidak melewatkan satu pun",
  goal:"Lebih sedikit catatan terlewat dan salah tulis, pengeluaran tetap mudah dikelola", goalLab:"Tujuan",
@@ -1933,7 +1954,7 @@ id:{
  bulkDel:'Hapus pilihan ({n})',
  bulkAsk:'Hapus {n} catatan terpilih?',
  bulkDone:'{n} catatan dihapus', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'},
-pt:{
+pt:{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e consumíveis", 
  appName:"Diário de gastos",
  intro:"Registre e gerencie cada gasto como um diário, para que um negócio individual ou uma loja pequena não perca nenhum",
  goal:"Menos gastos esquecidos e menos erros de anotação, com controle simples", goalLab:"Meta", langLab:"Idioma",
@@ -1986,7 +2007,7 @@ pt:{
  bulkDel:'Eliminar selecionados ({n})',
  bulkAsk:'Eliminar os {n} registos selecionados?',
  bulkDone:'{n} registos eliminados', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'},
-it:{
+it:{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e consumabili", 
  appName:"Diario delle spese",
  intro:"Registra e gestisci ogni spesa come un diario, così un'attività individuale o un piccolo negozio non ne perde nessuna",
  goal:"Meno spese dimenticate e meno errori di scrittura, con una gestione semplice", goalLab:"Obiettivo",
@@ -2042,7 +2063,7 @@ it:{
  bulkDel:'Elimina selezionati ({n})',
  bulkAsk:'Eliminare {n} voci selezionate?',
  bulkDone:'Eliminate {n} voci', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'},
-ru:{
+ru:{"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и расходники", 
  appName:"Дневник расходов",
  intro:"Записывайте и ведите каждый расход как дневник, чтобы ИП или небольшой магазин ничего не упустил",
  goal:"Меньше забытых записей и ошибок при записи от руки, расходы легко вести", goalLab:"Цель", langLab:"Язык",
@@ -2098,7 +2119,7 @@ ru:{
  bulkDel:'Удалить выбранные ({n})',
  bulkAsk:'Удалить выбранные записи ({n})?',
  bulkDone:'Удалено записей: {n}', statsNote: 'Число посещений считается анонимно, без файлов cookie.'},
-ar:{
+ar:{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومستهلكات المتجر", 
  appName:"مفكرة المصروفات",
  intro:"سجّل كل مصروف وأدره كأنه مفكرة يومية، حتى لا يفوت صاحب عمل فردي أو متجر صغير أي مصروف",
  goal:"تقليل المصروفات المنسية والأخطاء في الكتابة اليدوية مع إدارة سهلة", goalLab:"الهدف", langLab:"اللغة",
@@ -2147,7 +2168,7 @@ ar:{
  bulkDel:'حذف المحدد ({n})',
  bulkAsk:'هل تحذف {n} سجلًا محددًا؟',
  bulkDone:'تم حذف {n} سجلًا', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'},
-hi:{
+hi:{"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और उपभोग्य वस्तुओं के दाम देखें", 
  appName:"खर्च डायरी",
  intro:"हर खर्च को डायरी की तरह रोज़ दर्ज करें और संभालें, ताकि एक व्यक्ति का कारोबार या छोटी दुकान कोई खर्च न छूटे",
  goal:"खर्च दर्ज करना कम भूलें और हाथ से लिखने की गलतियाँ कम हों, प्रबंधन आसान रहे", goalLab:"लक्ष्य",
@@ -2196,7 +2217,7 @@ hi:{
  bulkDel:'चुने हुए हटाएँ ({n})',
  bulkAsk:'चुनी हुई {n} प्रविष्टियाँ हटाएँ?',
  bulkDone:'{n} प्रविष्टियाँ हटाई गईं', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'},
-mn:{
+mn:{"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, зарцуулагдах материалын хямд үнэ", 
 appName:'Зардлын өдрийн тэмдэглэл',
 intro:'Нэг хүний бизнес, жижиг дэлгүүрийн зардлыг орхихгүй, өдөр бүр өдрийн тэмдэглэл мэт бүртгэж удирдана',
 goal:'Зардлын бүртгэлээ мартах, орхигдуулах, гараар бичих алдааг багасгаж хялбар удирдах',

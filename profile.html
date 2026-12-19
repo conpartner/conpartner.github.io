@@ -775,7 +775,28 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     </div>
   </section>
 
-  <footer class="foot">
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=profile&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">업무·생활 필수품 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<footer class="foot">
     <p class="slogan">Think and imagine.</p>
     <p class="who" data-i18n="footNote">정진호 · 자기 소개</p>
     <p class="date" data-i18n="updated">2026. 12. 14. 제작</p>
@@ -820,7 +841,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 <script>
 var EXT=true;
 var I18N={
-"ko":{
+"ko":{"picksCta": "특가몰 공동구매", "picksCtaD": "업무·생활 필수품 특가 보기", 
 ttl:"대표 프로필 관리자",
 sub:"휴대폰에서 바로 고치고, 필요할 때 복사해 쓰는 나의 프로필",
 expandAll:"모두 펼치기",expandAllOff:"모두 접기",fsLab:"글씨 크기",langLab:"언어",
@@ -853,7 +874,7 @@ a3:"노션 페이지에 붙이면 제목·소제목·목록으로 정리되고, 
 q4:"순서나 항목 이름도 바꿀 수 있나요?",
 a4:"[수정]에서 이름과 기간·설명을 직접 고칠 수 있습니다. 항목은 추가한 순서대로 보이며, 잘못 넣은 항목은 [삭제]로 지우고 다시 넣으면 됩니다.", statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
 },
-"en":{
+"en":{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on work & daily essentials", 
 ttl:"Profile Manager",
 sub:"Edit your profile on the phone and copy it whenever you need it",
 expandAll:"Expand all",expandAllOff:"Collapse all",fsLab:"Text size",langLab:"Language",
@@ -886,7 +907,7 @@ a3:"In Notion it becomes headings and lists; in KakaoTalk or mail it reads as a 
 q4:"Can I change the order or item names?",
 a4:"Edit lets you change names, periods and notes. Items appear in the order added; delete a wrong one and add it again.", statsNote: 'Visitor counts are collected anonymously without cookies.'
 },
-"ja":{
+"ja":{"picksCta": "特価モール・共同購入", "picksCtaD": "仕事・暮らしの必需品の特価を見る", 
 ttl:"代表プロフィール管理",
 sub:"スマホですぐ直し、必要なときにコピーして使う自分のプロフィール",
 expandAll:"すべて開く",expandAllOff:"すべて閉じる",fsLab:"文字サイズ",langLab:"言語",
@@ -919,7 +940,7 @@ a3:"Notionに貼ると見出しと箇条書きになり、カカオトークや�
 q4:"順番や項目名も変えられますか？",
 a4:"[編集]で名前・期間・説明を直接直せます。項目は追加した順に並び、間違えた項目は[削除]して入れ直します。", statsNote: '訪問数はクッキーを使わず匿名で集計します。'
 },
-"zh":{
+"zh":{"picksCta": "特价商城·拼团购", "picksCtaD": "查看工作与生活必需品特价", 
 ttl:"代表简介管理",
 sub:"在手机上随时修改，需要时一键复制的个人简介",
 expandAll:"全部展开",expandAllOff:"全部收起",fsLab:"字号",langLab:"语言",
@@ -952,7 +973,7 @@ a3:"粘贴到 Notion 会成为标题和列表，粘到 KakaoTalk 或邮件就是
 q4:"顺序和项目名称也能改吗？",
 a4:"在[修改]里可以直接改名称、期间和说明。项目按添加顺序显示，填错的项目用[删除]去掉后重新添加即可。", statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
 },
-"zh-TW":{
+"zh-TW":{"picksCta": "特價商城·拼團購", "picksCtaD": "查看工作與生活必需品特價", 
 ttl:"代表簡介管理",
 sub:"在手機上隨時修改，需要時一鍵複製的個人簡介",
 expandAll:"全部展開",expandAllOff:"全部收合",fsLab:"字級",langLab:"語言",
@@ -986,7 +1007,7 @@ q4:"順序和項目名稱也能改嗎？",
 a4:"在[修改]裡可直接改名稱、期間與說明。項目依新增順序顯示，填錯的項目用[刪除]去掉再重新加入即可。", statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
 },
 
-"es":{
+"es":{"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas en artículos esenciales de trabajo y vida diaria", 
 ttl:"Gestor de perfil",
 sub:"Edita tu perfil en el móvil y cópialo cuando lo necesites",
 expandAll:"Abrir todo",expandAllOff:"Cerrar todo",fsLab:"Tamaño de letra",langLab:"Idioma",
@@ -1019,7 +1040,7 @@ a3:"En Notion se convierte en títulos y listas; en KakaoTalk o correo se lee co
 q4:"¿Puedo cambiar el orden o los nombres?",
 a4:"Editar permite cambiar nombres, periodos y notas. Los elementos aparecen en el orden en que se añaden; borra el equivocado y añádelo de nuevo.", statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
 },
-"fr":{
+"fr":{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur les indispensables du travail et du quotidien", 
 ttl:"Gestion du profil",
 sub:"Modifiez votre profil sur le téléphone et copiez-le quand vous en avez besoin",
 expandAll:"Tout ouvrir",expandAllOff:"Tout fermer",fsLab:"Taille du texte",langLab:"Langue",
@@ -1052,7 +1073,7 @@ a3:"Dans Notion, il devient titres et listes ; dans KakaoTalk ou un e-mail, il s
 q4:"Puis-je changer l'ordre ou les noms ?",
 a4:"Modifier permet de changer noms, périodes et notes. Les éléments s'affichent dans l'ordre d'ajout ; supprimez celui qui est faux et ajoutez-le à nouveau.", statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
 },
-"de":{
+"de":{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Arbeits- und Alltagsbedarf", 
 ttl:"Profilverwaltung",
 sub:"Profil am Handy bearbeiten und bei Bedarf kopieren",
 expandAll:"Alle öffnen",expandAllOff:"Alle schließen",fsLab:"Schriftgröße",langLab:"Sprache",
@@ -1085,7 +1106,7 @@ a3:"In Notion wird er zu Überschriften und Listen, in KakaoTalk oder Mail liest
 q4:"Kann ich Reihenfolge oder Namen ändern?",
 a4:"Unter Bearbeiten lassen sich Namen, Zeiträume und Hinweise ändern. Einträge erscheinen in der Reihenfolge des Hinzufügens; falsche löschen und neu hinzufügen.", statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
 },
-"vi":{
+"vi":{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ thiết yếu công việc & đời sống", 
 ttl:"Quản lý hồ sơ",
 sub:"Sửa hồ sơ ngay trên điện thoại và sao chép khi cần",
 expandAll:"Mở tất cả",expandAllOff:"Thu gọn tất cả",fsLab:"Cỡ chữ",langLab:"Ngôn ngữ",
@@ -1118,7 +1139,7 @@ a3:"Dán vào Notion thành tiêu đề và danh sách; vào KakaoTalk hay email
 q4:"Có đổi được thứ tự hay tên mục không?",
 a4:"Sửa cho phép đổi tên, thời gian và ghi chú. Các mục hiện theo thứ tự thêm; xóa mục sai rồi thêm lại.", statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
 },
-"th":{
+"th":{"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของของใช้จำเป็นในงานและชีวิตประจำวัน", 
 ttl:"จัดการโปรไฟล์",
 sub:"แก้โปรไฟล์บนมือถือได้ทันที และคัดลอกไปใช้เมื่อต้องการ",
 expandAll:"เปิดทั้งหมด",expandAllOff:"ปิดทั้งหมด",fsLab:"ขนาดตัวอักษร",langLab:"ภาษา",
@@ -1151,7 +1172,7 @@ a3:"วางใน Notion จะกลายเป็นหัวข้อแ�
 q4:"เปลี่ยนลำดับหรือชื่อรายการได้ไหม?",
 a4:"[แก้ไข] เปลี่ยนชื่อ ช่วงเวลา และคำอธิบายได้ รายการแสดงตามลำดับที่เพิ่ม ถ้าใส่ผิดให้ลบแล้วเพิ่มใหม่", statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
 },
-"id":{
+"id":{"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan kerja & kebutuhan harian", 
 ttl:"Pengelola profil",
 sub:"Ubah profil langsung dari ponsel dan salin saat dibutuhkan",
 expandAll:"Buka semua",expandAllOff:"Tutup semua",fsLab:"Ukuran huruf",langLab:"Bahasa",
@@ -1185,7 +1206,7 @@ q4:"Bisakah urutan atau nama item diubah?",
 a4:"Ubah memungkinkan mengganti nama, periode, dan catatan. Item tampil sesuai urutan ditambahkan; hapus yang salah lalu tambahkan lagi.", statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
 },
 
-"pt":{
+"pt":{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas em itens essenciais de trabalho e do dia a dia", 
 ttl:"Gerenciador de perfil",
 sub:"Edite seu perfil no celular e copie quando precisar",
 expandAll:"Abrir tudo",expandAllOff:"Fechar tudo",fsLab:"Tamanho do texto",langLab:"Idioma",
@@ -1218,7 +1239,7 @@ a3:"No Notion vira títulos e listas; no KakaoTalk ou e-mail lê-se como um curr
 q4:"Posso mudar a ordem ou os nomes?",
 a4:"Editar permite mudar nomes, períodos e notas. Os itens aparecem na ordem em que foram adicionados; exclua o errado e adicione de novo.", statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
 },
-"it":{
+"it":{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su essenziali per il lavoro e la vita quotidiana", 
 ttl:"Gestione profilo",
 sub:"Modifica il profilo dal telefono e copialo quando serve",
 expandAll:"Apri tutto",expandAllOff:"Chiudi tutto",fsLab:"Dimensione testo",langLab:"Lingua",
@@ -1251,7 +1272,7 @@ a3:"In Notion diventa titoli ed elenchi; in KakaoTalk o email si legge come un c
 q4:"Posso cambiare ordine o nomi?",
 a4:"Modifica permette di cambiare nomi, periodi e note. Le voci compaiono nell'ordine di inserimento; elimina quella sbagliata e reinseriscila.", statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
 },
-"ru":{
+"ru":{"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на товары для работы и быта", 
 ttl:"Управление профилем",
 sub:"Правьте профиль с телефона и копируйте, когда нужно",
 expandAll:"Раскрыть всё",expandAllOff:"Свернуть всё",fsLab:"Размер текста",langLab:"Язык",
@@ -1284,7 +1305,7 @@ a3:"В Notion он станет заголовками и списками, в K
 q4:"Можно менять порядок или названия?",
 a4:"В режиме Изменить можно менять названия, периоды и примечания. Записи идут в порядке добавления; ошибочную удалите и добавьте снова.", statsNote: 'Число посещений считается анонимно, без файлов cookie.'
 },
-"ar":{
+"ar":{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض مستلزمات العمل والحياة اليومية", 
 ttl:"مدير الملف الشخصي",
 sub:"عدّل ملفك من الجوال وانسخه حين تحتاجه",
 expandAll:"فتح الكل",expandAllOff:"طي الكل",fsLab:"حجم الخط",langLab:"اللغة",
@@ -1317,7 +1338,7 @@ a3:"في Notion يصبح عناوين وقوائم، وفي KakaoTalk أو ال�
 q4:"هل يمكن تغيير الترتيب أو الأسماء؟",
 a4:"تعديل يتيح تغيير الأسماء والفترات والملاحظات. تظهر العناصر بترتيب الإضافة؛ احذف الخطأ وأضفه من جديد.", statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
 },
-"hi":{
+"hi":{"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "काम और रोज़मर्रा की ज़रूरी वस्तुओं के दाम देखें", 
 ttl:"प्रोफ़ाइल प्रबंधक",
 sub:"फ़ोन से प्रोफ़ाइल सुधारें और ज़रूरत पर कॉपी करें",
 expandAll:"सब खोलें",expandAllOff:"सब बंद करें",fsLab:"अक्षर आकार",langLab:"भाषा",
@@ -1350,7 +1371,7 @@ a3:"Notion में यह शीर्षक और सूचियाँ ब�
 q4:"क्रम या नाम बदल सकते हैं?",
 a4:"बदलें में नाम, अवधि और टिप्पणी सीधे बदल सकते हैं। आइटम जोड़े गए क्रम में दिखते हैं; गलत आइटम हटाकर फिर जोड़ें।", statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
 },
-"mn":{
+"mn":{"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Ажил, амьдралын хэрэгцээт зүйлсийн хямд үнэ", 
 ttl:"Профайл удирдлага",
 sub:"Утсаас профайлаа засаж, хэрэгтэй үед хуулж ашиглана",
 expandAll:"Бүгдийг дэлгэх",expandAllOff:"Бүгдийг хураах",fsLab:"Үсгийн хэмжээ",langLab:"Хэл",

@@ -1397,7 +1397,28 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       </div>
     </section>
 <!-- man:end radar -->
-  <footer class="foot">
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=market-radar&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">창업 준비 비품·집기 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<footer class="foot">
     <p class="fbrand">피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
     <nav class="flinks" aria-label="피클 스튜디오 연락처">
       <a id="footMail" href="mailto:jinhonet@gmail.com?subject=%EC%83%81%EA%B6%8C%EB%A0%88%EC%9D%B4%EB%8D%94%20%EB%AC%B8%EC%9D%98">jinhonet@gmail.com</a>
@@ -1434,7 +1455,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 </div>
 <script>
 var I18N = {
-ko:{
+ko:{"picksCta": "특가몰 공동구매", "picksCtaD": "창업 준비 비품·집기 특가 보기", 
  langName:"한국어", locBtn:"현재 위치 사용",
  appName:"상권레이더",
  tagline:"매장 주소와 업종, 반경만 넣으면 반경 안 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 한 화면에서 진단합니다.",
@@ -1563,7 +1584,7 @@ ko:{
  toastRan:"분석을 마쳤습니다. 01·02 토글을 펼쳐 보세요.",
  toastCmpFull:"비교는 3곳까지 저장할 수 있습니다.", statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
 },
-en:{
+en:{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on startup fixtures & supplies", 
  langName:"English", locBtn:"Use current location",
  appName:"Market Radar",
  tagline:"Enter your shop address, business type and radius, and see nearby competitors, population, estimated sales and a competitiveness score in one screen.",
@@ -1692,7 +1713,7 @@ en:{
  toastRan:"Analysis done. Open toggles 01 and 02.",
  toastCmpFull:"You can save up to three sites.", statsNote: 'Visitor counts are collected anonymously without cookies.'
 },
-ja:{
+ja:{"picksCta": "特価モール・共同購入", "picksCtaD": "開業準備の備品・什器の特価を見る", 
  langName:"日本語", locBtn:"現在地を使う",
  appName:"商圈レーダー",
  tagline:"店舗の住所・業種・半径を入れるだけで、半径内の競合店舗・商圏人口・推定売上・競争力スコアを1画面で診断します。",
@@ -1821,7 +1842,7 @@ ja:{
  toastRan:"分析しました。01・02のトグルを開いてみてください。",
  toastCmpFull:"比較は3か所まで保存できます。", statsNote: '訪問数はクッキーを使わず匿名で集計します。'
 },
-zh:{
+zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用品与器具特价", 
  langName:"中文(简体)", locBtn:"使用当前位置",
  appName:"商圈雷达",
  tagline:"输入门店地址、行业与半径，一屏诊断半径内的竞争店铺、商圈人口、估算销售额与竞争力得分。",
@@ -1950,7 +1971,7 @@ zh:{
  toastRan:"分析完成。请展开01·02。",
  toastCmpFull:"比较最多保存3处。", statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
 },
-"zh-TW":{
+"zh-TW":{"picksCta": "特價商城·拼團購", "picksCtaD": "查看創業準備用品與器具特價", 
  langName:"中文(繁體)", locBtn:"使用目前位置",
  appName:"商圈雷達",
  tagline:"輸入店址、業種與半徑，一屏診斷半徑內的競爭店家、商圈人口、估算銷售額與競爭力分數。",
@@ -2079,7 +2100,7 @@ zh:{
  toastRan:"分析完成。請展開01·02。",
  toastCmpFull:"比較最多儲存3處。", statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
 }
-,es:{
+,es:{"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas en equipo y mobiliario para abrir tu negocio", 
  langName:"Español", locBtn:"Usar mi ubicación",
  appName:"Radar de zona",
  tagline:"Introduce la dirección, el tipo de negocio y el radio, y verás en una pantalla la competencia, la población, las ventas estimadas y una puntuación de competitividad.",
@@ -2208,7 +2229,7 @@ zh:{
  toastRan:"Análisis listo. Abre las secciones 01 y 02.",
  toastCmpFull:"Puedes guardar hasta tres locales.", statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
 },
-fr:{
+fr:{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et le mobilier pour se lancer", 
  langName:"Français", locBtn:"Utiliser ma position",
  appName:"Radar de quartier",
  tagline:"Saisissez l’adresse, le type d’activité et le rayon : concurrence, population, chiffre d’affaires estimé et score de compétitivité sur un seul écran.",
@@ -2337,7 +2358,7 @@ fr:{
  toastRan:"Analyse terminée. Ouvrez les sections 01 et 02.",
  toastCmpFull:"Trois sites maximum.", statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
 },
-de:{
+de:{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Einrichtung zur Existenzgründung", 
  langName:"Deutsch", locBtn:"Aktuellen Standort nutzen",
  appName:"Marktradar",
  tagline:"Adresse, Branche und Radius eingeben – Konkurrenz, Einwohner, geschätzter Umsatz und Wettbewerbsnote auf einem Bildschirm.",
@@ -2466,7 +2487,7 @@ de:{
  toastRan:"Analyse fertig. Öffnen Sie 01 und 02.",
  toastCmpFull:"Höchstens drei Standorte.", statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
 },
-vi:{
+vi:{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và thiết bị mở quán", 
  langName:"Tiếng Việt", locBtn:"Dùng vị trí hiện tại",
  appName:"Radar khu vực",
  tagline:"Nhập địa chỉ, ngành và bán kính để xem đối thủ, dân số, doanh thu ước tính và điểm cạnh tranh trên một màn hình.",
@@ -2595,7 +2616,7 @@ vi:{
  toastRan:"Đã phân tích xong. Mở mục 01 và 02.",
  toastCmpFull:"Chỉ lưu được ba vị trí.", statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
 },
-th:{
+th:{"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และเฟอร์นิเจอร์เตรียมเปิดร้าน", 
  langName:"ไทย", locBtn:"ใช้ตำแหน่งปัจจุบัน",
  appName:"เรดาร์ย่านการค้า",
  tagline:"ใส่ที่อยู่ ประเภทธุรกิจ และรัศมี แล้วดูคู่แข่ง ประชากร ยอดขายประเมิน และคะแนนการแข่งขันในหน้าจอเดียว",
@@ -2724,7 +2745,7 @@ th:{
  toastRan:"วิเคราะห์เสร็จแล้ว เปิดหัวข้อ 01 และ 02",
  toastCmpFull:"บันทึกได้ถึง 3 แห่ง", statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
 }
-,id:{
+,id:{"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & peralatan buka usaha", 
  langName:"Bahasa Indonesia", locBtn:"Pakai lokasi saat ini",
  appName:"Radar Kawasan",
  tagline:"Masukkan alamat toko, jenis usaha, dan radius, lalu lihat pesaing, populasi, perkiraan omzet, dan skor daya saing dalam satu layar.",
@@ -2853,7 +2874,7 @@ th:{
  toastRan:"Analisis selesai. Buka 01 dan 02.",
  toastCmpFull:"Maksimal tiga lokasi.", statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
 },
-pt:{
+pt:{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas em equipamentos e utensílios para abrir o negócio", 
  langName:"Português", locBtn:"Usar minha localização",
  appName:"Radar de bairro",
  tagline:"Informe endereço, ramo e raio e veja concorrência, população, faturamento estimado e nota de competitividade em uma tela.",
@@ -2982,7 +3003,7 @@ pt:{
  toastRan:"Análise concluída. Abra 01 e 02.",
  toastCmpFull:"Máximo de três pontos.", statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
 },
-it:{
+it:{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e arredi per avviare l'attività", 
  langName:"Italiano", locBtn:"Usa la posizione attuale",
  appName:"Radar di zona",
  tagline:"Inserisci indirizzo, tipo di attività e raggio: concorrenza, popolazione, fatturato stimato e punteggio di competitività in una schermata.",
@@ -3111,7 +3132,7 @@ it:{
  toastRan:"Analisi completata. Apri 01 e 02.",
  toastCmpFull:"Massimo tre sedi.", statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
 },
-ru:{
+ru:{"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и оборудование для открытия бизнеса", 
  langName:"Русский", locBtn:"Использовать геопозицию",
  appName:"Радар района",
  tagline:"Введите адрес, сферу и радиус — конкуренты, население, оценка выручки и балл конкурентоспособности на одном экране.",
@@ -3240,7 +3261,7 @@ ru:{
  toastRan:"Анализ готов. Откройте 01 и 02.",
  toastCmpFull:"Максимум три места.", statsNote: 'Число посещений считается анонимно, без файлов cookie.'
 },
-ar:{
+ar:{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض التجهيزات والأدوات لبدء مشروعك", 
  langName:"العربية", locBtn:"استخدام الموقع الحالي",
  appName:"رادار الحي",
  tagline:"أدخل عنوان المتجر والنشاط ونصف القطر لترى المنافسين وعدد السكان والإيراد التقديري ودرجة التنافسية في شاشة واحدة.",
@@ -3369,7 +3390,7 @@ ar:{
  toastRan:"اكتمل التحليل. افتح 01 و02.",
  toastCmpFull:"الحد ثلاثة مواقع.", statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
 },
-hi:{
+hi:{"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "नया कारोबार शुरू करने के उपकरण और साज़-सामान के दाम देखें", 
  langName:"हिन्दी", locBtn:"वर्तमान स्थान उपयोग करें",
  appName:"मार्केट रडार",
  tagline:"दुकान का पता, व्यवसाय और दायरा डालें और एक स्क्रीन पर प्रतिस्पर्धी, जनसंख्या, अनुमानित बिक्री और प्रतिस्पर्धात्मक स्कोर देखें।",
@@ -3498,7 +3519,7 @@ hi:{
  toastRan:"विश्लेषण पूरा। 01 और 02 खोलें।",
  toastCmpFull:"तीन जगह तक सहेज सकते हैं।", statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
 },
-mn:{
+mn:{"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Шинэ бизнес эхлэх тоног төхөөрөмж, тавилгын хямд үнэ", 
  langName:"Монгол", locBtn:"Одоогийн байрлал ашиглах",
  appName:"Зах зээлийн радар",
  tagline:"Дэлгүүрийн хаяг, салбар, радиусыг оруулаад ойролцоох өрсөлдөгч, хүн ам, тооцоолсон борлуулалт, өрсөлдөх чадварын оноог нэг дэлгэцээр харна.",

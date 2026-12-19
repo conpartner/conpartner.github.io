@@ -478,7 +478,28 @@ html[dir="rtl"] .sec[data-open="0"] .sec-hd .arw{transform:none !important;}
     </section>
   </div>
 
-  <p class="foot" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=business-card&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">매장 비품·홍보 용품 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<p class="foot" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
   <p class="foot" data-i18n="statsNote" style="margin-top:4px">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
 </div>
 
@@ -804,7 +825,7 @@ var LANGS = [
 ];
 
 var T = {
-  ko: {
+  ko: {"picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·홍보 용품 특가 보기", 
     appName: '🪪 명함 메이커',
     tagline: '상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. PNG 저장과 인쇄·PDF까지 한 화면에서.',
     sec1: '명함에 넣을 내용', sec1s: '비워 둔 칸은 명함에서 빠집니다.',
@@ -854,7 +875,7 @@ var T = {
     tSaved: '저장했습니다: {n}', tSaveFail: '저장이 안 되면 인쇄하기 → PDF로 저장을 써 주세요.',
     tLogoDone: '로고 이미지를 넣었습니다.', tLogoFail: '이미지 파일을 읽지 못했습니다. 다른 사진으로 해 보세요.', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
-  en: {
+  en: {"picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & promo items", 
     appName: '🪪 Business card maker',
     tagline: 'A few fields and your 90×50mm card is ready. Save as PNG, print or save as PDF on one screen.',
     sec1: 'What goes on the card', sec1s: 'Any field you leave empty is left off the card.',
@@ -904,7 +925,7 @@ var T = {
     tSaved: 'Saved: {n}', tSaveFail: 'If saving fails, use Print → save as PDF.',
     tLogoDone: 'Logo image added.', tLogoFail: 'That image could not be read. Please try another file.', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
-  ja: {
+  ja: {"picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・販促グッズの特価を見る", 
     appName: '🪪 名刺メーカー',
     tagline: '会社名と名前を入れるだけで 90×50mm の名刺ができます。PNG 保存・印刷・PDF 保存まで 1 画面で。',
     sec1: '名刺に入れる内容', sec1s: '空欄の項目は名刺に入りません。',
@@ -954,7 +975,7 @@ var T = {
     tSaved: '保存しました: {n}', tSaveFail: '保存できないときは「印刷 → PDF に保存」を使ってください。',
     tLogoDone: 'ロゴ画像を入れました。', tLogoFail: '画像を読めませんでした。別の写真で試してください。', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
-  zh: {
+  zh: {"picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与宣传用品特价", 
     appName: '🪪 名片制作',
     tagline: '填入店名和姓名几个格子，90×50mm 名片就完成了。保存 PNG、打印或存 PDF 都在一个页面。',
     sec1: '名片上的内容', sec1s: '留空的格子不会出现在名片上。',
@@ -1004,7 +1025,7 @@ var T = {
     tSaved: '已保存：{n}', tSaveFail: '存不下来的话，请用「打印 → 存为 PDF」。',
     tLogoDone: '已放入标志图片。', tLogoFail: '读不出这个图片文件，请换一张试试。', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
-  'zh-TW': {
+  'zh-TW': {"picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與宣傳用品特價", 
     appName: '🪪 名片製作',
     tagline: '填入店名與姓名幾個欄位，90×50mm 名片就完成了。PNG 儲存、列印或存 PDF 都在同一個畫面。',
     sec1: '名片上的內容', sec1s: '留空的欄位不會出現在名片上。',
@@ -1054,7 +1075,7 @@ var T = {
     tSaved: '已儲存：{n}', tSaveFail: '存不下來時，請用列印 → 存成 PDF。',
     tLogoDone: '已加入標誌圖片。', tLogoFail: '讀不到這個圖片檔，請換一張試試。', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
-  es: {
+  es: {"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y artículos promocionales", 
     appName: '🪪 Creador de tarjetas',
     tagline: 'Con unos campos tu tarjeta de 90×50 mm está lista. Guarda en PNG, imprime o guarda en PDF en una sola pantalla.',
     sec1: 'Qué lleva la tarjeta', sec1s: 'El campo que dejes vacío no aparece en la tarjeta.',
@@ -1104,7 +1125,7 @@ var T = {
     tSaved: 'Guardado: {n}', tSaveFail: 'Si no se guarda, usa Imprimir → guardar en PDF.',
     tLogoDone: 'Logotipo añadido.', tLogoFail: 'No se pudo leer esa imagen. Prueba con otro archivo.', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
-  fr: {
+  fr: {"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les supports promo", 
     appName: '🪪 Créateur de cartes de visite',
     tagline: 'Quelques champs et votre carte 90×50 mm est prête. Enregistrement PNG, impression ou PDF sur un seul écran.',
     sec1: 'Ce qui figure sur la carte', sec1s: 'Un champ laissé vide n’apparaît pas sur la carte.',
@@ -1154,7 +1175,7 @@ var T = {
     tSaved: 'Enregistré : {n}', tSaveFail: 'Si l’enregistrement échoue, utilisez Imprimer → enregistrer en PDF.',
     tLogoDone: 'Logo ajouté.', tLogoFail: 'Cette image n’a pas pu être lue. Essayez un autre fichier.', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
-  de: {
+  de: {"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Werbemittel", 
     appName: '🪪 Visitenkarten-Maker',
     tagline: 'Ein paar Felder und die Karte im Format 90×50 mm ist fertig. PNG speichern, drucken oder als PDF speichern auf einem Bildschirm.',
     sec1: 'Was auf die Karte kommt', sec1s: 'Leere Felder erscheinen nicht auf der Karte.',
@@ -1204,7 +1225,7 @@ var T = {
     tSaved: 'Gespeichert: {n}', tSaveFail: 'Wenn das Speichern scheitert, Drucken → als PDF speichern nutzen.',
     tLogoDone: 'Logo hinzugefügt.', tLogoFail: 'Das Bild konnte nicht gelesen werden. Bitte eine andere Datei versuchen.', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
-  vi: {
+  vi: {"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật phẩm quảng bá cửa hàng", 
     appName: '🪪 Tạo danh thiếp',
     tagline: 'Chỉ vài ô thông tin là có danh thiếp 90×50mm. Lưu PNG, in hoặc lưu PDF trong một màn hình.',
     sec1: 'Nội dung trên danh thiếp', sec1s: 'Ô nào để trống sẽ không hiện trên danh thiếp.',
@@ -1254,7 +1275,7 @@ var T = {
     tSaved: 'Đã lưu: {n}', tSaveFail: 'Nếu không lưu được, hãy dùng In → lưu thành PDF.',
     tLogoDone: 'Đã thêm logo.', tLogoFail: 'Không đọc được tệp ảnh này. Hãy thử ảnh khác.', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
-  th: {
+  th: {"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และสื่อโฆษณาร้าน", 
     appName: '🪪 เครื่องทำนามบัตร',
     tagline: 'กรอกไม่กี่ช่องก็ได้นามบัตรขนาด 90×50 มม. บันทึก PNG พิมพ์ หรือบันทึก PDF ในหน้าเดียว',
     sec1: 'ข้อความบนนามบัตร', sec1s: 'ช่องที่เว้นว่างจะไม่แสดงบนนามบัตร',
@@ -1304,7 +1325,7 @@ var T = {
     tSaved: 'บันทึกแล้ว: {n}', tSaveFail: 'ถ้าบันทึกไม่ได้ ให้ใช้ พิมพ์ → บันทึกเป็น PDF',
     tLogoDone: 'เพิ่มโลโก้แล้ว', tLogoFail: 'อ่านไฟล์ภาพนี้ไม่ได้ กรุณาลองภาพอื่น', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
-  id: {
+  id: {"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & alat promosi", 
     appName: '🪪 Pembuat kartu nama',
     tagline: 'Beberapa kolom saja, kartu 90×50mm siap. Simpan PNG, cetak, atau simpan PDF di satu layar.',
     sec1: 'Isi kartu nama', sec1s: 'Kolom yang dikosongkan tidak muncul di kartu.',
@@ -1354,7 +1375,7 @@ var T = {
     tSaved: 'Tersimpan: {n}', tSaveFail: 'Bila gagal menyimpan, gunakan Cetak → simpan sebagai PDF.',
     tLogoDone: 'Logo ditambahkan.', tLogoFail: 'Berkas gambar tidak terbaca. Coba gambar lain.', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
-  pt: {
+  pt: {"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e itens promocionais", 
     appName: '🪪 Criador de cartão de visita',
     tagline: 'Alguns campos e o cartão de 90×50 mm fica pronto. Salve em PNG, imprima ou salve em PDF numa só tela.',
     sec1: 'O que vai no cartão', sec1s: 'O campo deixado vazio não aparece no cartão.',
@@ -1404,7 +1425,7 @@ var T = {
     tSaved: 'Salvo: {n}', tSaveFail: 'Se não salvar, use Imprimir → salvar em PDF.',
     tLogoDone: 'Logotipo adicionado.', tLogoFail: 'Não foi possível ler essa imagem. Tente outro arquivo.', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
-  it: {
+  it: {"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e materiali promozionali", 
     appName: '🪪 Creatore di biglietti da visita',
     tagline: 'Pochi campi e il biglietto 90×50 mm è pronto. Salva in PNG, stampa o salva in PDF in una sola schermata.',
     sec1: 'Cosa mettere sul biglietto', sec1s: 'I campi lasciati vuoti non compaiono sul biglietto.',
@@ -1454,7 +1475,7 @@ var T = {
     tSaved: 'Salvato: {n}', tSaveFail: 'Se non si salva, usa Stampa → salva in PDF.',
     tLogoDone: 'Logo aggiunto.', tLogoFail: 'Impossibile leggere questa immagine. Prova un altro file.', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
-  ru: {
+  ru: {"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и рекламные материалы", 
     appName: '🪪 Конструктор визиток',
     tagline: 'Несколько полей — и визитка 90×50 мм готова. Сохранение PNG, печать или PDF на одном экране.',
     sec1: 'Что будет на визитке', sec1s: 'Пустые поля на визитку не попадают.',
@@ -1504,7 +1525,7 @@ var T = {
     tSaved: 'Сохранено: {n}', tSaveFail: 'Если не сохраняется, используйте «Печать → сохранить в PDF».',
     tLogoDone: 'Логотип добавлен.', tLogoFail: 'Не удалось прочитать этот файл изображения. Попробуйте другой.', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
-  ar: {
+  ar: {"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومواد الدعاية للمتجر", 
     appName: '🪪 صانع بطاقات العمل',
     tagline: 'بضعة حقول وتصبح بطاقة 90×50 مم جاهزة. حفظ PNG أو طباعة أو حفظ PDF في شاشة واحدة.',
     sec1: 'ما توضعه في البطاقة', sec1s: 'الحقل الفارغ لا يظهر في البطاقة.',
@@ -1554,7 +1575,7 @@ var T = {
     tSaved: 'تم الحفظ: {n}', tSaveFail: 'إذا لم يتم الحفظ فاستخدم طباعة → حفظ PDF.',
     tLogoDone: 'أُضيف الشعار.', tLogoFail: 'تعذّرت قراءة ملف الصورة. جرّب صورة أخرى.', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
-  hi: {
+  hi: {"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और प्रचार सामग्री के दाम देखें", 
     appName: '🪪 विज़िटिंग कार्ड मेकर',
     tagline: 'कुछ जानकारी भरें और 90×50mm का कार्ड तैयार। PNG सेव, प्रिंट या PDF — एक ही स्क्रीन पर।',
     sec1: 'कार्ड पर क्या होगा', sec1s: 'खाली छोड़ा गया खाना कार्ड पर नहीं आता।',
@@ -1604,7 +1625,7 @@ var T = {
     tSaved: 'सेव हुआ: {n}', tSaveFail: 'सेव न हो तो प्रिंट → PDF सेव करें चुनें।',
     tLogoDone: 'लोगो जोड़ा गया।', tLogoFail: 'यह छवि फ़ाइल पढ़ी नहीं जा सकी। दूसरी छवि आज़माएँ।', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
-  mn: {
+  mn: {"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, сурталчилгааны барааны хямд үнэ", 
     appName: '🪪 Нэрийн хуудас хийгч',
     tagline: 'Хэдхэн талбар бөглөөд 90×50 мм нэрийн хуудас бэлэн. PNG хадгалах, хэвлэх, PDF болгох нь нэг дэлгэцэнд.',
     sec1: 'Хуудсанд орох мэдээлэл', sec1s: 'Хоосон талбар хуудсанд орохгүй.',

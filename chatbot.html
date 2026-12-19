@@ -497,7 +497,28 @@ body[data-mode="guest"]{background:var(--bg)}
       </div>
     </section>
 
-    <p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=chatbot&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">매장 비품·소모품 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
     <p class="foot" data-i18n="statsNote" style="margin-top:4px">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
   </div>
 
@@ -1260,7 +1281,7 @@ var LANGS = [
 ];
 
 var T = {
-  ko: {
+  ko: {"picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·소모품 특가 보기", 
     appName: '챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
     toolbox: '도구함', fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
@@ -1310,7 +1331,7 @@ var T = {
     saveNote: '적은 내용은 이 기기 브라우저에만 저장됩니다. 손님에게는 링크에 담긴 정보만 보입니다.',
     del: '삭제', delQ: '이 줄을 지울까요?', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
-  en: {
+  en: {"picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & consumables", 
     appName: 'Create a chatbot', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
     toolbox: 'Toolkit', fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
@@ -1360,7 +1381,7 @@ var T = {
     saveNote: 'What you write stays in this device’s browser only. Customers see only what the link carries.',
     del: 'Delete', delQ: 'Delete this line?', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
-  ja: {
+  ja: {"picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・消耗品の特価を見る", 
     appName: 'チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
     toolbox: '道具箱', fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
     reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
@@ -1410,7 +1431,7 @@ var T = {
     saveNote: '入力した内容はこの端末のブラウザにだけ保存されます。お客様にはリンクに入った情報だけが見えます。',
     del: '削除', delQ: 'この行を消しますか？', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
-  zh: {
+  zh: {"picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与耗材特价", 
     appName: '聊天机器人制作', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
     toolbox: '工具箱', fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
     reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
@@ -1460,7 +1481,7 @@ var T = {
     saveNote: '填写的内容只保存在本机浏览器。顾客只会看到链接里的信息。',
     del: '删除', delQ: '要删除这一行吗？', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
-  'zh-TW': {
+  'zh-TW': {"picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與耗材特價", 
     appName: '聊天機器人製作', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
     toolbox: '工具箱', fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
     reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
@@ -1510,7 +1531,7 @@ var T = {
     saveNote: '填寫的內容只保存在本機瀏覽器。顧客只會看到連結裡的資訊。',
     del: '刪除', delQ: '要刪除這一行嗎？', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
-  es: {
+  es: {"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y consumibles", 
     appName: 'Crear un chatbot', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
     toolbox: 'Herramientas', fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
@@ -1560,7 +1581,7 @@ var T = {
     saveNote: 'Lo que escribes queda solo en el navegador de este dispositivo. Los clientes ven solo lo que lleva el enlace.',
     del: 'Borrar', delQ: '¿Borrar esta línea?', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
-  fr: {
+  fr: {"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les consommables", 
     appName: 'Créer un chatbot', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
     toolbox: 'Outils', fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
@@ -1610,7 +1631,7 @@ var T = {
     saveNote: 'Ce que vous écrivez reste dans le navigateur de cet appareil. Les clients ne voient que ce que porte le lien.',
     del: 'Supprimer', delQ: 'Supprimer cette ligne ?', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
-  de: {
+  de: {"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Verbrauchsmaterial", 
     appName: 'Chatbot erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
     toolbox: 'Werkzeuge', fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
@@ -1660,7 +1681,7 @@ var T = {
     saveNote: 'Was du schreibst, bleibt nur im Browser dieses Geräts. Kunden sehen nur, was der Link trägt.',
     del: 'Löschen', delQ: 'Diese Zeile löschen?', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
-  vi: {
+  vi: {"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật tư cửa hàng", 
     appName: 'Tạo chatbot', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
     toolbox: 'Hộp công cụ', fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
     reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
@@ -1710,7 +1731,7 @@ var T = {
     saveNote: 'Nội dung chỉ lưu trong trình duyệt của thiết bị này. Khách chỉ thấy thông tin trong link.',
     del: 'Xóa', delQ: 'Xóa dòng này?', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
-  th: {
+  th: {"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และวัสดุสิ้นเปลืองร้าน", 
     appName: 'สร้างแชทบอท', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
     toolbox: 'กล่องเครื่องมือ', fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
@@ -1760,7 +1781,7 @@ var T = {
     saveNote: 'ข้อความที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ลูกค้าเห็นเพียงข้อมูลในลิงก์',
     del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
-  id: {
+  id: {"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & bahan habis pakai", 
     appName: 'Buat chatbot', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
     toolbox: 'Kotak alat', fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
@@ -1810,7 +1831,7 @@ var T = {
     saveNote: 'Isian hanya tersimpan di peramban perangkat ini. Pelanggan hanya melihat info di dalam tautan.',
     del: 'Hapus', delQ: 'Hapus baris ini?', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
-  pt: {
+  pt: {"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e consumíveis", 
     appName: 'Criar um chatbot', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
     toolbox: 'Ferramentas', fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
@@ -1860,7 +1881,7 @@ var T = {
     saveNote: 'O que escreve fica apenas no navegador deste aparelho. Os clientes veem só o que o link carrega.',
     del: 'Excluir', delQ: 'Excluir esta linha?', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
-  it: {
+  it: {"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e consumabili", 
     appName: 'Crea un chatbot', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
     toolbox: 'Strumenti', fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
     reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
@@ -1910,7 +1931,7 @@ var T = {
     saveNote: 'Quello che scrivi resta solo nel browser di questo dispositivo. I clienti vedono solo ciò che porta il link.',
     del: 'Elimina', delQ: 'Eliminare questa riga?', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
-  ru: {
+  ru: {"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и расходники", 
     appName: 'Создать чат-бота', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
     toolbox: 'Инструменты', fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
@@ -1960,7 +1981,7 @@ var T = {
     saveNote: 'Написанное хранится только в браузере этого устройства. Гости видят лишь то, что несёт ссылка.',
     del: 'Удалить', delQ: 'Удалить эту строку?', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
-  ar: {
+  ar: {"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومستهلكات المتجر", 
     appName: 'إنشاء روبوت محادثة', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
     toolbox: 'الأدوات', fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
@@ -2010,7 +2031,7 @@ var T = {
     saveNote: 'ما تكتبه يبقى في متصفح هذا الجهاز فقط. يرى العملاء ما يحمله الرابط فقط.',
     del: 'حذف', delQ: 'حذف هذا السطر؟', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
-  hi: {
+  hi: {"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और उपभोग्य वस्तुओं के दाम देखें", 
     appName: 'चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
     toolbox: 'टूलबॉक्स', fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
@@ -2060,7 +2081,7 @@ var T = {
     saveNote: 'लिखा हुआ सिर्फ़ इस डिवाइस के ब्राउज़र में रहता है। ग्राहक सिर्फ़ लिंक में भरी जानकारी देखते हैं।',
     del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
-  mn: {
+  mn: {"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, зарцуулагдах материалын хямд үнэ", 
     appName: 'Чатбот хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
     toolbox: 'Хэрэгсэл', fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
     reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',

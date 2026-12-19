@@ -1351,7 +1351,28 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     </div>
   </section>
 
-  <footer class="foot">
+<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<style id="picks-cta-line-css">
+/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
+.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+.picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
+.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
+.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
+.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
+.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+</style>
+<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=income-diary&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+  <span class="pcl-em" aria-hidden="true">🛒</span>
+  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+  <span class="pcl-dot" aria-hidden="true">·</span>
+  <span class="pcl-s" data-i18n="picksCtaD">매장 비품·소모품 특가 보기</span>
+  <span class="pcl-go" aria-hidden="true">›</span>
+</a>
+<!-- picks-cta-line:end -->
+<footer class="foot">
     <p class="fbrand">피클 스튜디오 (Pickle Studio) · Think and imagine.</p>
     <nav class="flinks" aria-label="피클 스튜디오 연락처">
       <a id="footMail" href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a>
@@ -1379,7 +1400,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 
 <script>
 var I18N = {
-'ko':{
+'ko':{"picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·소모품 특가 보기", 
  appName:'수입일기',
  intro:'1인기업이나 소상공인의 매출 수입을 놓치지 않고 매일 일기처럼 입력하고 관리',
  goal:'수입 내역 작성을 잊어버리고 누락하거나 수기로 작성 시 오류 등을 줄이고 쉽게 관리',
@@ -1559,7 +1580,7 @@ var I18N = {
  dVat:'부가세',
  kindNote:'반품·취소는 마이너스 매출로 순매출 합계에서 자동으로 빠집니다.', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
 },
-'en':{
+'en':{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & consumables", 
  appName:'Income Diary',
  intro:'Record and keep every sale like a daily diary, so a one-person business or small shop misses no income',
  goal:'Fewer forgotten entries and hand-written mistakes, with income that stays easy to manage',
@@ -1739,7 +1760,7 @@ var I18N = {
  dVat:'VAT',
  kindNote:'A return or cancellation is recorded as a negative sale and deducted from net sales automatically.', statsNote: 'Visitor counts are collected anonymously without cookies.'
 },
-'ja':{
+'ja':{"picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・消耗品の特価を見る", 
  appName:'収入ダイアリー',
  intro:'ひとり起業家や小規模事業者の売上を、毎日日記のように記録して管理',
  goal:'記入漏れや手書きのミスを減らし、収入管理をかんたんに',
@@ -1919,7 +1940,7 @@ var I18N = {
  dVat:'付加価値税',
  kindNote:'返品・取消はマイナス売上として純売上から自動で差し引かれます。', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
 },
-'zh':{
+'zh':{"picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与耗材特价", 
  appName:'收入日记',
  intro:'让一人企业和小微商户像写日记一样每天记录并管理销售收入，不漏一笔',
  goal:'减少漏记和手写错误，让收入管理更省心',
@@ -2099,7 +2120,7 @@ var I18N = {
  dVat:'增值税',
  kindNote:'退货·取消记为负销售，会自动从净销售额中扣除。', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
 },
-'zh-TW':{
+'zh-TW':{"picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與耗材特價", 
  appName:'收入日記',
  intro:'讓一人企業和小微商戶像寫日記一樣每天記錄並管理銷售收入，不漏一筆',
  goal:'減少漏記和手寫錯誤，讓收入管理更省心',
@@ -2279,7 +2300,7 @@ var I18N = {
  dVat:'稅額',
  kindNote:'退貨·取消記為負銷售，會自動從淨銷售額中扣除。', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
 },
-'es':{
+'es':{"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y consumibles", 
  appName:'Diario de ingresos',
  intro:'Registra y gestiona cada venta como un diario, para que un negocio individual o un pequeño comercio no pierda ningún ingreso',
  goal:'Menos entradas olvidadas y errores al escribir a mano, con unos ingresos fáciles de gestionar',
@@ -2459,7 +2480,7 @@ var I18N = {
  dVat:'IVA',
  kindNote:'Una devolución o anulación se registra como venta negativa y se resta de las ventas netas.', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
 },
-'fr':{
+'fr':{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les consommables", 
  appName:'Journal des recettes',
  intro:'Notez et gérez chaque vente comme un journal quotidien, pour qu’un indépendant ou un petit commerce ne perde aucun revenu',
  goal:'Moins d’oublis et de fautes de saisie, avec des recettes faciles à gérer',
@@ -2639,7 +2660,7 @@ var I18N = {
  dVat:'TVA',
  kindNote:'Un retour ou une annulation est enregistré comme vente négative et déduit des ventes nettes.', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
 },
-'de':{
+'de':{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Verbrauchsmaterial", 
  appName:'Einnahmen-Tagebuch',
  intro:'Jeden Verkauf wie ein Tagebuch täglich erfassen und verwalten, damit Einzelunternehmer und kleine Läden keine Einnahme verpassen',
  goal:'Weniger vergessene Einträge und Fehler beim Abschreiben, Einnahmen bleiben leicht zu verwalten',
@@ -2819,7 +2840,7 @@ var I18N = {
  dVat:'MwSt.',
  kindNote:'Retoure oder Storno wird als negativer Verkauf erfasst und vom Nettoumsatz abgezogen.', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
 },
-'vi':{
+'vi':{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật tư cửa hàng", 
  appName:'Nhật ký doanh thu',
  intro:'Ghi và quản lý từng khoản bán hàng mỗi ngày như một cuốn nhật ký, để hộ kinh doanh một người hay cửa hàng nhỏ không bỏ sót doanh thu',
  goal:'Giảm việc quên ghi chép và sai sót khi ghi tay, doanh thu vẫn dễ quản lý',
@@ -2999,7 +3020,7 @@ var I18N = {
  dVat:'VAT',
  kindNote:'Trả lại hoặc hủy được ghi là doanh thu âm và tự động trừ khỏi doanh thu thuần.', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
 },
-'th':{
+'th':{"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และวัสดุสิ้นเปลืองร้าน", 
  appName:'ไดอารี่รายรับ',
  intro:'บันทึกและจัดการยอดขายทุกครั้งเหมือนไดอารี่ประจำวัน เพื่อให้กิจการคนเดียวหรือร้านเล็กไม่พลาดรายรับ',
  goal:'ลดการลืมบันทึกและข้อผิดพลาดจากการเขียนมือ จัดการรายรับได้ง่าย',
@@ -3179,7 +3200,7 @@ var I18N = {
  dVat:'VAT',
  kindNote:'การคืนหรือยกเลิกจะบันทึกเป็นยอดขายติดลบและหักจากยอดขายสุทธิอัตโนมัติ', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
 },
-'id':{
+'id':{"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & bahan habis pakai", 
  appName:'Diari Penghasilan',
  intro:'Catat dan kelola setiap penjualan seperti diari harian, agar usaha perorangan atau toko kecil tidak melewatkan pemasukan',
  goal:'Lebih sedikit catatan terlewat dan salah tulis tangan, penghasilan tetap mudah dikelola',
@@ -3359,7 +3380,7 @@ var I18N = {
  dVat:'PPN',
  kindNote:'Retur atau pembatalan dicatat sebagai penjualan negatif dan otomatis dikurangkan dari penjualan bersih.', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
 },
-'pt':{
+'pt':{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e consumíveis", 
  appName:'Diário de receitas',
  intro:'Registre e gerencie cada venda como um diário, para que um negócio individual ou uma loja pequena não perca nenhuma receita',
  goal:'Menos registros esquecidos e erros de escrever à mão, com receitas fáceis de gerenciar',
@@ -3539,7 +3560,7 @@ var I18N = {
  dVat:'IVA',
  kindNote:'Uma devolução ou cancelamento é registrado como venda negativa e descontado das vendas líquidas.', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
 },
-'it':{
+'it':{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e consumabili", 
  appName:'Diario degli incassi',
  intro:'Registra e gestisci ogni vendita come un diario, così un’attività individuale o un piccolo negozio non perde nessun incasso',
  goal:'Meno voci dimenticate e meno errori di scrittura, con incassi facili da gestire',
@@ -3719,7 +3740,7 @@ var I18N = {
  dVat:'IVA',
  kindNote:'Un reso o annullo viene registrato come vendita negativa e sottratto dalle vendite nette.', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
 },
-'ru':{
+'ru':{"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и расходники", 
  appName:'Дневник дохода',
  intro:'Записывайте и ведите каждую продажу как дневник, чтобы ИП или небольшой магазин не упустил ни одной выручки',
  goal:'Меньше забытых записей и ошибок при записи вручную, доход проще вести',
@@ -3899,7 +3920,7 @@ var I18N = {
  dVat:'НДС',
  kindNote:'Возврат или отмена записываются как отрицательная продажа и вычитаются из чистой выручки.', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
 },
-'ar':{
+'ar':{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومستهلكات المتجر", 
  appName:'يوميات الدخل',
  intro:'سجّل كل عملية بيع وأدرها كما في يوميات يومية، حتى لا يفوت على المشروع الفردي أو المتجر الصغير أي دخل',
  goal:'تقليل النسيان وأخطاء الكتابة اليدوية مع إدارة سهلة للدخل',
@@ -4079,7 +4100,7 @@ var I18N = {
  dVat:'الضريبة',
  kindNote:'يُسجّل الإرجاع أو الإلغاء كبيع سالب ويُخصم من صافي المبيعات تلقائيًا.', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
 },
-'hi':{
+'hi':{"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और उपभोग्य वस्तुओं के दाम देखें", 
  appName:'आय डायरी',
  intro:'हर बिक्री को रोज़ की डायरी की तरह दर्ज और प्रबंधित करें, ताकि एक व्यक्ति का कारोबार या छोटी दुकान कोई आय न चूके',
  goal:'भूली हुई प्रविष्टियाँ और हाथ से लिखने की गलतियाँ कम, आय का प्रबंधन आसान',
@@ -4259,7 +4280,7 @@ var I18N = {
  dVat:'VAT',
  kindNote:'वापसी या रद्द को ऋणात्मक बिक्री के रूप में दर्ज किया जाता है और शुद्ध बिक्री से अपने आप घट जाता है।', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
 },
-'mn':{
+'mn':{"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, зарцуулагдах материалын хямд үнэ", 
  appName:'Орлогын өдрийн тэмдэглэл',
  intro:'Нэг хүний бизнес, жижиг дэлгүүрийн борлуулалтыг орхихгүй, өдөр бүр өдрийн тэмдэглэл мэт бүртгэж удирдана',
  goal:'Орлогын бүртгэлээ мартах, орхигдуулах, гараар бичих алдааг багасгаж хялбар удирдах',
