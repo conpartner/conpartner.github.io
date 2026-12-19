@@ -4188,6 +4188,167 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
   .home-links a.picks-cta .picks-cta-s{font-size:.66rem}
 }
 </style>
+<style id="bep-css">
+/* ══ ⚖️ 손익분기점 계산기 (2026-12-20 신설) ═══════════════════════════════
+   · 새 클래스는 모두 .bep-* / #bep-screen 안에서만 쓴다. 기존 도구(t1·t2·t3·erp·uc·rn 등)는 건드리지 않는다.
+   · 입력값은 저장하지 않는다(서버·기기 저장소에 남기지 않음).
+   · 앱별 시각 개성(05): 연한 민트 모눈 종이 바탕 + 딥틸 포인트 + 1.5px 프레임 카드. */
+#bep-screen{
+  background:
+    linear-gradient(rgba(15,118,110,.055) 1px, transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg, rgba(15,118,110,.055) 1px, transparent 1px) 0 0/22px 22px,
+    radial-gradient(120% 46% at 50% 0%, #FFFFFF 0%, #F2FAF7 62%), #F2FAF7;
+}
+#bep-screen .screen-in{max-width:720px}
+.bep-wrap{display:grid;gap:13px;min-width:0;padding-bottom:4px}
+.bep-wrap *{min-width:0}
+.bep-badge{background:linear-gradient(158deg,#34D399 0%,#0D9488 60%,#0F766E 100%)}
+.bep-badge svg{width:58%;height:58%}
+.bep-preset,.bep-card{
+  background:#FFFFFF;border:1.5px solid rgba(15,118,110,.22);border-radius:18px;
+  padding:14px 15px;box-shadow:0 10px 24px -22px rgba(15,118,110,.55);
+}
+.bep-lab{display:block;font-size:.72rem;font-weight:800;color:#0F766E;letter-spacing:.02em;margin:0 0 8px}
+.bep-chips{display:flex;gap:7px;flex-wrap:wrap}
+.bep-chip{
+  border:1px solid rgba(15,118,110,.35);background:#F0FDFA;color:#115E59;
+  border-radius:999px;padding:8px 12px;font-size:.78rem;font-weight:800;
+  font-family:inherit;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  min-height:38px;
+}
+.bep-chip:active{transform:scale(.97)}
+.bep-chip[aria-pressed="true"]{
+  background:#0F766E;border-color:#0F766E;color:#fff;
+  box-shadow:0 4px 12px rgba(15,118,110,.3);
+}
+.bep-note{margin:9px 0 0;font-size:.72rem;line-height:1.6;color:var(--muted)}
+.bep-card-h{margin:0 0 11px;font-size:.9rem;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.bep-f{display:block;margin:0 0 12px}
+.bep-f:last-child{margin-bottom:0}
+.bep-flab{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;font-size:.82rem;font-weight:800;color:var(--ink);margin:0 0 6px}
+.bep-flab em{font-style:normal;font-weight:600;color:var(--muted);font-size:.68rem;line-height:1.4}
+.bep-inwrap{display:flex;align-items:center;gap:7px}
+.bep-inwrap input{
+  font-family:var(--mono);font-size:1.12rem;font-weight:800;text-align:right;
+  padding:12px 13px;border-radius:13px;background:#F7FBFA;
+  border:1.5px solid rgba(15,118,110,.28);color:#0B3B37;caret-color:#0F766E;
+}
+.bep-inwrap input:focus{border-color:#0F766E;outline:2px solid #0F766E;outline-offset:1px;box-shadow:0 0 0 4px rgba(15,118,110,.14)}
+.bep-unit{flex:0 0 auto;font-size:.82rem;font-weight:800;color:#0F766E;min-width:1.4em;text-align:left}
+
+/* 선택 2칸 — 접이식 (28px 원형 배지 표준 2-10) */
+.bep-step{border:1px dashed rgba(15,118,110,.35);border-radius:14px;background:#F7FBFA;overflow:hidden;margin:2px 0 0}
+.bep-step>summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;
+  padding:10px 11px;min-height:48px;font-size:.78rem;font-weight:800;color:#115E59;
+  line-height:1.3;-webkit-tap-highlight-color:transparent;
+}
+.bep-step>summary::-webkit-details-marker{display:none}
+.bep-step>summary::marker{content:""}
+.bep-st{flex:1 1 auto;min-width:0}
+.bep-sumv{
+  flex:0 1 auto;min-width:0;max-width:46%;font-family:var(--mono);font-size:.62rem;
+  font-weight:800;color:#0F766E;white-space:normal;text-align:right;line-height:1.3;word-break:keep-all;
+}
+.bep-chev{
+  flex:0 0 auto;width:28px;height:28px;min-width:28px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#1C2D46;color:#fff;border:0;box-shadow:0 2px 6px rgba(16,24,39,.16);
+  line-height:1;padding:0;margin:0;transition:transform .18s ease,background-color .18s ease;
+}
+.bep-chev svg{width:16px;height:16px;display:block}
+.bep-chev svg path{stroke-width:3}
+.bep-step[open]>summary .bep-chev{transform:rotate(180deg);background:#EA580C}
+.bep-optgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px 11px 12px;border-top:1px dashed rgba(15,118,110,.25)}
+.bep-optgrid .bep-f{margin:0}
+
+/* 결과 카드 — 큰 숫자 */
+.bep-res{border-inline-start:4px solid #0F766E}
+.bep-bigbox{
+  background:linear-gradient(158deg,#0F766E 0%,#115E59 100%);color:#fff;
+  border-radius:16px;padding:14px 15px 13px;text-align:center;display:grid;gap:3px;
+}
+.bep-bigk{font-size:.78rem;font-weight:800;color:#A7F3E2;letter-spacing:.02em}
+.bep-big{font-family:var(--mono);font-size:2.55rem;font-weight:900;line-height:1.1;letter-spacing:-.02em;color:#fff;direction:ltr}
+.bep-big small{font-family:var(--font);font-size:.92rem;font-weight:800;margin-left:4px;color:#D1FAE5}
+.bep-bigsub{margin:2px 0 0;font-size:.72rem;font-weight:700;color:#D1FAE5;line-height:1.45}
+.bep-warn{
+  margin:11px 0 0;padding:10px 12px;border-radius:12px;background:#FEF3C7;
+  border:1px solid rgba(217,119,6,.4);color:#92400E;font-size:.76rem;font-weight:800;line-height:1.55;
+}
+.bep-warn.info{background:#F0FDFA;border-color:rgba(15,118,110,.3);color:#115E59}
+.bep-rows{margin:11px 0 0;display:grid;gap:0}
+.bep-rrow{
+  display:flex;align-items:baseline;justify-content:space-between;gap:9px;
+  padding:9px 2px;border-bottom:1px dashed rgba(15,118,110,.18);
+  font-size:.79rem;font-weight:700;color:var(--body);
+}
+.bep-rrow:last-child{border-bottom:0}
+.bep-rrow span{flex:1 1 auto}
+.bep-rrow b{flex:0 1 auto;font-family:var(--mono);font-size:.86rem;font-weight:800;color:var(--ink);text-align:right;white-space:nowrap}
+.bep-rrow.accent b{color:#0F766E}
+.bep-rrow.target b{color:#B45309}
+.bep-rrow b em{
+  font-style:normal;font-family:var(--font);font-size:.7rem;font-weight:800;color:#0F766E;
+  background:#CCFBF1;border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle;
+}
+.bep-targetnote{margin:6px 0 0;font-size:.68rem;font-weight:700;color:var(--muted)}
+
+/* 가로 막대 그래프 */
+.bep-subh{margin:16px 0 9px;font-size:.77rem;font-weight:900;color:#115E59;letter-spacing:.01em}
+.bep-graph{display:grid;gap:8px}
+.bep-bar-row{display:grid;grid-template-columns:minmax(64px,5.5em) minmax(0,1fr) auto;align-items:center;gap:8px}
+.bep-bk{font-size:.7rem;font-weight:800;color:var(--body);line-height:1.25}
+.bep-track{height:12px;border-radius:999px;background:#E6F4F1;overflow:hidden;min-width:0}
+.bep-track i{display:block;height:100%;width:0;border-radius:999px;transition:width .35s ease}
+.bep-bf{background:#94A3B8}
+.bep-bb{background:linear-gradient(90deg,#2DD4BF,#0F766E)}
+.bep-bt{background:linear-gradient(90deg,#FBBF24,#D97706)}
+.bep-bar-row b{font-family:var(--mono);font-size:.7rem;font-weight:800;color:var(--ink);white-space:nowrap}
+
+/* 민감도 표 */
+.bep-sens{width:100%;border-collapse:collapse;margin:0;table-layout:fixed}
+.bep-sens th{font-size:.66rem;font-weight:800;color:var(--muted);text-align:left;padding:0 2px 6px;border-bottom:1px solid rgba(15,118,110,.18)}
+.bep-sens th:nth-child(2),.bep-sens th:nth-child(3),.bep-sens td:nth-child(2),.bep-sens td:nth-child(3){text-align:right}
+.bep-sens td{font-size:.76rem;font-weight:700;color:var(--body);padding:8px 2px;border-bottom:1px dashed rgba(15,118,110,.16);line-height:1.35}
+.bep-sens td:nth-child(2){font-family:var(--mono);font-weight:800;color:var(--ink)}
+.bep-sens td.bep-down{font-family:var(--mono);font-weight:800;color:#0F766E}
+.bep-sens td.bep-same{color:var(--muted);font-family:var(--font);font-weight:700}
+.bep-sens tr:last-child td{border-bottom:0}
+.bep-base{margin:7px 0 0;font-size:.71rem;font-weight:800;color:#0F766E}
+
+.bep-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bep-actions .btn,.bep-actions .btn-primary{flex:1 1 150px;font-size:.86rem;padding:12px 12px}
+.bep-msg{margin:0;font-size:.74rem;font-weight:700;color:#0F766E;min-height:1em}
+.bep-msg.warn{color:var(--warn)}
+
+/* 특가몰 공동구매 1줄 연계 — 표준 2-11 (푸터/맨 아래) */
+#bep-screen .picks-cta-line{
+  display:flex;align-items:center;gap:7px;margin:16px 0 0;padding:11px 13px;min-height:44px;
+  background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%);border:2px solid #9A3412;
+  border-radius:16px;color:#fff;text-decoration:none;font-size:.82rem;font-weight:800;line-height:1.3;
+  box-shadow:0 10px 22px -14px rgba(154,52,18,.7);
+}
+#bep-screen .picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
+#bep-screen .picks-cta-line .pcl-em{flex:0 0 auto;font-size:1rem;line-height:1}
+#bep-screen .picks-cta-line .pcl-b{flex:0 0 auto;font-weight:900;font-size:.88rem}
+#bep-screen .picks-cta-line .pcl-dot{flex:0 0 auto;opacity:.8}
+#bep-screen .picks-cta-line .pcl-s{flex:1 1 auto;min-width:0;font-size:.72rem;font-weight:700;color:#FFEDD5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bep-screen .picks-cta-line .pcl-go{flex:0 0 auto;font-size:1.15rem;font-weight:900;line-height:1}
+[dir="rtl"] #bep-screen .picks-cta-line .pcl-go{transform:scaleX(-1)}
+
+@media (max-width:420px){
+  .bep-bar-row{grid-template-columns:minmax(56px,4.8em) minmax(0,1fr) auto}
+  .bep-bar-row b{font-size:.64rem}
+}
+@media (max-width:359px){
+  .bep-optgrid{grid-template-columns:minmax(0,1fr)}
+  .bep-big{font-size:2.2rem}
+  .bep-chev{width:26px;height:26px;min-width:26px}
+  #bep-screen .picks-cta-line{flex-wrap:wrap}
+  #bep-screen .picks-cta-line .pcl-s{flex-basis:100%;white-space:normal}
+}
+</style>
 </head>
 <body>
 
@@ -4396,6 +4557,19 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
               </svg>
             </span>
             <span class="appname" data-i18n="app4">마진 계산기</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="appitem" data-open="bep">
+            <span class="appicon ic-e">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M12 4.6v15M7.4 19.6h9.2M4.6 6.8h14.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="12" cy="3.7" r="1.25" fill="#fff"/>
+                <path d="M4.6 6.8 1.8 12.4h5.6L4.6 6.8zM19.4 6.8l-2.8 5.6h5.6l-2.8-5.6z" fill="#fff"/>
+                <path d="M1.8 12.4a2.8 2.8 0 0 0 5.6 0M16.6 12.4a2.8 2.8 0 0 0 5.6 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="appname" data-i18n="bepApp">⚖️ 손익분기점 계산기</span>
           </button>
         </li>
         </ul>
@@ -5988,6 +6162,203 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
         </div>
       </div>
     </section>
+
+    <div class="btns" style="margin-top:16px">
+      <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ⚖️ 손익분기점 계산기 (2026-12-20 신설) — 3칸 입력 → 하루 본전 건수 ══ -->
+<section class="screen" id="bep-screen" data-screen="bep" hidden>
+  <div class="toolbar">
+    <button type="button" class="backbtn" data-back>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span data-i18n="toolbox">도구함</span>
+    </button>
+    <span class="tb-title" data-i18n="bepApp">⚖️ 손익분기점 계산기</span>
+  </div>
+  <div class="screen-in">
+    <div class="tool-head">
+      <span class="tool-badge bep-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M12 4.6v15M7.4 19.6h9.2M4.6 6.8h14.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/>
+          <circle cx="12" cy="3.7" r="1.25" fill="#fff"/>
+          <path d="M4.6 6.8 1.8 12.4h5.6L4.6 6.8zM19.4 6.8l-2.8 5.6h5.6l-2.8-5.6z" fill="#fff"/>
+          <path d="M1.8 12.4a2.8 2.8 0 0 0 5.6 0M16.6 12.4a2.8 2.8 0 0 0 5.6 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <div class="ht">
+        <h2 data-i18n="bepApp">⚖️ 손익분기점 계산기</h2>
+        <p data-i18n-html="bepIntro">월 고정비, 평균 객단가, 원가율 <b>3칸만</b> 넣으면 <b>하루 몇 건 팔아야 본전</b>인지 바로 보여 드립니다.</p>
+      </div>
+    </div>
+
+    <button type="button" id="bep-expandAll" aria-pressed="false" hidden><span id="bep-expandAllT" data-i18n="tkExpand">모두 펼치기</span></button>
+
+    <div class="bep-wrap">
+
+      <div class="bep-preset">
+        <span class="bep-lab" id="bepPresetLab" data-i18n="bepPreset">업종 빠른 예시</span>
+        <div class="bep-chips" role="group" aria-labelledby="bepPresetLab">
+          <button type="button" class="bep-chip" data-bep-preset="cafe" aria-pressed="true" data-i18n="bepPre1">☕ 카페</button>
+          <button type="button" class="bep-chip" data-bep-preset="pub" aria-pressed="false" data-i18n="bepPre2">🍻 주점</button>
+          <button type="button" class="bep-chip" data-bep-preset="food" aria-pressed="false" data-i18n="bepPre3">🍚 한식·식당</button>
+          <button type="button" class="bep-chip" data-bep-preset="beauty" aria-pressed="false" data-i18n="bepPre4">💇 미용·서비스</button>
+        </div>
+        <p class="bep-note" data-i18n="bepPresetHint">예시를 누르면 현실적인 숫자가 채워집니다. 내 가게(또는 회사) 숫자로 바꿔 보세요.</p>
+      </div>
+
+      <div class="bep-card bep-inputs">
+        <h3 class="bep-card-h" data-i18n="bepInTitle">3칸만 넣으면 바로 계산</h3>
+        <label class="bep-f" for="bepFixed">
+          <span class="bep-flab"><span data-i18n="bepFixed">월 고정비</span><em data-i18n="bepFixedEm">임대료·관리비·인건비·고정 공과금 합계</em></span>
+          <span class="bep-inwrap">
+            <input type="text" inputmode="numeric" id="bepFixed" value="3,000,000" autocomplete="off" spellcheck="false">
+            <b class="bep-unit" data-i18n="bepUnitWon">원</b>
+          </span>
+        </label>
+        <label class="bep-f" for="bepPrice">
+          <span class="bep-flab"><span data-i18n="bepPrice">평균 객단가</span><em data-i18n="bepPriceEm">1건·1잔당 평균 판매가</em></span>
+          <span class="bep-inwrap">
+            <input type="text" inputmode="numeric" id="bepPrice" value="5,000" autocomplete="off" spellcheck="false">
+            <b class="bep-unit" data-i18n="bepUnitWon">원</b>
+          </span>
+        </label>
+        <label class="bep-f" for="bepRate">
+          <span class="bep-flab"><span data-i18n="bepRate">원가율 · 변동비율</span><em data-i18n="bepRateEm">재료비·포장비 등 매출에 따라 변하는 비율</em></span>
+          <span class="bep-inwrap">
+            <input type="text" inputmode="decimal" id="bepRate" value="35" autocomplete="off" spellcheck="false">
+            <b class="bep-unit">%</b>
+          </span>
+        </label>
+
+        <details class="bep-step" id="bepOptStep">
+          <summary>
+            <span class="bep-st" data-i18n="bepOpt">선택 · 월 영업일수와 목표 순수익</span>
+            <span class="bep-sumv" id="bepOptSum">26일 영업 · 목표 2,000,000원</span>
+            <span class="bep-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+          </summary>
+          <div class="bep-optgrid">
+            <label class="bep-f" for="bepDays">
+              <span class="bep-flab"><span data-i18n="bepDays">월 영업일수</span><em data-i18n="bepDaysEm">기본 26일</em></span>
+              <span class="bep-inwrap">
+                <input type="text" inputmode="numeric" id="bepDays" value="26" autocomplete="off" spellcheck="false">
+                <b class="bep-unit" data-i18n="bepUnitDay">일</b>
+              </span>
+            </label>
+            <label class="bep-f" for="bepTarget">
+              <span class="bep-flab"><span data-i18n="bepTarget">목표 월 순수익</span><em data-i18n="bepTargetEm">달성하고 싶은 한 달 순수익</em></span>
+              <span class="bep-inwrap">
+                <input type="text" inputmode="numeric" id="bepTarget" value="2,000,000" autocomplete="off" spellcheck="false">
+                <b class="bep-unit" data-i18n="bepUnitWon">원</b>
+              </span>
+            </label>
+          </div>
+        </details>
+      </div>
+
+      <div class="bep-card bep-res" id="bepRes" aria-live="polite">
+        <h3 class="bep-card-h" data-i18n="bepResTitle">본전 계산 결과</h3>
+        <div class="bep-bigbox">
+          <span class="bep-bigk" data-i18n="bepBigLabel">하루 본전 판매 건수</span>
+          <div class="bep-big" id="bepBigOrders">36<small data-i18n="bepUnitOrders">건</small></div>
+          <p class="bep-bigsub" id="bepBigSub">26일 영업 기준 · 하루 매출 177,515원</p>
+        </div>
+        <p class="bep-warn" id="bepWarn" hidden></p>
+        <div class="bep-rows" id="bepRows">
+          <div class="bep-rrow accent"><span data-i18n="bepCm">공헌이익 (1건당)</span><b><span id="bepCmVal">3,250원</span> <em id="bepCmRate">65%</em></b></div>
+          <div class="bep-rrow"><span data-i18n="bepBepMonth">본전 월 매출</span><b id="bepBepM">4,615,385원</b></div>
+          <div class="bep-rrow"><span data-i18n="bepBepDay">본전 일 매출</span><b id="bepBepD">177,515원</b></div>
+          <div class="bep-rrow"><span data-i18n="bepBepOrders">본전 일 판매 건수</span><b id="bepBepN">36건</b></div>
+          <div class="bep-rrow target"><span data-i18n="bepTargetMonth">목표 달성 월 매출</span><b id="bepTargetM">7,692,308원</b></div>
+          <div class="bep-rrow"><span data-i18n="bepTargetDay">목표 달성 일 매출</span><b id="bepTargetD">295,858원</b></div>
+          <div class="bep-rrow target"><span data-i18n="bepTargetOrders">목표 달성 일 판매 건수</span><b id="bepTargetN">60건</b></div>
+        </div>
+        <p class="bep-targetnote" id="bepTargetNote">목표 월 순수익 2,000,000원 기준</p>
+
+        <h4 class="bep-subh" data-i18n="bepGraphTitle">고정비 · 본전 매출 · 목표 매출 비교</h4>
+        <div class="bep-graph" id="bepGraph">
+          <div class="bep-bar-row"><span class="bep-bk" data-i18n="bepBarFixed">월 고정비</span><div class="bep-track"><i id="bepBarFixed" class="bep-bf"></i></div><b id="bepBarFixedV">3,000,000원</b></div>
+          <div class="bep-bar-row"><span class="bep-bk" data-i18n="bepBarBep">본전 매출</span><div class="bep-track"><i id="bepBarBep" class="bep-bb"></i></div><b id="bepBarBepV">4,615,385원</b></div>
+          <div class="bep-bar-row"><span class="bep-bk" data-i18n="bepBarTarget">목표 매출</span><div class="bep-track"><i id="bepBarTarget" class="bep-bt"></i></div><b id="bepBarTargetV">7,692,308원</b></div>
+        </div>
+
+        <h4 class="bep-subh" data-i18n="bepSensTitle">민감도 한눈에 · 하루 본전 건수</h4>
+        <table class="bep-sens" id="bepSens">
+          <thead>
+            <tr>
+              <th data-i18n="bepSensCol1">바꾸면</th>
+              <th data-i18n="bepSensCol2">하루 건수</th>
+              <th data-i18n="bepSensCol3">차이</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="bepSensRate">원가율 −5%p</td><td id="bepSensRateN">33건</td><td id="bepSensRateD" class="bep-down">−3건</td></tr>
+            <tr><td data-i18n="bepSensPrice">객단가 +10%</td><td id="bepSensPriceN">33건</td><td id="bepSensPriceD" class="bep-down">−3건</td></tr>
+            <tr><td data-i18n="bepSensFixed">고정비 −10%</td><td id="bepSensFixedN">32건</td><td id="bepSensFixedD" class="bep-down">−4건</td></tr>
+          </tbody>
+        </table>
+        <p class="bep-base" id="bepSensBase">지금 하루 36건</p>
+      </div>
+
+      <div class="bep-actions">
+        <button type="button" class="btn btn-primary" id="bepCopy"><span aria-hidden="true">📋</span> <span data-i18n="bepCopyBtn">결과 복사</span></button>
+        <button type="button" class="btn" id="bepReset" data-i18n="bepReset">기본 예시로 되돌리기</button>
+      </div>
+      <p class="bep-msg" id="bepMsg" role="status" aria-live="polite"></p>
+
+    </div>
+
+    <section class="man" data-man="bep" data-open="0" aria-labelledby="manPanel-bepT">
+      <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel-bep">
+        <span class="man-badge" aria-hidden="true">📖</span>
+        <span class="man-ht">
+          <span class="man-t" id="manPanel-bepT" data-i18n="manTitle">사용 설명서 · Q&amp;A</span>
+          <span class="man-s" data-i18n="manSub">3단계 사용법과 자주 묻는 질문</span>
+        </span>
+        <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+      </button>
+      <div class="man-panel" id="manPanel-bep" hidden>
+        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <ol class="man-steps">
+          <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="bep_s1">업종 예시를 누르거나 월 고정비·평균 객단가·원가율을 3칸에 넣습니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="bep_s2">결과 카드에서 하루 본전 판매 건수와 본전 매출을 확인합니다.</span></li>
+          <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="bep_s3">선택 2칸에서 영업일수와 목표 순수익을 바꾸면 목표 달성 건수까지 다시 계산합니다.</span></li>
+        </ol>
+        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div class="man-qas">
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="bep_q1">공헌이익이 뭔가요?</span></p>
+            <p class="man-a" data-i18n="bep_a1">1건을 팔 때 매출에서 원가율만큼의 변동비를 빼고 남는 돈입니다. 이 돈으로 고정비를 갚기 시작합니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="bep_q2">원가율이 100% 이상이면 어떻게 되나요?</span></p>
+            <p class="man-a" data-i18n="bep_a2">한 건 팔 때마다 손해가 커져 아무리 팔아도 본전을 못 찾습니다. 원가율을 100% 아래로 낮춘 뒤 다시 계산하세요.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="bep_q3">하루 판매 건수는 어떻게 계산하나요?</span></p>
+            <p class="man-a" data-i18n="bep_a3">본전 월 매출을 월 영업일수로 나눈 하루 매출을 평균 객단가로 나눠 올림합니다. 예: 177,515원 ÷ 5,000원 = 35.5 → 36건.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="bep_q4">값을 저장하나요? 다른 기기와 공유되나요?</span></p>
+            <p class="man-a" data-i18n="bep_a4">아니요. 입력한 값은 이 화면의 계산에만 쓰고 서버나 기기 저장소에 남기지 않습니다. 화면을 닫으면 기본 예시로 돌아옵니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="bep_q5">민감도 표는 무엇을 뜻하나요?</span></p>
+            <p class="man-a" data-i18n="bep_a5">원가율 5%p 내리기, 객단가 10% 올리기, 고정비 10% 줄이기 중 하나만 바꿨을 때 하루 본전 건수가 몇 건 줄어드는지 비교합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <a class="picks-cta-line bep-picks" href="https://conpartner.github.io/picks.html?utm_source=toolkit_bep&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+      <span class="pcl-em" aria-hidden="true">🛒</span>
+      <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+      <span class="pcl-dot" aria-hidden="true">·</span>
+      <span class="pcl-s" data-i18n="picksCtaD">포스·영수증용지·소모품 아끼기</span>
+      <span class="pcl-go" aria-hidden="true">›</span>
+    </a>
 
     <div class="btns" style="margin-top:16px">
       <button type="button" class="btn" data-back data-i18n="backHome">← 도구함으로 돌아가기</button>
@@ -9036,7 +9407,7 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
      · 전용 버튼이 없는 도구 화면(일일 보고·정부 지원금·홈페이지 제작·쇼츠 제작 등)은 그 화면의
        모든 접이식 토글(details·aria-expanded)을 함께 여닫는다.
      · 홈 화면: 데이터 백업(#bkHead) · 함께 쓰기(#shHead) · 전체 사용 설명서(.man[data-man="home"])를 함께 여닫는다. */
-  var TOGGLE_SEL = "#tl-expandAll, #mr-expandAll, #inc-expandAll, #exp-expandAll, #uc-expandAll, #rn-expandAll";
+  var TOGGLE_SEL = "#tl-expandAll, #mr-expandAll, #inc-expandAll, #exp-expandAll, #uc-expandAll, #rn-expandAll, #bep-expandAll";
   var tkToggle = $("#tkExpandAll"), tkToggleT = $("#tkExpandAllT");
   function activeScreen(){
     var list = $$("[data-screen]");
@@ -19498,6 +19869,11 @@ ko:{
     var ADD={"ko": {"t1open": "👁️ 미리보기 · PNG 저장", "t1topopen": "👁️ 미리보기", "t1zoom": "👁️ 크게 보기", "t1modalTitle": "시안 미리보기", "t1modalClose": "✕ 닫기 · 계속 수정", "t1openhint": "완성된 시안을 크게 확인하고 PNG로 저장합니다."}, "en": {"t1open": "👁️ Preview · Save PNG", "t1topopen": "👁️ Preview", "t1zoom": "👁️ View larger", "t1modalTitle": "Design preview", "t1modalClose": "✕ Close · Keep editing", "t1openhint": "Check the finished design large and save it as PNG."}, "ja": {"t1open": "👁️ プレビュー · PNGで保存", "t1topopen": "👁️ プレビュー", "t1zoom": "👁️ 大きく表示", "t1modalTitle": "デザインのプレビュー", "t1modalClose": "✕ 閉じて · 続けて編集", "t1openhint": "完成したデザインを大きく確認して PNG で保存します。"}, "zh": {"t1open": "👁️ 预览 · 保存为 PNG", "t1topopen": "👁️ 预览", "t1zoom": "👁️ 放大查看", "t1modalTitle": "样稿预览", "t1modalClose": "✕ 关闭 · 继续修改", "t1openhint": "放大查看完成的样稿，并保存为 PNG。"}, "zh-TW": {"t1open": "👁️ 預覽 · 儲存為 PNG", "t1topopen": "👁️ 預覽", "t1zoom": "👁️ 放大檢視", "t1modalTitle": "樣稿預覽", "t1modalClose": "✕ 關閉 · 繼續修改", "t1openhint": "放大檢視完成的樣稿，並儲存為 PNG。"}, "es": {"t1open": "👁️ Vista previa · Guardar como PNG", "t1topopen": "👁️ Vista previa", "t1zoom": "👁️ Ver más grande", "t1modalTitle": "Vista previa del diseño", "t1modalClose": "✕ Cerrar · Seguir editando", "t1openhint": "Revisa el diseño terminado en grande y guárdalo como PNG."}, "fr": {"t1open": "👁️ Aperçu · Enregistrer en PNG", "t1topopen": "👁️ Aperçu", "t1zoom": "👁️ Voir en grand", "t1modalTitle": "Aperçu du visuel", "t1modalClose": "✕ Fermer · Continuer à modifier", "t1openhint": "Vérifiez le visuel terminé en grand et enregistrez-le en PNG."}, "de": {"t1open": "👁️ Vorschau · Als PNG speichern", "t1topopen": "👁️ Vorschau", "t1zoom": "👁️ Größer ansehen", "t1modalTitle": "Vorlagen-Vorschau", "t1modalClose": "✕ Schließen · Weiter bearbeiten", "t1openhint": "Die fertige Vorlage groß prüfen und als PNG speichern."}, "vi": {"t1open": "👁️ Xem trước · Lưu thành PNG", "t1topopen": "👁️ Xem trước", "t1zoom": "👁️ Xem lớn hơn", "t1modalTitle": "Xem trước thiết kế", "t1modalClose": "✕ Đóng · Tiếp tục sửa", "t1openhint": "Xem thiết kế hoàn chỉnh cỡ lớn và lưu thành PNG."}, "th": {"t1open": "👁️ ดูตัวอย่าง · บันทึกเป็น PNG", "t1topopen": "👁️ ดูตัวอย่าง", "t1zoom": "👁️ ดูขนาดใหญ่", "t1modalTitle": "ดูตัวอย่างแบบร่าง", "t1modalClose": "✕ ปิด · แก้ไขต่อ", "t1openhint": "ตรวจดูแบบร่างที่เสร็จแล้วแบบเต็มจอและบันทึกเป็น PNG"}, "id": {"t1open": "👁️ Pratinjau · Simpan sebagai PNG", "t1topopen": "👁️ Pratinjau", "t1zoom": "👁️ Lihat lebih besar", "t1modalTitle": "Pratinjau rancangan", "t1modalClose": "✕ Tutup · Lanjut mengedit", "t1openhint": "Periksa rancangan yang sudah jadi dalam ukuran besar lalu simpan sebagai PNG."}, "pt": {"t1open": "👁️ Prévia · Salvar como PNG", "t1topopen": "👁️ Prévia", "t1zoom": "👁️ Ver maior", "t1modalTitle": "Prévia do modelo", "t1modalClose": "✕ Fechar · Continuar editando", "t1openhint": "Veja o modelo pronto em tamanho grande e salve como PNG."}, "it": {"t1open": "👁️ Anteprima · Salva come PNG", "t1topopen": "👁️ Anteprima", "t1zoom": "👁️ Ingrandisci", "t1modalTitle": "Anteprima della bozza", "t1modalClose": "✕ Chiudi · Continua a modificare", "t1openhint": "Controlla la bozza finita ingrandita e salvala in PNG."}, "ru": {"t1open": "👁️ Предпросмотр · Сохранить в PNG", "t1topopen": "👁️ Предпросмотр", "t1zoom": "👁️ Увеличить", "t1modalTitle": "Предпросмотр макета", "t1modalClose": "✕ Закрыть · Продолжить правку", "t1openhint": "Проверьте готовый макет крупно и сохраните его в PNG."}, "ar": {"t1open": "👁️ معاينة · حفظ بصيغة PNG", "t1topopen": "👁️ معاينة", "t1zoom": "👁️ عرض أكبر", "t1modalTitle": "معاينة التصميم", "t1modalClose": "✕ إغلاق · متابعة التعديل", "t1openhint": "راجع التصميم النهائي بحجم كبير واحفظه بصيغة PNG."}, "hi": {"t1open": "👁️ पूर्वावलोकन · PNG में सहेजें", "t1topopen": "👁️ पूर्वावलोकन", "t1zoom": "👁️ बड़ा देखें", "t1modalTitle": "डिज़ाइन का पूर्वावलोकन", "t1modalClose": "✕ बंद करें · संपादन जारी रखें", "t1openhint": "तैयार डिज़ाइन को बड़ा करके देखें और PNG में सहेजें।"}, "mn": {"t1open": "👁️ Урьдчилан харах · PNG-ээр хадгалах", "t1topopen": "👁️ Урьдчилан харах", "t1zoom": "👁️ Томоор харах", "t1modalTitle": "Загварын урьдчилсан харагдац", "t1modalClose": "✕ Хаах · Үргэлжлүүлэн засах", "t1openhint": "Дууссан загварыг томоор шалгаад PNG-ээр хадгална."}};
     for(var k in ADD){ if(!I18N[k]) continue; for(var j in ADD[k]) I18N[k][j]=ADD[k][j]; }
   })();
+/* BEP-CALC-I18N-2026-12-20 — ⚖️ 손익분기점 계산기 · 17개국어 */
+(function(){
+  var ADD={"ko":{"bepApp":"⚖️ 손익분기점 계산기","bepIntro":"월 고정비, 평균 객단가, 원가율 <b>3칸만</b> 넣으면 <b>하루 몇 건 팔아야 본전</b>인지 바로 보여 드립니다.","bepPreset":"업종 빠른 예시","bepPresetHint":"예시를 누르면 현실적인 숫자가 채워집니다. 내 가게(또는 회사) 숫자로 바꿔 보세요.","bepPre1":"☕ 카페","bepPre2":"🍻 주점","bepPre3":"🍚 한식·식당","bepPre4":"💇 미용·서비스","bepInTitle":"3칸만 넣으면 바로 계산","bepFixed":"월 고정비","bepFixedEm":"임대료·관리비·인건비·고정 공과금 합계","bepPrice":"평균 객단가","bepPriceEm":"1건·1잔당 평균 판매가","bepRate":"원가율 · 변동비율","bepRateEm":"재료비·포장비 등 매출에 따라 변하는 비율","bepUnitWon":"원","bepUnitDay":"일","bepOpt":"선택 · 월 영업일수와 목표 순수익","bepOptSum":"{d}일 영업 · 목표 {t}원","bepDays":"월 영업일수","bepDaysEm":"기본 26일","bepTarget":"목표 월 순수익","bepTargetEm":"달성하고 싶은 한 달 순수익","bepResTitle":"본전 계산 결과","bepBigLabel":"하루 본전 판매 건수","bepBigSub":"{d}일 영업 기준 · 하루 매출 {s}원","bepUnitOrders":"건","bepCm":"공헌이익 (1건당)","bepBepMonth":"본전 월 매출","bepBepDay":"본전 일 매출","bepBepOrders":"본전 일 판매 건수","bepTargetMonth":"목표 달성 월 매출","bepTargetDay":"목표 달성 일 매출","bepTargetOrders":"목표 달성 일 판매 건수","bepTargetNote":"목표 월 순수익 {t}원 기준","bepGraphTitle":"고정비 · 본전 매출 · 목표 매출 비교","bepBarFixed":"월 고정비","bepBarBep":"본전 매출","bepBarTarget":"목표 매출","bepSensTitle":"민감도 한눈에 · 하루 본전 건수","bepSensCol1":"바꾸면","bepSensCol2":"하루 건수","bepSensCol3":"차이","bepSensRate":"원가율 −5%p","bepSensPrice":"객단가 +10%","bepSensFixed":"고정비 −10%","bepSensBase":"지금 하루 {n}건","bepSensDown":"−{n}건","bepSensSame":"그대로","bepSensNo":"—","bepWarnNeed":"월 고정비와 평균 객단가를 1원 이상 넣으면 결과가 나옵니다.","bepWarnRate":"원가율이 100% 이상이면 한 건 팔 때마다 손해가 커져 본전 매출이 없습니다. 원가율을 100% 아래로 낮춰 주세요.","bepWarnDays":"월 영업일수를 1일 이상 넣어 주세요.","bepWarnZero":"월 고정비가 0원이라 본전 매출도 0원입니다.","bepCopyBtn":"결과 복사","bepReset":"기본 예시로 되돌리기","bepCopied":"계산 결과를 복사했습니다.","bepCopyFail":"복사가 막혔습니다. 화면의 숫자를 길게 눌러 복사해 주세요.","bepCopyTitle":"⚖️ 손익분기점 계산 요약","bepCopyDaysLine":"월 영업일수 {d}일 기준","bepMoneyFmt":"{n}원","bepCountFmt":"{n}건","picksCta":"특가몰 공동구매","picksCtaD":"포스·소모품 아끼기","bep_s1":"업종 예시를 누르거나 월 고정비·평균 객단가·원가율을 3칸에 넣습니다.","bep_s2":"결과 카드에서 하루 본전 판매 건수와 본전 매출을 확인합니다.","bep_s3":"선택 2칸에서 영업일수와 목표 순수익을 바꾸면 목표 달성 건수까지 다시 계산합니다.","bep_q1":"공헌이익이 뭔가요?","bep_a1":"1건을 팔 때 매출에서 원가율만큼의 변동비를 빼고 남는 돈입니다. 이 돈으로 고정비를 갚기 시작합니다.","bep_q2":"원가율이 100% 이상이면 어떻게 되나요?","bep_a2":"한 건 팔 때마다 손해가 커져 아무리 팔아도 본전을 못 찾습니다. 원가율을 100% 아래로 낮춘 뒤 다시 계산하세요.","bep_q3":"하루 판매 건수는 어떻게 계산하나요?","bep_a3":"본전 월 매출을 월 영업일수로 나눈 하루 매출을 평균 객단가로 나눠 올림합니다. 예: 177,515원 ÷ 5,000원 = 35.5 → 36건.","bep_q4":"값을 저장하나요? 다른 기기와 공유되나요?","bep_a4":"아니요. 입력한 값은 이 화면의 계산에만 쓰고 서버나 기기 저장소에 남기지 않습니다. 화면을 닫으면 기본 예시로 돌아옵니다.","bep_q5":"민감도 표는 무엇을 뜻하나요?","bep_a5":"원가율 5%p 내리기, 객단가 10% 올리기, 고정비 10% 줄이기 중 하나만 바꿨을 때 하루 본전 건수가 몇 건 줄어드는지 비교합니다."},"en":{"bepApp":"⚖️ Break-even Point Calculator","bepIntro":"Enter just <b>3 numbers</b> — monthly fixed costs, average sale per order, and cost ratio — and see right away <b>how many sales a day</b> you need to break even.","bepPreset":"Quick industry examples","bepPresetHint":"Tap an example to fill realistic numbers. Then change them to your own shop's numbers.","bepPre1":"☕ Café","bepPre2":"🍻 Pub · Bar","bepPre3":"🍚 Korean restaurant","bepPre4":"💇 Salon · Service","bepInTitle":"Fill in just 3 numbers","bepFixed":"Monthly fixed costs","bepFixedEm":"Rent, maintenance, wages and fixed bills — total","bepPrice":"Average sale per order","bepPriceEm":"Average price per item or cup","bepRate":"Cost ratio · Variable cost %","bepRateEm":"Share of ingredients, packaging, etc. that varies with sales","bepUnitWon":"원","bepUnitDay":"days","bepOpt":"Optional · Working days & target profit","bepOptSum":"{d} days open · target {t}원","bepDays":"Working days per month","bepDaysEm":"Default 26 days","bepTarget":"Target monthly net profit","bepTargetEm":"Monthly net profit you want to take home","bepResTitle":"Break-even result","bepBigLabel":"Sales per day to break even","bepBigSub":"Based on {d} working days · {s}원 a day","bepUnitOrders":"orders","bepCm":"Contribution margin (per sale)","bepBepMonth":"Break-even monthly sales","bepBepDay":"Break-even daily sales","bepBepOrders":"Break-even orders per day","bepTargetMonth":"Monthly sales to hit target","bepTargetDay":"Daily sales to hit target","bepTargetOrders":"Orders per day to hit target","bepTargetNote":"Based on target monthly net profit of {t}원","bepGraphTitle":"Fixed costs · Break-even sales · Target sales","bepBarFixed":"Monthly fixed costs","bepBarBep":"Break-even sales","bepBarTarget":"Target sales","bepSensTitle":"Sensitivity · orders per day to break even","bepSensCol1":"If you change","bepSensCol2":"Orders/day","bepSensCol3":"Difference","bepSensRate":"Cost ratio −5%p","bepSensPrice":"Average sale +10%","bepSensFixed":"Fixed costs −10%","bepSensBase":"Now: {n} orders a day","bepSensDown":"−{n} orders","bepSensSame":"No change","bepSensNo":"—","bepWarnNeed":"Enter a monthly fixed cost and average sale greater than 0 to see the result.","bepWarnRate":"At a cost ratio of 100% or more, every sale loses more money, so there is no break-even point. Lower the cost ratio below 100%.","bepWarnDays":"Enter at least 1 working day per month.","bepWarnZero":"Monthly fixed costs are 0원, so break-even sales are also 0원.","bepCopyBtn":"Copy result","bepReset":"Reset to default example","bepCopied":"Copied the result.","bepCopyFail":"Copy was blocked. Long-press the numbers on screen to copy them.","bepCopyTitle":"⚖️ Break-even point summary","bepCopyDaysLine":"Based on {d} working days a month","bepMoneyFmt":"{n}원","bepCountFmt":"{n} orders","picksCta":"Deal mall group buy","picksCtaD":"Save on POS supplies, receipt paper & consumables","bep_s1":"Tap an industry example or enter monthly fixed costs, average sale and cost ratio in the 3 fields.","bep_s2":"Check your daily break-even orders and break-even sales in the result card.","bep_s3":"Change working days and target profit in the 2 optional fields to recalculate the orders needed for your target.","bep_q1":"What is contribution margin?","bep_a1":"It is what remains from one sale after subtracting variable costs (the cost ratio). That money starts paying off your fixed costs.","bep_q2":"What if the cost ratio is 100% or more?","bep_a2":"Then every sale increases your loss, so no sales volume can reach break-even. Lower the cost ratio below 100% and calculate again.","bep_q3":"How are daily orders calculated?","bep_a3":"Break-even monthly sales are divided by working days for daily sales, then divided by the average sale and rounded up. Example: 177,515원 ÷ 5,000원 = 35.5 → 36 orders.","bep_q4":"Is my data saved or shared with other devices?","bep_a4":"No. The numbers you enter are used only for this calculation and are not stored on a server or in device storage. Closing the screen returns the default example.","bep_q5":"What does the sensitivity table mean?","bep_a5":"It compares how many fewer orders a day you need if you change just one thing: cost ratio −5%p, average sale +10%, or fixed costs −10%."},"ja":{"bepApp":"⚖️ 損益分岐点計算機","bepIntro":"月の固定費、平均客単価、原価率の<b>3か所だけ</b>入れれば、<b>1日何件売れば損益分岐点</b>に届くかがすぐわかります。","bepPreset":"業種のクイック例","bepPresetHint":"例を押すと現実的な数字が入ります。ご自分のお店（または会社）の数字に変えてみてください。","bepPre1":"☕ カフェ","bepPre2":"🍻 居酒屋・バー","bepPre3":"🍚 韓国料理・食堂","bepPre4":"💇 美容・サービス","bepInTitle":"3か所入れるだけですぐ計算","bepFixed":"月の固定費","bepFixedEm":"家賃・管理費・人件費・固定の光熱費の合計","bepPrice":"平均客単価","bepPriceEm":"1件・1杯あたりの平均販売価格","bepRate":"原価率・変動費率","bepRateEm":"材料費・包装費など売上に応じて変わる割合","bepUnitWon":"원","bepUnitDay":"日","bepOpt":"任意 · 月の営業日数と目標純利益","bepOptSum":"月{d}日営業 · 目標 {t}원","bepDays":"月の営業日数","bepDaysEm":"初期値 26日","bepTarget":"目標の月純利益","bepTargetEm":"手元に残したい1か月の純利益","bepResTitle":"損益分岐点の計算結果","bepBigLabel":"1日の損益分岐点数","bepBigSub":"月{d}日営業 · 1日売上 {s}원","bepUnitOrders":"件","bepCm":"限界利益（1件あたり）","bepBepMonth":"損益分岐点の月売上","bepBepDay":"損益分岐点の日売上","bepBepOrders":"損益分岐点の1日販売件数","bepTargetMonth":"目標達成の月売上","bepTargetDay":"目標達成の日売上","bepTargetOrders":"目標達成の1日販売件数","bepTargetNote":"目標の月純利益 {t}원 基準","bepGraphTitle":"固定費・損益分岐点売上・目標売上の比較","bepBarFixed":"月の固定費","bepBarBep":"損益分岐点売上","bepBarTarget":"目標売上","bepSensTitle":"感度ひと目で · 1日の損益分岐点数","bepSensCol1":"変えると","bepSensCol2":"1日件数","bepSensCol3":"差","bepSensRate":"原価率 −5%p","bepSensPrice":"客単価 +10%","bepSensFixed":"固定費 −10%","bepSensBase":"現在 1日{n}件","bepSensDown":"−{n}件","bepSensSame":"変わらず","bepSensNo":"—","bepWarnNeed":"月の固定費と平均客単価に1원以上入れると結果が表示されます。","bepWarnRate":"原価率が100%以上だと1件売るたびに赤字が増え、損益分岐点の売上はありません。原価率を100%未満に下げてください。","bepWarnDays":"月の営業日数を1日以上入れてください。","bepWarnZero":"月の固定費が0원なので損益分岐点売上も0원です。","bepCopyBtn":"結果をコピー","bepReset":"初期の例に戻す","bepCopied":"計算結果をコピーしました。","bepCopyFail":"コピーできませんでした。画面の数字を長押ししてコピーしてください。","bepCopyTitle":"⚖️ 損益分岐点の計算まとめ","bepCopyDaysLine":"月の営業日数 {d}日 基準","bepMoneyFmt":"{n}원","bepCountFmt":"{n}件","picksCta":"特価モール・共同購入","picksCtaD":"POS・レシート用紙・消耗品を節約","bep_s1":"業種の例を押すか、月の固定費・平均客単価・原価率を3か所に入れます。","bep_s2":"結果カードで1日の損益分岐点数と損益分岐点売上を確認します。","bep_s3":"任意の2か所で営業日数と目標純利益を変えると、目標達成の件数まで再計算します。","bep_q1":"限界利益とは何ですか？","bep_a1":"1件売ったときの売上から、原価率分の変動費を引いて残るお金です。このお金で固定費を返し始めます。","bep_q2":"原価率が100%以上だとどうなりますか？","bep_a2":"1件売るたびに赤字が増え、いくら売っても損益分岐点に届きません。原価率を100%未満に下げてから計算し直してください。","bep_q3":"1日の販売件数はどう計算しますか？","bep_a3":"損益分岐点の月売上を月の営業日数で割った1日売上を、平均客単価で割って切り上げます。例：177,515원 ÷ 5,000원 = 35.5 → 36件。","bep_q4":"値は保存されますか？他の機器と共有されますか？","bep_a4":"いいえ。入力した値はこの画面の計算にだけ使い、サーバーや端末の保存領域には残しません。画面を閉じると初期の例に戻ります。","bep_q5":"感度の表は何を意味しますか？","bep_a5":"原価率を5%p下げる、客単価を10%上げる、固定費を10%減らす、のどれか1つだけ変えたときに1日の損益分岐点数が何件減るかを比べます。"},"zh":{"bepApp":"⚖️ 盈亏平衡点计算器","bepIntro":"只需填入<b>3个数字</b>——月固定成本、平均客单价、成本率，就能马上看出<b>每天要卖多少单才保本</b>。","bepPreset":"行业快速示例","bepPresetHint":"点击示例会填入贴近实际的数字。请改成您店铺（或公司）的数字。","bepPre1":"☕ 咖啡店","bepPre2":"🍻 酒馆","bepPre3":"🍚 韩餐·餐厅","bepPre4":"💇 美容·服务","bepInTitle":"只填3个数字即可计算","bepFixed":"月固定成本","bepFixedEm":"房租、管理费、人工费、固定水电煤合计","bepPrice":"平均客单价","bepPriceEm":"每单·每杯的平均售价","bepRate":"成本率 · 变动成本率","bepRateEm":"材料费、包装费等随销售额变动的比例","bepUnitWon":"원","bepUnitDay":"天","bepOpt":"可选 · 月营业天数与目标净利润","bepOptSum":"营业{d}天 · 目标 {t}원","bepDays":"月营业天数","bepDaysEm":"默认26天","bepTarget":"目标月净利润","bepTargetEm":"希望拿到手的月净利润","bepResTitle":"保本计算结果","bepBigLabel":"每天保本销售单数","bepBigSub":"按每月营业{d}天 · 每日销售额 {s}원","bepUnitOrders":"单","bepCm":"贡献毛利（每单）","bepBepMonth":"保本月销售额","bepBepDay":"保本日销售额","bepBepOrders":"保本每日销售单数","bepTargetMonth":"达标月销售额","bepTargetDay":"达标日销售额","bepTargetOrders":"达标每日销售单数","bepTargetNote":"按目标月净利润 {t}원 计算","bepGraphTitle":"固定成本 · 保本销售额 · 目标销售额对比","bepBarFixed":"月固定成本","bepBarBep":"保本销售额","bepBarTarget":"目标销售额","bepSensTitle":"敏感度一览 · 每日保本单数","bepSensCol1":"如果改变","bepSensCol2":"每日单数","bepSensCol3":"差额","bepSensRate":"成本率 −5%p","bepSensPrice":"客单价 +10%","bepSensFixed":"固定成本 −10%","bepSensBase":"现在每天 {n}单","bepSensDown":"−{n}单","bepSensSame":"不变","bepSensNo":"—","bepWarnNeed":"月固定成本和平均客单价都填大于0的数字后才会显示结果。","bepWarnRate":"成本率达到100%以上时，每卖一单就多亏一单，没有保本销售额。请把成本率降到100%以下。","bepWarnDays":"月营业天数请填1天以上。","bepWarnZero":"月固定成本为0원，所以保本销售额也是0원。","bepCopyBtn":"复制结果","bepReset":"恢复默认示例","bepCopied":"已复制计算结果。","bepCopyFail":"复制被拦截。请长按屏幕上的数字进行复制。","bepCopyTitle":"⚖️ 盈亏平衡点计算摘要","bepCopyDaysLine":"按每月营业 {d}天","bepMoneyFmt":"{n}원","bepCountFmt":"{n}单","picksCta":"特价商城·拼团购","picksCtaD":"节省POS、收银纸和小耗材","bep_s1":"点击行业示例，或把月固定成本、平均客单价、成本率填入3个空格。","bep_s2":"在结果卡片中查看每天保本销售单数和保本销售额。","bep_s3":"在可选的2格里修改营业天数和目标净利润，会重新计算达标所需单数。","bep_q1":"什么是贡献毛利？","bep_a1":"卖一单时，从销售额里减去按成本率计算的变动成本后剩下的钱。这笔钱开始偿还固定成本。","bep_q2":"成本率达到100%以上会怎样？","bep_a2":"每卖一单亏损就更大，卖多少都无法保本。请把成本率降到100%以下再计算。","bep_q3":"每天销售单数怎么算？","bep_a3":"保本月销售额除以月营业天数得到日销售额，再除以平均客单价并向上取整。例：177,515원 ÷ 5,000원 = 35.5 → 36单。","bep_q4":"数字会保存吗？会和其他设备共享吗？","bep_a4":"不会。输入的数字只用于本页计算，不会保存到服务器或设备存储。关闭页面后会回到默认示例。","bep_q5":"敏感度表是什么意思？","bep_a5":"只改变其中一项——成本率降5%p、客单价涨10%、固定成本降10%——时，比较每天保本单数会减少多少单。"},"zh-TW":{"bepApp":"⚖️ 損益平衡點計算器","bepIntro":"只要填入<b>3個數字</b>——月固定成本、平均客單價、成本率，就能馬上看出<b>每天要賣多少單才保本</b>。","bepPreset":"行業快速範例","bepPresetHint":"點擊範例會填入貼近實際的數字。請改成您店鋪（或公司）的數字。","bepPre1":"☕ 咖啡店","bepPre2":"🍻 酒館","bepPre3":"🍚 韓式·餐廳","bepPre4":"💇 美容·服務","bepInTitle":"只填3個數字即可計算","bepFixed":"月固定成本","bepFixedEm":"房租、管理費、人事費、固定水電瓦斯合計","bepPrice":"平均客單價","bepPriceEm":"每單·每杯的平均售價","bepRate":"成本率 · 變動成本率","bepRateEm":"材料費、包裝費等隨營業額變動的比例","bepUnitWon":"원","bepUnitDay":"天","bepOpt":"選填 · 月營業天數與目標淨利潤","bepOptSum":"營業{d}天 · 目標 {t}원","bepDays":"月營業天數","bepDaysEm":"預設26天","bepTarget":"目標月淨利潤","bepTargetEm":"希望拿到手的月淨利潤","bepResTitle":"保本計算結果","bepBigLabel":"每天保本銷售單數","bepBigSub":"以每月營業{d}天計 · 每日銷售額 {s}원","bepUnitOrders":"單","bepCm":"貢獻毛利（每單）","bepBepMonth":"保本月銷售額","bepBepDay":"保本日銷售額","bepBepOrders":"保本每日銷售單數","bepTargetMonth":"達標月銷售額","bepTargetDay":"達標日銷售額","bepTargetOrders":"達標每日銷售單數","bepTargetNote":"以目標月淨利潤 {t}원 計算","bepGraphTitle":"固定成本 · 保本銷售額 · 目標銷售額比較","bepBarFixed":"月固定成本","bepBarBep":"保本銷售額","bepBarTarget":"目標銷售額","bepSensTitle":"敏感度一覽 · 每日保本單數","bepSensCol1":"如果改變","bepSensCol2":"每日單數","bepSensCol3":"差額","bepSensRate":"成本率 −5%p","bepSensPrice":"客單價 +10%","bepSensFixed":"固定成本 −10%","bepSensBase":"現在每天 {n}單","bepSensDown":"−{n}單","bepSensSame":"不變","bepSensNo":"—","bepWarnNeed":"月固定成本與平均客單價都填入大於0的數字後才會顯示結果。","bepWarnRate":"成本率達100%以上時，每賣一單就多虧一單，沒有保本銷售額。請把成本率降到100%以下。","bepWarnDays":"月營業天數請填1天以上。","bepWarnZero":"月固定成本為0원，所以保本銷售額也是0원。","bepCopyBtn":"複製結果","bepReset":"恢復預設範例","bepCopied":"已複製計算結果。","bepCopyFail":"複製被攔截。請長按畫面上的數字進行複製。","bepCopyTitle":"⚖️ 損益平衡點計算摘要","bepCopyDaysLine":"以每月營業 {d}天計","bepMoneyFmt":"{n}원","bepCountFmt":"{n}單","picksCta":"特價商城·拼團購","picksCtaD":"節省POS、收銀紙與耗材","bep_s1":"點擊行業範例，或把月固定成本、平均客單價、成本率填入3個空格。","bep_s2":"在結果卡片查看每天保本銷售單數與保本銷售額。","bep_s3":"在選填的2格修改營業天數與目標淨利潤，會重新計算達標所需單數。","bep_q1":"什麼是貢獻毛利？","bep_a1":"賣一單時，從銷售額扣除按成本率計算的變動成本後剩下的錢。這筆錢開始償還固定成本。","bep_q2":"成本率達100%以上會怎樣？","bep_a2":"每賣一單虧損就更大，賣多少都無法保本。請把成本率降到100%以下再計算。","bep_q3":"每天銷售單數怎麼算？","bep_a3":"保本月銷售額除以月營業天數得到日銷售額，再除以平均客單價並向上取整。例：177,515원 ÷ 5,000원 = 35.5 → 36單。","bep_q4":"數字會儲存嗎？會和其他裝置共享嗎？","bep_a4":"不會。輸入的數字只用於本頁計算，不會存到伺服器或裝置儲存空間。關閉頁面後會回到預設範例。","bep_q5":"敏感度表是什麼意思？","bep_a5":"只改變其中一項——成本率降5%p、客單價漲10%、固定成本降10%——時，比較每天保本單數會減少多少單。"},"es":{"bepApp":"⚖️ Calculadora de punto de equilibrio","bepIntro":"Con solo <b>3 datos</b> —costos fijos mensuales, ticket medio y porcentaje de costo— verás al instante <b>cuántas ventas al día necesitas para cubrir costos</b>.","bepPreset":"Ejemplos rápidos por sector","bepPresetHint":"Toca un ejemplo para rellenar cifras realistas. Luego cámbialas por las de tu negocio.","bepPre1":"☕ Cafetería","bepPre2":"🍻 Bar","bepPre3":"🍚 Restaurante coreano","bepPre4":"💇 Peluquería · Servicios","bepInTitle":"Solo 3 datos y listo","bepFixed":"Costos fijos mensuales","bepFixedEm":"Alquiler, administración, nómina y suministros fijos","bepPrice":"Ticket medio","bepPriceEm":"Precio medio por venta o por taza","bepRate":"Porcentaje de costo · Costo variable","bepRateEm":"Ingredientes, embalaje, etc. que varían con las ventas","bepUnitWon":"원","bepUnitDay":"días","bepOpt":"Opcional · Días de apertura y beneficio objetivo","bepOptSum":"{d} días abiertos · objetivo {t}원","bepDays":"Días de apertura al mes","bepDaysEm":"Por defecto, 26 días","bepTarget":"Beneficio neto mensual objetivo","bepTargetEm":"Lo que quieres ganar neto al mes","bepResTitle":"Resultado del punto de equilibrio","bepBigLabel":"Ventas al día para cubrir costos","bepBigSub":"Con {d} días de apertura · {s}원 al día","bepUnitOrders":"ventas","bepCm":"Margen de contribución (por venta)","bepBepMonth":"Ventas mensuales de equilibrio","bepBepDay":"Ventas diarias de equilibrio","bepBepOrders":"Ventas diarias de equilibrio","bepTargetMonth":"Ventas mensuales para el objetivo","bepTargetDay":"Ventas diarias para el objetivo","bepTargetOrders":"Ventas diarias para el objetivo","bepTargetNote":"Según beneficio neto mensual objetivo de {t}원","bepGraphTitle":"Costos fijos · Ventas de equilibrio · Ventas objetivo","bepBarFixed":"Costos fijos mensuales","bepBarBep":"Ventas de equilibrio","bepBarTarget":"Ventas objetivo","bepSensTitle":"Sensibilidad · ventas diarias de equilibrio","bepSensCol1":"Si cambias","bepSensCol2":"Ventas/día","bepSensCol3":"Diferencia","bepSensRate":"Costo −5%p","bepSensPrice":"Ticket medio +10%","bepSensFixed":"Costos fijos −10%","bepSensBase":"Ahora: {n} ventas al día","bepSensDown":"−{n} ventas","bepSensSame":"Sin cambio","bepSensNo":"—","bepWarnNeed":"Introduce costos fijos mensuales y ticket medio mayores que 0 para ver el resultado.","bepWarnRate":"Si el costo es del 100% o más, cada venta genera más pérdida y no hay punto de equilibrio. Baja el costo por debajo del 100%.","bepWarnDays":"Introduce al menos 1 día de apertura al mes.","bepWarnZero":"Los costos fijos mensuales son 0원, así que las ventas de equilibrio también son 0원.","bepCopyBtn":"Copiar resultado","bepReset":"Volver al ejemplo inicial","bepCopied":"Resultado copiado.","bepCopyFail":"No se pudo copiar. Mantén pulsados los números en pantalla para copiarlos.","bepCopyTitle":"⚖️ Resumen del punto de equilibrio","bepCopyDaysLine":"Con {d} días de apertura al mes","bepMoneyFmt":"{n}원","bepCountFmt":"{n} ventas","picksCta":"Centro de ofertas · Compra conjunta","picksCtaD":"Ahorra en TPV, papel de recibos y consumibles","bep_s1":"Toca un ejemplo del sector o introduce costos fijos mensuales, ticket medio y porcentaje de costo en los 3 campos.","bep_s2":"Consulta en la tarjeta de resultados tus ventas diarias y ventas de equilibrio.","bep_s3":"Cambia los días de apertura y el beneficio objetivo en los 2 campos opcionales para recalcular las ventas necesarias.","bep_q1":"¿Qué es el margen de contribución?","bep_a1":"Es lo que queda de una venta tras restar el costo variable (según el porcentaje de costo). Ese dinero empieza a cubrir los costos fijos.","bep_q2":"¿Qué pasa si el costo es del 100% o más?","bep_a2":"Cada venta aumenta la pérdida, así que ninguna cantidad de ventas alcanza el equilibrio. Baja el costo por debajo del 100% y vuelve a calcular.","bep_q3":"¿Cómo se calculan las ventas diarias?","bep_a3":"Las ventas mensuales de equilibrio se dividen entre los días de apertura para obtener las ventas diarias; luego se dividen entre el ticket medio y se redondean hacia arriba. Ej.: 177,515원 ÷ 5,000원 = 35.5 → 36 ventas.","bep_q4":"¿Se guardan los datos o se comparten con otros dispositivos?","bep_a4":"No. Los datos introducidos solo se usan para este cálculo y no se guardan en un servidor ni en el almacenamiento del dispositivo. Al cerrar la pantalla vuelve el ejemplo inicial.","bep_q5":"¿Qué significa la tabla de sensibilidad?","bep_a5":"Compara cuántas ventas diarias menos necesitas si cambias solo una cosa: costo −5%p, ticket medio +10% o costos fijos −10%."},"fr":{"bepApp":"⚖️ Calculateur de seuil de rentabilité","bepIntro":"Saisissez seulement <b>3 chiffres</b> — charges fixes mensuelles, panier moyen et taux de coût — et voyez tout de suite <b>combien de ventes par jour</b> il faut pour atteindre le seuil de rentabilité.","bepPreset":"Exemples rapides par secteur","bepPresetHint":"Touchez un exemple pour remplir des chiffres réalistes. Remplacez-les ensuite par ceux de votre commerce.","bepPre1":"☕ Café","bepPre2":"🍻 Bar","bepPre3":"🍚 Restaurant coréen","bepPre4":"💇 Coiffure · Services","bepInTitle":"3 chiffres et c'est calculé","bepFixed":"Charges fixes mensuelles","bepFixedEm":"Loyer, charges, salaires et factures fixes","bepPrice":"Panier moyen","bepPriceEm":"Prix moyen par vente ou par tasse","bepRate":"Taux de coût · Charges variables","bepRateEm":"Ingrédients, emballage, etc. qui varient avec les ventes","bepUnitWon":"원","bepUnitDay":"jours","bepOpt":"Facultatif · Jours d'ouverture et bénéfice visé","bepOptSum":"{d} jours d'ouverture · objectif {t}원","bepDays":"Jours d'ouverture par mois","bepDaysEm":"26 jours par défaut","bepTarget":"Bénéfice net mensuel visé","bepTargetEm":"Le bénéfice net que vous voulez toucher chaque mois","bepResTitle":"Résultat du seuil de rentabilité","bepBigLabel":"Ventes par jour pour atteindre le seuil","bepBigSub":"Sur {d} jours d'ouverture · {s}원 par jour","bepUnitOrders":"ventes","bepCm":"Marge sur coût variable (par vente)","bepBepMonth":"Chiffre d'affaires mensuel au seuil","bepBepDay":"Chiffre d'affaires journalier au seuil","bepBepOrders":"Ventes journalières au seuil","bepTargetMonth":"Chiffre d'affaires mensuel pour l'objectif","bepTargetDay":"Chiffre d'affaires journalier pour l'objectif","bepTargetOrders":"Ventes journalières pour l'objectif","bepTargetNote":"Pour un bénéfice net mensuel visé de {t}원","bepGraphTitle":"Charges fixes · CA au seuil · CA objectif","bepBarFixed":"Charges fixes mensuelles","bepBarBep":"CA au seuil","bepBarTarget":"CA objectif","bepSensTitle":"Sensibilité · ventes journalières au seuil","bepSensCol1":"Si vous changez","bepSensCol2":"Ventes/jour","bepSensCol3":"Écart","bepSensRate":"Taux de coût −5%p","bepSensPrice":"Panier moyen +10%","bepSensFixed":"Charges fixes −10%","bepSensBase":"Actuellement : {n} ventes/jour","bepSensDown":"−{n} ventes","bepSensSame":"Inchangé","bepSensNo":"—","bepWarnNeed":"Saisissez des charges fixes mensuelles et un panier moyen supérieurs à 0 pour voir le résultat.","bepWarnRate":"Si le taux de coût atteint 100 % ou plus, chaque vente creuse la perte et aucun seuil n'est atteignable. Abaissez-le sous 100 %.","bepWarnDays":"Saisissez au moins 1 jour d'ouverture par mois.","bepWarnZero":"Les charges fixes mensuelles sont de 0원, le CA au seuil est donc aussi de 0원.","bepCopyBtn":"Copier le résultat","bepReset":"Revenir à l'exemple initial","bepCopied":"Résultat copié.","bepCopyFail":"Copie bloquée. Appuyez longuement sur les chiffres à l'écran pour les copier.","bepCopyTitle":"⚖️ Résumé du seuil de rentabilité","bepCopyDaysLine":"Sur {d} jours d'ouverture par mois","bepMoneyFmt":"{n}원","bepCountFmt":"{n} ventes","picksCta":"Mall des bons plans · Achat groupé","picksCtaD":"Économisez sur TPE, papier de caisse et consommables","bep_s1":"Touchez un exemple de secteur ou saisissez charges fixes, panier moyen et taux de coût dans les 3 champs.","bep_s2":"Consultez dans la carte de résultat les ventes journalières et le CA au seuil de rentabilité.","bep_s3":"Modifiez les jours d'ouverture et le bénéfice visé dans les 2 champs facultatifs pour recalculer les ventes nécessaires.","bep_q1":"Qu'est-ce que la marge sur coût variable ?","bep_a1":"C'est ce qui reste d'une vente après avoir retiré les charges variables (le taux de coût). Cet argent commence à rembourser les charges fixes.","bep_q2":"Que se passe-t-il si le taux de coût est de 100 % ou plus ?","bep_a2":"Chaque vente augmente la perte et aucune quantité ne permet d'atteindre le seuil. Baissez le taux sous 100 % puis recalculez.","bep_q3":"Comment sont calculées les ventes journalières ?","bep_a3":"Le CA mensuel au seuil est divisé par les jours d'ouverture pour obtenir le CA journalier, puis par le panier moyen et arrondi à l'entier supérieur. Ex. : 177,515원 ÷ 5,000원 = 35.5 → 36 ventes.","bep_q4":"Mes données sont-elles enregistrées ou partagées avec d'autres appareils ?","bep_a4":"Non. Les chiffres saisis servent uniquement à ce calcul et ne sont enregistrés ni sur un serveur ni dans le stockage de l'appareil. Fermer l'écran revient à l'exemple initial.","bep_q5":"Que signifie le tableau de sensibilité ?","bep_a5":"Il compare de combien diminuent les ventes journalières au seuil si vous changez une seule chose : taux de coût −5%p, panier moyen +10 % ou charges fixes −10 %."},"de":{"bepApp":"⚖️ Break-even-Rechner","bepIntro":"Nur <b>3 Zahlen</b> eingeben — monatliche Fixkosten, durchschnittlicher Bon und Kostensatz — und Sie sehen sofort, <b>wie viele Verkäufe pro Tag</b> nötig sind, um die Kosten zu decken.","bepPreset":"Schnelle Branchenbeispiele","bepPresetHint":"Tippen Sie ein Beispiel an, um realistische Zahlen zu übernehmen. Ersetzen Sie sie dann durch Ihre eigenen.","bepPre1":"☕ Café","bepPre2":"🍻 Kneipe · Bar","bepPre3":"🍚 Koreanisches Restaurant","bepPre4":"💇 Friseur · Service","bepInTitle":"Nur 3 Zahlen und fertig","bepFixed":"Monatliche Fixkosten","bepFixedEm":"Miete, Nebenkosten, Löhne, feste Rechnungen zusammen","bepPrice":"Durchschnittlicher Bon","bepPriceEm":"Durchschnittspreis pro Verkauf oder Tasse","bepRate":"Kostensatz · Variable Kosten","bepRateEm":"Anteil für Zutaten, Verpackung usw., der mit dem Umsatz schwankt","bepUnitWon":"원","bepUnitDay":"Tage","bepOpt":"Optional · Öffnungstage und Zielgewinn","bepOptSum":"{d} Öffnungstage · Ziel {t}원","bepDays":"Öffnungstage pro Monat","bepDaysEm":"Standard: 26 Tage","bepTarget":"Ziel-Nettogewinn pro Monat","bepTargetEm":"Nettogewinn, den Sie im Monat behalten möchten","bepResTitle":"Break-even-Ergebnis","bepBigLabel":"Verkäufe pro Tag bis zum Break-even","bepBigSub":"Bei {d} Öffnungstagen · {s}원 pro Tag","bepUnitOrders":"Verkäufe","bepCm":"Deckungsbeitrag (pro Verkauf)","bepBepMonth":"Break-even-Monatsumsatz","bepBepDay":"Break-even-Tagesumsatz","bepBepOrders":"Break-even-Verkäufe pro Tag","bepTargetMonth":"Monatsumsatz für das Ziel","bepTargetDay":"Tagesumsatz für das Ziel","bepTargetOrders":"Verkäufe pro Tag für das Ziel","bepTargetNote":"Basis: Ziel-Nettogewinn {t}원 pro Monat","bepGraphTitle":"Fixkosten · Break-even-Umsatz · Zielumsatz","bepBarFixed":"Monatliche Fixkosten","bepBarBep":"Break-even-Umsatz","bepBarTarget":"Zielumsatz","bepSensTitle":"Sensitivität · Verkäufe pro Tag bis zum Break-even","bepSensCol1":"Wenn Sie ändern","bepSensCol2":"Verkäufe/Tag","bepSensCol3":"Differenz","bepSensRate":"Kostensatz −5%p","bepSensPrice":"Bon +10 %","bepSensFixed":"Fixkosten −10 %","bepSensBase":"Jetzt: {n} Verkäufe pro Tag","bepSensDown":"−{n} Verkäufe","bepSensSame":"Unverändert","bepSensNo":"—","bepWarnNeed":"Geben Sie monatliche Fixkosten und einen durchschnittlichen Bon größer als 0 ein, um das Ergebnis zu sehen.","bepWarnRate":"Ab einem Kostensatz von 100 % bringt jeder Verkauf mehr Verlust und es gibt keinen Break-even-Punkt. Senken Sie den Kostensatz unter 100 %.","bepWarnDays":"Geben Sie mindestens 1 Öffnungstag pro Monat ein.","bepWarnZero":"Die monatlichen Fixkosten betragen 0원, daher ist auch der Break-even-Umsatz 0원.","bepCopyBtn":"Ergebnis kopieren","bepReset":"Auf Standardbeispiel zurücksetzen","bepCopied":"Ergebnis kopiert.","bepCopyFail":"Kopieren wurde blockiert. Halten Sie die Zahlen auf dem Bildschirm gedrückt, um sie zu kopieren.","bepCopyTitle":"⚖️ Break-even-Zusammenfassung","bepCopyDaysLine":"Bei {d} Öffnungstagen pro Monat","bepMoneyFmt":"{n}원","bepCountFmt":"{n} Verkäufe","picksCta":"Schnäppchen-Mall · Sammelkauf","picksCtaD":"Bei Kassenrollen, POS-Zubehör und Verbrauchsmaterial sparen","bep_s1":"Tippen Sie ein Branchenbeispiel an oder tragen Sie Fixkosten, durchschnittlichen Bon und Kostensatz in die 3 Felder ein.","bep_s2":"Prüfen Sie in der Ergebniskarte die täglichen Break-even-Verkäufe und den Break-even-Umsatz.","bep_s3":"Ändern Sie Öffnungstage und Zielgewinn in den 2 optionalen Feldern, um die nötigen Verkäufe neu zu berechnen.","bep_q1":"Was ist der Deckungsbeitrag?","bep_a1":"Das ist der Betrag, der von einem Verkauf nach Abzug der variablen Kosten (Kostensatz) übrig bleibt. Mit diesem Geld werden die Fixkosten gedeckt.","bep_q2":"Was passiert bei einem Kostensatz von 100 % oder mehr?","bep_a2":"Jeder Verkauf erhöht den Verlust, sodass kein Verkaufsvolumen den Break-even erreicht. Senken Sie den Kostensatz unter 100 % und rechnen Sie neu.","bep_q3":"Wie werden die Verkäufe pro Tag berechnet?","bep_a3":"Der Break-even-Monatsumsatz wird durch die Öffnungstage geteilt, dann durch den durchschnittlichen Bon geteilt und aufgerundet. Beispiel: 177,515원 ÷ 5,000원 = 35.5 → 36 Verkäufe.","bep_q4":"Werden die Daten gespeichert oder mit anderen Geräten geteilt?","bep_a4":"Nein. Die Eingaben dienen nur dieser Berechnung und werden weder auf einem Server noch im Speicher des Geräts abgelegt. Beim Schließen kehrt das Standardbeispiel zurück.","bep_q5":"Was bedeutet die Sensitivitätstabelle?","bep_a5":"Sie vergleicht, wie viele Verkäufe pro Tag weniger nötig sind, wenn Sie nur eine Sache ändern: Kostensatz −5%p, Bon +10 % oder Fixkosten −10 %."},"vi":{"bepApp":"⚖️ Máy tính điểm hòa vốn","bepIntro":"Chỉ cần nhập <b>3 số</b> — chi phí cố định hàng tháng, giá trị trung bình mỗi đơn và tỷ lệ giá vốn — là biết ngay <b>mỗi ngày cần bán bao nhiêu đơn để hòa vốn</b>.","bepPreset":"Ví dụ nhanh theo ngành","bepPresetHint":"Chạm vào ví dụ để điền số thực tế. Sau đó đổi sang số của quán (hoặc công ty) bạn.","bepPre1":"☕ Quán cà phê","bepPre2":"🍻 Quán nhậu","bepPre3":"🍚 Quán ăn Hàn","bepPre4":"💇 Làm đẹp · Dịch vụ","bepInTitle":"Chỉ nhập 3 số là tính ngay","bepFixed":"Chi phí cố định tháng","bepFixedEm":"Tổng tiền thuê, phí quản lý, lương, hóa đơn cố định","bepPrice":"Giá trị trung bình mỗi đơn","bepPriceEm":"Giá bán trung bình mỗi món · mỗi ly","bepRate":"Tỷ lệ giá vốn · Chi phí biến đổi","bepRateEm":"Nguyên liệu, bao bì… thay đổi theo doanh thu","bepUnitWon":"원","bepUnitDay":"ngày","bepOpt":"Tùy chọn · Số ngày bán hàng và lợi nhuận mục tiêu","bepOptSum":"Bán {d} ngày · mục tiêu {t}원","bepDays":"Số ngày bán hàng mỗi tháng","bepDaysEm":"Mặc định 26 ngày","bepTarget":"Lợi nhuận ròng mục tiêu mỗi tháng","bepTargetEm":"Khoản lãi ròng bạn muốn mang về mỗi tháng","bepResTitle":"Kết quả hòa vốn","bepBigLabel":"Số đơn bán mỗi ngày để hòa vốn","bepBigSub":"Tính theo {d} ngày bán · {s}원 mỗi ngày","bepUnitOrders":"đơn","bepCm":"Lợi nhuận gộp biên (mỗi đơn)","bepBepMonth":"Doanh thu hòa vốn tháng","bepBepDay":"Doanh thu hòa vốn ngày","bepBepOrders":"Số đơn hòa vốn mỗi ngày","bepTargetMonth":"Doanh thu tháng đạt mục tiêu","bepTargetDay":"Doanh thu ngày đạt mục tiêu","bepTargetOrders":"Số đơn mỗi ngày đạt mục tiêu","bepTargetNote":"Theo lợi nhuận ròng mục tiêu {t}원 mỗi tháng","bepGraphTitle":"Chi phí cố định · Doanh thu hòa vốn · Doanh thu mục tiêu","bepBarFixed":"Chi phí cố định tháng","bepBarBep":"Doanh thu hòa vốn","bepBarTarget":"Doanh thu mục tiêu","bepSensTitle":"Độ nhạy · số đơn hòa vốn mỗi ngày","bepSensCol1":"Nếu thay đổi","bepSensCol2":"Đơn/ngày","bepSensCol3":"Chênh lệch","bepSensRate":"Tỷ lệ giá vốn −5%p","bepSensPrice":"Giá trị đơn +10%","bepSensFixed":"Chi phí cố định −10%","bepSensBase":"Hiện tại: {n} đơn/ngày","bepSensDown":"−{n} đơn","bepSensSame":"Không đổi","bepSensNo":"—","bepWarnNeed":"Nhập chi phí cố định tháng và giá trị đơn trung bình lớn hơn 0 để xem kết quả.","bepWarnRate":"Nếu tỷ lệ giá vốn từ 100% trở lên, mỗi đơn bán ra lỗ thêm nên không có điểm hòa vốn. Hãy hạ tỷ lệ giá vốn xuống dưới 100%.","bepWarnDays":"Nhập ít nhất 1 ngày bán hàng mỗi tháng.","bepWarnZero":"Chi phí cố định tháng là 0원 nên doanh thu hòa vốn cũng là 0원.","bepCopyBtn":"Sao chép kết quả","bepReset":"Trở về ví dụ mặc định","bepCopied":"Đã sao chép kết quả tính.","bepCopyFail":"Không sao chép được. Hãy nhấn giữ các con số trên màn hình để sao chép.","bepCopyTitle":"⚖️ Tóm tắt điểm hòa vốn","bepCopyDaysLine":"Tính theo {d} ngày bán mỗi tháng","bepMoneyFmt":"{n}원","bepCountFmt":"{n} đơn","picksCta":"Chợ ưu đãi · Mua chung","picksCtaD":"Tiết kiệm POS, giấy in hóa đơn và vật phẩm tiêu hao","bep_s1":"Chạm vào ví dụ ngành hoặc nhập chi phí cố định tháng, giá trị đơn trung bình và tỷ lệ giá vốn vào 3 ô.","bep_s2":"Xem số đơn hòa vốn mỗi ngày và doanh thu hòa vốn trong thẻ kết quả.","bep_s3":"Đổi số ngày bán và lợi nhuận mục tiêu ở 2 ô tùy chọn để tính lại số đơn cần đạt mục tiêu.","bep_q1":"Lợi nhuận gộp biên là gì?","bep_a1":"Là số tiền còn lại sau khi lấy doanh thu một đơn trừ đi chi phí biến đổi (theo tỷ lệ giá vốn). Số tiền này bắt đầu bù chi phí cố định.","bep_q2":"Nếu tỷ lệ giá vốn từ 100% trở lên thì sao?","bep_a2":"Mỗi đơn bán ra lỗ càng thêm nên bán bao nhiêu cũng không hòa vốn. Hãy hạ tỷ lệ giá vốn xuống dưới 100% rồi tính lại.","bep_q3":"Số đơn bán mỗi ngày tính thế nào?","bep_a3":"Lấy doanh thu hòa vốn tháng chia số ngày bán để có doanh thu ngày, rồi chia cho giá trị đơn trung bình và làm tròn lên. Ví dụ: 177,515원 ÷ 5,000원 = 35.5 → 36 đơn.","bep_q4":"Dữ liệu có được lưu hay chia sẻ với thiết bị khác không?","bep_a4":"Không. Số bạn nhập chỉ dùng để tính trên màn hình này, không lưu lên máy chủ hay bộ nhớ thiết bị. Đóng màn hình sẽ trở về ví dụ mặc định.","bep_q5":"Bảng độ nhạy có ý nghĩa gì?","bep_a5":"So sánh số đơn hòa vốn mỗi ngày giảm bao nhiêu khi chỉ thay đổi một điều: tỷ lệ giá vốn −5%p, giá trị đơn +10% hoặc chi phí cố định −10%."},"th":{"bepApp":"⚖️ เครื่องคิดเลขจุดคุ้มทุน","bepIntro":"ใส่แค่ <b>3 ช่อง</b> — ต้นทุนคงที่รายเดือน ค่าเฉลี่ยต่อออเดอร์ และอัตราต้นทุน — ก็เห็นทันทีว่า<b>ต้องขายวันละกี่ออเดอร์จึงจะคุ้มทุน</b>","bepPreset":"ตัวอย่างด่วนตามประเภทธุรกิจ","bepPresetHint":"แตะตัวอย่างเพื่อกรอกตัวเลขจริง แล้วเปลี่ยนเป็นตัวเลขของร้าน (หรือบริษัท) ของคุณ","bepPre1":"☕ คาเฟ่","bepPre2":"🍻 ร้านเหล้า","bepPre3":"🍚 ร้านอาหารเกาหลี","bepPre4":"💇 ความงาม · บริการ","bepInTitle":"ใส่ 3 ช่องก็คำนวณทันที","bepFixed":"ต้นทุนคงที่รายเดือน","bepFixedEm":"ค่าเช่า ค่าส่วนกลาง ค่าแรง ค่าสาธารณูปโภคคงที่ รวมกัน","bepPrice":"ค่าเฉลี่ยต่อออเดอร์","bepPriceEm":"ราคาขายเฉลี่ยต่อ 1 รายการ · 1 แก้ว","bepRate":"อัตราต้นทุน · ต้นทุนผันแปร","bepRateEm":"วัตถุดิบ บรรจุภัณฑ์ ฯลฯ ที่เปลี่ยนตามยอดขาย","bepUnitWon":"원","bepUnitDay":"วัน","bepOpt":"ไม่บังคับ · วันทำการต่อเดือนและกำไรสุทธิเป้าหมาย","bepOptSum":"เปิด {d} วัน · เป้าหมาย {t}원","bepDays":"วันทำการต่อเดือน","bepDaysEm":"ค่าเริ่มต้น 26 วัน","bepTarget":"กำไรสุทธิเป้าหมายต่อเดือน","bepTargetEm":"กำไรสุทธิที่อยากได้ต่อเดือน","bepResTitle":"ผลการคำนวณจุดคุ้มทุน","bepBigLabel":"จำนวนออเดอร์ต่อวันเพื่อคุ้มทุน","bepBigSub":"คิดจาก {d} วันทำการ · วันละ {s}원","bepUnitOrders":"ออเดอร์","bepCm":"กำไรส่วนเกิน (ต่อออเดอร์)","bepBepMonth":"ยอดขายคุ้มทุนรายเดือน","bepBepDay":"ยอดขายคุ้มทุนรายวัน","bepBepOrders":"ออเดอร์คุ้มทุนต่อวัน","bepTargetMonth":"ยอดขายรายเดือนถึงเป้า","bepTargetDay":"ยอดขายรายวันถึงเป้า","bepTargetOrders":"ออเดอร์ต่อวันถึงเป้า","bepTargetNote":"คิดจากกำไรสุทธิเป้าหมาย {t}원 ต่อเดือน","bepGraphTitle":"ต้นทุนคงที่ · ยอดขายคุ้มทุน · ยอดขายเป้าหมาย","bepBarFixed":"ต้นทุนคงที่รายเดือน","bepBarBep":"ยอดขายคุ้มทุน","bepBarTarget":"ยอดขายเป้าหมาย","bepSensTitle":"ความไว · ออเดอร์คุ้มทุนต่อวัน","bepSensCol1":"ถ้าเปลี่ยน","bepSensCol2":"ออเดอร์/วัน","bepSensCol3":"ต่าง","bepSensRate":"อัตราต้นทุน −5%p","bepSensPrice":"ค่าเฉลี่ยออเดอร์ +10%","bepSensFixed":"ต้นทุนคงที่ −10%","bepSensBase":"ตอนนี้ วันละ {n} ออเดอร์","bepSensDown":"−{n} ออเดอร์","bepSensSame":"เท่าเดิม","bepSensNo":"—","bepWarnNeed":"ใส่ต้นทุนคงที่รายเดือนและค่าเฉลี่ยต่อออเดอร์มากกว่า 0 จึงจะแสดงผล","bepWarnRate":"ถ้าอัตราต้นทุน 100% ขึ้นไป ยิ่งขายยิ่งขาดทุน จึงไม่มีจุดคุ้มทุน กรุณาลดอัตราต้นทุนให้ต่ำกว่า 100%","bepWarnDays":"กรุณาใส่วันทำการต่อเดือนอย่างน้อย 1 วัน","bepWarnZero":"ต้นทุนคงที่รายเดือนเป็น 0원 ยอดขายคุ้มทุนจึงเป็น 0원 เช่นกัน","bepCopyBtn":"คัดลอกผลลัพธ์","bepReset":"กลับไปตัวอย่างเริ่มต้น","bepCopied":"คัดลอกผลการคำนวณแล้ว","bepCopyFail":"คัดลอกไม่สำเร็จ กรุณากดค้างที่ตัวเลขบนหน้าจอเพื่อคัดลอก","bepCopyTitle":"⚖️ สรุปจุดคุ้มทุน","bepCopyDaysLine":"คิดจากวันทำการ {d} วันต่อเดือน","bepMoneyFmt":"{n}원","bepCountFmt":"{n} ออเดอร์","picksCta":"ห้างราคาพิเศษ · ซื้อร่วม","picksCtaD":"ประหยัดเครื่อง POS กระดาษใบเสร็จ และวัสดุสิ้นเปลือง","bep_s1":"แตะตัวอย่างประเภทธุรกิจ หรือกรอกต้นทุนคงที่รายเดือน ค่าเฉลี่ยต่อออเดอร์ และอัตราต้นทุนใน 3 ช่อง","bep_s2":"ดูจำนวนออเดอร์คุ้มทุนต่อวันและยอดขายคุ้มทุนในการ์ดผลลัพธ์","bep_s3":"เปลี่ยนวันทำการและกำไรสุทธิเป้าหมายใน 2 ช่องเลือกได้ เพื่อคำนวณจำนวนออเดอร์ถึงเป้าใหม่","bep_q1":"กำไรส่วนเกินคืออะไร?","bep_a1":"คือเงินที่เหลือจากยอดขาย 1 ออเดอร์หลังหักต้นทุนผันแปรตามอัตราต้นทุน เงินนี้จะเริ่มชำระต้นทุนคงที่","bep_q2":"ถ้าอัตราต้นทุน 100% ขึ้นไปจะเป็นอย่างไร?","bep_a2":"ยิ่งขายยิ่งขาดทุนเพิ่มขึ้น จึงขายเท่าไรก็ไม่ถึงจุดคุ้มทุน กรุณาลดอัตราต้นทุนให้ต่ำกว่า 100% แล้วคำนวณใหม่","bep_q3":"จำนวนออเดอร์ต่อวันคำนวณอย่างไร?","bep_a3":"นำยอดขายคุ้มทุนรายเดือนหารวันทำการเป็นยอดขายต่อวัน แล้วหารค่าเฉลี่ยต่อออเดอร์และปัดขึ้น ตัวอย่าง: 177,515원 ÷ 5,000원 = 35.5 → 36 ออเดอร์","bep_q4":"ข้อมูลถูกบันทึกหรือแชร์กับอุปกรณ์อื่นไหม?","bep_a4":"ไม่ ตัวเลขที่กรอกใช้เพียงคำนวณในหน้านี้ ไม่บันทึกบนเซิร์ฟเวอร์หรือที่เก็บข้อมูลของอุปกรณ์ ปิดหน้าแล้วจะกลับไปตัวอย่างเริ่มต้น","bep_q5":"ตารางความไวหมายถึงอะไร?","bep_a5":"เปรียบเทียบว่าถ้าเปลี่ยนเพียงอย่างเดียว — อัตราต้นทุนลด 5%p ค่าเฉลี่ยออเดอร์เพิ่ม 10% หรือต้นทุนคงที่ลด 10% — ออเดอร์คุ้มทุนต่อวันจะลดลงกี่ออเดอร์"},"id":{"bepApp":"⚖️ Kalkulator titik impas","bepIntro":"Isi <b>3 angka</b> saja — biaya tetap bulanan, rata-rata belanja per transaksi, dan persentase biaya — lalu langsung lihat <b>berapa penjualan per hari</b> yang dibutuhkan agar impas.","bepPreset":"Contoh cepat per industri","bepPresetHint":"Ketuk contoh untuk mengisi angka yang realistis. Lalu ganti dengan angka usaha Anda.","bepPre1":"☕ Kafe","bepPre2":"🍻 Pub · Bar","bepPre3":"🍚 Restoran Korea","bepPre4":"💇 Salon · Jasa","bepInTitle":"Cukup isi 3 angka","bepFixed":"Biaya tetap bulanan","bepFixedEm":"Total sewa, iuran, gaji, dan tagihan tetap","bepPrice":"Rata-rata belanja per transaksi","bepPriceEm":"Harga jual rata-rata per item atau per gelas","bepRate":"Persentase biaya · Biaya variabel","bepRateEm":"Bahan, kemasan, dll. yang berubah mengikuti penjualan","bepUnitWon":"원","bepUnitDay":"hari","bepOpt":"Opsional · Hari buka dan target laba","bepOptSum":"Buka {d} hari · target {t}원","bepDays":"Hari buka per bulan","bepDaysEm":"Default 26 hari","bepTarget":"Target laba bersih bulanan","bepTargetEm":"Laba bersih yang ingin Anda bawa pulang per bulan","bepResTitle":"Hasil titik impas","bepBigLabel":"Penjualan per hari agar impas","bepBigSub":"Berdasarkan {d} hari buka · {s}원 per hari","bepUnitOrders":"transaksi","bepCm":"Marjin kontribusi (per transaksi)","bepBepMonth":"Penjualan bulanan impas","bepBepDay":"Penjualan harian impas","bepBepOrders":"Jumlah transaksi impas per hari","bepTargetMonth":"Penjualan bulanan capai target","bepTargetDay":"Penjualan harian capai target","bepTargetOrders":"Transaksi per hari capai target","bepTargetNote":"Berdasarkan target laba bersih bulanan {t}원","bepGraphTitle":"Biaya tetap · Penjualan impas · Penjualan target","bepBarFixed":"Biaya tetap bulanan","bepBarBep":"Penjualan impas","bepBarTarget":"Penjualan target","bepSensTitle":"Sensitivitas · transaksi impas per hari","bepSensCol1":"Jika diubah","bepSensCol2":"Transaksi/hari","bepSensCol3":"Selisih","bepSensRate":"Persentase biaya −5%p","bepSensPrice":"Belanja rata-rata +10%","bepSensFixed":"Biaya tetap −10%","bepSensBase":"Sekarang: {n} transaksi per hari","bepSensDown":"−{n} transaksi","bepSensSame":"Tetap","bepSensNo":"—","bepWarnNeed":"Isi biaya tetap bulanan dan rata-rata belanja lebih dari 0 agar hasil muncul.","bepWarnRate":"Jika persentase biaya 100% atau lebih, setiap penjualan makin merugi sehingga tidak ada titik impas. Turunkan persentase biaya di bawah 100%.","bepWarnDays":"Isi minimal 1 hari buka per bulan.","bepWarnZero":"Biaya tetap bulanan 0원, jadi penjualan impas juga 0원.","bepCopyBtn":"Salin hasil","bepReset":"Kembalikan ke contoh awal","bepCopied":"Hasil perhitungan disalin.","bepCopyFail":"Penyalinan diblokir. Tekan lama angka di layar untuk menyalinnya.","bepCopyTitle":"⚖️ Ringkasan titik impas","bepCopyDaysLine":"Berdasarkan {d} hari buka per bulan","bepMoneyFmt":"{n}원","bepCountFmt":"{n} transaksi","picksCta":"Mal diskon · Beli bareng","picksCtaD":"Hemat untuk POS, kertas struk, dan habis pakai","bep_s1":"Ketuk contoh industri atau isi biaya tetap bulanan, rata-rata belanja, dan persentase biaya di 3 kolom.","bep_s2":"Lihat transaksi impas per hari dan penjualan impas di kartu hasil.","bep_s3":"Ubah hari buka dan target laba di 2 kolom opsional untuk menghitung ulang transaksi yang diperlukan.","bep_q1":"Apa itu marjin kontribusi?","bep_a1":"Uang yang tersisa dari satu penjualan setelah dikurangi biaya variabel (sesuai persentase biaya). Uang ini mulai menutup biaya tetap.","bep_q2":"Bagaimana jika persentase biaya 100% atau lebih?","bep_a2":"Setiap penjualan menambah kerugian, jadi berapa pun terjual tidak akan impas. Turunkan persentase biaya di bawah 100% lalu hitung lagi.","bep_q3":"Bagaimana transaksi per hari dihitung?","bep_a3":"Penjualan bulanan impas dibagi hari buka untuk mendapat penjualan harian, lalu dibagi rata-rata belanja dan dibulatkan ke atas. Contoh: 177,515원 ÷ 5,000원 = 35.5 → 36 transaksi.","bep_q4":"Apakah data disimpan atau dibagikan ke perangkat lain?","bep_a4":"Tidak. Angka yang Anda isi hanya dipakai untuk perhitungan ini dan tidak disimpan di server atau penyimpanan perangkat. Menutup layar akan kembali ke contoh awal.","bep_q5":"Apa arti tabel sensitivitas?","bep_a5":"Membandingkan berapa transaksi per hari yang berkurang jika Anda mengubah satu hal saja: persentase biaya −5%p, rata-rata belanja +10%, atau biaya tetap −10%."},"pt":{"bepApp":"⚖️ Calculadora de ponto de equilíbrio","bepIntro":"Basta preencher <b>3 campos</b> — custos fixos mensais, ticket médio e percentual de custo — para ver na hora <b>quantas vendas por dia</b> são necessárias para cobrir os custos.","bepPreset":"Exemplos rápidos por setor","bepPresetHint":"Toque num exemplo para preencher números realistas. Depois troque pelos números do seu negócio.","bepPre1":"☕ Cafeteria","bepPre2":"🍻 Bar","bepPre3":"🍚 Restaurante coreano","bepPre4":"💇 Salão · Serviços","bepInTitle":"Só 3 campos e pronto","bepFixed":"Custos fixos mensais","bepFixedEm":"Aluguel, condomínio, salários e contas fixas — total","bepPrice":"Ticket médio","bepPriceEm":"Preço médio por item ou por xícara","bepRate":"Percentual de custo · Custo variável","bepRateEm":"Ingredientes, embalagem etc. que variam com as vendas","bepUnitWon":"원","bepUnitDay":"dias","bepOpt":"Opcional · Dias de funcionamento e lucro desejado","bepOptSum":"{d} dias abertos · meta {t}원","bepDays":"Dias de funcionamento por mês","bepDaysEm":"Padrão: 26 dias","bepTarget":"Lucro líquido mensal desejado","bepTargetEm":"Lucro líquido que você quer tirar por mês","bepResTitle":"Resultado do ponto de equilíbrio","bepBigLabel":"Vendas por dia para cobrir os custos","bepBigSub":"Com {d} dias de funcionamento · {s}원 por dia","bepUnitOrders":"vendas","bepCm":"Margem de contribuição (por venda)","bepBepMonth":"Vendas mensais de equilíbrio","bepBepDay":"Vendas diárias de equilíbrio","bepBepOrders":"Vendas diárias de equilíbrio","bepTargetMonth":"Vendas mensais para a meta","bepTargetDay":"Vendas diárias para a meta","bepTargetOrders":"Vendas diárias para a meta","bepTargetNote":"Com base no lucro líquido mensal desejado de {t}원","bepGraphTitle":"Custos fixos · Vendas de equilíbrio · Vendas da meta","bepBarFixed":"Custos fixos mensais","bepBarBep":"Vendas de equilíbrio","bepBarTarget":"Vendas da meta","bepSensTitle":"Sensibilidade · vendas diárias de equilíbrio","bepSensCol1":"Se mudar","bepSensCol2":"Vendas/dia","bepSensCol3":"Diferença","bepSensRate":"Custo −5%p","bepSensPrice":"Ticket médio +10%","bepSensFixed":"Custos fixos −10%","bepSensBase":"Agora: {n} vendas por dia","bepSensDown":"−{n} vendas","bepSensSame":"Sem mudança","bepSensNo":"—","bepWarnNeed":"Informe custos fixos mensais e ticket médio maiores que 0 para ver o resultado.","bepWarnRate":"Com custo de 100% ou mais, cada venda gera mais prejuízo e não há ponto de equilíbrio. Reduza o custo para abaixo de 100%.","bepWarnDays":"Informe pelo menos 1 dia de funcionamento por mês.","bepWarnZero":"Os custos fixos mensais são 0원, então as vendas de equilíbrio também são 0원.","bepCopyBtn":"Copiar resultado","bepReset":"Voltar ao exemplo padrão","bepCopied":"Resultado copiado.","bepCopyFail":"A cópia foi bloqueada. Pressione e segure os números na tela para copiar.","bepCopyTitle":"⚖️ Resumo do ponto de equilíbrio","bepCopyDaysLine":"Com base em {d} dias de funcionamento por mês","bepMoneyFmt":"{n}원","bepCountFmt":"{n} vendas","picksCta":"Mall de ofertas · Compra coletiva","picksCtaD":"Economize em POS, papel de recibo e consumíveis","bep_s1":"Toque num exemplo do setor ou preencha custos fixos mensais, ticket médio e percentual de custo nos 3 campos.","bep_s2":"Veja no cartão de resultado as vendas diárias e as vendas de equilíbrio.","bep_s3":"Altere os dias de funcionamento e o lucro desejado nos 2 campos opcionais para recalcular as vendas necessárias.","bep_q1":"O que é margem de contribuição?","bep_a1":"É o que sobra de uma venda após descontar o custo variável (pelo percentual de custo). Esse dinheiro começa a cobrir os custos fixos.","bep_q2":"E se o custo for 100% ou mais?","bep_a2":"Cada venda aumenta o prejuízo, então nenhum volume de vendas alcança o equilíbrio. Reduza o custo para abaixo de 100% e calcule de novo.","bep_q3":"Como são calculadas as vendas diárias?","bep_a3":"As vendas mensais de equilíbrio são divididas pelos dias de funcionamento para dar as vendas diárias, depois divididas pelo ticket médio e arredondadas para cima. Ex.: 177,515원 ÷ 5,000원 = 35.5 → 36 vendas.","bep_q4":"Os dados são salvos ou compartilhados com outros aparelhos?","bep_a4":"Não. Os números informados servem apenas para este cálculo e não são gravados em servidor nem no armazenamento do aparelho. Ao fechar a tela, volta o exemplo padrão.","bep_q5":"O que significa a tabela de sensibilidade?","bep_a5":"Compara quantas vendas diárias a menos são necessárias se você mudar só uma coisa: custo −5%p, ticket médio +10% ou custos fixos −10%."},"it":{"bepApp":"⚖️ Calcolatore del punto di pareggio","bepIntro":"Inserisci solo <b>3 dati</b> — costi fissi mensili, scontrino medio e percentuale di costo — e vedi subito <b>quante vendite al giorno</b> servono per andare in pareggio.","bepPreset":"Esempi rapidi per settore","bepPresetHint":"Tocca un esempio per inserire numeri realistici. Poi sostituiscili con i numeri del tuo locale.","bepPre1":"☕ Caffetteria","bepPre2":"🍻 Pub · Bar","bepPre3":"🍚 Ristorante coreano","bepPre4":"💇 Parrucchiere · Servizi","bepInTitle":"Solo 3 dati e il calcolo è fatto","bepFixed":"Costi fissi mensili","bepFixedEm":"Affitto, spese condominiali, stipendi e bollette fisse","bepPrice":"Scontrino medio","bepPriceEm":"Prezzo medio per vendita o per tazza","bepRate":"Percentuale di costo · Costi variabili","bepRateEm":"Ingredienti, imballaggi, ecc. che variano con le vendite","bepUnitWon":"원","bepUnitDay":"giorni","bepOpt":"Facoltativo · Giorni di apertura e utile obiettivo","bepOptSum":"{d} giorni aperti · obiettivo {t}원","bepDays":"Giorni di apertura al mese","bepDaysEm":"Predefinito 26 giorni","bepTarget":"Utile netto mensile obiettivo","bepTargetEm":"L'utile netto che vuoi portarti a casa ogni mese","bepResTitle":"Risultato del punto di pareggio","bepBigLabel":"Vendite al giorno per il pareggio","bepBigSub":"Su {d} giorni di apertura · {s}원 al giorno","bepUnitOrders":"vendite","bepCm":"Margine di contribuzione (per vendita)","bepBepMonth":"Vendite mensili di pareggio","bepBepDay":"Vendite giornaliere di pareggio","bepBepOrders":"Vendite giornaliere di pareggio","bepTargetMonth":"Vendite mensili per l'obiettivo","bepTargetDay":"Vendite giornaliere per l'obiettivo","bepTargetOrders":"Vendite giornaliere per l'obiettivo","bepTargetNote":"Su un utile netto mensile obiettivo di {t}원","bepGraphTitle":"Costi fissi · Vendite di pareggio · Vendite obiettivo","bepBarFixed":"Costi fissi mensili","bepBarBep":"Vendite di pareggio","bepBarTarget":"Vendite obiettivo","bepSensTitle":"Sensibilità · vendite giornaliere di pareggio","bepSensCol1":"Se cambi","bepSensCol2":"Vendite/giorno","bepSensCol3":"Differenza","bepSensRate":"Costo −5%p","bepSensPrice":"Scontrino medio +10%","bepSensFixed":"Costi fissi −10%","bepSensBase":"Ora: {n} vendite al giorno","bepSensDown":"−{n} vendite","bepSensSame":"Invariato","bepSensNo":"—","bepWarnNeed":"Inserisci costi fissi mensili e scontrino medio maggiori di 0 per vedere il risultato.","bepWarnRate":"Se il costo è al 100% o più, ogni vendita aumenta la perdita e non esiste un punto di pareggio. Riduci il costo sotto il 100%.","bepWarnDays":"Inserisci almeno 1 giorno di apertura al mese.","bepWarnZero":"I costi fissi mensili sono 0원, quindi anche le vendite di pareggio sono 0원.","bepCopyBtn":"Copia risultato","bepReset":"Torna all'esempio iniziale","bepCopied":"Risultato copiato.","bepCopyFail":"Copia bloccata. Tieni premuti i numeri a schermo per copiarli.","bepCopyTitle":"⚖️ Riepilogo del punto di pareggio","bepCopyDaysLine":"Su {d} giorni di apertura al mese","bepMoneyFmt":"{n}원","bepCountFmt":"{n} vendite","picksCta":"Mall delle offerte · Acquisto collettivo","picksCtaD":"Risparmia su POS, carta per scontrini e consumabili","bep_s1":"Tocca un esempio del settore o inserisci costi fissi mensili, scontrino medio e percentuale di costo nei 3 campi.","bep_s2":"Controlla nella scheda risultato le vendite giornaliere e le vendite di pareggio.","bep_s3":"Cambia giorni di apertura e utile obiettivo nei 2 campi facoltativi per ricalcolare le vendite necessarie.","bep_q1":"Che cos'è il margine di contribuzione?","bep_a1":"È ciò che resta di una vendita dopo aver tolto i costi variabili (secondo la percentuale di costo). Questo denaro inizia a coprire i costi fissi.","bep_q2":"Cosa succede se il costo è al 100% o più?","bep_a2":"Ogni vendita aumenta la perdita e nessun volume di vendite raggiunge il pareggio. Riduci il costo sotto il 100% e ricalcola.","bep_q3":"Come si calcolano le vendite giornaliere?","bep_a3":"Le vendite mensili di pareggio vengono divise per i giorni di apertura per ottenere le vendite giornaliere, poi divise per lo scontrino medio e arrotondate per eccesso. Es.: 177,515원 ÷ 5,000원 = 35.5 → 36 vendite.","bep_q4":"I dati vengono salvati o condivisi con altri dispositivi?","bep_a4":"No. I numeri inseriti servono solo per questo calcolo e non vengono salvati su server né nella memoria del dispositivo. Chiudendo la schermata torna l'esempio iniziale.","bep_q5":"Cosa significa la tabella di sensibilità?","bep_a5":"Confronta quante vendite al giorno in meno servono se cambi una sola cosa: costo −5%p, scontrino medio +10% o costi fissi −10%."},"ru":{"bepApp":"⚖️ Калькулятор точки безубыточности","bepIntro":"Введите всего <b>3 цифры</b> — постоянные расходы за месяц, средний чек и долю себестоимости — и сразу увидите, <b>сколько продаж в день</b> нужно для безубыточности.","bepPreset":"Быстрые примеры по отраслям","bepPresetHint":"Нажмите на пример, чтобы подставить реальные цифры. Затем замените их на свои.","bepPre1":"☕ Кафе","bepPre2":"🍻 Паб · Бар","bepPre3":"🍚 Корейский ресторан","bepPre4":"💇 Салон · Услуги","bepInTitle":"Только 3 поля — и готово","bepFixed":"Постоянные расходы за месяц","bepFixedEm":"Аренда, обслуживание, зарплата, постоянные счета — всего","bepPrice":"Средний чек","bepPriceEm":"Средняя цена за одну продажу или чашку","bepRate":"Доля себестоимости · Переменные расходы","bepRateEm":"Ингредиенты, упаковка и т. п., растущие вместе с продажами","bepUnitWon":"원","bepUnitDay":"дн.","bepOpt":"Необязательно · Рабочие дни и цель по прибыли","bepOptSum":"{d} раб. дней · цель {t}원","bepDays":"Рабочих дней в месяце","bepDaysEm":"По умолчанию 26 дней","bepTarget":"Цель по чистой прибыли за месяц","bepTargetEm":"Чистая прибыль, которую хотите оставлять себе за месяц","bepResTitle":"Результат точки безубыточности","bepBigLabel":"Продаж в день для безубыточности","bepBigSub":"При {d} рабочих днях · {s}원 в день","bepUnitOrders":"продаж","bepCm":"Маржинальная прибыль (с продажи)","bepBepMonth":"Месячная выручка безубыточности","bepBepDay":"Дневная выручка безубыточности","bepBepOrders":"Продаж в день для безубыточности","bepTargetMonth":"Месячная выручка для цели","bepTargetDay":"Дневная выручка для цели","bepTargetOrders":"Продаж в день для цели","bepTargetNote":"При цели по чистой прибыли {t}원 в месяц","bepGraphTitle":"Постоянные расходы · Выручка безубыточности · Целевая выручка","bepBarFixed":"Постоянные расходы за месяц","bepBarBep":"Выручка безубыточности","bepBarTarget":"Целевая выручка","bepSensTitle":"Чувствительность · продаж в день для безубыточности","bepSensCol1":"Если изменить","bepSensCol2":"Продаж/день","bepSensCol3":"Разница","bepSensRate":"Себестоимость −5%п","bepSensPrice":"Средний чек +10%","bepSensFixed":"Постоянные расходы −10%","bepSensBase":"Сейчас: {n} продаж в день","bepSensDown":"−{n} продаж","bepSensSame":"Без изменений","bepSensNo":"—","bepWarnNeed":"Введите постоянные расходы за месяц и средний чек больше 0, чтобы увидеть результат.","bepWarnRate":"При доле себестоимости 100% и выше каждая продажа увеличивает убыток, и точки безубыточности нет. Снизьте долю ниже 100%.","bepWarnDays":"Укажите не менее 1 рабочего дня в месяце.","bepWarnZero":"Постоянные расходы за месяц равны 0원, поэтому выручка безубыточности тоже 0원.","bepCopyBtn":"Копировать результат","bepReset":"Вернуть пример по умолчанию","bepCopied":"Результат скопирован.","bepCopyFail":"Копирование заблокировано. Нажмите и удерживайте цифры на экране, чтобы скопировать.","bepCopyTitle":"⚖️ Итог по точке безубыточности","bepCopyDaysLine":"При {d} рабочих днях в месяц","bepMoneyFmt":"{n}원","bepCountFmt":"{n} продаж","picksCta":"Молл скидок · Совместная покупка","picksCtaD":"Экономия на POS, чековой бумаге и расходниках","bep_s1":"Нажмите пример отрасли или введите постоянные расходы, средний чек и долю себестоимости в 3 поля.","bep_s2":"Посмотрите в карточке результата продажи в день и выручку безубыточности.","bep_s3":"Измените рабочие дни и цель по прибыли в 2 необязательных полях, чтобы пересчитать нужное число продаж.","bep_q1":"Что такое маржинальная прибыль?","bep_a1":"Это то, что остаётся от одной продажи после вычета переменных расходов (по доле себестоимости). Эти деньги начинают покрывать постоянные расходы.","bep_q2":"Что если доля себестоимости 100% и выше?","bep_a2":"Каждая продажа увеличивает убыток, поэтому ни один объём продаж не даст безубыточности. Снизьте долю ниже 100% и пересчитайте.","bep_q3":"Как считаются продажи в день?","bep_a3":"Месячная выручка безубыточности делится на рабочие дни — получается дневная выручка; затем делится на средний чек и округляется вверх. Пример: 177,515원 ÷ 5,000원 = 35.5 → 36 продаж.","bep_q4":"Данные сохраняются или передаются на другие устройства?","bep_a4":"Нет. Введённые цифры используются только для расчёта на этом экране и не сохраняются ни на сервере, ни в памяти устройства. После закрытия экрана вернётся пример по умолчанию.","bep_q5":"Что означает таблица чувствительности?","bep_a5":"Она сравнивает, на сколько меньше продаж в день нужно, если изменить только одно: себестоимость −5%п, средний чек +10% или постоянные расходы −10%."},"ar":{"bepApp":"⚖️ حاسبة نقطة التعادل","bepIntro":"أدخل <b>3 أرقام فقط</b> — التكاليف الثابتة الشهرية ومتوسط قيمة الطلب ونسبة التكلفة — لترى فورًا <b>كم عملية بيع يوميًا</b> تحتاج لتغطية التكاليف.","bepPreset":"أمثلة سريعة حسب النشاط","bepPresetHint":"اضغط على مثال لملء أرقام واقعية، ثم غيّرها إلى أرقام متجرك (أو شركتك).","bepPre1":"☕ مقهى","bepPre2":"🍻 حانة · بار","bepPre3":"🍚 مطعم كوري","bepPre4":"💇 صالون · خدمات","bepInTitle":"3 خانات فقط والحساب جاهز","bepFixed":"التكاليف الثابتة الشهرية","bepFixedEm":"الإيجار والرسوم والرواتب والفواتير الثابتة — الإجمالي","bepPrice":"متوسط قيمة الطلب","bepPriceEm":"متوسط سعر البيع للطلب أو الكوب","bepRate":"نسبة التكلفة · التكاليف المتغيرة","bepRateEm":"المكونات والتغليف وغيرها التي تتغير مع المبيعات","bepUnitWon":"원","bepUnitDay":"يوم","bepOpt":"اختياري · أيام العمل والربح المستهدف","bepOptSum":"{d} يوم عمل · الهدف {t}원","bepDays":"أيام العمل في الشهر","bepDaysEm":"افتراضيًا 26 يومًا","bepTarget":"صافي الربح الشهري المستهدف","bepTargetEm":"صافي الربح الذي تريد تحقيقه شهريًا","bepResTitle":"نتيجة نقطة التعادل","bepBigLabel":"عدد المبيعات اليومية للتعادل","bepBigSub":"على أساس {d} يوم عمل · {s}원 يوميًا","bepUnitOrders":"طلب","bepCm":"هامش المساهمة (لكل عملية بيع)","bepBepMonth":"مبيعات التعادل الشهرية","bepBepDay":"مبيعات التعادل اليومية","bepBepOrders":"مبيعات التعادل اليومية","bepTargetMonth":"المبيعات الشهرية لتحقيق الهدف","bepTargetDay":"المبيعات اليومية لتحقيق الهدف","bepTargetOrders":"المبيعات اليومية لتحقيق الهدف","bepTargetNote":"على أساس صافي ربح شهري مستهدف {t}원","bepGraphTitle":"التكاليف الثابتة · مبيعات التعادل · مبيعات الهدف","bepBarFixed":"التكاليف الثابتة الشهرية","bepBarBep":"مبيعات التعادل","bepBarTarget":"مبيعات الهدف","bepSensTitle":"الحساسية · المبيعات اليومية للتعادل","bepSensCol1":"إذا غيّرت","bepSensCol2":"مبيعات/يوم","bepSensCol3":"الفرق","bepSensRate":"نسبة التكلفة −5%p","bepSensPrice":"قيمة الطلب +10%","bepSensFixed":"التكاليف الثابتة −10%","bepSensBase":"الآن: {n} طلب يوميًا","bepSensDown":"−{n} طلب","bepSensSame":"بلا تغيير","bepSensNo":"—","bepWarnNeed":"أدخل التكاليف الثابتة الشهرية ومتوسط قيمة الطلب أكبر من 0 ليظهر النتيجة.","bepWarnRate":"إذا كانت نسبة التكلفة 100% أو أكثر، فكل عملية بيع تزيد الخسارة ولا توجد نقطة تعادل. اخفض نسبة التكلفة إلى أقل من 100%.","bepWarnDays":"أدخل يوم عمل واحدًا على الأقل في الشهر.","bepWarnZero":"التكاليف الثابتة الشهرية 0원، لذا مبيعات التعادل أيضًا 0원.","bepCopyBtn":"نسخ النتيجة","bepReset":"العودة إلى المثال الافتراضي","bepCopied":"تم نسخ نتيجة الحساب.","bepCopyFail":"تم منع النسخ. اضغط مطولًا على الأرقام في الشاشة لنسخها.","bepCopyTitle":"⚖️ ملخص نقطة التعادل","bepCopyDaysLine":"على أساس {d} يوم عمل شهريًا","bepMoneyFmt":"{n}원","bepCountFmt":"{n} طلب","picksCta":"مول العروض · شراء جماعي","picksCtaD":"وفّر في أجهزة نقاط البيع وورق الإيصالات والمستهلكات","bep_s1":"اضغط على مثال النشاط أو أدخل التكاليف الثابتة ومتوسط قيمة الطلب ونسبة التكلفة في 3 خانات.","bep_s2":"اطّلع على المبيعات اليومية ومبيعات التعادل في بطاقة النتيجة.","bep_s3":"غيّر أيام العمل والربح المستهدف في الخانتين الاختياريتين لإعادة حساب المبيعات المطلوبة.","bep_q1":"ما هو هامش المساهمة؟","bep_a1":"هو المبلغ المتبقي من عملية البيع بعد خصم التكلفة المتغيرة (حسب نسبة التكلفة). هذا المبلغ يبدأ في تغطية التكاليف الثابتة.","bep_q2":"ماذا يحدث إذا كانت نسبة التكلفة 100% أو أكثر؟","bep_a2":"كل عملية بيع تزيد الخسارة، فلن تصل أي كمية مبيعات إلى التعادل. اخفض نسبة التكلفة إلى أقل من 100% ثم أعد الحساب.","bep_q3":"كيف تُحسب المبيعات اليومية؟","bep_a3":"تُقسم مبيعات التعادل الشهرية على أيام العمل للحصول على المبيعات اليومية، ثم تُقسم على متوسط قيمة الطلب وتُقرّب لأعلى. مثال: 177,515원 ÷ 5,000원 = 35.5 → 36 طلبًا.","bep_q4":"هل تُحفظ الأرقام أو تُشارك مع أجهزة أخرى؟","bep_a4":"لا. الأرقام المدخلة تُستخدم لهذا الحساب فقط ولا تُحفظ على خادم أو في ذاكرة الجهاز. عند إغلاق الشاشة يعود المثال الافتراضي.","bep_q5":"ماذا يعني جدول الحساسية؟","bep_a5":"يقارن كم يقل عدد المبيعات اليومية المطلوبة إذا غيّرت شيئًا واحدًا فقط: نسبة التكلفة −5%p أو قيمة الطلب +10% أو التكاليف الثابتة −10%."},"hi":{"bepApp":"⚖️ ब्रेक-ईवन पॉइंट कैलकुलेटर","bepIntro":"सिर्फ़ <b>3 खाने</b> भरें — मासिक फ़िक्स्ड लागत, औसत ऑर्डर मूल्य और लागत प्रतिशत — और तुरंत देखें कि <b>रोज़ कितनी बिक्री</b> पर लागत निकल जाएगी।","bepPreset":"उद्योग के तेज़ उदाहरण","bepPresetHint":"उदाहरण दबाने पर वास्तविक आँकड़े भर जाएँगे। फिर अपनी दुकान (या कंपनी) के आँकड़ों से बदलें।","bepPre1":"☕ कैफ़े","bepPre2":"🍻 पब · बार","bepPre3":"🍚 कोरियाई रेस्तरां","bepPre4":"💇 सैलून · सेवा","bepInTitle":"सिर्फ़ 3 खाने भरें, गणना तुरंत","bepFixed":"मासिक फ़िक्स्ड लागत","bepFixedEm":"किराया, मेंटेनेंस, वेतन, तय बिल — कुल","bepPrice":"औसत ऑर्डर मूल्य","bepPriceEm":"प्रति आइटम या प्रति कप औसत बिक्री कीमत","bepRate":"लागत प्रतिशत · परिवर्ती लागत","bepRateEm":"सामग्री, पैकेजिंग आदि जो बिक्री के साथ बदलती है","bepUnitWon":"원","bepUnitDay":"दिन","bepOpt":"वैकल्पिक · कार्य दिवस और लक्ष्य मुनाफ़ा","bepOptSum":"{d} दिन कार्य · लक्ष्य {t}원","bepDays":"महीने में कार्य दिवस","bepDaysEm":"डिफ़ॉल्ट 26 दिन","bepTarget":"लक्ष्य मासिक शुद्ध मुनाफ़ा","bepTargetEm":"हर महीने जो शुद्ध मुनाफ़ा कमाना चाहते हैं","bepResTitle":"ब्रेक-ईवन परिणाम","bepBigLabel":"ब्रेक-ईवन के लिए रोज़ की बिक्री","bepBigSub":"{d} कार्य दिवसों के आधार पर · रोज़ {s}원","bepUnitOrders":"बिक्री","bepCm":"कंट्रिब्यूशन मार्जिन (प्रति बिक्री)","bepBepMonth":"ब्रेक-ईवन मासिक बिक्री","bepBepDay":"ब्रेक-ईवन दैनिक बिक्री","bepBepOrders":"ब्रेक-ईवन दैनिक बिक्री संख्या","bepTargetMonth":"लक्ष्य हेतु मासिक बिक्री","bepTargetDay":"लक्ष्य हेतु दैनिक बिक्री","bepTargetOrders":"लक्ष्य हेतु दैनिक बिक्री संख्या","bepTargetNote":"लक्ष्य मासिक शुद्ध मुनाफ़े {t}원 के आधार पर","bepGraphTitle":"फ़िक्स्ड लागत · ब्रेक-ईवन बिक्री · लक्ष्य बिक्री","bepBarFixed":"मासिक फ़िक्स्ड लागत","bepBarBep":"ब्रेक-ईवन बिक्री","bepBarTarget":"लक्ष्य बिक्री","bepSensTitle":"संवेदनशीलता · ब्रेक-ईवन दैनिक बिक्री","bepSensCol1":"बदलें तो","bepSensCol2":"बिक्री/दिन","bepSensCol3":"अंतर","bepSensRate":"लागत −5%p","bepSensPrice":"औसत मूल्य +10%","bepSensFixed":"फ़िक्स्ड लागत −10%","bepSensBase":"अभी रोज़ {n} बिक्री","bepSensDown":"−{n} बिक्री","bepSensSame":"वैसा ही","bepSensNo":"—","bepWarnNeed":"परिणाम देखने के लिए मासिक फ़िक्स्ड लागत और औसत ऑर्डर मूल्य 0 से अधिक भरें।","bepWarnRate":"लागत 100% या अधिक होने पर हर बिक्री में घाटा बढ़ता है, इसलिए ब्रेक-ईवन संभव नहीं। लागत 100% से नीचे करें।","bepWarnDays":"महीने में कम से कम 1 कार्य दिवस भरें।","bepWarnZero":"मासिक फ़िक्स्ड लागत 0원 है, इसलिए ब्रेक-ईवन बिक्री भी 0원 है।","bepCopyBtn":"परिणाम कॉपी करें","bepReset":"डिफ़ॉल्ट उदाहरण पर लौटें","bepCopied":"गणना परिणाम कॉपी हो गया।","bepCopyFail":"कॉपी अवरुद्ध है। स्क्रीन पर संख्याओं को देर तक दबाकर कॉपी करें।","bepCopyTitle":"⚖️ ब्रेक-ईवन सारांश","bepCopyDaysLine":"महीने में {d} कार्य दिवसों के आधार पर","bepMoneyFmt":"{n}원","bepCountFmt":"{n} बिक्री","picksCta":"डील मॉल · सामूहिक खरीद","picksCtaD":"POS, रसीद पेपर और सामान पर बचत करें","bep_s1":"उद्योग का उदाहरण दबाएँ या 3 खानों में मासिक फ़िक्स्ड लागत, औसत ऑर्डर मूल्य और लागत प्रतिशत भरें।","bep_s2":"परिणाम कार्ड में रोज़ की ब्रेक-ईवन बिक्री और ब्रेक-ईवन बिक्री देखें।","bep_s3":"वैकल्पिक 2 खानों में कार्य दिवस और लक्ष्य मुनाफ़ा बदलकर लक्ष्य की बिक्री दोबारा देखें।","bep_q1":"कंट्रिब्यूशन मार्जिन क्या है?","bep_a1":"एक बिक्री के राजस्व में से लागत प्रतिशत के बराबर परिवर्ती लागत हटाकर जो बचता है। यही पैसा फ़िक्स्ड लागत चुकाना शुरू करता है।","bep_q2":"लागत 100% या अधिक हो तो क्या होगा?","bep_a2":"हर बिक्री पर घाटा बढ़ता है, इसलिए कितनी भी बिक्री से ब्रेक-ईवन नहीं होगा। लागत 100% से नीचे करके फिर गणना करें।","bep_q3":"दैनिक बिक्री कैसे निकाली जाती है?","bep_a3":"ब्रेक-ईवन मासिक बिक्री को कार्य दिवसों से भाग देकर दैनिक बिक्री निकलती है, फिर उसे औसत ऑर्डर मूल्य से भाग देकर ऊपर की ओर पूर्णांक बनाते हैं। उदाहरण: 177,515원 ÷ 5,000원 = 35.5 → 36 बिक्री।","bep_q4":"क्या आँकड़े सेव या दूसरे डिवाइस के साथ साझा होते हैं?","bep_a4":"नहीं। भरे गए आँकड़े सिर्फ़ इसी स्क्रीन की गणना में लगते हैं और सर्वर या डिवाइस स्टोरेज में नहीं रहते। स्क्रीन बंद करने पर डिफ़ॉल्ट उदाहरण लौट आता है।","bep_q5":"संवेदनशीलता तालिका का क्या मतलब है?","bep_a5":"यह तुलना करती है कि सिर्फ़ एक चीज़ बदलने पर रोज़ की ब्रेक-ईवन बिक्री कितनी घटती है — लागत 5%p कम, औसत मूल्य 10% अधिक, या फ़िक्स्ड लागत 10% कम।"},"mn":{"bepApp":"⚖️ Алдагдалгүй цэгийн тооцоолуур","bepIntro":"<b>3 нүд</b> л бөглөнө үү — сарын тогтмол зардал, дундаж худалдан авалт, зардлын хувь — тэгвэл <b>өдөрт хэдэн борлуулалт хийвэл зардлаа нөхөх</b> нь шууд харагдана.","bepPreset":"Салбарын хурдан жишээ","bepPresetHint":"Жишээг дарж бодитой тоо оруулна. Дараа нь өөрийн дэлгүүр (эсвэл компани)-ийн тоогоор сольж үзнэ үү.","bepPre1":"☕ Кафе","bepPre2":"🍻 Паб · Бар","bepPre3":"🍚 Солонгос хоолны газар","bepPre4":"💇 Үс засал · Үйлчилгээ","bepInTitle":"3 нүд бөглөхөд шууд тооцоолно","bepFixed":"Сарын тогтмол зардал","bepFixedEm":"Түрээс, удирдлага, цалин, тогтмол төлбөрийн нийлбэр","bepPrice":"Дундаж худалдан авалт","bepPriceEm":"1 удаагийн борлуулалт, 1 аяганы дундаж үнэ","bepRate":"Зардлын хувь · Хувьсах зардал","bepRateEm":"Түүхий эд, сав баглаа боодол зэрэг борлуулалтаас хамаарч өөрчлөгдөх хувь","bepUnitWon":"원","bepUnitDay":"хоног","bepOpt":"Сонголт · Сарын ажлын өдөр ба зорилтот ашиг","bepOptSum":"{d} хоног ажиллаж · зорилго {t}원","bepDays":"Сарын ажлын өдөр","bepDaysEm":"Анхдагч 26 хоног","bepTarget":"Сарын зорилтот цэвэр ашиг","bepTargetEm":"Сард гэртээ авахыг хүсч буй цэвэр ашиг","bepResTitle":"Алдагдалгүй цэгийн үр дүн","bepBigLabel":"Алдагдалгүй ажиллах өдрийн борлуулалтын тоо","bepBigSub":"{d} ажлын өдрийн тооцоогоор · өдөрт {s}원","bepUnitOrders":"борлуулалт","bepCm":"Хувь нэмрийн ашиг (1 борлуулалтад)","bepBepMonth":"Алдагдалгүй сарын орлого","bepBepDay":"Алдагдалгүй өдрийн орлого","bepBepOrders":"Алдагдалгүй өдрийн борлуулалт","bepTargetMonth":"Зорилгод хүрэх сарын орлого","bepTargetDay":"Зорилгод хүрэх өдрийн орлого","bepTargetOrders":"Зорилгод хүрэх өдрийн борлуулалт","bepTargetNote":"Сарын зорилтот цэвэр ашиг {t}원-ийн тооцоогоор","bepGraphTitle":"Тогтмол зардал · Алдагдалгүй орлого · Зорилтот орлого","bepBarFixed":"Сарын тогтмол зардал","bepBarBep":"Алдагдалгүй орлого","bepBarTarget":"Зорилтот орлого","bepSensTitle":"Мэдрэмж · алдагдалгүй өдрийн борлуулалт","bepSensCol1":"Өөрчилбөл","bepSensCol2":"Борлуулалт/өдөр","bepSensCol3":"Зөрүү","bepSensRate":"Зардал −5%p","bepSensPrice":"Дундаж үнэ +10%","bepSensFixed":"Тогтмол зардал −10%","bepSensBase":"Одоо өдөрт {n} борлуулалт","bepSensDown":"−{n} борлуулалт","bepSensSame":"Хэвээр","bepSensNo":"—","bepWarnNeed":"Үр дүн харахын тулд сарын тогтмол зардал ба дундаж худалдан авалтыг 0-ээс их утгаар оруулна уу.","bepWarnRate":"Зардлын хувь 100% ба түүнээс дээш бол борлуулалт бүр алдагдлыг нэмэгдүүлэх тул алдагдалгүй цэг байхгүй. Зардлын хувийг 100%-иас доош буулгана уу.","bepWarnDays":"Сарын ажлын өдрийг дор хаяж 1 хоног оруулна уу.","bepWarnZero":"Сарын тогтмол зардал 0원 учир алдагдалгүй орлого ч 0원 байна.","bepCopyBtn":"Үр дүнг хуулах","bepReset":"Анхны жишээ рүү буцах","bepCopied":"Тооцооны үр дүнг хууллаа.","bepCopyFail":"Хуулахыг хориглов. Дэлгэц дээрх тоог удаан дарж хуулна уу.","bepCopyTitle":"⚖️ Алдагдалгүй цэгийн хураангуй","bepCopyDaysLine":"Сарын {d} ажлын өдрийн тооцоогоор","bepMoneyFmt":"{n}원","bepCountFmt":"{n} борлуулалт","picksCta":"Хямдралын молл · Хамтын авалт","picksCtaD":"POS, баримтын цаас, зарцуулагдах материал хэмнэнэ","bep_s1":"Салбарын жишээг дарна эсвэл сарын тогтмол зардал, дундаж худалдан авалт, зардлын хувийг 3 нүдэнд оруулна.","bep_s2":"Үр дүнгийн картаас алдагдалгүй өдрийн борлуулалт болон орлогыг харна.","bep_s3":"Сонголтын 2 нүдэнд ажлын өдөр, зорилтот ашгийг өөрчилбөл зорилгод хүрэх борлуулалт дахин тооцоологдоно.","bep_q1":"Хувь нэмрийн ашиг гэж юу вэ?","bep_a1":"1 борлуулалтын орлогоос зардлын хувиар тооцсон хувьсах зардлыг хасч үлдэх мөнгө юм. Энэ мөнгө тогтмол зардлыг нөхөж эхэлнэ.","bep_q2":"Зардлын хувь 100% ба түүнээс дээш бол яах вэ?","bep_a2":"Борлуулалт бүр алдагдлыг нэмэгдүүлэх тул хэчнээн борлуулсан ч алдагдалгүй цэгт хүрэхгүй. Зардлын хувийг 100%-иас доош буулгаад дахин тооцоолно уу.","bep_q3":"Өдрийн борлуулалтыг хэрхэн тооцдог вэ?","bep_a3":"Алдагдалгүй сарын орлогыг ажлын өдрөөр хувааж өдрийн орлого гаргах ба дундаж худалдан авалтад хувааж дээшээ бүхэлчилнэ. Жишээ: 177,515원 ÷ 5,000원 = 35.5 → 36 борлуулалт.","bep_q4":"Тоо хадгалагдах эсвэл өөр төхөөрөмжтэй хуваалцагдах уу?","bep_a4":"Үгүй. Оруулсан тоо зөвхөн энэ дэлгэцийн тооцоонд ашиглагдах бөгөөд сервер эсвэл төхөөрөмжийн хадгалах санд үлдэхгүй. Дэлгэцийг хаахад анхны жишээ рүү буцна.","bep_q5":"Мэдрэмжийн хүснэгт юуг илэрхийлдэг вэ?","bep_a5":"Нэг л зүйлийг өөрчлөхөд — зардлын хувь 5%p буурах, дундаж үнэ 10% өсөх, тогтмол зардал 10% багасах — алдагдалгүй өдрийн борлуулалт хэдээр буурахыг харьцуулна."}};
+  for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
+})();
   applyLang(saved||'ko', false);
 
   var jt=document.getElementById('jumpTop'), jb=document.getElementById('jumpBottom');
@@ -36211,6 +36587,409 @@ else boot();
 })();
 
 </script>
+<script id="bep-js">
+/* ══ ⚖️ 손익분기점 계산기 (2026-12-20 신설) ════════════════════════════════
+   · 입력 3칸(월 고정비·평균 객단가·원가율) + 선택 2칸(월 영업일수·목표 월 순수익)
+   · 공헌이익 = 객단가 × (1 − 원가율)
+     본전 월 매출 = 월 고정비 ÷ (1 − 원가율)
+     본전 일 판매 건수 = 올림(본전 월 매출 ÷ 월 영업일수 ÷ 평균 객단가)
+     목표 달성 매출 = (월 고정비 + 목표 월 순수익) ÷ (1 − 원가율)
+   · 원가율 100%↑·0원·빈칸은 NaN/Infinity 없이 친절한 안내로 막는다.
+   · 입력값은 저장하지 않는다(서버·localStorage에 쓰지 않음). 기존 저장값 21건 그대로. */
+(function(){
+"use strict";
+
+var $ = function(s, r){ return (r || document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+function t(k){
+  var G = window.I18N || null;
+  if(!G) return "";
+  var L = document.documentElement.getAttribute("lang") || "ko";
+  var d = G[L] || G.ko || null;
+  if(d && d[k] != null) return d[k];
+  if(G.ko && G.ko[k] != null) return G.ko[k];
+  return "";
+}
+function tp(k, map){
+  var s = t(k);
+  for(var key in map){
+    if(Object.prototype.hasOwnProperty.call(map, key)){
+      s = s.split("{" + key + "}").join(map[key]);
+    }
+  }
+  return s;
+}
+function esc(v){
+  return String(v == null ? "" : v).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function fmtInt(n){
+  if(!isFinite(n)) return "0";
+  var r = Math.round(n);
+  if(r < 0) return "−" + Math.abs(r).toLocaleString("ko-KR");
+  return r.toLocaleString("ko-KR");
+}
+function won(n){ return tp("bepMoneyFmt", { n: fmtInt(n) }); }
+function cnt(n){ return tp("bepCountFmt", { n: String(n) }); }
+function pct(n){
+  if(!isFinite(n)) return "—";
+  var r = Math.round(n * 10) / 10;
+  var s = (Math.abs(r - Math.round(r)) < 0.05) ? String(Math.round(r)) : r.toFixed(1);
+  return s + "%";
+}
+function parseNum(v){
+  var s = String(v == null ? "" : v).replace(/,/g, "").replace(/\s/g, "").replace(/[^0-9.\-]/g, "");
+  if(s === "" || s === "-" || s === "." || s === "-.") return NaN;
+  var n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+}
+
+/* ── 입력 서식: 천 단위 쉼표 · 원가율 소수 ─────────────── */
+function bindThousands(el){
+  if(!el) return;
+  el.addEventListener("input", function(){
+    var raw = el.value;
+    var caret = el.selectionStart == null ? raw.length : el.selectionStart;
+    var before = raw.slice(0, caret).replace(/[^0-9]/g, "").length;
+    var digits = raw.replace(/[^0-9]/g, "");
+    var f = digits ? Number(digits).toLocaleString("ko-KR") : "";
+    if(f !== raw){
+      el.value = f;
+      var pos = 0, seen = 0;
+      while(pos < f.length && seen < before){
+        if(f.charAt(pos) >= "0" && f.charAt(pos) <= "9") seen++;
+        pos++;
+      }
+      try{ el.setSelectionRange(pos, pos); }catch(e){}
+    }
+    clearPreset();
+    render();
+  });
+}
+function bindRate(el){
+  if(!el) return;
+  el.addEventListener("input", function(){
+    var v = el.value.replace(/[^0-9.]/g, "");
+    var parts = v.split(".");
+    if(parts.length > 2) v = parts[0] + "." + parts.slice(1).join("");
+    if(v.length > 6) v = v.slice(0, 6);
+    if(v !== el.value) el.value = v;
+    clearPreset();
+    render();
+  });
+}
+function bindDays(el){
+  if(!el) return;
+  el.addEventListener("input", function(){
+    var v = el.value.replace(/[^0-9]/g, "").slice(0, 2);
+    if(v !== el.value) el.value = v;
+    render();
+  });
+}
+
+/* ── 업종 예시 ───────────────────────────────────────── */
+var PRESETS = {
+  cafe:   { fixed:"3,000,000", price:"5,000",  rate:"35", days:"26", target:"2,000,000" },
+  pub:    { fixed:"4,500,000", price:"25,000", rate:"40", days:"26", target:"3,000,000" },
+  food:   { fixed:"5,000,000", price:"12,000", rate:"42", days:"26", target:"3,000,000" },
+  beauty: { fixed:"2,500,000", price:"35,000", rate:"12", days:"24", target:"2,500,000" }
+};
+function setVal(sel, v){ var el = $(sel); if(el) el.value = v; }
+function clearPreset(){
+  $$("#bep-screen .bep-chip").forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+}
+function applyPreset(key){
+  var p = PRESETS[key];
+  if(!p) return;
+  setVal("#bepFixed", p.fixed);
+  setVal("#bepPrice", p.price);
+  setVal("#bepRate", p.rate);
+  setVal("#bepDays", p.days);
+  setVal("#bepTarget", p.target);
+  $$("#bep-screen .bep-chip").forEach(function(b){
+    b.setAttribute("aria-pressed", b.getAttribute("data-bep-preset") === key ? "true" : "false");
+  });
+  msg("");
+  render();
+}
+
+/* ── 계산 ────────────────────────────────────────────── */
+function readVals(){
+  var F = parseNum($("#bepFixed") ? $("#bepFixed").value : "");
+  var P = parseNum($("#bepPrice") ? $("#bepPrice").value : "");
+  var rRaw = $("#bepRate") ? String($("#bepRate").value || "").trim() : "";
+  var R = parseNum(rRaw);
+  if(!isFinite(R)) R = 0;
+  var dRaw = $("#bepDays") ? String($("#bepDays").value || "").trim() : "";
+  var D = dRaw === "" ? 26 : parseNum(dRaw);
+  var tRaw = $("#bepTarget") ? String($("#bepTarget").value || "").trim() : "";
+  var T = tRaw === "" ? 0 : parseNum(tRaw);
+  if(!isFinite(T)) T = 0;
+  if(T < 0) T = 0;
+  return { F:F, P:P, R:R, D:D, T:T };
+}
+function dailyOrders(F, P, R, D){
+  if(!(F >= 0) || !(P > 0) || !(D >= 1)) return null;
+  if(!(R < 100) || R < 0) return null;
+  var cmRate = 1 - R / 100;
+  if(!(cmRate > 0)) return null;
+  var bepM = F / cmRate;
+  var n = Math.ceil(bepM / D / P - 1e-9);
+  return (isFinite(n) && n >= 0) ? n : null;
+}
+function compute(v){
+  if(!isFinite(v.F) || !isFinite(v.P) || v.F < 0 || v.P <= 0) return { state:"need" };
+  if(v.R < 0) v.R = 0;
+  if(v.R >= 100) return { state:"rate" };
+  if(!isFinite(v.D) || v.D < 1) return { state:"days" };
+  var cmRate = 1 - v.R / 100;
+  var cm = v.P * cmRate;
+  var bepM = v.F / cmRate;
+  var bepD = bepM / v.D;
+  var bepN = Math.max(0, Math.ceil(bepM / v.D / v.P - 1e-9));
+  var tgtM = (v.F + v.T) / cmRate;
+  var tgtD = tgtM / v.D;
+  var tgtN = Math.max(0, Math.ceil(tgtM / v.D / v.P - 1e-9));
+  if(!isFinite(cm) || !isFinite(bepM) || !isFinite(bepD) || !isFinite(bepN) || !isFinite(tgtM) || !isFinite(tgtD) || !isFinite(tgtN)){
+    return { state:"rate" };
+  }
+  return {
+    state: v.F === 0 ? "zero" : "ok",
+    cmRate: cmRate, cm: cm, bepM: bepM, bepD: bepD, bepN: bepN,
+    tgtM: tgtM, tgtD: tgtD, tgtN: tgtN
+  };
+}
+
+var lastRes = null, lastVals = null;
+function msg(text, warn){
+  var el = $("#bepMsg");
+  if(!el) return;
+  el.textContent = text || "";
+  el.className = "bep-msg" + (warn ? " warn" : "");
+}
+function dashAll(){
+  var bo = $("#bepBigOrders");
+  if(bo) bo.textContent = "—";
+  var bs = $("#bepBigSub"); if(bs) bs.textContent = "";
+  ["#bepCmVal", "#bepCmRate", "#bepBepM", "#bepBepD", "#bepBepN", "#bepTargetM", "#bepTargetD", "#bepTargetN",
+   "#bepBarFixedV", "#bepBarBepV", "#bepBarTargetV"].forEach(function(s){
+    var el = $(s); if(el) el.textContent = "—";
+  });
+  ["#bepSensRateN", "#bepSensRateD", "#bepSensPriceN", "#bepSensPriceD", "#bepSensFixedN", "#bepSensFixedD"].forEach(function(s){
+    var el = $(s); if(el) el.textContent = t("bepSensNo") || "—";
+    if(el) el.className = "";
+  });
+  var base = $("#bepSensBase"); if(base) base.textContent = "";
+  ["#bepBarFixed", "#bepBarBep", "#bepBarTarget"].forEach(function(s){
+    var el = $(s); if(el) el.style.width = "0%";
+  });
+}
+function setBar(sel, val, max){
+  var el = $(sel);
+  if(!el) return;
+  if(!(val > 0) || !(max > 0)){ el.style.width = "0%"; return; }
+  var p = Math.max(3, Math.round(val / max * 100));
+  el.style.width = Math.min(100, p) + "%";
+}
+function setSens(cellSel, diffSel, base, next){
+  var c = $(cellSel), d = $(diffSel);
+  if(!c || !d) return;
+  if(next == null){
+    c.textContent = t("bepSensNo") || "—";
+    d.textContent = t("bepSensNo") || "—";
+    d.className = "";
+    return;
+  }
+  c.textContent = cnt(next);
+  var diff = base - next;
+  if(diff > 0){
+    d.textContent = tp("bepSensDown", { n: String(diff) });
+    d.className = "bep-down";
+  }else{
+    d.textContent = t("bepSensSame");
+    d.className = "bep-same";
+  }
+}
+
+function render(){
+  var v = readVals();
+  var res = compute(v);
+  lastVals = v; lastRes = res;
+
+  /* 선택 2칸 요약 — 입력이 비어도 기본값으로 보여 준다 */
+  var optSum = $("#bepOptSum");
+  if(optSum){
+    var dd = (isFinite(v.D) && v.D >= 1) ? Math.round(v.D) : 26;
+    var tt = (isFinite(v.T) && v.T >= 0) ? v.T : 0;
+    optSum.textContent = tp("bepOptSum", { d: String(dd), t: fmtInt(tt) });
+  }
+
+  var warn = $("#bepWarn");
+  if(res.state === "need" || res.state === "rate" || res.state === "days"){
+    if(warn){
+      warn.hidden = false;
+      warn.className = "bep-warn";
+      warn.textContent = t(res.state === "need" ? "bepWarnNeed" : (res.state === "rate" ? "bepWarnRate" : "bepWarnDays"));
+    }
+    dashAll();
+    return;
+  }
+  if(warn){
+    if(res.state === "zero"){
+      warn.hidden = false;
+      warn.className = "bep-warn info";
+      warn.textContent = t("bepWarnZero");
+    }else{
+      warn.hidden = true;
+      warn.textContent = "";
+      warn.className = "bep-warn";
+    }
+  }
+
+  var bo = $("#bepBigOrders");
+  if(bo) bo.innerHTML = esc(fmtInt(res.bepN)) + ' <small>' + esc(t("bepUnitOrders")) + '</small>';
+  var bs = $("#bepBigSub");
+  if(bs) bs.textContent = tp("bepBigSub", { d: String(Math.round(v.D)), s: fmtInt(res.bepD) });
+
+  var cmv = $("#bepCmVal"); if(cmv) cmv.textContent = won(res.cm);
+  var cmr = $("#bepCmRate"); if(cmr) cmr.textContent = pct(res.cmRate * 100);
+  var m1 = $("#bepBepM"); if(m1) m1.textContent = won(res.bepM);
+  var m2 = $("#bepBepD"); if(m2) m2.textContent = won(res.bepD);
+  var m3 = $("#bepBepN"); if(m3) m3.textContent = cnt(res.bepN);
+  var m4 = $("#bepTargetM"); if(m4) m4.textContent = won(res.tgtM);
+  var m5 = $("#bepTargetD"); if(m5) m5.textContent = won(res.tgtD);
+  var m6 = $("#bepTargetN"); if(m6) m6.textContent = cnt(res.tgtN);
+  var note = $("#bepTargetNote");
+  if(note) note.textContent = tp("bepTargetNote", { t: fmtInt(v.T) });
+
+  /* 가로 막대 그래프 — 고정비 · 본전 매출 · 목표 매출 */
+  var maxV = Math.max(v.F, res.bepM, res.tgtM, 1);
+  setBar("#bepBarFixed", v.F, maxV);
+  setBar("#bepBarBep", res.bepM, maxV);
+  setBar("#bepBarTarget", res.tgtM, maxV);
+  var bf = $("#bepBarFixedV"); if(bf) bf.textContent = won(v.F);
+  var bb = $("#bepBarBepV"); if(bb) bb.textContent = won(res.bepM);
+  var bt = $("#bepBarTargetV"); if(bt) bt.textContent = won(res.tgtM);
+
+  /* 민감도 3줄 — 원가율 −5%p · 객단가 +10% · 고정비 −10% */
+  var base = res.bepN;
+  setSens("#bepSensRateN", "#bepSensRateD", base, dailyOrders(v.F, v.P, Math.max(0, v.R - 5), v.D));
+  setSens("#bepSensPriceN", "#bepSensPriceD", base, dailyOrders(v.F, v.P * 1.1, v.R, v.D));
+  setSens("#bepSensFixedN", "#bepSensFixedD", base, dailyOrders(v.F * 0.9, v.P, v.R, v.D));
+  var sb = $("#bepSensBase");
+  if(sb) sb.textContent = tp("bepSensBase", { n: String(base) });
+}
+
+/* ── 결과 복사 ───────────────────────────────────────── */
+function summaryText(){
+  var v = lastVals, res = lastRes;
+  if(!v || !res || (res.state !== "ok" && res.state !== "zero")) return "";
+  var lines = [];
+  lines.push(t("bepCopyTitle"));
+  lines.push("· " + t("bepFixed") + ": " + won(v.F));
+  lines.push("· " + t("bepPrice") + ": " + won(v.P));
+  lines.push("· " + t("bepRate") + ": " + pct(v.R));
+  lines.push("· " + t("bepCm") + ": " + won(res.cm) + " (" + pct(res.cmRate * 100) + ")");
+  lines.push("· " + t("bepBepMonth") + ": " + won(res.bepM));
+  lines.push("· " + t("bepBepDay") + ": " + won(res.bepD));
+  lines.push("· " + t("bepBigLabel") + ": " + cnt(res.bepN) + " (" + tp("bepCopyDaysLine", { d: String(Math.round(v.D)) }) + ")");
+  lines.push("· " + t("bepTargetMonth") + ": " + won(res.tgtM));
+  lines.push("· " + t("bepTargetOrders") + ": " + cnt(res.tgtN));
+  return lines.join("\n");
+}
+function fallbackCopy(text){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }catch(e){ return false; }
+}
+function doCopy(){
+  var text = summaryText();
+  if(!text){ msg(t("bepWarnRate"), true); return; }
+  var done = function(ok){
+    if(ok){ msg(t("bepCopied"), false); }
+    else{ msg(t("bepCopyFail"), true); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ done(fallbackCopy(text)); });
+      return;
+    }catch(e){}
+  }
+  done(fallbackCopy(text));
+}
+
+/* ── 접이식 '모두 펼치기/접기' (숨은 버튼 → 상단바 첫 칸이 눌러 준다) ── */
+function steps(){ return $$("#bep-screen details.bep-step"); }
+function allOpen(){
+  var s = steps();
+  if(!s.length) return false;
+  for(var i = 0; i < s.length; i++){ if(!s[i].open) return false; }
+  return true;
+}
+function syncExpand(){
+  var btn = $("#bep-expandAll"), lbl = $("#bep-expandAllT");
+  if(!btn) return;
+  var open = allOpen();
+  btn.setAttribute("aria-pressed", open ? "true" : "false");
+  if(lbl) lbl.textContent = t(open ? "tkCollapse" : "tkExpand");
+}
+
+function boot(){
+  var root = $("#bep-screen");
+  if(!root) return;
+  bindThousands($("#bepFixed"));
+  bindThousands($("#bepPrice"));
+  bindRate($("#bepRate"));
+  bindDays($("#bepDays"));
+  bindThousands($("#bepTarget"));
+
+  $$("#bep-screen .bep-chip").forEach(function(b){
+    b.addEventListener("click", function(){ applyPreset(b.getAttribute("data-bep-preset")); });
+  });
+  var copyBtn = $("#bepCopy");
+  if(copyBtn) copyBtn.addEventListener("click", doCopy);
+  var resetBtn = $("#bepReset");
+  if(resetBtn) resetBtn.addEventListener("click", function(){ applyPreset("cafe"); });
+
+  var ex = $("#bep-expandAll");
+  if(ex){
+    ex.addEventListener("click", function(){
+      var open = allOpen();
+      steps().forEach(function(d){ d.open = !open; });
+      syncExpand();
+    });
+    steps().forEach(function(d){ d.addEventListener("toggle", syncExpand); });
+  }
+
+  render();
+  syncExpand();
+
+  window.TKAPP = window.TKAPP || {};
+  window.TKAPP.bep = {
+    setLang: function(){
+      render();
+      syncExpand();
+    }
+  };
+}
+
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+})();
+</script>
+
 <script id="ctrlbar-std-js">
 /* 상단 컨트롤바 실측 높이 → --cb-h (바 아래 고정 막대·앵커 이동 기준) */
 (function(){
