@@ -34,14 +34,14 @@
       "operatingSystem": "웹 브라우저",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
-      "description": "가로 현수막·세로 배너·매장 메뉴판 시안을 만드는 배너·현수막 제작, 매일 매출·지출을 적는 소상공인 미니 ERP, 마진·손익분기 계산기, 원가 계산기, 가게(또는 회사) 임대료·적자 조기경보 레이더, 정부 지원금 22건 찾기, 쇼츠 제작를 한 페이지에 담은 무료 도구 모음입니다.",
+      "description": "가로 현수막·세로 배너·매장 메뉴판 시안을 만드는 배너·현수막 제작, 매일 매출·지출을 적는 소상공인 미니 ERP, 마진·손익분기 계산기, 원가 계산기, 임대료·적자 조기경보 레이더, 정부 지원금 22건 찾기, 쇼츠 제작를 한 페이지에 담은 무료 도구 모음입니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
         "배너·현수막·메뉴판 제작 (PNG 저장, 인쇄)",
         "소상공인 미니 ERP (일일 매출·지출, 월간 손익, 재고·단골 메모)",
         "간편 마진·손익분기 계산기",
         "원가 계산기 (재료 단위 환산·1개당 원가·마진·손익분기)",
-        "가게(또는 회사) 임대료·적자 조기경보 레이더 (지역 평균 임대료 비교·적자 전환 위험선·폐업 골든타임)",
+        "임대료·적자 조기경보 레이더 (지역 평균 임대료 비교·적자 전환 위험선·폐업 골든타임)",
         "정부 지원금 22건 대상·분야·지역 필터",
         "쇼츠 제작 (기획안·해시태그 4세트·복사·파일 저장)",
         "무료 15분 진단 연결"
@@ -3564,9 +3564,9 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 </style>
 <style id="rent-radar-css">
 
-/* ══ 가게(또는 회사) 임대료·적자 조기경보 레이더 (2026-12-16 신설) ═══════════════════════
+/* ══ 임대료·적자 조기경보 레이더 (2026-12-16 신설) ═══════════════════════
    · 새 클래스는 모두 .rn-* / #rn-screen 안에서만 쓴다. 기존 도구(t1·t3·erp·uc 등)는 건드리지 않는다.
-   · 저장 키: tk.rn.draft (입력 중인 내 가게(또는 회사) 조건 1건) */
+   · 저장 키: tk.rn.draft (입력 중인 조건 1건) */
 #rn-screen .screen-in{max-width:720px}
 .rn-wrap{display:grid;gap:13px;min-width:0;padding-bottom:6px}
 .rn-wrap *{min-width:0}
@@ -4401,7 +4401,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
                 <circle cx="12" cy="18.6" r=".95" fill="#B45309"/>
               </svg>
             </span>
-            <span class="appname" data-i18n="rnApp">가게(또는 회사) 임대료·적자 조기경보 레이더</span>
+            <span class="appname" data-i18n="rnApp">임대료·적자 조기경보 레이더</span>
           </button>
         </li>
         <li>
@@ -6366,7 +6366,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         </svg>
       </span>
       <div class="ht">
-        <h2 data-i18n="rnApp">가게(또는 회사) 임대료·적자 조기경보 레이더</h2>
+        <h2 data-i18n="rnApp">임대료·적자 조기경보 레이더</h2>
         <p data-i18n-html="rnIntro">지역과 면적, 보증금·월세·관리비, 월 매출만 넣으면 <b>매출 대비 임대비 비중</b>·<b>지역 평균 대비 내 호가</b>·<b>적자 전환 매출 위험선</b>을 신호등으로 알려 드립니다. 한국부동산원 2026년 2분기 임대동향과 중기부 2026년 폐업 실태조사 기준을 내장했습니다.</p>
       </div>
     </div>
@@ -6380,7 +6380,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="rn-board-top">
           <div class="rn-light" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
           <div class="rn-board-tt">
-            <span class="rn-board-k" data-i18n="rnResHead">우리 가게(또는 회사) 신호등</span>
+            <span class="rn-board-k" data-i18n="rnResHead">신호등 판정</span>
             <b class="rn-board-v" id="rnVerdict">안전</b>
           </div>
         </div>
@@ -6401,7 +6401,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <button type="button" class="rn-chip" data-rn-preset="mart" aria-pressed="false" data-i18n="rnPre3">지방 중대형 마트</button>
           <button type="button" class="rn-chip ghost" id="rnReset" data-i18n="rnResetBtn">처음 값으로</button>
         </div>
-        <p class="rn-note" data-i18n="rnPreHint">예시 숫자를 넣어 둔 것일 뿐입니다. 내 가게(또는 회사) 숫자로 바꾸세요.</p>
+        <p class="rn-note" data-i18n="rnPreHint">예시 숫자를 넣어 둔 것일 뿐입니다. 실제 숫자로 바꾸세요.</p>
       </div>
 
       <!-- ── 1단계 ── -->
@@ -6587,7 +6587,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <p class="rn-act-h" data-i18n="rnActHead">위기 지원 바로가기</p>
         <button type="button" class="rn-abtn hot" id="rnActHope" data-i18n="rnActHope">희망리턴패키지 지원금 찾기</button>
         <button type="button" class="rn-abtn" id="rnActCrisis" data-i18n="rnActCrisis">경영위기·정책자금 지원금 보기</button>
-        <a class="rn-abtn" href="https://conpartner.github.io/diagnosis.html?utm_source=toolkit" target="_blank" rel="noopener" data-i18n="rnActDiag">무료 진단으로 내 가게(또는 회사) 점검</a>
+        <a class="rn-abtn" href="https://conpartner.github.io/diagnosis.html?utm_source=toolkit" target="_blank" rel="noopener" data-i18n="rnActDiag">무료 진단으로 점검하기</a>
         <p class="rn-act-note" id="rnActNote"></p>
       </div>
 
@@ -16682,14 +16682,14 @@ ko:{
 (function(){
   var ADD={
 "ko": {
-"rnApp": "가게(또는 회사) 임대료·적자 조기경보 레이더",
+"rnApp": "임대료·적자 조기경보 레이더",
 "rnShort": "임대료·적자 레이더",
 "rnIntro": "지역과 면적, 보증금·월세·관리비, 월 매출만 넣으면 <b>매출 대비 임대비 비중</b>·<b>지역 평균 대비 내 호가</b>·<b>적자 전환 매출 위험선</b>을 신호등으로 알려 드립니다. 한국부동산원 2026년 2분기 임대동향과 중기부 2026년 폐업 실태조사 기준을 내장했습니다.",
 "rnPresetLab": "예시로 빠르게 채우기",
 "rnPre1": "서울 소규모 카페",
 "rnPre2": "수도권 소규모 식당",
 "rnPre3": "지방 중대형 마트",
-"rnPreHint": "예시 숫자를 넣어 둔 것일 뿐입니다. 내 가게(또는 회사) 숫자로 바꾸세요.",
+"rnPreHint": "예시 숫자를 넣어 둔 것일 뿐입니다. 실제 숫자로 바꾸세요.",
 "rnResetBtn": "처음 값으로",
 "rnExpand": "모두 펼치기",
 "rnCollapse": "모두 접기",
@@ -16729,7 +16729,7 @@ ko:{
 "rnUcNote": "재료·부자재를 넣어 1개당 원가와 마진을 먼저 구해 두면 변동비율을 정확히 넣을 수 있습니다.",
 "rnWon": "원",
 "rnSum3T": "매출 {v}원 · 변동비 {p}%",
-"rnResHead": "우리 가게(또는 회사) 신호등",
+"rnResHead": "신호등 판정",
 "rnLightSafe": "안전",
 "rnLightWarn": "주의",
 "rnLightAlert": "경보",
@@ -16780,7 +16780,7 @@ ko:{
 "rnActHead": "위기 지원 바로가기",
 "rnActHope": "희망리턴패키지 지원금 찾기",
 "rnActCrisis": "경영위기·정책자금 지원금 보기",
-"rnActDiag": "무료 진단으로 내 가게(또는 회사) 점검",
+"rnActDiag": "무료 진단으로 점검하기",
 "rnActNote": "주의·경보일 때 확인해 볼 수 있는 무료 지원 창구입니다. 누르면 지원금 탭에서 관련 공고를 검색해 보여 드립니다.",
 "rnActSafeNote": "지금은 안전 구간이지만 미리 알아 두면 좋은 무료 지원 창구입니다.",
 "rnStatHead": "내장한 공식 통계 근거",
@@ -16813,14 +16813,14 @@ ko:{
 "rn_a6": "이 기기 브라우저에만 자동으로 임시 저장됩니다. 서버로 보내지 않으며, 홈 맨 아래 「데이터 백업 · 복구」로 파일에 내려받을 수 있습니다."
 },
 "en": {
-"rnApp": "Store (or company) rent & deficit early-warning radar",
+"rnApp": "Rent & deficit early-warning radar",
 "rnShort": "Rent & Deficit Radar",
 "rnIntro": "Enter your area, floor space, deposit, monthly rent and maintenance fee, and monthly sales to see a traffic-light read on <b>rent as a share of sales</b>, <b>your rate per m² against the local average</b> and <b>the sales drop that turns you into a loss</b>. Built on the Korea Real Estate Board's Q2 2026 commercial rental survey and the Ministry of SMEs and Startups' 2026 survey of closed small businesses.",
 "rnPresetLab": "Fill with an example",
 "rnPre1": "Seoul small café",
 "rnPre2": "Greater Seoul small diner",
 "rnPre3": "Regional large mart",
-"rnPreHint": "These are sample numbers only. Replace them with your own store's (or company's) figures.",
+"rnPreHint": "These are sample numbers only. Replace them with your own figures.",
 "rnResetBtn": "Reset to first values",
 "rnExpand": "Expand all",
 "rnCollapse": "Collapse all",
@@ -16860,7 +16860,7 @@ ko:{
 "rnUcNote": "Get the cost per item and margin in the Unit Cost Calculator first, and you can set the variable cost rate precisely.",
 "rnWon": "KRW",
 "rnSum3T": "Sales {v} KRW · variable {p}%",
-"rnResHead": "Your store (or company) traffic light",
+"rnResHead": "Traffic light verdict",
 "rnLightSafe": "Safe",
 "rnLightWarn": "Caution",
 "rnLightAlert": "Alert",
@@ -16911,7 +16911,7 @@ ko:{
 "rnActHead": "Crisis support shortcuts",
 "rnActHope": "Find Hope Return Package grants",
 "rnActCrisis": "View crisis and policy loan support",
-"rnActDiag": "Check my store (or company) with a free diagnosis",
+"rnActDiag": "Check with a free diagnosis",
 "rnActNote": "Free support windows to check in caution or alert. Tapping opens the grants tab with related listings searched.",
 "rnActSafeNote": "You are in the safe zone now, but these free support windows are worth knowing in advance.",
 "rnStatHead": "Built-in official statistics",
@@ -16944,14 +16944,14 @@ ko:{
 "rn_a6": "They are saved automatically only in this device's browser and are not sent to a server. You can download them as a file from Data backup & restore at the bottom of the home screen."
 },
 "ja": {
-"rnApp": "店舗（または会社）家賃・赤字 早期警報レーダー",
+"rnApp": "家賃・赤字 早期警報レーダー",
 "rnShort": "家賃・赤字レーダー",
 "rnIntro": "地域と面積、保証金・家賃・管理費、月商を入れるだけで、<b>売上に対する家賃の割合</b>・<b>地域平均に対する自分の賃料</b>・<b>赤字に転じる売上リスクライン</b>を信号でお知らせします。韓国不動産院2026年第2四半期の賃貸動向と中小ベンチャー企業部2026年の廃業実態調査を内蔵しています。",
 "rnPresetLab": "例で素早く入力",
 "rnPre1": "ソウル小規模カフェ",
 "rnPre2": "首都圏小規模食堂",
 "rnPre3": "地方中大型マート",
-"rnPreHint": "例の数字を入れただけです。ご自身の店舗（または会社）の数字に変えてください。",
+"rnPreHint": "例の数字を入れただけです。ご自身の数字に変えてください。",
 "rnResetBtn": "最初の値に戻す",
 "rnExpand": "すべて開く",
 "rnCollapse": "すべて閉じる",
@@ -16991,7 +16991,7 @@ ko:{
 "rnUcNote": "材料・副資材を入れて1個当たりの原価とマージンを先に求めると、変動費率を正確に入れられます。",
 "rnWon": "ウォン",
 "rnSum3T": "売上 {v}ウォン · 変動費 {p}%",
-"rnResHead": "あなたの店舗（または会社）の信号",
+"rnResHead": "信号の判定",
 "rnLightSafe": "安全",
 "rnLightWarn": "注意",
 "rnLightAlert": "警報",
@@ -17042,7 +17042,7 @@ ko:{
 "rnActHead": "危機支援のショートカット",
 "rnActHope": "希望リターンパッケージ支援金を探す",
 "rnActCrisis": "経営危機・政策資金の支援金を見る",
-"rnActDiag": "無料診断で自分の店舗（または会社）をチェック",
+"rnActDiag": "無料診断でチェック",
 "rnActNote": "注意・警報のときに確認できる無料の支援窓口です。押すと支援金タブで関連公募を検索して表示します。",
 "rnActSafeNote": "今は安全ゾーンですが、知っておくと良い無料支援窓口です。",
 "rnStatHead": "内蔵した公式統計の根拠",
@@ -17075,14 +17075,14 @@ ko:{
 "rn_a6": "この端末のブラウザにだけ自動で一時保存されます。サーバーには送信されず、ホーム下部の「データのバックアップ・復元」からファイルに保存できます。"
 },
 "zh": {
-"rnApp": "店铺（或公司）租金·亏损早期预警雷达",
+"rnApp": "租金·亏损早期预警雷达",
 "rnShort": "租金·亏损雷达",
 "rnIntro": "只需输入地区、面积、押金·月租·管理费、月销售额，就会用信号灯提示<b>租金占销售额比重</b>·<b>与地区平均相比的租金水平</b>·<b>转为亏损的销售警戒线</b>。已内置韩国不动产院2026年第二季度租赁动向和中小企业部2026年停业实态调查数据。",
 "rnPresetLab": "用示例快速填入",
 "rnPre1": "首尔小规模咖啡店",
 "rnPre2": "首都圈小规模餐厅",
 "rnPre3": "地方中大型超市",
-"rnPreHint": "这里只填入了示例数字。请换成自家店铺（或公司）的数字。",
+"rnPreHint": "这里只填入了示例数字。请换成您的实际数字。",
 "rnResetBtn": "恢复初始值",
 "rnExpand": "全部展开",
 "rnCollapse": "全部收起",
@@ -17122,7 +17122,7 @@ ko:{
 "rnUcNote": "先输入材料·辅料求出单个成本和毛利，就能更准确地填入变动成本率。",
 "rnWon": "韩元",
 "rnSum3T": "销售额 {v}韩元 · 变动成本 {p}%",
-"rnResHead": "我家店铺（或公司）信号灯",
+"rnResHead": "信号灯判定",
 "rnLightSafe": "安全",
 "rnLightWarn": "注意",
 "rnLightAlert": "警报",
@@ -17173,7 +17173,7 @@ ko:{
 "rnActHead": "危机支援快捷入口",
 "rnActHope": "查找希望回归套餐支援金",
 "rnActCrisis": "查看经营危机·政策资金支援",
-"rnActDiag": "用免费诊断检查我的店铺（或公司）",
+"rnActDiag": "用免费诊断检查",
 "rnActNote": "注意·警报时可查看的免费支援窗口。点击后会在支援金标签中搜索并显示相关公告。",
 "rnActSafeNote": "现在是安全区间，但提前了解这些免费支援窗口也有好处。",
 "rnStatHead": "内置的官方统计依据",
@@ -17206,14 +17206,14 @@ ko:{
 "rn_a6": "只会自动临时保存在本机浏览器中，不会发送到服务器。可在首页最下方的“数据备份·恢复”中下载为文件。"
 },
 "zh-TW": {
-"rnApp": "店鋪（或公司）租金·虧損早期預警雷達",
+"rnApp": "租金·虧損早期預警雷達",
 "rnShort": "租金·虧損雷達",
 "rnIntro": "只要輸入地區、面積、押金·月租·管理費、月銷售額，就會以號誌燈提示<b>租金占銷售額比重</b>·<b>與地區平均相比的租金水準</b>·<b>轉為虧損的銷售警戒線</b>。已內建韓國不動產院2026年第二季租賃動向與中小企業部2026年停業實態調查數據。",
 "rnPresetLab": "用範例快速填入",
 "rnPre1": "首爾小規模咖啡店",
 "rnPre2": "首都圈小規模餐廳",
 "rnPre3": "地方中大型超市",
-"rnPreHint": "這裡只填入了範例數字。請換成自家店鋪（或公司）的數字。",
+"rnPreHint": "這裡只填入了範例數字。請換成您的實際數字。",
 "rnResetBtn": "恢復初始值",
 "rnExpand": "全部展開",
 "rnCollapse": "全部收起",
@@ -17253,7 +17253,7 @@ ko:{
 "rnUcNote": "先輸入材料·輔料求出單件成本與毛利，就能更準確填入變動成本率。",
 "rnWon": "韓元",
 "rnSum3T": "銷售額 {v}韓元 · 變動成本 {p}%",
-"rnResHead": "我家店鋪（或公司）號誌燈",
+"rnResHead": "號誌燈判定",
 "rnLightSafe": "安全",
 "rnLightWarn": "注意",
 "rnLightAlert": "警報",
@@ -17304,7 +17304,7 @@ ko:{
 "rnActHead": "危機支援快捷入口",
 "rnActHope": "尋找希望回歸套餐支援金",
 "rnActCrisis": "查看經營危機·政策資金支援",
-"rnActDiag": "用免費診斷檢查我的店鋪（或公司）",
+"rnActDiag": "用免費診斷檢查",
 "rnActNote": "注意·警報時可查看的免費支援窗口。點擊後會在支援金分頁中搜尋並顯示相關公告。",
 "rnActSafeNote": "現在是安全區間，但提前了解這些免費支援窗口也有好處。",
 "rnStatHead": "內建的官方統計依據",
@@ -17337,14 +17337,14 @@ ko:{
 "rn_a6": "只會自動暫存在本機瀏覽器中，不會傳送到伺服器。可在首頁最下方的「資料備份·復原」中下載為檔案。"
 },
 "es": {
-"rnApp": "Radar de alquiler y alerta temprana de pérdidas del local (o empresa)",
+"rnApp": "Radar de alquiler y alerta temprana de pérdidas",
 "rnShort": "Radar de alquiler y pérdidas",
 "rnIntro": "Introduce la zona, la superficie, el depósito, la renta mensual, los gastos de comunidad y las ventas mensuales para ver en semáforo <b>el peso del alquiler sobre las ventas</b>, <b>tu precio por m² frente a la media local</b> y <b>la caída de ventas que te lleva a pérdidas</b>. Incluye datos del estudio de alquiler comercial del 2.º trimestre de 2026 de la Korea Real Estate Board y del informe de 2026 del Ministerio de Pymes sobre cierres.",
 "rnPresetLab": "Rellenar con un ejemplo",
 "rnPre1": "Cafetería pequeña en Seúl",
 "rnPre2": "Restaurante pequeño en el área metropolitana",
 "rnPre3": "Supermercado mediano-grande regional",
-"rnPreHint": "Solo son cifras de ejemplo. Cámbialas por las de tu negocio (o empresa).",
+"rnPreHint": "Solo son cifras de ejemplo. Cámbialas por las tuyas.",
 "rnResetBtn": "Volver a los valores iniciales",
 "rnExpand": "Desplegar todo",
 "rnCollapse": "Contraer todo",
@@ -17384,7 +17384,7 @@ ko:{
 "rnUcNote": "Calcula primero el coste por unidad y el margen en la Calculadora de coste unitario para poner una tasa variable exacta.",
 "rnWon": "KRW",
 "rnSum3T": "Ventas {v} KRW · variable {p}%",
-"rnResHead": "Semáforo de tu negocio (o empresa)",
+"rnResHead": "Semáforo",
 "rnLightSafe": "Seguro",
 "rnLightWarn": "Precaución",
 "rnLightAlert": "Alerta",
@@ -17435,7 +17435,7 @@ ko:{
 "rnActHead": "Accesos a apoyo en crisis",
 "rnActHope": "Buscar ayudas del paquete Hope Return",
 "rnActCrisis": "Ver ayudas de crisis y fondos de política pública",
-"rnActDiag": "Revisar mi negocio (o empresa) con un diagnóstico gratuito",
+"rnActDiag": "Revisar con un diagnóstico gratuito",
 "rnActNote": "Ventanas gratuitas de apoyo que conviene revisar en precaución o alerta. Al pulsar se abre la pestaña de ayudas con la búsqueda hecha.",
 "rnActSafeNote": "Ahora estás en la zona segura, pero estas ventanas gratuitas de apoyo conviene conocerlas de antemano.",
 "rnStatHead": "Estadísticas oficiales incluidas",
@@ -17468,14 +17468,14 @@ ko:{
 "rn_a6": "Se guardan automáticamente solo en el navegador de este dispositivo y no se envían a ningún servidor. Puedes descargarlos como archivo desde Copia de seguridad y restauración al final de la pantalla de inicio."
 },
 "fr": {
-"rnApp": "Radar loyers et alerte précoce de déficit du commerce (ou entreprise)",
+"rnApp": "Radar loyers et alerte précoce de déficit",
 "rnShort": "Radar loyers et déficit",
 "rnIntro": "Saisissez la zone, la surface, le dépôt de garantie, le loyer mensuel, les charges et le chiffre d'affaires mensuel pour voir en feu tricolore <b>le poids du loyer dans les ventes</b>, <b>votre prix au m² face à la moyenne locale</b> et <b>la baisse de ventes qui vous fait passer en perte</b>. Intègre l'enquête sur les loyers commerciaux du 2e trimestre 2026 de la Korea Real Estate Board et l'enquête 2026 du ministère des PME sur les fermetures.",
 "rnPresetLab": "Remplir avec un exemple",
 "rnPre1": "Petit café à Séoul",
 "rnPre2": "Petit restaurant en région métropolitaine",
 "rnPre3": "Grand supermarché régional",
-"rnPreHint": "Ce ne sont que des chiffres d'exemple. Remplacez-les par ceux de votre commerce (ou entreprise).",
+"rnPreHint": "Ce ne sont que des chiffres d'exemple. Remplacez-les par les vôtres.",
 "rnResetBtn": "Revenir aux valeurs initiales",
 "rnExpand": "Tout déplier",
 "rnCollapse": "Tout replier",
@@ -17515,7 +17515,7 @@ ko:{
 "rnUcNote": "Calculez d'abord le coût unitaire et la marge dans le Calculateur de coût unitaire pour saisir un taux variable précis.",
 "rnWon": "KRW",
 "rnSum3T": "Ventes {v} KRW · variable {p} %",
-"rnResHead": "Feu tricolore de votre commerce (ou entreprise)",
+"rnResHead": "Feu tricolore",
 "rnLightSafe": "Sûr",
 "rnLightWarn": "Vigilance",
 "rnLightAlert": "Alerte",
@@ -17566,7 +17566,7 @@ ko:{
 "rnActHead": "Raccourcis d'aide en crise",
 "rnActHope": "Trouver les aides du paquet Hope Return",
 "rnActCrisis": "Voir les aides crise et fonds publics",
-"rnActDiag": "Vérifier mon commerce (ou entreprise) avec un diagnostic gratuit",
+"rnActDiag": "Vérifier avec un diagnostic gratuit",
 "rnActNote": "Guichets d'aide gratuits à consulter en vigilance ou alerte. Un appui ouvre l'onglet des aides avec la recherche effectuée.",
 "rnActSafeNote": "Vous êtes en zone sûre pour l'instant, mais ces guichets gratuits valent d'être connus à l'avance.",
 "rnStatHead": "Statistiques officielles intégrées",
@@ -17599,14 +17599,14 @@ ko:{
 "rn_a6": "Elles sont enregistrées automatiquement uniquement dans le navigateur de cet appareil et ne sont pas envoyées à un serveur. Vous pouvez les télécharger en fichier depuis Sauvegarde et restauration des données en bas de l'accueil."
 },
 "de": {
-"rnApp": "Miet- und Verlustradar mit Frühwarnung für Läden (oder Unternehmen)",
+"rnApp": "Miet- und Verlustradar mit Frühwarnung",
 "rnShort": "Miet- & Verlustradar",
 "rnIntro": "Geben Sie Region, Fläche, Kaution, Monatsmiete, Nebenkosten und Monatsumsatz ein und erhalten Sie eine Ampeldarstellung zu <b>Miete im Verhältnis zum Umsatz</b>, <b>Ihrem Preis pro m² gegenüber dem regionalen Durchschnitt</b> und <b>dem Umsatzrückgang, ab dem Sie Verlust machen</b>. Enthält die Gewerbeimmobilien-Mietstudie Q2 2026 der Korea Real Estate Board und die Schließungsstudie 2026 des Kleinunternehmensministeriums.",
 "rnPresetLab": "Mit einem Beispiel füllen",
 "rnPre1": "Kleines Café in Seoul",
 "rnPre2": "Kleines Restaurant in der Metropolregion",
 "rnPre3": "Großer Supermarkt in der Provinz",
-"rnPreHint": "Das sind nur Beispielzahlen. Ersetzen Sie sie durch die Ihres Geschäfts (oder Unternehmens).",
+"rnPreHint": "Das sind nur Beispielzahlen. Ersetzen Sie sie durch Ihre eigenen.",
 "rnResetBtn": "Auf Anfangswerte zurücksetzen",
 "rnExpand": "Alles ausklappen",
 "rnCollapse": "Alles einklappen",
@@ -17646,7 +17646,7 @@ ko:{
 "rnUcNote": "Ermitteln Sie zuerst Stückkosten und Marge im Stückkostenrechner, um den variablen Kostenanteil genau einzutragen.",
 "rnWon": "KRW",
 "rnSum3T": "Umsatz {v} KRW · variabel {p} %",
-"rnResHead": "Ampel Ihres Geschäfts (oder Unternehmens)",
+"rnResHead": "Ampel",
 "rnLightSafe": "Sicher",
 "rnLightWarn": "Achtung",
 "rnLightAlert": "Alarm",
@@ -17697,7 +17697,7 @@ ko:{
 "rnActHead": "Abkürzungen zu Krisenhilfen",
 "rnActHope": "Förderungen des Hope-Return-Pakets finden",
 "rnActCrisis": "Krisen- und Politikdarlehen ansehen",
-"rnActDiag": "Mein Geschäft (oder Unternehmen) mit einer kostenlosen Diagnose prüfen",
+"rnActDiag": "Mit einer kostenlosen Diagnose prüfen",
 "rnActNote": "Kostenlose Anlaufstellen, die bei Achtung oder Alarm zu prüfen sind. Ein Tippen öffnet den Förder-Tab mit passender Suche.",
 "rnActSafeNote": "Sie sind jetzt im sicheren Bereich, aber diese kostenlosen Anlaufstellen lohnt es sich vorab zu kennen.",
 "rnStatHead": "Eingebaute amtliche Statistiken",
@@ -17730,14 +17730,14 @@ ko:{
 "rn_a6": "Sie werden automatisch nur im Browser dieses Geräts gespeichert und nicht an einen Server gesendet. Unter Datensicherung und Wiederherstellung ganz unten auf der Startseite können Sie sie als Datei herunterladen."
 },
 "vi": {
-"rnApp": "Radar cảnh báo sớm tiền thuê & lỗ của cửa hàng (hoặc công ty)",
+"rnApp": "Radar cảnh báo sớm tiền thuê & lỗ",
 "rnShort": "Radar tiền thuê & lỗ",
 "rnIntro": "Chỉ cần nhập khu vực, diện tích, tiền đặt cọc·tiền thuê·phí quản lý và doanh thu tháng để xem đèn giao thông về <b>tỷ lệ tiền thuê trên doanh thu</b>·<b>giá thuê mỗi m² so với mức trung bình khu vực</b>·<b>mức giảm doanh thu khiến cửa hàng lỗ</b>. Đã tích hợp khảo sát tiền thuê quý 2/2026 của Cục Bất động sản Hàn Quốc và khảo sát 2026 của Bộ Doanh nghiệp nhỏ về đóng cửa.",
 "rnPresetLab": "Điền nhanh bằng ví dụ",
 "rnPre1": "Quán cà phê nhỏ Seoul",
 "rnPre2": "Quán ăn nhỏ vùng thủ đô",
 "rnPre3": "Siêu thị vừa-lớn tỉnh lẻ",
-"rnPreHint": "Đây chỉ là số ví dụ. Hãy thay bằng số của cửa hàng (hoặc công ty) bạn.",
+"rnPreHint": "Đây chỉ là số ví dụ. Hãy thay bằng số của bạn.",
 "rnResetBtn": "Đặt lại giá trị ban đầu",
 "rnExpand": "Mở tất cả",
 "rnCollapse": "Thu gọn tất cả",
@@ -17777,7 +17777,7 @@ ko:{
 "rnUcNote": "Hãy tính giá thành mỗi món và biên lợi nhuận trong Máy tính giá thành trước để điền tỷ lệ biến đổi chính xác.",
 "rnWon": "KRW",
 "rnSum3T": "Doanh thu {v} KRW · biến đổi {p}%",
-"rnResHead": "Đèn giao thông cửa hàng (hoặc công ty)",
+"rnResHead": "Đèn giao thông",
 "rnLightSafe": "An toàn",
 "rnLightWarn": "Cần chú ý",
 "rnLightAlert": "Báo động",
@@ -17828,7 +17828,7 @@ ko:{
 "rnActHead": "Lối tắt hỗ trợ khủng hoảng",
 "rnActHope": "Tìm hỗ trợ gói Hope Return",
 "rnActCrisis": "Xem hỗ trợ khủng hoảng và vốn chính sách",
-"rnActDiag": "Kiểm tra cửa hàng (hoặc công ty) bằng chẩn đoán miễn phí",
+"rnActDiag": "Kiểm tra bằng chẩn đoán miễn phí",
 "rnActNote": "Cửa hỗ trợ miễn phí nên xem khi chú ý hoặc báo động. Bấm sẽ mở tab hỗ trợ với tìm kiếm liên quan.",
 "rnActSafeNote": "Hiện bạn ở vùng an toàn, nhưng nên biết trước các cửa hỗ trợ miễn phí này.",
 "rnStatHead": "Cơ sở thống kê chính thức tích hợp",
@@ -17861,14 +17861,14 @@ ko:{
 "rn_a6": "Chỉ được lưu tạm tự động trên trình duyệt của thiết bị này, không gửi lên máy chủ. Bạn có thể tải về thành tệp từ “Sao lưu·khôi phục dữ liệu” ở cuối trang chủ."
 },
 "th": {
-"rnApp": "เรดาร์เตือนค่าเช่าและขาดทุนล่วงหน้าของร้าน (หรือบริษัท)",
+"rnApp": "เรดาร์เตือนค่าเช่าและขาดทุนล่วงหน้า",
 "rnShort": "เรดาร์ค่าเช่า·ขาดทุน",
 "rnIntro": "กรอกพื้นที่ทำเล ขนาดร้าน เงินประกัน·ค่าเช่า·ค่าส่วนกลาง และยอดขายต่อเดือน แล้วดูไฟสัญญาณ <b>สัดส่วนค่าเช่าต่อยอดขาย</b>·<b>ค่าเช่าต่อ ㎡ เทียบกับค่าเฉลี่ยพื้นที่</b>·<b>เส้นยอดขายที่ทำให้ขาดทุน</b> พร้อมข้อมูลสำรวจค่าเช่าอสังหาริมทรัพย์เชิงพาณิชย์ไตรมาส 2/2569 ของ Korea Real Estate Board และสำรวจร้านปิดกิจการปี 2569 ของกระทรวงวิสาหกิจขนาดกลางและเล็ก",
 "rnPresetLab": "กรอกด้วยตัวอย่างเร็ว ๆ",
 "rnPre1": "คาเฟ่เล็กโซล",
 "rnPre2": "ร้านอาหารเล็กปริมณฑล",
 "rnPre3": "ซูเปอร์มาร์เก็ตกลาง-ใหญ่ต่างจังหวัด",
-"rnPreHint": "นี่เป็นเพียงตัวเลขตัวอย่างเท่านั้น โปรดเปลี่ยนเป็นตัวเลขของร้าน (หรือบริษัท) คุณ",
+"rnPreHint": "นี่เป็นเพียงตัวเลขตัวอย่างเท่านั้น โปรดเปลี่ยนเป็นตัวเลขของคุณ",
 "rnResetBtn": "กลับค่าเริ่มต้น",
 "rnExpand": "เปิดทั้งหมด",
 "rnCollapse": "ยุบทั้งหมด",
@@ -17908,7 +17908,7 @@ ko:{
 "rnUcNote": "ใส่ต้นทุนและกำไรต่อชิ้นในเครื่องคำนวณต้นทุนต่อชิ้นก่อน แล้วจะใส่สัดส่วนต้นทุนผันแปรได้แม่นยำ",
 "rnWon": "วอน",
 "rnSum3T": "ยอดขาย {v} วอน · ผันแปร {p}%",
-"rnResHead": "ไฟสัญญาณร้าน (หรือบริษัท) คุณ",
+"rnResHead": "ไฟสัญญาณ",
 "rnLightSafe": "ปลอดภัย",
 "rnLightWarn": "เฝ้าระวัง",
 "rnLightAlert": "เตือนภัย",
@@ -17959,7 +17959,7 @@ ko:{
 "rnActHead": "ทางลัดความช่วยเหลือวิกฤต",
 "rnActHope": "ค้นหาเงินช่วยเหลือ Hope Return Package",
 "rnActCrisis": "ดูกองทุนวิกฤตและสินเชื่อนโยบาย",
-"rnActDiag": "ตรวจร้าน (หรือบริษัท) ด้วยการวินิจฉัยฟรี",
+"rnActDiag": "ตรวจสอบด้วยการวินิจฉัยฟรี",
 "rnActNote": "ช่องทางช่วยเหลือฟรีที่ควรดูเมื่อเฝ้าระวังหรือเตือนภัย กดแล้วจะเปิดแท็บเงินช่วยเหลือพร้อมค้นหาให้",
 "rnActSafeNote": "ตอนนี้อยู่ในโซนปลอดภัย แต่ควรรู้จักช่องทางช่วยเหลือฟรีเหล่านี้ไว้ล่วงหน้า",
 "rnStatHead": "หลักฐานสถิติทางการที่ฝังไว้",
@@ -17992,14 +17992,14 @@ ko:{
 "rn_a6": "บันทึกชั่วคราวอัตโนมัติเฉพาะในเบราว์เซอร์ของอุปกรณ์นี้เท่านั้น ไม่ส่งไปเซิร์ฟเวอร์ ดาวน์โหลดเป็นไฟล์ได้จาก “สำรอง·กู้คืนข้อมูล” ด้านล่างสุดของหน้าแรก"
 },
 "id": {
-"rnApp": "Radar Peringatan Dini Sewa & Rugi Toko (atau Perusahaan)",
+"rnApp": "Radar Peringatan Dini Sewa & Rugi",
 "rnShort": "Radar Sewa & Rugi",
 "rnIntro": "Masukkan wilayah, luas, deposit·sewa bulanan·biaya pengelolaan, dan penjualan bulanan untuk melihat lampu lalu lintas <b>porsi sewa terhadap penjualan</b>·<b>tarif per m² Anda dibanding rata-rata wilayah</b>·<b>batas penjualan yang membuat rugi</b>. Memuat Survei Tren Sewa Properti Komersial kuartal 2 2026 Korea Real Estate Board dan Survei 2026 Kementerian UKM tentang usaha tutup.",
 "rnPresetLab": "Isi cepat dengan contoh",
 "rnPre1": "Kafe kecil Seoul",
 "rnPre2": "Restoran kecil metropolitan",
 "rnPre3": "Supermarket menengah-besar daerah",
-"rnPreHint": "Ini hanya angka contoh. Ganti dengan angka toko (atau perusahaan) Anda.",
+"rnPreHint": "Ini hanya angka contoh. Ganti dengan angka Anda sendiri.",
 "rnResetBtn": "Kembalikan ke nilai awal",
 "rnExpand": "Buka semua",
 "rnCollapse": "Tutup semua",
@@ -18039,7 +18039,7 @@ ko:{
 "rnUcNote": "Hitung dulu biaya per item dan margin di Kalkulator Biaya Satuan agar persentase biaya variabel akurat.",
 "rnWon": "KRW",
 "rnSum3T": "Penjualan {v} KRW · variabel {p}%",
-"rnResHead": "Lampu lalu lintas toko (atau perusahaan) Anda",
+"rnResHead": "Lampu lalu lintas",
 "rnLightSafe": "Aman",
 "rnLightWarn": "Waspada",
 "rnLightAlert": "Siaga",
@@ -18090,7 +18090,7 @@ ko:{
 "rnActHead": "Jalan pintas bantuan krisis",
 "rnActHope": "Cari bantuan paket Hope Return",
 "rnActCrisis": "Lihat bantuan krisis dan pinjaman kebijakan",
-"rnActDiag": "Periksa toko (atau perusahaan) dengan diagnosis gratis",
+"rnActDiag": "Periksa dengan diagnosis gratis",
 "rnActNote": "Pintu bantuan gratis yang perlu dicek saat waspada atau siaga. Mengetuk membuka tab bantuan dengan pencarian terkait.",
 "rnActSafeNote": "Anda sedang di zona aman, tetapi pintu bantuan gratis ini baik diketahui lebih awal.",
 "rnStatHead": "Statistik resmi yang tertanam",
@@ -18123,14 +18123,14 @@ ko:{
 "rn_a6": "Disimpan otomatis hanya di browser perangkat ini dan tidak dikirim ke server. Anda bisa mengunduhnya sebagai file dari Cadangan & pemulihan data di bagian bawah beranda."
 },
 "pt": {
-"rnApp": "Radar de aluguel e alerta antecipado de prejuízo da loja (ou empresa)",
+"rnApp": "Radar de aluguel e alerta antecipado de prejuízo",
 "rnShort": "Radar aluguel e prejuízo",
 "rnIntro": "Informe a região, a área, o depósito, o aluguel mensal, o condomínio e as vendas mensais para ver em semáforo <b>o peso do aluguel sobre as vendas</b>·<b>sua tarifa por m² frente à média local</b>·<b>a queda de vendas que leva ao prejuízo</b>. Inclui a Pesquisa de Tendências de Locação Comercial do 2º trimestre de 2026 da Korea Real Estate Board e a pesquisa de 2026 do Ministério de PMEs sobre fechamentos.",
 "rnPresetLab": "Preencher com um exemplo",
 "rnPre1": "Café pequeno em Seul",
 "rnPre2": "Restaurante pequeno na região metropolitana",
 "rnPre3": "Supermercado médio-grande regional",
-"rnPreHint": "São apenas números de exemplo. Troque pelos do seu negócio (ou empresa).",
+"rnPreHint": "São apenas números de exemplo. Troque pelos seus.",
 "rnResetBtn": "Voltar aos valores iniciais",
 "rnExpand": "Expandir tudo",
 "rnCollapse": "Recolher tudo",
@@ -18170,7 +18170,7 @@ ko:{
 "rnUcNote": "Calcule primeiro o custo por item e a margem na Calculadora de custo unitário para informar uma taxa exata.",
 "rnWon": "KRW",
 "rnSum3T": "Vendas {v} KRW · variável {p}%",
-"rnResHead": "Semáforo da sua loja (ou empresa)",
+"rnResHead": "Semáforo",
 "rnLightSafe": "Seguro",
 "rnLightWarn": "Atenção",
 "rnLightAlert": "Alerta",
@@ -18221,7 +18221,7 @@ ko:{
 "rnActHead": "Atalhos de apoio em crise",
 "rnActHope": "Buscar apoios do pacote Hope Return",
 "rnActCrisis": "Ver apoios de crise e crédito de política pública",
-"rnActDiag": "Checar minha loja (ou empresa) com diagnóstico gratuito",
+"rnActDiag": "Conferir com um diagnóstico gratuito",
 "rnActNote": "Canais gratuitos de apoio para checar em atenção ou alerta. Tocar abre a aba de apoios com a busca já feita.",
 "rnActSafeNote": "Você está na zona segura agora, mas vale conhecer esses canais gratuitos de antemão.",
 "rnStatHead": "Estatísticas oficiais incluídas",
@@ -18254,14 +18254,14 @@ ko:{
 "rn_a6": "São salvos automaticamente apenas no navegador deste aparelho e não vão para nenhum servidor. Você pode baixá-los como arquivo em Backup e restauração de dados, no rodapé da tela inicial."
 },
 "it": {
-"rnApp": "Radar affitti e allerta precoce perdite del negozio (o azienda)",
+"rnApp": "Radar affitti e allerta precoce perdite",
 "rnShort": "Radar affitti e perdite",
 "rnIntro": "Inserisci zona, superficie, deposito, affitto mensile, spese condominiali e vendite mensili per vedere con un semaforo <b>il peso dell'affitto sulle vendite</b>·<b>il tuo prezzo al m² rispetto alla media locale</b>·<b>il calo di vendite che porta in perdita</b>. Include l'indagine sugli affitti commerciali del 2° trimestre 2026 della Korea Real Estate Board e l'indagine 2026 del Ministero delle PMI sulle chiusure.",
 "rnPresetLab": "Compila con un esempio",
 "rnPre1": "Piccolo caffè a Seul",
 "rnPre2": "Piccolo ristorante nell'area metropolitana",
 "rnPre3": "Supermercato medio-grande regionale",
-"rnPreHint": "Sono solo numeri di esempio. Sostituiscili con quelli del tuo negozio (o azienda).",
+"rnPreHint": "Sono solo numeri di esempio. Sostituiscili con i tuoi.",
 "rnResetBtn": "Torna ai valori iniziali",
 "rnExpand": "Espandi tutto",
 "rnCollapse": "Comprimi tutto",
@@ -18301,7 +18301,7 @@ ko:{
 "rnUcNote": "Calcola prima costo per pezzo e margine nel Calcolatore di costo unitario per inserire un tasso variabile preciso.",
 "rnWon": "KRW",
 "rnSum3T": "Vendite {v} KRW · variabile {p}%",
-"rnResHead": "Semaforo del tuo negozio (o azienda)",
+"rnResHead": "Semaforo",
 "rnLightSafe": "Sicuro",
 "rnLightWarn": "Attenzione",
 "rnLightAlert": "Allerta",
@@ -18352,7 +18352,7 @@ ko:{
 "rnActHead": "Scorciatoie aiuti in crisi",
 "rnActHope": "Cerca gli aiuti del pacchetto Hope Return",
 "rnActCrisis": "Vedi aiuti crisi e fondi di policy",
-"rnActDiag": "Controlla il mio negozio (o azienda) con una diagnosi gratuita",
+"rnActDiag": "Controlla con una diagnosi gratuita",
 "rnActNote": "Sportelli gratuiti da controllare in attenzione o allerta. Toccandoli si apre la scheda aiuti con la ricerca fatta.",
 "rnActSafeNote": "Ora sei nella zona sicura, ma è bene conoscere in anticipo questi sportelli gratuiti.",
 "rnStatHead": "Statistiche ufficiali incluse",
@@ -18385,14 +18385,14 @@ ko:{
 "rn_a6": "Vengono salvati automaticamente solo nel browser di questo dispositivo e non inviati a nessun server. Puoi scaricarli come file da Backup e ripristino dati in fondo alla schermata iniziale."
 },
 "ru": {
-"rnApp": "Радар аренды и раннего предупреждения об убытках для магазина (или компании)",
+"rnApp": "Радар аренды и раннего предупреждения об убытках",
 "rnShort": "Радар аренды и убытков",
 "rnIntro": "Введите регион, площадь, депозит, месячную аренду, обслуживание и месячную выручку — и увидите в виде светофора <b>долю аренды в выручке</b>·<b>свою ставку за м² относительно среднего по региону</b>·<b>падение выручки, при котором начинается убыток</b>. Встроены исследование Korea Real Estate Board о коммерческой аренде за 2 квартал 2026 года и исследование Министерства МСП о закрытых малых предприятиях 2026 года.",
 "rnPresetLab": "Заполнить примером",
 "rnPre1": "Небольшое кафе в Сеуле",
 "rnPre2": "Небольшой ресторан в агломерации Сеула",
 "rnPre3": "Средний-крупный супермаркет в провинции",
-"rnPreHint": "Это просто примерные числа. Замените их на цифры своего магазина (или компании).",
+"rnPreHint": "Это просто примерные числа. Замените их на свои.",
 "rnResetBtn": "Вернуть начальные значения",
 "rnExpand": "Развернуть всё",
 "rnCollapse": "Свернуть всё",
@@ -18432,7 +18432,7 @@ ko:{
 "rnUcNote": "Сначала рассчитайте себестоимость единицы и маржу в Калькуляторе себестоимости, чтобы точно задать долю переменных расходов.",
 "rnWon": "KRW",
 "rnSum3T": "Выручка {v} KRW · перем. {p}%",
-"rnResHead": "Светофор вашего магазина (или компании)",
+"rnResHead": "Светофор",
 "rnLightSafe": "Безопасно",
 "rnLightWarn": "Внимание",
 "rnLightAlert": "Тревога",
@@ -18483,7 +18483,7 @@ ko:{
 "rnActHead": "Быстрый доступ к антикризисной поддержке",
 "rnActHope": "Найти поддержку пакета Hope Return",
 "rnActCrisis": "Посмотреть кризисную и льготную поддержку",
-"rnActDiag": "Проверить магазин (или компания) бесплатной диагностикой",
+"rnActDiag": "Проверить с помощью бесплатной диагностики",
 "rnActNote": "Бесплатные окна поддержки, которые стоит проверить при внимании или тревоге. Нажатие открывает вкладку поддержки с поиском.",
 "rnActSafeNote": "Сейчас вы в безопасной зоне, но об этих бесплатных окнах поддержки полезно знать заранее.",
 "rnStatHead": "Встроенные официальные статистические данные",
@@ -18516,14 +18516,14 @@ ko:{
 "rn_a6": "Они автоматически сохраняются только в браузере этого устройства и не отправляются на сервер. Их можно скачать файлом в разделе «Резервное копирование и восстановление» внизу главной страницы."
 },
 "ar": {
-"rnApp": "رادار الإيجار والإنذار المبكر للخسارة للمتجر (أو الشركة)",
+"rnApp": "رادار الإيجار والإنذار المبكر للخسارة",
 "rnShort": "رادار الإيجار والخسارة",
 "rnIntro": "أدخل المنطقة والمساحة ومبلغ التأمين والإيجار الشهري ورسوم الإدارة ومتوسط المبيعات الشهرية لترى بإشارة مرور <b>نسبة الإيجار إلى المبيعات</b>·<b>سعرك لكل م² مقابل متوسط المنطقة</b>·<b>حد انخفاض المبيعات الذي يحوّلك إلى خسارة</b>. يتضمن مسح Korea Real Estate Board لتأجير العقارات التجارية للربع الثاني 2026 ومسح وزارة المنشآت الصغيرة 2026 للمتاجر المغلقة.",
 "rnPresetLab": "املأ بسرعة بمثال",
 "rnPre1": "مقهى صغير في سول",
 "rnPre2": "مطعم صغير في المنطقة الحضرية",
 "rnPre3": "سوبرماركت متوسط-كبير في المحافظات",
-"rnPreHint": "هذه أرقام أمثلة فقط. غيّرها إلى أرقام متجرك (أو شركتك).",
+"rnPreHint": "هذه أرقام أمثلة فقط. غيّرها إلى أرقامك.",
 "rnResetBtn": "العودة إلى القيم الأولى",
 "rnExpand": "توسيع الكل",
 "rnCollapse": "طي الكل",
@@ -18563,7 +18563,7 @@ ko:{
 "rnUcNote": "احسب تكلفة الوحدة والهامش أولاً في حاسبة تكلفة الوحدة لتُدخل نسبة التكلفة المتغيرة بدقة.",
 "rnWon": "وون",
 "rnSum3T": "المبيعات {v} وون · المتغير {p}%",
-"rnResHead": "إشارة مرور متجرك (أو شركتك)",
+"rnResHead": "إشارة المرور",
 "rnLightSafe": "آمن",
 "rnLightWarn": "انتباه",
 "rnLightAlert": "إنذار",
@@ -18614,7 +18614,7 @@ ko:{
 "rnActHead": "اختصارات دعم الأزمات",
 "rnActHope": "البحث عن دعم حزمة Hope Return",
 "rnActCrisis": "عرض دعم الأزمة والتمويل الحكومي",
-"rnActDiag": "فحص متجري (أو شركتي) بتشخيص مجاني",
+"rnActDiag": "افحص بتشخيص مجاني",
 "rnActNote": "بوابات دعم مجانية يُتحقق منها عند الانتباه أو الإنذار. الضغط يفتح تبويب الدعم مع البحث ذي الصلة.",
 "rnActSafeNote": "أنت الآن في منطقة آمنة، لكن من الجيد معرفة هذه البوابات المجانية مسبقاً.",
 "rnStatHead": "الإحصاءات الرسمية المضمنة",
@@ -18647,14 +18647,14 @@ ko:{
 "rn_a6": "تُحفظ تلقائياً فقط في متصفح هذا الجهاز ولا تُرسل إلى أي خادم. يمكنك تنزيلها كملف من «النسخ الاحتياطي واستعادة البيانات» في أسفل الشاشة الرئيسية."
 },
 "hi": {
-"rnApp": "दुकान (या कंपनी) किराया·घाटा पूर्व-चेतावनी रडार",
+"rnApp": "किराया·घाटा पूर्व-चेतावनी रडार",
 "rnShort": "किराया·घाटा रडार",
 "rnIntro": "क्षेत्र, क्षेत्रफल, जमानत·मासिक किराया·रखरखाव शुल्क और मासिक बिक्री भरें और ट्रैफिक लाइट में देखें <b>बिक्री में किराए का हिस्सा</b>·<b>क्षेत्रीय औसत के मुकाबले आपका प्रति m² किराया</b>·<b>वह बिक्री गिरावट जिस पर घाटा शुरू होता है</b>। इसमें Korea Real Estate Board का Q2 2026 वाणिज्यिक किराया सर्वेक्षण और MSME मंत्रालय का 2026 बंद दुकानें सर्वेक्षण शामिल है।",
 "rnPresetLab": "उदाहरण से जल्दी भरें",
 "rnPre1": "सोल छोटा कैफ़े",
 "rnPre2": "महानगरीय छोटा रेस्तरां",
 "rnPre3": "क्षेत्रीय मध्यम-बड़ा मार्ट",
-"rnPreHint": "ये केवल उदाहरण संख्याएँ हैं। अपनी दुकान (या कंपनी) की संख्याएँ डालें।",
+"rnPreHint": "ये केवल उदाहरण संख्याएँ हैं। अपनी संख्याएँ डालें।",
 "rnResetBtn": "शुरुआती मान पर लौटें",
 "rnExpand": "सभी खोलें",
 "rnCollapse": "सभी बंद करें",
@@ -18694,7 +18694,7 @@ ko:{
 "rnUcNote": "पहले यूनिट लागत कैलकुलेटर में प्रति आइटम लागत और मार्जिन निकालें, तभी परिवर्तनीय लागत दर सटीक डालेंगे।",
 "rnWon": "KRW",
 "rnSum3T": "बिक्री {v} KRW · परिवर्तनीय {p}%",
-"rnResHead": "आपकी दुकान (या कंपनी) की ट्रैफिक लाइट",
+"rnResHead": "ट्रैफिक लाइट",
 "rnLightSafe": "सुरक्षित",
 "rnLightWarn": "सावधानी",
 "rnLightAlert": "अलर्ट",
@@ -18745,7 +18745,7 @@ ko:{
 "rnActHead": "संकट सहायता शॉर्टकट",
 "rnActHope": "Hope Return पैकेज सहायता खोजें",
 "rnActCrisis": "संकट·नीतिगत ऋण सहायता देखें",
-"rnActDiag": "मुफ़्त जाँच से अपनी दुकान (या कंपनी) देखें",
+"rnActDiag": "मुफ़्त जाँच से देखें",
 "rnActNote": "सावधानी या अलर्ट में देखने योग्य मुफ़्त सहायता खिड़कियाँ। दबाने पर सहायता टैब में खोज के साथ खुलती है।",
 "rnActSafeNote": "अभी आप सुरक्षित क्षेत्र में हैं, पर ये मुफ़्त सहायता खिड़कियाँ पहले से जानना अच्छा है।",
 "rnStatHead": "शामिल आधिकारिक आँकड़े",
@@ -18778,14 +18778,14 @@ ko:{
 "rn_a6": "केवल इस डिवाइस के ब्राउज़र में अपने आप सेव होती है, सर्वर पर नहीं भेजी जाती। होम स्क्रीन के सबसे नीचे «डेटा बैकअप·पुनर्स्थापना» से फ़ाइल में डाउनलोड कर सकते हैं।"
 },
 "mn": {
-"rnApp": "Дэлгүүр (эсвэл компани)-ийн түрээс·алдагдлын урьдчилан сэргийлэх радар",
+"rnApp": "Түрээс·алдагдлын урьдчилан сэргийлэх радар",
 "rnShort": "Түрээс·алдагдлын радар",
 "rnIntro": "Бүс, талбай, батлан даалт·сарын түрээс·үйлчилгээний төлбөр, сарын борлуулалтыг оруулаад гэрлэн дохиогоор <b>борлуулалт дахь түрээсийн хувь</b>·<b>бүсийн дундажтай харьцуулсан нэг м²-ийн үнэ</b>·<b>алдагдалд орох борлуулалтын хязгаар</b>-ыг харна. Korea Real Estate Board-ын 2026 оны 2-р улирлын арилжааны үл хөдлөхийн түрээсийн судалгаа болон ЖББӨЯ-ны 2026 оны хаагдсан бизнесийн судалгааг агуулсан.",
 "rnPresetLab": "Жишээгээр хурдан дүүргэх",
 "rnPre1": "Сөүл хотын жижиг кафе",
 "rnPre2": "Нийслэлийн орчмын жижиг ресторан",
 "rnPre3": "Орон нутгийн дунд-том маркет",
-"rnPreHint": "Эдгээр нь зөвхөн жишээ тоо. Өөрийн дэлгүүрийн (эсвэл компанийн) тоогоор солино уу.",
+"rnPreHint": "Эдгээр нь зөвхөн жишээ тоо. Өөрийн тоогоор солино уу.",
 "rnResetBtn": "Эхний утгууд руу буцах",
 "rnExpand": "Бүгдийг нээх",
 "rnCollapse": "Бүгдийг хаах",
@@ -18825,7 +18825,7 @@ ko:{
 "rnUcNote": "Эхлээд Нэгж өртгийн тооцоолуурт нэгж өртөг, ашгийн хувийг гаргавал хувьсах зардлын хувийг зөв оруулна.",
 "rnWon": "KRW",
 "rnSum3T": "Борлуулалт {v} KRW · хувьсах {p}%",
-"rnResHead": "Дэлгүүрийн (эсвэл компанийн) гэрлэн дохио",
+"rnResHead": "Гэрлэн дохио",
 "rnLightSafe": "Аюулгүй",
 "rnLightWarn": "Анхаар",
 "rnLightAlert": "Сэрэмжлүүлэг",
@@ -18876,7 +18876,7 @@ ko:{
 "rnActHead": "Хямралын дэмжлэгийн шууд холбоос",
 "rnActHope": "Hope Return багцын дэмжлэг хайх",
 "rnActCrisis": "Хямрал·бодлогын зээлийн дэмжлэг үзэх",
-"rnActDiag": "Үнэгүй шинжилгээгээр дэлгүүрээ (эсвэл компаниа) шалгах",
+"rnActDiag": "Үнэгүй шинжилгээгээр шалгах",
 "rnActNote": "Анхаар·сэрэмжлүүлэгийн үед шалгах үнэгүй дэмжлэгийн цонх. Дарвал дэмжлэгийн таб дээр холбогдох хайлттай нээгдэнэ.",
 "rnActSafeNote": "Одоо аюулгүй бүсэд байгаа ч эдгээр үнэгүй дэмжлэгийн цонхыг урьдчилан мэдэх нь сайн.",
 "rnStatHead": "Агуулсан албан ёсны статистик үндэслэл",
@@ -33876,10 +33876,10 @@ else boot();
 
 </script>
 <script id="rent-radar-js">
-/* ══ 가게(또는 회사) 임대료·적자 조기경보 레이더 (2026-12-16 신설) ══════════════════════
+/* ══ 임대료·적자 조기경보 레이더 (2026-12-16 신설) ══════════════════════
    · 자료: 한국부동산원 2026년 2분기 상업용부동산 임대동향조사,
            중소벤처기업부 2026년 폐업 소상공인 실태조사
-   · 저장 키: tk.rn.draft (입력 중인 내 가게(또는 회사) 조건 1건)
+   · 저장 키: tk.rn.draft (입력 중인 조건 1건)
    · 입력 중에는 DOM을 다시 만들지 않고 글자만 바꾼다(커서·선택 유지). */
 (function(){
 "use strict";
