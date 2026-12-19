@@ -737,7 +737,7 @@
           </div>
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>「저장」이라고 말했는데 마이크가 꺼져서 「3번 복사」가 안 돼요.</span></p>
-            <p class="man-a">「저장·메모 끝·완료·끝」은 저장한 뒤 <b>마이크가 켜진 채로 계속 듣기</b> 때문에, 바로 이어서 「3번 복사」 같은 명령이나 다음 메모를 말할 수 있습니다. 마이크를 끄고 닫으려면 「닫아·종료·그만」이라고 하세요. 끝에 붙인 이 단어들은 본문에서 빠지고 저장됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
+            <p class="man-a">「저장·메모 끝·완료·끝」은 저장한 뒤 <b>마이크가 켜진 채로 계속 듣기</b> 때문에, 바로 이어서 「3번 복사」 같은 명령이나 다음 메모를 말할 수 있습니다. 저장 직후에는 「명령 3번 복사」·「명령 글씨 크게」·「명령 닫아」처럼 「명령 …」을 앞에 붙이면 메모로 쌓이지 않고 확실히 실행됩니다. 마이크를 끄고 닫으려면 「닫아·종료·그만」이라고 하세요. 끝에 붙인 이 단어들은 본문에서 빠지고 저장됩니다. 문장 중간의 「저장」은 본문으로 남으니, 말끝에 또박또박 붙여 주세요.</p>
           </div>
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>메모 번호는 지우면 다시 매겨지나요?</span></p>
@@ -807,6 +807,10 @@
 
         <p class="man-h">말로 시키는 명령어</p>
         <p>메모를 말하기 전 <b>아무 말도 없는 상태에서 한 마디로</b> 말하면, 메모로 저장하지 않고 바로 실행합니다. 이미 메모를 말하는 중에는 중간 단어를 명령으로 잡지 않습니다.</p>
+
+        <p class="man-h">「명령 …」 접두어 — 저장 후에도 확실하게</p>
+        <p id="cmdGuideLine">저장 후에는 「명령 …」을 앞에 붙이면 메모로 쌓이지 않고 확실히 실행됩니다. 예: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아</p>
+        <div class="wordlist"><span>명령 3번 복사</span><span>명령 글씨 크게</span><span>명령 검색 배송</span><span>명령 닫아</span></div>
 
         <p class="man-h">글씨 크기</p>
         <div class="wordlist"><span>글씨 크게</span><span>글자 크게</span><span>크게</span><span>글씨 작게</span><span>글자 작게</span><span>작게</span></div>
@@ -1239,6 +1243,68 @@
       if (/^(?:직접\s*(?:쓰기|입력)|손으로\s*(?:쓰기|입력)|타이핑|키보드)(?:\s*(?:할래|할게|열어|열어줘|해줘|해|줘))?$/.test(t)) return { cmd: "type" };
       if (/^(?:녹음\s*)?취소(?:\s*(?:해|해줘|할래))?$/.test(t)) return { cmd: "cancel" };
 
+      /* 마이크 끄고 닫기 — 「명령 닫아」·「명령 종료」·「명령 그만」 */
+      if (CLOSE_WORD.test(t)) return { cmd: "close" };
+
+      return null;
+    }
+
+    /* ── 「명령 …」 접두어 ───────────────────────────────────────
+       저장 직후처럼 마이크가 켜진 채 이어서 말할 때, 「명령 3번 복사」·「명령, 글씨 크게」·
+       「명령 닫아」처럼 앞에 「명령」을 붙이면 메모로 쌓지 않고 무조건 명령으로 실행한다.
+       접두어 변형: 명령 / 명령어 / 명령해 + 공백·쉼표·마침표·콜론 등. */
+    var CMD_PRE = /^(명령어|명령해|명령)([\s,.:;!?~、，。·\-]*)([\s\S]*)$/;
+    var CLOSE_WORD = /^(?:닫아|종료|그만)(?:\s*(?:해\s*줘|해\s*주세요|해주세요|해|줘요|줘|주세요|요))?$/;
+
+    function parseCommandPrefix(raw) {
+      var t = norm(raw);
+      if (!t) return null;
+      var m = t.match(CMD_PRE);
+      if (!m) return null;
+      var delim = m[2] || "";
+      var body = norm(m[3] || "").replace(/^[,.:;!?~、，。·\-]+\s*/, "");
+      var cmd = body ? parseCommand(body) : null;
+      /* 「명령사항」처럼 접두어가 다음 낱말에 붙어 있으면 명령이 아니다.
+         (「명령3번 복사」처럼 바로 명령어가 이어지면 접두어로 본다) */
+      if (!delim && body && !cmd) return null;
+      return { prefixed: true, raw: t, body: body, cmd: cmd };
+    }
+
+    /* 한 조각 안에 "이전 발화 + 명령 …"이 붙어 들어온 경우(예: 「오늘 회의 자료 준비 저장 명령 1번 복사」,
+       「… 저장. 명령 닫아」) 앞의 메모 부분과 뒤의 명령 접두어를 분리한다.
+       문장 중간의 「명령」(예: 「부장님 명령 사항 정리 저장」)은 건드리지 않는다. */
+    function findCommandTail(text) {
+      var t = norm(text);
+      var re = /명령(?:어|해)?/g, m;
+      while ((m = re.exec(t))) {
+        var idx = m.index;
+        if (idx <= 0) continue;
+        if (!/[\s,.;:!?~、，。]/.test(t.charAt(idx - 1))) continue;
+        var pc = parseCommandPrefix(t.slice(idx));
+        if (!pc) continue;
+        var pre = t.slice(0, idx).trim();
+        var punc = /[.?!…。]$/.test(pre);
+        var preTrim = pre.replace(/[\s,.;:!?~]+$/, "").trim();
+        var st = preTrim ? stripEnd(preTrim) : { ended: false };
+        if (punc || st.ended) return { before: preTrim, tail: t.slice(idx), prefixed: pc };
+      }
+      return null;
+    }
+
+    /* 「명령」 접두어 없이 「… 저장 3번 복사」처럼 저장어 뒤에 명령어가 붙어 한 조각으로 들어온 경우도
+       저장어 앞뒤로 나눈다. 앞부분은 저장할 메모, 뒷부분은 한 마디 명령으로 실행한다. */
+    function findSaveCommandTail(text) {
+      var t = norm(text);
+      var re = /\s+/g, m;
+      while ((m = re.exec(t))) {
+        var head = t.slice(0, m.index);
+        var tail = t.slice(m.index).trim();
+        if (!head || !tail) continue;
+        var st = stripEnd(head);
+        if (!st.ended || st.closeAfter) continue;
+        var c = parseCommand(tail);
+        if (c) return { before: head, after: tail, cmd: c };
+      }
       return null;
     }
 
@@ -1247,6 +1313,7 @@
       makeTitle: makeTitle, dayKey: dayKey, fmtDay: fmtDay, fmtTime: fmtTime,
       parseQuery: parseQuery, matches: matches, exportText: exportText, copyBlock: copyBlock,
       seqNo: seqNo, seqTag: seqTag, itemBlock: itemBlock, cmdNumber: cmdNumber, parseCommand: parseCommand,
+      parseCommandPrefix: parseCommandPrefix, findCommandTail: findCommandTail, findSaveCommandTail: findSaveCommandTail,
       polish: polish, polishQuestion: polishQuestion
     };
   })();
@@ -1318,6 +1385,21 @@
     b.hidden = false;
   }
   function hideBanner() { el("banner").hidden = true; }
+
+  /* 새로 추가·변경한 안내 문구는 17개국어 번역 키(VoiceManual.text)가 있으면 그 문구를,
+     없으면 한국어 기본값을 쓴다. */
+  function trf(key, vars, fallback) {
+    var s = "";
+    try {
+      var v = window.VoiceManual;
+      if (v && typeof v.text === "function") s = v.text(key, vars) || "";
+    } catch (e) { s = ""; }
+    if (!s) {
+      s = String(fallback == null ? "" : fallback);
+      if (vars) for (var k in vars) s = s.split("{" + k + "}").join(String(vars[k]));
+    }
+    return s;
+  }
 
   /* ── 텍스트 입력 자동 다듬기 도우미 (문장부호·오탈자 검수) ─────── */
   var polishSeen = (typeof WeakMap !== "undefined") ? new WeakMap() : null;
@@ -1770,11 +1852,11 @@
     document.body.style.overflow = "";
     COPY_MODAL_SRC = "";
   }
-  function doCopy(text, okMsg) {
+  function doCopy(text, okMsg, pre) {
     return copyText(text).then(function (ok) {
-      if (ok) { hideBigTap(); closeCopyModal(); banner(okMsg, "good"); return true; }
+      if (ok) { hideBigTap(); closeCopyModal(); banner((pre || "") + okMsg, "good"); return true; }
       openCopyModal(text);
-      banner("브라우저가 자동 복사를 막았습니다. 팝업에서 한 번만 눌러 주세요.", "bad");
+      banner((pre || "") + "브라우저가 자동 복사를 막았습니다. 팝업에서 한 번만 눌러 주세요.", "bad");
       return false;
     });
   }
@@ -1789,15 +1871,15 @@
     n.hidden = false;
   }
 
-  function doSave(text, name, okMsg) {
+  function doSave(text, name, okMsg, pre) {
     if (isIOS()) {
       showBigTap("file", text, name);
-      banner("아이폰은 말로 시킨 저장을 막습니다. 아래 「여기를 눌러 저장하기」를 한 번 눌러 주세요.", "info");
+      banner((pre || "") + "아이폰은 말로 시킨 저장을 막습니다. 아래 「여기를 눌러 저장하기」를 한 번 눌러 주세요.", "info");
       return false;
     }
     triggerDownload(text, name);
     hideBigTap();
-    banner(okMsg || (name + " 파일로 저장했습니다."), "good");
+    banner((pre || "") + (okMsg || (name + " 파일로 저장했습니다.")), "good");
     return true;
   }
 
@@ -1836,44 +1918,48 @@
     banner("#" + m.seq + " 메모를 지울지 확인해 주세요. 「🗑️ 지우기」를 누르면 지워집니다.", "info");
   }
 
-  function runCommand(c) {
+  /* label이 있으면 「명령 …」 접두어로 실행한 것이므로 상단 배너에
+     「명령 실행: ○○ → 결과」를 또박또박 보여 준다. */
+  function runCommand(c, label) {
     hideBanner();
     hideBigTap();
-    if (c.cmd === "fontUp") { var up = setFs(FS + 2); banner("글씨를 크게 했습니다. (" + up + "px)", "good"); return true; }
-    if (c.cmd === "fontDown") { var dn = setFs(FS - 2); banner("글씨를 작게 했습니다. (" + dn + "px)", "good"); return true; }
+    var pre = label ? trf("cmdExec", { c: label }, "명령 실행: " + label + " → ") : "";
+    function say(msg, kind) { banner(pre + msg, kind); }
+    if (c.cmd === "fontUp") { var up = setFs(FS + 2); say("글씨를 크게 했습니다. (" + up + "px)", "good"); return true; }
+    if (c.cmd === "fontDown") { var dn = setFs(FS - 2); say("글씨를 작게 했습니다. (" + dn + "px)", "good"); return true; }
     if (c.cmd === "filter") {
       catFilter = c.cat; render();
-      banner(c.cat === "전체" ? "전체 메모를 봅니다." : "「" + c.cat + "」 메모만 봅니다.", "good");
+      say(c.cat === "전체" ? "전체 메모를 봅니다." : "「" + c.cat + "」 메모만 봅니다.", "good");
       return true;
     }
     if (c.cmd === "search") {
       el("searchInput").value = c.q; render();
-      banner("「" + c.q + "」로 찾았습니다. " + visibleMemos().length + "건", "good");
+      say("「" + c.q + "」로 찾았습니다. " + visibleMemos().length + "건", "good");
       return true;
     }
     if (c.cmd === "searchClear") {
       el("searchInput").value = ""; render();
-      banner("검색어를 지웠습니다.", "good");
+      say("검색어를 지웠습니다.", "good");
       return true;
     }
     if (c.cmd === "seqCopy" || c.cmd === "seqSave" || c.cmd === "seqDel") {
       var m = bySeq(c.n);
-      if (!m) { banner(c.n + "번 메모가 없습니다. 번호를 확인해 주세요.", "bad"); return false; }
-      if (c.cmd === "seqCopy") { doCopy(VM.itemBlock(m), "#" + m.seq + " 「" + m.title + "」를 복사했습니다."); return true; }
-      if (c.cmd === "seqSave") { doSave(memoFileText(m), memoFileName(m), "#" + m.seq + " 메모를 " + memoFileName(m) + " 로 저장했습니다."); return true; }
+      if (!m) { say(c.n + "번 메모가 없습니다. 번호를 확인해 주세요.", "bad"); return false; }
+      if (c.cmd === "seqCopy") { doCopy(VM.itemBlock(m), "#" + m.seq + " 「" + m.title + "」를 복사했습니다.", pre); return true; }
+      if (c.cmd === "seqSave") { doSave(memoFileText(m), memoFileName(m), "#" + m.seq + " 메모를 " + memoFileName(m) + " 로 저장했습니다.", pre); return true; }
       askDelete(m);
       return true;
     }
     if (c.cmd === "copyAll") {
       var items = visibleMemos();
-      if (!items.length) { banner("복사할 메모가 없습니다.", "bad"); return false; }
-      doCopy(VM.copyBlock(items), items.length + "건을 모두 복사했습니다.");
+      if (!items.length) { say("복사할 메모가 없습니다.", "bad"); return false; }
+      doCopy(VM.copyBlock(items), items.length + "건을 모두 복사했습니다.", pre);
       return true;
     }
     if (c.cmd === "export") {
       var all = visibleMemos();
-      if (!all.length) { banner("저장할 메모가 없습니다.", "bad"); return false; }
-      doSave(VM.exportText(all), allFileName(), all.length + "건을 " + allFileName() + " 로 저장했습니다.");
+      if (!all.length) { say("저장할 메모가 없습니다.", "bad"); return false; }
+      doSave(VM.exportText(all), allFileName(), all.length + "건을 " + allFileName() + " 로 저장했습니다.", pre);
       return true;
     }
     if (c.cmd === "type") {
@@ -1881,13 +1967,37 @@
       el("typeBox").hidden = false;
       catChips(el("typeCats"), typeCat, function (x) { typeCat = x; });
       try { el("typeText").focus(); } catch (e) { /* noop */ }
-      banner("손으로 쓰는 칸을 열었습니다. 마이크는 잠시 꺼 두었습니다.", "info");
+      say("손으로 쓰는 칸을 열었습니다. 마이크는 잠시 꺼 두었습니다.", "info");
       return true;
     }
     if (c.cmd === "cancel") {
       stopListen();
       el("confirmBox").hidden = true;
-      banner("녹음을 취소했습니다.", "info");
+      say("녹음을 취소했습니다.", "info");
+      return true;
+    }
+    if (c.cmd === "close") {
+      /* 남아 있는 말이 있으면 먼저 저장한 뒤 마이크를 끄고 닫는다 */
+      var pending = VM.norm(finalText);
+      if (pending) {
+        var stc = VM.stripEnd(pending);
+        var bodyc = stc.text || pending;
+        var prc = bodyc ? VM.polish(bodyc) : null;
+        var savedc = prc ? addMemo(prc.text, null) : null;
+        finalText = ""; interimText = ""; renderLive();
+        listening = false; stopRec(); uiListening(false);
+        el("confirmBox").hidden = true;
+        if (savedc) {
+          say("저장 완료! 창을 닫아도 됩니다. (" + savedc.cat + " · " + savedc.title + ")" + polishNote(prc.fixes), "good");
+          try { window.close(); } catch (e) { /* 일반 탭은 닫히지 않음 */ }
+        } else {
+          say(trf("cmdClose", null, "마이크를 끄고 대기 중으로 전환했습니다."), "info");
+        }
+        return true;
+      }
+      stopListen();
+      el("confirmBox").hidden = true;
+      say(trf("cmdClose", null, "마이크를 끄고 대기 중으로 전환했습니다."), "info");
       return true;
     }
     return false;
@@ -1902,6 +2012,57 @@
     renderLive();
     runCommand(c);
     return true;
+  }
+
+  /* 「명령 …」 접두어로 들어온 말은 메모 버퍼에 쌓지 않고 무조건 명령으로 실행한다.
+     접두어만 말했거나 뒤의 명령을 알아듣지 못했을 때도 메모로 저장하지 않고 다시 말해 달라고 안내한다. */
+  function handlePrefixed(pc) {
+    if (!pc) return false;
+    interimText = "";
+    renderLive();
+    if (!pc.cmd) {
+      banner(trf("cmdRetry", null, "명령어를 다시 말씀해 주세요 (예: 명령 3번 복사, 명령 닫아)"), "bad");
+      return false;
+    }
+    return runCommand(pc.cmd, pc.body || "");
+  }
+
+  /* 확정된 인식 조각 하나를 순서대로 처리한다.
+     ① 「명령 …」 접두어 → 즉시 명령 실행(버퍼에 쌓지 않음)
+     ② "이전 발화 + 명령 …"이 한 조각으로 붙어 들어온 경우 → 앞은 메모로, 뒤는 명령으로 분리
+     ③ 메모가 비어 있을 때 한 마디 명령(「3번 복사」·「글씨 크게」·「닫아」) → 그대로 실행
+     ④ 일반 메모 → 버퍼에 누적하고 끝의 저장·종료어(「저장·끝·닫아」)를 확인 */
+  function consumeFinal(rawSeg) {
+    var seg = VM.norm(rawSeg);
+    if (!seg) return "skip";
+
+    var pc = VM.parseCommandPrefix(seg);
+    if (pc) { handlePrefixed(pc); renderLive(); return "cmd"; }
+
+    var tail = VM.findCommandTail(seg);
+    if (tail) {
+      if (tail.before) consumeFinal(tail.before);
+      if (listening) handlePrefixed(tail.prefixed);
+      renderLive();
+      return "cmd";
+    }
+
+    /* 「명령」 접두어 없이 「… 저장 3번 복사」처럼 저장어와 명령이 한 조각으로 붙어 들어온 경우 */
+    var sc = VM.findSaveCommandTail(seg);
+    if (sc) {
+      consumeFinal(sc.before);
+      if (listening) runCommand(sc.cmd, sc.after);
+      renderLive();
+      return "cmd";
+    }
+
+    if (!VM.norm(finalText) && takeCommand(seg)) { renderLive(); return "cmd"; }
+
+    finalText = (finalText + " " + seg).replace(/\s+/g, " ").trim();
+    renderLive();
+    var st = VM.stripEnd(VM.norm(finalText));
+    if (st.ended && listening) { finishByVoice(st); return "saved"; }
+    return "memo";
   }
 
   function renderLive() {
@@ -2013,26 +2174,26 @@
 
     r.onresult = function (e) {
       if (rec !== r) return;                 /* 이미 교체된 옛 인스턴스의 늦은 결과는 버린다 */
-      var interim = "", hasFinal = false, cmdHit = false;
-      for (var i = e.resultIndex; i < e.results.length; i++) {
+      /* 인스턴스별로 이미 처리한 결과 인덱스 — 아이폰 사파리가 이전 결과를 다시 보내도 중복 처리하지 않는다 */
+      if (!r._done) r._done = {};
+      var interim = "";
+      var start = (e && typeof e.resultIndex === "number" && e.resultIndex > 0) ? e.resultIndex : 0;
+      for (var i = start; i < e.results.length; i++) {
         var res = e.results[i];
         var t = res[0] ? res[0].transcript : "";
         if (res.isFinal) {
-          /* 메모 본문이 비어 있고 이번 발화 전체가 명령이면 메모로 쌓지 않고 바로 실행한다 */
-          var seg = VM.norm(t);
-          if (!cmdHit && seg && takeCommand(seg)) { cmdHit = true; hasFinal = false; interim = ""; continue; }
-          hasFinal = true;
-          finalText = (finalText + " " + t).replace(/\s+/g, " ").trim();
+          if (r._done[i]) continue;          /* 이미 확정 처리한 인덱스의 재전달은 건너뛴다 */
+          r._done[i] = t;
+          /* 확정 조각을 순서대로 처리 — 「명령 …」 즉시 실행 · 저장 후 버퍼 초기화가 그 자리에서 끝난다 */
+          consumeFinal(t);
+          if (!listening) return;            /* 닫아·종료·취소·직접 쓰기로 멈췄으면 나머지는 버린다 */
+        } else {
+          if (r._done[i]) continue;          /* 이미 확정된 인덱스의 늦은 미확정 결과는 버린다 */
+          interim += t;
         }
-        else interim += t;
       }
-      interimText = cmdHit ? "" : interim.replace(/\s+/g, " ").trim();
+      interimText = interim.replace(/\s+/g, " ").trim();
       renderLive();
-      if (hasFinal) {
-        var whole = (finalText + " " + interimText).trim();
-        var st = VM.stripEnd(whole);
-        if (st.ended && listening) finishByVoice(st);
-      }
     };
 
     r.onerror = function (e) {
@@ -2069,10 +2230,37 @@
   function handleEnd(r) {
     if (rec !== r) return;                   /* 정지·교체된 뒤 도착한 늦은 onend는 무시 */
     /* iOS는 마지막 구간을 확정으로 보내지 않고 onend만 보내기도 한다.
-       그래서 미확정 텍스트도 명령인지 먼저 확인한 뒤 합친다. */
-    if (!VM.norm(finalText) && VM.norm(interimText) && VM.parseCommand(interimText)) {
-      takeCommand(interimText);
-      if (!listening) return;
+       그래서 미확정 텍스트도 「명령 …」 접두어·한 마디 명령인지 먼저 확인한 뒤 합친다. */
+    var it = VM.norm(interimText);
+    if (it) {
+      var pcI = VM.parseCommandPrefix(it);
+      if (pcI) {
+        interimText = "";
+        handlePrefixed(pcI);
+        renderLive();
+        if (!listening) return;
+      } else if (!VM.norm(finalText) && VM.parseCommand(it)) {
+        takeCommand(it);
+        if (!listening) return;
+      } else {
+        var tailI = VM.findCommandTail(it);
+        if (tailI) {
+          interimText = "";
+          if (tailI.before) consumeFinal(tailI.before);
+          if (listening) handlePrefixed(tailI.prefixed);
+          renderLive();
+          if (!listening) return;
+        } else {
+          var scI = VM.findSaveCommandTail(it);
+          if (scI) {
+            interimText = "";
+            consumeFinal(scI.before);
+            if (listening) runCommand(scI.cmd, scI.after);
+            renderLive();
+            if (!listening) return;
+          }
+        }
+      }
     }
     mergeInterim();
     renderLive();
@@ -2211,8 +2399,8 @@
     el("confirmBox").hidden = true;
 
     if (!closeAfter) {
-      if (saved) banner("#" + saved.seq + " 저장 완료! 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)" + vnote, "good");
-      else banner("저장할 내용이 없었습니다. 이어서 명령이나 다음 메모를 말씀하세요 (종료는 「닫아」)", "info");
+      if (saved) banner(trf("saveNext", { n: saved.seq }, "#" + saved.seq + " 저장 완료! 다음은 「명령 ○○」 또는 새 메모를 말씀하세요. (종료는 「명령 닫아」)") + vnote, "good");
+      else banner(trf("saveEmptyNext", null, "저장할 내용이 없었습니다. 다음은 「명령 ○○」 또는 새 메모를 말씀하세요. (종료는 「명령 닫아」)"), "info");
       if (fromEnd) {
         var ended = rec;
         detach(ended);
@@ -2235,7 +2423,7 @@
     stopRec();
     uiListening(false);
     if (!saved) {
-      banner("마이크를 끄고 대기 중으로 전환했습니다.", "info");
+      banner(trf("cmdClose", null, "마이크를 끄고 대기 중으로 전환했습니다."), "info");
       return;
     }
     banner("저장 완료! 창을 닫아도 됩니다. (" + saved.cat + " · " + saved.title + ")" + vnote, "good");
@@ -2525,23 +2713,23 @@
 
   /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
   var TX = {
-    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.', quickBtn: '터치 한 번으로 바로 녹음 시작', quickNote: '자동 시작이 잠시 막혔어요. 버튼을 한 번 누르면 바로 녹음을 시작합니다.', quickClose: '닫기', autoCopy: '?auto=1 주소 복사', autoGuide: '열자마자 바로 녹음 — 이 주소를 아이폰 단축어·뒷면 탭·Siri에 넣으세요.' },
-    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.', quickBtn: 'Tap once to start recording', quickNote: 'Auto-start was paused. Tap the button once to start recording right away.', quickClose: 'Close', autoCopy: 'Copy ?auto=1 URL', autoGuide: 'Record the moment it opens — add this URL to iPhone Shortcuts, Back Tap, or Siri.' },
-    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。', quickBtn: '1回タップですぐ録音開始', quickNote: '自動開始がブロックされました。ボタンを1回押すとすぐに録音が始まります。', quickClose: '閉じる', autoCopy: '?auto=1 アドレスをコピー', autoGuide: '開いた瞬間にすぐ録音 — このアドレスをiPhoneのショートカット・背面タップ・Siriに入れます。' },
-    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。', quickBtn: '轻触一次即可开始录音', quickNote: '自动开始已被阻止。按一次按钮即可立即开始录音。', quickClose: '关闭', autoCopy: '复制 ?auto=1 地址', autoGuide: '打开即录音 — 将此地址添加到 iPhone 快捷指令、轻点背面或 Siri。' },
-    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。', quickBtn: '輕觸一次即可開始錄音', quickNote: '自動開始被封鎖了。按一次按鈕即可立即開始錄音。', quickClose: '關閉', autoCopy: '複製 ?auto=1 網址', autoGuide: '開啟即錄音 — 將此網址加入 iPhone 捷徑、背面輕點或 Siri。' },
-    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.', quickBtn: 'Toca una vez para grabar', quickNote: 'El inicio automático se bloqueó. Pulsa el botón una vez para empezar a grabar al instante.', quickClose: 'Cerrar', autoCopy: 'Copiar dirección ?auto=1', autoGuide: 'Graba al abrir — añade esta dirección a Atajos, Tocar atrás o Siri del iPhone.' },
-    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web.", quickBtn: 'Un appui pour commencer l’enregistrement', quickNote: 'Le démarrage automatique a été bloqué. Appuyez une fois sur le bouton pour enregistrer immédiatement.', quickClose: 'Fermer', autoCopy: 'Copier l’adresse ?auto=1', autoGuide: 'Enregistrez dès l’ouverture — ajoutez cette adresse à Raccourcis, Toucher l’arrière ou Siri sur iPhone.' },
-    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.', quickBtn: 'Einmal tippen und sofort aufnehmen', quickNote: 'Der automatische Start wurde blockiert. Tippe einmal auf die Schaltfläche, um sofort aufzunehmen.', quickClose: 'Schließen', autoCopy: '?auto=1-Adresse kopieren', autoGuide: 'Beim Öffnen sofort aufnehmen — füge diese Adresse zu Kurzbefehlen, Rückseite tippen oder Siri hinzu.' },
-    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.', quickBtn: 'Chạm một lần để bắt đầu ghi âm', quickNote: 'Tự động bắt đầu bị chặn. Nhấn nút một lần để bắt đầu ghi âm ngay.', quickClose: 'Đóng', autoCopy: 'Sao chép địa chỉ ?auto=1', autoGuide: 'Ghi âm ngay khi mở — thêm địa chỉ này vào Phím tắt, Chạm mặt sau hoặc Siri trên iPhone.' },
-    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ', quickBtn: 'แตะครั้งเดียวเพื่อเริ่มบันทึกเสียง', quickNote: 'การเริ่มอัตโนมัติถูกบล็อก กดปุ่มหนึ่งครั้งเพื่อเริ่มบันทึกเสียงทันที', quickClose: 'ปิด', autoCopy: 'คัดลอกที่อยู่ ?auto=1', autoGuide: 'เปิดแล้วบันทึกทันที — เพิ่มที่อยู่นี้ในทางลัด แตะด้านหลัง หรือ Siri บน iPhone' },
-    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.', quickBtn: 'Ketuk sekali untuk mulai merekam', quickNote: 'Mulai otomatis diblokir. Tekan tombol sekali untuk langsung mulai merekam.', quickClose: 'Tutup', autoCopy: 'Salin alamat ?auto=1', autoGuide: 'Rekam begitu dibuka — tambahkan alamat ini ke Pintasan, Ketuk Belakang, atau Siri di iPhone.' },
-    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.', quickBtn: 'Toque uma vez para começar a gravar', quickNote: 'O início automático foi bloqueado. Pressione o botão uma vez para começar a gravar na hora.', quickClose: 'Fechar', autoCopy: 'Copiar endereço ?auto=1', autoGuide: 'Grave assim que abrir — adicione este endereço a Atalhos, Tocar Atrás ou Siri no iPhone.' },
-    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.', quickBtn: 'Tocca una volta per iniziare a registrare', quickNote: 'L’avvio automatico è stato bloccato. Premi una volta il pulsante per iniziare subito a registrare.', quickClose: 'Chiudi', autoCopy: 'Copia indirizzo ?auto=1', autoGuide: 'Registra appena si apre — aggiungi questo indirizzo a Comandi rapidi, Tocca il retro o Siri su iPhone.' },
-    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.', quickBtn: 'Одно касание — и запись началась', quickNote: 'Автозапуск заблокирован. Нажмите кнопку один раз, чтобы сразу начать запись.', quickClose: 'Закрыть', autoCopy: 'Копировать адрес ?auto=1', autoGuide: 'Запись сразу при открытии — добавьте этот адрес в Команды, Касание сзади или Siri на iPhone.' },
-    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.', quickBtn: 'المسة واحدة لبدء التسجيل فورًا', quickNote: 'تم حظر البدء التلقائي. اضغط الزر مرة واحدة لبدء التسجيل فورًا.', quickClose: 'إغلاق', autoCopy: 'نسخ عنوان ?auto=1', autoGuide: 'سجّل فور الفتح — أضف هذا العنوان إلى الاختصارات أو النقر على الظهر أو Siri على iPhone.' },
-    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।', quickBtn: 'एक टैप में रिकॉर्डिंग शुरू करें', quickNote: 'ऑटो-स्टार्ट रुक गया है। बटन को एक बार दबाएँ और तुरंत रिकॉर्डिंग शुरू करें।', quickClose: 'बंद करें', autoCopy: '?auto=1 पता कॉपी करें', autoGuide: 'खुलते ही रिकॉर्ड करें — इस पते को iPhone शॉर्टकट, बैक टैप या Siri में जोड़ें।' },
-    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.', quickBtn: 'Нэг товшилтоор шууд бичлэг эхлүүлэх', quickNote: 'Автомат эхлэл блоклогдсон. Товчийг нэг удаа дарвал бичлэг тэр даруй эхэлнэ.', quickClose: 'Хаах', autoCopy: '?auto=1 хаягийг хуулах', autoGuide: 'Нээгдэнгүүт шууд бичих — энэ хаягийг iPhone-ийн Товчлол, Арын товшилт эсвэл Siri-д нэмнэ үү.' }
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.', quickBtn: '터치 한 번으로 바로 녹음 시작', quickNote: '자동 시작이 잠시 막혔어요. 버튼을 한 번 누르면 바로 녹음을 시작합니다.', quickClose: '닫기', autoCopy: '?auto=1 주소 복사', autoGuide: '열자마자 바로 녹음 — 이 주소를 아이폰 단축어·뒷면 탭·Siri에 넣으세요.', cmdExec: '명령 실행: {c} → ', saveNext: '#{n} 저장 완료! 다음은 「명령 ○○」 또는 새 메모를 말씀하세요. (종료는 「명령 닫아」)', saveEmptyNext: '저장할 내용이 없었습니다. 다음은 「명령 ○○」 또는 새 메모를 말씀하세요. (종료는 「명령 닫아」)', cmdRetry: '명령어를 다시 말씀해 주세요 (예: 명령 3번 복사, 명령 닫아)', cmdClose: '마이크를 끄고 대기 중으로 전환했습니다.', cmdHint: '저장 후에는 「명령 …」을 앞에 붙이면 메모로 쌓이지 않고 확실히 실행됩니다. 예: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.', quickBtn: 'Tap once to start recording', quickNote: 'Auto-start was paused. Tap the button once to start recording right away.', quickClose: 'Close', autoCopy: 'Copy ?auto=1 URL', autoGuide: 'Record the moment it opens — add this URL to iPhone Shortcuts, Back Tap, or Siri.', cmdExec: 'Command: {c} → ', saveNext: '#{n} Saved! Next, say 「명령 ○○」 (a command) or a new memo. (To stop: 「명령 닫아」)', saveEmptyNext: 'Nothing to save. Next, say 「명령 ○○」 (a command) or a new memo. (To stop: 「명령 닫아」)', cmdRetry: 'Please say the command again (e.g. 명령 3번 복사, 명령 닫아)', cmdClose: 'Microphone turned off and back to standby.', cmdHint: 'After saving, put 「명령 …」 in front so it runs as a command instead of piling up as a memo. Examples: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。', quickBtn: '1回タップですぐ録音開始', quickNote: '自動開始がブロックされました。ボタンを1回押すとすぐに録音が始まります。', quickClose: '閉じる', autoCopy: '?auto=1 アドレスをコピー', autoGuide: '開いた瞬間にすぐ録音 — このアドレスをiPhoneのショートカット・背面タップ・Siriに入れます。', cmdExec: 'コマンド実行: {c} → ', saveNext: '#{n} 保存完了! 次は「명령 ○○」（コマンド）か新しいメモを話してください。（終了は「명령 닫아」）', saveEmptyNext: '保存する内容がありませんでした。次は「명령 ○○」（コマンド）か新しいメモを話してください。（終了は「명령 닫아」）', cmdRetry: 'コマンドをもう一度話してください（例: 명령 3번 복사, 명령 닫아）', cmdClose: 'マイクを切って待機状態に戻りました。', cmdHint: '保存後は「명령 …」を前に付けると、メモとして溜まらず確実に実行されます。例: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。', quickBtn: '轻触一次即可开始录音', quickNote: '自动开始已被阻止。按一次按钮即可立即开始录音。', quickClose: '关闭', autoCopy: '复制 ?auto=1 地址', autoGuide: '打开即录音 — 将此地址添加到 iPhone 快捷指令、轻点背面或 Siri。', cmdExec: '执行命令: {c} → ', saveNext: '#{n} 已保存！接下来请说「명령 ○○」（命令）或新的备忘录。（结束请说「명령 닫아」）', saveEmptyNext: '没有可保存的内容。接下来请说「명령 ○○」（命令）或新的备忘录。（结束请说「명령 닫아」）', cmdRetry: '请再说一次命令（例: 명령 3번 복사, 명령 닫아）', cmdClose: '已关闭麦克风并返回待机状态。', cmdHint: '保存后如果在前面加上「명령 …」，就不会被存成备忘录，而是准确执行。例: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。', quickBtn: '輕觸一次即可開始錄音', quickNote: '自動開始被封鎖了。按一次按鈕即可立即開始錄音。', quickClose: '關閉', autoCopy: '複製 ?auto=1 網址', autoGuide: '開啟即錄音 — 將此網址加入 iPhone 捷徑、背面輕點或 Siri。', cmdExec: '執行命令: {c} → ', saveNext: '#{n} 已儲存！接下來請說「명령 ○○」（命令）或新的備忘錄。（結束請說「명령 닫아」）', saveEmptyNext: '沒有可儲存的內容。接下來請說「명령 ○○」（命令）或新的備忘錄。（結束請說「명령 닫아」）', cmdRetry: '請再說一次命令（例: 명령 3번 복사, 명령 닫아）', cmdClose: '已關閉麥克風並返回待機狀態。', cmdHint: '儲存後若在前面加上「명령 …」，就不會被存成備忘錄，而是準確執行。例: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.', quickBtn: 'Toca una vez para grabar', quickNote: 'El inicio automático se bloqueó. Pulsa el botón una vez para empezar a grabar al instante.', quickClose: 'Cerrar', autoCopy: 'Copiar dirección ?auto=1', autoGuide: 'Graba al abrir — añade esta dirección a Atajos, Tocar atrás o Siri del iPhone.', cmdExec: 'Ejecutar comando: {c} → ', saveNext: '#{n} ¡Guardado! Ahora di «명령 ○○» (un comando) o una nueva nota. (Para terminar: «명령 닫아»)', saveEmptyNext: 'No había nada que guardar. Ahora di «명령 ○○» (un comando) o una nueva nota. (Para terminar: «명령 닫아»)', cmdRetry: 'Vuelve a decir el comando (ej.: 명령 3번 복사, 명령 닫아)', cmdClose: 'Micrófono apagado y de vuelta en espera.', cmdHint: 'Después de guardar, pon «명령 …» delante y se ejecuta como comando en lugar de guardarse como nota. Ejemplos: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web.", quickBtn: 'Un appui pour commencer l’enregistrement', quickNote: 'Le démarrage automatique a été bloqué. Appuyez une fois sur le bouton pour enregistrer immédiatement.', quickClose: 'Fermer', autoCopy: 'Copier l’adresse ?auto=1', autoGuide: 'Enregistrez dès l’ouverture — ajoutez cette adresse à Raccourcis, Toucher l’arrière ou Siri sur iPhone.', cmdExec: 'Commande : {c} → ', saveNext: '#{n} Enregistré ! Dis ensuite « 명령 ○○ » (une commande) ou une nouvelle note. (Pour terminer : « 명령 닫아 »)', saveEmptyNext: 'Rien à enregistrer. Dis ensuite « 명령 ○○ » (une commande) ou une nouvelle note. (Pour terminer : « 명령 닫아 »)', cmdRetry: 'Redis la commande (ex. : 명령 3번 복사, 명령 닫아)', cmdClose: 'Micro coupé, retour en veille.', cmdHint: 'Après l’enregistrement, mets « 명령 … » devant pour l’exécuter comme commande au lieu de l’ajouter comme note. Exemples : 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.', quickBtn: 'Einmal tippen und sofort aufnehmen', quickNote: 'Der automatische Start wurde blockiert. Tippe einmal auf die Schaltfläche, um sofort aufzunehmen.', quickClose: 'Schließen', autoCopy: '?auto=1-Adresse kopieren', autoGuide: 'Beim Öffnen sofort aufnehmen — füge diese Adresse zu Kurzbefehlen, Rückseite tippen oder Siri hinzu.', cmdExec: 'Befehl: {c} → ', saveNext: '#{n} Gespeichert! Sage als Nächstes „명령 ○○“ (ein Befehl) oder eine neue Notiz. (Zum Beenden: „명령 닫아“)', saveEmptyNext: 'Nichts zu speichern. Sage als Nächstes „명령 ○○“ (ein Befehl) oder eine neue Notiz. (Zum Beenden: „명령 닫아“)', cmdRetry: 'Bitte sage den Befehl noch einmal (z. B. 명령 3번 복사, 명령 닫아)', cmdClose: 'Mikrofon ausgeschaltet und zurück im Bereitschaftsmodus.', cmdHint: 'Nach dem Speichern „명령 …“ davorsetzen, dann wird es als Befehl ausgeführt statt als Notiz zu landen. Beispiele: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.', quickBtn: 'Chạm một lần để bắt đầu ghi âm', quickNote: 'Tự động bắt đầu bị chặn. Nhấn nút một lần để bắt đầu ghi âm ngay.', quickClose: 'Đóng', autoCopy: 'Sao chép địa chỉ ?auto=1', autoGuide: 'Ghi âm ngay khi mở — thêm địa chỉ này vào Phím tắt, Chạm mặt sau hoặc Siri trên iPhone.', cmdExec: 'Chạy lệnh: {c} → ', saveNext: '#{n} Đã lưu! Tiếp theo hãy nói «명령 ○○» (một lệnh) hoặc ghi chú mới. (Để kết thúc: «명령 닫아»)', saveEmptyNext: 'Không có nội dung để lưu. Tiếp theo hãy nói «명령 ○○» (một lệnh) hoặc ghi chú mới. (Để kết thúc: «명령 닫아»)', cmdRetry: 'Hãy nói lại lệnh (ví dụ: 명령 3번 복사, 명령 닫아)', cmdClose: 'Đã tắt micrô và trở lại chế độ chờ.', cmdHint: 'Sau khi lưu, thêm «명령 …» ở đầu để chạy ngay như lệnh thay vì bị lưu thành ghi chú. Ví dụ: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ', quickBtn: 'แตะครั้งเดียวเพื่อเริ่มบันทึกเสียง', quickNote: 'การเริ่มอัตโนมัติถูกบล็อก กดปุ่มหนึ่งครั้งเพื่อเริ่มบันทึกเสียงทันที', quickClose: 'ปิด', autoCopy: 'คัดลอกที่อยู่ ?auto=1', autoGuide: 'เปิดแล้วบันทึกทันที — เพิ่มที่อยู่นี้ในทางลัด แตะด้านหลัง หรือ Siri บน iPhone', cmdExec: 'เรียกใช้คำสั่ง: {c} → ', saveNext: '#{n} บันทึกแล้ว! ต่อไปพูด «명령 ○○» (คำสั่ง) หรือบันทึกใหม่ (เพื่อออก: «명령 닫아»)', saveEmptyNext: 'ไม่มีเนื้อหาให้บันทึก ต่อไปพูด «명령 ○○» (คำสั่ง) หรือบันทึกใหม่ (เพื่อออก: «명령 닫아»)', cmdRetry: 'กรุณาพูดคำสั่งอีกครั้ง (เช่น 명령 3번 복사, 명령 닫아)', cmdClose: 'ปิดไมโครโฟนและกลับสู่โหมดรอแล้ว', cmdHint: 'หลังบันทึก ให้พูด «명령 …» นำหน้าเพื่อเรียกใช้เป็นคำสั่งทันที ไม่ถูกบันทึกเป็นบันทึก ตัวอย่าง: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.', quickBtn: 'Ketuk sekali untuk mulai merekam', quickNote: 'Mulai otomatis diblokir. Tekan tombol sekali untuk langsung mulai merekam.', quickClose: 'Tutup', autoCopy: 'Salin alamat ?auto=1', autoGuide: 'Rekam begitu dibuka — tambahkan alamat ini ke Pintasan, Ketuk Belakang, atau Siri di iPhone.', cmdExec: 'Jalankan perintah: {c} → ', saveNext: '#{n} Tersimpan! Berikutnya ucapkan «명령 ○○» (perintah) atau memo baru. (Untuk berhenti: «명령 닫아»)', saveEmptyNext: 'Tidak ada yang disimpan. Berikutnya ucapkan «명령 ○○» (perintah) atau memo baru. (Untuk berhenti: «명령 닫아»)', cmdRetry: 'Tolong ucapkan perintahnya sekali lagi (mis. 명령 3번 복사, 명령 닫아)', cmdClose: 'Mikrofon dimatikan dan kembali ke siaga.', cmdHint: 'Setelah menyimpan, awali dengan «명령 …» agar langsung dijalankan sebagai perintah, bukan tersimpan sebagai memo. Contoh: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.', quickBtn: 'Toque uma vez para começar a gravar', quickNote: 'O início automático foi bloqueado. Pressione o botão uma vez para começar a gravar na hora.', quickClose: 'Fechar', autoCopy: 'Copiar endereço ?auto=1', autoGuide: 'Grave assim que abrir — adicione este endereço a Atalhos, Tocar Atrás ou Siri no iPhone.', cmdExec: 'Executar comando: {c} → ', saveNext: '#{n} Salvo! Agora diga «명령 ○○» (um comando) ou uma nova nota. (Para encerrar: «명령 닫아»)', saveEmptyNext: 'Nada para salvar. Agora diga «명령 ○○» (um comando) ou uma nova nota. (Para encerrar: «명령 닫아»)', cmdRetry: 'Diga o comando novamente (ex.: 명령 3번 복사, 명령 닫아)', cmdClose: 'Microfone desligado e de volta em espera.', cmdHint: 'Depois de salvar, coloque «명령 …» na frente para executar como comando em vez de guardar como nota. Exemplos: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.', quickBtn: 'Tocca una volta per iniziare a registrare', quickNote: 'L’avvio automatico è stato bloccato. Premi una volta il pulsante per iniziare subito a registrare.', quickClose: 'Chiudi', autoCopy: 'Copia indirizzo ?auto=1', autoGuide: 'Registra appena si apre — aggiungi questo indirizzo a Comandi rapidi, Tocca il retro o Siri su iPhone.', cmdExec: 'Esegui comando: {c} → ', saveNext: '#{n} Salvato! Ora di «명령 ○○» (un comando) o una nuova nota. (Per chiudere: «명령 닫아»)', saveEmptyNext: 'Niente da salvare. Ora di «명령 ○○» (un comando) o una nuova nota. (Per chiudere: «명령 닫아»)', cmdRetry: 'Di’ di nuovo il comando (es.: 명령 3번 복사, 명령 닫아)', cmdClose: 'Microfono spento e ritorno in attesa.', cmdHint: 'Dopo il salvataggio, metti «명령 …» davanti per eseguirlo come comando invece di salvarlo come nota. Esempi: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.', quickBtn: 'Одно касание — и запись началась', quickNote: 'Автозапуск заблокирован. Нажмите кнопку один раз, чтобы сразу начать запись.', quickClose: 'Закрыть', autoCopy: 'Копировать адрес ?auto=1', autoGuide: 'Запись сразу при открытии — добавьте этот адрес в Команды, Касание сзади или Siri на iPhone.', cmdExec: 'Выполнить команду: {c} → ', saveNext: '#{n} Сохранено! Теперь скажите «명령 ○○» (команда) или новую заметку. (Чтобы выйти: «명령 닫아»)', saveEmptyNext: 'Нечего сохранять. Теперь скажите «명령 ○○» (команда) или новую заметку. (Чтобы выйти: «명령 닫아»)', cmdRetry: 'Повторите команду (напр.: 명령 3번 복사, 명령 닫아)', cmdClose: 'Микрофон выключен, возврат в режим ожидания.', cmdHint: 'После сохранения поставьте впереди «명령 …», и фраза выполнится как команда, а не попадёт в заметку. Примеры: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.', quickBtn: 'المسة واحدة لبدء التسجيل فورًا', quickNote: 'تم حظر البدء التلقائي. اضغط الزر مرة واحدة لبدء التسجيل فورًا.', quickClose: 'إغلاق', autoCopy: 'نسخ عنوان ?auto=1', autoGuide: 'سجّل فور الفتح — أضف هذا العنوان إلى الاختصارات أو النقر على الظهر أو Siri على iPhone.', cmdExec: 'تنفيذ الأمر: {c} → ', saveNext: '#{n} تم الحفظ! بعدها قُل «명령 ○○» (أمر) أو ملاحظة جديدة. (للإنهاء: «명령 닫아»)', saveEmptyNext: 'لا يوجد ما يُحفظ. بعدها قُل «명령 ○○» (أمر) أو ملاحظة جديدة. (للإنهاء: «명령 닫아»)', cmdRetry: 'أعد قول الأمر (مثال: 명령 3번 복사، 명령 닫아)', cmdClose: 'تم إيقاف الميكروفون والعودة إلى وضع الانتظار.', cmdHint: 'بعد الحفظ، ضع «명령 …» في البداية ليُنفَّذ كأمر بدلاً من أن يُحفظ كملاحظة. أمثلة: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।', quickBtn: 'एक टैप में रिकॉर्डिंग शुरू करें', quickNote: 'ऑटो-स्टार्ट रुक गया है। बटन को एक बार दबाएँ और तुरंत रिकॉर्डिंग शुरू करें।', quickClose: 'बंद करें', autoCopy: '?auto=1 पता कॉपी करें', autoGuide: 'खुलते ही रिकॉर्ड करें — इस पते को iPhone शॉर्टकट, बैक टैप या Siri में जोड़ें।', cmdExec: 'कमांड चलाएँ: {c} → ', saveNext: '#{n} सेव हो गया! अब «명령 ○○» (कमांड) या नया मेमो बोलें। (रोकने के लिए: «명령 닫아»)', saveEmptyNext: 'सेव करने के लिए कुछ नहीं है। अब «명령 ○○» (कमांड) या नया मेमो बोलें। (रोकने के लिए: «명령 닫아»)', cmdRetry: 'कृपया कमांड फिर से बोलें (उदा. 명령 3번 복사, 명령 닫아)', cmdClose: 'माइक्रोफ़ोन बंद कर स्टैंडबाय पर लौट आया।', cmdHint: 'सेव करने के बाद आगे «명령 …» लगाएँ तो मेमो में नहीं जुड़ेगा और सीधे कमांड चलेगा। उदाहरण: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.', quickBtn: 'Нэг товшилтоор шууд бичлэг эхлүүлэх', quickNote: 'Автомат эхлэл блоклогдсон. Товчийг нэг удаа дарвал бичлэг тэр даруй эхэлнэ.', quickClose: 'Хаах', autoCopy: '?auto=1 хаягийг хуулах', autoGuide: 'Нээгдэнгүүт шууд бичих — энэ хаягийг iPhone-ийн Товчлол, Арын товшилт эсвэл Siri-д нэмнэ үү.', cmdExec: 'Команд гүйцэтгэх: {c} → ', saveNext: '#{n} Хадгалагдлаа! Дараа нь «명령 ○○» (команд) эсвэл шинэ тэмдэглэл хэлнэ үү. (Гарах: «명령 닫아»)', saveEmptyNext: 'Хадгалах агуулга байсангүй. Дараа нь «명령 ○○» (команд) эсвэл шинэ тэмдэглэл хэлнэ үү. (Гарах: «명령 닫아»)', cmdRetry: 'Командыг дахин хэлнэ үү (жишээ: 명령 3번 복사, 명령 닫아)', cmdClose: 'Микрофоныг унтрааж хүлээх горимд буцлаа.', cmdHint: 'Хадгалсны дараа «명령 …»-г урд нь нэмбэл тэмдэглэл болж хуримтлагдахгүй, шууд команд болж ажиллана. Жишээ: 명령 3번 복사 · 명령 글씨 크게 · 명령 닫아' }
   };
   var VOICE = {
     ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
@@ -2562,6 +2750,18 @@
     return 'ko';
   }
   function T() { return TX[key()] || TX.ko; }
+  /* 번역 키를 현재 언어 문구로 — {c}·{n} 같은 자리표시자를 바꿔 끼운다.
+     다른 스크립트(메인 VM)의 배너에서도 window.VoiceManual.text(key, vars) 로 쓸 수 있다. */
+  function fmtTx(s, vars) {
+    s = String(s == null ? '' : s);
+    if (vars) for (var k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+    return s;
+  }
+  function ttext(k, vars) {
+    var t = T();
+    var s = (t && t[k] != null) ? t[k] : (TX.ko && TX.ko[k] != null ? TX.ko[k] : '');
+    return fmtTx(s, vars);
+  }
   function sayLang() { return VOICE[key()] || 'ko-KR'; }
 
   function supported() {
@@ -2650,6 +2850,8 @@
     if (copy) copy.textContent = t.autoCopy;
     var gl = document.getElementById('autoGuideLine');
     if (gl) gl.textContent = t.autoGuide;
+    var cg = document.getElementById('cmdGuideLine');
+    if (cg && t.cmdHint) cg.textContent = t.cmdHint;
   }
 
   function clearTimers() {
@@ -2788,7 +2990,8 @@
 
   window.VoiceManual = {
     refresh: function () { inject(); relabelAll(); },
-    stop: function () { stop(false); }
+    stop: function () { stop(false); },
+    text: ttext
   };
 
   function boot() { inject(); relabelAll(); }
