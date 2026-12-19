@@ -1196,7 +1196,7 @@ var BG_AUDIO = { ball: "UklGRiYfAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQIf
     if (kind === 'p1') {
       var a = pre.shots[0].an;
       h += metricLi(T('preSepL'), fmt(a.sep, 1) + '°');
-      h += metricLi(T('cueB') + ' ' + T('tipRight') + ' ' + T('objB'), fmt(a.cueAng, 1) + '° · ' + fmt(a.objAng, 1) + '°');
+      h += metricLi(T('cueB') + ' → ' + T('objB'), fmt(a.cueAng, 1) + '° · ' + fmt(a.objAng, 1) + '°');
       h += metricLi(T('simCushN'), String(a.cushions) + ' · ' + a.walls);
     } else if (kind === 'p2') {
       for (var k = 0; k < pre.shots.length; k++) {
@@ -1213,7 +1213,7 @@ var BG_AUDIO = { ball: "UklGRiYfAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQIf
       for (var k2 = 0; k2 < pre.shots.length; k2++) {
         var s4 = pre.shots[k2]; var x4 = s4.an;
         var p3 = x4.cushionPoints && x4.cushionPoints[2] != null ? fmt(x4.cushionPoints[2], 1) : '—';
-        h += metricLi(T(s4.sp.labelKey), T('pre3c') + ' ' + p3 + ' ' + T('prePoint') + ' · ' + fmt(x4.outAng, 1) + '°');
+        h += metricLi(T(s4.sp.labelKey), T('pre1c') + ' ' + fmt(x4.outAng, 1) + '° · ' + T('pre3c') + ' ' + p3 + ' ' + T('prePoint'));
       }
     } else if (kind === 'p5') {
       var f = pre.shots[0].an; var s5 = pre.shots[0];
