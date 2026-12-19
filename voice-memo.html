@@ -434,10 +434,67 @@
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
   }
+
+  /* ── ?auto=1 초고속 녹음 — 자동 시작이 막혔을 때 큰 1탭 시작 배너 ───────── */
+  .quickrec {
+    position: fixed; z-index: 300; left: 50%; transform: translateX(-50%);
+    top: calc(env(safe-area-inset-top) + 5.6rem);
+    width: min(calc(100vw - 1.2rem), 30rem);
+    display: flex; flex-direction: column; gap: 0.5rem;
+    background: #ffffff; border: 2px solid var(--accent); border-radius: 1rem;
+    padding: 0.8rem; box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
+  }
+  .quickrec[hidden] { display: none; }
+  .quickrec-note {
+    margin: 0; padding-right: 2.1rem; font-size: 0.8rem; font-weight: 800;
+    color: #8a4a25; line-height: 1.5; word-break: keep-all;
+  }
+  .quickrec-x {
+    position: absolute; top: 0.35rem; right: 0.35rem; width: 2.4rem; height: 2.4rem;
+    display: grid; place-items: center; border: 0; border-radius: 50%;
+    background: #f4f2ee; color: #2c3340; font: inherit; font-size: 1.3rem; font-weight: 900; line-height: 1;
+    cursor: pointer; padding: 0;
+  }
+  .quickrec-x:active { background: #e7e1d4; }
+  .quickrec-btn {
+    display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+    width: 100%; font: inherit; font-weight: 900; font-size: 1.18rem; line-height: 1.3;
+    color: #fff; background: var(--accent); border: 0; border-radius: 0.85rem;
+    padding: 0.95rem 0.8rem; min-height: 4.2rem; cursor: pointer;
+    box-shadow: 0 0.28rem 0 rgba(168, 55, 12, 0.3);
+  }
+  .quickrec-btn:hover { background: #d24e15; }
+  .quickrec-btn .qr-ico { font-size: 1.3rem; line-height: 1; }
+  .quickrec-btn .qr-tx { word-break: keep-all; }
+  .quickrec-btn:focus-visible, .quickrec-x:focus-visible { outline: 3px solid var(--caret-ring); outline-offset: 2px; }
+  /* 배너가 떠 있는 동안에만 제목 아래 내용을 조금 내려 겹치지 않게 한다 */
+  body.quick-open .wrap { padding-top: calc(11.5rem + 4px); }
+
+  /* ── 사용 설명서 · Q&A 안의 ?auto=1 초고속 호출 안내 ─────────────────── */
+  .man-auto {
+    margin: 0.7rem 0 0; padding: 0.65rem 0.65rem 0.7rem;
+    border: 1.5px solid #f0d6bc; border-radius: 0.9rem; background: #fff8f2;
+  }
+  .man-auto .man-h { margin-top: 0; text-transform: none; }
+  .man-auto .man-steps { margin-top: 0.5rem; }
+  .man-auto p + p { margin-top: 0.5rem; }
+  .man-auto-url { margin: 0.55rem 0 0; }
+  .man-auto-url .kbd { display: inline-block; font-size: 0.78rem; line-height: 1.5; word-break: break-all; }
+  .man-auto .acts { margin-top: 0.55rem; }
+  .man-auto-note { margin: 0.45rem 0 0; font-size: 0.8rem; font-weight: 800; color: #23663a; }
+  .man-auto-note[hidden] { display: none; }
+  .man-auto-note.bad { color: #a3221b; }
 </style>
 <script src="assets/analytics.js?v=20261218" defer></script>
 </head>
 <body>
+
+<!-- ?auto=1 초고속 녹음 — 자동 시작이 막혔을 때 큰 1탭 시작 배너 -->
+<div class="quickrec" id="quickRec" role="region" aria-label="바로 녹음" hidden>
+  <button class="quickrec-x" type="button" id="quickRecClose" aria-label="닫기">×</button>
+  <p class="quickrec-note" id="quickRecNote">자동 시작이 잠시 막혔어요. 버튼을 한 번 누르면 바로 녹음을 시작합니다.</p>
+  <button class="quickrec-btn" type="button" id="quickRecBtn"><span class="qr-ico" aria-hidden="true">🎙️</span> <span class="qr-tx" id="quickRecTx">터치 한 번으로 바로 녹음 시작</span></button>
+</div>
 
 <div class="top">
   <div class="top-in">
@@ -710,6 +767,23 @@
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span>복사가 막혔다며 팝업이 떠요.</span></p>
             <p class="man-a">아이폰 사파리는 말로 시킨 복사를 보안 때문에 막습니다. 이럴 때 화면 가운데 팝업이 뜨고 복사할 글이 미리 선택되어 있습니다. 팝업의 「📋 여기를 눌러 복사하기」를 한 번 누르거나, 선택된 글을 길게 눌러 「복사」를 누르면 됩니다.</p>
           </div>
+        </div>
+
+        <!-- ?auto=1 초고속 호출 가이드 -->
+        <div class="man-auto" id="autoGuide">
+          <p class="man-h">⚡ 초고속 호출 — 열자마자 바로 녹음 (?auto=1)</p>
+          <p class="man-tx" id="autoGuideLine">열자마자 바로 녹음 — 이 주소를 아이폰 단축어·뒷면 탭·Siri에 넣으세요.</p>
+          <ol class="man-steps">
+            <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx"><b>단축어 「URL 열기」</b> — 단축어 앱에서 새 단축어를 만들고 「URL 열기」 동작 하나에 아래 주소를 붙여 넣습니다. 이름을 「아이디어 메모」로 정하면 <b>「Siri야, 아이디어 메모」</b>로 부를 수 있습니다.</span></li>
+            <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx"><b>뒷면 탭</b> — <b>설정 → 손쉬운 사용 → 터치 → 뒷면 탭 → 두 번 탭</b>에서 위 단축어를 고릅니다. 폰 뒤를 두 번 톡톡 치면 열리자마자 녹음 준비가 됩니다.</span></li>
+            <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx"><b>홈 화면 아이콘</b> — 단축어의 <b>⋯ → 공유 → 홈 화면에 추가</b>를 누르면 아이콘 한 번으로 열 수 있습니다. 처음 한 번은 마이크 허용을 눌러 주세요.</span></li>
+          </ol>
+          <p class="man-tx">자동 시작이 막히면 화면 맨 위에 큰 <b>🎙️ 터치 한 번으로 바로 녹음 시작</b> 버튼이 떠서, 한 번만 누르면 바로 녹음됩니다.</p>
+          <p class="man-auto-url"><span class="kbd" id="autoUrl">https://conpartner.github.io/voice-memo.html?auto=1</span></p>
+          <div class="acts">
+            <button class="act primary" type="button" id="autoCopyBtn">?auto=1 주소 복사</button>
+          </div>
+          <p class="man-auto-note" id="autoCopyNote" role="status" hidden></p>
         </div>
       </div>
     </section>
@@ -1674,6 +1748,7 @@
      navigator.clipboard·execCommand 가 보안 정책으로 막히면(아이폰 사파리 음성 콜백 등)
      화면 가운데 팝업을 띄우고 복사할 글을 미리 선택해 둔다. 한 번 누르면 다시 복사한다. */
   var COPY_MODAL_TEXT = "";
+  var COPY_MODAL_SRC = "";
   function openCopyModal(text) {
     COPY_MODAL_TEXT = text || "";
     var box = el("copyModal");
@@ -1693,6 +1768,7 @@
     if (!box || box.hidden) return;
     box.hidden = true;
     document.body.style.overflow = "";
+    COPY_MODAL_SRC = "";
   }
   function doCopy(text, okMsg) {
     return copyText(text).then(function (ok) {
@@ -1701,6 +1777,16 @@
       banner("브라우저가 자동 복사를 막았습니다. 팝업에서 한 번만 눌러 주세요.", "bad");
       return false;
     });
+  }
+
+  /* ?auto=1 초고속 호출 주소 — 설명서의 「주소 복사」 버튼이 복사할 주소 */
+  var AUTO_URL = "https://conpartner.github.io/voice-memo.html?auto=1";
+  function setAutoNote(msg, bad) {
+    var n = el("autoCopyNote");
+    if (!n) return;
+    n.textContent = msg;
+    n.className = "man-auto-note" + (bad ? " bad" : "");
+    n.hidden = false;
   }
 
   function doSave(text, name, okMsg) {
@@ -1718,7 +1804,7 @@
   /* ── 음성 인식 ─────────────────────────────────────────────── */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, listening = false, finalText = "", interimText = "";
-  var autoStart = false;
+  var autoStart = false, autoStarted = false, autoTryTimer = 0;
 
   /* ── 글씨 크기(말로도 바꿀 수 있도록 화면 밖으로 꺼내 둔다) ──────── */
   var FS = 18;
@@ -1844,6 +1930,45 @@
     setStatus(on ? "듣는 중 … 「저장·끝」은 저장 후 계속 듣기, 「닫아·종료」는 마이크 끄고 닫기" : "대기 중 · 아래 버튼을 누르고 말하세요", on);
   }
 
+  /* ── ?auto=1 초고속 녹음 — 열자마자 녹음 영역으로 이동, 자동 시작이 막히면
+         조용히 큰 1탭 시작 배너로 폴백한다 ───────────────────────────── */
+  function focusRecArea() {
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    var q = el("quickRec");
+    if (q && !q.hidden) {
+      /* 1탭 배너가 떠 있으면 배너 바로 아래로 녹음 영역이 오도록 이동 */
+      try {
+        var below = q.getBoundingClientRect().bottom;
+        var y = window.pageYOffset + hero.getBoundingClientRect().top - below - 8;
+        window.scrollTo(0, Math.max(0, y));
+        return;
+      } catch (e) { /* 아래 기본 이동으로 폴백 */ }
+    }
+    if (hero.scrollIntoView) {
+      try { hero.scrollIntoView({ block: "center", behavior: "auto" }); }
+      catch (e2) { try { hero.scrollIntoView(); } catch (e3) { /* noop */ } }
+    }
+  }
+  function showQuickRec() {
+    var q = el("quickRec");
+    if (!q) return;
+    if (autoTryTimer) { clearTimeout(autoTryTimer); autoTryTimer = 0; }
+    q.hidden = false;
+    try { document.body.classList.add("quick-open"); } catch (e) { /* noop */ }
+    focusRecArea();
+    try { el("quickRecBtn").focus({ preventScroll: true }); } catch (e2) { /* noop */ }
+  }
+  function hideQuickRec() {
+    var q = el("quickRec");
+    if (!q) return;
+    var wasOpen = !q.hidden;
+    if (wasOpen) q.hidden = true;
+    var hadCls = false;
+    try { hadCls = document.body.classList.contains("quick-open"); document.body.classList.remove("quick-open"); } catch (e) { /* noop */ }
+    if (wasOpen || hadCls) focusRecArea();
+  }
+
   /* 남아 있던 미확정(interim) 텍스트를 확정 텍스트에 합친다.
      iOS Safari는 침묵이 조금만 길어도 onend를 먼저 보내므로, 여기서 합치지 않으면
      마지막 구간의 말이 통째로 사라진다. */
@@ -1878,6 +2003,14 @@
     r.interimResults = true;
     r.maxAlternatives = 1;
 
+    r.onstart = function () {
+      if (rec !== r) return;
+      if (autoTryTimer) { clearTimeout(autoTryTimer); autoTryTimer = 0; }
+      autoStarted = true;
+      autoStart = false;
+      hideQuickRec();
+    };
+
     r.onresult = function (e) {
       if (rec !== r) return;                 /* 이미 교체된 옛 인스턴스의 늦은 결과는 버린다 */
       var interim = "", hasFinal = false, cmdHit = false;
@@ -1910,6 +2043,12 @@
       detach(r);
       rec = null;
       uiListening(false);
+      if (autoStart) {
+        /* ?auto=1 자동 시작이 차단·미지원·권한 필요로 막히면 오류 문구 없이 조용히 1탭 버튼 배너로 폴백 */
+        autoStart = false;
+        showQuickRec();
+        return;
+      }
       if (code === "not-allowed" || code === "service-not-allowed") {
         banner("브라우저가 마이크를 막았습니다. 주소창의 마이크 권한을 허용하고, 위의 🎙️ 버튼을 한 번 눌러 주세요.", autoStart ? "info" : "bad");
       } else if (code === "audio-capture") {
@@ -1965,12 +2104,12 @@
   }
 
   /* 끝난 인스턴스를 재사용하지 않고 새 인스턴스로 다시 듣는다 */
-  function restartRec() {
+  function restartRec(silent) {
     var r = buildRec();
     if (!r) {
       listening = false;
       uiListening(false);
-      banner("마이크를 켜지 못했습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
+      if (!silent) banner("마이크를 켜지 못했습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
       return false;
     }
     rec = r;
@@ -1985,7 +2124,7 @@
     }
     listening = false;
     uiListening(false);
-    banner("마이크를 다시 켜지 못했습니다. 🎙️ 버튼을 한 번 눌러 주세요.", "bad");
+    if (!silent) banner("마이크를 다시 켜지 못했습니다. 🎙️ 버튼을 한 번 눌러 주세요.", "bad");
     return false;
   }
 
@@ -2009,17 +2148,36 @@
     hideBanner();
     hideBigTap();
     if (!SR) {
-      banner("이 브라우저는 음성 인식을 지원하지 않습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
       uiListening(false);
+      if (isAuto) { showQuickRec(); return false; }
+      banner("이 브라우저는 음성 인식을 지원하지 않습니다. ✍️ 직접 쓰기로 적어 주세요.", "bad");
       return false;
     }
     if (listening) return true;
+    hideQuickRec();
     autoStart = !!isAuto;
+    autoStarted = false;
     finalText = ""; interimText = "";
     renderLive();
     listening = true;
     uiListening(true);
-    if (!restartRec()) return false;
+    if (!restartRec(!!isAuto)) {
+      if (isAuto) { autoStart = false; showQuickRec(); }
+      return false;
+    }
+    if (isAuto) {
+      if (autoTryTimer) clearTimeout(autoTryTimer);
+      autoTryTimer = setTimeout(function () {
+        autoTryTimer = 0;
+        if (!autoStart || autoStarted || !listening) return;
+        /* 아무 응답 없이 막힌 경우: 자동 시도를 정리하고 1탭 버튼 배너를 띄운다 */
+        autoStart = false;
+        listening = false;
+        stopRec();
+        uiListening(false);
+        showQuickRec();
+      }, 1600);
+    }
     return true;
   }
 
@@ -2118,7 +2276,13 @@
       if (!text) { closeCopyModal(); return; }
       var ta = el("copyModalText");
       copyText(text).then(function (ok) {
-        if (ok) { closeCopyModal(); banner("복사했습니다.", "good"); return; }
+        var src = COPY_MODAL_SRC;
+        if (ok) {
+          closeCopyModal();
+          banner(src === "auto" ? "?auto=1 주소를 복사했습니다." : "복사했습니다.", "good");
+          if (src === "auto") setAutoNote("복사했습니다. 아이폰 단축어·뒷면 탭·Siri에 붙여 넣어 보세요.", false);
+          return;
+        }
         try { ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e) { /* noop */ }
         el("copyModalNote").textContent = "아직 자동 복사가 막힙니다. 위 글을 길게 눌러 「복사」를 눌러 주세요.";
         el("copyModalNote").hidden = false;
@@ -2189,6 +2353,37 @@
       if (listening) stopManual();
       else startListening(false);
     });
+
+    /* ?auto=1 초고속 녹음 — 큰 1탭 시작 배너 (닫기 × 포함) */
+    el("quickRecBtn").addEventListener("click", function () {
+      hideQuickRec();
+      if (autoTryTimer) { clearTimeout(autoTryTimer); autoTryTimer = 0; }
+      if (listening) { autoStart = false; listening = false; stopRec(); uiListening(false); }
+      startListening(false);
+    });
+    el("quickRecClose").addEventListener("click", function () {
+      autoStart = false;
+      if (autoTryTimer) { clearTimeout(autoTryTimer); autoTryTimer = 0; }
+      hideQuickRec();
+    });
+
+    /* ?auto=1 주소 복사 — 설명서 안내 · 자동 복사가 막히면 복사 팝업으로 폴백 */
+    if (el("autoCopyBtn")) {
+      el("autoCopyBtn").addEventListener("click", function () {
+        copyText(AUTO_URL).then(function (ok) {
+          if (ok) {
+            closeCopyModal();
+            setAutoNote("복사했습니다. 아이폰 단축어·뒷면 탭·Siri에 붙여 넣어 보세요.", false);
+            banner("?auto=1 주소를 복사했습니다.", "good");
+            return;
+          }
+          COPY_MODAL_SRC = "auto";
+          openCopyModal(AUTO_URL);
+          setAutoNote("팝업에서 「여기를 눌러 복사하기」를 한 번 눌러 주세요.", true);
+          banner("브라우저가 자동 복사를 막았습니다. 팝업에서 한 번만 눌러 주세요.", "bad");
+        });
+      });
+    }
 
     /* 화면이 꺼지거나 다른 앱으로 옮겨가면 마이크를 깔끔히 놓는다.
        onend를 보내지 않는 브라우저를 위해 안전장치를 함께 둔다. */
@@ -2264,8 +2459,10 @@
       try { history.replaceState(null, "", location.pathname); } catch (e) { /* noop */ }
     }
 
-    /* ?auto=1 자동 시작 */
+    /* ?auto=1 초고속 녹음 모드 — 열자마자 녹음 영역으로 이동하고 음성 인식을 자동 시작한다.
+       자동 시작이 막히면(아이폰 사파리 보안 정책 등) 큰 1탭 버튼 배너로 조용히 폴백한다. */
     if (qs.get("auto") === "1" || location.hash === "#auto") {
+      focusRecArea();
       setStatus("자동으로 마이크를 켜는 중 …", true);
       setTimeout(function () { startListening(true); }, 120);
     }
@@ -2328,23 +2525,23 @@
 
   /* ── 17개국어 문구 · 음성 언어 코드 ─────────────────────────────── */
   var TX = {
-    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.' },
-    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.' },
-    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。' },
-    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。' },
-    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。' },
-    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.' },
-    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web." },
-    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.' },
-    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.' },
-    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ' },
-    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.' },
-    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.' },
-    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.' },
-    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.' },
-    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.' },
-    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।' },
-    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.' }
+    ko:      { listen: '음성으로 듣기', stop: '멈추기', no: '이 화면에서는 음성 읽기가 지원되지 않아요. 웹 버전에서 이용해 주세요.', quickBtn: '터치 한 번으로 바로 녹음 시작', quickNote: '자동 시작이 잠시 막혔어요. 버튼을 한 번 누르면 바로 녹음을 시작합니다.', quickClose: '닫기', autoCopy: '?auto=1 주소 복사', autoGuide: '열자마자 바로 녹음 — 이 주소를 아이폰 단축어·뒷면 탭·Siri에 넣으세요.' },
+    en:      { listen: 'Listen to this', stop: 'Stop', no: 'Voice reading is not available on this screen. Please use the web version.', quickBtn: 'Tap once to start recording', quickNote: 'Auto-start was paused. Tap the button once to start recording right away.', quickClose: 'Close', autoCopy: 'Copy ?auto=1 URL', autoGuide: 'Record the moment it opens — add this URL to iPhone Shortcuts, Back Tap, or Siri.' },
+    ja:      { listen: '音声で聞く', stop: '停止', no: 'この画面では音声読み上げが使えません。ウェブ版をご利用ください。', quickBtn: '1回タップですぐ録音開始', quickNote: '自動開始がブロックされました。ボタンを1回押すとすぐに録音が始まります。', quickClose: '閉じる', autoCopy: '?auto=1 アドレスをコピー', autoGuide: '開いた瞬間にすぐ録音 — このアドレスをiPhoneのショートカット・背面タップ・Siriに入れます。' },
+    zh:      { listen: '语音朗读', stop: '停止', no: '此页面无法语音朗读，请使用网页版。', quickBtn: '轻触一次即可开始录音', quickNote: '自动开始已被阻止。按一次按钮即可立即开始录音。', quickClose: '关闭', autoCopy: '复制 ?auto=1 地址', autoGuide: '打开即录音 — 将此地址添加到 iPhone 快捷指令、轻点背面或 Siri。' },
+    'zh-TW': { listen: '語音朗讀', stop: '停止', no: '此頁面無法語音朗讀，請使用網頁版。', quickBtn: '輕觸一次即可開始錄音', quickNote: '自動開始被封鎖了。按一次按鈕即可立即開始錄音。', quickClose: '關閉', autoCopy: '複製 ?auto=1 網址', autoGuide: '開啟即錄音 — 將此網址加入 iPhone 捷徑、背面輕點或 Siri。' },
+    es:      { listen: 'Escuchar', stop: 'Detener', no: 'La lectura en voz alta no está disponible en esta pantalla. Usa la versión web.', quickBtn: 'Toca una vez para grabar', quickNote: 'El inicio automático se bloqueó. Pulsa el botón una vez para empezar a grabar al instante.', quickClose: 'Cerrar', autoCopy: 'Copiar dirección ?auto=1', autoGuide: 'Graba al abrir — añade esta dirección a Atajos, Tocar atrás o Siri del iPhone.' },
+    fr:      { listen: 'Écouter', stop: 'Arrêter', no: "La lecture vocale n'est pas disponible sur cet écran. Utilisez la version web.", quickBtn: 'Un appui pour commencer l’enregistrement', quickNote: 'Le démarrage automatique a été bloqué. Appuyez une fois sur le bouton pour enregistrer immédiatement.', quickClose: 'Fermer', autoCopy: 'Copier l’adresse ?auto=1', autoGuide: 'Enregistrez dès l’ouverture — ajoutez cette adresse à Raccourcis, Toucher l’arrière ou Siri sur iPhone.' },
+    de:      { listen: 'Vorlesen', stop: 'Stopp', no: 'Vorlesen ist auf diesem Bildschirm nicht verfügbar. Bitte die Web-Version nutzen.', quickBtn: 'Einmal tippen und sofort aufnehmen', quickNote: 'Der automatische Start wurde blockiert. Tippe einmal auf die Schaltfläche, um sofort aufzunehmen.', quickClose: 'Schließen', autoCopy: '?auto=1-Adresse kopieren', autoGuide: 'Beim Öffnen sofort aufnehmen — füge diese Adresse zu Kurzbefehlen, Rückseite tippen oder Siri hinzu.' },
+    vi:      { listen: 'Nghe đọc', stop: 'Dừng', no: 'Màn hình này không hỗ trợ đọc thành tiếng. Vui lòng dùng bản web.', quickBtn: 'Chạm một lần để bắt đầu ghi âm', quickNote: 'Tự động bắt đầu bị chặn. Nhấn nút một lần để bắt đầu ghi âm ngay.', quickClose: 'Đóng', autoCopy: 'Sao chép địa chỉ ?auto=1', autoGuide: 'Ghi âm ngay khi mở — thêm địa chỉ này vào Phím tắt, Chạm mặt sau hoặc Siri trên iPhone.' },
+    th:      { listen: 'ฟังเสียง', stop: 'หยุด', no: 'หน้าจอนี้ไม่รองรับการอ่านออกเสียง กรุณาใช้เวอร์ชันเว็บ', quickBtn: 'แตะครั้งเดียวเพื่อเริ่มบันทึกเสียง', quickNote: 'การเริ่มอัตโนมัติถูกบล็อก กดปุ่มหนึ่งครั้งเพื่อเริ่มบันทึกเสียงทันที', quickClose: 'ปิด', autoCopy: 'คัดลอกที่อยู่ ?auto=1', autoGuide: 'เปิดแล้วบันทึกทันที — เพิ่มที่อยู่นี้ในทางลัด แตะด้านหลัง หรือ Siri บน iPhone' },
+    id:      { listen: 'Dengarkan', stop: 'Berhenti', no: 'Pembaca suara tidak tersedia di layar ini. Silakan pakai versi web.', quickBtn: 'Ketuk sekali untuk mulai merekam', quickNote: 'Mulai otomatis diblokir. Tekan tombol sekali untuk langsung mulai merekam.', quickClose: 'Tutup', autoCopy: 'Salin alamat ?auto=1', autoGuide: 'Rekam begitu dibuka — tambahkan alamat ini ke Pintasan, Ketuk Belakang, atau Siri di iPhone.' },
+    pt:      { listen: 'Ouvir', stop: 'Parar', no: 'A leitura em voz alta não está disponível nesta tela. Use a versão web.', quickBtn: 'Toque uma vez para começar a gravar', quickNote: 'O início automático foi bloqueado. Pressione o botão uma vez para começar a gravar na hora.', quickClose: 'Fechar', autoCopy: 'Copiar endereço ?auto=1', autoGuide: 'Grave assim que abrir — adicione este endereço a Atalhos, Tocar Atrás ou Siri no iPhone.' },
+    it:      { listen: 'Ascolta', stop: 'Ferma', no: 'La lettura ad alta voce non è disponibile in questa schermata. Usa la versione web.', quickBtn: 'Tocca una volta per iniziare a registrare', quickNote: 'L’avvio automatico è stato bloccato. Premi una volta il pulsante per iniziare subito a registrare.', quickClose: 'Chiudi', autoCopy: 'Copia indirizzo ?auto=1', autoGuide: 'Registra appena si apre — aggiungi questo indirizzo a Comandi rapidi, Tocca il retro o Siri su iPhone.' },
+    ru:      { listen: 'Прослушать', stop: 'Стоп', no: 'Чтение вслух недоступно на этом экране. Используйте веб-версию.', quickBtn: 'Одно касание — и запись началась', quickNote: 'Автозапуск заблокирован. Нажмите кнопку один раз, чтобы сразу начать запись.', quickClose: 'Закрыть', autoCopy: 'Копировать адрес ?auto=1', autoGuide: 'Запись сразу при открытии — добавьте этот адрес в Команды, Касание сзади или Siri на iPhone.' },
+    ar:      { listen: 'استماع', stop: 'إيقاف', no: 'القراءة الصوتية غير متاحة في هذه الشاشة. استخدم نسخة الويب.', quickBtn: 'المسة واحدة لبدء التسجيل فورًا', quickNote: 'تم حظر البدء التلقائي. اضغط الزر مرة واحدة لبدء التسجيل فورًا.', quickClose: 'إغلاق', autoCopy: 'نسخ عنوان ?auto=1', autoGuide: 'سجّل فور الفتح — أضف هذا العنوان إلى الاختصارات أو النقر على الظهر أو Siri على iPhone.' },
+    hi:      { listen: 'सुनें', stop: 'रोकें', no: 'इस स्क्रीन पर आवाज़ में पढ़ना उपलब्ध नहीं है। कृपया वेब संस्करण का उपयोग करें।', quickBtn: 'एक टैप में रिकॉर्डिंग शुरू करें', quickNote: 'ऑटो-स्टार्ट रुक गया है। बटन को एक बार दबाएँ और तुरंत रिकॉर्डिंग शुरू करें।', quickClose: 'बंद करें', autoCopy: '?auto=1 पता कॉपी करें', autoGuide: 'खुलते ही रिकॉर्ड करें — इस पते को iPhone शॉर्टकट, बैक टैप या Siri में जोड़ें।' },
+    mn:      { listen: 'Дуугаар сонсох', stop: 'Зогсоох', no: 'Энэ дэлгэц дээр дуугаар унших боломжгүй. Вэб хувилбарыг ашиглана уу.', quickBtn: 'Нэг товшилтоор шууд бичлэг эхлүүлэх', quickNote: 'Автомат эхлэл блоклогдсон. Товчийг нэг удаа дарвал бичлэг тэр даруй эхэлнэ.', quickClose: 'Хаах', autoCopy: '?auto=1 хаягийг хуулах', autoGuide: 'Нээгдэнгүүт шууд бичих — энэ хаягийг iPhone-ийн Товчлол, Арын товшилт эсвэл Siri-д нэмнэ үү.' }
   };
   var VOICE = {
     ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN', 'zh-TW': 'zh-TW',
@@ -2437,6 +2634,22 @@
     for (var i = 0; i < list.length; i++) paint(list[i]);
     var notes = document.querySelectorAll('.vman-note');
     for (var j = 0; j < notes.length; j++) { if (!notes[j].hidden) notes[j].textContent = T().no; }
+    applyAutoText();
+  }
+
+  /* ?auto=1 초고속 녹음 배너·설명서 안내 문구를 현재 언어의 번역 키로 채운다 */
+  function applyAutoText() {
+    var t = T();
+    var tx = document.getElementById('quickRecTx');
+    if (tx) tx.textContent = t.quickBtn;
+    var note = document.getElementById('quickRecNote');
+    if (note) note.textContent = t.quickNote;
+    var close = document.getElementById('quickRecClose');
+    if (close) close.setAttribute('aria-label', t.quickClose);
+    var copy = document.getElementById('autoCopyBtn');
+    if (copy) copy.textContent = t.autoCopy;
+    var gl = document.getElementById('autoGuideLine');
+    if (gl) gl.textContent = t.autoGuide;
   }
 
   function clearTimers() {
