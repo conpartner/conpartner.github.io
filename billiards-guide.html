@@ -963,7 +963,14 @@ var BG_AUDIO = { ball: "UklGRiYfAABXQVZFZm10IBAAAAABAAEAIlYAAESsAAACABAAZGF0YQIf
       }
       return playEl(type, gain, rate);
     }
-    return { play: play, get count() { return count; }, warm: function () { getCtx(); decode('ball'); decode('cush'); } };
+    function warm() {
+      var c = getCtx();
+      if (c) { decode('ball'); decode('cush'); return; }
+      ['ball', 'cush'].forEach(function (t) {          /* iPhone: unlock <audio> elements inside the user gesture */
+        if (!elPool[t]) { try { var a = new Audio('data:audio/wav;base64=' + B64[t]); a.preload = 'auto'; a.load(); elPool[t] = [a]; } catch (e) {} }
+      });
+    }
+    return { play: play, get count() { return count; }, warm: warm };
   })();
   window.BG_SFX = SFX;
 
