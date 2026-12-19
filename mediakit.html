@@ -591,6 +591,17 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 #mn-app .mn-tabbar,#mn-app .mn-fs-bar{top:var(--cb-h) !important;}
 </style>
 <script src="assets/analytics.js?v=20261218" defer></script>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.chev svg{width:16px !important;height:16px !important;display:block !important}
+.chev svg path{stroke-width:3 !important}
+.card.open > .tg-head .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.subtg.open > .tg-head .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+@media (max-width:359px){.chev{width:26px !important;height:26px !important;min-width:26px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 <div class="page">
@@ -669,7 +680,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1">
         <span class="tg-idx">01</span>
         <span class="tg-t" data-i18n="t1">스튜디오 소개</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-1"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="s1lead">AI 비서 피클을 실제 업무에 쓰는 방법을 다루는 1인 스튜디오입니다. 기능 소개가 아니라, 가게와 사무실에서 겪는 일을 말 한마디로 처리하는 과정을 남깁니다.</p>
@@ -678,7 +689,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="subtg tg" data-sec="s1a">
           <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1a">
             <span class="tg-t" data-i18n="n1h">누구에게 말하는가</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sec-1a"><div class="tg-in"><div class="tg-pad">
             <p data-i18n="n1b">혼자 장사하는 소상공인, 직원 없이 굴러가는 1인 기업, 도구보다 결과를 원하는 중장년 실무자입니다. 오늘 저녁에 바로 쓸 한 가지를 보여 줍니다.</p>
@@ -688,7 +699,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="subtg tg" data-sec="s1b">
           <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1b">
             <span class="tg-t" data-i18n="n2h">어떻게 만드는가</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sec-1b"><div class="tg-in"><div class="tg-pad">
             <p data-i18n="n2b">기획부터 대본·이미지·음성·편집까지 AI 도구를 쓰고, 완성본은 사람이 확인한 뒤 게시합니다. 영상에는 AI 생성 고지, 협찬 콘텐츠에는 협찬 표기를 넣습니다.</p>
@@ -698,7 +709,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="subtg tg" data-sec="s1c">
           <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1c">
             <span class="tg-t" data-i18n="n3h">협업 원칙</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sec-1c"><div class="tg-in"><div class="tg-pad">
             <p class="pr"><b data-i18n="p1t">과장하지 않습니다</b><span data-i18n="p1d">수치와 기능은 실제로 확인한 것만 씁니다.</span></p>
@@ -715,7 +726,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-2">
         <span class="tg-idx">02</span>
         <span class="tg-t" data-i18n="t2">운영 채널 — 3축 집중</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-2"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="s2lead">동영상 유입은 유튜브·인스타그램·페이스북 3축에 집중하고, 틱톡·X·당근은 보조 채널로, 카카오톡 채널은 도구 링크·혜택·안내 중심으로 운영합니다. 네이버 밴드는 신규 영상 게시를 중단하고 기존 글만 보관합니다. 모두 공개 채널이며 아래 주소에서 바로 확인할 수 있습니다.</p>
@@ -781,7 +792,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-3">
         <span class="tg-idx">03</span>
         <span class="tg-t" data-i18n="t3">콘텐츠 라인업 EP.01~07</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-3"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="s3cap">모든 회차는 쇼츠 1편, 카드뉴스 5장, 웹 해설 1편으로 함께 제작했습니다.</p>
@@ -844,7 +855,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-4">
         <span class="tg-idx">04</span>
         <span class="tg-t" data-i18n="t4">협업 패키지</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-4"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="s4lead">초기 런칭 파트너 우대 조건으로 시작합니다. 모든 상품은 협의 후 견적서로 확정합니다.</p>
@@ -889,7 +900,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-5">
         <span class="tg-idx">05</span>
         <span class="tg-t" data-i18n="t5">진행 절차</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-5"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="s5lead">네 단계로 진행하며, 게시 전에 완성본을 확인받습니다.</p>
@@ -907,7 +918,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-6">
         <span class="tg-idx">06</span>
         <span class="tg-t" data-i18n="t6">문의 및 추천 링크</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-6"><div class="tg-in"><div class="tg-pad">
         <div class="contact">

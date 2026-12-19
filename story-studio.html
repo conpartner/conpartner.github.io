@@ -318,6 +318,20 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
 
 @media (prefers-reduced-motion: reduce){ *{transition:none !important;animation:none !important} }
 </style>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.chev svg{width:16px !important;height:16px !important;display:block !important}
+.chev svg path{stroke-width:3 !important}
+.arw{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.arw svg{width:16px !important;height:16px !important;display:block !important}
+.arw svg path{stroke-width:3 !important}
+.tg.open .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.man[data-open="1"] .manh .arw{transform:rotate(180deg) !important;background:#EA580C !important;}
+@media (max-width:359px){.chev,.arw{width:26px !important;height:26px !important;min-width:26px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -381,7 +395,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s1">
         <span class="tg-idx">STEP 1</span>
         <span class="tg-sub"><span class="tg-t">한 줄 로그라인 &amp; 결말 고정</span><span class="tg-s">장르 · 빈칸 로그라인 빌더 · 결말 방향 메모</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s1"><div class="tg-in"><div class="tg-pad">
         <p class="lead">장르를 고르고 네 칸만 채우면 한 줄 로그라인이 완성됩니다. 결말을 먼저 적어 두면 쓰는 동안 길을 잃지 않아요.</p>
@@ -417,7 +431,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s2">
         <span class="tg-idx">STEP 2</span>
         <span class="tg-sub"><span class="tg-t">핵심 인물 3명 &amp; 회차 뼈대</span><span class="tg-s">주인공·조력자·대립자 카드 · 회차 목차(기·승·전·결)</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s2"><div class="tg-in"><div class="tg-pad">
         <p class="lead">주인공·조력자·대립자를 카드로 고정해 두면 모든 회차에서 같은 얼굴과 말투로 쓸 수 있어요. 외모 특징 2가지는 웹툰 콘티의 이미지 프롬프트에 그대로 들어갑니다.</p>
@@ -434,7 +448,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s3">
         <span class="tg-idx">STEP 3</span>
         <span class="tg-sub"><span class="tg-t">소설 집필 스튜디오 — 세부 도우미</span><span class="tg-s">장면(S#) 조립기 · 통합 원고 · 글자 수 진행률 · 원칙 자동 체크 3가지</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s3"><div class="tg-in"><div class="tg-pad">
         <div class="epbar">
@@ -474,7 +488,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s4">
         <span class="tg-idx">STEP 4</span>
         <span class="tg-sub"><span class="tg-t">설정집(바이블) 앞뒤 검수</span><span class="tg-s">인물명·외모 특징 일관성 · 미완성 회차 · 빈 칸 자동 점검</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s4"><div class="tg-in"><div class="tg-pad">
         <p class="lead">등록한 인물 이름과 외모 특징이 이 회차 원고에 일관되게 쓰였는지, 빈 칸이나 미완성 회차가 있는지 자동으로 점검합니다. 회차를 바꾸거나 원고를 고치면 바로 다시 계산됩니다.</p>
@@ -488,7 +502,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s5">
         <span class="tg-idx">FINAL</span>
         <span class="tg-sub"><span class="tg-t">최종 변환 · 소설 / 웹툰 콘티 / 영화 시나리오</span><span class="tg-s">📖 소설 보기 · 🎨 웹툰 콘티 · 🎬 영화 시나리오 미리보기와 복사</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s5"><div class="tg-in"><div class="tg-pad">
         <div class="cvbar">
@@ -512,7 +526,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-sb">
         <span class="tg-idx">JSON</span>
         <span class="tg-sub"><span class="tg-t">백업 · 불러오기</span><span class="tg-s">전체 작품을 글로 복사해 두거나, 붙여 넣어 되살립니다</span></span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-sb"><div class="tg-in"><div class="tg-pad">
         <p class="lead">작품 전체를 한 줄의 JSON 글로 복사해 두면 다른 기기나 브라우저에서 그대로 이어 쓸 수 있어요. 불러온 작품은 지금 목록에 더해집니다.</p>
@@ -535,7 +549,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
         <span class="man-t">사용 설명서 · Q&amp;A</span>
         <span class="man-s">3단계 사용법과 자주 묻는 질문</span>
       </span>
-      <span class="arw" aria-hidden="true">▾</span>
+      <span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="manb" id="manPanel">
       <ol class="steps">

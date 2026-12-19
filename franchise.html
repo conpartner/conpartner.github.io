@@ -371,6 +371,20 @@ input::selection, textarea::selection,
 input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px solid var(--caret-ring); outline-offset: 1px; }
 </style>
 <script src="assets/analytics.js?v=20261218" defer></script>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.chev svg{width:16px !important;height:16px !important;display:block !important}
+.chev svg path{stroke-width:3 !important}
+.card.open > .tg-head .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+@media (max-width:359px){.chev{width:26px !important;height:26px !important;min-width:26px !important}}
+.faq summary{padding-right:52px !important}
+.faq summary::after{content:"" !important;position:absolute !important;right:12px !important;top:50% !important;width:28px !important;height:28px !important;margin-top:-14px !important;border-radius:50% !important;background:#1C2D46 url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5 12 15.5 18 9.5'/%3E%3C/svg%3E") center/16px 16px no-repeat !important;color:transparent !important;font-size:0 !important;line-height:1 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;transform:none !important;transition:transform .18s ease,background-color .18s ease !important;}
+.faq details[open] summary::after{content:"" !important;transform:rotate(180deg) !important;background-color:#EA580C !important;}
+@media (max-width:359px){.faq summary::after{width:26px !important;height:26px !important;margin-top:-13px !important;background-size:15px 15px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 <a class="skip" href="#apply">상담 신청서로 바로 가기</a>
@@ -434,7 +448,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="story-b">
         <span class="tg-idx">01</span>
         <span class="tg-t" data-i18n="s1.title">브랜드 스토리 — 15년, 매일 만들어 온 생활약차</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="story-b"><div class="tg-in"><div class="tg-pad">
         <h3 class="sub" data-i18n="s1.sub1">생활약차란</h3>
@@ -470,7 +484,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="case-b">
         <span class="tg-idx">02</span>
         <span class="tg-t" data-i18n="s2.title">실제 입점 사례 — 마농코히 · Misty 수제차 · 커피말고 Tea · 커피향기</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="case-b"><div class="tg-in"><div class="tg-pad">
         <h3 class="sub" data-i18n="s2.sub1">카페 마농코히 — 부천 까치울역 인근</h3>
@@ -544,7 +558,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="tracks-b">
         <span class="tg-idx">03</span>
         <span class="tg-t" data-i18n="s3.title">두 가지 파트너십 트랙 — 물품공급 샵인샵 / 단독 공방·찻집</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="tracks-b"><div class="tg-in"><div class="tg-pad">
         <p class="txt" data-i18n="s3.lead">성격이 다른 두 가지입니다. 가맹 계약이 아닌 물품 공급 제휴와, 가맹사업법 절차를 거치는 단독 개설을 섞지 않고 따로 적었습니다.</p>
@@ -586,7 +600,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="products-b">
         <span class="tg-idx">04</span>
         <span class="tg-t" data-i18n="s4.title">대표 상품과 본점 판매가</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="products-b"><div class="tg-in"><div class="tg-pad">
         <p class="txt" data-i18n="s4.lead">본점 메뉴판(2026년 10월 21일)과 제품 목록에 적힌 실제 판매가입니다. 파트너 매장은 이 제품을 공급받아 자기 매장 가격으로 팔 수 있습니다.</p>
@@ -678,7 +692,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="support-b">
         <span class="tg-idx">05</span>
         <span class="tg-t" data-i18n="s5.title">피클 스튜디오 AI 비서 지원 — 가맹점 도구함</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="support-b"><div class="tg-in"><div class="tg-pad">
         <p class="txt" data-i18n="s5.p1">입점·가맹 매장에는 피클 스튜디오의 소상공인 전용 도구함을 기본으로 열어 드립니다. 지출일기와 수입일기로 장부를 정리하고, 메뉴판·배너·홍보 문안을 말로 시켜 만드는 도구들입니다.</p>
@@ -706,7 +720,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="steps-b">
         <span class="tg-idx">06</span>
         <span class="tg-t" data-i18n="s6.title">상담 진행 절차</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="steps-b"><div class="tg-in"><div class="tg-pad">
         <ol class="steps">
@@ -735,7 +749,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="faq-b">
         <span class="tg-idx">07</span>
         <span class="tg-t" data-i18n="s7.title">자주 묻는 질문</span>
-        <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="faq-b"><div class="tg-in"><div class="tg-pad">
         <div class="faq">

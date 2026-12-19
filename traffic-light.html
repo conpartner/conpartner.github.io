@@ -889,6 +889,22 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 #mn-app .mn-tabbar,#mn-app .mn-fs-bar{top:var(--cb-h) !important;}
 </style>
 <script src="assets/analytics.js?v=20261218" defer></script>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.chev svg{width:16px !important;height:16px !important;display:block !important}
+.chev svg path{stroke-width:3 !important}
+.man-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.man-chev svg{width:16px !important;height:16px !important;display:block !important}
+.man-chev svg path{stroke-width:3 !important}
+.card.open .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.subtg.open .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.man[data-open="1"] .man-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.card.open .subtg:not(.open) .chev{transform:none !important;background:#1C2D46 !important;}
+@media (max-width:359px){.chev,.man-chev{width:26px !important;height:26px !important;min-width:26px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 <div class="page">
@@ -1070,7 +1086,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1">
         <span class="tg-idx">01</span>
         <span class="tg-t" data-i18n="t1Head">판정 근거</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-1"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="t1Intro">100점을 네 항목으로 나눠 계산합니다. 어디서 깎였는지 그대로 보여 줍니다.</p>
@@ -1082,7 +1098,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="subtg tg">
           <button class="tg-head" type="button" aria-expanded="false" aria-controls="sub-1a">
             <span class="tg-t" data-i18n="stdHead">판정 기준표</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sub-1a"><div class="tg-in"><div class="tg-pad">
             <table class="std">
@@ -1099,7 +1115,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="subtg tg">
           <button class="tg-head" type="button" aria-expanded="false" aria-controls="sub-1b">
             <span class="tg-t" data-i18n="srcHead">데이터 출처·기준일·표본</span>
-            <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sub-1b"><div class="tg-in"><div class="tg-pad">
             <p data-i18n="srcL1">출처 행정안전부 식품 일반음식점 인허가(15154916)</p>
@@ -1115,7 +1131,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-2">
         <span class="tg-idx">02</span>
         <span class="tg-t" data-i18n="t2Head">최근 12개월 개업·폐업 추이</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-2"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="t2Intro">월별로 몇 곳이 열고 닫았는지, 누적 순증이 어떻게 움직였는지 봅니다.</p>
@@ -1145,7 +1161,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-3">
         <span class="tg-idx">03</span>
         <span class="tg-t" data-i18n="t3Head">반경 내 최근 폐업 업소</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-3"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="t3Intro">최근 12개월 안에 문을 닫은 동종 업소입니다. 상호·업종·일자만 보여 줍니다.</p>
@@ -1162,7 +1178,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-4">
         <span class="tg-idx">04</span>
         <span class="tg-t" data-i18n="t4Head">그래서 어떻게 할까</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-4"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="t4Intro">신호에 맞춰 지금 할 일 세 가지와 바로 쓰는 도구를 붙였습니다.</p>
@@ -1201,7 +1217,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-5">
         <span class="tg-idx">05</span>
         <span class="tg-t" data-i18n="t5Head">데이터 출처·한계·개인정보</span>
-        <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-5"><div class="tg-in"><div class="tg-pad">
         <p class="lead" data-i18n="t5Intro">쓰는 데이터와 쓰지 않는 데이터를 그대로 적습니다.</p>

@@ -3933,6 +3933,67 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 }
 </style>
 <script src="assets/analytics.js?v=20261218" defer></script>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.tl-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.tl-chev svg{width:16px !important;height:16px !important;display:block !important}
+.tl-chev svg path{stroke-width:3 !important}
+#tl-app .tl-card.tl-open .tl-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+#tl-app .tl-subtg.tl-open .tl-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+#tl-app .tl-card.tl-open .tl-subtg:not(.tl-open) .tl-chev{transform:none !important;background:#1C2D46 !important;}
+.mr-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.mr-chev svg{width:16px !important;height:16px !important;display:block !important}
+.mr-chev svg path{stroke-width:3 !important}
+#mr-app .mr-card.mr-open .mr-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+#mr-app .mr-subtg.mr-open .mr-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.inc-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.inc-chev svg{width:16px !important;height:16px !important;display:block !important}
+.inc-chev svg path{stroke-width:3 !important}
+#inc-app .inc-tg.inc-open .inc-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+#inc-app .inc-homescreen.inc-open .inc-hs-head .inc-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.inc-tg-head > .inc-chev{order:10 !important;}
+.inc-tg-head > .inc-tg-t{flex:1 1 auto !important;}
+.exp-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.exp-chev svg{width:16px !important;height:16px !important;display:block !important}
+.exp-chev svg path{stroke-width:3 !important}
+#exp-app .exp-tg.exp-open .exp-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+#exp-app .exp-homescreen.exp-open .exp-hs-head .exp-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.exp-tg-head > .exp-chev{order:10 !important;}
+.exp-tg-head > .exp-tg-t{flex:1 1 auto !important;}
+.uc-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.uc-chev svg{width:16px !important;height:16px !important;display:block !important}
+.uc-chev svg path{stroke-width:3 !important}
+.rn-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.rn-chev svg{width:16px !important;height:16px !important;display:block !important}
+.rn-chev svg path{stroke-width:3 !important}
+.bk-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.bk-chev svg{width:16px !important;height:16px !important;display:block !important}
+.bk-chev svg path{stroke-width:3 !important}
+.sh-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.sh-chev svg{width:16px !important;height:16px !important;display:block !important}
+.sh-chev svg path{stroke-width:3 !important}
+.man-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.man-chev svg{width:16px !important;height:16px !important;display:block !important}
+.man-chev svg path{stroke-width:3 !important}
+.uc-step[open]>summary .uc-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.rn-step[open]>summary .rn-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.rn-src[open]>summary .rn-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.bk[data-open="1"] .bk-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.sh[data-open="1"] .sh-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.man[data-open="1"] .man-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+.mn-std-chevbtn{width:28px !important;height:28px !important;min-width:28px !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:#1C2D46 !important;color:#fff !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;transition:transform .18s ease,background-color .18s ease !important;}
+.mn-std-chevbtn svg{width:16px !important;height:16px !important;display:block !important}
+.mn-std-chevbtn svg path{stroke-width:3 !important}
+.mn-std-chevbtn[aria-expanded="true"]{background:#EA580C !important;transform:none !important}
+.mn-std-chevbtn[aria-expanded="true"] svg{transform:rotate(180deg) !important}
+.mn-std-tgh .mn-std-chev{width:28px !important;height:28px !important;min-width:28px !important}
+.tkcb-chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border:0 !important;border-radius:50% !important;background:#1C2D46 !important;margin:0 !important;padding:0 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;transform:none !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;transition:transform .18s ease,background-color .18s ease !important;}
+.tkcb-chev::after{content:"" !important;width:16px !important;height:16px !important;background:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5 12 15.5 18 9.5'/%3E%3C/svg%3E") center/16px 16px no-repeat !important;display:block !important;}
+.tkcb-qa-item[open] .tkcb-chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+@media (max-width:359px){.tl-chev,.mr-chev,.inc-chev,.exp-chev,.uc-chev,.rn-chev,.bk-chev,.sh-chev,.man-chev,.mn-std-chevbtn,.tkcb-chev{width:26px !important;height:26px !important;min-width:26px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 
@@ -6816,7 +6877,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sec-1">
         <span class="tl-tg-idx">01</span>
         <span class="tl-tg-t" data-i18n-tl="t1Head">판정 근거</span>
-        <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tl-tg-body" id="tl-sec-1"><div class="tl-tg-in"><div class="tl-tg-pad">
         <p class="tl-lead" data-i18n-tl="t1Intro">100점을 네 항목으로 나눠 계산합니다. 어디서 깎였는지 그대로 보여 줍니다.</p>
@@ -6828,7 +6889,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="tl-subtg tl-tg">
           <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sub-1a">
             <span class="tl-tg-t" data-i18n-tl="stdHead">판정 기준표</span>
-            <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tl-tg-body" id="tl-sub-1a"><div class="tl-tg-in"><div class="tl-tg-pad">
             <table class="tl-std">
@@ -6845,7 +6906,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="tl-subtg tl-tg">
           <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sub-1b">
             <span class="tl-tg-t" data-i18n-tl="srcHead">데이터 출처·기준일·표본</span>
-            <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tl-tg-body" id="tl-sub-1b"><div class="tl-tg-in"><div class="tl-tg-pad">
             <p data-i18n-tl="srcL1">출처 행정안전부 식품 일반음식점 인허가(15154916)</p>
@@ -6861,7 +6922,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sec-2">
         <span class="tl-tg-idx">02</span>
         <span class="tl-tg-t" data-i18n-tl="t2Head">최근 12개월 개업·폐업 추이</span>
-        <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tl-tg-body" id="tl-sec-2"><div class="tl-tg-in"><div class="tl-tg-pad">
         <p class="tl-lead" data-i18n-tl="t2Intro">월별로 몇 곳이 열고 닫았는지, 누적 순증이 어떻게 움직였는지 봅니다.</p>
@@ -6891,7 +6952,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sec-3">
         <span class="tl-tg-idx">03</span>
         <span class="tl-tg-t" data-i18n-tl="t3Head">반경 내 최근 폐업 업소</span>
-        <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tl-tg-body" id="tl-sec-3"><div class="tl-tg-in"><div class="tl-tg-pad">
         <p class="tl-lead" data-i18n-tl="t3Intro">최근 12개월 안에 문을 닫은 동종 업소입니다. 상호·업종·일자만 보여 줍니다.</p>
@@ -6908,7 +6969,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sec-4">
         <span class="tl-tg-idx">04</span>
         <span class="tl-tg-t" data-i18n-tl="t4Head">그래서 어떻게 할까</span>
-        <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tl-tg-body" id="tl-sec-4"><div class="tl-tg-in"><div class="tl-tg-pad">
         <p class="tl-lead" data-i18n-tl="t4Intro">신호에 맞춰 지금 할 일 세 가지와 바로 쓰는 도구를 붙였습니다.</p>
@@ -6947,7 +7008,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="tl-tg-head" type="button" aria-expanded="false" aria-controls="tl-sec-5">
         <span class="tl-tg-idx">05</span>
         <span class="tl-tg-t" data-i18n-tl="t5Head">데이터 출처·한계·개인정보</span>
-        <svg class="tl-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="tl-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tl-tg-body" id="tl-sec-5"><div class="tl-tg-in"><div class="tl-tg-pad">
         <p class="tl-lead" data-i18n-tl="t5Intro">쓰는 데이터와 쓰지 않는 데이터를 그대로 적습니다.</p>
@@ -7222,7 +7283,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sec-1">
         <span class="mr-tg-idx">01</span>
         <span class="mr-tg-t" data-i18n-mr="t1Head">반경 내 시장 분석</span>
-        <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="mr-tg-body" id="mr-sec-1"><div class="mr-tg-in"><div class="mr-tg-pad">
         <p class="mr-lead" data-i18n-mr="t1Intro">반경 안 총 점포·동종 경쟁·배후 인구·추정 매출을 요약하고, 언제 누가 오는지 보여 줍니다.</p>
@@ -7294,7 +7355,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="mr-subtg mr-tg" data-sub="src">
           <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sub-src">
             <span class="mr-tg-t" data-i18n-mr="srcT">데이터 출처와 한계</span>
-            <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="mr-tg-body" id="mr-sub-src"><div class="mr-tg-in"><div class="mr-tg-pad">
             <p data-i18n-mr="srcNow">지금은 예시/시뮬레이션 데이터입니다. 서울 주요 상권 실측 요약과 입력값으로 계산합니다.</p>
@@ -7307,7 +7368,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
         <div class="mr-subtg mr-tg" data-sub="surv">
           <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sub-surv">
             <span class="mr-tg-t" data-i18n-mr="surT">지역 데이터 출처 &amp; 전국 개·폐업 생존율</span>
-            <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="mr-tg-body" id="mr-sub-surv"><div class="mr-tg-in"><div class="mr-tg-pad">
             <p data-i18n-mr="surIntro">전국 어디서든 주소·동 이름만으로 개업·폐업·생존율을 예시 데이터로 계산합니다. 반경 안 동종 점포가 20곳 미만이면 행정동·시군구 기준으로 넓혀 보여 줍니다.</p>
@@ -7339,7 +7400,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sec-2">
         <span class="mr-tg-idx">02</span>
         <span class="mr-tg-t" data-i18n-mr="t2Head">우리 가게 경쟁력 진단</span>
-        <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="mr-tg-body" id="mr-sec-2"><div class="mr-tg-in"><div class="mr-tg-pad">
         <p class="mr-lead" data-i18n-mr="t2Intro">상권 데이터와 입력한 조건, 자가 체크 4문항을 교차해 100점 만점으로 진단합니다.</p>
@@ -7409,7 +7470,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sec-3">
         <span class="mr-tg-idx">03</span>
         <span class="mr-tg-t" data-i18n-mr="t3Head">후보 입지 비교</span>
-        <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="mr-tg-body" id="mr-sec-3"><div class="mr-tg-in"><div class="mr-tg-pad">
         <p class="mr-lead" data-i18n-mr="t3Intro">최대 3곳까지 저장해 경쟁 점포·배후 인구·종합 점수를 나란히 비교합니다.</p>
@@ -7430,7 +7491,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <button class="mr-tg-head" type="button" aria-expanded="false" aria-controls="mr-sec-4">
         <span class="mr-tg-idx">04</span>
         <span class="mr-tg-t" data-i18n-mr="t4Head">맞춤 연계 솔루션</span>
-        <svg class="mr-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="mr-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="mr-tg-body" id="mr-sec-4"><div class="mr-tg-in"><div class="mr-tg-pad">
         <p class="mr-lead" data-i18n-mr="t4Intro">진단에서 약한 항목에 맞는 피클 스튜디오 도구와 지원금을 바로 연결합니다.</p>
@@ -7638,7 +7699,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <div class="inc-card-in">
         <div class="inc-tg" data-sec="entry">
           <button class="inc-tg-head inc-lead" type="button" aria-expanded="false" aria-controls="inc-sec-entry">
-            <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             <span class="inc-tg-t" data-i18n-inc="entryHead">매출 기록</span>
           </button>
           <div class="inc-tg-body" id="inc-sec-entry"><div class="inc-tg-in"><div class="inc-tg-pad">
@@ -7647,7 +7708,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 1. 품목과 금액 -->
           <div class="inc-tg" data-sec="s1">
             <button class="inc-tg-head" type="button" aria-expanded="false" aria-controls="inc-sec-s1">
-              <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="inc-tg-t" data-i18n-inc="sec1">매출 품목과 금액</span>
               <span class="inc-tg-meta" data-i18n-inc="sec1Meta">필수</span>
             </button>
@@ -7658,7 +7719,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
                 <div class="inc-pickwrap" id="inc-pickWrap">
                   <button class="inc-pick inc-ph" id="inc-itemPick" type="button" aria-expanded="false">
                     <span class="inc-pv" id="inc-itemPickVal" data-i18n-inc="pickPlaceholder">품목 선택</span>
-                    <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
                   </button>
                   <div class="inc-picklist" id="inc-itemList" hidden></div>
                 </div>
@@ -7730,7 +7791,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 2. 매출 주기 -->
           <div class="inc-tg" data-sec="s2">
             <button class="inc-tg-head" type="button" aria-expanded="false" aria-controls="inc-sec-s2">
-              <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="inc-tg-t" data-i18n-inc="sec2">매출 주기</span>
               <span class="inc-tg-meta" id="inc-cycleMeta" data-i18n-inc="cycleIrr">비정기</span>
             </button>
@@ -7762,7 +7823,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 3. 매출 구분과 입금 -->
           <div class="inc-tg" data-sec="s3">
             <button class="inc-tg-head" type="button" aria-expanded="false" aria-controls="inc-sec-s3">
-              <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="inc-tg-t" data-i18n-inc="sec3">매출 구분과 입금</span>
               <span class="inc-tg-meta" id="inc-useMeta" data-i18n-inc="paidDone">입금 완료</span>
             </button>
@@ -7795,7 +7856,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 4. 메모 -->
           <div class="inc-tg" data-sec="s4">
             <button class="inc-tg-head" type="button" aria-expanded="false" aria-controls="inc-sec-s4">
-              <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="inc-tg-t" data-i18n-inc="sec4">메모</span>
               <span class="inc-tg-meta" data-i18n-inc="sec4Meta">선택</span>
             </button>
@@ -7831,7 +7892,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <div class="inc-card-in">
         <div class="inc-tg" data-sec="stats">
           <button class="inc-tg-head" type="button" aria-expanded="false" aria-controls="inc-sec-stats">
-            <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             <span class="inc-tg-t" data-i18n-inc="statsHead">통계</span>
             <span class="inc-tg-meta" id="inc-statsMeta">–</span>
           </button>
@@ -7938,7 +7999,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     <button class="inc-hs-head" id="inc-hsToggle" type="button" aria-expanded="false" aria-controls="inc-hsBody">
       <span class="inc-hs-ic" aria-hidden="true">📲</span>
       <span class="inc-hs-t" data-i18n-inc="homeTipBtn">스마트폰 홈 화면에 앱처럼 추가하기</span>
-      <svg class="inc-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="inc-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="inc-hs-body" id="inc-hsBody" hidden>
       <ol class="inc-hs-steps">
@@ -8117,7 +8178,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <div class="exp-card-in">
         <div class="exp-tg" data-sec="entry">
           <button class="exp-tg-head exp-lead" type="button" aria-expanded="false" aria-controls="exp-sec-entry">
-            <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             <span class="exp-tg-t" data-i18n-exp="entryHead">지출 기록</span>
           </button>
           <div class="exp-tg-body" id="exp-sec-entry"><div class="exp-tg-in"><div class="exp-tg-pad">
@@ -8126,7 +8187,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 1. 품목과 금액 -->
           <div class="exp-tg" data-sec="s1">
             <button class="exp-tg-head" type="button" aria-expanded="false" aria-controls="exp-sec-s1">
-              <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="exp-tg-t" data-i18n-exp="sec1">지출 품목과 금액</span>
               <span class="exp-tg-meta" data-i18n-exp="sec1Meta">필수</span>
             </button>
@@ -8137,7 +8198,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
                 <div class="exp-pickwrap" id="exp-pickWrap">
                   <button class="exp-pick exp-ph" id="exp-itemPick" type="button" aria-expanded="false">
                     <span class="exp-pv" id="exp-itemPickVal" data-i18n-exp="pickPlaceholder">품목 선택</span>
-                    <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
                   </button>
                   <div class="exp-picklist" id="exp-itemList" hidden></div>
                 </div>
@@ -8225,7 +8286,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 2. 주기 -->
           <div class="exp-tg" data-sec="s2">
             <button class="exp-tg-head" type="button" aria-expanded="false" aria-controls="exp-sec-s2">
-              <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="exp-tg-t" data-i18n-exp="sec2">지출 주기</span>
               <span class="exp-tg-meta" id="exp-cycleMeta" data-i18n-exp="cycleIrr">비정기</span>
             </button>
@@ -8257,7 +8318,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 3. 목적과 용도 -->
           <div class="exp-tg" data-sec="s3">
             <button class="exp-tg-head" type="button" aria-expanded="false" aria-controls="exp-sec-s3">
-              <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="exp-tg-t" data-i18n-exp="sec3">지출 목적과 용도</span>
               <span class="exp-tg-meta" id="exp-useMeta" data-i18n-exp="usePersonal">개인용 지출</span>
             </button>
@@ -8281,7 +8342,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
           <!-- 4. 메모 -->
           <div class="exp-tg" data-sec="s4">
             <button class="exp-tg-head" type="button" aria-expanded="false" aria-controls="exp-sec-s4">
-              <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
               <span class="exp-tg-t" data-i18n-exp="sec4">메모</span>
               <span class="exp-tg-meta" data-i18n-exp="sec4Meta">선택</span>
             </button>
@@ -8314,7 +8375,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
       <div class="exp-card-in">
         <div class="exp-tg" data-sec="stats">
           <button class="exp-tg-head" type="button" aria-expanded="false" aria-controls="exp-sec-stats">
-            <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
             <span class="exp-tg-t" data-i18n-exp="statsHead">통계</span>
             <span class="exp-tg-meta" id="exp-statsMeta">–</span>
           </button>
@@ -8413,7 +8474,7 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
     <button class="exp-hs-head" id="exp-hsToggle" type="button" aria-expanded="false" aria-controls="exp-hsBody">
       <span class="exp-hs-ic" aria-hidden="true">📲</span>
       <span class="exp-hs-t" data-i18n-exp="homeTipBtn">스마트폰 홈 화면에 앱처럼 추가하기</span>
-      <svg class="exp-chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="exp-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="exp-hs-body" id="exp-hsBody" hidden>
       <ol class="exp-hs-steps">

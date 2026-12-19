@@ -274,6 +274,18 @@ footer p + p{margin-top:5px}
 }
 .toplink.on{display:block}
 </style>
+<!-- toggle-badge-std:start -->
+<style id="toggle-badge-std">
+/* 2026-12-19 토글 버튼 단일 표준 — 28px 원형 배지 · 닫힘 #1C2D46 · 열림 #EA580C · 180° 회전 */
+.chev{flex:0 0 auto !important;width:28px !important;height:28px !important;min-width:28px !important;border-radius:50% !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;background:#1C2D46 !important;color:#fff !important;border:0 !important;box-shadow:0 2px 6px rgba(16,24,39,.16) !important;line-height:1 !important;padding:0 !important;margin:0 !important;transition:transform .18s ease,background-color .18s ease !important;}
+.chev svg{width:16px !important;height:16px !important;display:block !important}
+.chev svg path{stroke-width:3 !important}
+.tg-head > .chev{order:10 !important;}
+.tg-head > .tg-t{flex:1 1 auto !important;}
+.tg.open .chev{transform:rotate(180deg) !important;background:#EA580C !important;}
+@media (max-width:359px){.chev{width:26px !important;height:26px !important;min-width:26px !important}}
+</style>
+<!-- toggle-badge-std:end -->
 </head>
 <body>
 <div class="page">
@@ -398,7 +410,7 @@ footer p + p{margin-top:5px}
 
       <div class="tg" data-sec="g1">
         <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g1">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           <span class="tg-t">이 화면이 보여 주는 숫자</span>
         </button>
         <div class="tg-body" id="sec-g1"><div class="tg-in"><div class="tg-pad">
@@ -409,7 +421,7 @@ footer p + p{margin-top:5px}
 
       <div class="tg" data-sec="g2">
         <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g2">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           <span class="tg-t">숫자의 출처와 한계</span>
         </button>
         <div class="tg-body" id="sec-g2"><div class="tg-in"><div class="tg-pad">
@@ -421,7 +433,7 @@ footer p + p{margin-top:5px}
 
       <div class="tg" data-sec="g3">
         <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g3">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           <span class="tg-t">연동할 공공데이터 API 명세</span>
           <span class="tg-meta">3종</span>
         </button>
@@ -448,7 +460,7 @@ footer p + p{margin-top:5px}
 
       <div class="tg" data-sec="g4">
         <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g4">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           <span class="tg-t">계약 전에 확인할 가맹사업법 조항</span>
         </button>
         <div class="tg-body" id="sec-g4"><div class="tg-in"><div class="tg-pad">
@@ -466,7 +478,7 @@ footer p + p{margin-top:5px}
 
       <div class="tg" data-sec="g5">
         <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-g5">
-          <svg class="chev" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           <span class="tg-t">자주 묻는 질문</span>
           <span class="tg-meta">5개</span>
         </button>
