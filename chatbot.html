@@ -2421,7 +2421,7 @@ var T = {
       var tg = document.createElement('span'); tg.className = 'tg';
       tg.textContent = tagLabel(e[2]);
       if (!tg.textContent) tg.hidden = true;
-      var ar = document.createElement('span'); ar.className = 'arw'; ar.textContent = '▾';
+      var ar = document.createElement('span'); ar.className = 'arw'; ar.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg>';
       h.appendChild(qt); h.appendChild(tg); h.appendChild(ar);
       h.addEventListener('click', function () {
         d.setAttribute('data-open', d.getAttribute('data-open') === '1' ? '0' : '1');
