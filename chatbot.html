@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>우리 가게 전용 챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 피클 스튜디오</title>
+<title>챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 피클 스튜디오</title>
 <meta name="description" content="가게 정보 다섯 칸만 넣으면 손님용 챗봇이 3분 만에 완성됩니다. 업종 템플릿, 붙여넣기·음성 자동 정리, 손님용 링크와 QR까지 서버 없이 무료로 만드세요.">
 <meta name="author" content="피클 스튜디오 (Pickle Studio)">
 <link rel="canonical" href="https://conpartner.github.io/chatbot.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
-<meta property="og:title" content="우리 가게 전용 챗봇 만들기 | 3분 완성">
+<meta property="og:title" content="챗봇 만들기 | 3분 완성">
 <meta property="og:description" content="가게 정보 다섯 칸으로 손님용 챗봇을 만들고 링크·QR로 바로 배포하세요. 서버비 0원.">
 <meta property="og:url" content="https://conpartner.github.io/chatbot.html">
 <meta property="og:locale" content="ko_KR">
@@ -351,7 +351,7 @@ body[data-mode="guest"]{background:var(--bg)}
 
   <div class="wrap">
     <div class="hero">
-      <h1 class="ttl k" data-i18n="appName">우리 가게 전용 챗봇 만들기</h1>
+      <h1 class="ttl k" data-i18n="appName">챗봇 만들기</h1>
       <p class="sub" data-i18n="tagline">가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다</p>
     </div>
 
@@ -471,7 +471,7 @@ body[data-mode="guest"]{background:var(--bg)}
       <p class="note" data-i18n="ctaNote">유료 세팅입니다. 금액은 상담에서 안내합니다.</p>
     </section>
 
-    <!-- 📖 사용 설명서 · Q&A (미니앱 개발 표준 2-3) -->
+    <!-- 📖 사용 설명서 · Q&A (앱 개발 표준 2-3) -->
     <section class="man" id="man" data-open="0">
       <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
         <span class="man-badge" aria-hidden="true">📖</span>
@@ -1261,7 +1261,7 @@ var LANGS = [
 
 var T = {
   ko: {
-    appName: '우리 가게 전용 챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
+    appName: '챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
     toolbox: '도구함', fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
     step1h: '업종을 고르면 질문과 답변이 바로 채워집니다', step1s: '우리 가게와 다른 시간·메뉴만 고치면 끝입니다.',
@@ -1311,7 +1311,7 @@ var T = {
     del: '삭제', delQ: '이 줄을 지울까요?', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
   en: {
-    appName: 'Make a chatbot for your shop', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
+    appName: 'Create a chatbot', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
     toolbox: 'Toolkit', fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
     step1h: 'Pick your business type and the questions fill in', step1s: 'Then change only the hours and menu that differ from ours.',
@@ -1361,7 +1361,7 @@ var T = {
     del: 'Delete', delQ: 'Delete this line?', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
   ja: {
-    appName: 'うちの店専用チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
+    appName: 'チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
     toolbox: '道具箱', fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
     reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
     step1h: '業種を選ぶと質問と答えがすぐ入ります', step1s: 'うちの店と違う時間とメニューだけ直せば終わりです。',
@@ -1411,7 +1411,7 @@ var T = {
     del: '削除', delQ: 'この行を消しますか？', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
   zh: {
-    appName: '我的店铺专用聊天机器人', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
+    appName: '聊天机器人制作', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
     toolbox: '工具箱', fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
     reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
     step1h: '选择行业，问题和答案立即填好', step1s: '只需改成本店的时间和菜单即可。',
@@ -1461,7 +1461,7 @@ var T = {
     del: '删除', delQ: '要删除这一行吗？', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
   'zh-TW': {
-    appName: '我的店面專用聊天機器人', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
+    appName: '聊天機器人製作', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
     toolbox: '工具箱', fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
     reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
     step1h: '選擇行業，問題與答案立即填好', step1s: '只要改成自家店的時間與菜單就好。',
@@ -1511,7 +1511,7 @@ var T = {
     del: '刪除', delQ: '要刪除這一行嗎？', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
   es: {
-    appName: 'Crea un chatbot para tu local', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
+    appName: 'Crear un chatbot', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
     toolbox: 'Herramientas', fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
     step1h: 'Elige el sector y las preguntas se rellenan solas', step1s: 'Luego cambia solo el horario y el menú que no coincidan.',
@@ -1561,7 +1561,7 @@ var T = {
     del: 'Borrar', delQ: '¿Borrar esta línea?', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
   fr: {
-    appName: 'Créez un chatbot pour votre commerce', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
+    appName: 'Créer un chatbot', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
     toolbox: 'Outils', fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
     step1h: 'Choisissez votre activité et les questions se remplissent', step1s: 'Ne changez ensuite que les horaires et le menu qui diffèrent.',
@@ -1611,7 +1611,7 @@ var T = {
     del: 'Supprimer', delQ: 'Supprimer cette ligne ?', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
   de: {
-    appName: 'Chatbot für dein Geschäft erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
+    appName: 'Chatbot erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
     toolbox: 'Werkzeuge', fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
     step1h: 'Branche wählen und Fragen füllen sich', step1s: 'Danach nur Öffnungszeiten und Karte anpassen, die abweichen.',
@@ -1661,7 +1661,7 @@ var T = {
     del: 'Löschen', delQ: 'Diese Zeile löschen?', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
   vi: {
-    appName: 'Tạo chatbot riêng cho quán', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
+    appName: 'Tạo chatbot', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
     toolbox: 'Hộp công cụ', fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
     reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
     step1h: 'Chọn ngành hàng là câu hỏi được điền ngay', step1s: 'Sau đó chỉ sửa giờ và thực đơn khác với quán mình.',
@@ -1711,7 +1711,7 @@ var T = {
     del: 'Xóa', delQ: 'Xóa dòng này?', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
   th: {
-    appName: 'สร้างแชทบอทสำหรับร้านของคุณ', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
+    appName: 'สร้างแชทบอท', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
     toolbox: 'กล่องเครื่องมือ', fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
     step1h: 'เลือกประเภทธุรกิจ คำถามจะถูกเติมให้ทันที', step1s: 'จากนั้นแก้แค่เวลาและเมนูที่ต่างจากร้านเรา',
@@ -1761,7 +1761,7 @@ var T = {
     del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
   id: {
-    appName: 'Buat chatbot khusus toko Anda', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
+    appName: 'Buat chatbot', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
     toolbox: 'Kotak alat', fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
     step1h: 'Pilih jenis usaha, pertanyaan langsung terisi', step1s: 'Lalu ubah hanya jam dan menu yang berbeda dari toko Anda.',
@@ -1811,7 +1811,7 @@ var T = {
     del: 'Hapus', delQ: 'Hapus baris ini?', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
   pt: {
-    appName: 'Crie um chatbot para o seu negócio', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
+    appName: 'Criar um chatbot', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
     toolbox: 'Ferramentas', fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
     step1h: 'Escolha o ramo e as perguntas são preenchidas', step1s: 'Depois mude só o horário e o menu que forem diferentes.',
@@ -1861,7 +1861,7 @@ var T = {
     del: 'Excluir', delQ: 'Excluir esta linha?', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
   it: {
-    appName: 'Crea un chatbot per il tuo locale', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
+    appName: 'Crea un chatbot', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
     toolbox: 'Strumenti', fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
     reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
     step1h: 'Scegli il settore e le domande si compilano', step1s: 'Poi cambia solo orari e menu diversi dal tuo locale.',
@@ -1911,7 +1911,7 @@ var T = {
     del: 'Elimina', delQ: 'Eliminare questa riga?', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
   ru: {
-    appName: 'Чат-бот для вашего заведения', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
+    appName: 'Создать чат-бота', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
     toolbox: 'Инструменты', fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
     step1h: 'Выберите тип заведения — вопросы заполнятся сразу', step1s: 'Останется поправить только часы и меню, которые отличаются.',
@@ -1961,7 +1961,7 @@ var T = {
     del: 'Удалить', delQ: 'Удалить эту строку?', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
   ar: {
-    appName: 'أنشئ روبوت محادثة لمتجرك', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
+    appName: 'إنشاء روبوت محادثة', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
     toolbox: 'الأدوات', fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
     step1h: 'اختر نوع النشاط فتمتلئ الأسئلة فورًا', step1s: 'بعدها عدّل فقط الساعات والقائمة المختلفة عن متجرك.',
@@ -2011,7 +2011,7 @@ var T = {
     del: 'حذف', delQ: 'حذف هذا السطر؟', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
   hi: {
-    appName: 'अपनी दुकान के लिए चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
+    appName: 'चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
     toolbox: 'टूलबॉक्स', fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
     step1h: 'धंधे का प्रकार चुनें, सवाल तुरंत भर जाते हैं', step1s: 'फिर सिर्फ़ अपनी दुकान के समय और मेन्यू बदलें।',
@@ -2061,7 +2061,7 @@ var T = {
     del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
   mn: {
-    appName: 'Дэлгүүрийнхээ чатботыг хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
+    appName: 'Чатбот хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
     toolbox: 'Хэрэгсэл', fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
     reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',
     step1h: 'Салбараа сонгоход асуултууд шууд бөглөгдөнө', step1s: 'Дараа нь дэлгүүрээсээ ялгаатай цаг, цэсийг л засна.',
