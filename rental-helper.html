@@ -556,6 +556,21 @@ window.addEventListener('unhandledrejection', function (e) { window.__rerr.push(
   }
 
 </style>
+<!-- jump-btn-std:start -->
+<style id="jump-btn-std">
+/* 2026-12-20 개발 표준 2-14 — 상하 이동(Top/Bottom) 꺾쇠 전용 36×36 반투명 원형 버튼
+   글씨 0자 · 꺾쇠 SVG만 · right 8px · bottom calc(14px + safe-area) · gap 6px */
+.jump,.std-jump{position:fixed!important;right:8px!important;left:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}
+.jump .jbtn,.std-jump .std-jb{box-sizing:border-box!important;-webkit-appearance:none!important;appearance:none!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid rgba(28,45,70,.16)!important;background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;color:#1C2D46!important;box-shadow:0 2px 8px rgba(28,45,70,.12)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important;pointer-events:auto!important;-webkit-tap-highlight-color:transparent!important;transition:transform .12s ease,opacity .15s ease,background .15s ease!important}
+.jump .jbtn svg,.std-jump .std-jb svg{width:18px!important;height:18px!important;min-width:18px!important;display:block!important;flex:0 0 auto!important;pointer-events:none!important}
+.jump .jbtn:active,.std-jump .std-jb:active{transform:scale(.93)!important;background:rgba(255,255,255,.96)!important}
+.jump .jbtn[disabled],.std-jump .std-jb[disabled]{opacity:.32!important;cursor:default!important;box-shadow:none!important}
+.jump .jbtn[hidden],.std-jump .std-jb[hidden]{display:none!important}
+.jump .jbtn:focus-visible,.std-jump .std-jb:focus-visible{outline:2px solid #1C2D46!important;outline-offset:2px!important}
+html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!important}
+@media print{.jump,.std-jump{display:none!important}}
+</style>
+<!-- jump-btn-std:end -->
 </head>
 <body>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1156,9 +1171,9 @@ window.addEventListener('unhandledrejection', function (e) { window.__rerr.push(
 <footer class="pf"><span data-i18n="f_text">피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」</span><br /><span data-i18n="f_save">입력한 내용은 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.</span></footer>
 </div>
 
-<div class="jump">
-  <button type="button" id="jumpTop" aria-label="맨 위" data-i18n-aria="g_top">⌃</button>
-  <button type="button" id="jumpBottom" aria-label="맨 아래" data-i18n-aria="g_bottom">⌄</button>
+<div class="jump" id="jump" role="group" aria-label="화면 상하 이동">
+  <button class="jbtn" id="jumpTop" type="button" data-i18n-aria="g_top" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button class="jbtn" id="jumpBottom" type="button" data-i18n-aria="g_bottom" aria-label="맨 아래로" title="맨 아래로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
 
 <div class="modal" id="copyModal" hidden>

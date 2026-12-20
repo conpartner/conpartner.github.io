@@ -881,6 +881,21 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 @media (max-width:359px){.chev,.man-chev{width:26px !important;height:26px !important;min-width:26px !important}}
 </style>
 <!-- toggle-badge-std:end -->
+<!-- jump-btn-std:start -->
+<style id="jump-btn-std">
+/* 2026-12-20 개발 표준 2-14 — 상하 이동(Top/Bottom) 꺾쇠 전용 36×36 반투명 원형 버튼
+   글씨 0자 · 꺾쇠 SVG만 · right 8px · bottom calc(14px + safe-area) · gap 6px */
+.jump,.std-jump{position:fixed!important;right:8px!important;left:auto!important;bottom:calc(14px + env(safe-area-inset-bottom))!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:6px!important;box-sizing:border-box!important}
+.jump .jbtn,.std-jump .std-jb{box-sizing:border-box!important;-webkit-appearance:none!important;appearance:none!important;width:36px!important;height:36px!important;min-width:36px!important;max-width:36px!important;min-height:36px!important;max-height:36px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1px solid rgba(28,45,70,.16)!important;background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important;color:#1C2D46!important;box-shadow:0 2px 8px rgba(28,45,70,.12)!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:0!important;font-size:0!important;line-height:0!important;letter-spacing:0!important;white-space:nowrap!important;overflow:hidden!important;cursor:pointer!important;pointer-events:auto!important;-webkit-tap-highlight-color:transparent!important;transition:transform .12s ease,opacity .15s ease,background .15s ease!important}
+.jump .jbtn svg,.std-jump .std-jb svg{width:18px!important;height:18px!important;min-width:18px!important;display:block!important;flex:0 0 auto!important;pointer-events:none!important}
+.jump .jbtn:active,.std-jump .std-jb:active{transform:scale(.93)!important;background:rgba(255,255,255,.96)!important}
+.jump .jbtn[disabled],.std-jump .std-jb[disabled]{opacity:.32!important;cursor:default!important;box-shadow:none!important}
+.jump .jbtn[hidden],.std-jump .std-jb[hidden]{display:none!important}
+.jump .jbtn:focus-visible,.std-jump .std-jb:focus-visible{outline:2px solid #1C2D46!important;outline-offset:2px!important}
+html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!important}
+@media print{.jump,.std-jump{display:none!important}}
+</style>
+<!-- jump-btn-std:end -->
 </head>
 <body>
 <div class="page">
@@ -1388,14 +1403,8 @@ html{scroll-padding-top:calc(var(--cb-h) + 8px);}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="jump" id="jump" role="group" aria-label="화면 상하 이동">
-  <button class="jbtn" id="jumpTop" type="button" aria-label="맨 위로" title="맨 위로">
-    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 7.8 6 3.8l4 4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span>Top</span>
-  </button>
-  <button class="jbtn" id="jumpBottom" type="button" aria-label="맨 아래로" title="맨 아래로">
-    <span>Bottom</span>
-    <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 4.2 6 8.2l4-4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
+  <button class="jbtn" id="jumpTop" type="button" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  <button class="jbtn" id="jumpBottom" type="button" aria-label="맨 아래로" title="맨 아래로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 </div>
 
 <script>
