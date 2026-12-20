@@ -4174,6 +4174,34 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
   .gctg-lab{font-size:.8rem}
   .gctg-val{max-width:46%;font-size:.68rem;padding:4px 7px}
 }
+/* ── 마감 공고 기본 숨김 (2026-12-20 v2.6) — 2-10 28px 원형 배지 · 하단 접이식 보관 토글 ── */
+.gstatnote{margin:-5px 0 12px;padding:8px 11px;border-radius:11px;background:#F1F5F9;border:1px solid #E2E8F0;font-size:.71rem;font-weight:700;line-height:1.5;color:#475569;word-break:keep-all}
+.gstatnote b{font-family:var(--mono);font-weight:800;color:#9A3412}
+.gclosed{margin:14px 0 0;border:1.5px solid #CBD5E1;border-radius:16px;background:#F8FAFC;overflow:hidden;min-width:0}
+.gclosed > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:54px;-webkit-tap-highlight-color:transparent;background:#F8FAFC}
+.gclosed > summary::-webkit-details-marker{display:none}
+.gclosed > summary::marker{content:""}
+.gclosed > summary::after{content:none !important}
+.gclosed-tt{flex:1 1 auto;min-width:0;font-size:.86rem;font-weight:800;color:var(--ink);line-height:1.35;overflow-wrap:anywhere;word-break:keep-all}
+.gclosed-hint{margin:0;padding:11px 13px 0;font-size:.7rem;font-weight:700;line-height:1.55;color:var(--muted);word-break:keep-all}
+.gclosed-bd{border-top:1px dashed #CBD5E1;padding:0 12px 13px;background:#FFFFFF;min-width:0}
+.gclosed-bd .gcards{padding-top:11px}
+/* ── 24개 공고 정적 링크 · 주소 복사 · 웹에서 크게 열기 (2026-12-20 v2.6) ── */
+.gweblinkrow{margin:0 0 12px;display:flex;justify-content:flex-end;min-width:0}
+.gweblink{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 12px;border-radius:999px;background:#EEF2FF;border:1px solid #C7D2FE;color:#3730A3;font-size:.75rem;font-weight:800;text-decoration:none;line-height:1.3;max-width:100%;overflow-wrap:anywhere;word-break:keep-all}
+.gweblink:active{filter:brightness(.96)}
+.gapplyrow{display:flex;align-items:center;gap:7px;margin:12px 0 0;min-width:0}
+.gapplyrow .gapply{flex:1 1 auto;min-width:0;margin:0 !important;padding:11px 10px !important;font-size:.82rem !important;line-height:1.3;word-break:keep-all}
+.gcopy{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:76px;padding:0 11px;border-radius:13px;border:1.5px solid #CBD5E1;background:#FFFFFF;color:var(--body);font-size:.78rem;font-weight:800;font-family:inherit;cursor:pointer;line-height:1.25;word-break:keep-all}
+.gcopy:active{filter:brightness(.96)}
+.gcopy.done{border-color:#86EFAC;background:#DCFCE7;color:#166534}
+.gcopymsg{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#FEF3C7;border:1px solid rgba(217,119,6,.3);font-size:.7rem;font-weight:700;line-height:1.5;color:#92400E;word-break:keep-all}
+.gcopyurl{width:100%;min-width:0;margin:7px 0 0;padding:9px 10px;border-radius:10px;border:1.5px solid #CBD5E1;background:#F8FAFC;color:var(--ink);font-family:var(--mono);font-size:.7rem;line-height:1.45;box-sizing:border-box}
+.gmatch[hidden],.gwhy[hidden],.gcopymsg[hidden],.gcopyurl[hidden]{display:none !important}
+@media (max-width:359px){
+  .gcopy{min-width:66px;padding:0 8px;font-size:.72rem}
+  .gapplyrow{gap:5px}
+}
 </style>
 <!-- grant-match-2026-12-20:end -->
 <style id="home-hero-cta-2026-12-19">
@@ -5009,9 +5037,9 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
         </button>
         <div class="tkver-log" id="tkVerLog" hidden>
           <ul>
-            <li data-i18n-html="verLog1"><b>2026-12-20</b> 정부 지원금 조건 입력 전체 토글 개편 · 선택값 미리보기 · 찾기 시 자동 접힘</li>
-            <li data-i18n-html="verLog2"><b>2026-12-20</b> 손익분기점 계산기(⚖️) 신설 · 정부 지원금 2.0(근로·자녀장려금 포함 24건) 개편</li>
-            <li data-i18n-html="verLog3"><b>2026-12-19</b> 상단바 3알약 복구 · 7개 도구 이름 변경 · 임대료·적자 조기경보 문구 정리</li>
+            <li data-i18n-html="verLog1"><b>2026-12-20</b> 정부 지원금 마감 공고 기본 숨김 · 하단 「마감 공고 보기」 토글 추가 · 미니앱 공식 신청 링크 24건 정적 HTML 전환 · 주소 복사·웹에서 크게 열기</li>
+            <li data-i18n-html="verLog2"><b>2026-12-20</b> 정부 지원금 조건 입력 전체 토글 개편 · 선택값 미리보기 · 찾기 시 자동 접힘</li>
+            <li data-i18n-html="verLog3"><b>2026-12-20</b> 손익분기점 계산기(⚖️) 신설 · 정부 지원금 2.0(근로·자녀장려금 포함 24건) 개편</li>
           </ul>
         </div>
       </div>
@@ -5192,6 +5220,8 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
         <div class="st soon"><b><span id="gSoon">0</span><small>건</small></b><span><span data-i18n="t2stat2">2주 안에 마감</span></span></div>
         <div class="st"><b><span id="gOpen">0</span><small>건</small></b><span><span data-i18n="t2stat3">상시·예산 소진 시까지</span></span></div>
       </div>
+      <p class="gstatnote" id="gStatNote" hidden></p>
+      <p class="gweblinkrow"><a class="gweblink" id="gWebLink" href="https://conpartner.github.io/tools.html">🌐 <span data-i18n="gWebOpen">웹에서 크게 열기</span> ↗</a></p>
 
       <div class="gwho" role="group" aria-label="개인 또는 사업자 선택">
         <button type="button" class="gwhobtn" data-who="personal" aria-pressed="true">
@@ -5297,6 +5327,791 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
 
       <div class="gcards" id="gCards"></div>
 
+      <details class="gclosed" id="gClosedFold" hidden>
+        <summary class="gclosed-sum">
+          <span class="gclosed-tt" id="gClosedBtn">마감된 공고 보기</span>
+          <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+        </summary>
+        <div class="gclosed-bd">
+          <p class="gclosed-hint" data-i18n="gClosedHint">신청 기간이 지난 공고입니다. 참고용으로만 확인하세요.</p>
+          <div class="gcards" id="gClosedCards"></div>
+        </div>
+      </details>
+
+      <!-- 정적 공고 카드 24건: 공식 신청 링크(<a class="gapply" href="https://…">)는 JS가 만들지 않고 이 파일에 직접 써 둔다 -->
+      <div id="gPool" hidden>
+        <article class="gcard" data-gid="policy-fund" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f1">자금·융자</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2026년 소상공인 정책자금 융자 (일반·특별경영안정자금)</h3>
+                <span class="gor">중소벤처기업부 · 소상공인시장진흥공단</span>
+                <span class="gben">운전·시설 자금을 낮은 금리로 빌리는 소상공인 대표 정책자금입니다. 전국 80개 지역센터 방문 또는 온라인 신청.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>소상공인기본법 제2조에 따른 소상공인 (세부사업별 지원대상 상이)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>일반경영안정자금·특별경영안정자금·성장기반자금 융자. 홈플러스 피해 소상공인은 일시적 경영애로자금 고정금리 2.5% 우대</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 소상공인시장진흥공단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="policy-fund" href="https://ols.semas.or.kr/ols/man/SMAN010M/page.do">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://ols.semas.or.kr/ols/man/SMAN010M/page.do"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="online-mall" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">마감</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f3">판로·마케팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2026년 소상공인 온라인쇼핑몰 판매지원 참여기업 추가 모집</h3>
+                <span class="gor">중소벤처기업부 · 한국중소벤처기업유통원</span>
+                <span class="gben">주요 온라인쇼핑몰과 짝을 이뤄 우리 제품을 단독딜로 노출해 주는 판로 사업입니다. 추가 모집 2주간.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>소상공인기본법 제2조에 따른 소상공인</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>온라인쇼핑몰 단독딜 구좌에 제품 노출. 소상공인과 쇼핑몰 1대1 매칭 후 판매 지원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-04 ~ 2026-12-18</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 한국중소벤처기업유통원</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="online-mall" href="https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603041800&amp;sprtBizTrgtYn=Y&amp;groupNo=">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603041800&amp;sprtBizTrgtYn=Y&amp;groupNo="><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="live-commerce" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">마감</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f3">판로·마케팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2026년 라이브커머스 제작·운영지원 참여기업 추가 모집</h3>
+                <span class="gor">중소벤처기업부 · 한국중소벤처기업유통원</span>
+                <span class="gben">플랫폼과 함께 라이브커머스 방송을 기획·제작·송출하고 판매까지 연결해 줍니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>소상공인기본법 제2조에 따른 소상공인</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>방송 기획·쇼호스트 섭외·촬영·송출·판매 전 과정 지원, 기획전·숏폼 연계</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-04 ~ 2026-12-18</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 한국중소벤처기업유통원</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="live-commerce" href="https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603040500&amp;sprtBizTrgtYn=Y&amp;groupNo=">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://fanfandaero.kr/portal/v2/preSprtBizPbancDetail.do?sprtBizCd=202603040500&amp;sprtBizTrgtYn=Y&amp;groupNo="><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="hope-return" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">D-3</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2027년 희망리턴패키지 재기사업화(재창업) – 홈플러스 피해 소상공인</h3>
+                <span class="gor">중소벤처기업부 · 소상공인시장진흥공단</span>
+                <span class="gben">홈플러스 입점으로 어려움을 겪고 폐업한 소상공인의 재창업을 교육부터 사업화자금까지 지원합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>홈플러스 기업회생절차 개시(2025.3.4.) 이후 폐업한 홈플러스 입점 소상공인 (재창업·창업도약)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>사전교육·재창업진단·실전교육·사업화자금·밀착멘토링 지원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-09 ~ 2026-12-23</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 소상공인시장진흥공단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="hope-return" href="https://www.sbiz24.kr/#/pbanc/872">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.sbiz24.kr/#/pbanc/872"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="seoul-childcare" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">마감</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">서울</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[서울] 2027년 1차 소상공인 민간아이돌봄서비스 이용 가구 모집</h3>
+                <span class="gor">서울특별시 · 서울시여성가족재단</span>
+                <span class="gben">서울 소상공인 가구의 돌봄 공백을 메우는 민간 아이돌봄 서비스 비용을 지원합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>서울시 소상공인 사업주·상시근로자, 워라밸 포인트제 참여기업 상시근로자, 야간근로자 가구</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>아동 1명 최대 360만원, 2명 540만원 돌봄 비용 지원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-01 ~ 2026-12-15</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서울특별시 · 서울시여성가족재단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="seoul-childcare" href="https://umppa.seoul.go.kr/hmpg/sprt/bzin/bzmgComtDetail.do?biz_mng_no=E9FF6E0FEFF74EBCA2E954130EAA7C74">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://umppa.seoul.go.kr/hmpg/sprt/bzin/bzmgComtDetail.do?biz_mng_no=E9FF6E0FEFF74EBCA2E954130EAA7C74"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="yeongjong-guarantee" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">인천</span>
+                  <span class="tag f" data-i18n="t2f1">자금·융자</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[인천] 영종구 소상공인 특례보증 지원</h3>
+                <span class="gor">인천광역시 영종구 · 인천신용보증재단</span>
+                <span class="gben">담보가 부족한 영종구 소상공인이 신용보증재단 보증으로 은행 대출을 받도록 이자를 지원합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>인천광역시 영종구에 사업장을 두고 영업 중인 소상공인</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>시설개선자금 3천만원·경영자금 2천만원 이내. 구에서 2.5% 이차보전(최초 3년), 1년 거치 4년 분할상환</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>인천광역시 영종구 · 인천신용보증재단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="yeongjong-guarantee" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128129">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128129"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="crowdfunding" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f1">자금·융자</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2026년 우리동네 크라우드펀딩 참여 소상공인 모집</h3>
+                <span class="gor">중소벤처기업부 · 소상공인시장진흥공단</span>
+                <span class="gben">은행 대출 대신 팬과 지역 주민에게서 자금을 모으는 크라우드펀딩에 참여하도록 연결해 줍니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>소상공인기본법상 정상 영업 중인 소상공인 (증권형: 업력 7년 이내 주식회사, 리워드형: 제품 발송 가능, 상권형: 지정상권 내)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>대출형·증권형·리워드형·상권형 크라우드펀딩 참여 지원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 소상공인시장진흥공단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="crowdfunding" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120174">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000120174"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="growth-innovator" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">D-10</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f4">교육·컨설팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2027년 신성장 분야 혁신기업 육성 참여기업 모집</h3>
+                <span class="gor">중소벤처기업부 · 중소벤처기업진흥공단</span>
+                <span class="gben">신안보·제약바이오·기후테크·K-소비재 분야 성장기업에 성장 디렉터가 붙어 전방위 지원을 배정합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>중소기업기본법상 중소기업 중 최근 3년 매출·고용 연평균 5% 이상 성장했거나 성장잠재력 평가 기준을 충족한 기업</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>기업진단·성장전략 보완·성과목표 설정 컨설팅, 사업화·금융·수출·인력·R&amp;D·투자 연계</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-07 ~ 2026-12-30</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소벤처기업부 · 중소벤처기업진흥공단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="growth-innovator" href="https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI119M0.do">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.kosmes.or.kr/nsh/SH/SBI/SHSBI119M0.do"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="nuri-seongnam" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">경기</span>
+                  <span class="tag f" data-i18n="t2f3">판로·마케팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[경기] 성남시 누리성남 온라인 홍보관 입점 기업 모집</h3>
+                <span class="gor">성남산업진흥원 · 경기테크노파크</span>
+                <span class="gben">성남시가 운영하는 온라인 홍보관에 제품을 올리고 스마트스토어·지도 검색과 연결해 주는 판로 지원입니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>네이버 스마트스토어나 자체 홈페이지를 운영하는 성남시 소재 중소기업·소상공인 중 직접 개발·제조 또는 OEM 생산 기업</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>제품 등록·네이버 스마트스토어 연동, 신규 입점 50개사에 최대 20만원 할인쿠폰과 광고비</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>성남산업진흥원 · 경기테크노파크</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="nuri-seongnam" href="https://forms.gle/masFPkdJWfEyGpoi8">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://forms.gle/masFPkdJWfEyGpoi8"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="seoul-village" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">D-3</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">서울</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[서울] 2027년 마을기업 모집</h3>
+                <span class="gor">서울특별시 · 서울특별시사회적경제지원센터</span>
+                <span class="gben">지역 주민이 함께 만든 법인을 마을기업으로 지정해 수익사업 사업비를 지원합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>5인 이상 지역주민이 포함된(전체 회원 70% 이상) 법인기업</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>신규 최대 5천만원, 재지정 최대 3천만원, 고도화 최대 2천만원 사업비</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-12-17 ~ 2026-12-23</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서울특별시 · 서울특별시사회적경제지원센터</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="seoul-village" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128329">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128329"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="ilbaeum-card" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f4">교육·컨설팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>국민내일배움카드 (2026년)</h3>
+                <span class="gor">고용노동부 · 고용24</span>
+                <span class="gben">나이와 재직 여부와 상관없이 직업훈련이 필요하면 발급되는 훈련비 카드입니다. 중장년 재취업·창업 준비에 가장 먼저 챙길 제도입니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>실업자·재직자·자영업자 등 직업훈련이 필요한 국민 (만 75세 이상, 공무원, 45세 미만 대규모기업 고소득 근로자, 연매출 4억원 이상 사업자 등 제외)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>1인당 300만~500만원 훈련비, 발급일부터 5년, 훈련비의 45~100% 지원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시 신청 (고용24)</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>고용노동부 · 고용24</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="ilbaeum-card" href="https://www.work24.go.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.work24.go.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="seoul-digital" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">서울</span>
+                  <span class="tag f" data-i18n="t2f4">교육·컨설팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[서울] 2026년 하반기 중장년 소상공인 디지털 전환 지원</h3>
+                <span class="gor">서울특별시 · 서울신용보증재단</span>
+                <span class="gben">40세 이상 서울 소상공인의 온라인 진출과 디지털 도구 도입을 교육부터 비용까지 함께 돕습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>만 40세 이상, 사업장 소재지가 서울, 2025년 7월 1일 이전 개업한 소상공인</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>디지털 전환 교육·1:1 컨설팅·비용 지원·사후관리</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서울특별시 · 서울신용보증재단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="seoul-digital" href="https://www.seoulsbdc.or.kr/main.do">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.seoulsbdc.or.kr/main.do"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="seoul-career" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">서울</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[서울] 중장년 경력 인재 지원(채용형) 참여기업 모집</h3>
+                <span class="gor">서울시50플러스재단</span>
+                <span class="gben">40~64세 서울시민을 새로 채용한 기업에 인건비를 지원합니다. 구직자에게는 중장년 일자리 창출 사업입니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>서울 소재, 상시근로자 5인 이상, 4대보험 가입 기업으로 40~64세 서울시민을 신규 채용한 기업</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>신규 채용 1인당 최대 300만원 (월 최대 100만원, 3개월)</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서울시50플러스재단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="seoul-career" href="https://50plus.or.kr/in_appView.do?ANN_NO=1178">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://50plus.or.kr/in_appView.do?ANN_NO=1178"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="senior-intern" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">서울</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[서울] 시니어 인턴십(인건비·경상비 지원형) 참여기업 모집</h3>
+                <span class="gor">서울시니어일자리지원센터</span>
+                <span class="gben">60세 이상 시니어를 채용한 서울 기업에 인건비나 운영비를 지원합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>서울 소재, 상시근로자 5인 이상 중소·중견기업 중 60세 이상 시니어를 채용한 4대보험 가입 사업장</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>인건비 지원형 인턴 1인당 최대 550만원, 경상비 지원형 최대 400만원</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서울시니어일자리지원센터</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="senior-intern" href="https://50plus.or.kr/in_appView.do?ANN_NO=1159">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://50plus.or.kr/in_appView.do?ANN_NO=1159"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="haman-50" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday soon">마감</span>
+                  <span class="lvb local"><span aria-hidden="true">🏙️</span> <span data-i18n="gLvL">지자체</span></span>
+                  <span class="tag">경남</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>[경남] 함안군 2026년 신중년 내일이음 50+ 참여기업 모집</h3>
+                <span class="gor">경상남도 함안군</span>
+                <span class="gben">40~64세 중장년을 새로 채용한 함안군 기업에 고용장려금을 지급하는 사업입니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>함안군 소재 중소·중견기업, 상시근로자 5인 이상, 2026년 1월 1일 이후 40~64세 경남 주민을 신규 채용</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>근로자 1인당 월 50만원씩 5개월, 최대 250만원 고용장려금</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026-06-29 ~ 2026-12-14</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>경상남도 함안군</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="haman-50" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128344">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128344"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="senior-placement" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>2026년 시니어 취업 지원(취업알선형) 참여기업 모집</h3>
+                <span class="gor">보건복지부 · 한국노인인력개발원</span>
+                <span class="gben">60세 이상 인력을 무료로 알선받고, 장기 고용하면 인센티브를 받는 사업입니다. 경비·미화·요양보호 직무가 많습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>만 60세 이상 채용 의사가 있는 4대보험 가입 사업장</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>만 60세 이상 무료 취업 알선, 6개월 이상 고용하면 취업인센티브 지급</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>예산 소진 시까지</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>보건복지부 · 한국노인인력개발원</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="senior-placement" href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117736">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000117736"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="yellow-umbrella" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb other"><span aria-hidden="true">🤝</span> <span data-i18n="gLvO">기타</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f1">자금·융자</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>노란우산공제 (소기업·소상공인 목돈 마련)</h3>
+                <span class="gor">중소기업중앙회 · 노란우산공제</span>
+                <span class="gben">매월 부담금을 넣어 폐업·노후 때 목돈을 받는 사장님 전용 제도입니다. 부담금은 소득공제되고 공제금은 압류할 수 없습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>소기업·소상공인 (업종·규모별 가입 기준 충족)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>폐업·노후·질병·재해 때 공제금 지급. 부담금 연 최대 500만원 소득공제, 공제금 압류 금지, 대출 연계</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시 가입</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>중소기업중앙회 · 노란우산공제</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="yellow-umbrella" href="https://www.8899.or.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.8899.or.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="kdt" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f4">교육·컨설팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>K-디지털 트레이닝 (디지털 실무 인재 양성)</h3>
+                <span class="gor">고용노동부 · 고용24</span>
+                <span class="gben">디지털 분야 실무 훈련을 훈련비 지원으로 들을 수 있는 과정입니다. 온라인 진출이나 자동화를 준비할 때 좋습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>구직자·재직자·자영업자 등 디지털 훈련이 필요한 사람</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>과정별 훈련비 지원과 훈련장려금, 프로젝트 기반 실무 교육</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시 모집 (과정별 상이)</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>고용노동부 · 고용24</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="kdt" href="https://www.work24.go.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.work24.go.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="free-legal" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f5">생활·상담</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>무료 법률상담 서비스 (대한법률구조공단)</h3>
+                <span class="gor">대한법률구조공단</span>
+                <span class="gben">계약·임대차·임금·보증금 문제를 변호사 상담으로 무료로 물어볼 수 있습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>대한민국 국민 누구나</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>전화·온라인·방문 무료 법률상담, 소송 구조 신청 안내</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>대한법률구조공단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="free-legal" href="https://www.klac.or.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.klac.or.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="palace-free" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f5">생활·상담</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>4대궁·종묘·조선왕릉 무료 관람</h3>
+                <span class="gor">국가유산청 · 궁능유적본부</span>
+                <span class="gben">경복궁·창덕궁·덕수궁·창경궁과 종묘, 조선왕릉을 무료로 볼 수 있는 대상입니다. 가게(또는 회사) 일 보러 나들이 갈 때 챙겨 두면 좋습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>국가유산청 무료 관람 기준에 해당하는 사람</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>65세 이상·6세 이하·장애인·국가유공자, 한복 착용자는 무료 관람 (일부 궁 별도 기준)</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>국가유산청 · 궁능유적본부</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="palace-free" href="https://royal.khs.go.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://royal.khs.go.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="life-design" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f4">교육·컨설팅</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>중장년 생애경력설계서비스</h3>
+                <span class="gor">노사발전재단</span>
+                <span class="gben">40세 이상이면 누구나 받을 수 있는 경력 설계 교육과 1:1 상담입니다. 은퇴 뒤 할 일이나 가게(또는 회사)를 이어 갈 방법을 함께 정리합니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>40세 이상 중장년 (재직자·구직자·자영업자)</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>생애경력설계 교육과 1:1 컨설팅, 재취업·창업 준비 안내</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시 신청</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>노사발전재단</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="life-design" href="https://www.nosa.or.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.nosa.or.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="kinfa-edu" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f5">생활·상담</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>서민금융진흥원 금융교육</h3>
+                <span class="gor">서민금융진흥원</span>
+                <span class="gben">사업 자금과 대출, 신용을 관리하는 기본기를 무료 교육으로 배울 수 있습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>금융교육이 필요한 누구나</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>온라인·집합 금융교육, 채무·신용 관리 상담 연계</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>상시</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>서민금융진흥원</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="kinfa-edu" href="https://www.kinfa.or.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.kinfa.or.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="eitc" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>근로장려금 (2026년 신청 · 2025년 귀속)</h3>
+                <span class="gor">국세청</span>
+                <span class="gben">일하는 저소득 가구에 최대 330만원까지 주는 국세청 장려금입니다. 근로자뿐 아니라 사업소득(프리랜서·개인사업자)·종교인소득이 있는 가구도 신청할 수 있습니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>2025년에 근로·사업·종교인 소득이 있는 거주자(배우자 포함)로서 가구유형별 부부합산 총소득(단독 2,200만원 / 홑벌이 3,200만원 / 맞벌이 4,400만원) 미만이고, 2025년 6월 1일 기준 가구원 전체 재산 합계 2억 4천만원 미만인 가구. 재산이 1억 7천만원 이상~2억 4천만원 미만이면 산정액의 50%만 지급(부채 차감 없음). 전문직 사업자, 2025년 12월 31일 기준 상용근로자 월평균 근로소득 500만원 이상자는 제외</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>단독가구 최대 165만원 · 홑벌이 285만원 · 맞벌이 330만원(최소 3만원). 부부합산 총소득이 단독 2,200만원·홑벌이 3,200만원·맞벌이 4,400만원 미만이어야 합니다. 2026년 귀속 상반기분 반기신청은 최대 115만원(산정액의 35%)</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026년 5월 1일~6월 1일 정기신청(2025년 귀속, 8월 27일 지급) · 기한 후 2026년 6월 2일~12월 1일(산정액의 95% 지급) · 2026년 9월 1일~9월 15일 반기신청(2026년 상반기분, 12월 17일 지급) · 2027년 3월 1일~3월 15일 하반기분 · 2027년 5월 1일~5월 31일 정기신청(2026년 귀속)</p>
+              <p class="gdl gdocs"><b data-i18n="gDDocs">준비 서류</b>안내문을 받은 경우 별도 서류 없이 모바일 안내문·QR·ARS(1544-9944)로 신청합니다. 안내문 없이 직접 신청할 때는 근무처 소득확인서 등 소득 증빙과 본인 명의 환급계좌가 필요합니다.</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>국세청</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="eitc" href="https://www.hometax.go.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.hometax.go.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+        <article class="gcard" data-gid="ctc" data-st="none">
+          <details class="gfold">
+            <summary class="gcs">
+              <span class="gcs-main">
+                <span class="gtop">
+                  <span class="dday any">상시</span>
+                  <span class="lvb central"><span aria-hidden="true">🏛️</span> <span data-i18n="gLvC">정부</span></span>
+                  <span class="tag">전국</span>
+                  <span class="tag f" data-i18n="t2f2">보조금·바우처</span>
+                  <span class="gmatch ok" hidden></span>
+                </span>
+                <h3>자녀장려금 (2026년 신청 · 2025년 귀속)</h3>
+                <span class="gor">국세청</span>
+                <span class="gben">18세 미만 부양자녀가 있는 저소득 가구에 자녀 1명당 최대 100만원을 주는 국세청 장려금입니다. 근로·사업·종교인 소득이 있는 홑벌이·맞벌이 가구가 대상입니다.</span>
+              </span>
+              <span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+            </summary>
+            <div class="gdetail">
+              <p class="gdl"><b data-i18n="gDTarget">지원 대상·조건</b>18세 미만 부양자녀를 둔 홑벌이·맞벌이 가구로서 부부합산 총소득 7,000만원 미만, 2025년 6월 1일 기준 가구원 전체 재산 합계 2억 4천만원 미만(1억 7천만원 이상~2억 4천만원 미만은 50% 지급, 부채 차감 없음). 단독가구(배우자·부양자녀·70세 이상 직계존속이 모두 없는 가구)는 해당 없음. 전문직 사업자(배우자 포함), 2025년 중 다른 거주자의 부양자녀인 자는 신청할 수 없음</p>
+              <p class="gdl"><b data-i18n="gDBenefit">지원 금액·내용</b>부양자녀 1명당 최소 50만원~최대 100만원 (부부합산 총소득 7,000만원 미만). 연말정산·종합소득세 신고에서 자녀세액공제를 받은 경우는 차감하여 지급</p>
+              <p class="gdl"><b data-i18n="gDPeriod">신청 기간</b>2026년 5월 1일~6월 1일 정기신청(2025년 귀속) · 기한 후 2026년 6월 2일~12월 1일(산정액의 95% 지급) · 반기신청 2026년 9월 1일~9월 15일(상반기분) → 하반기 정산(2027년 6월) 때 함께 지급</p>
+              <p class="gdl gdocs"><b data-i18n="gDDocs">준비 서류</b>안내문을 받은 경우 별도 서류 없이 모바일 안내문·QR·ARS(1544-9944)로 신청합니다. 안내문 없이 직접 신청할 때는 근무처 소득확인서 등 소득 증빙과 본인 명의 환급계좌가 필요합니다.</p>
+              <p class="gdl"><b data-i18n="gDOrg">주관 기관</b>국세청</p>
+              <div class="gwhy" hidden><b class="gwhy-h"></b> <span class="gwhy-t"></span></div>
+              <div class="gapplyrow">
+                <a class="gapply" data-gid="ctc" href="https://www.hometax.go.kr">🔗 <span data-i18n="gDApply">공식 신청 사이트 열기</span> ↗</a>
+                <button type="button" class="gcopy" data-url="https://www.hometax.go.kr"><span class="gcopy-t" data-i18n="gCopy">주소 복사</span></button>
+              </div>
+              <p class="gcopymsg" role="status" aria-live="polite" hidden></p>
+              <input type="text" class="gcopyurl" readonly hidden aria-label="공고 주소">
+            </div>
+          </details>
+        </article>
+      </div>
+
       <p class="deepnote">
         목록은 <b>2026년 12월 20일</b>에 기업마당(bizinfo.go.kr)·각 기관 공고·정부24 혜택 목록과 <b>국세청 2026년 근로·자녀장려금 제도안내</b>를 확인해 정리했습니다.
         마감일·지원 금액·자격은 기관 사정으로 바뀌니 신청 전 <b>공고 원문</b>을 꼭 열어 보세요. 예산이 소진되면 조기에 닫히는 사업이 많습니다.
@@ -5329,6 +6144,10 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="t2_q2">해당되는 공고가 없습니다.</span></p>
             <p class="man-a" data-i18n="t2_a2">대상과 지역을 「전체」로 바꿔 보세요. 예산이 소진되면 조기에 마감되기도 합니다.</p>
+          </div>
+          <div class="man-qa">
+            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="t2_q5">신청 기간이 지난 공고는 어디서 보나요?</span></p>
+            <p class="man-a" data-i18n="t2_a5">마감된 공고는 기본 목록에서 숨기고, 목록 맨 아래 「마감된 공고 보기」 토글을 누르면 언제든 펼쳐 볼 수 있습니다. 검색어를 입력하면 마감된 공고도 함께 보입니다.</p>
           </div>
           <div class="man-qa">
             <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
@@ -10616,62 +11435,51 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
     });
     return rows;
   }
-  function gCardHtml(row, showMatch){
+  /* 카드 DOM은 파일에 정적 HTML(<article class="gcard">…<a class="gapply" href="https://…">)로 심어 두고,
+     JS는 그 요소를 옮기고 날짜 배지·상태 속성·조건 배지·이유 문구만 갱신한다.
+     (미니앱은 파일에 정적으로 쓴 plain <a href="https://…">만 외부 링크로 열어 준다 — v2.6) */
+  var GCARD_EL = {};
+  function gCardEl(row, showMatch){
     var g = row.g;
-    var d = g.deadline ? dday(g.deadline) : { text: g.statusText || gT("t2always","상시"), cls:"any" };
+    var el = GCARD_EL[g.id];
+    if(!el) return null;
+    var d = g.deadline ? dday(g.deadline) : { text: gT("t2always","상시"), cls:"any" };
     var closed = g.deadline && daysLeft(g.deadline) < 0;
-    var lv = g.level || "central";
-    var badge = "";
-    if(showMatch && row.st === "ok") badge = '<span class="gmatch ok">✅ ' + esc(gT("gMatchOk","조건 일치")) + '</span>';
-    else if(showMatch && row.st === "chk") badge = '<span class="gmatch chk">⚠️ ' + esc(gT("gMatchChk","조건 확인 필요")) + '</span>';
-    else if(showMatch && row.st === "out") badge = '<span class="gmatch out">✕ ' + esc(gT("gMatchOut","조건 불일치")) + '</span>';
-    var why = "";
-    if(showMatch && (row.st === "chk" || row.st === "out")){
-      var chks = [], outs = [];
-      row.reasons.forEach(function(r){
-        var nm = CRIT_LABEL[r.k] || r.k;
-        if(r.r === "out") outs.push(nm); else chks.push(nm);
-      });
-      if(row.st === "out"){
-        why = '<div class="gwhy out"><b>' + esc(gT("gDWhyOut","조건 불일치 항목")) + '</b> ' + esc(outs.join(", ")) + '</div>';
-      } else {
-        why = '<div class="gwhy"><b>' + esc(gT("gDWhyChk","조건 확인 필요 항목")) + '</b> ' + esc(chks.join(", ")) + '</div>';
-      }
+    var dd = el.querySelector(".dday");
+    if(dd){ dd.textContent = d.text; dd.className = "dday " + d.cls; }
+    el.setAttribute("data-st", row.st || "none");
+    if(closed) el.setAttribute("data-closed", "1"); else el.removeAttribute("data-closed");
+    var badge = el.querySelector(".gmatch");
+    if(badge){
+      if(showMatch && row.st === "ok"){ badge.hidden = false; badge.className = "gmatch ok"; badge.textContent = "✅ " + gT("gMatchOk","조건 일치"); }
+      else if(showMatch && row.st === "chk"){ badge.hidden = false; badge.className = "gmatch chk"; badge.textContent = "⚠️ " + gT("gMatchChk","조건 확인 필요"); }
+      else if(showMatch && row.st === "out"){ badge.hidden = false; badge.className = "gmatch out"; badge.textContent = "✕ " + gT("gMatchOut","조건 불일치"); }
+      else { badge.hidden = true; badge.textContent = ""; badge.className = "gmatch"; }
     }
-    var docs = g.docs ? '<p class="gdl"><b>' + esc(gT("gDDocs","준비 서류")) + '</b>' + esc(g.docs) + '</p>' : "";
-    return '<article class="gcard" data-gid="' + esc(g.id) + '" data-st="' + esc(row.st) + '"' + (closed ? ' data-closed="1"' : '') + '>' +
-      '<details class="gfold">' +
-        '<summary class="gcs">' +
-          '<span class="gcs-main">' +
-            '<span class="gtop">' +
-              '<span class="dday ' + d.cls + '">' + esc(d.text) + '</span>' +
-              '<span class="lvb ' + esc(lv) + '">' + (LEVEL_EM[lv] ? '<span aria-hidden="true">' + LEVEL_EM[lv] + '</span> ' : '') + esc(gT(LVKEY[lv] || "gLvO", LEVEL[lv] || lv)) + '</span>' +
-              '<span class="tag">' + esc(gRegionLabel(g.region)) + '</span>' +
-              '<span class="tag f">' + esc(gT(FKEY[g.field] || "t2f2", FIELD[g.field] || g.field)) + '</span>' +
-              badge +
-            '</span>' +
-            '<h3>' + esc(g.title) + '</h3>' +
-            '<span class="gor">' + esc(g.org) + '</span>' +
-            '<span class="gben">' + esc(g.summary) + '</span>' +
-          '</span>' +
-          '<span class="gchev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>' +
-        '</summary>' +
-        '<div class="gdetail">' +
-          '<p class="gdl"><b>' + esc(gT("gDTarget","지원 대상·조건")) + '</b>' + esc(g.targetDesc) + '</p>' +
-          '<p class="gdl"><b>' + esc(gT("gDBenefit","지원 금액·내용")) + '</b>' + esc(g.benefit) + '</p>' +
-          '<p class="gdl"><b>' + esc(gT("gDPeriod","신청 기간")) + '</b>' + esc(g.period) + '</p>' +
-          docs +
-          '<p class="gdl"><b>' + esc(gT("gDOrg","주관 기관")) + '</b>' + esc(g.org) + '</p>' +
-          why +
-          '<a class="gapply" href="' + esc(g.url) + '" target="_blank" rel="noopener">🔗 ' + esc(gT("gDApply","공식 신청 사이트 열기")) + ' ↗</a>' +
-        '</div>' +
-      '</details>' +
-    '</article>';
-  }
-
-  function initGrants(){
+    var why = el.querySelector(".gwhy");
+    if(why){
+      if(showMatch && (row.st === "chk" || row.st === "out")){
+        var chks = [], outs = [];
+        row.reasons.forEach(function(r){
+          var nm = CRIT_LABEL[r.k] || r.k;
+          if(r.r === "out") outs.push(nm); else chks.push(nm);
+        });
+        why.hidden = false;
+        why.className = "gwhy" + (row.st === "out" ? " out" : "");
+        var wh = why.querySelector(".gwhy-h"), wt = why.querySelector(".gwhy-t");
+        if(wh) wh.textContent = row.st === "out" ? gT("gDWhyOut","조건 불일치 항목") : gT("gDWhyChk","조건 확인 필요 항목");
+        if(wt) wt.textContent = (row.st === "out" ? outs : chks).join(", ");
+      } else { why.hidden = true; }
+    }
+    return el;
+  }  function initGrants(){
     var cards = $("#gCards");
     if(!cards) return;
+    /* 정적 카드 풀(#gPool)의 24개 article을 id별로 보관 — JS는 카드 요소를 옮기고 상태만 갱신한다 */
+    Array.prototype.forEach.call(document.querySelectorAll("#gPool .gcard"), function(el){
+      GCARD_EL[el.getAttribute("data-gid")] = el;
+    });
+    var poolEl = $("#gPool");
 
     var nAll = $("#gAll"), nSoon = $("#gSoon"), nOpen = $("#gOpen");
     if(nAll) nAll.textContent = String(FUNDS.length);
@@ -10791,6 +11599,34 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
       $$("#gField button[data-v]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === fState.field)); });
       $$("#gLevel button[data-v]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === fState.level)); });
       paintSummaries();
+      gPaintStatNote();
+    }
+
+    function gIsClosed(g){
+      var dl = daysLeft(g.deadline);
+      return dl !== null && dl < 0;
+    }
+    function gSplitActiveFirst(rows){
+      var act = [], cls = [];
+      rows.forEach(function(r){ (gIsClosed(r.g) ? cls : act).push(r); });
+      return act.concat(cls);
+    }
+    function gClosedSuffix(closedN, qOn){
+      if(qOn) return ' · ' + esc(gT("gCntClosedIncl", "마감 포함"));
+      if(!closedN) return '';
+      var parts = String(gT("gCntClosedHide", "마감 {n}건 숨김")).split("{n}");
+      return ' · ' + esc(parts[0] || "") + '<b>' + closedN + '</b>' + esc(parts[1] || "");
+    }
+    function gPaintStatNote(){
+      var el = $("#gStatNote");
+      if(!el) return;
+      var c = 0;
+      FUNDS.forEach(function(g){ if(gIsClosed(g)) c++; });
+      var t = FUNDS.length, a = t - c;
+      var html = esc(String(gT("gStatNote", "모아 둔 {t}건 중 현재 신청 가능 {a}건 · 마감 {c}건은 기본 숨김")));
+      html = html.split("{t}").join("<b>" + t + "</b>").split("{a}").join("<b>" + a + "</b>").split("{c}").join("<b>" + c + "</b>");
+      el.innerHTML = html;
+      el.hidden = false;
     }
 
     function paintSum(stat){
@@ -10807,14 +11643,54 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
         '<button type="button" class="gsumchip all" id="gShowOut" aria-pressed="' + (fState.showOut ? "true" : "false") + '">' + esc(gT("gShowOut","전체 보기")) + ' <b>' + t + '</b>건</button>';
     }
 
+    var closedFold = $("#gClosedFold"), closedCards = $("#gClosedCards"), closedBtn = $("#gClosedBtn");
+    function gSortedClosed(closedRows){
+      return closedRows.slice().sort(function(a, b){
+        var da = a.g.deadline || "", db = b.g.deadline || "";
+        if(da !== db) return da > db ? -1 : 1;   /* 최근에 마감된 공고가 위로 */
+        return a.g.title.localeCompare(b.g.title, "ko");
+      });
+    }
+    function gPaintClosed(closedRows, qOn){
+      if(!closedFold || !closedCards) return;
+      if(qOn || !closedRows || !closedRows.length){
+        closedFold.hidden = true;
+        if(qOn) closedFold.open = false;
+        if(closedBtn) closedBtn.textContent = "";
+        return;
+      }
+      var sorted = gSortedClosed(closedRows);
+      if(closedBtn){
+        closedBtn.textContent = String(gT("gClosedBtn", "마감된 공고 {n}건 보기")).replace("{n}", String(sorted.length));
+      }
+      closedFold.hidden = false;
+      var frag = document.createDocumentFragment();
+      sorted.forEach(function(r){ var el = gCardEl(r, false); if(el) frag.appendChild(el); });
+      closedCards.appendChild(frag);
+    }
+    /* 화면에 그릴 카드들을 정적 풀(#gPool)로 옮기고 목록 헤더를 비운다 — 카드 DOM(정적 <a href> 포함)은 재생성하지 않는다 */
+    function gClearLists(){
+      for(var gid in GCARD_EL){
+        if(!GCARD_EL.hasOwnProperty(gid)) continue;
+        var el = GCARD_EL[gid];
+        var d = el.querySelector("details"); if(d) d.open = false;
+        if(poolEl) poolEl.appendChild(el);
+      }
+      cards.innerHTML = "";
+      if(closedCards) closedCards.innerHTML = "";
+    }
+
     function gDraw(){
       var rows = gRows();
       var view = pView();
       var condOn = !!(view && gHasCond(view));
+      var qOn = !!String(fState.q || "").replace(/^\s+|\s+$/g, "");
 
       var base = rows.filter(function(r){ return r.st !== "out"; });
-      var lc = { all: base.length, central:0, local:0, other:0 };
-      base.forEach(function(r){ var lv = r.g.level || "central"; lc[lv] = (lc[lv] || 0) + 1; });
+      /* 기관 구분 칩 개수: 평소에는 '현재 신청 가능'만, 검색 중에는 마감 공고도 함께 포함해 정상 노출 */
+      var basePool = qOn ? base : base.filter(function(r){ return !gIsClosed(r.g); });
+      var lc = { all: basePool.length, central:0, local:0, other:0 };
+      basePool.forEach(function(r){ var lv = r.g.level || "central"; lc[lv] = (lc[lv] || 0) + 1; });
       var lbox = $("#gLevel");
       if(lbox){
         $$("button[data-v]", lbox).forEach(function(b){
@@ -10822,37 +11698,55 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
         });
       }
 
-      var rows2 = rows.filter(function(r){ return fState.level === "all" || (r.g.level || "central") === fState.level; });
+      var rowsLv = rows.filter(function(r){ return fState.level === "all" || (r.g.level || "central") === fState.level; });
+      /* 마감 공고: 검색어를 입력하면 마감 공고도 목록에 정상 노출(마감 배지 유지). 평소에는 하단 접이식 토글로 보관. */
+      var closedRows = qOn ? [] : rowsLv.filter(function(r){ return gIsClosed(r.g); });
+      var activeRows = qOn ? rowsLv : rowsLv.filter(function(r){ return !gIsClosed(r.g); });
       var cnt = $("#gCount");
 
+      gClearLists();
+
       if(!condOn){
-        if(cnt) cnt.innerHTML = '표시 <b>' + rows2.length + '</b>건 / ' + (view ? ('「' + esc(whoName()) + '」 ') : '') + '전체 <b>' + (view ? scopeCount(view) : FUNDS.length) + '</b>건';
-        cards.innerHTML = rows2.length ? rows2.map(function(r){ return gCardHtml(r, false); }).join("")
-          : '<p class="gempty">' + esc(gT("gEmpty","조건에 맞는 지원금이 없습니다.")) + '</p>';
+        var shownRows = gSplitActiveFirst(activeRows);
+        var totalAll = view ? scopeCount(view) : FUNDS.length;
+        var frag = document.createDocumentFragment();
+        shownRows.forEach(function(r){ var el = gCardEl(r, false); if(el) frag.appendChild(el); });
+        if(shownRows.length){ cards.appendChild(frag); }
+        else {
+          var em = document.createElement("p"); em.className = "gempty"; em.textContent = gT("gEmpty","조건에 맞는 지원금이 없습니다."); cards.appendChild(em);
+        }
+        if(cnt) cnt.innerHTML = '표시 <b>' + shownRows.length + '</b>건 / ' + (view ? ('「' + esc(whoName()) + '」 ') : '') + '전체 <b>' + totalAll + '</b>건' + gClosedSuffix(closedRows.length, qOn);
         paintSum(null);
+        gPaintClosed(closedRows, qOn);
         return;
       }
 
-      var ok = rows2.filter(function(r){ return r.st === "ok"; });
-      var chk = rows2.filter(function(r){ return r.st === "chk"; });
-      var out = rows2.filter(function(r){ return r.st === "out"; });
-      var html = "";
-      if(ok.length){
-        html += '<div class="ggroup-h ok">✅ ' + esc(gT("gMatchOk","조건 일치")) + ' <b>' + ok.length + '건</b></div>' + ok.map(function(r){ return gCardHtml(r, true); }).join("");
-      }
-      if(chk.length){
-        html += '<div class="ggroup-h chk">⚠️ ' + esc(gT("gMatchChk","조건 확인 필요")) + ' <b>' + chk.length + '건</b></div>' + chk.map(function(r){ return gCardHtml(r, true); }).join("");
-      }
-      if(fState.showOut && out.length){
-        html += '<div class="ggroup-h out">✕ ' + esc(gT("gMatchOut","조건 불일치")) + ' <b>' + out.length + '건</b></div>' + out.map(function(r){ return gCardHtml(r, true); }).join("");
-      }
-      cards.innerHTML = html || '<p class="gempty">' + esc(gT("gEmpty","조건에 맞는 지원금이 없습니다.")) + '</p>';
+      var ok = activeRows.filter(function(r){ return r.st === "ok"; });
+      var chk = activeRows.filter(function(r){ return r.st === "chk"; });
+      var out = activeRows.filter(function(r){ return r.st === "out"; });
       var shown = ok.length + chk.length + (fState.showOut ? out.length : 0);
-      if(cnt) cnt.innerHTML = '표시 <b>' + shown + '</b>건 / 「' + esc(whoName()) + '」 전체 <b>' + scopeCount(view) + '</b>건';
+      var frag2 = document.createDocumentFragment();
+      var addGroup = function(cls, txt, arr){
+        if(!arr.length) return;
+        var h = document.createElement("div");
+        h.className = "ggroup-h " + cls;
+        h.innerHTML = txt + ' <b>' + arr.length + '건</b>';
+        frag2.appendChild(h);
+        gSplitActiveFirst(arr).forEach(function(r){ var el = gCardEl(r, true); if(el) frag2.appendChild(el); });
+      };
+      addGroup("ok", "✅ " + esc(gT("gMatchOk","조건 일치")), ok);
+      addGroup("chk", "⚠️ " + esc(gT("gMatchChk","조건 확인 필요")), chk);
+      if(fState.showOut) addGroup("out", "✕ " + esc(gT("gMatchOut","조건 불일치")), out);
+      if(shown){ cards.appendChild(frag2); }
+      else {
+        var em2 = document.createElement("p"); em2.className = "gempty"; em2.textContent = gT("gEmpty","조건에 맞는 지원금이 없습니다."); cards.appendChild(em2);
+      }
+      if(cnt) cnt.innerHTML = '표시 <b>' + shown + '</b>건 / 「' + esc(whoName()) + '」 전체 <b>' + scopeCount(view) + '</b>건' + gClosedSuffix(closedRows.length, qOn);
       paintSum({ ok: ok.length, chk: chk.length, out: out.length });
+      gPaintClosed(closedRows, qOn);
     }
 
-    /* ── 이벤트 ── */
+    /* ── 이벤트 ── */    /* ── 이벤트 ── */
     $$("#t2 .gwhobtn, #gWhoAll").forEach(function(b){
       b.addEventListener("click", function(){
         var w = b.getAttribute("data-who");
@@ -10933,25 +11827,60 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
 
     /* 결과 카드를 펼쳤을 때 우하단 「💬 도우미」 버튼이 노란 '조건 확인 필요 항목' 박스·신청 버튼을 가리지 않도록
        카드 끝을 플로팅 버튼 위로 살짝 올려 준다 (사용자가 카드를 직접 눌렀을 때만) */
-    cards.addEventListener("click", function(ev){
-      var sm = ev.target.closest ? ev.target.closest("summary.gcs") : null;
-      if(!sm) return;
-      setTimeout(function(){
-        var d = sm.parentNode;
-        if(!d || d.tagName !== "DETAILS" || !d.open) return;
-        var card = sm.closest ? sm.closest(".gcard") : null;
-        if(!card) return;
-        var fab = document.getElementById("tkcbFab");
-        if(!fab) return;
-        var safe = fab.getBoundingClientRect().top - 8;
-        var r = card.getBoundingClientRect();
-        if(r.bottom <= safe || r.bottom <= 0) return;
-        var root = document.scrollingElement || document.documentElement;
-        var y = (root.scrollTop || window.pageYOffset || 0) + (r.bottom - safe);
-        try{ window.scrollTo({ top: y, behavior: "smooth" }); }catch(e){ window.scrollBy(0, r.bottom - safe); }
-      }, 120);
+    function bindCardNudge(box){
+      if(!box) return;
+      box.addEventListener("click", function(ev){
+        var sm = ev.target.closest ? ev.target.closest("summary.gcs") : null;
+        if(!sm) return;
+        setTimeout(function(){
+          var d = sm.parentNode;
+          if(!d || d.tagName !== "DETAILS" || !d.open) return;
+          var card = sm.closest ? sm.closest(".gcard") : null;
+          if(!card) return;
+          var fab = document.getElementById("tkcbFab");
+          if(!fab) return;
+          var safe = fab.getBoundingClientRect().top - 8;
+          var r = card.getBoundingClientRect();
+          if(r.bottom <= safe || r.bottom <= 0) return;
+          var root = document.scrollingElement || document.documentElement;
+          var y = (root.scrollTop || window.pageYOffset || 0) + (r.bottom - safe);
+          try{ window.scrollTo({ top: y, behavior: "smooth" }); }catch(e){ window.scrollBy(0, r.bottom - safe); }
+        }, 120);
+      });
+    }
+    bindCardNudge(cards);
+    bindCardNudge(document.getElementById("gClosedCards"));
+    /* 주소 복사 — 정적 button.gcopy 이벤트 위임 · 클립보드가 막힌 미니앱에서는 주소 입력칸 선택 안내로 대체 */
+    var t2root = $("#t2");
+    if(t2root) t2root.addEventListener("click", function(ev){
+      var btn = ev.target.closest ? ev.target.closest("button.gcopy") : null;
+      if(!btn) return;
+      var url = btn.getAttribute("data-url") || "";
+      var det = btn.closest ? btn.closest(".gdetail") : null;
+      var msg = det ? det.querySelector(".gcopymsg") : null;
+      var inp = det ? det.querySelector(".gcopyurl") : null;
+      var lab = btn.querySelector(".gcopy-t");
+      if(msg) msg.hidden = true;
+      if(inp) inp.hidden = true;
+      var ok = function(){
+        btn.classList.add("done");
+        if(lab) lab.textContent = gT("gCopied","복사됨");
+        setTimeout(function(){ btn.classList.remove("done"); if(lab) lab.textContent = gT("gCopy","주소 복사"); }, 1600);
+      };
+      var fail = function(){
+        btn.classList.remove("done");
+        if(lab) lab.textContent = gT("gCopy","주소 복사");
+        if(msg){ msg.textContent = gT("gCopyFail","복사가 막혀 있어요. 아래 주소를 길게 눌러 선택한 뒤 복사하세요."); msg.hidden = false; }
+        if(inp){ inp.value = url; inp.hidden = false; try{ inp.focus(); inp.select(); }catch(e){} }
+      };
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          var pr = navigator.clipboard.writeText(url);
+          if(pr && pr.then) pr.then(ok, fail); else ok();
+        } else { fail(); }
+      }catch(e){ fail(); }
     });
-    var resetBtn = $("#gReset");
+    var resetBtn = $("#gReset");    var resetBtn = $("#gReset");
     if(resetBtn) resetBtn.addEventListener("click", function(){
       fState.p = {}; fState.b = {}; fState.aud = "all"; fState.field = "all"; fState.level = "all"; fState.showOut = false;
       gPaint(); gDraw();
@@ -10966,8 +11895,14 @@ details[open] > summary .gchev{transform:rotate(180deg);background:#EA580C}
     });
 
     var openAll = $("#gOpenAll"), closeAll = $("#gCloseAll");
-    if(openAll) openAll.addEventListener("click", function(){ $$("#gCards details").forEach(function(d){ d.open = true; }); });
-    if(closeAll) closeAll.addEventListener("click", function(){ $$("#gCards details").forEach(function(d){ d.open = false; }); });
+    if(openAll) openAll.addEventListener("click", function(){
+      if(closedFold && !closedFold.hidden) closedFold.open = true;
+      $$("#gCards details, #gClosedCards details").forEach(function(d){ d.open = true; });
+    });
+    if(closeAll) closeAll.addEventListener("click", function(){
+      $$("#gCards details, #gClosedCards details").forEach(function(d){ d.open = false; });
+      if(closedFold && !closedFold.hidden) closedFold.open = false;
+    });
 
     var lsSel = document.getElementById("langSel");
     if(lsSel) lsSel.addEventListener("change", function(){ setTimeout(function(){ gPaint(); gDraw(); }, 0); });
@@ -20005,6 +20940,11 @@ ko:{
 /* GRANT-TOGGLE-I18N-2026-12-20 — 정부 지원금 조건 입력 전체 토글 개편 · 선택값 요약 · v2.5 변경 내역 · 17개국어 */
 (function(){
   var ADD={"ko":{"gSelNone":"선택 안 함","gSelMore":"{v} 외 {n}","t2_s1":"「개인」 또는 「사업자」를 고르고, 접혀 있는 조건 토글을 눌러 해당하는 값만 고른 뒤 「맞춤 지원금 찾기」를 누릅니다. 찾기를 누르면 입력 토글이 자동으로 접히고 결과가 위에 정리됩니다.","verLine":"v2.5 · 2026-12-20 업데이트","verLog1":"<b>2026-12-20</b> 정부 지원금 조건 입력 전체 토글 개편 · 선택값 미리보기 · 찾기 시 자동 접힘","verLog2":"<b>2026-12-20</b> 손익분기점 계산기(⚖️) 신설 · 정부 지원금 2.0(근로·자녀장려금 포함 24건) 개편","verLog3":"<b>2026-12-19</b> 상단바 3알약 복구 · 7개 도구 이름 변경 · 임대료·적자 조기경보 문구 정리"},"en":{"gSelNone":"Not selected","gSelMore":"{v} +{n} more","t2_s1":"Choose Personal or Business, open the condition toggles to pick only the values that apply, then tap Find matching grants. The input toggles collapse automatically and results appear at the top.","verLine":"v2.5 · Updated 2026-12-20","verLog1":"<b>2026-12-20</b> Government grants condition inputs fully toggled · Selected-value preview · Auto-collapse on search","verLog2":"<b>2026-12-20</b> New Break-even Point Calculator (⚖️) · Government grants 2.0 revamp (24 programs, incl. Earned Income & Child Tax Credits)","verLog3":"<b>2026-12-19</b> Restored the 3 top-bar pills · Renamed 7 tools · Tidied up Rent &amp; deficit early-warning radar wording"},"ja":{"gSelNone":"未選択","gSelMore":"{v} ほか{n}","t2_s1":"「個人」または「事業者」を選び、折りたたまれた条件トグルを開いて当てはまる値だけを選んでから「マッチする補助金を探す」を押します。押すと入力トグルが自動で閉じ、結果が上にまとまります。","verLine":"v2.5 · 2026-12-20 更新","verLog1":"<b>2026-12-20</b> 政府補助金の条件入力をすべてトグル化 · 選択値プレビュー · 検索時に自動で折りたたみ","verLog2":"<b>2026-12-20</b> 損益分岐点計算機（⚖️）新設 · 政府補助金 2.0（勤労・子女奨励金を含む24件）改編","verLog3":"<b>2026-12-19</b> 上部バーの3つのピル復旧 · 7つのツール名変更 · 家賃・赤字早期警報レーダーの文言整理"},"zh":{"gSelNone":"未选择","gSelMore":"{v} 另 {n} 项","t2_s1":"选择「个人」或「经营者」，点开折叠的条件开关只选择适用的选项，然后点击「查找匹配补助金」。点击后输入开关自动收起，结果整理在顶部。","verLine":"v2.5 · 2026-12-20 更新","verLog1":"<b>2026-12-20</b> 政府补助金条件输入全面切换化 · 已选值预览 · 查找时自动收起","verLog2":"<b>2026-12-20</b> 新增盈亏平衡点计算器（⚖️） · 政府补助金 2.0 改版（含劳动·子女奖励金共24件）","verLog3":"<b>2026-12-19</b> 恢复顶部栏3个胶囊按钮 · 更改7个工具名称 · 整理租金·亏损早期预警雷达文案"},"zh-TW":{"gSelNone":"未選擇","gSelMore":"{v} 另 {n} 項","t2_s1":"選擇「個人」或「業者」，點開收合的條件開關只選擇適用的選項，然後點擊「尋找相符補助金」。點擊後輸入開關自動收合，結果整理在頂部。","verLine":"v2.5 · 2026-12-20 更新","verLog1":"<b>2026-12-20</b> 政府補助金條件輸入全面切換化 · 已選值預覽 · 查找時自動收合","verLog2":"<b>2026-12-20</b> 新增損益平衡點計算器（⚖️） · 政府補助金 2.0 改版（含勞動·子女獎勵金共24件）","verLog3":"<b>2026-12-19</b> 恢復頂部列3個膠囊按鈕 · 更改7個工具名稱 · 整理租金·虧損早期預警雷達文案"},"es":{"gSelNone":"Sin seleccionar","gSelMore":"{v} y {n} más","t2_s1":"Elige Personal o Empresa, abre los desplegables de condiciones para marcar solo lo que corresponda y pulsa Buscar subvenciones a tu medida. Los desplegables se pliegan solos y los resultados aparecen arriba.","verLine":"v2.5 · Actualizado el 2026-12-20","verLog1":"<b>2026-12-20</b> Entradas de condiciones de subvenciones estatales totalmente plegables · Vista previa del valor elegido · Se pliega al buscar","verLog2":"<b>2026-12-20</b> Nueva Calculadora de punto de equilibrio (⚖️) · Renovación de Subvenciones estatales 2.0 (24 programas, incl. créditos por trabajo e hijos)","verLog3":"<b>2026-12-19</b> Restauradas las 3 píldoras de la barra superior · Renombradas 7 herramientas · Textos del radar de alquiler y alerta temprana de pérdidas depurados"},"fr":{"gSelNone":"Non sélectionné","gSelMore":"{v} +{n} autre(s)","t2_s1":"Choisissez Particulier ou Entreprise, ouvrez les listes de conditions pour ne cocher que ce qui s’applique, puis appuyez sur Trouver mes aides. Les listes se replient automatiquement et les résultats s’affichent en haut.","verLine":"v2.5 · Mis à jour le 2026-12-20","verLog1":"<b>2026-12-20</b> Saisies des conditions des aides de l’État entièrement repliables · Aperçu de la valeur choisie · Repli automatique à la recherche","verLog2":"<b>2026-12-20</b> Nouveau Calculateur de seuil de rentabilité (⚖️) · Refonte des Aides de l’État 2.0 (24 programmes, dont crédits d’impôt travail et enfants)","verLog3":"<b>2026-12-19</b> Restauration des 3 pilules de la barre supérieure · 7 outils renommés · Textes du radar loyers et alerte déficit nettoyés"},"de":{"gSelNone":"Nicht ausgewählt","gSelMore":"{v} +{n} weitere","t2_s1":"Wählen Sie Privatperson oder Unternehmen, klappen Sie die Bedingungslisten auf und wählen nur Zutreffendes, dann tippen Sie auf Passende Förderungen finden. Die Eingabelisten klappen automatisch zu und die Ergebnisse erscheinen oben.","verLine":"v2.5 · Aktualisiert am 2026-12-20","verLog1":"<b>2026-12-20</b> Bedingungseingaben für staatliche Förderungen vollständig als Toggle · Vorschau der gewählten Werte · Automatisches Einklappen beim Suchen","verLog2":"<b>2026-12-20</b> Neuer Break-even-Rechner (⚖️) · Staatliche Förderungen 2.0 überarbeitet (24 Programme, inkl. Steuergutschriften für Arbeit und Kinder)","verLog3":"<b>2026-12-19</b> Die 3 Pillen der oberen Leiste wiederhergestellt · 7 Tools umbenannt · Texte des Miet- und Verlustradars bereinigt"},"vi":{"gSelNone":"Chưa chọn","gSelMore":"{v} và {n} mục khác","t2_s1":"Chọn Cá nhân hoặc Doanh nghiệp, mở các nút điều kiện để chọn đúng giá trị phù hợp rồi bấm Tìm trợ cấp phù hợp. Các nút nhập tự thu gọn và kết quả hiện ở trên cùng.","verLine":"v2.5 · Cập nhật 2026-12-20","verLog1":"<b>2026-12-20</b> Toàn bộ ô nhập điều kiện trợ cấp chính phủ thành nút thu gọn · Xem trước giá trị đã chọn · Tự động thu gọn khi tìm","verLog2":"<b>2026-12-20</b> Bổ sung Máy tính điểm hòa vốn (⚖️) · Nâng cấp Trợ cấp chính phủ 2.0 (24 chương trình, gồm ưu đãi thuế lao động và trẻ em)","verLog3":"<b>2026-12-19</b> Khôi phục 3 nút viên trên thanh trên cùng · Đổi tên 7 công cụ · Chỉnh gọn chữ Radar cảnh báo sớm tiền thuê &amp; lỗ"},"th":{"gSelNone":"ยังไม่ได้เลือก","gSelMore":"{v} และอีก {n} รายการ","t2_s1":"เลือก 「บุคคล」 หรือ 「ผู้ประกอบการ」 เปิดปุ่มเงื่อนไขเพื่อเลือกเฉพาะค่าที่ตรง แล้วกด 「ค้นหาเงินสนับสนุนที่เหมาะกับคุณ」 ปุ่มกรอกจะพับอัตโนมัติและผลลัพธ์จะอยู่ด้านบน","verLine":"v2.5 · อัปเดต 2026-12-20","verLog1":"<b>2026-12-20</b> ปรับการกรอกเงื่อนไขเงินสนับสนุนรัฐเป็นปุ่มพับทั้งหมด · แสดงค่าที่เลือก · พับอัตโนมัติเมื่อค้นหา","verLog2":"<b>2026-12-20</b> เพิ่มเครื่องคิดเลขจุดคุ้มทุน (⚖️) · ปรับปรุงเงินสนับสนุนจากรัฐ 2.0 (24 รายการ รวมเครดิตภาษีแรงงานและบุตร)","verLog3":"<b>2026-12-19</b> คืนปุ่มแคปซูล 3 ปุ่มบนแถบด้านบน · เปลี่ยนชื่อเครื่องมือ 7 รายการ · จัดถ้อยคำเรดาร์เตือนค่าเช่าและขาดทุนล่วงหน้า"},"id":{"gSelNone":"Belum dipilih","gSelMore":"{v} +{n} lainnya","t2_s1":"Pilih Pribadi atau Usaha, buka tombol kondisi untuk memilih nilai yang sesuai, lalu ketuk Cari subsidi yang cocok. Tombol input otomatis terlipat dan hasilnya tampil di atas.","verLine":"v2.5 · Diperbarui 2026-12-20","verLog1":"<b>2026-12-20</b> Semua input kondisi subsidi pemerintah jadi tombol lipat · Pratinjau nilai terpilih · Otomatis terlipat saat mencari","verLog2":"<b>2026-12-20</b> Baru Kalkulator titik impas (⚖️) · Pembaruan Subsidi pemerintah 2.0 (24 program, termasuk kredit pajak pekerja dan anak)","verLog3":"<b>2026-12-19</b> Memulihkan 3 pil bilah atas · Mengganti nama 7 alat · Merapikan teks Radar peringatan dini sewa &amp; rugi"},"pt":{"gSelNone":"Não selecionado","gSelMore":"{v} e mais {n}","t2_s1":"Escolha Pessoa física ou Empresa, abra os botões de condições para marcar apenas o que se aplica e toque em Buscar subsídios sob medida. Os botões se recolhem sozinhos e os resultados aparecem no topo.","verLine":"v2.5 · Atualizado em 2026-12-20","verLog1":"<b>2026-12-20</b> Entradas de condições dos subsídios do governo todas em painéis dobráveis · Prévia do valor escolhido · Recolhe ao buscar","verLog2":"<b>2026-12-20</b> Nova Calculadora de ponto de equilíbrio (⚖️) · Reformulação de Subsídios do governo 2.0 (24 programas, incl. créditos fiscais de trabalho e filhos)","verLog3":"<b>2026-12-19</b> Restauradas as 3 pílulas da barra superior · 7 ferramentas renomeadas · Textos do Radar de aluguel e alerta antecipado de prejuízo ajustados"},"it":{"gSelNone":"Non selezionato","gSelMore":"{v} e altri {n}","t2_s1":"Scegli Persona o Impresa, apri i pulsanti delle condizioni per selezionare solo i valori adatti e tocca Trova contributi su misura. I pulsanti si chiudono da soli e i risultati compaiono in alto.","verLine":"v2.5 · Aggiornato il 2026-12-20","verLog1":"<b>2026-12-20</b> Tutti gli input delle condizioni dei contributi statali come pulsanti a comparsa · Anteprima del valore scelto · Chiusura automatica alla ricerca","verLog2":"<b>2026-12-20</b> Nuovo Calcolatore del punto di pareggio (⚖️) · Contributi governativi 2.0 rinnovati (24 programmi, incl. crediti d’imposta lavoro e figli)","verLog3":"<b>2026-12-19</b> Ripristinate le 3 pillole della barra superiore · Rinominati 7 strumenti · Testi del Radar affitti e allerta precoce perdite sistemati"},"ru":{"gSelNone":"Не выбрано","gSelMore":"{v} и ещё {n}","t2_s1":"Выберите «Физлицо» или «Предприятие», раскройте списки условий и отметьте только подходящие значения, затем нажмите «Найти подходящие субсидии». Списки автоматически свернутся, а результаты появятся вверху.","verLine":"v2.5 · Обновлено 2026-12-20","verLog1":"<b>2026-12-20</b> Все поля условий госсубсидий переведены в сворачиваемые списки · Показ выбранного значения · Автосворачивание при поиске","verLog2":"<b>2026-12-20</b> Новый Калькулятор точки безубыточности (⚖️) · Обновлены Госсубсидии 2.0 (24 программы, включая налоговые вычеты за работу и детей)","verLog3":"<b>2026-12-19</b> Восстановлены 3 кнопки-пилюли в верхней панели · Переименованы 7 инструментов · Очищены тексты Радара аренды и раннего предупреждения об убытках"},"ar":{"gSelNone":"لم يُختر","gSelMore":"{v} و{n} أخرى","t2_s1":"اختر «فرد» أو «منشأة»، وافتح قوائم الشروط لاختيار القيم المناسبة فقط، ثم اضغط «ابحث عن الدعم المناسب». تُطوى حقول الإدخال تلقائيًا وتظهر النتائج في الأعلى.","verLine":"v2.5 · حُدّث في 2026-12-20","verLog1":"<b>2026-12-20</b> تحويل جميع حقول شروط الدعم الحكومي إلى قوائم قابلة للطي · معاينة القيمة المختارة · الطي التلقائي عند البحث","verLog2":"<b>2026-12-20</b> إضافة حاسبة نقطة التعادل (⚖️) · تحديث الدعم الحكومي 2.0 (24 برنامجًا، منها ائتمانات ضريبة العمل والأبناء)","verLog3":"<b>2026-12-19</b> استعادة الأزرار الثلاثة في الشريط العلوي · تغيير أسماء 7 أدوات · تنقيح نصوص رادار الإيجار والإنذار المبكر للخسارة"},"hi":{"gSelNone":"चुना नहीं गया","gSelMore":"{v} और {n} अन्य","t2_s1":"「व्यक्ति」 या 「व्यवसाय」 चुनें, शर्त टॉगल खोलकर केवल लागू मान चुनें, फिर 「मेल खाती सब्सिडी खोजें」 दबाएँ। इनपुट टॉगल अपने आप सिकुड़ जाते हैं और परिणाम ऊपर दिखते हैं।","verLine":"v2.5 · 2026-12-20 को अपडेट","verLog1":"<b>2026-12-20</b> सरकारी सब्सिडी की शर्तों के सभी इनपुट टॉगल में बदले · चुने गए मान का पूर्वावलोकन · खोज पर स्वतः सिकुड़न","verLog2":"<b>2026-12-20</b> नया ब्रेक-ईवन पॉइंट कैलकुलेटर (⚖️) · सरकारी सब्सिडी 2.0 का नवीनीकरण (24 कार्यक्रम, श्रम और बाल कर क्रेडिट सहित)","verLog3":"<b>2026-12-19</b> ऊपरी बार के 3 गोल बटन बहाल · 7 टूल्स के नाम बदले · किराया·घाटा पूर्व-चेतावनी रडार की शब्दावली सुधारी"},"mn":{"gSelNone":"Сонгоогүй","gSelMore":"{v} болон бусад {n}","t2_s1":"«Хувь хүн» эсвэл «Бизнес эрхлэгч»-ийг сонгож, нөхцөлийн жагсаалтыг онгойлгон зөвхөн тохирох утгыг сонгон «Тохирох тэтгэмж олох»-ыг дарна. Оролтын жагсаалт автоматаар нугалах бөгөөд үр дүн дээд хэсэгт гарна.","verLine":"v2.5 · 2026-12-20-нд шинэчилсэн","verLog1":"<b>2026-12-20</b> Засгийн газрын тэтгэмжийн нөхцөлийн бүх оролтыг нугалах жагсаалт болгов · Сонгосон утгын урьдчилсан харагдац · Хайхад автоматаар нугалав","verLog2":"<b>2026-12-20</b> Алдагдалгүй цэгийн тооцоолуур (⚖️) нэмэгдлээ · Засгийн газрын тэтгэмж 2.0 шинэчлэгдлээ (хөдөлмөр, хүүхдийн татварын хөнгөлөлт орсон 24 хөтөлбөр)","verLog3":"<b>2026-12-19</b> Дээд талын 3 товчлуур сэргэв · 7 хэрэгслийн нэр өөрчлөгдлөв · Түрээс·алдагдлын урьдчилан сэргийлэх радарын үг цэгцлэв"}};
+  for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
+})();
+/* GRANT-CLOSED-I18N-2026-12-20 — 정부 지원금 마감 공고 기본 숨김 · 하단 「마감 공고 보기」 토글 · v2.6 변경 내역 · 17개국어 */
+(function(){
+  var ADD={"ko": {"gClosedBtn": "마감된 공고 {n}건 보기", "gStatNote": "모아 둔 {t}건 중 현재 신청 가능 {a}건 · 마감 {c}건은 기본 숨김", "gCntClosedHide": "마감 {n}건 숨김", "gCntClosedIncl": "마감 포함", "gClosedHint": "신청 기간이 지난 공고입니다. 참고용으로만 확인하세요.", "t2_q5": "신청 기간이 지난 공고는 어디서 보나요?", "t2_a5": "마감된 공고는 기본 목록에서 숨기고, 목록 맨 아래 「마감된 공고 보기」 토글을 누르면 언제든 펼쳐 볼 수 있습니다. 검색어를 입력하면 마감된 공고도 함께 보입니다.", "gCopy": "주소 복사", "gCopied": "복사됨", "gCopyFail": "복사가 막혀 있어요. 아래 주소를 길게 눌러 선택한 뒤 복사하세요.", "gWebOpen": "웹에서 크게 열기", "verLine": "v2.6 · 2026-12-20 업데이트", "verLog1": "<b>2026-12-20</b> 정부 지원금 마감 공고 기본 숨김 · 하단 「마감 공고 보기」 토글 추가 · 미니앱 공식 신청 링크 24건 정적 HTML 전환 · 주소 복사·웹에서 크게 열기", "verLog2": "<b>2026-12-20</b> 정부 지원금 조건 입력 전체 토글 개편 · 선택값 미리보기 · 찾기 시 자동 접힘", "verLog3": "<b>2026-12-20</b> 손익분기점 계산기(⚖️) 신설 · 정부 지원금 2.0(근로·자녀장려금 포함 24건) 개편"}, "en": {"gClosedBtn": "Show {n} closed programs", "gStatNote": "Of {t} programs collected, {a} can be applied now · {c} closed hidden by default", "gCntClosedHide": "{n} closed hidden", "gCntClosedIncl": "closed included", "gClosedHint": "These programs have passed their application deadline. For reference only.", "t2_q5": "Where can I see programs whose deadline has passed?", "t2_a5": "Closed programs are hidden from the default list. Tap the “Show closed programs” toggle at the bottom of the list to expand them anytime. If you type a search term, closed programs appear too.", "gCopy": "Copy URL", "gCopied": "Copied", "gCopyFail": "Copying is blocked. Press and hold the address below to select it, then copy.", "gWebOpen": "Open larger on the web", "verLine": "v2.6 · Updated 2026-12-20", "verLog1": "<b>2026-12-20</b> Closed government grant programs hidden by default · Added “Show closed programs” toggle at the bottom · 24 official application links converted to static HTML for the mini-app · Copy URL · Open larger on the web", "verLog2": "<b>2026-12-20</b> Government grants condition inputs fully toggled · Selected-value preview · Auto-collapse on search", "verLog3": "<b>2026-12-20</b> New Break-even Point Calculator (⚖️) · Government grants 2.0 revamp (24 programs, incl. Earned Income & Child Tax Credits)"}, "ja": {"gClosedBtn": "締め切られた公募 {n}件を見る", "gStatNote": "集めた{t}件のうち現在申請可能{a}件 · 締め切り{c}件は既定で非表示", "gCntClosedHide": "締め切り{n}件を非表示", "gCntClosedIncl": "締め切り分を含む", "gClosedHint": "申請期間が過ぎた公募です。参考用にのみご確認ください。", "t2_q5": "申請期間が過ぎた公募はどこで見られますか？", "t2_a5": "締め切られた公募は既定の一覧で非表示になり、一覧の一番下にある「締め切られた公募を見る」トグルを開くと、いつでも確認できます。検索語を入力すると、締め切られた公募も一緒に表示されます。", "gCopy": "アドレスをコピー", "gCopied": "コピーしました", "gCopyFail": "コピーがブロックされています。下のアドレスを長押しして選択し、コピーしてください。", "gWebOpen": "ウェブで大きく開く", "verLine": "v2.6 · 2026-12-20 更新", "verLog1": "<b>2026-12-20</b> 政府補助金の締め切られた公募を既定で非表示 · 下部に「締め切り公募を見る」トグルを追加 · ミニアプリの公式申請リンク24件を静的HTMLに変換 · アドレスをコピー・ウェブで大きく開く", "verLog2": "<b>2026-12-20</b> 政府補助金の条件入力をすべてトグル化 · 選択値プレビュー · 検索時に自動で折りたたみ", "verLog3": "<b>2026-12-20</b> 損益分岐点計算機（⚖️）新設 · 政府補助金 2.0（勤労・子女奨励金を含む24件）改編"}, "zh": {"gClosedBtn": "查看已结束的公告 {n}条", "gStatNote": "已收录{t}条中，现在可申请{a}条 · 已结束{c}条默认隐藏", "gCntClosedHide": "已隐藏已结束 {n}条", "gCntClosedIncl": "含已结束", "gClosedHint": "这是申请期已过的公告，仅供参考。", "t2_q5": "申请期已过的公告在哪里查看？", "t2_a5": "已结束的公告默认不显示，点击列表最下方的「查看已结束的公告」折叠开关即可随时展开查看。输入搜索词时，已结束的公告也会一起显示。", "gCopy": "复制地址", "gCopied": "已复制", "gCopyFail": "复制被阻止。请长按下方地址选择后复制。", "gWebOpen": "在网页中放大查看", "verLine": "v2.6 · 2026-12-20 更新", "verLog1": "<b>2026-12-20</b> 政府补助金已结束公告默认隐藏 · 底部新增「查看已结束公告」折叠开关 · 迷你应用官方申请链接24条转为静态HTML · 复制地址·在网页中放大查看", "verLog2": "<b>2026-12-20</b> 政府补助金条件输入全面切换化 · 已选值预览 · 查找时自动收起", "verLog3": "<b>2026-12-20</b> 新增盈亏平衡点计算器（⚖️） · 政府补助金 2.0 改版（含劳动·子女奖励金共24件）"}, "zh-TW": {"gClosedBtn": "查看已截止的公告 {n}則", "gStatNote": "已收錄{t}則中，現在可申請{a}則 · 已截止{c}則預設隱藏", "gCntClosedHide": "已隱藏已截止 {n}則", "gCntClosedIncl": "含已截止", "gClosedHint": "這是申請期間已過的公告，僅供參考。", "t2_q5": "申請期間已過的公告要在哪裡查看？", "t2_a5": "已截止的公告預設不顯示，點擊清單最下方的「查看已截止的公告」摺疊開關即可隨時展開查看。輸入搜尋字詞時，已截止的公告也會一起顯示。", "gCopy": "複製網址", "gCopied": "已複製", "gCopyFail": "複製被封鎖。請長按下方網址選取後複製。", "gWebOpen": "在網頁中放大檢視", "verLine": "v2.6 · 2026-12-20 更新", "verLog1": "<b>2026-12-20</b> 政府補助金已截止公告預設隱藏 · 底部新增「查看已截止公告」摺疊開關 · 迷你應用官方申請連結24則轉為靜態HTML · 複製網址·在網頁中放大檢視", "verLog2": "<b>2026-12-20</b> 政府補助金條件輸入全面切換化 · 已選值預覽 · 查找時自動收合", "verLog3": "<b>2026-12-20</b> 新增損益平衡點計算器（⚖️） · 政府補助金 2.0 改版（含勞動·子女獎勵金共24件）"}, "es": {"gClosedBtn": "Ver {n} convocatorias cerradas", "gStatNote": "De {t} convocatorias recopiladas, {a} se pueden solicitar ahora · {c} cerradas ocultas por defecto", "gCntClosedHide": "{n} cerradas ocultas", "gCntClosedIncl": "incluye cerradas", "gClosedHint": "Son convocatorias cuyo plazo de solicitud ya pasó. Solo como referencia.", "t2_q5": "¿Dónde puedo ver las convocatorias cuyo plazo ya pasó?", "t2_a5": "Las convocatorias cerradas se ocultan de la lista predeterminada. Toca el desplegable «Ver convocatorias cerradas» al final de la lista para expandirlas cuando quieras. Si escribes un término de búsqueda, también aparecen las cerradas.", "gCopy": "Copiar dirección", "gCopied": "Copiado", "gCopyFail": "No se puede copiar. Mantén pulsada la dirección de abajo para seleccionarla y cópiala.", "gWebOpen": "Abrir más grande en la web", "verLine": "v2.6 · Actualizado el 2026-12-20", "verLog1": "<b>2026-12-20</b> Convocatorias cerradas de subvenciones estatales ocultas por defecto · Añadido desplegable «Ver convocatorias cerradas» al final · 24 enlaces oficiales de solicitud convertidos a HTML estático para la mini-app · Copiar dirección · Abrir más grande en la web", "verLog2": "<b>2026-12-20</b> Entradas de condiciones de subvenciones estatales totalmente plegables · Vista previa del valor elegido · Se pliega al buscar", "verLog3": "<b>2026-12-20</b> Nueva Calculadora de punto de equilibrio (⚖️) · Renovación de Subvenciones estatales 2.0 (24 programas, incl. créditos por trabajo e hijos)"}, "fr": {"gClosedBtn": "Voir les {n} annonces clôturées", "gStatNote": "Sur {t} annonces recueillies, {a} sont ouvertes maintenant · {c} clôturées masquées par défaut", "gCntClosedHide": "{n} clôturées masquées", "gCntClosedIncl": "clôturées incluses", "gClosedHint": "Ces annonces ont dépassé leur date limite de candidature. À titre indicatif seulement.", "t2_q5": "Où voir les annonces dont la date limite est dépassée ?", "t2_a5": "Les annonces clôturées sont masquées de la liste par défaut. Appuyez sur le volet « Voir les annonces clôturées » en bas de la liste pour les déplier à tout moment. Si vous saisissez un mot-clé, les annonces clôturées s’affichent aussi.", "gCopy": "Copier l’adresse", "gCopied": "Copié", "gCopyFail": "La copie est bloquée. Appuyez longuement sur l’adresse ci-dessous pour la sélectionner, puis copiez-la.", "gWebOpen": "Ouvrir en grand sur le web", "verLine": "v2.6 · Mis à jour le 2026-12-20", "verLog1": "<b>2026-12-20</b> Annonces clôturées des aides de l’État masquées par défaut · Ajout du volet « Voir les annonces clôturées » en bas · 24 liens officiels de candidature convertis en HTML statique pour la mini-app · Copier l’adresse · Ouvrir en grand sur le web", "verLog2": "<b>2026-12-20</b> Saisies des conditions des aides de l’État entièrement repliables · Aperçu de la valeur choisie · Repli automatique à la recherche", "verLog3": "<b>2026-12-20</b> Nouveau Calculateur de seuil de rentabilité (⚖️) · Refonte des Aides de l’État 2.0 (24 programmes, dont crédits d’impôt travail et enfants)"}, "de": {"gClosedBtn": "{n} abgelaufene Förderungen anzeigen", "gStatNote": "Von {t} gesammelten Förderungen sind {a} jetzt beantragbar · {c} abgelaufene standardmäßig ausgeblendet", "gCntClosedHide": "{n} abgelaufene ausgeblendet", "gCntClosedIncl": "abgelaufene inklusive", "gClosedHint": "Diese Förderungen haben ihre Antragsfrist überschritten. Nur zur Information.", "t2_q5": "Wo sehe ich Förderungen, deren Frist abgelaufen ist?", "t2_a5": "Abgelaufene Förderungen werden in der Standardliste ausgeblendet. Tippen Sie auf das Aufklappfeld „Abgelaufene Förderungen anzeigen“ unten in der Liste, um sie jederzeit zu öffnen. Bei einer Sucheingabe werden abgelaufene Förderungen ebenfalls angezeigt.", "gCopy": "Adresse kopieren", "gCopied": "Kopiert", "gCopyFail": "Kopieren ist blockiert. Halten Sie die Adresse unten gedrückt, um sie auszuwählen, und kopieren Sie sie dann.", "gWebOpen": "Größer im Web öffnen", "verLine": "v2.6 · Aktualisiert am 2026-12-20", "verLog1": "<b>2026-12-20</b> Abgelaufene Förderungen staatlicher Zuschüsse standardmäßig ausgeblendet · Aufklappfeld „Abgelaufene Förderungen anzeigen“ unten ergänzt · 24 offizielle Antragslinks für die Mini-App in statisches HTML umgewandelt · Adresse kopieren · Größer im Web öffnen", "verLog2": "<b>2026-12-20</b> Bedingungseingaben für staatliche Förderungen vollständig als Toggle · Vorschau der gewählten Werte · Automatisches Einklappen beim Suchen", "verLog3": "<b>2026-12-20</b> Neuer Break-even-Rechner (⚖️) · Staatliche Förderungen 2.0 überarbeitet (24 Programme, inkl. Steuergutschriften für Arbeit und Kinder)"}, "vi": {"gClosedBtn": "Xem {n} thông báo đã hết hạn", "gStatNote": "Trong {t} thông báo đã thu thập, hiện có thể nộp {a} · {c} đã hết hạn được ẩn mặc định", "gCntClosedHide": "Ẩn {n} đã hết hạn", "gCntClosedIncl": "gồm cả đã hết hạn", "gClosedHint": "Đây là các thông báo đã quá thời hạn nộp. Chỉ dùng để tham khảo.", "t2_q5": "Xem các thông báo đã hết thời hạn nộp ở đâu?", "t2_a5": "Thông báo đã hết hạn được ẩn khỏi danh sách mặc định. Nhấn nút sóng “Xem thông báo đã hết hạn” ở cuối danh sách để mở xem bất cứ lúc nào. Khi nhập từ khóa tìm kiếm, thông báo đã hết hạn cũng hiện cùng.", "gCopy": "Sao chép địa chỉ", "gCopied": "Đã sao chép", "gCopyFail": "Không thể sao chép. Nhấn giữ địa chỉ bên dưới để chọn rồi sao chép.", "gWebOpen": "Mở lớn trên web", "verLine": "v2.6 · Cập nhật 2026-12-20", "verLog1": "<b>2026-12-20</b> Ẩn mặc định thông báo trợ cấp chính phủ đã hết hạn · Thêm nút “Xem thông báo đã hết hạn” ở dưới cùng · Chuyển 24 liên kết nộp hồ sơ chính thức sang HTML tĩnh cho mini-app · Sao chép địa chỉ · Mở lớn trên web", "verLog2": "<b>2026-12-20</b> Toàn bộ ô nhập điều kiện trợ cấp chính phủ thành nút thu gọn · Xem trước giá trị đã chọn · Tự động thu gọn khi tìm", "verLog3": "<b>2026-12-20</b> Bổ sung Máy tính điểm hòa vốn (⚖️) · Nâng cấp Trợ cấp chính phủ 2.0 (24 chương trình, gồm ưu đãi thuế lao động và trẻ em)"}, "th": {"gClosedBtn": "ดูประกาศที่ปิดรับ {n} รายการ", "gStatNote": "จาก {t} รายการที่รวบรวมไว้ ตอนนี้สมัครได้ {a} รายการ · อีก {c} รายการที่ปิดแล้วซ่อนไว้เป็นค่าเริ่มต้น", "gCntClosedHide": "ซ่อนรายการที่ปิดแล้ว {n} รายการ", "gCntClosedIncl": "รวมรายการที่ปิดแล้ว", "gClosedHint": "เป็นประกาศที่เลยกำหนดสมัครแล้ว ใช้ดูเป็นข้อมูลอ้างอิงเท่านั้น", "t2_q5": "ดูประกาศที่เลยกำหนดสมัครได้ที่ไหน?", "t2_a5": "ประกาศที่ปิดรับแล้วจะถูกซ่อนจากรายการเริ่มต้น แตะปุ่มพับ「ดูประกาศที่ปิดรับ」ด้านล่างสุดของรายการเพื่อเปิดดูได้ทุกเมื่อ หากพิมพ์คำค้นหา ประกาศที่ปิดแล้วจะแสดงร่วมด้วย", "gCopy": "คัดลอกที่อยู่", "gCopied": "คัดลอกแล้ว", "gCopyFail": "การคัดลอกถูกบล็อก แตะค้างที่อยู่ด้านล่างเพื่อเลือกแล้วคัดลอก", "gWebOpen": "เปิดขนาดใหญ่บนเว็บ", "verLine": "v2.6 · อัปเดต 2026-12-20", "verLog1": "<b>2026-12-20</b> ซ่อนประกาศเงินสนับสนุนรัฐที่ปิดรับเป็นค่าเริ่มต้น · เพิ่มปุ่ม「ดูประกาศที่ปิดรับ」ด้านล่าง · แปลงลิงก์สมัครอย่างเป็นทางการ 24 รายการเป็น HTML แบบคงที่สำหรับมินิแอป · คัดลอกที่อยู่ · เปิดขนาดใหญ่บนเว็บ", "verLog2": "<b>2026-12-20</b> ปรับการกรอกเงื่อนไขเงินสนับสนุนรัฐเป็นปุ่มพับทั้งหมด · แสดงค่าที่เลือก · พับอัตโนมัติเมื่อค้นหา", "verLog3": "<b>2026-12-20</b> เพิ่มเครื่องคิดเลขจุดคุ้มทุน (⚖️) · ปรับปรุงเงินสนับสนุนจากรัฐ 2.0 (24 รายการ รวมเครดิตภาษีแรงงานและบุตร)"}, "id": {"gClosedBtn": "Lihat {n} pengumuman yang ditutup", "gStatNote": "Dari {t} pengumuman yang dikumpulkan, {a} bisa diajukan sekarang · {c} yang ditutup disembunyikan secara default", "gCntClosedHide": "{n} yang ditutup disembunyikan", "gCntClosedIncl": "termasuk yang ditutup", "gClosedHint": "Ini pengumuman yang sudah lewat batas waktu pendaftaran. Hanya untuk referensi.", "t2_q5": "Di mana melihat pengumuman yang sudah lewat batas waktu?", "t2_a5": "Pengumuman yang ditutup disembunyikan dari daftar default. Ketuk tombol lipat “Lihat pengumuman yang ditutup” di paling bawah daftar untuk membukanya kapan saja. Jika Anda mengetik kata kunci pencarian, pengumuman yang ditutup juga ikut tampil.", "gCopy": "Salin alamat", "gCopied": "Tersalin", "gCopyFail": "Penyalinan diblokir. Tekan lama alamat di bawah untuk memilih, lalu salin.", "gWebOpen": "Buka lebih besar di web", "verLine": "v2.6 · Diperbarui 2026-12-20", "verLog1": "<b>2026-12-20</b> Pengumuman subsidi pemerintah yang ditutup disembunyikan secara default · Menambahkan tombol “Lihat pengumuman yang ditutup” di bawah · Mengubah 24 tautan pendaftaran resmi menjadi HTML statis untuk mini-app · Salin alamat · Buka lebih besar di web", "verLog2": "<b>2026-12-20</b> Semua input kondisi subsidi pemerintah jadi tombol lipat · Pratinjau nilai terpilih · Otomatis terlipat saat mencari", "verLog3": "<b>2026-12-20</b> Baru Kalkulator titik impas (⚖️) · Pembaruan Subsidi pemerintah 2.0 (24 program, termasuk kredit pajak pekerja dan anak)"}, "pt": {"gClosedBtn": "Ver {n} editais encerrados", "gStatNote": "Dos {t} editais reunidos, {a} podem ser solicitados agora · {c} encerrados ocultos por padrão", "gCntClosedHide": "{n} encerrados ocultos", "gCntClosedIncl": "inclui encerrados", "gClosedHint": "São editais cujo prazo de inscrição já passou. Apenas para referência.", "t2_q5": "Onde vejo os editais cujo prazo já passou?", "t2_a5": "Os editais encerrados ficam ocultos na lista padrão. Toque no botão dobrável «Ver editais encerrados» no fim da lista para abri-los quando quiser. Se digitar um termo de busca, os editais encerrados também aparecem.", "gCopy": "Copiar endereço", "gCopied": "Copiado", "gCopyFail": "A cópia está bloqueada. Pressione e segure o endereço abaixo para selecioná-lo e copie.", "gWebOpen": "Abrir maior na web", "verLine": "v2.6 · Atualizado em 2026-12-20", "verLog1": "<b>2026-12-20</b> Editais encerrados de subsídios do governo ocultos por padrão · Adicionado botão «Ver editais encerrados» no rodapé · 24 links oficiais de inscrição convertidos em HTML estático para o mini-app · Copiar endereço · Abrir maior na web", "verLog2": "<b>2026-12-20</b> Entradas de condições dos subsídios do governo todas em painéis dobráveis · Prévia do valor escolhido · Recolhe ao buscar", "verLog3": "<b>2026-12-20</b> Nova Calculadora de ponto de equilíbrio (⚖️) · Reformulação de Subsídios do governo 2.0 (24 programas, incl. créditos fiscais de trabalho e filhos)"}, "it": {"gClosedBtn": "Vedi {n} bandi chiusi", "gStatNote": "Dei {t} bandi raccolti, {a} sono richiedibili ora · {c} chiusi nascosti per impostazione predefinita", "gCntClosedHide": "{n} chiusi nascosti", "gCntClosedIncl": "inclusi i chiusi", "gClosedHint": "Sono bandi la cui scadenza di presentazione è già passata. Solo per riferimento.", "t2_q5": "Dove posso vedere i bandi la cui scadenza è passata?", "t2_a5": "I bandi chiusi sono nascosti dall’elenco predefinito. Tocca il pannello «Vedi bandi chiusi» in fondo all’elenco per aprirli in qualsiasi momento. Se digiti un termine di ricerca, compaiono anche i bandi chiusi.", "gCopy": "Copia indirizzo", "gCopied": "Copiato", "gCopyFail": "La copia è bloccata. Tieni premuto l’indirizzo sotto per selezionarlo, poi copialo.", "gWebOpen": "Apri più grande sul web", "verLine": "v2.6 · Aggiornato il 2026-12-20", "verLog1": "<b>2026-12-20</b> Bandi chiusi dei contributi statali nascosti per impostazione predefinita · Aggiunto il pannello «Vedi bandi chiusi» in basso · 24 link ufficiali di domanda convertiti in HTML statico per la mini-app · Copia indirizzo · Apri più grande sul web", "verLog2": "<b>2026-12-20</b> Tutti gli input delle condizioni dei contributi statali come pulsanti a comparsa · Anteprima del valore scelto · Chiusura automatica alla ricerca", "verLog3": "<b>2026-12-20</b> Nuovo Calcolatore del punto di pareggio (⚖️) · Contributi governativi 2.0 rinnovati (24 programmi, incl. crediti d’imposta lavoro e figli)"}, "ru": {"gClosedBtn": "Показать закрытые программы ({n})", "gStatNote": "Из {t} собранных программ сейчас доступны {a} · {c} закрытых скрыты по умолчанию", "gCntClosedHide": "{n} закрытых скрыто", "gCntClosedIncl": "включая закрытые", "gClosedHint": "Срок подачи заявок по этим программам истёк. Только для справки.", "t2_q5": "Где посмотреть программы, у которых истёк срок подачи?", "t2_a5": "Закрытые программы скрыты из списка по умолчанию. Нажмите сворачиваемый пункт «Показать закрытые программы» внизу списка, чтобы раскрыть их в любой момент. При вводе поискового запроса закрытые программы также отображаются.", "gCopy": "Копировать адрес", "gCopied": "Скопировано", "gCopyFail": "Копирование заблокировано. Нажмите и удерживайте адрес ниже, чтобы выделить его, затем скопируйте.", "gWebOpen": "Открыть крупнее в веб-версии", "verLine": "v2.6 · Обновлено 2026-12-20", "verLog1": "<b>2026-12-20</b> Закрытые программы госсубсидий скрыты по умолчанию · Добавлен сворачиваемый пункт «Показать закрытые программы» внизу · 24 официальные ссылки на подачу заявки переведены в статический HTML для мини-приложения · Копировать адрес · Открыть крупнее в веб-версии", "verLog2": "<b>2026-12-20</b> Все поля условий госсубсидий переведены в сворачиваемые списки · Показ выбранного значения · Автосворачивание при поиске", "verLog3": "<b>2026-12-20</b> Новый Калькулятор точки безубыточности (⚖️) · Обновлены Госсубсидии 2.0 (24 программы, включая налоговые вычеты за работу и детей)"}, "ar": {"gClosedBtn": "عرض البرامج المغلقة ({n})", "gStatNote": "من أصل {t} برنامجًا تم جمعها، يمكن التقديم على {a} الآن · {c} مغلقة مخفية افتراضيًا", "gCntClosedHide": "{n} مغلقة مخفية", "gCntClosedIncl": "شامل المغلقة", "gClosedHint": "هذه برامج انتهت مدة التقديم عليها. للاطلاع فقط.", "t2_q5": "أين أرى البرامج التي انتهت مدة التقديم عليها؟", "t2_a5": "تُخفى البرامج المغلقة من القائمة الافتراضية. اضغط على مفتاح «عرض البرامج المغلقة» في أسفل القائمة لفتحها في أي وقت. وعند كتابة كلمة بحث تظهر البرامج المغلقة أيضًا.", "gCopy": "نسخ العنوان", "gCopied": "تم النسخ", "gCopyFail": "النسخ محظور. اضغط مطولًا على العنوان أدناه لتحديده ثم انسخه.", "gWebOpen": "فتح بحجم أكبر على الويب", "verLine": "v2.6 · حُدّث في 2026-12-20", "verLog1": "<b>2026-12-20</b> إخفاء برامج الدعم الحكومي المغلقة افتراضيًا · إضافة مفتاح «عرض البرامج المغلقة» في الأسفل · تحويل روابط التقديم الرسمية الـ24 إلى HTML ثابت للتطبيق المصغر · نسخ العنوان · فتح بحجم أكبر على الويب", "verLog2": "<b>2026-12-20</b> تحويل جميع حقول شروط الدعم الحكومي إلى قوائم قابلة للطي · معاينة القيمة المختارة · الطي التلقائي عند البحث", "verLog3": "<b>2026-12-20</b> إضافة حاسبة نقطة التعادل (⚖️) · تحديث الدعم الحكومي 2.0 (24 برنامجًا، منها ائتمانات ضريبة العمل والأبناء)"}, "hi": {"gClosedBtn": "बंद हो चुके {n} कार्यक्रम देखें", "gStatNote": "जमा किए {t} कार्यक्रमों में से अभी {a} के लिए आवेदन संभव · {c} बंद कार्यक्रम डिफ़ॉल्ट रूप से छिपे", "gCntClosedHide": "{n} बंद कार्यक्रम छिपे", "gCntClosedIncl": "बंद कार्यक्रम सहित", "gClosedHint": "ये कार्यक्रम आवेदन अवधि बीत चुके हैं। केवल संदर्भ के लिए।", "t2_q5": "जिन कार्यक्रमों की आवेदन अवधि बीत चुकी है, उन्हें कहाँ देखें?", "t2_a5": "बंद हो चुके कार्यक्रम डिफ़ॉल्ट सूची में छिपे रहते हैं। सूची के सबसे नीचे 「बंद हो चुके कार्यक्रम देखें」 टॉगल पर टैप करके उन्हें कभी भी खोलकर देख सकते हैं। खोज शब्द लिखने पर बंद कार्यक्रम भी साथ दिखते हैं।", "gCopy": "पता कॉपी करें", "gCopied": "कॉपी हो गया", "gCopyFail": "कॉपी करना अवरुद्ध है। नीचे पते को देर तक दबाकर चुनें, फिर कॉपी करें।", "gWebOpen": "वेब पर बड़ा खोलें", "verLine": "v2.6 · 2026-12-20 को अपडेट", "verLog1": "<b>2026-12-20</b> सरकारी सब्सिडी के बंद कार्यक्रम डिफ़ॉल्ट रूप से छिपे · नीचे 「बंद कार्यक्रम देखें」 टॉगल जोड़ा · मिनी-ऐप के लिए 24 आधिकारिक आवेदन लिंक स्थिर HTML में बदले · पता कॉपी करें · वेब पर बड़ा खोलें", "verLog2": "<b>2026-12-20</b> सरकारी सब्सिडी की शर्तों के सभी इनपुट टॉगल में बदले · चुने गए मान का पूर्वावलोकन · खोज पर स्वतः सिकुड़न", "verLog3": "<b>2026-12-20</b> नया ब्रेक-ईवन पॉइंट कैलकुलेटर (⚖️) · सरकारी सब्सिडी 2.0 का नवीनीकरण (24 कार्यक्रम, श्रम और बाल कर क्रेडिट सहित)"}, "mn": {"gClosedBtn": "Хаагдсан {n} зарлалыг үзэх", "gStatNote": "Цуглуулсан {t} зарлалаас одоо {a} зарлалд өргөдөл өгөх боломжтой · хаагдсан {c} зарлал анхны байдлаар нуугдсан", "gCntClosedHide": "Хаагдсан {n} нуугдсан", "gCntClosedIncl": "хаагдсаныг оролцуулан", "gClosedHint": "Өргөдөл өгөх хугацаа дууссан зарлалууд. Зөвхөн лавлагаа болгон үзнэ үү.", "t2_q5": "Өргөдөл өгөх хугацаа дууссан зарлалыг хаанаас харах вэ?", "t2_a5": "Хаагдсан зарлалууд анхны жагсаалтад нуугдана. Жагсаалтын хамгийн доорх 「Хаагдсан зарлалыг үзэх」 товчийг дарж хүссэн үедээ дэлгэн үзнэ үү. Хайлтын үг бичихэд хаагдсан зарлалууд мөн хамт харагдана.", "gCopy": "Хаяг хуулах", "gCopied": "Хуулагдлаа", "gCopyFail": "Хуулах боломжгүй байна. Доорх хаягийг удаан дараад сонгоно уу, дараа нь хуулна уу.", "gWebOpen": "Вэб дээр томоор нээх", "verLine": "v2.6 · 2026-12-20-нд шинэчилсэн", "verLog1": "<b>2026-12-20</b> Засгийн газрын тэтгэмжийн хаагдсан зарлалыг анхны байдлаар нуув · Доод талд 「Хаагдсан зарлал үзэх」 товч нэмэв · Мини апп-д зориулж 24 албан ёсны өргөдлийн холбоосыг статик HTML болгов · Хаяг хуулах · Вэб дээр томоор нээх", "verLog2": "<b>2026-12-20</b> Засгийн газрын тэтгэмжийн нөхцөлийн бүх оролтыг нугалах жагсаалт болгов · Сонгосон утгын урьдчилсан харагдац · Хайхад автоматаар нугалав", "verLog3": "<b>2026-12-20</b> Алдагдалгүй цэгийн тооцоолуур (⚖️) нэмэгдлээ · Засгийн газрын тэтгэмж 2.0 шинэчлэгдлээ (хөдөлмөр, хүүхдийн татварын хөнгөлөлт орсон 24 хөтөлбөр)"}};
   for(var k in ADD){ if(!window.I18N || !I18N[k]){ if(window.I18N){ I18N[k]=ADD[k]; } continue; } for(var j in ADD[k]){ I18N[k][j]=ADD[k][j]; } }
 })();
 /* 🏷️ 2-13 버전 한 줄 · 최근 변경 내역 토글 (기본 닫힘) */
