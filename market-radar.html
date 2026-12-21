@@ -1443,6 +1443,51 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
     </nav>
     <p class="fnote" data-i18n="footNote">상권레이더 · 반경 상권·경쟁력 진단. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다. 표시 수치는 예시/시뮬레이션 데이터입니다.</p>
     <p class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+  <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
+  <style id="vlog-2-13-css">
+  /* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
+  .vlog{margin:10px auto 0;display:flex;flex-direction:column;align-items:center;min-width:0;box-sizing:border-box}
+  .vlog-hd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:6px 10px;border:0;background:transparent;color:var(--muted,#64748B);font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:.7rem;font-weight:700;line-height:1.45;letter-spacing:.01em;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+  .vlog-hd:active{background:rgba(15,23,42,.06)}
+  .vlog-v{min-width:0;word-break:keep-all;text-align:start}
+  .vlog-chev{flex:0 0 auto;width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1C2D46;color:#fff;border:0;box-shadow:0 2px 6px rgba(16,24,39,.16);line-height:1;padding:0;margin:0;transition:transform .18s ease,background-color .18s ease}
+  .vlog-chev svg{width:16px;height:16px;display:block}
+  .vlog-chev svg path{stroke-width:3}
+  .vlog.open .vlog-chev{transform:rotate(180deg) !important;background:#EA580C !important}
+  .vlog-bd{margin:6px auto 0;width:100%;max-width:46ch;text-align:start;background:var(--paper-2,#F8FAFC);border:1px solid var(--line,#E2E8F0);border-radius:14px;padding:10px 12px;box-sizing:border-box}
+  .vlog-bd[hidden]{display:none !important}
+  .vlog-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+  .vlog-list li{font-size:.72rem;font-weight:600;line-height:1.58;color:var(--body,#334155);word-break:keep-all}
+  .vlog-list li b{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:700;color:var(--accent,#EA580C);margin-inline-end:4px;white-space:nowrap}
+  .vlog-list li span{word-break:keep-all}
+  @media (max-width:359px){.vlog-chev{width:26px;height:26px;min-width:26px}}
+  </style>
+  <div class="vlog" id="verLog">
+    <button class="vlog-hd" id="verLogBtn" type="button" aria-expanded="false" aria-controls="verLogBody">
+      <span class="vlog-v" data-i18n="verFoot">v1.0 · 2026-12-21 업데이트</span>
+      <span class="vlog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+    </button>
+    <div class="vlog-bd" id="verLogBody" hidden><div class="vlog-in">
+      <ul class="vlog-list">
+        <li><b>2026-12-21</b> <span data-i18n="verL1">버전·최종 수정일 표기와 최근 변경 내역 토글 추가</span></li>
+        <li><b>2026-12-20</b> <span data-i18n="verL2">Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계</span></li>
+        <li><b>2026-12-19</b> <span data-i18n="verL3">토글 버튼 28px 원형 배지 통일 · 🔊 음성으로 듣기 매뉴얼 추가</span></li>
+      </ul>
+    </div></div>
+  </div>
+  <script id="vlog-2-13-js">(function(){
+    var vl=document.getElementById('verLog'), vlb=document.getElementById('verLogBtn'), vlbd=document.getElementById('verLogBody');
+    if(!vl||!vlb||!vlbd) return;
+    vlb.addEventListener('click', function(){
+      var open=!vl.classList.contains('open');
+      vl.classList.toggle('open', open);
+      vlb.setAttribute('aria-expanded', open ? 'true' : 'false');
+      vlbd.hidden=!open;
+      try{ if(typeof syncJump==='function') syncJump(); }catch(e){}
+      try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+    });
+  })();</script>
+  <!-- vlog-2-13:end -->
   </footer>
   <section class="related" aria-label="함께 쓰면 좋은 도구">
     <span class="rel-t">함께 쓰면 좋은 피클 스튜디오 도구</span>
@@ -1464,7 +1509,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </div>
 <script>
 var I18N = {
-ko:{"picksCta": "특가몰 공동구매", "picksCtaD": "창업 준비 비품·집기 특가 보기", 
+ko:{"verFoot": "v1.0 · 2026-12-21 업데이트", "verL1": "버전·최종 수정일 표기와 최근 변경 내역 토글 추가", "verL2": "Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계", "verL3": "토글 버튼 28px 원형 배지 통일 · 🔊 음성으로 듣기 매뉴얼 추가", "picksCta": "특가몰 공동구매", "picksCtaD": "창업 준비 비품·집기 특가 보기", 
  langName:"한국어", locBtn:"현재 위치 사용",
  appName:"상권레이더",
  tagline:"매장 주소와 업종, 반경만 넣으면 반경 안 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 한 화면에서 진단합니다.",
@@ -1593,7 +1638,7 @@ ko:{"picksCta": "특가몰 공동구매", "picksCtaD": "창업 준비 비품·�
  toastRan:"분석을 마쳤습니다. 01·02 토글을 펼쳐 보세요.",
  toastCmpFull:"비교는 3곳까지 저장할 수 있습니다.", statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
 },
-en:{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on startup fixtures & supplies", 
+en:{"verFoot": "v1.0 · Updated 2026-12-21", "verL1": "Version·last-updated line and change-log toggle added", "verL2": "Unified Top/Bottom to 36px round chevron-only buttons · One-line deals & group-buy link tailored to the app", "verL3": "Unified toggle buttons to 28px round badges · Added 🔊 listen-with-voice manual", "picksCta": "Deal mall group buy", "picksCtaD": "See deals on startup fixtures & supplies", 
  langName:"English", locBtn:"Use current location",
  appName:"Market Radar",
  tagline:"Enter your shop address, business type and radius, and see nearby competitors, population, estimated sales and a competitiveness score in one screen.",
@@ -1722,7 +1767,7 @@ en:{"picksCta": "Deal mall group buy", "picksCtaD": "See deals on startup fixtur
  toastRan:"Analysis done. Open toggles 01 and 02.",
  toastCmpFull:"You can save up to three sites.", statsNote: 'Visitor counts are collected anonymously without cookies.'
 },
-ja:{"picksCta": "特価モール・共同購入", "picksCtaD": "開業準備の備品・什器の特価を見る", 
+ja:{"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "バージョン・最終更新日の表記と変更履歴トグルを追加", "verL2": "Top/Bottomを36px丸型・矢印のみのボタンに統一 · 特価モール共同購入への1行リンク（テーマ別）", "verL3": "トグルボタンを28px丸バッジに統一 · 🔊 音声で聞くマニュアルを追加", "picksCta": "特価モール・共同購入", "picksCtaD": "開業準備の備品・什器の特価を見る", 
  langName:"日本語", locBtn:"現在地を使う",
  appName:"商圈レーダー",
  tagline:"店舗の住所・業種・半径を入れるだけで、半径内の競合店舗・商圏人口・推定売上・競争力スコアを1画面で診断します。",
@@ -1851,7 +1896,7 @@ ja:{"picksCta": "特価モール・共同購入", "picksCtaD": "開業準備の�
  toastRan:"分析しました。01・02のトグルを開いてみてください。",
  toastCmpFull:"比較は3か所まで保存できます。", statsNote: '訪問数はクッキーを使わず匿名で集計します。'
 },
-zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用品与器具特价", 
+zh:{"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "新增版本·最后更新日期标注与变更记录折叠", "verL2": "Top/Bottom 统一为仅箭头的 36px 圆形按钮 · 特价商城团购一行链接（按主题定制）", "verL3": "折叠按钮统一为 28px 圆形徽章 · 新增 🔊「语音听手册」", "picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用品与器具特价", 
  langName:"中文(简体)", locBtn:"使用当前位置",
  appName:"商圈雷达",
  tagline:"输入门店地址、行业与半径，一屏诊断半径内的竞争店铺、商圈人口、估算销售额与竞争力得分。",
@@ -1980,7 +2025,7 @@ zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用�
  toastRan:"分析完成。请展开01·02。",
  toastCmpFull:"比较最多保存3处。", statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
 },
-"zh-TW":{"picksCta": "特價商城·拼團購", "picksCtaD": "查看創業準備用品與器具特價", 
+"zh-TW":{"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "新增版本·最後更新日期標註與變更紀錄摺疊", "verL2": "Top/Bottom 統一為僅箭頭的 36px 圓形按鈕 · 特價商城團購一行連結（依主題客製）", "verL3": "摺疊按鈕統一為 28px 圓形徽章 · 新增 🔊「語音聽手冊」", "picksCta": "特價商城·拼團購", "picksCtaD": "查看創業準備用品與器具特價", 
  langName:"中文(繁體)", locBtn:"使用目前位置",
  appName:"商圈雷達",
  tagline:"輸入店址、業種與半徑，一屏診斷半徑內的競爭店家、商圈人口、估算銷售額與競爭力分數。",
@@ -2109,7 +2154,7 @@ zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用�
  toastRan:"分析完成。請展開01·02。",
  toastCmpFull:"比較最多儲存3處。", statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
 }
-,es:{"picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas en equipo y mobiliario para abrir tu negocio", 
+,es:{"verFoot": "v1.0 · Actualizado el 2026-12-21", "verL1": "Añadida la línea de versión·última actualización y el desplegable de cambios", "verL2": "Botones Top/Bottom unificados: círculos de 36 px solo con chevrón · Enlace de una línea a ofertas y compra conjunta según el tema", "verL3": "Botones de despliegue unificados en insignias redondas de 28 px · Añadido manual «🔊 Escuchar» por voz", "picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas en equipo y mobiliario para abrir tu negocio", 
  langName:"Español", locBtn:"Usar mi ubicación",
  appName:"Radar de zona",
  tagline:"Introduce la dirección, el tipo de negocio y el radio, y verás en una pantalla la competencia, la población, las ventas estimadas y una puntuación de competitividad.",
@@ -2238,7 +2283,7 @@ zh:{"picksCta": "特价商城·拼团购", "picksCtaD": "查看创业准备用�
  toastRan:"Análisis listo. Abre las secciones 01 y 02.",
  toastCmpFull:"Puedes guardar hasta tres locales.", statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
 },
-fr:{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et le mobilier pour se lancer", 
+fr:{"verFoot": "v1.0 · Mis à jour le 2026-12-21", "verL1": "Ajout de la ligne version·dernière mise à jour et du volet des modifications", "verL2": "Boutons Top/Bottom unifiés : ronds de 36 px avec chevron seul · Lien d’une ligne vers le mall des bons plans et l’achat groupé", "verL3": "Boutons de pliage unifiés en badges ronds de 28 px · Ajout du manuel « 🔊 Écouter » en voix", "picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et le mobilier pour se lancer", 
  langName:"Français", locBtn:"Utiliser ma position",
  appName:"Radar de quartier",
  tagline:"Saisissez l’adresse, le type d’activité et le rayon : concurrence, population, chiffre d’affaires estimé et score de compétitivité sur un seul écran.",
@@ -2367,7 +2412,7 @@ fr:{"picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les o
  toastRan:"Analyse terminée. Ouvrez les sections 01 et 02.",
  toastCmpFull:"Trois sites maximum.", statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
 },
-de:{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Einrichtung zur Existenzgründung", 
+de:{"verFoot": "v1.0 · Aktualisiert am 2026-12-21", "verL1": "Versions-/Letztaktualisierungszeile und Änderungsverlauf-Toggle ergänzt", "verL2": "Top/Bottom vereinheitlicht: 36-px-Rundtasten nur mit Chevron · Einzeiliger Link zu Schnäppchen-Mall & Sammelkauf (themenbezogen)", "verL3": "Aufklapp-Schaltflächen auf runde 28-px-Badges vereinheitlicht · Anleitung „🔊 Anhören“ per Stimme ergänzt", "picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Einrichtung zur Existenzgründung", 
  langName:"Deutsch", locBtn:"Aktuellen Standort nutzen",
  appName:"Marktradar",
  tagline:"Adresse, Branche und Radius eingeben – Konkurrenz, Einwohner, geschätzter Umsatz und Wettbewerbsnote auf einem Bildschirm.",
@@ -2496,7 +2541,7 @@ de:{"picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise f�
  toastRan:"Analyse fertig. Öffnen Sie 01 und 02.",
  toastCmpFull:"Höchstens drei Standorte.", statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
 },
-vi:{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và thiết bị mở quán", 
+vi:{"verFoot": "v1.0 · Cập nhật 2026-12-21", "verL1": "Thêm dòng phiên bản·cập nhật mới nhất và mục lịch sử thay đổi", "verL2": "Thống nhất Top/Bottom thành nút tròn 36px chỉ có mũi tên · Liên kết 1 dòng tới chợ ưu đãi·mua chung theo chủ đề", "verL3": "Thống nhất nút mở/đóng thành huy hiệu tròn 28px · Thêm hướng dẫn 🔊 nghe bằng giọng nói", "picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và thiết bị mở quán", 
  langName:"Tiếng Việt", locBtn:"Dùng vị trí hiện tại",
  appName:"Radar khu vực",
  tagline:"Nhập địa chỉ, ngành và bán kính để xem đối thủ, dân số, doanh thu ước tính và điểm cạnh tranh trên một màn hình.",
@@ -2625,7 +2670,7 @@ vi:{"picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho
  toastRan:"Đã phân tích xong. Mở mục 01 và 02.",
  toastCmpFull:"Chỉ lưu được ba vị trí.", statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
 },
-th:{"picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และเฟอร์นิเจอร์เตรียมเปิดร้าน", 
+th:{"verFoot": "v1.0 · อัปเดต 2026-12-21", "verL1": "เพิ่มบรรทัดเวอร์ชัน·อัปเดตล่าสุดและปุ่มประวัติการเปลี่ยนแปลง", "verL2": "ปรับปุ่ม Top/Bottom เป็นวงกลม 36px แบบลูกศรอย่างเดียว · ลิงก์บรรทัดเดียวไปยังห้างราคาพิเศษ·ซื้อร่วมตามหัวข้อ", "verL3": "ปรับปุ่มเปิด-ปิดเป็นป้ายวงกลม 28px · เพิ่มคู่มือ 🔊 ฟังด้วยเสียง", "picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และเฟอร์นิเจอร์เตรียมเปิดร้าน", 
  langName:"ไทย", locBtn:"ใช้ตำแหน่งปัจจุบัน",
  appName:"เรดาร์ย่านการค้า",
  tagline:"ใส่ที่อยู่ ประเภทธุรกิจ และรัศมี แล้วดูคู่แข่ง ประชากร ยอดขายประเมิน และคะแนนการแข่งขันในหน้าจอเดียว",
@@ -2754,7 +2799,7 @@ th:{"picksCta": "ห้างราคาพิเศษ · ซื้อร่�
  toastRan:"วิเคราะห์เสร็จแล้ว เปิดหัวข้อ 01 และ 02",
  toastCmpFull:"บันทึกได้ถึง 3 แห่ง", statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
 }
-,id:{"picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & peralatan buka usaha", 
+,id:{"verFoot": "v1.0 · Diperbarui 2026-12-21", "verL1": "Ditambahkan baris versi·pembaruan terakhir dan tombol riwayat perubahan", "verL2": "Tombol Top/Bottom diseragamkan jadi bulat 36px hanya chevron · Tautan satu baris ke mal diskon·beli bareng sesuai tema", "verL3": "Tombol buka-tutup diseragamkan jadi lencana bulat 28px · Ditambahkan panduan 🔊 dengarkan dengan suara", "picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & peralatan buka usaha", 
  langName:"Bahasa Indonesia", locBtn:"Pakai lokasi saat ini",
  appName:"Radar Kawasan",
  tagline:"Masukkan alamat toko, jenis usaha, dan radius, lalu lihat pesaing, populasi, perkiraan omzet, dan skor daya saing dalam satu layar.",
@@ -2883,7 +2928,7 @@ th:{"picksCta": "ห้างราคาพิเศษ · ซื้อร่�
  toastRan:"Analisis selesai. Buka 01 dan 02.",
  toastCmpFull:"Maksimal tiga lokasi.", statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
 },
-pt:{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas em equipamentos e utensílios para abrir o negócio", 
+pt:{"verFoot": "v1.0 · Atualizado em 2026-12-21", "verL1": "Adicionada a linha de versão·última atualização e o botão de histórico de mudanças", "verL2": "Botões Top/Bottom unificados em círculos de 36 px só com seta · Link de uma linha para o mall de ofertas e compra coletiva", "verL3": "Botões de abrir/fechar unificados em selos redondos de 28 px · Adicionado manual 🔊 ouvir por voz", "picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas em equipamentos e utensílios para abrir o negócio", 
  langName:"Português", locBtn:"Usar minha localização",
  appName:"Radar de bairro",
  tagline:"Informe endereço, ramo e raio e veja concorrência, população, faturamento estimado e nota de competitividade em uma tela.",
@@ -3012,7 +3057,7 @@ pt:{"picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas 
  toastRan:"Análise concluída. Abra 01 e 02.",
  toastCmpFull:"Máximo de três pontos.", statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
 },
-it:{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e arredi per avviare l'attività", 
+it:{"verFoot": "v1.0 · Aggiornato il 2026-12-21", "verL1": "Aggiunta la riga versione·ultimo aggiornamento e il pulsante cronologia modifiche", "verL2": "Pulsanti Top/Bottom unificati in cerchi da 36 px con sola freccia · Link di una riga al mall offerte e acquisto collettivo", "verL3": "Pulsanti di apertura unificati in badge tondi da 28 px · Aggiunto manuale 🔊 Ascolta con voce", "picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e arredi per avviare l'attività", 
  langName:"Italiano", locBtn:"Usa la posizione attuale",
  appName:"Radar di zona",
  tagline:"Inserisci indirizzo, tipo di attività e raggio: concorrenza, popolazione, fatturato stimato e punteggio di competitività in una schermata.",
@@ -3141,7 +3186,7 @@ it:{"picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi 
  toastRan:"Analisi completata. Apri 01 e 02.",
  toastCmpFull:"Massimo tre sedi.", statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
 },
-ru:{"picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и оборудование для открытия бизнеса", 
+ru:{"verFoot": "v1.0 · Обновлено 2026-12-21", "verL1": "Добавлены строка версии и даты обновления и переключатель истории изменений", "verL2": "Кнопки Top/Bottom унифицированы: круглые 36 px только с шевроном · Однострочная ссылка на молл скидок и совместную покупку по теме", "verL3": "Кнопки раскрытия унифицированы: круглые значки 28 px · Добавлено озвучивание инструкции 🔊 Слушать", "picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и оборудование для открытия бизнеса", 
  langName:"Русский", locBtn:"Использовать геопозицию",
  appName:"Радар района",
  tagline:"Введите адрес, сферу и радиус — конкуренты, население, оценка выручки и балл конкурентоспособности на одном экране.",
@@ -3270,7 +3315,7 @@ ru:{"picksCta": "Молл скидок · Совместная покупка", 
  toastRan:"Анализ готов. Откройте 01 и 02.",
  toastCmpFull:"Максимум три места.", statsNote: 'Число посещений считается анонимно, без файлов cookie.'
 },
-ar:{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض التجهيزات والأدوات لبدء مشروعك", 
+ar:{"verFoot": "v1.0 · حُدّث في 2026-12-21", "verL1": "إضافة سطر الإصدار وآخر تحديث ومفتاح سجل التغييرات", "verL2": "توحيد زرّي Top/Bottom كدائرتين 36px بسهم فقط · رابط بسطر واحد لمول العروض والشراء الجماعي حسب الموضوع", "verL3": "توحيد أزرار الطي كشارات دائرية 28px · إضافة دليل 🔊 الاستماع الصوتي", "picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض التجهيزات والأدوات لبدء مشروعك", 
  langName:"العربية", locBtn:"استخدام الموقع الحالي",
  appName:"رادار الحي",
  tagline:"أدخل عنوان المتجر والنشاط ونصف القطر لترى المنافسين وعدد السكان والإيراد التقديري ودرجة التنافسية في شاشة واحدة.",
@@ -3399,7 +3444,7 @@ ar:{"picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اع
  toastRan:"اكتمل التحليل. افتح 01 و02.",
  toastCmpFull:"الحد ثلاثة مواقع.", statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
 },
-hi:{"picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "नया कारोबार शुरू करने के उपकरण और साज़-सामान के दाम देखें", 
+hi:{"verFoot": "v1.0 · 2026-12-21 को अपडेट", "verL1": "संस्करण·अंतिम अपडेट पंक्ति और बदलाव इतिहास टॉगल जोड़ा", "verL2": "Top/Bottom बटन 36px गोल केवल शेवरॉन में एकीकृत · विषय के अनुसार डील मॉल सामूहिक खरीद का एक-पंक्ति लिंक", "verL3": "टॉगल बटन 28px गोल बैज में एकीकृत · 🔊 आवाज़ में सुनें मैनुअल जोड़ा", "picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "नया कारोबार शुरू करने के उपकरण और साज़-सामान के दाम देखें", 
  langName:"हिन्दी", locBtn:"वर्तमान स्थान उपयोग करें",
  appName:"मार्केट रडार",
  tagline:"दुकान का पता, व्यवसाय और दायरा डालें और एक स्क्रीन पर प्रतिस्पर्धी, जनसंख्या, अनुमानित बिक्री और प्रतिस्पर्धात्मक स्कोर देखें।",
@@ -3528,7 +3573,7 @@ hi:{"picksCta": "डील मॉल · सामूहिक खरीद", "pi
  toastRan:"विश्लेषण पूरा। 01 और 02 खोलें।",
  toastCmpFull:"तीन जगह तक सहेज सकते हैं।", statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
 },
-mn:{"picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Шинэ бизнес эхлэх тоног төхөөрөмж, тавилгын хямд үнэ", 
+mn:{"verFoot": "v1.0 · 2026-12-21-нд шинэчилсэн", "verL1": "Хувилбар·сүүлийн шинэчлэлтийн мөр болон өөрчлөлтийн түүхийн товч нэмэв", "verL2": "Top/Bottom товчийг 36px дугуй, зөвхөн шевронтой болгож нэгтгэв · Сэдэвт тохирсон хямдралын молл, хамтын худалдан авалтын нэг мөрийн холбоос", "verL3": "Нээх/хаах товчийг 28px дугуй тэмдэг болгож нэгтгэв · 🔊 Дуугаар сонсох гарын авлага нэмэв", "picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Шинэ бизнес эхлэх тоног төхөөрөмж, тавилгын хямд үнэ", 
  langName:"Монгол", locBtn:"Одоогийн байрлал ашиглах",
  appName:"Зах зээлийн радар",
  tagline:"Дэлгүүрийн хаяг, салбар, радиусыг оруулаад ойролцоох өрсөлдөгч, хүн ам, тооцоолсон борлуулалт, өрсөлдөх чадварын оноог нэг дэлгэцээр харна.",

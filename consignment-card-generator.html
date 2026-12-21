@@ -420,6 +420,50 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
   피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」<br />
   이 도구로 만든 상품 소개와 글에는 제휴·위탁 고지가 자동으로 들어갑니다. 고지 문장은 지우지 마세요.<br />
   방문 수는 쿠키 없이 익명으로 집계합니다.
+<!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
+<style id="vlog-2-13-css">
+/* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
+.vlog{margin:10px auto 0;display:flex;flex-direction:column;align-items:center;min-width:0;box-sizing:border-box}
+.vlog-hd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;max-width:100%;padding:6px 10px;border:0;background:transparent;color:var(--muted,#64748B);font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-size:.7rem;font-weight:700;line-height:1.45;letter-spacing:.01em;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.vlog-hd:active{background:rgba(15,23,42,.06)}
+.vlog-v{min-width:0;word-break:keep-all;text-align:start}
+.vlog-chev{flex:0 0 auto;width:28px;height:28px;min-width:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#1C2D46;color:#fff;border:0;box-shadow:0 2px 6px rgba(16,24,39,.16);line-height:1;padding:0;margin:0;transition:transform .18s ease,background-color .18s ease}
+.vlog-chev svg{width:16px;height:16px;display:block}
+.vlog-chev svg path{stroke-width:3}
+.vlog.open .vlog-chev{transform:rotate(180deg) !important;background:#EA580C !important}
+.vlog-bd{margin:6px auto 0;width:100%;max-width:46ch;text-align:start;background:var(--paper-2,#F8FAFC);border:1px solid var(--line,#E2E8F0);border-radius:14px;padding:10px 12px;box-sizing:border-box}
+.vlog-bd[hidden]{display:none !important}
+.vlog-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.vlog-list li{font-size:.72rem;font-weight:600;line-height:1.58;color:var(--body,#334155);word-break:keep-all}
+.vlog-list li b{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,monospace);font-weight:700;color:var(--accent,#EA580C);margin-inline-end:4px;white-space:nowrap}
+.vlog-list li span{word-break:keep-all}
+@media (max-width:359px){.vlog-chev{width:26px;height:26px;min-width:26px}}
+</style>
+<div class="vlog" id="verLog">
+  <button class="vlog-hd" id="verLogBtn" type="button" aria-expanded="false" aria-controls="verLogBody">
+    <span class="vlog-v">v1.0 · 2026-12-21 업데이트</span>
+    <span class="vlog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
+  </button>
+  <div class="vlog-bd" id="verLogBody" hidden><div class="vlog-in">
+    <ul class="vlog-list">
+      <li><b>2026-12-21</b> <span>버전·최종 수정일 표기와 최근 변경 내역 토글 추가</span></li>
+      <li><b>2026-12-20</b> <span>특가몰 공동구매 주제 맞춤 1줄 연계</span></li>
+      <li><b>2026-12-19</b> <span>토글 버튼 28px 원형 배지 통일</span></li>
+    </ul>
+  </div></div>
+</div>
+<script id="vlog-2-13-js">(function(){
+  var vl=document.getElementById('verLog'), vlb=document.getElementById('verLogBtn'), vlbd=document.getElementById('verLogBody');
+  if(!vl||!vlb||!vlbd) return;
+  vlb.addEventListener('click', function(){
+    var open=!vl.classList.contains('open');
+    vl.classList.toggle('open', open);
+    vlb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    vlbd.hidden=!open;
+    try{ if(typeof syncJump==='function') syncJump(); }catch(e){}
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}
+  });
+})();</script><!-- vlog-2-13:end -->
 </footer>
 
 <script id="psgen">
