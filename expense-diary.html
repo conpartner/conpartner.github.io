@@ -251,6 +251,8 @@ h1.ttl{
 .rcpt-fill:active{transform:translateY(1px)}
 .vatline{margin:8px 0 0;font-size:.76rem;font-weight:700;color:var(--muted);font-family:var(--mono);line-height:1.5}
 @media (max-width:359px){.rcpt-shoot{font-size:.98rem}.rcpt-pick{font-size:.86rem}}
+/* 좁은 화면·큰 글씨에서 CJK(일본어·중국어) 줄바꿈이 막혀 넘치지 않게 */
+.man-q,.man-a,.man-tx,.man-t,.man-s,.vlog-v,.vlog-list li,.vlog-list li span,.vman-note{overflow-wrap:anywhere}
 
 /* ── 카드 · 토글 ──────────────────────────────────────── */
 .main{display:grid;gap:14px;margin:14px 0 0;min-width:0}

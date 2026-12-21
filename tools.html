@@ -2490,6 +2490,8 @@ html[dir="rtl"] #mn-app .dr2-picks-cta-line .dr2-pcl-go{margin-left:0;margin-rig
 #exp-app .exp-rcpt-fill:active{transform:translateY(1px)}
 #exp-app .exp-vatline{margin:8px 0 0;font-size:.76rem;font-weight:700;color:var(--muted);font-family:var(--mono);line-height:1.5}
 @media (max-width:359px){#exp-app .exp-rcpt-shoot{font-size:.98rem}#exp-app .exp-rcpt-pick{font-size:.86rem}}
+/* 좁은 화면·큰 글씨에서 CJK(일본어·중국어) 줄바꿈이 막혀 넘치지 않게 */
+#expense .man-q,#expense .man-a,#expense .man-tx,#expense .man-t,#expense .man-s,#expense .vman-note{overflow-wrap:anywhere}
 
 #exp-app .exp-hero{margin:16px 0 0}#exp-app h1.exp-ttl{
   font-family:var(--display);font-weight:400;
