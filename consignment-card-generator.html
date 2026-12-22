@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>위탁상품 소개·홍보글 생성기 — 피클 스튜디오</title>
+<title>위탁상품 소개·홍보글 생성기 — 상상 스튜디오</title>
 <meta name="description" content="위탁상품 8칸을 넣으면 picks.html 상품 소개 HTML과 카카오톡 채널·당근·네이버 밴드 홍보글이 그대로 나오는 생성기입니다." />
 <style>
   :root {
@@ -159,7 +159,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
 <div class="topbar">
   <div class="topbar-inner">
     <b>위탁상품 소개 · 홍보글 생성기</b>
-    <span class="sub">피클 스튜디오 · 무재고 위탁 유통</span>
+    <span class="sub">상상 스튜디오 · 무재고 위탁 유통</span>
     <span class="spacer"></span>
     <button class="fsbtn" type="button" id="fsDown">가− 작게</button>
     <button class="fsbtn" type="button" id="fsUp">가+ 크게</button>
@@ -417,7 +417,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
 </div>
 
 <footer class="pf">
-  피클 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」<br />
+  상상 스튜디오 · Think and imagine. · 문의 jinhonet@gmail.com · 카카오톡 채널 「상상 스튜디오」<br />
   이 도구로 만든 상품 소개와 글에는 제휴·위탁 고지가 자동으로 들어갑니다. 고지 문장은 지우지 마세요.<br />
   방문 수는 쿠키 없이 익명으로 집계합니다.
 <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
@@ -612,12 +612,12 @@ var PSGen = (function () {
 
   function adLine(d) {
     var who = d.vendor ? d.vendor + particle(d.vendor, "으로부터", "로부터") : "판매자로부터";
-    return "이 상품 소개의 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 피클 스튜디오가 " + who +
+    return "이 상품 소개의 링크는 제휴 활동의 일환으로, 링크를 통한 구매 시 상상 스튜디오가 " + who +
       " 일정 수수료를 받습니다. 구매 가격과 배송 조건은 링크를 거치지 않았을 때와 같습니다.";
   }
   function idLine(d) {
     var who = d.vendor ? "판매자(" + d.vendor + ")" : "판매자";
-    return "이 상품은 위탁자 판매 페이지에서 결제·배송·환불이 이루어집니다. 피클 스튜디오는 통신판매의 당사자가 아니며, " +
+    return "이 상품은 위탁자 판매 페이지에서 결제·배송·환불이 이루어집니다. 상상 스튜디오는 통신판매의 당사자가 아니며, " +
       who + "가 판매에 대한 책임을 집니다.";
   }
 
@@ -708,19 +708,19 @@ var PSGen = (function () {
     return dotted(d.start) + " ~ " + dotted(d.expire);
   }
   function hashtags(d) {
-    var t = ["#피클스튜디오", "#소상공인", "#특가몰", "#무재고위탁"];
+    var t = ["#상상스튜디오", "#소상공인", "#특가몰", "#무재고위탁"];
     if (TAG[d.category]) t.push(TAG[d.category]);
     return t.join(" ");
   }
   function disclosureFull(d) {
     var who = d.vendor ? d.vendor + particle(d.vendor, "으로부터", "로부터") : "판매자로부터";
     var seller = d.vendor ? "판매자(" + d.vendor + ")" : "판매자";
-    return "이 글은 제휴·위탁 활동으로 피클 스튜디오가 " + who + " 일정 수수료를 받습니다. 구매·결제·배송·환불은 " +
-      seller + particle(d.vendor || "자", "의", "의") + " 페이지에서 이루어지며, 피클 스튜디오는 통신판매의 당사자가 아닙니다.";
+    return "이 글은 제휴·위탁 활동으로 상상 스튜디오가 " + who + " 일정 수수료를 받습니다. 구매·결제·배송·환불은 " +
+      seller + particle(d.vendor || "자", "의", "의") + " 페이지에서 이루어지며, 상상 스튜디오는 통신판매의 당사자가 아닙니다.";
   }
   function disclosureShort(d) {
     var seller = d.vendor ? "판매자(" + d.vendor + ")" : "판매자";
-    return "이 글은 제휴 활동으로 피클 스튜디오가 수수료를 받습니다. 결제·배송·환불은 " + seller + "가 맡습니다.";
+    return "이 글은 제휴 활동으로 상상 스튜디오가 수수료를 받습니다. 결제·배송·환불은 " + seller + "가 맡습니다.";
   }
 
   function posts(d) {
@@ -729,7 +729,7 @@ var PSGen = (function () {
     var period = periodLine(d);
 
     var kakao = [];
-    kakao.push("[피클 스튜디오] " + (d.vendor ? d.vendor + " · " : "") + d.name);
+    kakao.push("[상상 스튜디오] " + (d.vendor ? d.vendor + " · " : "") + d.name);
     kakao.push("");
     kakao.push(d.intro);
     kakao.push("");
@@ -737,11 +737,11 @@ var PSGen = (function () {
     if (price) kakao.push(price);
     kakao.push("기간 " + period);
     kakao.push("");
-    kakao.push("상품 보기 (피클 스튜디오 특가몰)");
+    kakao.push("상품 보기 (상상 스튜디오 특가몰)");
     kakao.push(link(d, "kakao"));
     kakao.push("");
     kakao.push(disclosureFull(d));
-    kakao.push("문의 jinhonet@gmail.com · 카카오톡 채널 「피클 스튜디오」");
+    kakao.push("문의 jinhonet@gmail.com · 카카오톡 채널 「상상 스튜디오」");
 
     var daangn = [];
     daangn.push(d.name + (d.vendor ? " — " + d.vendor : ""));

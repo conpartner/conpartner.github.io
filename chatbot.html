@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 피클 스튜디오</title>
+<title>챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 상상 스튜디오</title>
 <meta name="description" content="가게 정보 다섯 칸만 넣으면 손님용 챗봇이 3분 만에 완성됩니다. 업종 템플릿, 붙여넣기·음성 자동 정리, 손님용 링크와 QR까지 서버 없이 무료로 만드세요.">
-<meta name="author" content="피클 스튜디오 (Pickle Studio)">
+<meta name="author" content="상상 스튜디오 (Sangsang Studio)">
 <link rel="canonical" href="https://conpartner.github.io/chatbot.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="피클 스튜디오 (Pickle Studio)">
+<meta property="og:site_name" content="상상 스튜디오 (Sangsang Studio)">
 <meta property="og:title" content="챗봇 만들기 | 3분 완성">
 <meta property="og:description" content="가게 정보 다섯 칸으로 손님용 챗봇을 만들고 링크·QR로 바로 배포하세요. 서버비 0원.">
 <meta property="og:url" content="https://conpartner.github.io/chatbot.html">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://conpartner.github.io/assets/pickle-studio-logo.png">
+<meta property="og:image" content="https://conpartner.github.io/assets/sangsang-logo.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
+<link rel="apple-touch-icon" href="assets/sangsang-logo-180.png">
 <meta name="theme-color" content="#EA580C">
 <script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
 window.__pberr = [];
@@ -63,7 +63,7 @@ a{color:var(--accent2)}
 .k{font-family:var(--display);font-weight:400}
 
 /* ── 상단 바 — 표준 상단바 v4 (2026-12-17 · IMG_5658) ─────────────────
-   1행 왼쪽 '< 도구함' · 오른쪽 '🧰 PICKLE STUDIO'(누르면 홈페이지 새 창) / 2행 3칸 균등 검정 알약 37px
+   1행 왼쪽 '< 도구함' · 오른쪽 '🧰 SANGSANG STUDIO'(누르면 홈페이지 새 창) / 2행 3칸 균등 검정 알약 37px
    이 앱은 접이식이 없어 첫 칸에 '초기화'를 두었습니다(칸 수·크기·색은 표준과 동일). */
 .top{position:sticky;top:0;z-index:60;background:rgba(255,251,246,.96);
   -webkit-backdrop-filter:saturate(180%) blur(12px);backdrop-filter:saturate(180%) blur(12px);
@@ -350,7 +350,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
     <div class="top-in">
       <div class="tb-top">
         <a class="tkback" href="https://conpartner.github.io/tools.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 4.5L7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="toolbox">도구함</span></a>
-        <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 PICKLE STUDIO</a>
+        <a class="brand" href="https://conpartner.github.io/" target="_blank" rel="noopener">🧰 SANGSANG STUDIO</a>
       </div>
       <div class="ctrls">
         <button class="pill" type="button" id="resetBtn" data-i18n="reset">처음부터</button>
@@ -604,7 +604,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <button class="gsend" type="submit" id="gSend" data-i18n="guestSend">보내기</button>
     </div>
   </form>
-  <p class="gfoot" data-i18n="guestFoot">이 챗봇은 피클 스튜디오 도구로 만들었습니다.</p>
+  <p class="gfoot" data-i18n="guestFoot">이 챗봇은 상상 스튜디오 도구로 만들었습니다.</p>
 </div>
 
 <script>/* ── 미니 QR 인코더 (외부 CDN 없이 페이지 안에서 QR을 직접 그립니다) ───────────
@@ -1369,7 +1369,7 @@ var T = {
     qbHours: '영업시간', qbPlace: '위치·주차', qbMenu: '메뉴·가격', qbBook: '예약·문의',
     guestPh: '궁금한 것을 적어 주세요', guestSend: '보내기',
     guestFb: '그건 제가 바로 답하기 어렵네요. 가게로 전화 주시면 정확히 안내해 드립니다.',
-    guestNone: '아직 준비 중입니다. 가게로 문의해 주세요.', guestFoot: '이 챗봇은 피클 스튜디오 도구로 만들었습니다.',
+    guestNone: '아직 준비 중입니다. 가게로 문의해 주세요.', guestFoot: '이 챗봇은 상상 스튜디오 도구로 만들었습니다.',
     openNow: '지금 영업 중', closedNow: '지금은 영업 시간이 아닙니다',
     step5h: '손님용 링크와 QR을 만드세요', step5s: '링크는 문자·인스타 프로필에, QR은 매장 카운터와 테이블에 붙이면 됩니다.',
     makeLink: '손님용 링크 만들기', copyLink: '링크 복사', copied: '복사했습니다.', copyFail: '복사가 안 되면 링크를 길게 눌러 복사해 주세요.',
@@ -1419,7 +1419,7 @@ var T = {
     qbHours: 'Hours', qbPlace: 'Location · parking', qbMenu: 'Menu · prices', qbBook: 'Booking · contact',
     guestPh: 'Type your question', guestSend: 'Send',
     guestFb: 'I cannot answer that one straight away. Please call the shop and we will help you.',
-    guestNone: 'This chatbot is still being prepared. Please contact the shop.', guestFoot: 'This chatbot was made with a Pickle Studio tool.',
+    guestNone: 'This chatbot is still being prepared. Please contact the shop.', guestFoot: 'This chatbot was made with a Sangsang Studio tool.',
     openNow: 'Open now', closedNow: 'Closed now',
     step5h: 'Make the customer link and QR', step5s: 'Put the link in a text message or your Instagram profile, and the QR on the counter and tables.',
     makeLink: 'Make the customer link', copyLink: 'Copy link', copied: 'Copied.', copyFail: 'If copying fails, press and hold the link to copy it.',
@@ -1469,7 +1469,7 @@ var T = {
     qbHours: '営業時間', qbPlace: '場所・駐車場', qbMenu: 'メニュー・価格', qbBook: '予約・問い合わせ',
     guestPh: '知りたいことを書いてください', guestSend: '送信',
     guestFb: 'それはすぐにはお答えできません。お店に電話いただければ正確にご案内します。',
-    guestNone: 'まだ準備中です。お店にお問い合わせください。', guestFoot: 'このチャットボットはPickle Studioの道具で作りました。',
+    guestNone: 'まだ準備中です。お店にお問い合わせください。', guestFoot: 'このチャットボットはSangsang Studioの道具で作りました。',
     openNow: '営業中', closedNow: '営業時間外です',
     step5h: 'お客様用リンクとQRを作りましょう', step5s: 'リンクはメッセージやインスタのプロフィールに、QRはレジとテーブルに貼ってください。',
     makeLink: 'お客様用リンクを作る', copyLink: 'リンクをコピー', copied: 'コピーしました。', copyFail: 'コピーできないときはリンクを長押ししてコピーしてください。',
@@ -1519,7 +1519,7 @@ var T = {
     qbHours: '营业时间', qbPlace: '位置·停车', qbMenu: '菜单·价格', qbBook: '预约·咨询',
     guestPh: '请输入您的问题', guestSend: '发送',
     guestFb: '这个我不能马上回答。请打店里电话，我们会准确告知。',
-    guestNone: '还在准备中，请联系店铺。', guestFoot: '这个聊天机器人用Pickle Studio工具制作。',
+    guestNone: '还在准备中，请联系店铺。', guestFoot: '这个聊天机器人用Sangsang Studio工具制作。',
     openNow: '正在营业', closedNow: '现在不是营业时间',
     step5h: '制作顾客链接和二维码', step5s: '链接放在短信或Instagram简介里，二维码贴在收银台和桌上。',
     makeLink: '制作顾客链接', copyLink: '复制链接', copied: '已复制。', copyFail: '无法复制时，请长按链接复制。',
@@ -1569,7 +1569,7 @@ var T = {
     qbHours: '營業時間', qbPlace: '位置·停車', qbMenu: '菜單·價格', qbBook: '預約·詢問',
     guestPh: '請輸入您的問題', guestSend: '送出',
     guestFb: '這個我無法馬上回答。請打電話到店裡，我們會準確告知。',
-    guestNone: '還在準備中，請聯絡店面。', guestFoot: '這個聊天機器人用Pickle Studio工具製作。',
+    guestNone: '還在準備中，請聯絡店面。', guestFoot: '這個聊天機器人用Sangsang Studio工具製作。',
     openNow: '營業中', closedNow: '現在不是營業時間',
     step5h: '製作顧客連結與QR碼', step5s: '連結放在簡訊或Instagram簡介裡，QR碼貼在櫃台與桌上。',
     makeLink: '製作顧客連結', copyLink: '複製連結', copied: '已複製。', copyFail: '無法複製時，請長按連結複製。',
@@ -1619,7 +1619,7 @@ var T = {
     qbHours: 'Horario', qbPlace: 'Ubicación · aparcamiento', qbMenu: 'Menú · precios', qbBook: 'Reserva · contacto',
     guestPh: 'Escribe tu pregunta', guestSend: 'Enviar',
     guestFb: 'Eso no lo puedo responder ahora mismo. Llama al local y te lo dirán con exactitud.',
-    guestNone: 'Todavía se está preparando. Contacta con el local.', guestFoot: 'Este chatbot se hizo con una herramienta de Pickle Studio.',
+    guestNone: 'Todavía se está preparando. Contacta con el local.', guestFoot: 'Este chatbot se hizo con una herramienta de Sangsang Studio.',
     openNow: 'Abierto ahora', closedNow: 'Cerrado ahora',
     step5h: 'Crea el enlace y el QR para clientes', step5s: 'Pon el enlace en un mensaje o en tu perfil de Instagram, y el QR en el mostrador y las mesas.',
     makeLink: 'Crear enlace para clientes', copyLink: 'Copiar enlace', copied: 'Copiado.', copyFail: 'Si no se copia, mantén pulsado el enlace para copiarlo.',
@@ -1669,7 +1669,7 @@ var T = {
     qbHours: 'Horaires', qbPlace: 'Lieu · stationnement', qbMenu: 'Menu · prix', qbBook: 'Réservation · contact',
     guestPh: 'Écrivez votre question', guestSend: 'Envoyer',
     guestFb: 'Je ne peux pas répondre à cela tout de suite. Appelez le commerce, on vous répondra précisément.',
-    guestNone: 'Le chatbot est encore en préparation. Contactez le commerce.', guestFoot: 'Ce chatbot a été créé avec un outil Pickle Studio.',
+    guestNone: 'Le chatbot est encore en préparation. Contactez le commerce.', guestFoot: 'Ce chatbot a été créé avec un outil Sangsang Studio.',
     openNow: 'Ouvert', closedNow: 'Fermé actuellement',
     step5h: 'Créez le lien et le QR pour les clients', step5s: 'Mettez le lien dans un SMS ou votre profil Instagram, et le QR sur le comptoir et les tables.',
     makeLink: 'Créer le lien client', copyLink: 'Copier le lien', copied: 'Copié.', copyFail: 'Si la copie échoue, appuyez longuement sur le lien pour le copier.',
@@ -1719,7 +1719,7 @@ var T = {
     qbHours: 'Öffnungszeiten', qbPlace: 'Standort · Parken', qbMenu: 'Karte · Preise', qbBook: 'Buchung · Kontakt',
     guestPh: 'Schreibe deine Frage', guestSend: 'Senden',
     guestFb: 'Das kann ich nicht sofort beantworten. Rufe im Geschäft an, dort hilft man dir genau.',
-    guestNone: 'Der Chatbot wird noch vorbereitet. Bitte wende dich an das Geschäft.', guestFoot: 'Dieser Chatbot wurde mit einem Pickle-Studio-Werkzeug erstellt.',
+    guestNone: 'Der Chatbot wird noch vorbereitet. Bitte wende dich an das Geschäft.', guestFoot: 'Dieser Chatbot wurde mit einem Sangsang-Studio-Werkzeug erstellt.',
     openNow: 'Jetzt geöffnet', closedNow: 'Jetzt geschlossen',
     step5h: 'Kundenlink und QR erstellen', step5s: 'Den Link in eine Nachricht oder dein Instagram-Profil, den QR an Theke und Tische.',
     makeLink: 'Kundenlink erstellen', copyLink: 'Link kopieren', copied: 'Kopiert.', copyFail: 'Wenn das Kopieren nicht klappt, halte den Link gedrückt.',
@@ -1769,7 +1769,7 @@ var T = {
     qbHours: 'Giờ mở cửa', qbPlace: 'Vị trí · đỗ xe', qbMenu: 'Thực đơn · giá', qbBook: 'Đặt chỗ · liên hệ',
     guestPh: 'Nhập câu hỏi của bạn', guestSend: 'Gửi',
     guestFb: 'Điều này tôi chưa trả lời ngay được. Hãy gọi quán để được hướng dẫn chính xác.',
-    guestNone: 'Chatbot đang được chuẩn bị. Vui lòng liên hệ quán.', guestFoot: 'Chatbot này được tạo bằng công cụ Pickle Studio.',
+    guestNone: 'Chatbot đang được chuẩn bị. Vui lòng liên hệ quán.', guestFoot: 'Chatbot này được tạo bằng công cụ Sangsang Studio.',
     openNow: 'Đang mở cửa', closedNow: 'Hiện ngoài giờ mở cửa',
     step5h: 'Tạo link và QR cho khách', step5s: 'Đặt link vào tin nhắn hoặc trang Instagram, dán QR ở quầy và bàn.',
     makeLink: 'Tạo link cho khách', copyLink: 'Sao chép link', copied: 'Đã sao chép.', copyFail: 'Nếu không sao chép được, hãy nhấn giữ link.',
@@ -1819,7 +1819,7 @@ var T = {
     qbHours: 'เวลาเปิด', qbPlace: 'ที่ตั้ง·ที่จอดรถ', qbMenu: 'เมนู·ราคา', qbBook: 'จอง·ติดต่อ',
     guestPh: 'พิมพ์คำถามของคุณ', guestSend: 'ส่ง',
     guestFb: 'ข้อนี้ตอบทันทีไม่ได้ กรุณาโทรไปที่ร้านแล้วเราจะแนะนำให้',
-    guestNone: 'ยังอยู่ระหว่างเตรียมการ กรุณาติดต่อร้าน', guestFoot: 'แชทบอทนี้สร้างด้วยเครื่องมือ Pickle Studio',
+    guestNone: 'ยังอยู่ระหว่างเตรียมการ กรุณาติดต่อร้าน', guestFoot: 'แชทบอทนี้สร้างด้วยเครื่องมือ Sangsang Studio',
     openNow: 'เปิดอยู่', closedNow: 'ขณะนี้อยู่นอกเวลาเปิด',
     step5h: 'สร้างลิงก์และ QR สำหรับลูกค้า', step5s: 'ใส่ลิงก์ในข้อความหรือโปรไฟล์ Instagram และติด QR ที่เคาน์เตอร์กับโต๊ะ',
     makeLink: 'สร้างลิงก์สำหรับลูกค้า', copyLink: 'คัดลอกลิงก์', copied: 'คัดลอกแล้ว', copyFail: 'ถ้าคัดลอกไม่ได้ ให้กดลิงก์ค้างไว้เพื่อคัดลอก',
@@ -1869,7 +1869,7 @@ var T = {
     qbHours: 'Jam buka', qbPlace: 'Lokasi · parkir', qbMenu: 'Menu · harga', qbBook: 'Pesan · kontak',
     guestPh: 'Tulis pertanyaan Anda', guestSend: 'Kirim',
     guestFb: 'Itu belum bisa saya jawab langsung. Silakan telepon toko, kami bantu jelaskan.',
-    guestNone: 'Chatbot masih disiapkan. Silakan hubungi toko.', guestFoot: 'Chatbot ini dibuat dengan alat Pickle Studio.',
+    guestNone: 'Chatbot masih disiapkan. Silakan hubungi toko.', guestFoot: 'Chatbot ini dibuat dengan alat Sangsang Studio.',
     openNow: 'Sedang buka', closedNow: 'Di luar jam buka',
     step5h: 'Buat tautan dan QR untuk pelanggan', step5s: 'Taruh tautan di pesan atau profil Instagram, dan QR di kasir serta meja.',
     makeLink: 'Buat tautan pelanggan', copyLink: 'Salin tautan', copied: 'Tersalin.', copyFail: 'Jika gagal menyalin, tekan lama tautannya.',
@@ -1919,7 +1919,7 @@ var T = {
     qbHours: 'Horário', qbPlace: 'Local · estacionamento', qbMenu: 'Menu · preços', qbBook: 'Reserva · contato',
     guestPh: 'Escreva sua pergunta', guestSend: 'Enviar',
     guestFb: 'Isso não consigo responder agora. Ligue para o negócio e explicamos com precisão.',
-    guestNone: 'O chatbot ainda está sendo preparado. Fale com o negócio.', guestFoot: 'Este chatbot foi feito com uma ferramenta Pickle Studio.',
+    guestNone: 'O chatbot ainda está sendo preparado. Fale com o negócio.', guestFoot: 'Este chatbot foi feito com uma ferramenta Sangsang Studio.',
     openNow: 'Aberto agora', closedNow: 'Fechado agora',
     step5h: 'Crie o link e o QR para clientes', step5s: 'Ponha o link numa mensagem ou no perfil do Instagram, e o QR no balcão e nas mesas.',
     makeLink: 'Criar link para clientes', copyLink: 'Copiar link', copied: 'Copiado.', copyFail: 'Se não copiar, mantenha o link pressionado.',
@@ -1969,7 +1969,7 @@ var T = {
     qbHours: 'Orari', qbPlace: 'Posizione · parcheggio', qbMenu: 'Menu · prezzi', qbBook: 'Prenota · contatti',
     guestPh: 'Scrivi la tua domanda', guestSend: 'Invia',
     guestFb: 'A questo non so rispondere subito. Chiama il locale e ti aiuteremo con precisione.',
-    guestNone: 'Il chatbot è in preparazione. Contatta il locale.', guestFoot: 'Questo chatbot è stato creato con uno strumento Pickle Studio.',
+    guestNone: 'Il chatbot è in preparazione. Contatta il locale.', guestFoot: 'Questo chatbot è stato creato con uno strumento Sangsang Studio.',
     openNow: 'Aperto ora', closedNow: 'Chiuso ora',
     step5h: 'Crea link e QR per i clienti', step5s: 'Metti il link in un messaggio o nel profilo Instagram, e il QR alla cassa e ai tavoli.',
     makeLink: 'Crea link per i clienti', copyLink: 'Copia link', copied: 'Copiato.', copyFail: 'Se non si copia, tieni premuto il link.',
@@ -2019,7 +2019,7 @@ var T = {
     qbHours: 'Часы работы', qbPlace: 'Адрес · парковка', qbMenu: 'Меню · цены', qbBook: 'Бронь · контакты',
     guestPh: 'Напишите вопрос', guestSend: 'Отправить',
     guestFb: 'На это сразу не отвечу. Позвоните в заведение, там точно подскажут.',
-    guestNone: 'Чат-бот ещё готовится. Свяжитесь с заведением.', guestFoot: 'Этот чат-бот сделан инструментом Pickle Studio.',
+    guestNone: 'Чат-бот ещё готовится. Свяжитесь с заведением.', guestFoot: 'Этот чат-бот сделан инструментом Sangsang Studio.',
     openNow: 'Сейчас открыто', closedNow: 'Сейчас закрыто',
     step5h: 'Создайте ссылку и QR для гостей', step5s: 'Ссылку — в сообщение или профиль Instagram, QR — на стойку и столы.',
     makeLink: 'Создать ссылку для гостей', copyLink: 'Копировать ссылку', copied: 'Скопировано.', copyFail: 'Если не копируется, нажмите и удерживайте ссылку.',
@@ -2069,7 +2069,7 @@ var T = {
     qbHours: 'ساعات العمل', qbPlace: 'الموقع · الوقوف', qbMenu: 'القائمة · الأسعار', qbBook: 'حجز · استفسار',
     guestPh: 'اكتب سؤالك', guestSend: 'إرسال',
     guestFb: 'لا أستطيع الإجابة عن هذا فورًا. اتصل بالمتجر وسنوضح لك بدقة.',
-    guestNone: 'الروبوت قيد التجهيز. يرجى التواصل مع المتجر.', guestFoot: 'أُنشئ هذا الروبوت بأداة من Pickle Studio.',
+    guestNone: 'الروبوت قيد التجهيز. يرجى التواصل مع المتجر.', guestFoot: 'أُنشئ هذا الروبوت بأداة من Sangsang Studio.',
     openNow: 'مفتوح الآن', closedNow: 'مغلق الآن',
     step5h: 'أنشئ رابط العميل ورمز QR', step5s: 'ضع الرابط في رسالة أو ملف إنستغرام، ورمز QR على الكاشير والطاولات.',
     makeLink: 'إنشاء رابط العميل', copyLink: 'نسخ الرابط', copied: 'تم النسخ.', copyFail: 'إذا لم يُنسخ، اضغط الرابط مطولًا لنسخه.',
@@ -2119,7 +2119,7 @@ var T = {
     qbHours: 'समय', qbPlace: 'जगह · पार्किंग', qbMenu: 'मेन्यू · दाम', qbBook: 'बुकिंग · संपर्क',
     guestPh: 'अपना सवाल लिखें', guestSend: 'भेजें',
     guestFb: 'इसका जवाब मैं तुरंत नहीं दे सकता। दुकान पर फ़ोन करें, हम ठीक से बता देंगे।',
-    guestNone: 'चैटबॉट अभी तैयार हो रहा है। दुकान से संपर्क करें।', guestFoot: 'यह चैटबॉट Pickle Studio के औज़ार से बना है।',
+    guestNone: 'चैटबॉट अभी तैयार हो रहा है। दुकान से संपर्क करें।', guestFoot: 'यह चैटबॉट Sangsang Studio के औज़ार से बना है।',
     openNow: 'अभी खुला है', closedNow: 'अभी बंद है',
     step5h: 'ग्राहक लिंक और QR बनाएँ', step5s: 'लिंक संदेश या इंस्टाग्राम प्रोफ़ाइल में रखें, QR काउंटर और मेज़ पर लगाएँ।',
     makeLink: 'ग्राहक लिंक बनाएँ', copyLink: 'लिंक कॉपी करें', copied: 'कॉपी हो गया।', copyFail: 'कॉपी न हो तो लिंक को दबाकर रखें।',
@@ -2169,7 +2169,7 @@ var T = {
     qbHours: 'Ажиллах цаг', qbPlace: 'Байршил · зогсоол', qbMenu: 'Цэс · үнэ', qbBook: 'Захиалга · холбоо',
     guestPh: 'Асуултаа бичнэ үү', guestSend: 'Илгээх',
     guestFb: 'Үүнд шууд хариулах боломжгүй байна. Дэлгүүрт залгавал тодорхой хэлж өгнө.',
-    guestNone: 'Чатбот бэлтгэгдэж байна. Дэлгүүртэй холбогдоно уу.', guestFoot: 'Энэ чатботыг Pickle Studio хэрэгслээр хийсэн.',
+    guestNone: 'Чатбот бэлтгэгдэж байна. Дэлгүүртэй холбогдоно уу.', guestFoot: 'Энэ чатботыг Sangsang Studio хэрэгслээр хийсэн.',
     openNow: 'Одоо нээлттэй', closedNow: 'Одоо хаалттай',
     step5h: 'Харилцагчийн холбоос, QR-ыг хийнэ үү', step5s: 'Холбоосыг мессеж эсвэл Instagram профайлд, QR-ыг касс, ширээн дээр тавина.',
     makeLink: 'Харилцагчийн холбоос хийх', copyLink: 'Холбоос хуулах', copied: 'Хууллаа.', copyFail: 'Хуулагдахгүй бол холбоосыг удаан дарж хуулна уу.',
