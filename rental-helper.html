@@ -444,6 +444,8 @@ window.addEventListener('unhandledrejection', function (e) { window.__rerr.push(
   html[dir="rtl"] .man-a { padding-left: 0; padding-right: 1.3rem; }
 
   footer.pf { max-width: 700px; margin: 0 auto; padding: 0 14px calc(20px + env(safe-area-inset-bottom)); font-size: 0.72rem; color: var(--muted); line-height: 1.6; text-align: center; }
+  footer.pf .brand-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 3px; color: var(--accent2); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; border-radius: 8px; -webkit-tap-highlight-color: transparent; }
+  footer.pf .brand-link:active { opacity: 0.65; }
   @media (min-width: 760px) { html[data-wide] footer.pf { max-width: 880px; } }
 
   /* ── 상하 이동 (표준 v2) ───────────────────────────────────────────── */
@@ -1173,7 +1175,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <span class="pcl-go" aria-hidden="true">›</span>
 </a>
 <!-- picks-cta-line:end -->
-<footer class="pf"><span data-i18n="f_text">상상 스튜디오 · Think and imagine.</span><br /><span data-i18n="f_save">입력한 내용은 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.</span>
+<footer class="pf"><span data-i18n="f_text"><a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오</a> · Think and imagine.</span><br /><span data-i18n="f_save">입력한 내용은 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.</span>
 <p class="pfn" data-i18n="f_notice">개인 참고용 체크리스트 · 공식 접수 앱이 아닙니다.</p>
 <nav class="flinks"><a class="fflink" href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fFeedback">💬 개선 제안 · 문의</a></nav><!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
 <style id="vlog-2-13-css">
@@ -1276,7 +1278,18 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
     for (i = 0; i < els.length; i++) {
       k = els[i].getAttribute("data-i18n");
       s = (D[lang] && D[lang][k] != null) ? D[lang][k] : (D.ko[k] != null ? D.ko[k] : null);
-      if (s != null) els[i].textContent = s;
+      if (s != null) {
+        var bl = els[i].querySelector ? els[i].querySelector("a.brand-link") : null;
+        if (bl) {
+          var bcut = s.indexOf(" · ");
+          bl.textContent = bcut > 0 ? s.slice(0, bcut) : s;
+          els[i].textContent = "";
+          els[i].appendChild(bl);
+          if (bcut > 0) els[i].appendChild(document.createTextNode(s.slice(bcut)));
+        } else {
+          els[i].textContent = s;
+        }
+      }
     }
     els = document.querySelectorAll("[data-i18n-html]");
     for (i = 0; i < els.length; i++) {

@@ -303,6 +303,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5}
   font-size:.72rem;color:var(--muted);line-height:1.6;border-top:1px solid var(--line)}
 .foot p{margin:0;text-align:center}
 .foot-brand{font-weight:800;color:var(--ink)}
+.foot-brand .brand-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;color:var(--accent2);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.foot-brand .brand-link:active{opacity:.65}
 .foot-disc{font-weight:700;color:#38495E}
 .flinks{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:2px}
 .fflink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;
@@ -582,7 +584,7 @@ html:lang(ru) .ttl{font-size:1.5rem}
 <!-- picks-cta-line:end -->
 
 <footer class="foot" id="siteFoot">
-  <p class="foot-brand" data-i18n="brandLine">상상 스튜디오 (Sangsang Studio) · Think and imagine.</p>
+  <p class="foot-brand" data-i18n="brandLine"><a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a> · Think and imagine.</p>
   <p class="foot-disc" data-i18n="disclaimerLine">개인 제작 앱 · 각 기관의 공식 앱이 아닙니다.</p>
   <p class="foot-save" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
   <nav class="flinks" aria-label="feedback">
@@ -1141,7 +1143,17 @@ function shareResult(){
 function applyI18n(){
   document.documentElement.lang = lang;
   document.documentElement.dir = (lang==='ar') ? 'rtl' : 'ltr';
-  $$('[data-i18n]').forEach(function(el){ el.textContent = tt(el.getAttribute('data-i18n')); });
+  $$('[data-i18n]').forEach(function(el){
+    var s = tt(el.getAttribute('data-i18n'));
+    var a = el.querySelector ? el.querySelector('a.brand-link') : null;
+    if(a){
+      var cut = s.indexOf(' · ');
+      a.textContent = cut > 0 ? s.slice(0, cut) : s;
+      el.textContent = '';
+      el.appendChild(a);
+      if(cut > 0) el.appendChild(document.createTextNode(s.slice(cut)));
+    } else { el.textContent = s; }
+  });
   $$('[data-i18n-aria]').forEach(function(el){ el.setAttribute('aria-label', tt(el.getAttribute('data-i18n-aria'))); });
   $$('[data-i18n-ph]').forEach(function(el){ el.setAttribute('placeholder', tt(el.getAttribute('data-i18n-ph'))); });
 }
