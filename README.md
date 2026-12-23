@@ -18,7 +18,7 @@ AI 비서 피클 활용 전문 스튜디오, 상상 스튜디오의 1인 기업�
 - 저장소: https://github.com/conpartner/conpartner.github.io (Public, `main` 브랜치가 Pages 소스)
 - 언어: 한국어 / English / 日本語 / 中文 (우측 상단 전환 버튼, 선택 언어는 브라우저에 기억됨)
 - 문의: 이메일 jinhonet@gmail.com (전화번호는 공개하지 않음)
-- 공식 채널: 카카오톡 채널 `pickle-ai` (https://pf.kakao.com/_ZyZxmX) · 유튜브 `@AI-shortcontents` (https://www.youtube.com/@AI-shortcontents)
+- 공식 채널: 카카오톡 채널 `상상 스튜디오` (https://pf.kakao.com/_hXgDX) · 유튜브 `@AI-shortcontents` (https://www.youtube.com/@AI-shortcontents)
   - 상담 영역(문의처) 아래 `공식 채널 바로가기` 버튼 바로 2개로 연결됩니다.
 
 ## 수정 방법
@@ -28,6 +28,7 @@ AI 비서 피클 활용 전문 스튜디오, 상상 스튜디오의 1인 기업�
 
 ## 배포 기록
 
+- 2026-12-23: **카카오톡 채널 주소 교체 — 새 `상상 스튜디오` 채널 `_hXgDX`** (24개 파일 62곳 · `index.html`·`ep1`~`ep10.html`·`checklist.html`·`diagnosis.html`·`mediakit.html`·`ebook.html`·`franchise.html`·`picks.html`·`tools.html`·`chatbot.html`·`traffic-light.html`·`expense-diary.html`·`income-diary.html`·`market-radar.html`·`README.md`) — 구 `피클 스튜디오` 채널 `pf.kakao.com/_ZyZxmX`(및 `/chat`) → **`https://pf.kakao.com/_hXgDX`**(`/chat` 유지, HTTP 200 확인 · 2026-12-23 개설)로 일괄 교체
 - 2026-12-22: **브랜드명 1차 리브랜드 → `상상 스튜디오 (Sangsang Studio)`** (`rental-helper.html` 제외 HTML 34개·`README.md`·`guide.css`·`assets/analytics.js`·`qr.png`) — 스튜디오 브랜드 표기 일괄 치환(`상상 스튜디오` / `Sangsang Studio` / `SANGSANG STUDIO`, 슬로건 `Think and imagine.` 유지), 대표 로고 A(모던 네이비 전구)를 `assets/sangsang-logo.png`·`-192`·`-180`·`-64`·`-32`로 배치하고 파비콘·apple-touch-icon·og:image·헤더 마크에 적용, `qr.png` 캡션을 `상상 스튜디오`로 재생성(URL 동일). 콘텐츠 주제(피클 활용법·AI 비서 피클·피클 앱)와 외부 URL·`pickle.*` 키는 유지. 구글 폼 제목·설명·드라이브 파일명 갱신 + 문항①에 `임대주택 신청` 선택지 추가
 - 2026-12-22: **조직 표기 `5본부 29팀` 동기화 — 사업·수익화본부 `미니앱 스토어팀` 신설** (`index.html` 4개국어·`ep1.html`·`ebook.html`·`README.md`) — 첫 화면 제목 `5개 본부 29개 팀`(영어 `5 divisions and 29 teams`·일본어 `5本部・29チーム`·중국어 `5 大本部与 29 个团队`), 조직도 설명 `5본부 29팀`(영어 `twenty-nine teams`). `ep1.html` 조직도 표 기준일 `2026년 12월 22일`·사업·수익화본부 9팀→10팀(`미니앱 스토어팀` 행 추가: 스토어 출품 기획, 심사·개인정보 사전 검수, 등록 초안·다운로드 추적), `ebook.html` 목차 갱신. 공개 제한 유지 — 휴대폰 번호 0건·개인정보 미노출
 
