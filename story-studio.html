@@ -296,7 +296,6 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
 .faq{margin:11px 0 0}
 .faq dt{font-size:.79rem;font-weight:800;color:var(--ink);margin-top:9px}
 .faq dd{margin:3px 0 0;font-size:.76rem;color:var(--body);font-weight:600;line-height:1.65}
-.foot{margin:18px 0 0;font-size:.7rem;color:var(--muted);line-height:1.6;text-align:center}
 
 /* ── 상하 이동 (표준 v2 · 40×38) ────────────────────────────────────── */
 .jump{position:fixed;z-index:45;right:5px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
@@ -599,28 +598,48 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
     </div>
   </section>
 
-<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
-/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
-.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+/* ── 특가몰 공동구매 · 중앙 정렬 아담 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일) ── */
+.picks-cta-wrap{display:block !important;text-align:center !important;margin:16px 0 12px !important}
+.picks-cta-line{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;box-sizing:border-box !important;width:auto !important;max-width:100% !important;min-height:44px !important;margin:0 !important;padding:12px 22px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-size:.92rem !important;font-weight:900 !important;line-height:1.2 !important;letter-spacing:-.01em !important;text-align:center !important;-webkit-tap-highlight-color:transparent}
 .picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
-.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
-.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
-.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
-.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
-.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
-[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
-@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+.picks-cta-line:focus-visible{outline:2px solid #1C2D46;outline-offset:2px}
+.picks-cta-line .pcl-ico{flex:0 0 auto !important;display:block !important;width:20px !important;height:20px !important}
+.picks-cta-line .pcl-b{flex:0 1 auto !important;min-width:0 !important;color:#FFFFFF !important;font-weight:900 !important;line-height:1.25 !important;white-space:normal !important;word-break:keep-all !important;overflow-wrap:anywhere !important}
+.picks-cta-line .pcl-go{flex:0 0 auto !important;margin:0 !important;padding:0 !important;font-size:1.15em !important;font-weight:900 !important;line-height:1 !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:12px 18px !important;gap:6px !important;font-size:.86rem !important}}
 </style>
-<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=story-studio&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
-  <span class="pcl-em" aria-hidden="true">🛒</span>
-  <span class="pcl-b">특가몰 공동구매</span>
-  <span class="pcl-dot" aria-hidden="true">·</span>
-  <span class="pcl-s">업무·생활 필수품 특가 보기</span>
-  <span class="pcl-go" aria-hidden="true">›</span>
-</a>
+<div class="picks-cta-wrap">
+  <a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=story-studio&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+    <svg class="pcl-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+    <span class="pcl-b">특가몰 공동구매</span>
+    <span class="pcl-go" aria-hidden="true">›</span>
+  </a>
+</div>
 <!-- picks-cta-line:end -->
-<p class="foot">상상 스튜디오 · Think and imagine.</p>
+<style id="ssf-foot-css">
+/* ── 푸터 표준 v2.4 (2-18) — 2줄 중앙 푸터 · 고지 2줄 · 개선 제안 · 문의 ── */
+.ssf-foot{max-width:700px;margin:24px auto 0;padding:18px 14px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#E2E8F0);font-size:.72rem;color:var(--muted,#64748B);line-height:1.6;text-align:center}
+.ssf-slogan{margin:0 0 2px;font-size:.68rem;font-weight:700;letter-spacing:.01em;color:var(--muted,#64748B);line-height:1.4;text-align:center;white-space:nowrap}
+.ssf-brand{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.01em;color:var(--muted,#64748B);line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
+.ssf-brand .brand-link:active{opacity:.65}
+.ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
+.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
+.ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.ssf-links a:active{opacity:.65}
+</style>
+  <footer class="ssf-foot">
+    <p class="ssf-slogan">Think and imagine.</p>
+    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div class="ssf-notice">
+      <p>상상 스튜디오에서 만든 앱입니다.</p>
+      <p>각 기관의 공식 앱이 아닙니다.</p>
+    </div>
+    <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener">💬 개선 제안 · 문의</a></nav>
 <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
 <style id="vlog-2-13-css">
 /* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
@@ -642,11 +661,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </style>
 <div class="vlog" id="verLog">
   <button class="vlog-hd" id="verLogBtn" type="button" aria-expanded="false" aria-controls="verLogBody">
-    <span class="vlog-v">v1.0 · 2026-12-21 업데이트</span>
+    <span class="vlog-v">v1.1 · 2026-12-23 업데이트</span>
     <span class="vlog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
   </button>
   <div class="vlog-bd" id="verLogBody" hidden><div class="vlog-in">
     <ul class="vlog-list">
+      <li><b>2026-12-23</b> <span>표준 v2.4 푸터 정비 — 2줄 중앙 푸터 · 고지 2줄 · 개선 제안 문의 링크 · 특가몰 버튼 통일 — v1.1</span></li>
       <li><b>2026-12-21</b> <span>버전·최종 수정일 표기와 최근 변경 내역 토글 추가</span></li>
       <li><b>2026-12-20</b> <span>Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계</span></li>
       <li><b>2026-12-19</b> <span>토글 버튼 28px 원형 배지 통일</span></li>
@@ -666,6 +686,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   });
 })();</script>
 <!-- vlog-2-13:end -->
+</footer>
 </main>
 
 <div class="jump" id="jump" role="group" aria-label="화면 상하 이동">

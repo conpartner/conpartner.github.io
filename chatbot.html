@@ -512,29 +512,53 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       </div>
     </section>
 
-<!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
+<!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
-/* 특가몰 공동구매 주제 맞춤 1줄 연계 — 푸터 바로 위 컴팩트 강조 카드 */
-.picks-cta-line{display:flex !important;align-items:center !important;gap:6px !important;box-sizing:border-box !important;width:100% !important;margin:16px 0 12px !important;padding:11px 12px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-weight:800 !important;line-height:1.25 !important;text-align:start !important;min-height:44px !important;max-width:none !important}
+/* ── 특가몰 공동구매 · 중앙 정렬 아담 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일) ── */
+.picks-cta-wrap{display:block !important;text-align:center !important;margin:16px 0 12px !important}
+.picks-cta-line{display:inline-flex !important;align-items:center !important;justify-content:center !important;gap:8px !important;box-sizing:border-box !important;width:auto !important;max-width:100% !important;min-height:44px !important;margin:0 !important;padding:12px 22px !important;border-radius:16px !important;background:linear-gradient(135deg,#EA580C 0%,#C2410C 100%) !important;border:2px solid #9A3412 !important;color:#FFFFFF !important;text-decoration:none !important;box-shadow:0 12px 24px -14px rgba(194,65,12,.7) !important;font-size:.92rem !important;font-weight:900 !important;line-height:1.2 !important;letter-spacing:-.01em !important;text-align:center !important;-webkit-tap-highlight-color:transparent}
 .picks-cta-line:active{transform:translateY(1px);filter:brightness(.96)}
-.picks-cta-line .pcl-em{font-size:1.1rem !important;line-height:1 !important;flex:0 0 auto !important}
-.picks-cta-line .pcl-b{font-size:.88rem !important;font-weight:900 !important;letter-spacing:-.01em !important;flex:0 0 auto !important;white-space:nowrap !important;color:#FFFFFF !important}
-.picks-cta-line .pcl-dot{flex:0 0 auto !important;color:#FFEDD5 !important;font-weight:800 !important;line-height:1 !important}
-.picks-cta-line .pcl-s{flex:0 1 auto !important;min-width:0 !important;font-size:.69rem !important;font-weight:700 !important;color:#FFEDD5 !important;overflow-wrap:anywhere !important;word-break:keep-all !important}
-.picks-cta-line .pcl-go{margin-left:auto !important;padding-left:2px !important;font-size:1.25rem !important;font-weight:900 !important;line-height:1 !important;flex:0 0 auto !important;color:#FFFFFF !important}
-[dir="rtl"] .picks-cta-line .pcl-go{margin-left:0 !important;margin-right:auto !important;transform:scaleX(-1)}
-@media (max-width:359px){.picks-cta-line{padding:10px 11px !important;gap:5px !important}.picks-cta-line .pcl-b{font-size:.82rem !important}.picks-cta-line .pcl-s{font-size:.66rem !important}}
+.picks-cta-line:focus-visible{outline:2px solid #1C2D46;outline-offset:2px}
+.picks-cta-line .pcl-ico{flex:0 0 auto !important;display:block !important;width:20px !important;height:20px !important}
+.picks-cta-line .pcl-b{flex:0 1 auto !important;min-width:0 !important;color:#FFFFFF !important;font-weight:900 !important;line-height:1.25 !important;white-space:normal !important;word-break:keep-all !important;overflow-wrap:anywhere !important}
+.picks-cta-line .pcl-go{flex:0 0 auto !important;margin:0 !important;padding:0 !important;font-size:1.15em !important;font-weight:900 !important;line-height:1 !important;color:#FFFFFF !important}
+[dir="rtl"] .picks-cta-line .pcl-go{transform:scaleX(-1)}
+@media (max-width:359px){.picks-cta-line{padding:12px 18px !important;gap:6px !important;font-size:.86rem !important}}
 </style>
-<a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=chatbot&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
-  <span class="pcl-em" aria-hidden="true">🛒</span>
-  <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
-  <span class="pcl-dot" aria-hidden="true">·</span>
-  <span class="pcl-s" data-i18n="picksCtaD">매장 비품·소모품 특가 보기</span>
-  <span class="pcl-go" aria-hidden="true">›</span>
-</a>
+<div class="picks-cta-wrap">
+  <a class="picks-cta-line" href="https://conpartner.github.io/picks.html?utm_source=chatbot&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target="_blank" rel="noopener">
+    <svg class="pcl-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+    <span class="pcl-b" data-i18n="picksCta">특가몰 공동구매</span>
+    <span class="pcl-go" aria-hidden="true">›</span>
+  </a>
+</div>
 <!-- picks-cta-line:end -->
-<p class="foot" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
-    <p class="foot" data-i18n="statsNote" style="margin-top:4px">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+<style id="ssf-foot-css">
+/* ── 푸터 표준 v2.4 (2-18) — 2줄 중앙 푸터 · 고지 2줄 · 개선 제안 · 문의 ── */
+.ssf-foot{max-width:700px;margin:24px auto 0;padding:18px 14px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line,#E2E8F0);font-size:.72rem;color:var(--muted,#64748B);line-height:1.6;text-align:center}
+.ssf-slogan{margin:0 0 2px;font-size:.68rem;font-weight:700;letter-spacing:.01em;color:var(--muted,#64748B);line-height:1.4;text-align:center;white-space:nowrap}
+.ssf-brand{margin:0;font-size:.72rem;font-weight:700;letter-spacing:.01em;color:var(--muted,#64748B);line-height:1.5;text-align:center;overflow-wrap:anywhere}
+.ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
+.ssf-brand .brand-link:active{opacity:.65}
+.ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
+.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
+.ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.ssf-links a:active{opacity:.65}
+.foot.ssf-foot{margin:24px 0 0;padding:18px 2px 8px;border-top:1px solid var(--line,#E2E8F0);text-align:center}
+.ssf-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
+</style>
+<footer class="foot ssf-foot">
+  <p class="ssf-slogan">Think and imagine.</p>
+  <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+  <div class="ssf-notice">
+    <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
+    <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+  </div>
+  <p class="ssf-extra" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
+  <p class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+  <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
+</footer>
 <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
 <style id="vlog-2-13-css">
 /* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
@@ -556,11 +580,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </style>
 <div class="vlog" id="verLog">
   <button class="vlog-hd" id="verLogBtn" type="button" aria-expanded="false" aria-controls="verLogBody">
-    <span class="vlog-v" data-i18n="verFoot">v1.0 · 2026-12-21 업데이트</span>
+    <span class="vlog-v" data-i18n="verFoot">v1.1 · 2026-12-23 업데이트</span>
     <span class="vlog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
   </button>
   <div class="vlog-bd" id="verLogBody" hidden><div class="vlog-in">
     <ul class="vlog-list">
+      <li><b>v1.1 · 2026-12-23</b> <span>표준 v2.4 푸터 정비 — 2줄 중앙 푸터 · 고지 2줄 · 개선 제안 문의 링크 · 특가몰 버튼 통일</span></li>
       <li><b>2026-12-21</b> <span data-i18n="verL1">버전·최종 수정일 표기와 최근 변경 내역 토글 추가</span></li>
       <li><b>2026-12-20</b> <span data-i18n="verL2">Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계</span></li>
       <li><b>2026-12-19</b> <span data-i18n="verL3">토글 버튼 28px 원형 배지 통일</span></li>
@@ -1341,7 +1366,7 @@ var LANGS = [
 ];
 
 var T = {
-  ko: {"verFoot": "v1.0 · 2026-12-21 업데이트", "verL1": "버전·최종 수정일 표기와 최근 변경 내역 토글 추가", "verL2": "Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계", "verL3": "토글 버튼 28px 원형 배지 통일", "picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·소모품 특가 보기", 
+  ko: {"verFoot": "v1.1 · 2026-12-23 업데이트", "verL1": "버전·최종 수정일 표기와 최근 변경 내역 토글 추가", "verL2": "Top/Bottom 꺾쇠 전용 36px 원형 버튼 통일 · 특가몰 공동구매 주제 맞춤 1줄 연계", "verL3": "토글 버튼 28px 원형 배지 통일", "picksCta": "특가몰 공동구매", "picksCtaD": "매장 비품·소모품 특가 보기", 
     appName: '챗봇 만들기', tagline: '가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다',
     toolbox: '도구함', fsLab: '글씨 크기', langLab: '언어', top: '맨 위', bottom: '맨 아래',
     reset: '처음부터', resetQ: '지금까지 적은 내용을 모두 지울까요?', yes: '지우기', no: '그대로 두기',
@@ -1391,7 +1416,7 @@ var T = {
     saveNote: '적은 내용은 이 기기 브라우저에만 저장됩니다. 손님에게는 링크에 담긴 정보만 보입니다.',
     del: '삭제', delQ: '이 줄을 지울까요?', statsNote: '방문 수는 쿠키 없이 익명으로 집계합니다.'
   },
-  en: {"verFoot": "v1.0 · Updated 2026-12-21", "verL1": "Version·last-updated line and change-log toggle added", "verL2": "Unified Top/Bottom to 36px round chevron-only buttons · One-line deals & group-buy link tailored to the app", "verL3": "Unified toggle buttons to 28px round badges", "picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & consumables", 
+  en: {"verFoot": "v1.1 · Updated 2026-12-23", "verL1": "Version·last-updated line and change-log toggle added", "verL2": "Unified Top/Bottom to 36px round chevron-only buttons · One-line deals & group-buy link tailored to the app", "verL3": "Unified toggle buttons to 28px round badges", "picksCta": "Deal mall group buy", "picksCtaD": "See deals on shop supplies & consumables", 
     appName: 'Create a chatbot', tagline: 'Five lines about your shop and the customer chatbot is ready in three minutes',
     toolbox: 'Toolkit', fsLab: 'Text size', langLab: 'Language', top: 'Top', bottom: 'Bottom',
     reset: 'Start over', resetQ: 'Clear everything you have written?', yes: 'Clear', no: 'Keep it',
@@ -1441,7 +1466,7 @@ var T = {
     saveNote: 'What you write stays in this device’s browser only. Customers see only what the link carries.',
     del: 'Delete', delQ: 'Delete this line?', statsNote: 'Visitor counts are collected anonymously without cookies.'
   },
-  ja: {"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "バージョン・最終更新日の表記と変更履歴トグルを追加", "verL2": "Top/Bottomを36px丸型・矢印のみのボタンに統一 · 特価モール共同購入への1行リンク（テーマ別）", "verL3": "トグルボタンを28px丸バッジに統一", "picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・消耗品の特価を見る", 
+  ja: {"verFoot": "v1.1 · 2026-12-23 更新", "verL1": "バージョン・最終更新日の表記と変更履歴トグルを追加", "verL2": "Top/Bottomを36px丸型・矢印のみのボタンに統一 · 特価モール共同購入への1行リンク（テーマ別）", "verL3": "トグルボタンを28px丸バッジに統一", "picksCta": "特価モール・共同購入", "picksCtaD": "店舗の備品・消耗品の特価を見る", 
     appName: 'チャットボット作成', tagline: '店の情報5つで、お客様用チャットボットが3分で完成します',
     toolbox: '道具箱', fsLab: '文字サイズ', langLab: '言語', top: '一番上', bottom: '一番下',
     reset: '最初から', resetQ: 'これまでに入力した内容をすべて消しますか？', yes: '消す', no: 'そのまま',
@@ -1491,7 +1516,7 @@ var T = {
     saveNote: '入力した内容はこの端末のブラウザにだけ保存されます。お客様にはリンクに入った情報だけが見えます。',
     del: '削除', delQ: 'この行を消しますか？', statsNote: '訪問数はクッキーを使わず匿名で集計します。'
   },
-  zh: {"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "新增版本·最后更新日期标注与变更记录折叠", "verL2": "Top/Bottom 统一为仅箭头的 36px 圆形按钮 · 特价商城团购一行链接（按主题定制）", "verL3": "折叠按钮统一为 28px 圆形徽章", "picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与耗材特价", 
+  zh: {"verFoot": "v1.1 · 2026-12-23 更新", "verL1": "新增版本·最后更新日期标注与变更记录折叠", "verL2": "Top/Bottom 统一为仅箭头的 36px 圆形按钮 · 特价商城团购一行链接（按主题定制）", "verL3": "折叠按钮统一为 28px 圆形徽章", "picksCta": "特价商城·拼团购", "picksCtaD": "查看店铺用品与耗材特价", 
     appName: '聊天机器人制作', tagline: '填好五项店铺信息，顾客聊天机器人3分钟就能做好',
     toolbox: '工具箱', fsLab: '字号', langLab: '语言', top: '到顶部', bottom: '到底部',
     reset: '从头开始', resetQ: '要清除已填写的全部内容吗？', yes: '清除', no: '保留',
@@ -1541,7 +1566,7 @@ var T = {
     saveNote: '填写的内容只保存在本机浏览器。顾客只会看到链接里的信息。',
     del: '删除', delQ: '要删除这一行吗？', statsNote: '访问量以不使用 Cookie 的匿名方式统计。'
   },
-  'zh-TW': {"verFoot": "v1.0 · 2026-12-21 更新", "verL1": "新增版本·最後更新日期標註與變更紀錄摺疊", "verL2": "Top/Bottom 統一為僅箭頭的 36px 圓形按鈕 · 特價商城團購一行連結（依主題客製）", "verL3": "摺疊按鈕統一為 28px 圓形徽章", "picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與耗材特價", 
+  'zh-TW': {"verFoot": "v1.1 · 2026-12-23 更新", "verL1": "新增版本·最後更新日期標註與變更紀錄摺疊", "verL2": "Top/Bottom 統一為僅箭頭的 36px 圓形按鈕 · 特價商城團購一行連結（依主題客製）", "verL3": "摺疊按鈕統一為 28px 圓形徽章", "picksCta": "特價商城·拼團購", "picksCtaD": "查看店鋪用品與耗材特價", 
     appName: '聊天機器人製作', tagline: '填好五項店面資訊，顧客聊天機器人3分鐘就能做好',
     toolbox: '工具箱', fsLab: '字級', langLab: '語言', top: '到頂端', bottom: '到底端',
     reset: '從頭開始', resetQ: '要清除已填寫的全部內容嗎？', yes: '清除', no: '保留',
@@ -1591,7 +1616,7 @@ var T = {
     saveNote: '填寫的內容只保存在本機瀏覽器。顧客只會看到連結裡的資訊。',
     del: '刪除', delQ: '要刪除這一行嗎？', statsNote: '訪問量以不使用 Cookie 的匿名方式統計。'
   },
-  es: {"verFoot": "v1.0 · Actualizado el 2026-12-21", "verL1": "Añadida la línea de versión·última actualización y el desplegable de cambios", "verL2": "Botones Top/Bottom unificados: círculos de 36 px solo con chevrón · Enlace de una línea a ofertas y compra conjunta según el tema", "verL3": "Botones de despliegue unificados en insignias redondas de 28 px", "picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y consumibles", 
+  es: {"verFoot": "v1.1 · Actualizado el 2026-12-23", "verL1": "Añadida la línea de versión·última actualización y el desplegable de cambios", "verL2": "Botones Top/Bottom unificados: círculos de 36 px solo con chevrón · Enlace de una línea a ofertas y compra conjunta según el tema", "verL3": "Botones de despliegue unificados en insignias redondas de 28 px", "picksCta": "Centro de ofertas · Compra conjunta", "picksCtaD": "Ver ofertas de equipo y consumibles", 
     appName: 'Crear un chatbot', tagline: 'Con cinco datos del local, el chatbot para clientes está listo en tres minutos',
     toolbox: 'Herramientas', fsLab: 'Tamaño de letra', langLab: 'Idioma', top: 'Arriba', bottom: 'Abajo',
     reset: 'Empezar de nuevo', resetQ: '¿Borrar todo lo que has escrito?', yes: 'Borrar', no: 'Dejarlo',
@@ -1641,7 +1666,7 @@ var T = {
     saveNote: 'Lo que escribes queda solo en el navegador de este dispositivo. Los clientes ven solo lo que lleva el enlace.',
     del: 'Borrar', delQ: '¿Borrar esta línea?', statsNote: 'El número de visitas se cuenta de forma anónima y sin cookies.'
   },
-  fr: {"verFoot": "v1.0 · Mis à jour le 2026-12-21", "verL1": "Ajout de la ligne version·dernière mise à jour et du volet des modifications", "verL2": "Boutons Top/Bottom unifiés : ronds de 36 px avec chevron seul · Lien d’une ligne vers le mall des bons plans et l’achat groupé", "verL3": "Boutons de pliage unifiés en badges ronds de 28 px", "picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les consommables", 
+  fr: {"verFoot": "v1.1 · Mis à jour le 2026-12-23", "verL1": "Ajout de la ligne version·dernière mise à jour et du volet des modifications", "verL2": "Boutons Top/Bottom unifiés : ronds de 36 px avec chevron seul · Lien d’une ligne vers le mall des bons plans et l’achat groupé", "verL3": "Boutons de pliage unifiés en badges ronds de 28 px", "picksCta": "Mall des bons plans · Achat groupé", "picksCtaD": "Voir les offres sur l’équipement et les consommables", 
     appName: 'Créer un chatbot', tagline: 'Cinq informations sur votre commerce et le chatbot client est prêt en trois minutes',
     toolbox: 'Outils', fsLab: 'Taille du texte', langLab: 'Langue', top: 'Haut', bottom: 'Bas',
     reset: 'Recommencer', resetQ: 'Effacer tout ce que vous avez écrit ?', yes: 'Effacer', no: 'Garder',
@@ -1691,7 +1716,7 @@ var T = {
     saveNote: 'Ce que vous écrivez reste dans le navigateur de cet appareil. Les clients ne voient que ce que porte le lien.',
     del: 'Supprimer', delQ: 'Supprimer cette ligne ?', statsNote: 'Les visites sont comptées de manière anonyme, sans cookies.'
   },
-  de: {"verFoot": "v1.0 · Aktualisiert am 2026-12-21", "verL1": "Versions-/Letztaktualisierungszeile und Änderungsverlauf-Toggle ergänzt", "verL2": "Top/Bottom vereinheitlicht: 36-px-Rundtasten nur mit Chevron · Einzeiliger Link zu Schnäppchen-Mall & Sammelkauf (themenbezogen)", "verL3": "Aufklapp-Schaltflächen auf runde 28-px-Badges vereinheitlicht", "picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Verbrauchsmaterial", 
+  de: {"verFoot": "v1.1 · Aktualisiert am 2026-12-23", "verL1": "Versions-/Letztaktualisierungszeile und Änderungsverlauf-Toggle ergänzt", "verL2": "Top/Bottom vereinheitlicht: 36-px-Rundtasten nur mit Chevron · Einzeiliger Link zu Schnäppchen-Mall & Sammelkauf (themenbezogen)", "verL3": "Aufklapp-Schaltflächen auf runde 28-px-Badges vereinheitlicht", "picksCta": "Schnäppchen-Mall · Sammelkauf", "picksCtaD": "Sonderpreise für Ausstattung und Verbrauchsmaterial", 
     appName: 'Chatbot erstellen', tagline: 'Fünf Angaben zum Geschäft – der Kunden-Chatbot ist in drei Minuten fertig',
     toolbox: 'Werkzeuge', fsLab: 'Schriftgröße', langLab: 'Sprache', top: 'Oben', bottom: 'Unten',
     reset: 'Neu starten', resetQ: 'Alles Geschriebene löschen?', yes: 'Löschen', no: 'Behalten',
@@ -1741,7 +1766,7 @@ var T = {
     saveNote: 'Was du schreibst, bleibt nur im Browser dieses Geräts. Kunden sehen nur, was der Link trägt.',
     del: 'Löschen', delQ: 'Diese Zeile löschen?', statsNote: 'Die Besucherzahlen werden anonym und ohne Cookies gezählt.'
   },
-  vi: {"verFoot": "v1.0 · Cập nhật 2026-12-21", "verL1": "Thêm dòng phiên bản·cập nhật mới nhất và mục lịch sử thay đổi", "verL2": "Thống nhất Top/Bottom thành nút tròn 36px chỉ có mũi tên · Liên kết 1 dòng tới chợ ưu đãi·mua chung theo chủ đề", "verL3": "Thống nhất nút mở/đóng thành huy hiệu tròn 28px", "picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật tư cửa hàng", 
+  vi: {"verFoot": "v1.1 · Cập nhật 2026-12-23", "verL1": "Thêm dòng phiên bản·cập nhật mới nhất và mục lịch sử thay đổi", "verL2": "Thống nhất Top/Bottom thành nút tròn 36px chỉ có mũi tên · Liên kết 1 dòng tới chợ ưu đãi·mua chung theo chủ đề", "verL3": "Thống nhất nút mở/đóng thành huy hiệu tròn 28px", "picksCta": "Chợ ưu đãi · Mua chung", "picksCtaD": "Xem giá tốt cho đồ dùng và vật tư cửa hàng", 
     appName: 'Tạo chatbot', tagline: 'Chỉ năm dòng thông tin, chatbot cho khách xong trong ba phút',
     toolbox: 'Hộp công cụ', fsLab: 'Cỡ chữ', langLab: 'Ngôn ngữ', top: 'Lên đầu', bottom: 'Xuống cuối',
     reset: 'Làm lại từ đầu', resetQ: 'Xóa toàn bộ nội dung đã viết?', yes: 'Xóa', no: 'Giữ lại',
@@ -1791,7 +1816,7 @@ var T = {
     saveNote: 'Nội dung chỉ lưu trong trình duyệt của thiết bị này. Khách chỉ thấy thông tin trong link.',
     del: 'Xóa', delQ: 'Xóa dòng này?', statsNote: 'Số lượt truy cập được thống kê ẩn danh, không dùng cookie.'
   },
-  th: {"verFoot": "v1.0 · อัปเดต 2026-12-21", "verL1": "เพิ่มบรรทัดเวอร์ชัน·อัปเดตล่าสุดและปุ่มประวัติการเปลี่ยนแปลง", "verL2": "ปรับปุ่ม Top/Bottom เป็นวงกลม 36px แบบลูกศรอย่างเดียว · ลิงก์บรรทัดเดียวไปยังห้างราคาพิเศษ·ซื้อร่วมตามหัวข้อ", "verL3": "ปรับปุ่มเปิด-ปิดเป็นป้ายวงกลม 28px", "picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และวัสดุสิ้นเปลืองร้าน", 
+  th: {"verFoot": "v1.1 · อัปเดต 2026-12-23", "verL1": "เพิ่มบรรทัดเวอร์ชัน·อัปเดตล่าสุดและปุ่มประวัติการเปลี่ยนแปลง", "verL2": "ปรับปุ่ม Top/Bottom เป็นวงกลม 36px แบบลูกศรอย่างเดียว · ลิงก์บรรทัดเดียวไปยังห้างราคาพิเศษ·ซื้อร่วมตามหัวข้อ", "verL3": "ปรับปุ่มเปิด-ปิดเป็นป้ายวงกลม 28px", "picksCta": "ห้างราคาพิเศษ · ซื้อร่วม", "picksCtaD": "ดูราคาพิเศษของอุปกรณ์และวัสดุสิ้นเปลืองร้าน", 
     appName: 'สร้างแชทบอท', tagline: 'กรอกข้อมูลร้านห้าช่อง แชทบอทสำหรับลูกค้าเสร็จในสามนาที',
     toolbox: 'กล่องเครื่องมือ', fsLab: 'ขนาดตัวอักษร', langLab: 'ภาษา', top: 'บนสุด', bottom: 'ล่างสุด',
     reset: 'เริ่มใหม่', resetQ: 'ลบข้อความทั้งหมดที่กรอกไว้หรือไม่', yes: 'ลบ', no: 'เก็บไว้',
@@ -1841,7 +1866,7 @@ var T = {
     saveNote: 'ข้อความที่กรอกเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ลูกค้าเห็นเพียงข้อมูลในลิงก์',
     del: 'ลบ', delQ: 'ลบแถวนี้หรือไม่', statsNote: 'จำนวนการเข้าชมถูกนับแบบไม่ระบุตัวตนโดยไม่ใช้คุกกี้'
   },
-  id: {"verFoot": "v1.0 · Diperbarui 2026-12-21", "verL1": "Ditambahkan baris versi·pembaruan terakhir dan tombol riwayat perubahan", "verL2": "Tombol Top/Bottom diseragamkan jadi bulat 36px hanya chevron · Tautan satu baris ke mal diskon·beli bareng sesuai tema", "verL3": "Tombol buka-tutup diseragamkan jadi lencana bulat 28px", "picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & bahan habis pakai", 
+  id: {"verFoot": "v1.1 · Diperbarui 2026-12-23", "verL1": "Ditambahkan baris versi·pembaruan terakhir dan tombol riwayat perubahan", "verL2": "Tombol Top/Bottom diseragamkan jadi bulat 36px hanya chevron · Tautan satu baris ke mal diskon·beli bareng sesuai tema", "verL3": "Tombol buka-tutup diseragamkan jadi lencana bulat 28px", "picksCta": "Mal diskon · Beli bareng", "picksCtaD": "Lihat harga spesial perlengkapan & bahan habis pakai", 
     appName: 'Buat chatbot', tagline: 'Lima kolom info toko dan chatbot pelanggan selesai dalam tiga menit',
     toolbox: 'Kotak alat', fsLab: 'Ukuran huruf', langLab: 'Bahasa', top: 'Atas', bottom: 'Bawah',
     reset: 'Mulai ulang', resetQ: 'Hapus semua yang sudah ditulis?', yes: 'Hapus', no: 'Biarkan',
@@ -1891,7 +1916,7 @@ var T = {
     saveNote: 'Isian hanya tersimpan di peramban perangkat ini. Pelanggan hanya melihat info di dalam tautan.',
     del: 'Hapus', delQ: 'Hapus baris ini?', statsNote: 'Jumlah kunjungan dihitung secara anonim tanpa cookie.'
   },
-  pt: {"verFoot": "v1.0 · Atualizado em 2026-12-21", "verL1": "Adicionada a linha de versão·última atualização e o botão de histórico de mudanças", "verL2": "Botões Top/Bottom unificados em círculos de 36 px só com seta · Link de uma linha para o mall de ofertas e compra coletiva", "verL3": "Botões de abrir/fechar unificados em selos redondos de 28 px", "picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e consumíveis", 
+  pt: {"verFoot": "v1.1 · Atualizado em 2026-12-23", "verL1": "Adicionada a linha de versão·última atualização e o botão de histórico de mudanças", "verL2": "Botões Top/Bottom unificados em círculos de 36 px só com seta · Link de uma linha para o mall de ofertas e compra coletiva", "verL3": "Botões de abrir/fechar unificados em selos redondos de 28 px", "picksCta": "Mall de ofertas · Compra coletiva", "picksCtaD": "Ver ofertas de equipamentos e consumíveis", 
     appName: 'Criar um chatbot', tagline: 'Cinco informações do negócio e o chatbot para clientes fica pronto em três minutos',
     toolbox: 'Ferramentas', fsLab: 'Tamanho do texto', langLab: 'Idioma', top: 'Topo', bottom: 'Fim',
     reset: 'Começar de novo', resetQ: 'Apagar tudo o que escreveu?', yes: 'Apagar', no: 'Manter',
@@ -1941,7 +1966,7 @@ var T = {
     saveNote: 'O que escreve fica apenas no navegador deste aparelho. Os clientes veem só o que o link carrega.',
     del: 'Excluir', delQ: 'Excluir esta linha?', statsNote: 'O número de visitas é contado de forma anônima, sem cookies.'
   },
-  it: {"verFoot": "v1.0 · Aggiornato il 2026-12-21", "verL1": "Aggiunta la riga versione·ultimo aggiornamento e il pulsante cronologia modifiche", "verL2": "Pulsanti Top/Bottom unificati in cerchi da 36 px con sola freccia · Link di una riga al mall offerte e acquisto collettivo", "verL3": "Pulsanti di apertura unificati in badge tondi da 28 px", "picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e consumabili", 
+  it: {"verFoot": "v1.1 · Aggiornato il 2026-12-23", "verL1": "Aggiunta la riga versione·ultimo aggiornamento e il pulsante cronologia modifiche", "verL2": "Pulsanti Top/Bottom unificati in cerchi da 36 px con sola freccia · Link di una riga al mall offerte e acquisto collettivo", "verL3": "Pulsanti di apertura unificati in badge tondi da 28 px", "picksCta": "Mall delle offerte · Acquisto collettivo", "picksCtaD": "Vedi offerte su attrezzature e consumabili", 
     appName: 'Crea un chatbot', tagline: 'Cinque informazioni e il chatbot per i clienti è pronto in tre minuti',
     toolbox: 'Strumenti', fsLab: 'Dimensione testo', langLab: 'Lingua', top: 'In alto', bottom: 'In fondo',
     reset: 'Ricomincia', resetQ: 'Cancellare tutto quello che hai scritto?', yes: 'Cancella', no: 'Lascia',
@@ -1991,7 +2016,7 @@ var T = {
     saveNote: 'Quello che scrivi resta solo nel browser di questo dispositivo. I clienti vedono solo ciò che porta il link.',
     del: 'Elimina', delQ: 'Eliminare questa riga?', statsNote: 'Il numero di visite viene conteggiato in modo anonimo, senza cookie.'
   },
-  ru: {"verFoot": "v1.0 · Обновлено 2026-12-21", "verL1": "Добавлены строка версии и даты обновления и переключатель истории изменений", "verL2": "Кнопки Top/Bottom унифицированы: круглые 36 px только с шевроном · Однострочная ссылка на молл скидок и совместную покупку по теме", "verL3": "Кнопки раскрытия унифицированы: круглые значки 28 px", "picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и расходники", 
+  ru: {"verFoot": "v1.1 · Обновлено 2026-12-23", "verL1": "Добавлены строка версии и даты обновления и переключатель истории изменений", "verL2": "Кнопки Top/Bottom унифицированы: круглые 36 px только с шевроном · Однострочная ссылка на молл скидок и совместную покупку по теме", "verL3": "Кнопки раскрытия унифицированы: круглые значки 28 px", "picksCta": "Молл скидок · Совместная покупка", "picksCtaD": "Спеццены на оснащение и расходники", 
     appName: 'Создать чат-бота', tagline: 'Пять строк о заведении — и чат-бот для гостей готов за три минуты',
     toolbox: 'Инструменты', fsLab: 'Размер текста', langLab: 'Язык', top: 'Вверх', bottom: 'Вниз',
     reset: 'Начать заново', resetQ: 'Удалить всё написанное?', yes: 'Удалить', no: 'Оставить',
@@ -2041,7 +2066,7 @@ var T = {
     saveNote: 'Написанное хранится только в браузере этого устройства. Гости видят лишь то, что несёт ссылка.',
     del: 'Удалить', delQ: 'Удалить эту строку?', statsNote: 'Число посещений считается анонимно, без файлов cookie.'
   },
-  ar: {"verFoot": "v1.0 · حُدّث في 2026-12-21", "verL1": "إضافة سطر الإصدار وآخر تحديث ومفتاح سجل التغييرات", "verL2": "توحيد زرّي Top/Bottom كدائرتين 36px بسهم فقط · رابط بسطر واحد لمول العروض والشراء الجماعي حسب الموضوع", "verL3": "توحيد أزرار الطي كشارات دائرية 28px", "picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومستهلكات المتجر", 
+  ar: {"verFoot": "v1.1 · حُدّث في 2026-12-23", "verL1": "إضافة سطر الإصدار وآخر تحديث ومفتاح سجل التغييرات", "verL2": "توحيد زرّي Top/Bottom كدائرتين 36px بسهم فقط · رابط بسطر واحد لمول العروض والشراء الجماعي حسب الموضوع", "verL3": "توحيد أزرار الطي كشارات دائرية 28px", "picksCta": "مول العروض · شراء جماعي", "picksCtaD": "اعرض عروض تجهيزات ومستهلكات المتجر", 
     appName: 'إنشاء روبوت محادثة', tagline: 'خمس معلومات عن المتجر وروبوت المحادثة للعملاء جاهز في ثلاث دقائق',
     toolbox: 'الأدوات', fsLab: 'حجم الخط', langLab: 'اللغة', top: 'أعلى', bottom: 'أسفل',
     reset: 'من البداية', resetQ: 'حذف كل ما كتبته؟', yes: 'حذف', no: 'إبقاء',
@@ -2091,7 +2116,7 @@ var T = {
     saveNote: 'ما تكتبه يبقى في متصفح هذا الجهاز فقط. يرى العملاء ما يحمله الرابط فقط.',
     del: 'حذف', delQ: 'حذف هذا السطر؟', statsNote: 'يُحتسب عدد الزيارات بشكل مجهول دون استخدام ملفات تعريف الارتباط (كوكيز).'
   },
-  hi: {"verFoot": "v1.0 · 2026-12-21 को अपडेट", "verL1": "संस्करण·अंतिम अपडेट पंक्ति और बदलाव इतिहास टॉगल जोड़ा", "verL2": "Top/Bottom बटन 36px गोल केवल शेवरॉन में एकीकृत · विषय के अनुसार डील मॉल सामूहिक खरीद का एक-पंक्ति लिंक", "verL3": "टॉगल बटन 28px गोल बैज में एकीकृत", "picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और उपभोग्य वस्तुओं के दाम देखें", 
+  hi: {"verFoot": "v1.1 · 2026-12-23 को अपडेट", "verL1": "संस्करण·अंतिम अपडेट पंक्ति और बदलाव इतिहास टॉगल जोड़ा", "verL2": "Top/Bottom बटन 36px गोल केवल शेवरॉन में एकीकृत · विषय के अनुसार डील मॉल सामूहिक खरीद का एक-पंक्ति लिंक", "verL3": "टॉगल बटन 28px गोल बैज में एकीकृत", "picksCta": "डील मॉल · सामूहिक खरीद", "picksCtaD": "दुकान के उपकरण और उपभोग्य वस्तुओं के दाम देखें", 
     appName: 'चैटबॉट बनाएँ', tagline: 'दुकान की पाँच जानकारियाँ और ग्राहक चैटबॉट तीन मिनट में तैयार',
     toolbox: 'टूलबॉक्स', fsLab: 'अक्षर आकार', langLab: 'भाषा', top: 'ऊपर', bottom: 'नीचे',
     reset: 'फिर से शुरू', resetQ: 'जो लिखा है सब मिटा दें?', yes: 'मिटाएँ', no: 'रहने दें',
@@ -2141,7 +2166,7 @@ var T = {
     saveNote: 'लिखा हुआ सिर्फ़ इस डिवाइस के ब्राउज़र में रहता है। ग्राहक सिर्फ़ लिंक में भरी जानकारी देखते हैं।',
     del: 'हटाएँ', delQ: 'यह पंक्ति हटाएँ?', statsNote: 'विज़िट की संख्या बिना कुकीज़ के गुमनाम रूप से गिनी जाती है।'
   },
-  mn: {"verFoot": "v1.0 · 2026-12-21-нд шинэчилсэн", "verL1": "Хувилбар·сүүлийн шинэчлэлтийн мөр болон өөрчлөлтийн түүхийн товч нэмэв", "verL2": "Top/Bottom товчийг 36px дугуй, зөвхөн шевронтой болгож нэгтгэв · Сэдэвт тохирсон хямдралын молл, хамтын худалдан авалтын нэг мөрийн холбоос", "verL3": "Нээх/хаах товчийг 28px дугуй тэмдэг болгож нэгтгэв", "picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, зарцуулагдах материалын хямд үнэ", 
+  mn: {"verFoot": "v1.1 · 2026-12-23-нд шинэчилсэн", "verL1": "Хувилбар·сүүлийн шинэчлэлтийн мөр болон өөрчлөлтийн түүхийн товч нэмэв", "verL2": "Top/Bottom товчийг 36px дугуй, зөвхөн шевронтой болгож нэгтгэв · Сэдэвт тохирсон хямдралын молл, хамтын худалдан авалтын нэг мөрийн холбоос", "verL3": "Нээх/хаах товчийг 28px дугуй тэмдэг болгож нэгтгэв", "picksCta": "Хямдралын молл · Хамтын худалдан авалт", "picksCtaD": "Дэлгүүрийн хэрэгсэл, зарцуулагдах материалын хямд үнэ", 
     appName: 'Чатбот хийх', tagline: 'Дэлгүүрийн таван мэдээллийг л оруулахад харилцагчийн чатбот гурван минутад бэлэн',
     toolbox: 'Хэрэгсэл', fsLab: 'Үсгийн хэмжээ', langLab: 'Хэл', top: 'Дээшээ', bottom: 'Доошлоо',
     reset: 'Дахин эхлэх', resetQ: 'Бичсэн бүхнээ устгах уу?', yes: 'Устгах', no: 'Үлдээх',
@@ -2213,7 +2238,7 @@ var T = {
     ar: 'لا يمكن قراءة هذا الرابط. يرجى التواصل مع المتجر.',
     hi: 'यह लिंक पढ़ा नहीं जा सकता। कृपया दुकान से संपर्क करें।',
     mn: 'Энэ холбоосыг уншиж чадсангүй. Дэлгүүртэй холбогдоно уу.'
-  };
+  };;(function(){var F={"ko":{"noticeMade":"상상 스튜디오에서 만든 앱입니다.","noticeOfficial":"각 기관의 공식 앱이 아닙니다.","fbLink":"💬 개선 제안 · 문의"},"en":{"noticeMade":"An app made by Sangsang Studio.","noticeOfficial":"Not an official app of any institution.","fbLink":"💬 Feedback & Contact"},"ja":{"noticeMade":"サンサン スタジオが作ったアプリです。","noticeOfficial":"各機関の公式アプリではありません。","fbLink":"💬 改善提案・お問い合わせ"},"zh":{"noticeMade":"由 Sangsang Studio 制作的应用程序。","noticeOfficial":"并非任何机构的官方应用。","fbLink":"💬 改进建议 · 咨询"},"es":{"noticeMade":"App creada por Sangsang Studio.","noticeOfficial":"No es la app oficial de ninguna institución.","fbLink":"💬 Sugerencias y consultas"},"fr":{"noticeMade":"Application créée par Sangsang Studio.","noticeOfficial":"Ce n’est pas l’application officielle d’un organisme.","fbLink":"💬 Suggestions et contact"},"de":{"noticeMade":"App von Sangsang Studio.","noticeOfficial":"Keine offizielle App einer Institution.","fbLink":"💬 Verbesserungsvorschlag · Kontakt"},"vi":{"noticeMade":"Ứng dụng do Sangsang Studio tạo.","noticeOfficial":"Không phải ứng dụng chính thức của cơ quan nào.","fbLink":"💬 Góp ý & Liên hệ"},"th":{"noticeMade":"แอปที่สร้างโดย Sangsang Studio","noticeOfficial":"ไม่ใช่แอปทางการของหน่วยงานใด","fbLink":"💬 ข้อเสนอแนะ · ติดต่อ"},"id":{"noticeMade":"Aplikasi buatan Sangsang Studio.","noticeOfficial":"Bukan aplikasi resmi lembaga mana pun.","fbLink":"💬 Saran & Kontak"},"pt":{"noticeMade":"App feito pela Sangsang Studio.","noticeOfficial":"Não é o app oficial de nenhuma instituição.","fbLink":"💬 Sugestões e contato"},"it":{"noticeMade":"App creata da Sangsang Studio.","noticeOfficial":"Non è l’app ufficiale di nessun ente.","fbLink":"💬 Suggerimenti e contatti"},"ru":{"noticeMade":"Приложение от Sangsang Studio.","noticeOfficial":"Не официальное приложение какой-либо организации.","fbLink":"💬 Предложения и вопросы"},"ar":{"noticeMade":"تطبيق من إنشاء Sangsang Studio.","noticeOfficial":"ليس تطبيقًا رسميًا لأي جهة.","fbLink":"💬 اقتراحات واستفسارات"},"hi":{"noticeMade":"Sangsang Studio द्वारा बनाया गया ऐप।","noticeOfficial":"किसी संस्था का आधिकारिक ऐप नहीं।","fbLink":"💬 सुझाव और संपर्क"},"mn":{"noticeMade":"Sangsang Studio-ийн хийсэн апп.","noticeOfficial":"Аль нэг байгууллагын албан ёсны апп биш.","fbLink":"💬 Санал · холбоо барих"}};for(var c in F){if(!T[c])T[c]={};for(var k in F[c])T[c][k]=F[c][k];}})();
   for (var k in X) if (T[k]) T[k].guestBad = X[k];
 })();
 
