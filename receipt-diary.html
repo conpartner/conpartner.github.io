@@ -40,7 +40,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__rderr.push
 
 <div class=bq>
 <div class=y>
-<h1 class=ttl id=appTitle><span class=ti aria-hidden=true><svg viewBox="0 0 36 36" aria-hidden=true focusable=false><defs><linearGradient id=rdtg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#14213D /><stop offset=1 stop-color=#8A1C2C /></linearGradient></defs><rect width=36 height=36 rx=11 fill=url(#rdtg) /><path d="M10.5 8.5h15v19l-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9z" fill=none stroke=#fff stroke-width=2.2 stroke-linejoin=round /><path d="M14 14.2h8M14 18.2h8M14 22.2h4.5" fill=none stroke=#fff stroke-width=2 stroke-linecap=round /><circle cx=26.6 cy=11.2 r=5 fill=#0F766E /><path d="M24.3 11.2l1.7 1.7 2.7-3" fill=none stroke=#fff stroke-width=1.8 stroke-linecap=round stroke-linejoin=round /></svg></span><span class=tin>영수증 지출일기</span><span class=lt>피클 연동</span></h1>
+<h1 class=ttl id=appTitle><span class=ti aria-hidden=true><svg viewBox="0 0 36 36" aria-hidden=true focusable=false><defs><linearGradient id=rdtg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#14213D /><stop offset=1 stop-color=#8A1C2C /></linearGradient></defs><rect width=36 height=36 rx=11 fill=url(#rdtg) /><path d="M10.5 8.5h15v19l-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9z" fill=none stroke=#fff stroke-width=2.2 stroke-linejoin=round /><path d="M14 14.2h8M14 18.2h8M14 22.2h4.5" fill=none stroke=#fff stroke-width=2 stroke-linecap=round /><circle cx=26.6 cy=11.2 r=5 fill=#0F766E /><path d="M24.3 11.2l1.7 1.7 2.7-3" fill=none stroke=#fff stroke-width=1.8 stroke-linecap=round stroke-linejoin=round /></svg></span><span class=tin>영수증 지출일기</span><span class=lt>채팅 연동</span></h1>
 <p class=sub>영수증 사진을 채팅에 올리면 상호·날짜·총액을 읽어 기록하고, 월별·카테고리별로 한눈에 정리해 드립니다.</p>
 <p class=disc><span aria-hidden=true>ℹ️</span><span>개인 참고용 앱입니다. 세무·회계 신고 전 원본 영수증을 꼭 확인하세요.</span></p>
 </div>
@@ -56,16 +56,16 @@ window.addEventListener('unhandledrejection', function (e) { window.__rderr.push
 <div class=x>
 
 <section class=sec id=sec1 data-open=0>
-<button class=au type=button id=sec1Hd aria-expanded=false aria-controls=sec1Bd><span class="ax k">1</span><span class=av><span class=a0>영수증 사진으로 추가 (피클 연동)</span><span class=az id=s1Sum>채팅에 영수증 사진만 올리면 돼요.</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<button class=au type=button id=sec1Hd aria-expanded=false aria-controls=sec1Bd><span class="ax k">1</span><span class=av><span class=a0>영수증 사진으로 추가 (채팅 연동)</span><span class=az id=s1Sum>채팅에 영수증 사진만 올리면 돼요.</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
 <div class=at id=sec1Bd><div class=aw>
 <div class=guide>
-<b>영수증 사진은 피클 채팅에 올리면 끝!</b>
-<p>채팅에 사진을 올리고 아래 버튼을 누르면, 피클이 상호·날짜·총액·카테고리·품목을 읽어 이 앱에 바로 저장해 줍니다.</p>
+<b>영수증 사진은 채팅에 올리면 끝!</b>
+<p>채팅에 사진을 올리고 아래 버튼을 누르면, 채팅 도우미가 상호·날짜·총액·카테고리·품목을 읽어 이 앱에 바로 저장해 줍니다.</p>
 </div>
-<a class=pcta id=promptLink href="prompt:방금 올린 영수증 사진에서 상호·날짜·총액·카테고리·품목을 읽어 영수증 지출일기에 저장해 줘. 키 rd.e.고유id, 값은 id·date·store·total·cat·memo·pay JSON."><span aria-hidden=true>📸</span><span>피클에게 영수증 읽어 달라 하기</span></a>
+<a class=pcta id=promptLink href="prompt:방금 올린 영수증 사진에서 상호·날짜·총액·카테고리·품목을 읽어 영수증 지출일기에 저장해 줘. 키 rd.e.고유id, 값은 id·date·store·total·cat·memo·pay JSON."><span aria-hidden=true>📸</span><span>채팅으로 영수증 읽어 달라 하기</span></a>
 <ol class=stp>
 <li><b>① 채팅에 영수증 사진 올리기</b><span>영수증 전체가 또렷하게 보이게 찍어서 채팅에 올립니다.</span></li>
-<li><b>② 위 버튼 누르기 · 말하기</b><span>「피클에게 영수증 읽어 달라 하기」를 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</span></li>
+<li><b>② 위 버튼 누르기 · 말하기</b><span>「채팅으로 영수증 읽어 달라 하기」를 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</span></li>
 <li><b>③ 앱 다시 열면 자동 집계</b><span>상단 요약과 월별·카테고리별 합계, 내역 목록에 저절로 들어옵니다.</span></li>
 </ol>
 <p class=keginfo>저장 키 규격: <code>rd.e.&lt;고유id&gt;</code> · 값 예: <code>{"id":"r1","date":"2026-12-24","store":"스타벅스 강남점","total":9500,"cat":"식비·카페","memo":"아메리카노 2잔","pay":"카드"}</code></p>
@@ -131,9 +131,9 @@ window.addEventListener('unhandledrejection', function (e) { window.__rderr.push
 <section class=man id=man data-open=0>
 <button class=aj type=button id=manToggle aria-expanded=false aria-controls=manPanel><span class=ae aria-hidden=true>📖</span><span class=af><span class=ah>사용 설명서 · Q&amp;A</span><span class=ag>3단계 사용법과 자주 묻는 질문</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
 <div class=ai id=manPanel>
-<details class=tg><summary class=aj><span class=ah>3단계 간단 사용법</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><ol><li>영수증 사진을 피클 채팅에 올립니다.</li><li>「1 영수증 사진으로 추가」 안의 「피클에게 영수증 읽어 달라 하기」 버튼을 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</li><li>앱을 다시 열면 상단 요약과 월별·카테고리별 합계, 내역 목록에 자동으로 정리됩니다.</li></ol></details>
+<details class=tg><summary class=aj><span class=ah>3단계 간단 사용법</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><ol><li>영수증 사진을 채팅에 올립니다.</li><li>「1 영수증 사진으로 추가」 안의 「채팅으로 영수증 읽어 달라 하기」 버튼을 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</li><li>앱을 다시 열면 상단 요약과 월별·카테고리별 합계, 내역 목록에 자동으로 정리됩니다.</li></ol></details>
 <details class=tg><summary class=aj><span class=ah>자주 묻는 질문</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><div class=tgb>
-<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>영수증 사진을 읽는 건 누가 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>채팅에 사진을 올리면 피클이 상호·날짜·총액·카테고리·결제수단·간단한 품목을 읽어 이 앱에 저장해 줍니다. 앱 자체는 사진을 읽지 않습니다.</p></details>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>영수증 사진을 읽는 건 누가 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>채팅에 사진을 올리면 채팅 도우미가 상호·날짜·총액·카테고리·결제수단·간단한 품목을 읽어 이 앱에 저장해 줍니다. 앱 자체는 사진을 읽지 않습니다.</p></details>
 <details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>저장한 내역은 어디에 있나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>서버로 보내지 않습니다. 이 기기 브라우저(localStorage)에만 저장되며, 항목마다 <code>rd.e.&lt;고유id&gt;</code> 키 하나에 JSON으로 들어갑니다. 글씨 크기는 <code>rd.fs</code> 키에 저장됩니다.</p></details>
 <details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>CSV로 내보내려면 어떻게 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>「3 지출 내역 · 카테고리 요약」에서 달을 고르고 「📥 CSV 저장」을 누르면 휴대폰의 공유 화면이나 내려받기로 엑셀에서 열 수 있는 CSV 파일이 저장됩니다.</p></details>
 <details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>잘못 입력한 내역은 어떻게 고치나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>내역 목록에서 항목을 눌러 펼친 뒤 「수정」을 누르면 위 「2 직접 입력 · 수정」에 불러옵니다. 「삭제」는 한 번 더 눌러야 지워지니 실수로 지워질 걱정이 없습니다.</p></details>
@@ -151,10 +151,10 @@ window.addEventListener('unhandledrejection', function (e) { window.__rderr.push
 <p class=u>입력한 영수증 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
 <nav class=p aria-label=문의><a class=n href=https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform target=_blank rel=noopener>💬 개선 제안 · 문의</a></nav>
 <div class=be id=verLog>
-<button class=bh id=verLogBtn type=button aria-expanded=false aria-controls=verLogBody><span class=bk>v1.0 · 2026-12-24 업데이트</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<button class=bh id=verLogBtn type=button aria-expanded=false aria-controls=verLogBody><span class=bk>v1.0.1 · 2026-12-25 업데이트</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
 <div class=bf id=verLogBody hidden><div class=bi><ul class=bj>
+<li><b>2026-12-25</b><span>화면 표기를 「채팅 연동」·「채팅 도우미」로 통일 (v1.0.1)</span></li>
 <li><b>2026-12-24</b><span>첫 출시 — 영수증 사진 채팅 연동·직접 입력·월별 카테고리 요약·CSV 저장 (v1.0)</span></li>
-<li><b>2026-12-24</b><span>저장 키 항목별 분리(rd.e.고유id) — 피클 연동·글씨 크기(rd.fs) 저장</span></li>
 <li><b>2026-12-24</b><span>v2.5 표준 적용 — 초기 토글 전부 닫힘·모두 펼치기/접기·사용 설명서 Q&amp;A 토글화·웹 사전 테스트 배포</span></li>
 </ul></div></div>
 </div>
