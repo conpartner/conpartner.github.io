@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko" dir="ltr" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>영수증 지출일기</title>
+<meta name="description" content="영수증 사진을 채팅에 올리면 상호·날짜·총액·카테고리·품목을 읽어 기록하고, 월별·카테고리별 합계와 내역·CSV 저장까지 한눈에 정리하는 개인 참고용 지출일기.">
+<meta name="author" content="상상 스튜디오 (Sangsang Studio)">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="상상 스튜디오 (Sangsang Studio)">
+<meta property="og:title" content="🧾 영수증 지출일기 — 영수증 사진만 올리면 끝">
+<meta property="og:description" content="영수증 사진을 채팅에 올리면 상호·날짜·총액·카테고리를 읽어 기록하고 월별·카테고리별로 정리해 드립니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png">
+<meta name="theme-color" content="#FBF7F2">
+<script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
+window.__rderr = [];
+window.addEventListener('error', function (e) { window.__rderr.push(String(e.message || 'error')); });
+window.addEventListener('unhandledrejection', function (e) { window.__rderr.push('promise: ' + String(e.reason)); });
+</script>
+<style id=st></style><script>function Uz(s){var a=Array.from(s),o=[],i=0,v,d,L,k;while(i<a.length){if(a[i].charCodeAt(0)!=94){o.push(a[i++]);continue}i++;v=a[i++].charCodeAt(0)-256+1792*(a[i++].charCodeAt(0)-256);d=v%8192+1;L=(v-d+1)/8192+3;for(k=0;k<L;k++)o.push(o[o.length-d])}return o.join("")}document.getElementById("st").textContent=Uz(':root{color-scheme:light;--paper:#FBF7F2;--bg2:#FFFFFF;--card^܎Ķ2:#FBEEE9;--ink:#231A1C;--body:#4A3B3E;--muted:#7E6C70;--line:#EADFD9^̎Ē2:#DCCCC6;--accent:#8A1C2C^Аě2:#0F766E^Бě-soft:#FBEBED^ĕĠ^͞Ē7BFC4;--em^ԸĤem2:#0A4F45;--em^͂ĒE3F3EF^ؑč^ؾč0f766e50;--warn:#7A1626^̎Ē-bg^շĤwarn^ѵĻok:#15803D;--ok-bg:#EAF7EE^؏č^خč9AD3AE;--no:#B91C1C;--no^ٟčDECE^̏Ē^خčF1B5B5;--navy:#14213D;--radius:20px;--font:Pretendard,"Noto Sans KR","Hiragin^ؒč","Yu Gothic","Malgun^Џěsans-serif;--display:"Jua",^ɠũ^شĭmono:ui-monospace,SFMono-Regular,Menlo,Consolas,^Чě}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;fon^ؕč:17p^رč[data-fs="15"]{^ԡĤ5^ԡń6^̡Ĳ6^ԡń8^̡Ĳ8^ԡń9^̡Ĳ9^ġŀ20^ءĭ20^ԡń1^̡Ĳ1^ԡń2^̡Ĳ2^ԡń3^̡Ĳ3^ԡń4^̡Ĳ4px}body{margin:0;background:var(^ܪĒ);color^̒Ēbody)^ݸčfamily^̗Ēfont);line-height:1.65^ՒĤ-image:radial-gradient(circle at 1px 1px,#8a1c2c1a^ȍĩ00 1.6px) 0 0/15px 15px,linear^ŎĠ180deg,#fffdfbf0 0,#fbf7f2bf 520px);^ɓė^܋čmoothing:antialiased;overflow-wrap:break-word;word-break:keep-all}img,svg{max-width:100%}button{font:inherit^щĒ^Ѝěursor:pointer}a^үĎ^ѐĒ^Čē)}.bq^՚Ĥ700px;^Ʋė auto;padding:14px 14px calc(112px + env(safe-area-inset-bottom))}.top{position:sticky;top:0;z-index:6^ęĮ^ݚčdf5^Շěbackdrop-filter:saturate(180%) blur(12px);^ܩƶ^Їėttom:1px solid ^ܛčline)^Ӷěcalc(7^תŤtop))^ܖč7px}.bd^Ɏƀ^ӿėgrid;gap:8px;min^̲Ē0}.ba{^ܤĖflex;justify-content:space-between;align-items:center^ѕśb^ѕěinline-flex^ľŠ4px;flex:0 ^ηĒtext-decoration:none^шĒ^فĤ#ea580c57^הĻ^ųė^ɤē999px^գě5px 12px 5px 9px^׉Ē#c2410c^Έĥmin(.74rem,3.5vw^ܫĒw^̓Ď800^Уķ2;white-space:nowrap;letter-spacing:-.01em;box-shadow:0 1px 2px #0f172a0f}.bb svg{^ڂĒ2px;^ݥĖ2px^וěblock^йĲ}.bb:active{^Ĕķ2e8}.^ʗǀ6px^ܞŉmono^ЊĒ^ȦĠ62^ܦč0^ȧŀ700^ԄĻ.1em^ŵė^߂č^ۛŤ3d^ǋŷ4px 10px 4px 8px^ށō^Ԁė:hidden^śĎ^Дěellipsis^ɲŗ^ћĒ1^ƕĎ^ǢĮm^Չě^ɜĎrid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.m>*{^ՖĤ;^ٴĠ^Ǳė37^ٜĒ^؏ĭax^؏ĭ^Ϫĩ0b1220^͑ŉ^̘Ē^ѸĒ^ЦŠ^ӘĲ13px,3.3^ǾƎ^ߩǄ2061724^׈ě0 6px^ʪŀ^ۍń}.ap^ްĲ^һŉ^ǃļ^̖Ē^ڣķ.ap^ةĒ,.ap[aria-pressed=true]^ɀĮ1b2942^ıė^уĒ^ؔč}.w^Βǲgap:1^ߏĤ0 2px}.fsb{^Đĳ^ӍĒ^־Į0 0^ؤě^̈́Ĳ3^Ȥĥ^ӧƀ^Ǯļ6^ˇĎ7^߯ō^ܹĤ^ӺĲ^ާōfsb i^֤ētyle:normal^ԸŠ2vw);vertical-align:super^ˑē-left:1^НĒ^ǢŜfff38^ǕŎ^شčdisabled{opacity:.34^ȕėdefault}.fsv^Żķ^ҟĠ1.6em^̩Ď^ڡč^фĒdirection:lt^ђĒ^ܲƉ11px,2.9^ЯŎ^ԛė2e8f0^؝čvariant-numeric:tabular-nums}.y{^ظĜ8px ^ՆĒttl^ҘƉflex^Țďwrap^ƐĎ0^Ƿœ^͉Ē^ˇĩ1^޾č^Їļ4^ͦįink)^֖Ĝ^Хŗ}.ti^Ŵķ^ݰč36^ߺĠ36^˕ŗ}.ti^ԭĥ^ԲŤblock}.tin^ݱĩ}.lt^ƥĎ^܃Ŋ^ǩĠ^ϨĒ^̑ŗ^ץĪ^șď^Ѻį^۹Ħ^̍Ę^ІŁ^܇Ħ^ܱĜ^˱œ3^Ҵē^պļ^ŗķ0}.sub^؏Ę^ēĎ^ՉĒ^ۏč86^ڸń6^Оņ}.disc^݇Ė10^͈Ē^ݕŤflex-start^ۣė^ٴĭ^كƄwarn^́ŉ^ֿĔ^ؽŤ^ۍĝ^ԻĻ13^غĤ10^׹ē^߶Ķ45^ۥč span:first-child^ʒķ^Եńkpi^КĒ-top:14^Ίĳ^ڜčcard^ƹĠ.5^ĀŔ^ζĲ^ؙč^،č^؜ġ13^ȓĔ^ՔŅ0 #0f1b2408}.kro^֐Ůflex-end^שƁ^ĈĜ^ȫĮkc^ޭĮ^٤ĭflex-^؉Ġ^Ăď^ϡĜflex:1^Չē}.kc.cs{^ΗŒ^Ϗĸkl^۩Ħ.7^ֆƉmuted^־Ľ35}.kv^קŉ^ϔŮ^֔ŗ^˓ĥ^΂ķ^҃ŀ^ԁē^؜Ŏkv.sm^ѶƗ9^׮Ƅink)^ݢĶrmal^ƤĪright^ڽĻ}.kr2^ƼĮ0^ЪĠ^ĐĠ^֗Ētop^ֺĒdashe^һĩ2)^ŖŊ}.kr2 ^ϦĒ^ƢĢ66%}.kdot^ʅĽ^Ӊď^ؤč9^ڿĠ9^ƁĠ^ؙĒ50%^ĐĘright:5px^Զļ1px}.x^ҞƘ^Εį^ƪĎ2^Ճĝ^۴č2^܂Ļsec^ͶĪ^ϣȷ^߹ļ^ۡŲ^ΏĲau^ӫƀ^ڍĠ9px^ݠĪ^ѓš^ܺĤleft^ɿŅ}.au:focus-visible{outline:3^ۗŗ^׻Ď^̤Ē-offset:-3px}.ax^ƅĮ^̊ł^ڰč2^וĥ26^̖ŀ9^ѸŎ^ٻĭ^کŎ^ĎƜ.92rem^َƪ^ǧŝ^ɼĮ}.a^٢ē^ԏė^ϑĩ^ՔƷ}.a0^߲Ģ^ʲĩ^ɨƊ^ۀŉ35^تļaz^ݝĖ2^ـŅ76^̤ƅ^Ɖœ4^եńrw^ݨķ^ݗčself^Ŀė^ԄĒ8^܄Ĥ^ݳĴ28^ܪŒ^޵ȍ^׿įc2d4^ȠĘ^ؼĦ:0^ګĲ2px 6px #10182729^تĸ^Τĝ^Ԓġtran^ʴĕtransform .18s ease,^ٷħcolor^ĚĠ}.arw^بī^Ĥĥ1^׺Ŋ^̭Ē path{stroke^оĒ3}.sec^Šđopen="0"] .au .arw{^Җě:rotate(-90deg)^ĵŀ1^ԵĤ,.man^Ԝńj^ђś^߮Đ^Ǽį^ɎĖ}.a^ܰĠ^ߍŉrows:1fr^͈ĩ^ԡń .26^Ķė^ϫŒt{^ɖŉ0fr}.at>.aw{^ʣļ^Ɣħ0^ټĦ^޺Đ5px^ŧŠ>.aw^گĘ-^ޟĐ^܍Ė^Фĕ0}.qh^Ŵĝ4px 0 ^ŊĽ^Ѿŀ^ۢƒ4}.guide{^ҩť^҇ů15^ݤƉ^̩Ĝ2px 13px^ͯĒ ^ݶĢ^ʳĕ^ɞļ^٘Ƙ^ߋŖ p^Ĩė^ܧč^ǥĴ^ћĻ6^ݛĶ^Ѓđ^؆ĸ}.pct^ȗĺ^ǓǇ8^ͩĳ^ܩĤ5^ՠļ^ݶĥ^зĒ^ϡď^ѺŲ^تŃ35deg,^ѝĖ 0,^عĒ 100%^җœ#5c^̌ľ^܀ř^ҨŲ9^̂Ń3^Ԝŋ^ӊĳ2px 24px -14px ^ȓĖcc^Ƃğtap-highlight^Ũĕtransparent^ޛč^Ͽę^ՅĠtranslateY(1px);^ޖĕbrightness(.96)}.st^دě1^ەė^ړĠlis^֮Ģne^ʋƪ8px}.stp li^՚ũ^֟Ŧ^ѓŀbg2^ыĠ9px 11^ݠĖ^ɈŮ8^ՈƉ^Бŗstp span^ݙĶ^ڔļ^Ϲų^ŕƥkeginfo^ɿŀ^ɛĩ^՚Ƅ^єœ6^ˌĭ^ۢđall^Ѱě code^ŭŋ^ʖľ.68rem^ܻŨ^ټŝ^ߗō5^הĩ^ʞđ^ʉŀ}.f^ڞĢ^ͳĩ^Ęė5^Ŷķ^ϔǡ4}.frm ^юŅ6px}.fi^ހĶ^ҳķ^ΒĘ^ʿĥ4^ռġ^ۣś2^ߤƄ#fff^ַń^Ξĩ^ɕě^ѽŷ7^սŀ^юģ^ӪĢcare^цė^Ɏĳ^Ѱėappearanc^۳Ē^܏Ķ}.fi^Ӭď^ˤĝ2^̴œ^۟Ł1^ۇĠ^ɿŉ}textarea.fi{^٠Ĥ66px;resize:^ߘĘ^ߠįpre-li^ΘĒ:placeholder^ٳĖ#9b8b8d^݅Ļ}.opts^̕ǫ^ւĚ^Ѵĝopts.two^Ȳĸ^۶ƃ^ܷĖhree^йŻ3^عō^ΐĳ^֍ŗ^ӽŝ^վƃ^߶̤^˦ļ^ɽł^߰Ļ^߱ĩ4^׃Ň35^͉Ƴ^ʍĠ .opt^Ҏİ^СĒ^׎Ņ^ɢĮ4^ןŇ}.opt b^ѮĎ^ַĤ^Ρĥkeep^ҠĎopt^ˊƊ}.opt^ʞŖ^śŅem^̽Ōem^Ѓŋem2)^Қĳ0 ^ɩĐ^щě inse^ܦč^υďg=cat]^֊Ƥ^Ўƣ^̱Œ^ʕũ^̢Ē^ޙĖc^ي˂fb^ɐŃ^ϣĘ^Ǽĺ}.save^ӛŋ^ϼĘ^ݒĢ^ڍĳ0a4f45^݀Ļ^Ɏĺ^ӵš0F766E 0,#0A4F45^۵ē^ǚĦ^ŇĪ5^˅ŏ^ڣĳ0px 20^ңġ^ڝčcc^۞č^ݻǼcancel^ɝō^̞ĩ^ՈĦ^ųǜ^Ĳķ^ճŀ^Ծē^Մŀ^έķ^ޫĖ[^۪ď]^׽ěnone!important}.stat^řĘ9^ӎŊ^γƊem2^ֳļ5^ٖč.er^ϒĜB91C1C^ؗč:empty^ڑĭ}.mf^˙Ǔ auto ^۬ŗ^ߑŐmfb^ʧĪ4^ަġ^ޝƭ2^ĈƯ^оŲ^ϺĿ^̱Ġ6px^ծŌ^ɜŃtext-^Дěellipsis}.mf^ɘŒ^ʵŅ}.mla^܌č^חĕ.4^ؗŖ^ݲƓ^˗Ř^Ǖņ^ݚĵ^ԵĖmsum^ŽŮ^ѼƉ^əř5}.ca^ܪĥ^߼Ɓ9^ıň^ـč^֨Œcr^սĶcr^Ǘĸ^ʄŊgap:6^ڂļc^ҞĿ^ӄē1^Ѓħ^ƁĦ^۴Ġ}.crt b^ށŰ^ݔȘ35^ݲƤ^țŖca^ߘĶ^ގǖfont-variant-numeric:tabular-num^Ѹś^̯ě-top:4^̻ų^ʓĒ^ԨǦ^ęķ}.cb ^ΆĽ^ŉė^֥ģ^ٸĭ}.ilis^շė^ՆĢ^ްƤ7^сě^֡Œi^٘ĭ^Нı^ϬĨ}.it>summary^یę^ɶĔ1p^ܠĎ^٧čt .iamt^Ӣƌ^ۛŹ9^޸ś^Ϩǩit .a0^іĭ8^ʹďit .az^ͯń}.itb^Ӥě0 11^ޓĝimem^ېĝ0^ݗď^ހȢ^˯Ŕ^сŘihin^ҁĜ0 0 9^ȵĹ^ݟƉ^ّŔ5}.i^˶Ř^ߕč^Ⱦĥ^ȧĴ^ܕʷ^ӖŎ}.i^λĜ^щůib.d^ѓē^ٛčno^Ҏě^̖Ĳ^ϖę^ۼĻno-bg^͉Ē.arm^ԩŅ^ՒŤ^֒Ī}.^ɺĎ^ЊŰ^Ǧŀ^ʸƠ5^ʳŴ2px ^Ǘĩ^˓Ų^ڧƙ^ϮĎ^ϊĒ^ԪƊcsvrow^δĮ^تĎsv^ժǵ^Ѹĩ^ĀĤ^זǌ^вĸ^ҤƦ^ܭƇ8^ʾŀ900^Қƴcsv^ҊŊ#f6dde0}.csv.dis{opacity:.45}.note^ِě0^ڌŊ^Ԋŀ^ќƞ55}.ao^ڡķ^ݣń^ȩě^՞Đ12^ۊġ^߫č^ƴĩ^ѓĕ^ԜŅ}.^چħ^γǭ^ޙĘbox-sizing:^͵Ēbo^Ϩę^߰Ďax^Ӱē^ƢĿ44^ۑĜ^ӘĨ^ʹđ2^ʛň6^ƥƢea580c 0,#c2410c^ޛĵ^ݒĢ#9a3412^ڙƌ^Ŗſ^٣čb3^ۀƌ}.an^ӑǽam^ߗķ^ݎŐ20^ƶĩ0px}.an .ak^ܺĖ^ҁš^ǻŁ#fff^˽Ľ5^ܖŗan .a^ɪł^דĻ^Ԟĩ1.15^ɍľ^ڇŭ}@media (^͇Ġ359px){.an^̐ġ2px 18^Ԑē^ԛļ6rem}}.man^ɱĸ^ɂƿ^ؙč^،č^ƯŊcard^մŊaj^ɵƝ10^̝ĵ^ΙĒ^Ȕį0 0^޴ł^ǐń}.aj^Ņđ-visible^ٍĞ3^֫ŗ^ѺĎ^ɒĺ-3px}.a^ݢĔ^׺ĸ3^ʲĦ3^̈́ō1^Ϩǥ^ΎȎ^џĩ02^ƮŃ}.af^ֈů^ːƦ1px}.ah^ַĪ^˫Ď^֜Ŀ^иƆ}.ag^˽į^ֈŁ^ɴň35^łŊ}.a^ۓġnone^ۖī4^ؓěman^ٙĐopen="1"] ^ȸĩblock}.tg^ɔɄ^Ŧĥ8px}.tg .tg^ܴė6^̳ē^۱štg^˱ĝ^ްǎspace-betwee^سğ^ͮńcursor:poi^ݪŇ^Ĭď^ƂĠ::^ŌĘdetails-marker^ۍĸ^Ȱĩ^̠Ē^ޓĖ""^Āė^ߜĪ8px ^ěėol^ٙġ^Ƶė^ȭȲ^ӧŁ^̀Ľ^Тņcounter-reset:manstep^ΥĒ li{^ܟĖincremen^Уě^͎ǅ^۩ų^ʬň^͑Ĝ^ݬŃ^ޗĖ::before^յě^ΧĒ(^ΝĒ)". "^ژƒ^ŏĠ^ׅśma^ʫĠ^ǾĤ^лł^ɻƋ5}.m^ڏė:11^͆Ƙ^ұĻwarn^ƊŊwarn-bg^ğŧwarn^Ɠŗ^ŌĦ^ɻĠ^ưłtg .aj^ʌĹ^صĒ[open]^̊ė .bg^ۭĥrotate(180deg^ڸĭ#8A1C2C}.bg^ɲœ28^ۚĥ8^Ңİ2^ڐġ^ٱĬ^ՎȎ^ʚĩ1c2d4^̩ė#fff^֝ĥ^ԛĪ2px 6px #10182729^ǣĸ^ӏĠ^ۍětransition^ȉďform .18s ease,^ƅĠ^Һď^ĚĠ}.bg svg{^гē6^Ҍħ6^ʡħ^Ǚē^جč path{stroke^ɊĘ}.bl,.bm^ʓō}.bl^ʛŌwrap:wrap;gap:.45rem^ߑĖ.62rem 0 .1rem}.bm^ťŔ^ظčrem^܍Ī2^ؑč^ĥė.5rem ^ņĖ^ӊőc9b98^Ƌė^Яŧ#fffdf^ֽě4a3a16^įıinheri^ӿĖ^ߏŰ^؆Ĳ15^̈́ļ^ղƦ^цŘbm^ٔƔbm^τē^ۂĎ^ڰį^ϘĒ^ȏİ^ܔĖ^ιĠdf6}.ai ^Θĩfle^ɺį^ԂƔ^ӳŊ3^ԕƴ^ؙǓ^ɛļ^߂Ė^̍ũ0b122^ӟĘ^čė^̔Ē^؛ībn^ϋƁ}.bo^зġ^ۀď^תĒ1^ǩĎ^ۤġ.44rem .^ϋġ^לƳ^˛Ę#8a5a2b^ĤŎ^וĲdf1e3^ϠŅ#f0d6bc^Ɲķ.7^ʍĎo^ܻŔ}.q^ΆĜ^ʙĘ^ކŀ^ҽƋ6^ުņ}.q p^ݚĖ^ƮĐ0}.v^Ͳĩ6^żŕ^҄ő^ځƍ4^Ԭŋ^ޕŐr^ڀč^ąŸr .c^ؠȔ^ܰĻ^Ϲġ2px^ӧŉ2^˫Ňunderline^ؙč^Ўě^ڥĘ3px^гĻ-thickness^ʇĎ^ȉķ8px^ěƵr .c^Җė^ȀĞ65}.s^݁ĭ^Įģ#38495e^̢ė^ӲĒ^ѵō+.s^މį}.u^ȏĩ^ƿĹ^ҁƩ}.p^گŷ^˜Ǉ6^˚Ę^ˋĽ^Թș^Иũ^آĐ^ћǞ^׶Ď^אǖ^ӯř^ːŔ^ޗŉ}.^ǐĞ^υƄb^̮ĵauto ^մƝ^͔ŉ^ޛıbh^ۅȹ^ҕŇ^ִİ^Ƣė6^˖ĺ^ҟł^Ҥŉ^Εĩ^ҁņ45^ӭŗ^ژŊ^͠ƪ^ϜĪ^ΉĒono^ΈĒ^ҳĠ}.bk^Ԣĭ^ɳœ^͑ĥstart}.be.open^әŸ^ҍģ^ۣŊ^֪Ĭbf^Вī^ԗĒ^̬Ĭ^ֆě46ch^ƍŀ^Иǭ^֖Ō^ߊŊbf^٨ƌbj^Љĝ^ʬȢ6px}.bj li^Ȗń^ъŃ^Րķ8^լņ^͊Ē b^ٌč^čƎ^տĜA1C2C^ӳė^ٔĒend:4px^͍œaa,.aa .z{^؉ŕ^܊Ĥ^̈ĩ^ԖĤ^ƬŅ^ͣĩaa{po^ȢĔfixed^ԹĤr^ϘĎp^ɍĩleft:auto^҃ĩottom:calc(14px + env(safe-area-inset-^ئč)^ҽĩ^ҮŒ^ԟĤ^ҸĒ^ԑĤz-index:50}^ЖĒ^ζėappearanc^ėĎ^́ĩ^ԙŤ^ʤĔ^͢Ĳ^ݹę^̕Ĳ^ӉĠ^ИĻ^̷ģ^Աń^ыśax^Йś^ۦě^حĭ^ȃĎ^ݱĭ^ƎĹ^ěŀ^ֳĪ^ݠď29^ĶŜffffffd1^ԞĤ^œėbackdrop-^зĚlur(8px^Ɓļ^ԣƄ^׼Ē^ڈč^ګĭ^ǟĹ8px^ޯĖ1f^ԨĤ^ٞŗ^ȩķ^̡ĩ^ӣĠ^ȕĩ^טĩ^ȗĩ^͖ĺ^ʹĩ^ڄį^̢ŉ^ܭƀ^ԱĤ^ڌŝ2^֌Ĕ^؁ē .15^Ξł^ĔĠ^ڻĲ .z^ҥī^ڪĲ^Ӏė^̕Ĳ^χĠ^ܘĶ^̖İ^Ғĩ^ۺč-events^ڤŀaa .z^ٜņscale(.93^ެŠ^ŵĎf5^ŋŀ[disabled]^Ԕġ32^ڒńdefaul^͠ĩ^ݍĤ^ޥŖ^ҷŚ^ֲĨ^Πŀ^Ҷĺ2^̱ĩ^ܹģ^Ւě760px){.bd,.bq{^ԚĠ760px}^իűb^Ǆė2^ɪħ26^Ɖĵ6px}.arw^ȪƩopt^ͅĞ9px ^τĸ8rem}.mf^˄ē^̑ē4rem}.k^Ɇī1^ݺď^ҿěprint{.top,.aa^ƿš}')</script>
+</head>
+<body>
+<div class=top><div class=bd>
+<div class=ba>
+<a class=bb href=https://conpartner.github.io/tools.html><svg viewBox="0 0 24 24" aria-hidden=true focusable=false><path d="M15 4.5L7.5 12l7.5 7.5" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round stroke-linejoin=round /></svg><span>도구함</span></a>
+<a class=b href=https://conpartner.github.io/ target=_blank rel=noopener>🧰 SANGSANG STUDIO</a>
+</div>
+<div class=m>
+<button class=ap type=button id=expandAll aria-pressed=false>모두 펼치기</button>
+<div class=w role=group aria-label="글씨 크기" id=fsGroup><button class=fsb type=button id=fsMinus aria-label=가−>가<i>−</i></button><span class=fsv id=fsVal>17</span><button class=fsb type=button id=fsPlus aria-label=가+>가<i>+</i></button></div>
+</div>
+</div></div>
+
+<div class=bq>
+<div class=y>
+<h1 class=ttl id=appTitle><span class=ti aria-hidden=true><svg viewBox="0 0 36 36" aria-hidden=true focusable=false><defs><linearGradient id=rdtg x1=0 y1=0 x2=1 y2=1><stop offset=0 stop-color=#14213D /><stop offset=1 stop-color=#8A1C2C /></linearGradient></defs><rect width=36 height=36 rx=11 fill=url(#rdtg) /><path d="M10.5 8.5h15v19l-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9z" fill=none stroke=#fff stroke-width=2.2 stroke-linejoin=round /><path d="M14 14.2h8M14 18.2h8M14 22.2h4.5" fill=none stroke=#fff stroke-width=2 stroke-linecap=round /><circle cx=26.6 cy=11.2 r=5 fill=#0F766E /><path d="M24.3 11.2l1.7 1.7 2.7-3" fill=none stroke=#fff stroke-width=1.8 stroke-linecap=round stroke-linejoin=round /></svg></span><span class=tin>영수증 지출일기</span><span class=lt>피클 연동</span></h1>
+<p class=sub>영수증 사진을 채팅에 올리면 상호·날짜·총액을 읽어 기록하고, 월별·카테고리별로 한눈에 정리해 드립니다.</p>
+<p class=disc><span aria-hidden=true>ℹ️</span><span>개인 참고용 앱입니다. 세무·회계 신고 전 원본 영수증을 꼭 확인하세요.</span></p>
+</div>
+
+<div class=kpi id=kpi>
+<div class=krow>
+<div class=kc><span class=kl id=kLab>이번 달 총 지출</span><strong class=kv id=kTotal>0원</strong></div>
+<div class="kc cs"><span class=kl>영수증 건수</span><strong class="kv sm" id=kCount>0건</strong></div>
+</div>
+<div class="krow kr2"><span class=kl>가장 큰 지출 분류</span><strong class="kv sm" id=kTop>아직 없어요</strong></div>
+</div>
+
+<div class=x>
+
+<section class=sec id=sec1 data-open=0>
+<button class=au type=button id=sec1Hd aria-expanded=false aria-controls=sec1Bd><span class="ax k">1</span><span class=av><span class=a0>영수증 사진으로 추가 (피클 연동)</span><span class=az id=s1Sum>채팅에 영수증 사진만 올리면 돼요.</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<div class=at id=sec1Bd><div class=aw>
+<div class=guide>
+<b>영수증 사진은 피클 채팅에 올리면 끝!</b>
+<p>채팅에 사진을 올리고 아래 버튼을 누르면, 피클이 상호·날짜·총액·카테고리·품목을 읽어 이 앱에 바로 저장해 줍니다.</p>
+</div>
+<a class=pcta id=promptLink href="prompt:방금 올린 영수증 사진에서 상호·날짜·총액·카테고리·결제·품목을 읽어 영수증 지출일기에 저장해 줘. 키 rd.e.고유id, JSON 값."><span aria-hidden=true>📸</span><span>피클에게 영수증 읽어 달라 하기</span></a>
+<ol class=stp>
+<li><b>① 채팅에 영수증 사진 올리기</b><span>영수증 전체가 또렷하게 보이게 찍어서 채팅에 올립니다.</span></li>
+<li><b>② 위 버튼 누르기 · 말하기</b><span>「피클에게 영수증 읽어 달라 하기」를 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</span></li>
+<li><b>③ 앱 다시 열면 자동 집계</b><span>상단 요약과 월별·카테고리별 합계, 내역 목록에 저절로 들어옵니다.</span></li>
+</ol>
+<p class=keginfo>저장 키 규격: <code>rd.e.&lt;고유id&gt;</code> · 값 예: <code>{"id":"r1","date":"2026-12-24","store":"스타벅스 강남점","total":9500,"cat":"식비·카페","memo":"아메리카노 2잔","pay":"카드"}</code></p>
+<p class=note>사진은 앱이 직접 읽지 않습니다. 채팅에서 읽은 결과만 이 기기 브라우저에 저장됩니다.</p>
+</div></div></section>
+
+<section class=sec id=sec2 data-open=0>
+<button class=au type=button id=sec2Hd aria-expanded=false aria-controls=sec2Bd><span class="ax k">2</span><span class=av><span class=a0>직접 입력 · 수정</span><span class=az id=s2Sum>영수증이 없어도 날짜·상호·금액만 넣으면 돼요.</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<div class=at id=sec2Bd><div class=aw>
+<div class=frm>
+<label class=fl for=fDate>날짜</label>
+<input class=fi type=date id=fDate>
+<label class=fl for=fStore>상호</label>
+<input class=fi type=text id=fStore placeholder="예: 스타벅스 강남점" autocomplete=off>
+<label class=fl for=fTotal>금액 (원)</label>
+<input class=fi type=text inputmode=numeric id=fTotal placeholder="예: 9500" autocomplete=off>
+<h3 class=qh>카테고리</h3>
+<div class="opts two" role=group aria-label="카테고리" id=catGrp>
+<button class=opt type=button data-g=cat data-v="식비·카페" aria-pressed=true><b><span class=cdot style="background:#E15A2B"></span>식비·카페</b></button>
+<button class=opt type=button data-g=cat data-v="교통·주유" aria-pressed=false><b><span class=cdot style="background:#2563EB"></span>교통·주유</b></button>
+<button class=opt type=button data-g=cat data-v="장보기·생활" aria-pressed=false><b><span class=cdot style="background:#0F766E"></span>장보기·생활</b></button>
+<button class=opt type=button data-g=cat data-v="비즈니스·비품" aria-pressed=false><b><span class=cdot style="background:#7C3AED"></span>비즈니스·비품</b></button>
+<button class=opt type=button data-g=cat data-v="의료·건강" aria-pressed=false><b><span class=cdot style="background:#DB2777"></span>의료·건강</b></button>
+<button class=opt type=button data-g=cat data-v="기타" aria-pressed=false><b><span class=cdot style="background:#64748B"></span>기타</b></button>
+</div>
+<h3 class=qh>결제수단</h3>
+<div class="opts three" role=group aria-label="결제수단" id=payGrp>
+<button class=opt type=button data-g=pay data-v=카드 aria-pressed=true><b>카드</b></button>
+<button class=opt type=button data-g=pay data-v=현금 aria-pressed=false><b>현금</b></button>
+<button class=opt type=button data-g=pay data-v=계좌이체 aria-pressed=false><b>계좌이체</b></button>
+</div>
+<label class=fl for=fMemo>메모 (품목 · 간단 설명)</label>
+<textarea class=fi id=fMemo rows=2 placeholder="예: 아메리카노 2잔"></textarea>
+<div class=fbrow>
+<button class=save type=button id=saveBtn>저장</button>
+<button class=cancel type=button id=cancelBtn hidden>취소</button>
+</div>
+<p class=stat id=fStat role=status aria-live=polite></p>
+</div>
+<p class=note>금액은 원 단위로 저장되며, 저장한 값은 이 기기 브라우저에만 남습니다.</p>
+</div></div></section>
+
+<section class=sec id=sec3 data-open=0>
+<button class=au type=button id=sec3Hd aria-expanded=false aria-controls=sec3Bd><span class="ax k">3</span><span class=av><span class=a0>지출 내역 · 카테고리 요약</span><span class=az id=s3Sum>월별·카테고리별 합계와 영수증 목록을 봅니다.</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<div class=at id=sec3Bd><div class=aw>
+<div class=mf role=group aria-label="월 선택">
+<button class=mfb type=button id=mPrev aria-label="이전 달">‹ 이전 달</button>
+<span class=mlab id=mLabel>2026-12</span>
+<button class=mfb type=button id=mNext aria-label="다음 달">다음 달 ›</button>
+</div>
+<p class=msum id=mSum>2026-12 · 0건 · 0원</p>
+<div class=cats id=catBars></div>
+<p class=empty id=listEmpty hidden>이 달에 기록한 영수증이 없어요. 위 「1」 또는 「2」에서 추가해 보세요.</p>
+<div class=ilist id=itemList></div>
+<div class=csvrow><a class=csv id=csvBtn href="#" download="영수증지출일기.csv">📥 CSV 저장</a></div>
+<p class=note>CSV는 지금 고른 달의 내역만 내보냅니다. 신고 전 원본 영수증을 꼭 확인하세요.</p>
+</div></div></section>
+
+</div>
+
+<div class=ao><a class=an id=picksCta href="https://conpartner.github.io/picks.html?utm_source=receipt-diary&amp;utm_medium=inapp&amp;utm_campaign=picks_footer" target=_blank rel=noopener><svg class=am viewBox="0 0 24 24" width=20 height=20 fill=none stroke=#FFFFFF stroke-width=2.2 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><circle cx=8 cy=21 r=1 /><circle cx=19 cy=21 r=1 /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class=ak>특가몰 공동구매</span><span class=al aria-hidden=true>›</span></a></div>
+
+<section class=man id=man data-open=0>
+<button class=aj type=button id=manToggle aria-expanded=false aria-controls=manPanel><span class=ae aria-hidden=true>📖</span><span class=af><span class=ah>사용 설명서 · Q&amp;A</span><span class=ag>3단계 사용법과 자주 묻는 질문</span></span><span class=arw aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<div class=ai id=manPanel>
+<details class=tg><summary class=aj><span class=ah>3단계 간단 사용법</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><ol><li>영수증 사진을 피클 채팅에 올립니다.</li><li>「1 영수증 사진으로 추가」 안의 「피클에게 영수증 읽어 달라 하기」 버튼을 누르거나 “영수증 지출일기에 넣어 줘”라고 말합니다.</li><li>앱을 다시 열면 상단 요약과 월별·카테고리별 합계, 내역 목록에 자동으로 정리됩니다.</li></ol></details>
+<details class=tg><summary class=aj><span class=ah>자주 묻는 질문</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><div class=tgb>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>영수증 사진을 읽는 건 누가 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>채팅에 사진을 올리면 피클이 상호·날짜·총액·카테고리·결제수단·간단한 품목을 읽어 이 앱에 저장해 줍니다. 앱 자체는 사진을 읽지 않습니다.</p></details>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>저장한 내역은 어디에 있나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>서버로 보내지 않습니다. 이 기기 브라우저(localStorage)에만 저장되며, 항목마다 <code>rd.e.&lt;고유id&gt;</code> 키 하나에 JSON으로 들어갑니다. 글씨 크기는 <code>rd.fs</code> 키에 저장됩니다.</p></details>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>CSV로 내보내려면 어떻게 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>「3 지출 내역 · 카테고리 요약」에서 달을 고르고 「📥 CSV 저장」을 누르면 휴대폰의 공유 화면이나 내려받기로 엑셀에서 열 수 있는 CSV 파일이 저장됩니다.</p></details>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>잘못 입력한 내역은 어떻게 고치나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>내역 목록에서 항목을 눌러 펼친 뒤 「수정」을 누르면 위 「2 직접 입력 · 수정」에 불러옵니다. 「삭제」는 한 번 더 눌러야 지워지니 실수로 지워질 걱정이 없습니다.</p></details>
+<details class="tg fq"><summary class=aj><span class=ax aria-hidden=true>Q</span><span class=av><span class=ah>기타 문의는 어디로 해야 하나요?</span></span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary><p class=ma>기타 문의는 <a href="https://conpartner.github.io/" target="_blank" rel="noopener">상상 스튜디오</a>로 연락을 주시면 성심성의껏 답변드리겠습니다.</p></details>
+</div></details>
+<p class=mn>개인 참고용 앱입니다. 세무·회계 신고 전 원본 영수증을 꼭 확인하세요.</p>
+</div>
+</section>
+
+<footer class=q id=siteFoot>
+<p class=v>Think and imagine.</p>
+<p class=r>Created by <a class=c href=https://conpartner.github.io/ target=_blank rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+<p class=s>상상 스튜디오에서 만든 앱입니다.</p>
+<p class=s>각 기관의 공식 앱이 아닙니다.</p>
+<p class=u>입력한 영수증 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
+<nav class=p aria-label=문의><a class=n href=https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform target=_blank rel=noopener>💬 개선 제안 · 문의</a></nav>
+<div class=be id=verLog>
+<button class=bh id=verLogBtn type=button aria-expanded=false aria-controls=verLogBody><span class=bk>v1.0 · 2026-12-24 업데이트</span><span class=bg aria-hidden=true><svg viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=3 stroke-linecap=round stroke-linejoin=round aria-hidden=true focusable=false><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></button>
+<div class=bf id=verLogBody hidden><div class=bi><ul class=bj>
+<li><b>2026-12-24</b><span>첫 출시 — 영수증 사진 채팅 연동·직접 입력·월별 카테고리 요약·CSV 저장 (v1.0)</span></li>
+<li><b>2026-12-24</b><span>저장 키 항목별 분리(rd.e.고유id) — 피클 연동·글씨 크기(rd.fs) 저장</span></li>
+<li><b>2026-12-24</b><span>v2.5 표준 적용 — 초기 토글 전부 닫힘·모두 펼치기/접기·사용 설명서 Q&amp;A 토글화·웹 사전 테스트 배포</span></li>
+</ul></div></div>
+</div>
+</footer>
+
+</div>
+
+<div class="aa" id="jump" role="group" aria-label="화면 상하 이동">
+<button class="z" id="jumpTop" type="button" aria-label="맨 위로" title="맨 위로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<button class="z" id="jumpBottom" type="button" aria-label="맨 아래로" title="맨 아래로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<script>
+(function(){
+"use strict";
+var D=document;
+var P="rd.e.",FK="rd.fs";
+var CATS=[["식비·카페","#E15A2B"],["교통·주유","#2563EB"],["장보기·생활","#0F766E"],["비즈니스·비품","#7C3AED"],["의료·건강","#DB2777"],["기타","#64748B"]];
+var PAYS=["카드","현금","계좌이체"];
+var ITEMS=[],CYM=today().slice(0,7),EDIT=null,CSVURL=null,SEL={cat:"식비·카페",pay:"카드"};
+function q(s){return D.querySelector(s)}
+function qa(s){return Array.prototype.slice.call(D.querySelectorAll(s))}
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ss(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function rm(k){try{localStorage.removeItem(k)}catch(e){}}
+function pad(n){return (n<10?"0":"")+n}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function curYM(){return today().slice(0,7)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function fmt(n){var s=String(Math.round(Math.abs(n)));return s.replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function num(v){var n=Number(String(v==null?"":v).replace(/[^\d.-]/g,""));return isFinite(n)?Math.round(Math.abs(n)):0}
+function normDate(s){
+  s=String(s==null?"":s).trim().replace(/[.\/]/g,"-");
+  var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m)return m[1]+"-"+pad(+m[2])+"-"+pad(+m[3]);
+  return today();
+}
+function catOf(c){
+  c=String(c==null?"":c).trim();
+  for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return c;
+  if(/식|카페|커피|음식|외식|배달|점심|저녁|아침/.test(c))return "식비·카페";
+  if(/교통|주유|택시|버스|지하철|기차|주차|유류|휘발|경유/.test(c))return "교통·주유";
+  if(/장보|마트|생활|편의|슈퍼|시장|마켓|다이소/.test(c))return "장보기·생활";
+  if(/비즈|비품|사무|업무|문구|프린|회의|광고|소모품/.test(c))return "비즈니스·비품";
+  if(/의료|병원|약|건강|치과|한의|진료/.test(c))return "의료·건강";
+  return "기타";
+}
+function catColor(c){for(var i=0;i<CATS.length;i++)if(CATS[i][0]===c)return CATS[i][1];return "#64748B"}
+function polish(s){
+  s=String(s==null?"":s).replace(/ +/g," ").replace(/\n{3,}/g,"\n\n").trim();
+  if(!s)return "";
+  if(/[.!?。！？…]$/.test(s))return s;
+  return /[\uAC00-\uD7A3A-Za-z0-9]$/.test(s)?s+".":s;
+}
+function load(){
+  var out=[];
+  try{
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k&&k.indexOf(P)===0){
+        try{
+          var o=JSON.parse(ls(k));
+          if(o&&typeof o==="object"){
+            var id=String(o.id||k.slice(P.length));
+            out.push({id:id,date:normDate(o.date),store:String(o.store||o.name||"(상호 없음)").trim()||"(상호 없음)",total:num(o.total!=null?o.total:o.amount),cat:catOf(o.cat),memo:String(o.memo||o.items||""),pay:String(o.pay||"카드").trim()||"카드"});
+          }
+        }catch(e){}
+      }
+    }
+  }catch(e){}
+  out.sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(a.id<b.id?1:a.id>b.id?-1:0)});
+  return out;
+}
+function monthItems(ym){return ITEMS.filter(function(it){return it.date.slice(0,7)===ym})}
+function shiftYM(ym,d){var y=+ym.slice(0,4),m=+ym.slice(5,7)+d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+"-"+pad(m)}
+
+var VL=q("#verLog"),VLB=q("#verLogBody"),VBTN=q("#verLogBtn");
+
+function setFs(n,save){
+  n=Math.max(15,Math.min(24,n||17));
+  if(n===17)D.documentElement.removeAttribute("data-fs");else D.documentElement.setAttribute("data-fs",String(n));
+  q("#fsVal").textContent=String(n);
+  if(save)ss(FK,String(n));
+}
+function setSel(g,v){
+  SEL[g]=v;
+  qa(".opt[data-g="+g+"]").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-v")===v?"true":"false")});
+}
+function stat(t,err){var e=q("#fStat");e.textContent=t||"";e.className="stat"+(err?" err":"");}
+function fillForm(it){
+  EDIT=it?it.id:null;
+  q("#fDate").value=it?it.date:today();
+  q("#fStore").value=it?it.store:"";
+  q("#fTotal").value=it?String(it.total):"";
+  q("#fMemo").value=it?it.memo:"";
+  setSel("cat",it?it.cat:"식비·카페");
+  setSel("pay",it&&PAYS.indexOf(it.pay)>=0?it.pay:"카드");
+  q("#saveBtn").textContent=it?"수정 저장":"저장";
+  q("#cancelBtn").hidden=!it;
+  if(it)stat("「수정 저장」을 누르면 바뀐 내용이 반영됩니다.");
+}
+function save(){
+  var date=normDate(q("#fDate").value),store=q("#fStore").value.trim(),total=num(q("#fTotal").value),memo=polish(q("#fMemo").value);
+  if(!store){stat("상호를 입력해 주세요.",1);q("#fStore").focus();return}
+  if(!total){stat("금액을 숫자로 입력해 주세요.",1);q("#fTotal").focus();return}
+  var was=!!EDIT,id=EDIT||("r"+Date.now().toString(36)+Math.random().toString(36).slice(2,5));
+  ss(P+id,JSON.stringify({id:id,date:date,store:store,total:total,cat:SEL.cat,memo:memo,pay:SEL.pay}));
+  EDIT=null;CYM=date.slice(0,7);ITEMS=load();
+  fillForm(null);render();
+  stat(was?"수정했어요. 합계에 바로 반영했습니다.":"저장했어요. 이번 달 합계에 바로 반영했습니다.");
+}
+function find(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null}
+
+function renderKPI(){
+  var list=monthItems(CYM),tot=0,by={};
+  list.forEach(function(it){tot+=it.total;by[it.cat]=(by[it.cat]||0)+it.total});
+  q("#kTotal").textContent=fmt(tot)+"원";
+  q("#kCount").textContent=list.length+"건";
+  q("#kLab").textContent=CYM===curYM()?"이번 달 총 지출":CYM+" 총 지출";
+  var top="",tv=0;
+  Object.keys(by).forEach(function(k){if(by[k]>tv){tv=by[k];top=k}});
+  var el=q("#kTop");
+  if(top)el.innerHTML='<span class="kdot" style="background:'+catColor(top)+'"></span>'+esc(top)+" · "+fmt(tv)+"원";
+  else el.textContent="아직 없어요";
+}
+function csvCell(v){
+  v=String(v==null?"":v);
+  if(/^[=+\-@]/.test(v))v="'"+v;
+  if(/[",\r\n]/.test(v))v='"'+v.replace(/"/g,'""')+'"';
+  return v;
+}
+function csvBlob(list){
+  var rows=["날짜,상호,카테고리,결제수단,금액,메모"];
+  list.forEach(function(it){rows.push([it.date,it.store,it.cat,it.pay,it.total,it.memo].map(csvCell).join(","))});
+  return new Blob(["\uFEFF"+rows.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
+}
+function setCSV(list){
+  var a=q("#csvBtn");
+  if(CSVURL){try{URL.revokeObjectURL(CSVURL)}catch(e){}CSVURL=null}
+  a.setAttribute("download","영수증지출일기-"+CYM+".csv");
+  if(!list.length){a.setAttribute("href","#");a.classList.add("dis");a.setAttribute("aria-disabled","true");return}
+  try{CSVURL=URL.createObjectURL(csvBlob(list));a.href=CSVURL}catch(e){a.setAttribute("href","#")}
+  a.classList.remove("dis");a.removeAttribute("aria-disabled");
+}
+function itemHTML(it){
+  var mm=it.date.slice(5).replace("-",".");
+  var body='<div class="itb">'+(it.memo?'<p class="imemo">'+esc(it.memo)+"</p>":"")+'<p class="ihint">날짜 '+esc(it.date)+" · 결제 "+esc(it.pay)+" · 분류 "+esc(it.cat)+'</p><div class="ibrow"><button type="button" class="ib" data-act="edit" data-id="'+esc(it.id)+'">수정</button><button type="button" class="ib d" data-act="del" data-id="'+esc(it.id)+'">삭제</button></div></div>';
+  return '<details class="tg it" data-id="'+esc(it.id)+'"><summary class="aj"><span class="cd" style="background:'+catColor(it.cat)+'"></span><span class="av"><span class="a0">'+esc(it.store)+'</span><span class="az">'+mm+" · "+esc(it.cat)+" · "+esc(it.pay)+'</span></span><b class="iamt">'+fmt(it.total)+'원</b><span class="bg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>'+body+"</details>";
+}
+function render(){
+  renderKPI();
+  var list=monthItems(CYM),tot=0,by={};
+  list.forEach(function(it){tot+=it.total;by[it.cat]=(by[it.cat]||0)+it.total});
+  q("#mLabel").textContent=CYM;
+  q("#mSum").textContent=CYM+" · "+list.length+"건 · "+fmt(tot)+"원";
+  var arr=CATS.map(function(c){return {k:c[0],c:c[1],v:by[c[0]]||0}}).filter(function(x){return x.v>0}).sort(function(a,b){return b.v-a.v});
+  var mx=arr.length?arr[0].v:1;
+  q("#catBars").innerHTML=arr.map(function(x){
+    var w=Math.max(4,Math.round(x.v/mx*100));
+    return '<div class="cr"><div class="crt"><span class="cd" style="background:'+x.c+'"></span><b>'+esc(x.k)+'</b><span class="ca">'+fmt(x.v)+'원</span></div><div class="cb"><i style="width:'+w+'%;background:'+x.c+'"></i></div></div>';
+  }).join("");
+  q("#listEmpty").hidden=list.length>0;
+  q("#itemList").innerHTML=list.map(itemHTML).join("");
+  setCSV(list);
+  q("#s3Sum").textContent=list.length?"이 달 "+list.length+"건 · "+fmt(tot)+"원":"월별·카테고리별 합계와 영수증 목록을 봅니다.";
+  q("#s2Sum").textContent=EDIT?"수정 중인 내역을 불러왔어요.":"영수증이 없어도 날짜·상호·금액만 넣으면 돼요.";
+  var cm=monthItems(curYM()).length;
+  q("#s1Sum").textContent=cm?"이번 달 "+cm+"건 기록됨 · 사진만 올려도 추가돼요.":"채팅에 영수증 사진만 올리면 돼요.";
+  syncAll();
+}
+
+function secs(){return qa(".sec[data-open], .man[data-open]")}
+function allOpen(){
+  var s=secs();
+  if(!s.length)return false;
+  for(var i=0;i<s.length;i++)if(s[i].getAttribute("data-open")!=="1")return false;
+  var d=qa("details.tg");
+  for(i=0;i<d.length;i++)if(!d[i].open)return false;
+  return VL.classList.contains("open");
+}
+function syncAll(){
+  var b=q("#expandAll"),t=allOpen();
+  b.setAttribute("aria-pressed",t?"true":"false");
+  b.textContent=t?"모두 접기":"모두 펼치기";
+}
+function setAll(open){
+  secs().forEach(function(x){x.setAttribute("data-open",open?"1":"0");var h=x.querySelector(".au, .aj");if(h)h.setAttribute("aria-expanded",open?"true":"false")});
+  qa("details.tg").forEach(function(d){d.open=open});
+  VL.classList.toggle("open",open);VLB.hidden=!open;VBTN.setAttribute("aria-expanded",open?"true":"false");
+  syncAll();
+}
+function openSec(hId,sId){
+  var s=q(sId);s.setAttribute("data-open","1");q(hId).setAttribute("aria-expanded","true");
+}
+function bindSec(hid,sid){
+  q(hid).addEventListener("click",function(){
+    var s=q(sid),o=s.getAttribute("data-open")==="1";
+    s.setAttribute("data-open",o?"0":"1");this.setAttribute("aria-expanded",o?"false":"true");syncAll();
+  });
+}
+bindSec("#sec1Hd","#sec1");bindSec("#sec2Hd","#sec2");bindSec("#sec3Hd","#sec3");
+q("#manToggle").addEventListener("click",function(){
+  var m=q("#man"),o=m.getAttribute("data-open")==="1";
+  m.setAttribute("data-open",o?"0":"1");this.setAttribute("aria-expanded",o?"false":"true");syncAll();
+});
+VBTN.addEventListener("click",function(){
+  var o=!VL.classList.contains("open");
+  VL.classList.toggle("open",o);VBTN.setAttribute("aria-expanded",o?"true":"false");VLB.hidden=!o;syncAll();ne();
+});
+D.addEventListener("toggle",syncAll,true);
+q("#expandAll").addEventListener("click",function(){setAll(!allOpen())});
+q("#fsMinus").addEventListener("click",function(){setFs((+q("#fsVal").textContent||17)-1,true)});
+q("#fsPlus").addEventListener("click",function(){setFs((+q("#fsVal").textContent||17)+1,true)});
+
+qa(".opt[data-g=cat]").forEach(function(b){b.addEventListener("click",function(){setSel("cat",b.getAttribute("data-v"))})});
+qa(".opt[data-g=pay]").forEach(function(b){b.addEventListener("click",function(){setSel("pay",b.getAttribute("data-v"))})});
+q("#saveBtn").addEventListener("click",save);
+q("#cancelBtn").addEventListener("click",function(){fillForm(null);stat("");});
+q("#fTotal").addEventListener("blur",function(){var n=num(this.value);this.value=n?fmt(n):""});
+q("#fMemo").addEventListener("blur",function(){this.value=polish(this.value)});
+q("#mPrev").addEventListener("click",function(){CYM=shiftYM(CYM,-1);render()});
+q("#mNext").addEventListener("click",function(){CYM=shiftYM(CYM,1);render()});
+q("#csvBtn").addEventListener("click",function(ev){
+  var a=this;
+  if(a.classList.contains("dis")){ev.preventDefault();stat("이 달에 내보낼 내역이 없어요.",1);return}
+  if(!CSVURL||String(a.getAttribute("href")).indexOf("blob:")!==0){ev.preventDefault();stat("CSV를 만들지 못했어요. 다시 눌러 주세요.",1)}
+});
+D.addEventListener("click",function(ev){
+  var b=ev.target&&ev.target.closest?ev.target.closest("button.ib"):null;
+  if(!b)return;
+  var id=b.getAttribute("data-id"),act=b.getAttribute("data-act");
+  if(act==="edit"){
+    var it=find(id);if(!it)return;
+    openSec("#sec2Hd","#sec2");fillForm(it);render();scrollToEl(q("#sec2"));stat("수정할 내용을 불러왔어요. 고친 뒤 「수정 저장」을 누르세요.");
+    return;
+  }
+  if(act==="del"){
+    if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="한 번 더 누르면 삭제";return}
+    rm(P+id);ITEMS=load();
+    if(EDIT===id)fillForm(null);
+    render();stat("삭제했어요.");
+  }
+});
+
+function ee(){return D.scrollingElement||D.documentElement}
+function te(){var e=ee();return Math.max(0,e.scrollHeight-(e.clientHeight||window.innerHeight||0))}
+function ne(){var e=ee(),n=te();q("#jumpTop").disabled=e.scrollTop<=2;q("#jumpBottom").disabled=e.scrollTop>=n-2}
+var jx=0;
+function ae(y){
+  var t=ee(),n=te(),a=Math.max(0,Math.min(Math.round(y),n)),r=t.scrollTop;
+  if(jx&&(window.cancelAnimationFrame?window.cancelAnimationFrame(jx):clearTimeout(jx),jx=0),window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches||Math.abs(a-r)<3){t.scrollTop=a;ne();return}
+  var i=t.style.scrollBehavior;t.style.scrollBehavior="auto";
+  var o=Math.min(460,200+.04*Math.abs(a-r)),l=0;
+  jx=requestAnimationFrame(function e(c){
+    l||(l=c);var s=Math.min(1,(c-l)/o),d=s<.5?2*s*s:1-Math.pow(-2*s+2,2)/2;
+    t.scrollTop=Math.max(0,Math.min(n,r+(a-r)*d));
+    s<1?jx=requestAnimationFrame(e):(jx=0,t.style.scrollBehavior=i,t.scrollTop=a,t.scrollTop>n&&(t.scrollTop=n),ne());
+  });
+}
+function scrollToEl(el){
+  var t=ee(),y=el.getBoundingClientRect().top+t.scrollTop-(q(".top").offsetHeight+8);
+  ae(y);
+}
+q("#jumpTop").addEventListener("click",function(){ae(0)});
+q("#jumpBottom").addEventListener("click",function(){ae(te())});
+window.addEventListener("scroll",ne,{passive:true});
+window.addEventListener("resize",ne);
+if(window.ResizeObserver)try{new ResizeObserver(ne).observe(D.body)}catch(e){}
+
+ITEMS=load();
+fillForm(null);
+var f=ls(FK);setFs(f?+f:17,false);
+render();ne();
+window.__rdTest={load:load,items:function(){return ITEMS},curYM:function(){return CYM},setYM:function(m){CYM=m;render()},state:function(){return {CYM:CYM,EDIT:EDIT,count:ITEMS.length}}};
+})();
+</script>
+<script>!function(){"use strict";if("undefined"!=typeof document){var t=document,e="음성으로 듣기",n="이 화면에서는 음성 읽기가 지원되지 않아요. Safari · Chrome 같은 일반 웹 브라우저에서 들을 수 있어요.",i={btn:null,note:null,token:0,timer:0,started:!1,watchdog:0};t.addEventListener("click",function(t){if(i.btn){var e=t.target;e&&e.closest&&(e.closest(".bm")||e.closest(".man-head, .aj, .tg-head, [aria-controls]")&&s(!1))}},!0),window.addEventListener("pagehide",function(){s(!1)}),t.addEventListener("visibilitychange",function(){"hidden"===t.visibilityState&&s(!1)}),window.VoiceManual={refresh:function(){d(),o()},stop:function(){s(!1)}},"loading"===t.readyState?t.addEventListener("DOMContentLoaded",u):u()}function a(){try{return!(!window.speechSynthesis||!window.SpeechSynthesisUtterance)}catch(t){return!1}}function r(t){var n=t.querySelector(".vman-tx"),i=t.querySelector(".bn"),a="1"===t.getAttribute("data-on");n&&(n.textContent=a?"멈추기":e),i&&(i.textContent=a?"⏹":"🔊"),t.setAttribute("aria-label",(a?"⏹ ":"🔊 ")+(a?"멈추기":e)),t.setAttribute("aria-pressed",a?"true":"false")}function o(){var e,i=t.querySelectorAll(".bm"),a=t.querySelectorAll(".bo");for(e=0;e<i.length;e++)r(i[e]);for(e=0;e<a.length;e++)a[e].hidden||(a[e].textContent=n)}function s(e){i.token++,i.timer&&clearTimeout(i.timer),i.watchdog&&clearTimeout(i.watchdog),i.timer=i.watchdog=0;try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(t){}if(i.btn&&(i.btn.setAttribute("data-on","0"),r(i.btn)),i.btn=null,i.started=!1,!e)for(var n=t.querySelectorAll(".bo"),a=0;a<n.length;a++)n[a].hidden=!0}function c(t,e){s(!1),e&&(e.textContent=n,e.hidden=!1),t&&(t.setAttribute("data-on","0"),r(t))}function l(t,e,n){var a=function(t){var e="";!function t(n){if(n)if(3!==n.nodeType){if(1===n.nodeType){var i=n.tagName;if(!("SCRIPT"===i||"STYLE"===i||"NOSCRIPT"===i||n.classList&&(n.classList.contains("bl")||n.classList.contains("man-no")||n.classList.contains("man-qmk")))){var a=/^(LI|P|DT|DD|DIV|OL|UL|DL|DETAILS|SUMMARY|H[1-6]|SECTION|TABLE|TR|BR)$/.test(i);a&&(e+="\n");for(var r=n.firstChild;r;r=r.nextSibling)t(r);a&&(e+="\n")}}}else e+=n.nodeValue}(t);var n=[];return e.replace(/[\s\u00a0]+/g," ").split("\n").forEach(function(t){if(t=t.replace(/^[\s·\-–—]+/,"").trim()){for(;t.length>180;){var e=Math.max(t.lastIndexOf(". ",180),t.lastIndexOf("! ",180),t.lastIndexOf("。",180));e<60&&(e=180),n.push(t.slice(0,e+1).trim()),t=t.slice(e+1).trim()}t&&n.push(t)}}),n}(n);if(a.length){i.btn=t,i.started=!1;var o=++i.token,l=function(){try{for(var t=window.speechSynthesis.getVoices()||[],e=0;e<t.length;e++)if(0===String(t[e].lang||"").toLowerCase().indexOf("ko"))return t[e]}catch(t){}return null}(),d=0;t.setAttribute("data-on","1"),r(t),e&&(e.hidden=!0),i.watchdog=setTimeout(function(){if(o===i.token){var n=window.speechSynthesis;i.started||n&&(n.speaking||n.pending)||c(t,e)}},2500),function n(){if(o===i.token)if(d>=a.length)s(!1);else{var r;try{r=new window.SpeechSynthesisUtterance(a[d++])}catch(n){return void c(t,e)}r.lang="ko-KR",l&&(r.voice=l),r.rate=.95,r.onstart=function(){i.started=!0,i.watchdog&&clearTimeout(i.watchdog)},r.onend=function(){o===i.token&&(i.timer=setTimeout(n,110))},r.onerror=function(n){if(o===i.token){var a=n&&n.error||"";"interrupted"!==a&&"canceled"!==a&&c(t,e)}};try{window.speechSynthesis.speak(r)}catch(n){c(t,e)}}}()}}function d(){var o,d=t.querySelectorAll(".man-panel, .ai");for(o=0;o<d.length;o++)(function(o){if(!o.querySelector(".bl")){var d=t.createElement("div");d.className="bl";var u=t.createElement("button");u.type="button",u.className="bm",u.setAttribute("data-on","0");var f=t.createElement("span");f.className="bn",f.setAttribute("aria-hidden","true"),f.textContent="🔊";var h=t.createElement("span");h.className="vman-tx",h.textContent=e,u.appendChild(f),u.appendChild(h),u.setAttribute("aria-label","🔊 "+e);var b=t.createElement("p");b.className="bo",b.hidden=!0,b.setAttribute("role","status"),b.textContent=n,d.appendChild(u),d.appendChild(b),o.insertBefore(d,o.firstChild),r(u),u.onclick=function(t){t.preventDefault(),t.stopPropagation(),"1"!==u.getAttribute("data-on")?(s(!0),a()?l(u,b,o):c(u,b)):s(!1)},window.MutationObserver&&new MutationObserver(function(){o.hasAttribute("hidden")&&i.btn===u&&s(!1)}).observe(o,{attributes:!0,attributeFilter:["hidden"]})}})(d[o])}function u(){d(),o()}}();</script>
+</body>
+</html>
