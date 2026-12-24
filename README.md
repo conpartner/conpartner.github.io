@@ -28,6 +28,7 @@ AI 비서 피클 활용 전문 스튜디오, 상상 스튜디오의 1인 기업�
 
 ## 배포 기록
 
+- 2026-12-24: **대외 홍보용 쇼케이스 `store.html` 신설·배포** (https://conpartner.github.io/store.html) — 피클 미니앱 스토어 출시 5종 카드(아이콘·`N호` 배지·스토어/웹 버튼 2개) + 카카오톡 오픈채팅방·채널·메인 홈페이지 카드 + OG 이미지 `og-sangsang-2026.png`(1200×630) 메타 + 우하단 36px 꺾쇠 점프 버튼. 기존 `index.html`·개별 앱 파일은 미수정
 - 2026-12-24: **피클 미니앱 스토어 공식 공유 링크 5종 완성 — 5호 `🏠 임대주택 조건 체크 (라이트)` 추가** (`index.html`·`rental-lite.html`) — 메인 `#store` 카드 버튼 5개(모바일 2열 2행 + 5번째 `🏠 임대주택 조건 체크 (라이트)`→`https://pickle.com/s/ZWBDKr2suA880R2U1lnVog` 가로 꽉 채우기, 데스크톱 3열 정렬, 문구 「미니앱 5종」 4개국어), `rental-lite.html` 안내 배너 바로 아래 슬림 딥 틸/파란 배너 `📱 피클 앱에서 바로 쓰기` 추가(별도 `<style id=storeCta>` 삽입, 스토어판 미니앱·풀버전은 미수정). 전체 목록 `outputs/store-links.md`
 - 2026-12-24: **피클 미니앱 스토어 공식 공유 링크 4종 완성** (`index.html`·`card-maker.html`·`grants.html`) — 메인 `#store` 카드 2×2 버튼 4개(🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기→`https://pickle.com/s/cbbkJrxa1BTOfEQWLwNYYw` · 🎁 지원금 찾기→`https://pickle.com/s/UVkJPuHdEqj7hs1jgbJzcw`, 문구 「미니앱 4종」 4개국어), `#store` 카드 바로 아래 카카오톡 오픈채팅방 슬림 노란 버튼(`💬 피클 활용 오픈채팅방 참여하기`→`https://open.kakao.com/o/gPrsMO2i`, 4개국어), `card-maker.html`·`grants.html` 상단에 `📱 피클 앱에서 바로 쓰기` 슬림 배너 추가(스토어판 미니앱은 미수정). 전체 목록 `outputs/store-links.md`
 - 2026-12-24: **피클 미니앱 스토어 공식 공유 링크 2종 연결** (`index.html`·`company-rules.html`·`pay-wheel.html`) — 메인 「소상공인 도구함」 아래 슬림 카드 `🛍️ 피클 미니앱 스토어 출시 앱`(🎡 니가 해라→`https://pickle.com/s/PO5Vdb8Tf85_epclmw4lkQ`, 📋 회사 사규·서식→`https://pickle.com/s/7JZD0vyuvrnMpFfyuQ24DA`, 4개국어), 두 웹 앱 상단에 `📱 피클 앱에서 바로 쓰기` 슬림 배너 추가(스토어판 미니앱은 미수정). 전체 목록 `outputs/store-links.md`
