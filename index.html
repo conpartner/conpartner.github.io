@@ -313,7 +313,6 @@
   .store-btn-wide { grid-column: 1 / -1; }
   @media (min-width: 1000px) {
     .store-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .store-btn-wide { grid-column: span 2; }
   }
   .store-kakao {
     display: flex;
@@ -1261,14 +1260,16 @@
     <div class="store-card">
       <div class="store-tx">
         <p class="store-kicker" data-i18n="store.kicker">🛍️ 피클 미니앱 스토어 출시 앱</p>
-        <p class="store-desc" data-i18n="store.desc">피클 앱에서 바로 열 수 있는 미니앱 5종입니다.</p>
+        <p class="store-desc" data-i18n="store.desc">피클 앱에서 바로 열 수 있는 미니앱 7종입니다.</p>
       </div>
       <div class="store-btns">
         <a class="store-btn" id="store-nigahaera" href="https://pickle.com/s/PO5Vdb8Tf85_epclmw4lkQ" target="_blank" rel="noopener" data-i18n="store.app1">🎡 니가 해라</a>
         <a class="store-btn" id="store-company-rules" href="https://pickle.com/s/7JZD0vyuvrnMpFfyuQ24DA" target="_blank" rel="noopener" data-i18n="store.app2">📋 회사 사규·서식</a>
         <a class="store-btn" id="store-card-maker" href="https://pickle.com/s/cbbkJrxa1BTOfEQWLwNYYw" target="_blank" rel="noopener" data-i18n="store.app3">🪪 명함 만들기</a>
         <a class="store-btn" id="store-grants" href="https://pickle.com/s/UVkJPuHdEqj7hs1jgbJzcw" target="_blank" rel="noopener" data-i18n="store.app4">🎁 지원금 찾기</a>
-        <a class="store-btn store-btn-wide" id="store-rental-lite" href="https://pickle.com/s/ZWBDKr2suA880R2U1lnVog" target="_blank" rel="noopener" data-i18n="store.app5">🏠 임대주택 조건 체크 (라이트)</a>
+        <a class="store-btn" id="store-rental-lite" href="https://pickle.com/s/ZWBDKr2suA880R2U1lnVog" target="_blank" rel="noopener" data-i18n="store.app5">🏠 임대주택 조건 체크 (라이트)</a>
+        <a class="store-btn" id="store-commute-ready" href="https://pickle.com/s/yD6Pt4YfVyQMcDtokC_KTA" target="_blank" rel="noopener" data-i18n="store.app6">🌤️ 출근길 1분 준비</a>
+        <a class="store-btn store-btn-wide" id="store-rental-helper" href="https://pickle.com/s/1DKstZbscjnlbm5kBjHAHA" target="_blank" rel="noopener" data-i18n="store.app7">🏠 임대주택 조건 체크 (풀버전)</a>
       </div>
     </div>
     <a class="store-kakao" id="store-kakao" href="https://open.kakao.com/o/gPrsMO2i" target="_blank" rel="noopener" data-i18n="store.kakao">💬 피클 활용 오픈채팅방 참여하기</a>
@@ -1495,12 +1496,14 @@
       "tool.go": "도구함 열기 →",
       "tool.note": "입력한 값은 서버로 보내지 않고 브라우저에만 남습니다. 휴대폰 번호 없이 이메일·카카오톡 채널·유튜브로만 안내합니다.",
       "store.kicker": "🛍️ 피클 미니앱 스토어 출시 앱",
-      "store.desc": "피클 앱에서 바로 열 수 있는 미니앱 5종입니다.",
+      "store.desc": "피클 앱에서 바로 열 수 있는 미니앱 7종입니다.",
       "store.app1": "🎡 니가 해라",
       "store.app2": "📋 회사 사규·서식",
       "store.app3": "🪪 명함 만들기",
       "store.app4": "🎁 지원금 찾기",
       "store.app5": "🏠 임대주택 조건 체크 (라이트)",
+      "store.app6": "🌤️ 출근길 1분 준비",
+      "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.kakao": "💬 피클 활용 오픈채팅방 참여하기",
       "diag.title": "AI비서 무료 진단 체크리스트",
       "diag.desc": "해당하는 항목을 하나씩 골라 주세요. 다섯 문항이면 1분, 고르신 내용 그대로 상담 신청 메일이 열립니다.",
@@ -1664,12 +1667,14 @@
       "tool.go": "Open the toolkit →",
       "tool.note": "What you type never leaves your browser. We answer only by email, KakaoTalk channel and YouTube — no phone number.",
       "store.kicker": "🛍️ New in the Pickle Mini-App Store",
-      "store.desc": "Five mini-apps you can open right inside the Pickle app.",
+      "store.desc": "Seven mini-apps you can open right inside the Pickle app.",
       "store.app1": "🎡 니가 해라",
       "store.app2": "📋 회사 사규·서식",
       "store.app3": "🪪 명함 만들기",
       "store.app4": "🎁 지원금 찾기",
       "store.app5": "🏠 임대주택 조건 체크 (라이트)",
+      "store.app6": "🌤️ 출근길 1분 준비",
+      "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.kakao": "💬 Join the Pickle Open Chat",
       "diag.title": "Free AI assistant diagnosis checklist",
       "diag.desc": "Choose one answer for each item. Five questions take a minute, and a consultation email opens with your answers already filled in.",
@@ -1833,12 +1838,14 @@
       "tool.go": "道具箱を開く →",
       "tool.note": "入力した値はサーバーに送らず、ブラウザ内だけに残ります。電話番号は載せず、メール・カカオトークチャンネル・YouTubeでのみご案内します。",
       "store.kicker": "🛍️ ピクルミニアプリストアに登場したアプリ",
-      "store.desc": "ピクルアプリですぐに開けるミニアプリ5種です。",
+      "store.desc": "ピクルアプリですぐに開けるミニアプリ7種です。",
       "store.app1": "🎡 니가 해라",
       "store.app2": "📋 회사 사규·서식",
       "store.app3": "🪪 명함 만들기",
       "store.app4": "🎁 지원금 찾기",
       "store.app5": "🏠 임대주택 조건 체크 (라이트)",
+      "store.app6": "🌤️ 출근길 1분 준비",
+      "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.kakao": "💬 ピクル活用オープンチャットに参加",
       "diag.title": "AI秘書 無料診断チェックリスト",
       "diag.desc": "当てはまる項目を一つずつ選んでください。5問で1分、選んだ内容がそのまま入った相談メールが開きます。",
@@ -2002,12 +2009,14 @@
       "tool.go": "打开工具箱 →",
       "tool.note": "输入的值不会发送到服务器，只留在浏览器中。我们不公开电话号码，仅通过邮箱、KakaoTalk 频道和 YouTube 提供咨询。",
       "store.kicker": "🛍️ 已在 Pickle 迷你应用商店上架的应用",
-      "store.desc": "可在 Pickle 应用内直接打开的五款迷你应用。",
+      "store.desc": "可在 Pickle 应用内直接打开的七款迷你应用。",
       "store.app1": "🎡 니가 해라",
       "store.app2": "📋 회사 사규·서식",
       "store.app3": "🪪 명함 만들기",
       "store.app4": "🎁 지원금 찾기",
       "store.app5": "🏠 임대주택 조건 체크 (라이트)",
+      "store.app6": "🌤️ 출근길 1분 준비",
+      "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.kakao": "💬 加入 Pickle 活用开放聊天室",
       "diag.title": "AI助理免费诊断清单",
       "diag.desc": "请每项各选一个。五道题只需一分钟，所选内容会直接填入咨询邮件。",

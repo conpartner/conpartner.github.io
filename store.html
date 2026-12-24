@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>피클 미니앱 스토어 출시 앱 5종 | 상상 스튜디오</title>
-<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 5종을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) — 상상 스튜디오." />
-<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, Sangsang Studio, Think and imagine" />
+<title>피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오</title>
+<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) — 상상 스튜디오." />
+<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, 출근길 1분 준비, Sangsang Studio, Think and imagine" />
 <meta name="author" content="상상 스튜디오 (Sangsang Studio)" />
 <meta name="theme-color" content="#1c2d46" />
 <link rel="canonical" href="https://conpartner.github.io/store.html" />
@@ -17,16 +17,16 @@
 <meta property="og:site_name" content="상상 스튜디오 (Sangsang Studio)" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://conpartner.github.io/store.html" />
-<meta property="og:title" content="피클 미니앱 스토어 출시 앱 5종 | 상상 스튜디오" />
-<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 5종 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트)" />
+<meta property="og:title" content="피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오" />
+<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전)" />
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="상상 스튜디오 — Think and imagine." />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="피클 미니앱 스토어 출시 앱 5종 | 상상 스튜디오" />
-<meta name="twitter:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 5종 모음" />
+<meta name="twitter:title" content="피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오" />
+<meta name="twitter:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종 모음" />
 <meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta name="twitter:image:alt" content="상상 스튜디오 — Think and imagine." />
 
@@ -111,7 +111,7 @@
     line-height: 1.6;
   }
 
-  /* ── 앱 5종 카드 ── */
+  /* ── 앱 7종 카드 ── */
   .apps { padding: 4px 0 6px; }
   .app-grid {
     display: grid;
@@ -128,8 +128,8 @@
     padding: 20px;
     box-shadow: 0 3px 12px rgba(28,45,70,0.06);
   }
-  .app:nth-child(4),
-  .app:nth-child(5) { grid-column: span 3; }
+  .app-wide { grid-column: 1 / -1; }
+  .app-wide .app-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .app-head {
     display: flex;
     align-items: center;
@@ -159,6 +159,19 @@
     background: #fff1ea;
     border: 1px solid rgba(232,93,34,0.28);
     color: #c2410c;
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+  }
+  .app-tag {
+    display: inline-block;
+    margin: 0 0 3px 4px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #E6F4F2;
+    border: 1px solid rgba(14,110,96,0.35);
+    color: #0A4F45;
     font-size: 12.5px;
     font-weight: 800;
     line-height: 1.45;
@@ -355,10 +368,8 @@
     .app-name { font-size: 21.5px; }
   }
   @media (max-width: 960px) {
-    .app,
-    .app:nth-child(4),
-    .app:nth-child(5) { grid-column: span 3; }
-    .app:last-child { grid-column: 1 / -1; }
+    .app { grid-column: span 3; }
+    .app-wide { grid-column: 1 / -1; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
@@ -367,10 +378,8 @@
     .hero-lead { font-size: 16px; }
     .apps { padding: 0 0 2px; }
     .app-grid { grid-template-columns: 1fr; gap: 14px; }
-    .app,
-    .app:nth-child(4),
-    .app:nth-child(5),
-    .app:last-child { grid-column: 1 / -1; padding: 18px; }
+    .app { grid-column: 1 / -1; padding: 18px; }
+    .app-wide .app-btns { display: flex; flex-direction: column; }
     .app-name { font-size: 20px; }
     .app-desc { font-size: 15.5px; }
     .btn { font-size: 15.5px; min-height: 50px; }
@@ -390,14 +399,14 @@
   <div class="wrap">
     <img class="hero-logo" src="assets/sangsang-logo.png" alt="상상 스튜디오 로고" width="92" height="92" />
     <p class="hero-brand">상상 스튜디오</p>
-    <h1>피클 미니앱 스토어 출시 앱 5종</h1>
+    <h1>피클 미니앱 스토어 출시 앱 7종</h1>
     <p class="hero-slogan">Think and imagine.</p>
     <p class="hero-lead">피클 앱에서 바로 열 수 있는 무료 미니앱 모음입니다.</p>
   </div>
 </header>
 
 <main>
-  <section class="apps" aria-label="출시 앱 5종">
+  <section class="apps" aria-label="출시 앱 7종">
     <div class="wrap">
       <div class="app-grid">
 
@@ -489,6 +498,43 @@
           <div class="app-btns">
             <a class="btn btn-main" id="store-rental-lite" href="https://pickle.com/s/ZWBDKr2suA880R2U1lnVog" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
             <a class="btn btn-sub" id="web-rental-lite" href="https://conpartner.github.io/rental-lite.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
+          </div>
+        </article>
+
+        <article class="app" id="app-commute-ready">
+          <div class="app-head">
+            <span class="app-ico"><img src="data:image/webp;base64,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" alt="출근길 1분 준비 앱 아이콘" width="76" height="76" /></span>
+            <div class="app-titles">
+              <span class="app-no">6호</span>
+              <h2 class="app-name">🌤️ 출근길 1분 준비</h2>
+            </div>
+          </div>
+          <p class="app-desc">아침에 열면 우산·마스크·옷차림·자외선을 1초 만에 확인하는 출근길 준비 날씨 미니앱입니다.</p>
+          <div class="app-btns">
+            <a class="btn btn-main" id="store-commute-ready" href="https://pickle.com/s/yD6Pt4YfVyQMcDtokC_KTA" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
+          </div>
+        </article>
+
+        <article class="app app-wide" id="app-rental-helper">
+          <div class="app-head">
+            <span class="app-ico">
+              <svg viewBox="0 0 36 36" role="img" aria-label="임대주택 조건 체크 앱 아이콘" focusable="false">
+                <defs><linearGradient id="rhig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E6E60" /><stop offset="1" stop-color="#123049" /></linearGradient></defs>
+                <rect width="36" height="36" rx="11" fill="url(#rhig)" />
+                <path d="M7.8 17.6 18 9.2l10.2 8.4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M11 16.6V26a1.6 1.6 0 0 0 1.6 1.6h10.8A1.6 1.6 0 0 0 25 26V16.6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M14.6 27.6v-5.4h2.6v5.4M19.4 27.6v-5.4h2.4v5.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="app-titles">
+              <span class="app-no">7호</span><span class="app-tag">풀버전</span>
+              <h2 class="app-name">🏠 임대주택 조건 체크</h2>
+            </div>
+          </div>
+          <p class="app-desc">풀버전 — 임대주택 8가지 유형 비교부터 내 조건 맞춤 결과·준비 서류 체크리스트·접수 절차 메모·정보 공유까지 한 화면에 정리합니다.</p>
+          <div class="app-btns">
+            <a class="btn btn-main" id="store-rental-helper" href="https://pickle.com/s/1DKstZbscjnlbm5kBjHAHA" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
+            <a class="btn btn-sub" id="web-rental-helper" href="https://conpartner.github.io/rental-helper.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
           </div>
         </article>
 
