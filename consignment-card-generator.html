@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#FAF8F4">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FAF8F4" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>위탁상품 소개·홍보글 생성기 — 상상 스튜디오</title>
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
@@ -10,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta name="description" content="위탁상품 8칸을 넣으면 picks.html 상품 소개 HTML과 카카오톡 채널·당근·네이버 밴드 홍보글이 그대로 나오는 생성기입니다." />
-<style>
+<style>html{color-scheme:light;background:#FAF8F4}:root{color-scheme:light}
   :root {
     --bg: #faf8f4;
     --surface: #ffffff;
@@ -181,9 +183,9 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
   <div class="cols">
 
     <!-- ══ 입력 ══ -->
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>1. 상품 정보 넣기</h2>
-      <p class="hint">①②③… 는 시트의 8칸과 같은 순서입니다. 값은 시트와 똑같이 넣으면 됩니다.</p>
+      <div data-t="1" class="hint">①②③… 는 시트의 8칸과 같은 순서입니다. 값은 시트와 똑같이 넣으면 됩니다.</div>
 
       <details class="tog" id="pasteTog">
         <summary>시트에서 붙여넣기 (한 줄 복사)</summary>
@@ -192,7 +194,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
           <div class="btnrow">
             <button class="act small" type="button" id="pasteFill">칸 채우기</button>
           </div>
-          <p class="note">탭으로 구분된 한 줄이면 됩니다. 머리글 줄을 함께 붙여넣어도 알아서 건너뜁니다.</p>
+          <div data-t="1" class="note">탭으로 구분된 한 줄이면 됩니다. 머리글 줄을 함께 붙여넣어도 알아서 건너뜁니다.</div>
         </div>
       </details>
 
@@ -230,7 +232,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
           <label for="priceSale">할인가(원)</label>
           <input type="text" id="priceSale" placeholder="32000" inputmode="numeric" autocomplete="off" />
         </div>
-        <p class="note" style="grid-column:1/-1;margin:-4px 0 10px;">가격은 <b>상품 소개에는 넣지 않습니다</b>(picks.html 원칙: 가격·배송은 판매처에서 확인). 정상가·할인가는 <b>카톡·당근·밴드 홍보글</b>에만 들어갑니다.</p>
+        <div data-t="1" class="note" style="grid-column:1/-1;margin:-4px 0 10px;">가격은 <b>상품 소개에는 넣지 않습니다</b>(picks.html 원칙: 가격·배송은 판매처에서 확인). 정상가·할인가는 <b>카톡·당근·밴드 홍보글</b>에만 들어갑니다.</div>
 
         <div class="f full">
           <label for="intro"><span class="n">④</span>한 줄 소개 <span class="tip">상품 소개와 홍보글에 그대로 들어갑니다. 1~2문장, 글머리 기호 없이</span></label>
@@ -307,13 +309,13 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
         <button class="act ghost" type="button" id="reset">비우기</button>
       </div>
       <div class="msg" id="msg" hidden></div>
-      <p class="note">만든 결과는 이 브라우저 안에서만 계산됩니다. 입력한 값이 어디로 전송되지 않습니다.</p>
-    </section>
+      <div data-t="1" class="note">만든 결과는 이 브라우저 안에서만 계산됩니다. 입력한 값이 어디로 전송되지 않습니다.</div>
+    </div>
 
     <!-- ══ 결과 ══ -->
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>2. 나온 결과</h2>
-      <p class="hint">탭을 눌러 복사하세요. 상품 소개 미리보기는 picks.html과 같은 스타일입니다.</p>
+      <div data-t="1" class="hint">탭을 눌러 복사하세요. 상품 소개 미리보기는 picks.html과 같은 스타일입니다.</div>
 
       <ul class="checklist" id="checklist"></ul>
 
@@ -329,9 +331,9 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
 
       <div class="pane" id="pane-preview" role="tabpanel">
         <div class="ps-preview" id="preview">
-          <p class="note">왼쪽 칸을 채우고 「상품 소개·홍보글 만들기」를 누르면 여기에 상품 소개가 보입니다.</p>
+          <div data-t="1" class="note">왼쪽 칸을 채우고 「상품 소개·홍보글 만들기」를 누르면 여기에 상품 소개가 보입니다.</div>
         </div>
-        <p class="note">사진은 실제 파일이 있어야 보입니다. 페이지에 올릴 때는 <code>assets/</code> 폴더에 같은 이름으로 넣으세요.</p>
+        <div data-t="1" class="note">사진은 실제 파일이 있어야 보입니다. 페이지에 올릴 때는 <code>assets/</code> 폴더에 같은 이름으로 넣으세요.</div>
       </div>
 
       <div class="pane" id="pane-card" role="tabpanel" hidden>
@@ -341,7 +343,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
           <button class="act small" type="button" data-copy="outCard">복사</button>
         </div>
         <pre class="out" id="outCard"></pre>
-        <p class="note">넣는 곳: picks.html → 해당 카테고리 <code>&lt;div class="cat"&gt;</code> 안의 <code>&lt;div class="picks"&gt;</code> 마지막 상품 소개 뒤. 넣은 뒤 페이지 위쪽 「수록 …」 숫자도 함께 고칩니다.</p>
+        <div data-t="1" class="note">넣는 곳: picks.html → 해당 카테고리 <code>&lt;div class="cat"&gt;</code> 안의 <code>&lt;div class="picks"&gt;</code> 마지막 상품 소개 뒤. 넣은 뒤 페이지 위쪽 「수록 …」 숫자도 함께 고칩니다.</div>
       </div>
 
       <div class="pane" id="pane-js" role="tabpanel" hidden>
@@ -351,7 +353,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
           <button class="act small" type="button" data-copy="outJs">복사</button>
         </div>
         <pre class="out" id="outJs"></pre>
-        <p class="note">picks.html 아래쪽 스크립트의 <code>var PRODUCTS = { … }</code> 안 마지막 항목 뒤에 붙입니다. <b>바로 위 항목이 <code>}</code> 로 끝나 있으면 <code>},</code> 로 쉽표를 먼저 찍어 주세요.</b> 이 항목이 있어야 기간이 지났을 때 상품 소개가 자동으로 <b>모집 마감</b>으로 바뀌고, 링크로 들어온 채널이 표시됩니다.</p>
+        <div data-t="1" class="note">picks.html 아래쪽 스크립트의 <code>var PRODUCTS = { … }</code> 안 마지막 항목 뒤에 붙입니다. <b>바로 위 항목이 <code>}</code> 로 끝나 있으면 <code>},</code> 로 쉽표를 먼저 찍어 주세요.</b> 이 항목이 있어야 기간이 지났을 때 상품 소개가 자동으로 <b>모집 마감</b>으로 바뀌고, 링크로 들어온 채널이 표시됩니다.</div>
       </div>
 
       <div class="pane" id="pane-kakao" role="tabpanel" hidden>
@@ -388,14 +390,14 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
           <button class="act small" type="button" data-copy="outTsv">복사</button>
         </div>
         <pre class="out light" id="outTsv"></pre>
-        <p class="note">위탁상품_등록 시트의 빈 행 첫 칸을 고르고 붙여넣으면 18칸에 순서대로 들어갑니다.</p>
+        <div data-t="1" class="note">위탁상품_등록 시트의 빈 행 첫 칸을 고르고 붙여넣으면 18칸에 순서대로 들어갑니다.</div>
       </div>
 
       <div class="btnrow">
         <button class="act ghost small" type="button" id="selfTest">자체 점검 실행</button>
       </div>
-      <p class="note" id="selfTestOut"></p>
-    </section>
+      <div data-t="1" class="note" id="selfTestOut"></div>
+    </div>
   </div>
   <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -428,7 +430,7 @@ details.tog[open] > summary::after{transform:rotate(180deg) !important;backgroun
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -436,14 +438,14 @@ footer.pf.ssf-foot{max-width:1180px;margin:24px auto 0;padding:18px 20px 40px;bo
 .ssf-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
 </style>
 <footer class="pf ssf-foot">
-  <p class="ssf-slogan">Think and imagine.</p>
-  <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+  <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+  <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
   <div class="ssf-notice">
-    <p>상상 스튜디오에서 만든 앱입니다.</p>
-    <p>각 기관의 공식 앱이 아닙니다.</p>
+    <div data-t="1">상상 스튜디오에서 만든 앱입니다.</div>
+    <div data-t="1">각 기관의 공식 앱이 아닙니다.</div>
   </div>
-  <p class="ssf-extra">이 도구로 만든 상품 소개와 글에는 제휴·위탁 고지가 자동으로 들어갑니다. 고지 문장은 지우지 마세요.</p>
-  <p class="ssf-extra">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+  <div data-t="1" class="ssf-extra">이 도구로 만든 상품 소개와 글에는 제휴·위탁 고지가 자동으로 들어갑니다. 고지 문장은 지우지 마세요.</div>
+  <div data-t="1" class="ssf-extra">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
   <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
 <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
@@ -1020,7 +1022,7 @@ var PSGen = (function () {
       var keep = { site: el("site").value };
       writeForm({ code: "", vendor: "", name: "", priceNormal: "", priceSale: "", intro: "", badge1: "", badge2: "", badge3: "", url: "", image: "", fee: "", start: "", expire: "", cardNo: "", utm: "" });
       el("site").value = keep.site;
-      el("preview").innerHTML = '<p class="note">왼쪽 칸을 채우고 「상품 소개·홍보글 만들기」를 누르면 여기에 상품 소개가 보입니다.</p>';
+      el("preview").innerHTML = '<div data-t="1" class="note">왼쪽 칸을 채우고 「상품 소개·홍보글 만들기」를 누르면 여기에 상품 소개가 보입니다.</div>';
       el("checklist").innerHTML = "";
       el("msg").hidden = true;
     });

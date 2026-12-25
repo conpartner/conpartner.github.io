@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="ko" data-wide style="background:#F2F4F9">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>👤 자기 소개</title>
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
@@ -14,7 +15,7 @@
 <meta name="description" content="사진과 경력으로 나를 보여 주는 자기 소개. 휴대폰에서 바로 고치고, 내 정보로 새로 쓸 수 있습니다." />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#F2F4F9" />
-<style>
+<style>html{color-scheme:light;background:#F2F4F9}:root{color-scheme:light}
 /* ══ 👤 자기 소개 ═══════════════════════════════════════════════
    테마: 웜 슬레이트 블루 종이 + 골드 포인트 + 미세 그리드.
    명함(letterpress) 결 — 이중 골드 프레임, 모노그램/사진, 각진 번호. */
@@ -45,7 +46,7 @@ body{
   background-attachment:scroll;
 }
 button{font-family:inherit;color:inherit}
-h1,h2,h3,p,ul,ol,figure{margin:0}
+h1,h2,h3,div:where([data-t="1"]),ul,ol,figure{margin:0}
 ul,ol{list-style:none;padding:0}
 strong,b{color:var(--ink);font-weight:800}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(34,73,127,.32)}
@@ -300,7 +301,7 @@ textarea.inp{resize:vertical;min-height:58px;white-space:pre-wrap}
   border:1px solid rgba(180,35,24,.34);border-radius:11px;background:#FDF4F3;
   padding:8px 9px;
 }
-.ask p{font-size:.8rem;font-weight:700;color:var(--danger);margin:0 0 6px;line-height:1.45}
+.ask div:where([data-t="1"]){font-size:.8rem;font-weight:700;color:var(--danger);margin:0 0 6px;line-height:1.45}
 .ask .ed-acts{margin:0}
 .sum{font-size:.9rem;font-weight:600;color:var(--ink);line-height:1.62;white-space:pre-line;margin:0}
 
@@ -336,7 +337,7 @@ textarea.inp{resize:vertical;min-height:58px;white-space:pre-wrap}
 .tools-note{font-size:.7rem;color:var(--muted);line-height:1.55;margin:9px 0 0}
 #fileIn,#photoIn,#imgIn,#docIn{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .ask.reset{margin:9px 0 0}
-.ask.reset p{color:var(--ink)}
+.ask.reset div:where([data-t="1"]){color:var(--ink)}
 
 /* ── 시트(복사·사진 보기) ───────────────────────────── */
 .sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(16,24,38,.42);padding:12px}
@@ -755,7 +756,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         </button>
         <div class="id-txt">
           <h1 class="ttl" id="heroName">정진호 (JinHo Jung)</h1>
-          <p class="sub" id="heroSub">Sangsang Studio 대표</p>
+          <div data-t="1" class="sub" id="heroSub">Sangsang Studio 대표</div>
         </div>
       </div>
       <div class="voice-box" id="voiceBox">
@@ -764,7 +765,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
           <span class="v-tx" id="voiceTx" data-i18n="voiceIntro">30초 음성 소개</span>
         </button>
         <div class="voice-prog" id="voiceProg" aria-hidden="true" hidden><i id="voiceProgFill"></i></div>
-        <p class="voice-note" id="voiceNote" role="status" hidden></p>
+        <div data-t="1" class="voice-note" id="voiceNote" role="status" hidden></div>
       </div>
       <div id="photoAsk"></div>
       <div class="id-stats" id="idStats"></div>
@@ -783,7 +784,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 
   <main class="main" id="main">
 
-    <section class="card sec tg" id="sec-intro" data-sec="intro">
+    <div data-t="s" class="card sec tg" id="sec-intro" data-sec="intro">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-intro">
         <span class="spk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.4h3.4L12.6 5v14l-5.2-4.4H4z" fill="currentColor"/><path d="M15.4 8.6a4.9 4.9 0 0 1 0 6.8M18 6.1a8.5 8.5 0 0 1 0 11.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <span class="tg-t"><span data-i18n="introT">30초 소개 글</span><span class="tg-s" data-i18n="introS">고친 글이 있으면 고친 글로 읽어 드립니다</span></span>
@@ -792,8 +793,8 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
       </button>
       <div class="tg-body" id="p-intro"><div class="tg-in"><div class="tg-pad">
         <div class="intro-view" id="introView">
-          <p class="intro-text" id="introText"></p>
-          <p class="intro-stat" id="introStat"></p>
+          <div data-t="1" class="intro-text" id="introText"></div>
+          <div data-t="1" class="intro-stat" id="introStat"></div>
           <div class="acts intro-acts">
             <button class="mini" type="button" id="introEditBtn" data-i18n="edit">수정</button>
             <button class="mini" type="button" id="introRestoreBtn" data-i18n="introRestore" hidden>기본 글로 복원</button>
@@ -806,11 +807,11 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
             <button class="intro-clear" type="button" id="introClearBtn" data-i18n="clearBtn" aria-controls="introArea">전체 지우기</button>
             <button class="intro-undo" type="button" id="introUndoBtn" data-i18n="clearUndo" aria-controls="introArea" hidden>↩ 되돌리기</button>
           </div>
-          <p class="intro-undo-note" id="introUndoNote" data-i18n="clearDone" role="status" hidden>전체 지웠어요. 실수면 [↩ 되돌리기]를 누르세요.</p>
+          <div data-t="1" class="intro-undo-note" id="introUndoNote" data-i18n="clearDone" role="status" hidden>전체 지웠어요. 실수면 [↩ 되돌리기]를 누르세요.</div>
           <button class="intro-mic" type="button" id="introMicBtn" aria-pressed="false"><span id="introMicTx">🎤 음성으로 입력</span></button>
-          <p class="intro-mic-note" id="introMicNote" hidden></p>
-          <p class="f-hint" data-i18n="introHint">고친 뒤 [저장]을 누르면 고친 글로 읽어 드립니다. 문장 끝 마침표와 흔한 오타는 자동으로 다듬습니다.</p>
-          <p class="f-hint intro-polish" id="introPolish" hidden></p>
+          <div data-t="1" class="intro-mic-note" id="introMicNote" hidden></div>
+          <div data-t="1" class="f-hint" data-i18n="introHint">고친 뒤 [저장]을 누르면 고친 글로 읽어 드립니다. 문장 끝 마침표와 흔한 오타는 자동으로 다듬습니다.</div>
+          <div data-t="1" class="f-hint intro-polish" id="introPolish" hidden></div>
           <div class="ed-acts">
             <button class="btn primary" type="button" id="introSaveBtn" data-i18n="save">저장</button>
             <button class="btn ghost" type="button" id="introCancelBtn" data-i18n="cancel">취소</button>
@@ -818,9 +819,9 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
           </div>
         </div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg" data-sec="basics" id="sec-basics">
+    <div data-t="s" class="card sec tg" data-sec="basics" id="sec-basics">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-basics">
         <span class="num" aria-hidden="true">01</span>
         <span class="tg-t"><span data-i18n="s1">기본 정보</span><span class="tg-s" data-i18n="s1s">이름 · 생년월일 · 소속</span></span>
@@ -831,9 +832,9 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         <div class="items" id="l-basics"></div>
         <div class="addwrap"><button class="btn" type="button" data-add="basics">＋ <span data-i18n="add">항목 추가</span></button></div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg" data-sec="summary" id="sec-summary">
+    <div data-t="s" class="card sec tg" data-sec="summary" id="sec-summary">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-summary">
         <span class="num" aria-hidden="true">02</span>
         <span class="tg-t"><span data-i18n="s2">한 줄 소개</span><span class="tg-s" data-i18n="s2s">요약 문장</span></span>
@@ -843,9 +844,9 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
       <div class="tg-body" id="p-summary"><div class="tg-in"><div class="tg-pad">
         <div id="l-summary"></div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg" data-sec="careers" id="sec-careers">
+    <div data-t="s" class="card sec tg" data-sec="careers" id="sec-careers">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-careers">
         <span class="num" aria-hidden="true">03</span>
         <span class="tg-t"><span data-i18n="s3">주요 경력</span><span class="tg-s" data-i18n="s3s">회사 · 직함 · 업무</span></span>
@@ -856,9 +857,9 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         <div class="items" id="l-careers"></div>
         <div class="addwrap"><button class="btn" type="button" data-add="careers">＋ <span data-i18n="add">항목 추가</span></button></div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg" id="sec-creds">
+    <div data-t="s" class="card sec tg" id="sec-creds">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-creds">
         <span class="num" aria-hidden="true">04</span>
         <span class="tg-t"><span data-i18n="s4">자격증 · 전자도서</span><span class="tg-s" data-i18n="s4s">자격과 책</span></span>
@@ -892,9 +893,9 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         </div>
 
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg" data-sec="skills" id="sec-skills">
+    <div data-t="s" class="card sec tg" data-sec="skills" id="sec-skills">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-skills">
         <span class="num" aria-hidden="true">05</span>
         <span class="tg-t"><span data-i18n="s5">핵심 역량 · 도구</span><span class="tg-s" data-i18n="s5s">잘하는 것과 쓰는 도구</span></span>
@@ -905,13 +906,13 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         <div class="items" id="l-skills"></div>
         <div class="addwrap"><button class="btn" type="button" data-add="skills">＋ <span data-i18n="add">항목 추가</span></button></div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card tools" id="toolsCard">
+    <div data-t="s" class="card tools" id="toolsCard">
       <div class="tools-head">
         <h2 data-i18n="toolsT">복사 · 백업</h2>
       </div>
-      <p class="tools-sub" data-i18n="toolsS">노션·카톡에 붙이거나, 파일로 보관하고 되돌립니다.</p>
+      <div data-t="1" class="tools-sub" data-i18n="toolsS">노션·카톡에 붙이거나, 파일로 보관하고 되돌립니다.</div>
       <div class="tg-grid">
         <button class="tool" id="backupBtn" type="button">
           <span class="tic" aria-hidden="true">💾</span>
@@ -929,11 +930,11 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
       </div>
       <div id="resetAsk"></div>
       <div id="extAsk"></div>
-      <p class="tools-note" id="toolsNote" data-i18n="toolsNote">고친 내용은 이 기기의 저장소에만 남고, 복사·백업은 이 화면에서 합니다.</p>
-    </section>
+      <div data-t="1" class="tools-note" id="toolsNote" data-i18n="toolsNote">고친 내용은 이 기기의 저장소에만 남고, 복사·백업은 이 화면에서 합니다.</div>
+    </div>
 
     <!-- 🔒 나만 보기 보호 구역 (v1.8 · 2026-12-22) — 공개 소개글·복사·공유에서 절대 제외 -->
-    <section class="card sec tg privcard" id="sec-job" data-sec="job">
+    <div data-t="s" class="card sec tg privcard" id="sec-job" data-sec="job">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-job">
         <span class="num num-priv" aria-hidden="true">06</span>
         <span class="tg-t">
@@ -943,10 +944,10 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="p-job"><div class="tg-in"><div class="tg-pad">
-        <p class="priv-note"><span class="pn-ic" aria-hidden="true">🔒</span><span data-i18n="privNote">이 항목은 기기 저장소에 보관되며 공개 소개글·복사·공유에 포함되지 않아요.</span></p>
+        <div data-t="1" class="priv-note"><span class="pn-ic" aria-hidden="true">🔒</span><span data-i18n="privNote">이 항목은 기기 저장소에 보관되며 공개 소개글·복사·공유에 포함되지 않아요.</span></div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">1</span><span data-i18n="jp1">희망 직무·역할</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">1</span><span data-i18n="jp1">희망 직무·역할</span></div>
           <div class="jp-chips" role="group" data-i18n-aria="jp1" aria-label="희망 직무·역할">
             <label class="chk-chip"><input type="checkbox" data-jp="roles" value="teach"><span data-i18n="jpRole1">강의·교육</span></label>
             <label class="chk-chip"><input type="checkbox" data-jp="roles" value="consult"><span data-i18n="jpRole2">컨설팅·자문</span></label>
@@ -960,7 +961,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         </div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">2</span><span data-i18n="jp2">근무 형태·시간</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">2</span><span data-i18n="jp2">근무 형태·시간</span></div>
           <div class="jp-chips" role="group" data-i18n-aria="jp2" aria-label="근무 형태·시간">
             <label class="chk-chip"><input type="checkbox" data-jp="work" value="fulltime"><span data-i18n="jpWork1">정규직</span></label>
             <label class="chk-chip"><input type="checkbox" data-jp="work" value="contract"><span data-i18n="jpWork2">계약직</span></label>
@@ -973,14 +974,14 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         </div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">3</span><span data-i18n="jp3">희망 지역·출퇴근 한도</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">3</span><span data-i18n="jp3">희망 지역·출퇴근 한도</span></div>
           <input class="inp" id="jpRegion" type="text" data-jp="region" data-i18n-ph="jpRegionPh" data-i18n-aria="jp3" placeholder="예: 구로·부천·부평 인근, 서울 1시간 이내" autocomplete="off" />
         </div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">4</span><span data-i18n="jp4">희망 급여(최소) · 4대보험</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">4</span><span data-i18n="jp4">희망 급여(최소) · 4대보험</span></div>
           <input class="inp" id="jpSalary" type="text" data-jp="salary" data-i18n-ph="jpPayPh" data-i18n-aria="jp4" placeholder="예: 월 300만 원 / 협의" autocomplete="off" />
-          <p class="f-l jp-sub" data-i18n="jpIns">4대보험</p>
+          <div data-t="1" class="f-l jp-sub" data-i18n="jpIns">4대보험</div>
           <div class="jp-chips" role="radiogroup" data-i18n-aria="jpIns" aria-label="4대보험">
             <label class="chk-chip"><input type="radio" name="jp_insurance" id="jpInsReq" data-jp="insurance" value="required"><span data-i18n="jpIns1">필수</span></label>
             <label class="chk-chip"><input type="radio" name="jp_insurance" data-jp="insurance" value="any"><span data-i18n="jpIns2">무관</span></label>
@@ -989,22 +990,22 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         </div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">5</span><span data-i18n="jp5">자격증·강점 / 피하고 싶은 조건</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">5</span><span data-i18n="jp5">자격증·강점 / 피하고 싶은 조건</span></div>
           <label class="f-l jp-sub" for="jpStrength" data-i18n="jpStrength">자격증·강점</label>
           <textarea class="inp jp-ta" id="jpStrength" rows="2" data-jp="strengths" data-i18n-ph="jpStrengthPh" placeholder="예: AI데이터전문가 · 35년 마케팅·경영 경력"></textarea>
           <label class="f-l jp-sub" for="jpAvoid" data-i18n="jpAvoid">피하고 싶은 조건</label>
           <textarea class="inp jp-ta" id="jpAvoid" rows="2" data-jp="avoid" data-i18n-ph="jpAvoidPh" placeholder="예: 장거리 출장, 야간 근무"></textarea>
         </div>
 
-        <p class="jp-saved hint" id="jobSaved" role="status" aria-live="polite">입력하면 자동으로 저장돼요</p>
+        <div data-t="1" class="jp-saved hint" id="jobSaved" role="status" aria-live="polite">입력하면 자동으로 저장돼요</div>
         <div class="jp-actions">
           <button class="jp-copy" id="jobCopyBtn" type="button"><span aria-hidden="true">📋</span><span data-i18n="jobCopyBtn">내 조건 요약 복사</span></button>
         </div>
-        <p class="f-hint" data-i18n="jobCopyHint" style="margin-top:6px">이 내용을 채팅에 붙여 넣어 '채용 공고 찾아줘' 하셔도 돼요!</p>
+        <div data-t="1" class="f-hint" data-i18n="jobCopyHint" style="margin-top:6px">이 내용을 채팅에 붙여 넣어 '채용 공고 찾아줘' 하셔도 돼요!</div>
       </div></div></div>
-    </section>
+    </div>
 
-    <section class="card sec tg privcard" id="sec-resume" data-sec="resume">
+    <div data-t="s" class="card sec tg privcard" id="sec-resume" data-sec="resume">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="p-resume">
         <span class="num num-priv" aria-hidden="true">07</span>
         <span class="tg-t">
@@ -1014,21 +1015,21 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="p-resume"><div class="tg-in"><div class="tg-pad">
-        <p class="priv-note"><span class="pn-ic" aria-hidden="true">🔒</span><span data-i18n="privNote">이 항목은 기기 저장소에 보관되며 공개 소개글·복사·공유에 포함되지 않아요.</span></p>
-        <p class="f-hint" data-i18n="resAutoNote" style="margin-bottom:9px">기본 정보·경력·30초 소개 글을 자동으로 불러와 제출용 문서로 묶습니다.</p>
+        <div data-t="1" class="priv-note"><span class="pn-ic" aria-hidden="true">🔒</span><span data-i18n="privNote">이 항목은 기기 저장소에 보관되며 공개 소개글·복사·공유에 포함되지 않아요.</span></div>
+        <div data-t="1" class="f-hint" data-i18n="resAutoNote" style="margin-bottom:9px">기본 정보·경력·30초 소개 글을 자동으로 불러와 제출용 문서로 묶습니다.</div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">1</span><span data-i18n="resCoverT">자기소개서 (자소서)</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">1</span><span data-i18n="resCoverT">자기소개서 (자소서)</span></div>
           <textarea class="inp" id="coverArea" rows="6" maxlength="4000" spellcheck="false" data-i18n-ph="coverPh" placeholder="지원 동기 / 핵심 성과 / 입사 후 포부를 적어 주세요."></textarea>
-          <p class="jp-saved hint" id="coverSaved" role="status" aria-live="polite">입력하면 자동으로 저장돼요</p>
+          <div data-t="1" class="jp-saved hint" id="coverSaved" role="status" aria-live="polite">입력하면 자동으로 저장돼요</div>
         </div>
 
         <div class="jp-grp">
-          <p class="jp-lbl"><span class="sub-no" aria-hidden="true">2</span><span data-i18n="resOptsT">포함할 항목</span></p>
+          <div data-t="1" class="jp-lbl"><span class="sub-no" aria-hidden="true">2</span><span data-i18n="resOptsT">포함할 항목</span></div>
           <label class="sw-row on"><input type="checkbox" id="resumeEdu" checked><span data-i18n="optEdu">학력·경력 전체</span></label>
           <label class="sw-row"><input type="checkbox" id="resumeContact"><span data-i18n="optContact">연락처(이메일/전화)</span></label>
           <label class="sw-row"><input type="checkbox" id="resumeJob"><span data-i18n="optJob">희망 일자리 조건</span></label>
-          <p class="f-hint" data-i18n="optHint" style="margin-top:7px">연락처와 희망 일자리 조건은 기본으로 빠지고, 직접 켤 때만 제출용 파일에 들어가요.</p>
+          <div data-t="1" class="f-hint" data-i18n="optHint" style="margin-top:7px">연락처와 희망 일자리 조건은 기본으로 빠지고, 직접 켤 때만 제출용 파일에 들어가요.</div>
         </div>
 
         <div class="res-acts">
@@ -1039,13 +1040,13 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
             <button class="res-btn" id="resumeShareBtn" type="button"><span class="rb-ic" aria-hidden="true">📤</span><span data-i18n="resShareBtn">공유하기</span></button>
           </div>
         </div>
-        <p class="f-hint" data-i18n="resHint" style="margin-top:7px">Word·한글에서 바로 열려요. PDF는 [PDF 저장 · 인쇄]에서 저장하세요.</p>
+        <div data-t="1" class="f-hint" data-i18n="resHint" style="margin-top:7px">Word·한글에서 바로 열려요. PDF는 [PDF 저장 · 인쇄]에서 저장하세요.</div>
       </div></div></div>
-    </section>
+    </div>
 
   </main>
 
-  <section class="man" data-man="profile" data-open="0" aria-labelledby="manPanel-profileT">
+  <div data-t="s" class="man" data-man="profile" data-open="0" aria-labelledby="manPanel-profileT">
     <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel-profile">
       <span class="man-badge" aria-hidden="true">📖</span>
       <span class="man-ht">
@@ -1055,50 +1056,50 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
       <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="man-panel" id="manPanel-profile" hidden>
-      <p class="man-h" data-i18n="manStepH">간단 사용법</p>
+      <div data-t="1" class="man-h" data-i18n="manStepH">간단 사용법</div>
       <ol class="man-steps">
         <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="m1">히어로의 사진을 눌러 내 사진을 올립니다. 언제든 바꾸거나 지울 수 있습니다.</span></li>
         <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="m2">섹션을 펼치고 [수정]을 눌러 칸을 채웁니다. 생년월일과 경력 기간은 스크롤 박스로 고릅니다.</span></li>
         <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="m3">칸을 고친 뒤 [저장]을 누르면 그 자리에서 저장됩니다. [＋ 항목 추가]와 [삭제]도 같은 방식입니다.</span></li>
         <li class="man-step" id="m4step"><span class="man-no" aria-hidden="true">4</span><span class="man-tx" data-i18n="m4">맨 아래 [복사 · 백업]에서 노션·카톡용 텍스트로 복사하거나 JSON 파일로 보관합니다.</span></li>
       </ol>
-      <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+      <div data-t="1" class="man-h" data-i18n="manQH">자주 묻는 질문</div>
       <div class="man-qas">
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q1">고친 내용은 어디에 저장되나요?</span></p>
-          <p class="man-a" data-i18n="a1">이 화면의 저장소(이 기기·브라우저)에만 남습니다. 서버로 보내지 않습니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q1">고친 내용은 어디에 저장되나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a1">이 화면의 저장소(이 기기·브라우저)에만 남습니다. 서버로 보내지 않습니다.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q2">사진을 올리면 아이콘도 바뀌나요?</span></p>
-          <p class="man-a" data-i18n="a2">네. 히어로 사진을 올리면 카드 아이콘이 그 사진으로 바뀌고, 웹으로 배포한 화면에서는 브라우저 탭 아이콘까지 바뀝니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q2">사진을 올리면 아이콘도 바뀌나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a2">네. 히어로 사진을 올리면 카드 아이콘이 그 사진으로 바뀌고, 웹으로 배포한 화면에서는 브라우저 탭 아이콘까지 바뀝니다.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q3">생년월일과 경력 기간은 어떻게 넣나요?</span></p>
-          <p class="man-a" data-i18n="a3">연·월·일 스크롤 박스에서 고르고, 경력은 시작 연도와 끝나는 연도(또는 현재)를 고릅니다. 손으로 타이핑하지 않아도 됩니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q3">생년월일과 경력 기간은 어떻게 넣나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a3">연·월·일 스크롤 박스에서 고르고, 경력은 시작 연도와 끝나는 연도(또는 현재)를 고릅니다. 손으로 타이핑하지 않아도 됩니다.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q4">MBTI는 영문만 넣어도 되나요?</span></p>
-          <p class="man-a" data-i18n="a4">네. ENTJ, infp, ENTJ-A처럼 영문만 넣으면 16유형 한글 별칭이 자동으로 붙습니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q4">MBTI는 영문만 넣어도 되나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a4">네. ENTJ, infp, ENTJ-A처럼 영문만 넣으면 16유형 한글 별칭이 자동으로 붙습니다.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q5">자격증 사진과 전자도서 파일은 어떻게 붙이나요?</span></p>
-          <p class="man-a" data-i18n="a5">[수정]에서 사진이나 파일을 고르면 미리보기와 함께 저장됩니다. 전자도서는 웹 링크(URL)를 넣어 [바로 열기]로 열 수도 있습니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q5">자격증 사진과 전자도서 파일은 어떻게 붙이나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a5">[수정]에서 사진이나 파일을 고르면 미리보기와 함께 저장됩니다. 전자도서는 웹 링크(URL)를 넣어 [바로 열기]로 열 수도 있습니다.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q6">기기를 바꾸거나 잘못 지웠을 때는요?</span></p>
-          <p class="man-a" data-i18n="a6">[JSON 백업 저장]으로 파일을 내려받아 두고, 새 기기에서 [JSON 불러오기]로 그 파일을 고르면 됩니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q6">기기를 바꾸거나 잘못 지웠을 때는요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a6">[JSON 백업 저장]으로 파일을 내려받아 두고, 새 기기에서 [JSON 불러오기]로 그 파일을 고르면 됩니다.</div>
         </div>
         <div class="man-qa" data-only="ext">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q7e">예시 정보를 지우고 내 정보를 쓰려면요?</span></p>
-          <p class="man-a" data-i18n="a7e">맨 아래 [내 정보로 새로 쓰기(초기화)]를 누르면 예시 정보가 지워집니다. 빈 칸에 내 정보를 넣고 [저장]을 누르세요.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q7e">예시 정보를 지우고 내 정보를 쓰려면요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a7e">맨 아래 [내 정보로 새로 쓰기(초기화)]를 누르면 예시 정보가 지워집니다. 빈 칸에 내 정보를 넣고 [저장]을 누르세요.</div>
         </div>
         <div class="man-qa">
-          <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q8">30초 음성 소개는 어떻게 쓰나요?</span></p>
-          <p class="man-a" data-i18n="a8">히어로의 [🔊 30초 음성 소개]를 누르면 기본 소개 글을 AI 음성으로 읽어 드립니다. [🎙️ 30초 소개 글]을 열어 [수정]으로 고치고 [저장]하면 옛 음성 대신 고친 글을 기기 음성으로 읽고, [기본 글로 복원]을 누르면 원래 글로 돌아옵니다.</p>
+          <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="q8">30초 음성 소개는 어떻게 쓰나요?</span></div>
+          <div data-t="1" class="man-a" data-i18n="a8">히어로의 [🔊 30초 음성 소개]를 누르면 기본 소개 글을 AI 음성으로 읽어 드립니다. [🎙️ 30초 소개 글]을 열어 [수정]으로 고치고 [저장]하면 옛 음성 대신 고친 글을 기기 음성으로 읽고, [기본 글로 복원]을 누르면 원래 글로 돌아옵니다.</div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -1129,7 +1130,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -1137,13 +1138,13 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 .ssf-extra{margin-top:6px;font-size:.7rem;color:var(--muted,#64748B);line-height:1.55;text-align:center}
 </style>
 <footer class="foot ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand" id="footBrand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand" id="footBrand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-      <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
     </div>
-    <p class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+    <div data-t="1" class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
     <div class="vlog" id="verLog">
@@ -1171,8 +1172,8 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 
 <div class="sheet" id="copySheet" hidden>
   <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="copySheetT">
-    <p class="sheet-t" id="copySheetT" data-i18n="copyPanelT">복사할 텍스트</p>
-    <p class="sheet-hint" data-i18n="copyFail">자동 복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.</p>
+    <div data-t="1" class="sheet-t" id="copySheetT" data-i18n="copyPanelT">복사할 텍스트</div>
+    <div data-t="1" class="sheet-hint" data-i18n="copyFail">자동 복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.</div>
     <textarea id="copyArea" readonly></textarea>
     <div class="sheet-acts">
       <button class="btn primary" id="copyAgain" type="button" data-i18n="copyBtn2">복사</button>
@@ -1183,7 +1184,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 
 <div class="sheet" id="viewSheet" hidden>
   <div class="sheet-in" role="dialog" aria-modal="true" aria-labelledby="viewT">
-    <p class="sheet-t" id="viewT">사진</p>
+    <div data-t="1" class="sheet-t" id="viewT">사진</div>
     <div class="viewbox"><img id="viewImg" alt="" /></div>
     <div class="sheet-acts">
       <button class="btn ghost" id="viewClose" type="button" data-i18n="closeBtn">닫기</button>
@@ -1195,7 +1196,7 @@ textarea.inp.jp-ta{min-height:58px;margin:0 0 2px}
 <input type="file" id="imgIn" accept="image/*" />
 <input type="file" id="docIn" accept=".pdf,.epub,.txt,.md,.rtf,.doc,.docx,.hwp,.hwpx,application/pdf,text/plain" />
 
-<p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
+<div data-t="1" class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script>
 var EXT=true;
@@ -2169,7 +2170,7 @@ function edBasics(draft){
         +'<button class="rowx" type="button" data-rowdel="'+i+'" aria-label="'+esc(t('del'))+'">×</button></div>';
     });
     h+='</div><button class="btn addrow" type="button" data-rowadd="1"'+(l1.length>=5?' disabled':'')+'>＋ '+esc(t('orgAdd'))+'</button>'
-      +'<p class="f-hint">'+esc(t('max5'))+'</p></div>';
+      +'<div data-t="1" class="f-hint">'+esc(t('max5'))+'</div></div>';
   }else if(ki==='b_edu'){
     var l2=(draft.list&&draft.list.length)? draft.list : [{s:'',m:''}];
     h+='<div class="f"><span class="f-l">'+esc(t('fSchool'))+' · '+esc(t('fMajor'))+'</span><div class="rows">';
@@ -2180,7 +2181,7 @@ function edBasics(draft){
         +'<button class="rowx" type="button" data-rowdel="'+i+'" aria-label="'+esc(t('del'))+'">×</button></div>';
     });
     h+='</div><button class="btn addrow" type="button" data-rowadd="2"'+(l2.length>=5?' disabled':'')+'>＋ '+esc(t('eduAdd'))+'</button>'
-      +'<p class="f-hint">'+esc(t('max5'))+'</p></div>';
+      +'<div data-t="1" class="f-hint">'+esc(t('max5'))+'</div></div>';
   }else if(ki==='b_birth'){
     var p=parseBirth(draft.v);
     var ys=[['','—']].concat(YEARS.map(function(y){ return [y,y]; }));
@@ -2194,11 +2195,11 @@ function edBasics(draft){
       +'</div></div>';
   }else if(ki==='b_phone'){
     h+=field(t('b_phone'), inp('v',fmtPhone(draft.v),'010-0000-0000','inputmode="tel"'));
-    h+='<p class="f-hint">'+esc(t('phoneHint'))+'</p>';
+    h+='<div data-t="1" class="f-hint">'+esc(t('phoneHint'))+'</div>';
   }else if(ki==='b_mbti'){
     h+=field(t('b_mbti'), inp('v',mbtiRaw(draft.v),'ENTJ-A'));
-    h+='<p class="f-hint" id="mbtiPre">'+esc(fmtMBTI(draft.v)||'—')+'</p>';
-    h+='<p class="f-hint">'+esc(t('mbtiHint'))+'</p>';
+    h+='<div data-t="1" class="f-hint" id="mbtiPre">'+esc(fmtMBTI(draft.v)||'—')+'</div>';
+    h+='<div data-t="1" class="f-hint">'+esc(t('mbtiHint'))+'</div>';
   }else{
     if(!ki) h+=field(t('fName'), inp('k',draft.k));
     h+=field(t('fValue'), area('v',draft.v));
@@ -2246,7 +2247,7 @@ function edHTML(kind,draft){
     h+=field(t('fDesc'), area('d',draft.d));
     h+=attachBox('file',draft);
     h+=field(t('urlLabel'), inp('url',draft.url,'https://…','inputmode="url"'));
-    h+='<p class="f-hint">'+esc(t('urlHint'))+'</p>';
+    h+='<div data-t="1" class="f-hint">'+esc(t('urlHint'))+'</div>';
   }
   else { h+=field(t('fTitle'), inp('t',draft.t)); h+=field(t('fDesc'), area('d',draft.d)); }
   h+='<div class="ed-acts">'
@@ -2260,23 +2261,23 @@ function viewHTML(kind,item,i){
   if(kind==='basics'){
     var v=basicsValue(item);
     h+='<span class="it-k">'+esc(basicsLabel(item))+'</span>';
-    h+='<p class="it-v">'+(v? esc(v) : '<span class="muted-dash">—</span>')+'</p>';
+    h+='<div data-t="1" class="it-v">'+(v? esc(v) : '<span class="muted-dash">—</span>')+'</div>';
   }else if(kind==='careers'){
-    h+='<p class="it-t">'+esc(item.c||'')+'</p>';
-    if(item.r) h+='<p class="it-r">'+esc(item.r)+'</p>';
+    h+='<div data-t="1" class="it-t">'+esc(item.c||'')+'</div>';
+    if(item.r) h+='<div data-t="1" class="it-r">'+esc(item.r)+'</div>';
     var pt=periodText(item);
-    if(pt) h+='<p class="it-p">'+esc(pt)+'</p>';
-    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    if(pt) h+='<div data-t="1" class="it-p">'+esc(pt)+'</div>';
+    if(item.d) h+='<div data-t="1" class="it-d">'+esc(item.d)+'</div>';
   }else if(kind==='certs'){
-    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
-    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    h+='<div data-t="1" class="it-t">'+esc(item.t||'')+'</div>';
+    if(item.d) h+='<div data-t="1" class="it-d">'+esc(item.d)+'</div>';
     if(item.img){
       h+='<img class="itemthumb" src="'+item.img+'" alt="" />';
       h+='<div class="acts"><button class="mini" type="button" data-view="img" data-s="certs" data-i="'+i+'">🔍 '+esc(t('imgView'))+'</button></div>';
     }
   }else if(kind==='books'){
-    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
-    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    h+='<div data-t="1" class="it-t">'+esc(item.t||'')+'</div>';
+    if(item.d) h+='<div data-t="1" class="it-d">'+esc(item.d)+'</div>';
     var acts='';
     if(item.file && item.file.data){
       acts+='<a class="mini go" download="'+esc(item.file.name||'file')+'" href="'+item.file.data+'">📎 '+esc(t('fileOpen'))+'</a>';
@@ -2284,11 +2285,11 @@ function viewHTML(kind,item,i){
     if(item.url && /^https?:\/\//i.test(item.url)){
       acts+='<a class="mini go" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">🔗 '+esc(t('urlOpen'))+'</a>';
     }
-    if(item.file && item.file.name) h+='<p class="fileline"><span class="nm">'+esc(item.file.name)+'</span></p>';
+    if(item.file && item.file.name) h+='<div data-t="1" class="fileline"><span class="nm">'+esc(item.file.name)+'</span></div>';
     if(acts) h+='<div class="acts" style="justify-content:flex-start">'+acts+'</div>';
   }else{
-    h+='<p class="it-t">'+esc(item.t||'')+'</p>';
-    if(item.d) h+='<p class="it-d">'+esc(item.d)+'</p>';
+    h+='<div data-t="1" class="it-t">'+esc(item.t||'')+'</div>';
+    if(item.d) h+='<div data-t="1" class="it-d">'+esc(item.d)+'</div>';
   }
   h+='<div class="acts">'
     +'<button class="mini" type="button" data-act="edit" data-s="'+kind+'" data-i="'+i+'">'+esc(t('edit'))+'</button>'
@@ -2297,7 +2298,7 @@ function viewHTML(kind,item,i){
   return h;
 }
 function askHTML(kind,i){
-  return '<div class="it"><div class="it-in"><div class="ask"><p>'+esc(t('delAsk'))+'</p><div class="ed-acts">'
+  return '<div class="it"><div class="it-in"><div class="ask"><div data-t="1">'+esc(t('delAsk'))+'</div><div class="ed-acts">'
     +'<button class="btn primary" type="button" data-act="delok" data-s="'+kind+'" data-i="'+i+'">'+esc(t('del'))+'</button>'
     +'<button class="btn ghost" type="button" data-act="delno" data-s="'+kind+'" data-i="'+i+'">'+esc(t('cancel'))+'</button>'
     +'</div></div></div></div>';
@@ -2309,14 +2310,14 @@ function renderSec(kind){
   if(kind==='summary'){
     var st=edit.summary;
     if(st) host.innerHTML='<div class="it"><div class="it-in">'+edHTML('summary', st.draft)+'</div></div>';
-    else host.innerHTML='<p class="sum">'+esc(D.summary||'')+'</p>'
+    else host.innerHTML='<div data-t="1" class="sum">'+esc(D.summary||'')+'</div>'
       +'<div class="acts"><button class="mini" type="button" data-act="edit" data-s="summary">'+esc(t('edit'))+'</button></div>';
     autoGrow();
     return;
   }
   var arr=D[kind]||[];
   var out='', e=edit[kind];
-  if(!arr.length && !e) out='<p class="empty">'+esc(t('emptySec'))+'</p>';
+  if(!arr.length && !e) out='<div data-t="1" class="empty">'+esc(t('emptySec'))+'</div>';
   for(var i=0;i<arr.length;i++){
     if(confirmDel[kind+':'+i]){ out+=askHTML(kind,i); continue; }
     if(e && e.mode==='edit' && e.i===i){
@@ -2661,7 +2662,7 @@ function restoreFile(file){
 }
 function showAsk(hostId, question, okLabel, onOk){
   var host=document.getElementById(hostId); if(!host) return;
-  host.innerHTML='<div class="ask reset"><p>'+esc(question)+'</p><div class="ed-acts">'
+  host.innerHTML='<div class="ask reset"><div data-t="1">'+esc(question)+'</div><div class="ed-acts">'
     +'<button class="btn primary" type="button" data-ask="ok">'+esc(okLabel)+'</button>'
     +'<button class="btn ghost" type="button" data-ask="no">'+esc(t('cancel'))+'</button>'
     +'</div></div>';
@@ -3700,15 +3701,15 @@ function resText(){
 }
 function resBodyHTML(m){
   var h='';
-  h+='<p class="rd-doc-t">'+esc(t('resDocT'))+'</p>';
+  h+='<div data-t="1" class="rd-doc-t">'+esc(t('resDocT'))+'</div>';
   h+='<h1 class="rd-name">'+esc(m.name)+'</h1>';
-  if(m.orgs.length) h+='<p class="rd-org">'+esc(m.orgs.join(' · '))+'</p>';
+  if(m.orgs.length) h+='<div data-t="1" class="rd-org">'+esc(m.orgs.join(' · '))+'</div>';
   if(m.contact){
     var c=[];
     if(m.birth) c.push('<b>'+esc(t('b_birth'))+'</b> '+esc(m.birth));
     if(m.email) c.push('<b>'+esc(t('b_email'))+'</b> '+esc(m.email));
     if(m.phone) c.push('<b>'+esc(t('b_phone'))+'</b> '+esc(m.phone));
-    if(c.length) h+='<p class="rd-contact">'+c.join(' &nbsp;·&nbsp; ')+'</p>';
+    if(c.length) h+='<div data-t="1" class="rd-contact">'+c.join(' &nbsp;·&nbsp; ')+'</div>';
   }
   if(m.intro){ h+='<h2 class="rd-h">'+esc(t('resIntroH'))+'</h2><div class="rd-p">'+resNL(m.intro)+'</div>'; }
   if(m.edu){
@@ -3718,8 +3719,8 @@ function resBodyHTML(m){
       m.careers.forEach(function(c){
         var head=[c.c,c.r].filter(Boolean).join(' · ');
         var pt=periodText(c);
-        h+='<div class="rd-job"><p class="rd-job-t"><b>'+esc(head||'—')+'</b>'+(pt?' <span class="rd-per">'+esc(pt)+'</span>':'')+'</p>';
-        if(c.d) h+='<p class="rd-job-d">'+resNL(c.d)+'</p>';
+        h+='<div class="rd-job"><div data-t="1" class="rd-job-t"><b>'+esc(head||'—')+'</b>'+(pt?' <span class="rd-per">'+esc(pt)+'</span>':'')+'</div>';
+        if(c.d) h+='<div data-t="1" class="rd-job-d">'+resNL(c.d)+'</div>';
         h+='</div>';
       });
     }
@@ -4139,7 +4140,7 @@ else init();
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 

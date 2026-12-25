@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" dir="ltr" data-wide>
+<html lang="ko" dir="ltr" data-wide style="background:#F6F9F8">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🪪 명함 메이커 — 90×50mm 명함을 3분에 만들고 저장·인쇄 | 상상 스튜디오</title>
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
@@ -20,7 +21,7 @@
 <meta property="og:description" content="다섯 가지 스타일, 내 로고, 실시간 QR. 1800×1000px PNG 저장과 인쇄·PDF까지 무료로.">
 <meta property="og:url" content="https://conpartner.github.io/business-card.html">
 <meta property="og:locale" content="ko_KR">
-<meta name="theme-color" content="#0E7C63">
+<meta name="theme-color" content="#F6F9F8">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
 <link rel="apple-touch-icon" href="assets/sangsang-logo-180.png">
 <script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
@@ -28,7 +29,7 @@ window.__bcerr = [];
 window.addEventListener('error', function (e) { window.__bcerr.push(String(e.message || 'error')); });
 window.addEventListener('unhandledrejection', function (e) { window.__bcerr.push('promise: ' + String(e.reason)); });
 </script>
-<style>
+<style>html{color-scheme:light;background:#F6F9F8}:root{color-scheme:light}
 /* ── 색·글꼴 ───────────────────────────────────────────────────────── */
 :root{
   color-scheme: light;
@@ -341,12 +342,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 <div class="wrap">
   <div class="hero">
     <h1 class="ttl" id="appTitle">🪪 명함 메이커</h1>
-    <p class="sub" data-i18n="tagline">상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. PNG 저장과 인쇄·PDF까지 한 화면에서.</p>
+    <div data-t="1" class="sub" data-i18n="tagline">상호와 이름 몇 칸이면 90×50mm 명함이 완성됩니다. PNG 저장과 인쇄·PDF까지 한 화면에서.</div>
   </div>
 
   <div class="grid">
     <!-- 1 명함 내용 -->
-    <section class="sec" id="sec1" data-open="1">
+    <div data-t="s" class="sec" id="sec1" data-open="1">
       <button class="sec-hd" type="button" id="sec1Hd" aria-expanded="true" aria-controls="sec1Bd">
         <span class="sec-n k">1</span>
         <span class="sec-ht">
@@ -395,7 +396,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <button class="lbtn" type="button" id="logoClear" data-i18n="logoClear">기본 로고로</button>
             <input id="logoFile" type="file" accept="image/*">
           </div>
-          <p class="warnline" data-i18n="hiddenNote">전화번호와 이메일은 비우면 명함에서 빠집니다.</p>
+          <div data-t="1" class="warnline" data-i18n="hiddenNote">전화번호와 이메일은 비우면 명함에서 빠집니다.</div>
         </div>
         <div class="field">
           <label class="lab" for="fSns1Ch" data-i18n="lSns">SNS 주소 (최대 3개 · 선택)</label>
@@ -420,16 +421,16 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             </div>
           </div>
           <datalist id="snsChList"></datalist>
-          <p class="warnline" data-i18n="snsHint">선택 사항입니다. 비워 둔 줄은 명함에서 빠지고, 모두 비우면 구분선과 SNS 없이 QR만 가운데에 놓입니다.</p>
+          <div data-t="1" class="warnline" data-i18n="snsHint">선택 사항입니다. 비워 둔 줄은 명함에서 빠지고, 모두 비우면 구분선과 SNS 없이 QR만 가운데에 놓입니다.</div>
         </div>
         <div class="resRow">
           <button class="lbtn" type="button" id="resetBtn" data-i18n="reset">초기화</button>
         </div>
       </div></div>
-    </section>'
+    </div>'
 
     <!-- 2 스타일 -->
-    <section class="sec" id="sec2" data-open="1">
+    <div data-t="s" class="sec" id="sec2" data-open="1">
       <button class="sec-hd" type="button" id="sec2Hd" aria-expanded="true" aria-controls="sec2Bd">
         <span class="sec-n k">2</span>
         <span class="sec-ht">
@@ -441,10 +442,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <div class="sec-bd" id="sec2Bd"><div class="sec-in">
         <div class="styles" id="styleList" role="group" aria-labelledby="sec2Hd"></div>
       </div></div>
-    </section>
+    </div>
 
     <!-- 3 미리보기 -->
-    <section class="sec" id="prevSec">
+    <div data-t="s" class="sec" id="prevSec">
       <div class="sec-nofold">
         <div class="prevhd">
           <h2 class="sec-t" data-i18n="sec3">미리보기</h2>
@@ -455,24 +456,24 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
         <div id="prevWrap">
           <div id="stage"><div class="card" id="card" role="img" aria-label="명함 미리보기"></div></div>
-          <p id="qrNote" data-i18n="qrHint">주소를 넣으면 오른쪽 흰 패널에 실제로 스캔되는 QR이 바로 만들어집니다.</p>
+          <div data-t="1" id="qrNote" data-i18n="qrHint">주소를 넣으면 오른쪽 흰 패널에 실제로 스캔되는 QR이 바로 만들어집니다.</div>
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- 4 저장 -->
-    <section class="sec" id="sec4">
+    <div data-t="s" class="sec" id="sec4">
       <div class="sec-nofold">
         <h2 class="sec-t" data-i18n="sec4">저장 · 인쇄</h2>
-        <p class="sec-s" data-i18n="sec4s">이미지는 1800×1000px(90×50mm 인쇄 비율)로 저장됩니다.</p>
+        <div data-t="1" class="sec-s" data-i18n="sec4s">이미지는 1800×1000px(90×50mm 인쇄 비율)로 저장됩니다.</div>
         <button class="bigbtn" type="button" id="savePng"><span aria-hidden="true">🖼️</span><span data-i18n="savePng">명함 이미지(PNG) 저장</span></button>
         <button class="bigbtn sub" type="button" id="printBtn"><span aria-hidden="true">🖨️</span><span data-i18n="printPdf">인쇄하기 / PDF 저장</span></button>
-        <p class="fileline"><span data-i18n="fileNote">파일 이름</span> <b id="fileName">명함_피클카페_김대표.png</b></p>
+        <div data-t="1" class="fileline"><span data-i18n="fileNote">파일 이름</span> <b id="fileName">명함_피클카페_김대표.png</b></div>
       </div>
-    </section>
+    </div>
 
     <!-- 📖 사용 설명서 · Q&A -->
-    <section class="man" id="man" data-open="0">
+    <div data-t="s" class="man" id="man" data-open="0">
       <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
@@ -495,7 +496,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <dt data-i18n="manQ5"></dt><dd data-i18n="manA5"></dd>
         </dl>
       </div>
-    </section>
+    </div>
   </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
@@ -527,7 +528,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -535,14 +536,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
 </style>
 <footer class="foot ssf-foot">
-  <p class="ssf-slogan">Think and imagine.</p>
-  <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+  <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+  <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
   <div class="ssf-notice">
-    <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-    <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+    <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+    <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
   </div>
-  <p class="ssf-extra" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</p>
-  <p class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+  <div data-t="1" class="ssf-extra" data-i18n="foot">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에만 저장됩니다.</div>
+  <div data-t="1" class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
   <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
 </footer>
@@ -2883,7 +2884,7 @@ var T = {
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 

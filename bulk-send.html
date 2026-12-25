@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-wide data-bs-rev="bulk-send-v3-2026-12-19">
+<html lang="ko" data-wide data-bs-rev="bulk-send-v3-2026-12-19" style="background:#F6F9FF">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title data-i18n="k0001">📣 단체 발송 — 단체 문자 0원·단체 카톡 알림톡 비교와 고객 명단 관리 | 상상 스튜디오</title>
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
@@ -14,7 +15,7 @@
 <meta name="author" content="상상 스튜디오 (Sangsang Studio)" />
 <link rel="canonical" href="https://conpartner.github.io/bulk-send.html" />
 <meta name="robots" content="noindex,nofollow" />
-<meta name="theme-color" content="#1D4ED8" />
+<meta name="theme-color" content="#F6F9FF" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="상상 스튜디오 (Sangsang Studio)" />
 <meta property="og:title" content="📣 단체 발송 — 단체 문자 0원·단체 카톡 비교와 고객 명단 관리" />
@@ -27,7 +28,7 @@ window.addEventListener('error', function (e) { window.__bserr.push(String(e.mes
 window.addEventListener('unhandledrejection', function (e) { window.__bserr.push('promise: ' + String(e.reason)); });
 </script>
 <script src="assets/analytics.js?v=20261218" defer></script>
-<style>
+<style>html{color-scheme:light;background:#F6F9FF}:root{color-scheme:light}
   :root {
     color-scheme: light;
     --bg: #f6f9ff;
@@ -176,8 +177,8 @@ window.addEventListener('unhandledrejection', function (e) { window.__bserr.push
   .gcard:first-child { margin-top: 0; }
   .gcard-h { display: flex; align-items: flex-start; gap: 7px; font-size: 0.86rem; font-weight: 800; color: var(--ink); line-height: 1.45; }
   .gico { flex: 0 0 auto; }
-  .gcard p { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.65; color: var(--body); }
-  .gcard p b, .gcard li b { color: var(--accent2); }
+  .gcard div:where([data-t="1"]) { margin: 6px 0 0; font-size: 0.8rem; line-height: 1.65; color: var(--body); }
+  .gcard div:where([data-t="1"]) b, .gcard li b { color: var(--accent2); }
   .plain { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
   .plain li { font-size: 0.8rem; line-height: 1.6; color: var(--body); padding-left: 12px; position: relative; }
   .plain li::before { content: ""; position: absolute; left: 2px; top: 0.64em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
@@ -315,7 +316,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__bserr.push
   }
   .man * { box-sizing: border-box; }
   .man ol, .man ul { list-style: none; margin: 0; padding: 0; }
-  .man p { margin: 0; }
+  .man div:where([data-t="1"]) { margin: 0; }
   .man-head {
     width: 100%; display: flex; align-items: flex-start; gap: 9px; padding: 13px 14px; margin: 0; border: 0; background: none;
     font: inherit; color: var(--man-ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
@@ -351,7 +352,7 @@ window.addEventListener('unhandledrejection', function (e) { window.__bserr.push
   .dep ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; counter-reset: depn; }
   .dep ol li { counter-increment: depn; position: relative; padding-left: 16px; font-size: 0.78rem; font-weight: 600; line-height: 1.6; color: var(--man-body); }
   .dep ol li::before { content: counter(depn) "."; position: absolute; left: 0; font-weight: 800; color: var(--man-mark); }
-  .dep p { margin: 6px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--man-mark); line-height: 1.5; }
+  .dep div:where([data-t="1"]) { margin: 6px 0 0; font-size: 0.74rem; font-weight: 700; color: var(--man-mark); line-height: 1.5; }
   .man-qas { margin: 0.45rem 0 0; display: flex; flex-direction: column; gap: 9px; }
   .man-qa { border: 1.5px solid var(--man-line); border-radius: 13px; background: var(--man-paper); padding: 9px 11px; }
   .man-q { display: flex; align-items: flex-start; gap: 6px; font-size: 0.79rem; font-weight: 800; line-height: 1.5; color: var(--man-ink); }
@@ -711,7 +712,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 <div class="wrap">
 
   <h1 class="pg-ttl" data-i18n="k0004">📣 단체 발송</h1>
-  <p class="pg-sub" data-i18n="w_sub">수신자 설정 → 발송 수단 → 문구·실시간 제한·미리보기 → 발송·통계·실패 재전송 순서로 4단계입니다. 각 단계는 눌러서 펼칩니다.</p>
+  <div data-t="1" class="pg-sub" data-i18n="w_sub">수신자 설정 → 발송 수단 → 문구·실시간 제한·미리보기 → 발송·통계·실패 재전송 순서로 4단계입니다. 각 단계는 눌러서 펼칩니다.</div>
   <ol class="stepchips" aria-label="4단계">
     <li><button class="stepbtn" type="button" data-step="secTo" aria-controls="secTo" aria-expanded="false"><b>1</b><span data-i18n="w_chip1">수신자 설정</span></button></li>
     <li><button class="stepbtn" type="button" data-step="secCh" aria-controls="secCh" aria-expanded="false"><b>2</b><span data-i18n="w_chip2">발송 수단</span></button></li>
@@ -720,15 +721,15 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   </ol>
 
   <!-- ══ STEP 1 · 수신자 설정 ══ -->
-  <section class="sec" id="secTo" data-open="0">
+  <div data-t="s" class="sec" id="secTo" data-open="0">
     <button class="sec-hd" type="button" id="secToHd" aria-expanded="false" aria-controls="secToBd">
       <span class="sec-n" aria-hidden="true">1</span>
       <span class="sec-ht"><span class="sec-t" data-i18n="w_to_title">① 수신자 설정</span><span class="sec-s" data-i18n="w_to_sub">직접 입력 · 체크 선택 · 그룹 저장/불러오기 · .xlsx/.csv/.tsv/.vcf · 구글 시트 CSV URL</span></span>
       <span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="sec-bd" id="secToBd"><div class="sec-in">
-      <p class="note" id="toSummary">저장된 수신자 0명 · 선택 0명 · 발송 불가 0명 · 수신거부 제외 0명</p>
-      <p class="mergenote" id="mergeNote" role="status" hidden></p>
+      <div data-t="1" class="note" id="toSummary">저장된 수신자 0명 · 선택 0명 · 발송 불가 0명 · 수신거부 제외 0명</div>
+      <div data-t="1" class="mergenote" id="mergeNote" role="status" hidden></div>
 
       <!-- ① 직접 입력 -->
       <details class="tog" id="togManual">
@@ -741,12 +742,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <div><label class="lab" for="fEmail" data-i18n="w_f_email">이메일 (선택)</label><input class="inp" id="fEmail" type="email" inputmode="email" autocomplete="off" placeholder="예) haneul@example.com" data-i18n-ph="w_f_email_ph" /></div>
           </div>
           <div class="field"><label class="lab" for="fSns" data-i18n="w_f_sns">SNS 주소 (선택)</label><input class="inp" id="fSns" type="url" inputmode="url" autocomplete="off" placeholder="예) https://instagram.com/haneul" data-i18n-ph="w_f_sns_ph" /></div>
-          <p class="note" id="fNote" role="status" hidden></p>
+          <div data-t="1" class="note" id="fNote" role="status" hidden></div>
           <div class="btnrow">
             <button class="btn" type="button" id="btnSaveContact" data-i18n="w_btn_save">💾 저장 — 앱 그룹 DB에 추가</button>
             <button class="btn sub" type="button" id="btnVcf" data-i18n="w_btn_vcf">📱 폰 연락처에 저장(.vcf)</button>
           </div>
-          <p class="note" data-i18n-html="w_vcf_note">웹은 폰 주소록에 직접 쓸 수 없어요. 내려받은 <b>.vcf</b> 파일을 열면 폰 연락처에 추가됩니다.</p>
+          <div data-t="1" class="note" data-i18n-html="w_vcf_note">웹은 폰 주소록에 직접 쓸 수 없어요. 내려받은 <b>.vcf</b> 파일을 열면 폰 연락처에 추가됩니다.</div>
         </div>
       </details>
 
@@ -759,9 +760,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <button class="btn sm ghost" type="button" id="btnSample" data-i18n="w_btn_sample">🧪 샘플 5명</button>
           <button class="btn sm ghost" type="button" id="btnContactsPick" hidden data-i18n="w_btn_phone_pick">📱 폰 연락처에서 고르기</button>
         </div>
-        <p class="note" id="phonePickNote" hidden data-i18n="w_phone_pick_no">이 브라우저는 폰 연락처 직접 선택을 지원하지 않아요(아이폰 Safari 등). 위 .vcf 저장 · 아래 파일(.xlsx/.csv/.tsv/.vcf)·구글 시트 CSV로 불러와 주세요.</p>
+        <div data-t="1" class="note" id="phonePickNote" hidden data-i18n="w_phone_pick_no">이 브라우저는 폰 연락처 직접 선택을 지원하지 않아요(아이폰 Safari 등). 위 .vcf 저장 · 아래 파일(.xlsx/.csv/.tsv/.vcf)·구글 시트 CSV로 불러와 주세요.</div>
         <div id="toList" class="tlist"></div>
-        <p class="empty" id="toEmpty" data-i18n="w_to_empty">아직 수신자가 없습니다. ① 직접 입력 · 🧪 샘플 · ④ 파일/시트 불러오기로 명단을 만드세요.</p>
+        <div data-t="1" class="empty" id="toEmpty" data-i18n="w_to_empty">아직 수신자가 없습니다. ① 직접 입력 · 🧪 샘플 · ④ 파일/시트 불러오기로 명단을 만드세요.</div>
       </div>
 
       <!-- ③ 그룹 -->
@@ -776,7 +777,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <select class="inp grow" id="grpSel"></select>
           <button class="btn sm ghost" type="button" id="btnGrpDel" data-i18n="w_grp_del">🗑️ 그룹 삭제</button>
         </div>
-        <p class="note" id="grpNote" role="status" hidden></p>
+        <div data-t="1" class="note" id="grpNote" role="status" hidden></div>
       </div>
 
       <!-- ③-2 수신거부 블랙리스트 -->
@@ -792,9 +793,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <button class="btn sm ghost" type="button" id="btnBlackCsv" data-i18n="w_blk_csv">⬆️ 수신거부 CSV·TXT 가져오기</button>
             <button class="btn sm ghost" type="button" id="btnBlackClear" data-i18n="w_blk_clear">🗑️ 전체 비우기</button>
           </div>
-          <p class="note" id="blackNote" role="status" hidden></p>
+          <div data-t="1" class="note" id="blackNote" role="status" hidden></div>
           <div id="blackList" class="blacklist"></div>
-          <p class="note" id="blackEmpty" data-i18n="w_blk_empty">등록된 수신거부 번호가 없습니다.</p>
+          <div data-t="1" class="note" id="blackEmpty" data-i18n="w_blk_empty">등록된 수신거부 번호가 없습니다.</div>
         </div>
       </details>
 
@@ -805,24 +806,24 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <details class="tog subtg" id="togPaste">
             <summary><span class="tog-tx" data-i18n="w_paste_sum">⑤ 📋 붙여넣기 — 이름·휴대폰 번호 여러 줄 한 번에</span><span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
             <div class="body">
-              <p class="note" data-i18n-html="w_paste_note">엑셀·구글 시트·노션에서 <b>이름</b>과 <b>휴대폰 번호</b> 칸을 복사해 붙여넣으세요. 탭·쉼표로 구분하며 같은 번호는 자동으로 합칩니다.</p>
+              <div data-t="1" class="note" data-i18n-html="w_paste_note">엑셀·구글 시트·노션에서 <b>이름</b>과 <b>휴대폰 번호</b> 칸을 복사해 붙여넣으세요. 탭·쉼표로 구분하며 같은 번호는 자동으로 합칩니다.</div>
               <textarea class="inp" id="pasteBox" rows="4" placeholder="예) 한 줄에 한 명&#10;김하늘, 010-1234-5678, 사장님, haneul@example.com" data-i18n-ph="w_paste_ph"></textarea>
               <div class="btnrow"><button class="btn sub block" type="button" id="btnPaste" data-i18n="k0064">📋 붙여넣은 명단 불러오기</button></div>
-              <p class="note" id="pasteNote" role="status" hidden></p>
+              <div data-t="1" class="note" id="pasteNote" role="status" hidden></div>
             </div>
           </details>
           <input type="file" id="impFile" accept=".xlsx,.xls,.csv,.tsv,.vcf,text/csv,text/tab-separated-values,text/vcard" hidden />
           <div class="btnrow" style="margin-top:9px">
             <button class="btn sub block" type="button" id="btnImpFile" data-i18n="w_imp_file">📂 파일 고르기 (.xlsx · .csv · .tsv · .vcf)</button>
           </div>
-          <p class="note" id="impNote" role="status" hidden></p>
+          <div data-t="1" class="note" id="impNote" role="status" hidden></div>
           <div class="field">
             <label class="lab" for="gsUrl" data-i18n="w_gs_lab">🌐 구글 시트 공개 CSV 주소 불러오기</label>
             <div class="inrow wrap">
               <input class="inp grow" id="gsUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…/export?format=csv" data-i18n-ph="w_gs_ph" />
               <button class="btn sm sub" type="button" id="btnGs" data-i18n="w_gs_btn">불러오기</button>
             </div>
-            <p class="note" data-i18n-html="w_gs_note">구글 시트에서 <b>파일 → 공유 → 웹에 게시</b>로 CSV를 게시하거나 <b>…/export?format=csv</b> 주소를 넣으세요. 비공개 시트라 막히면 <b>파일 → 다운로드 → CSV</b>로 받아 위 「파일 고르기」를 쓰세요.</p>
+            <div data-t="1" class="note" data-i18n-html="w_gs_note">구글 시트에서 <b>파일 → 공유 → 웹에 게시</b>로 CSV를 게시하거나 <b>…/export?format=csv</b> 주소를 넣으세요. 비공개 시트라 막히면 <b>파일 → 다운로드 → CSV</b>로 받아 위 「파일 고르기」를 쓰세요.</div>
           </div>
           <details class="tog subtg" id="togGuide">
             <summary><span class="tog-tx" data-i18n="w_guide_sum">📋 노션 DB 복붙 · 엑셀 · CSV 양식 안내</span><span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span></summary>
@@ -842,17 +843,17 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
       </details>
     </div></div>
-  </section>
+  </div>
 
   <!-- ══ STEP 2 · 발송 수단 5종 선택 ══ -->
-  <section class="sec" id="secCh" data-open="0">
+  <div data-t="s" class="sec" id="secCh" data-open="0">
     <button class="sec-hd" type="button" id="secChHd" aria-expanded="false" aria-controls="secChBd">
       <span class="sec-n" aria-hidden="true">2</span>
       <span class="sec-ht"><span class="sec-t" data-i18n="w_ch_title">② 발송 수단 5종 선택</span><span class="sec-s" data-i18n="w_ch_sub">피클(0원) · 문자 · 카톡 · 혼합(0원 우선) · 이메일 — 카드를 누르면 선택됩니다</span></span>
       <span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="sec-bd" id="secChBd"><div class="sec-in">
-      <p class="ch-cur" id="chCur" aria-live="polite">현재 선택: 🥒 피클 (0원)</p>
+      <div data-t="1" class="ch-cur" id="chCur" aria-live="polite">현재 선택: 🥒 피클 (0원)</div>
       <div class="chlist" id="chList" role="radiogroup" aria-label="발송 수단">
 
         <!-- 1) 피클 -->
@@ -904,9 +905,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                 <div><dt data-i18n="w_cmp_pro">장점</dt><dd data-i18n="w_sms_pro">추가 비용 0원 · 가입·사업자등록증·준비물 없음</dd></div>
                 <div><dt data-i18n="w_cmp_con">단점</dt><dd data-i18n="w_sms_con">1건씩 직접 눌러야 함 · 하루 500건 상한 · 모르는 번호로 보여 스팸으로 느낄 수 있음</dd></div>
               </dl>
-              <p class="safeline" data-i18n="w_sms_base">기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동으로 여러 날에 나눠 보내도록 안내·경고합니다.</p>
+              <div data-t="1" class="safeline" data-i18n="w_sms_base">기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동으로 여러 날에 나눠 보내도록 안내·경고합니다.</div>
               <div class="feewarn" id="smsExBox">
-                <p class="feewarn-h" data-i18n="w_sms_ex_h">⚠️ 0원 무료 발송 예외 조건 (꼭 확인하세요)</p>
+                <div data-t="1" class="feewarn-h" data-i18n="w_sms_ex_h">⚠️ 0원 무료 발송 예외 조건 (꼭 확인하세요)</div>
                 <ol class="feewarn-list">
                   <li data-i18n-html="w_sms_ex_1"><b>월 수신처 2,000명 초과</b> — 매일 다른 번호로 보내 한 달 2,000회선(KT·LGU+ 기준, SKT 3,000회선)을 넘기면 상업 이용으로 제한·과금될 수 있습니다.</li>
                   <li data-i18n-html="w_sms_ex_2"><b>건수 제한 요금제</b> — 알뜰폰·저가 요금제(월 50~100건 등)는 150건 이전에도 약정 건수 초과 시 바로 과금됩니다.</li>
@@ -965,7 +966,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                 <div><dt data-i18n="w_cmp_pro">장점</dt><dd data-i18n="w_mx_pro">1원도 덜 쓰는 순서 · 피클 가입자는 0원으로 먼저 전달합니다.</dd></div>
                 <div><dt data-i18n="w_cmp_con">단점</dt><dd data-i18n="w_mx_con">수단이 나뉘어 결과 확인이 조금 번거롭습니다.</dd></div>
               </dl>
-              <p class="safeline" data-i18n="w_mx_base">혼합의 문자 단계도 기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동 분할 발송으로 안내·경고합니다.</p>
+              <div data-t="1" class="safeline" data-i18n="w_mx_base">혼합의 문자 단계도 기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동 분할 발송으로 안내·경고합니다.</div>
           </div></div></div>
         </div>
 
@@ -999,17 +1000,17 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <div class="billwarn" id="billWarn" hidden>💸 과금이 발생할 수 있어요. 가능하면 <b>피클 · 혼합(0원 우선) · 이메일</b>을 먼저 권장합니다.</div>
       <div class="tipbox" data-i18n-html="w_ch_tip">0원부터 차례로 쓰는 순서는 🥒 피클 → 📱 문자(기본 제공) → 💬 카톡(실비) → 📧 이메일(0원)입니다. 「혼합」을 고르면 이 순서로 0원 우선 자동 분배합니다.</div>
     </div></div>
-  </section>
+  </div>
 
   <!-- ══ STEP 3 · 발송 정보 작성 + 실시간 제한 + 미리보기 ══ -->
-  <section class="sec" id="secBody" data-open="0">
+  <div data-t="s" class="sec" id="secBody" data-open="0">
     <button class="sec-hd" type="button" id="secBodyHd" aria-expanded="false" aria-controls="secBodyBd">
       <span class="sec-n" aria-hidden="true">3</span>
       <span class="sec-ht"><span class="sec-t" data-i18n="w_body_title">③ 발송 정보 작성 · 실시간 제한 · 미리보기</span><span class="sec-s" data-i18n="w_body_sub">고정 문구([성명][직함]) · 실시간 글자/바이트 카운터 · 이미지 규격 검사·자동 축소 · 수신자별 미리보기</span></span>
       <span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="sec-bd" id="secBodyBd"><div class="sec-in">
-      <p class="ch-cur" id="bodyChLine" aria-live="polite"></p>
+      <div data-t="1" class="ch-cur" id="bodyChLine" aria-live="polite"></div>
 
       <div class="field">
         <label class="lab" for="greetPreset" data-i18n="w_g_preset">① 고정 문구(인사말) 프리셋</label>
@@ -1027,14 +1028,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <button class="btn sm sub" type="button" data-ins="[성명]" id="insName">[성명]</button>
             <button class="btn sm sub" type="button" data-ins="[직함]" id="insTitle">[직함]</button>
           </div>
-          <p class="note" data-i18n="w_gc_note">[성명]은 이름으로, [직함]은 직함으로 바뀌며 직함이 없으면 빈칸으로 남습니다.</p>
+          <div data-t="1" class="note" data-i18n="w_gc_note">[성명]은 이름으로, [직함]은 직함으로 바뀌며 직함이 없으면 빈칸으로 남습니다.</div>
         </div>
       </div>
 
       <div class="field">
         <label class="lab" for="bodyText" data-i18n="w_body_lab">② 본문 텍스트 ([성명]·[직함]이 수신자 정보로 바뀝니다)</label>
         <textarea class="inp" id="bodyText" rows="4" placeholder="예) [성명]님, 이번 주 토요일은 정상 영업합니다." data-i18n-ph="w_body_ph"></textarea>
-        <p class="polnote" id="bodyPolishNote" role="status" hidden></p>
+        <div data-t="1" class="polnote" id="bodyPolishNote" role="status" hidden></div>
         <div class="btnrow">
           <button class="btn sm sub" type="button" id="btnPolishBody" data-i18n="k0083">✨ 문장 다듬기</button>
           <button class="btn sm ghost" type="button" id="btnBodySample" data-i18n="k0084">예시 문구 넣기</button>
@@ -1046,24 +1047,24 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <div><label class="lab" for="adName" data-i18n="w_ad_name">업체명 (가게 이름)</label><input class="inp" id="adName" type="text" autocomplete="off" placeholder="예) 피클 분식" data-i18n-ph="w_ad_name_ph" /></div>
             <div><label class="lab" for="adPhone" data-i18n="w_ad_phone">080 무료수신거부 번호</label><input class="inp" id="adPhone" type="tel" inputmode="numeric" autocomplete="off" placeholder="예) 080-123-4567" data-i18n-ph="w_ad_phone_ph" /></div>
           </div>
-          <p class="note" data-i18n-html="w_ad_note">메시지 맨 앞에 <b>(광고) 업체명</b>, 맨 끝에 <b>무료수신거부 080-…</b>가 자동으로 붙고, 그 분량까지 바이트·글자 수에 함께 합산됩니다.</p>
+          <div data-t="1" class="note" data-i18n-html="w_ad_note">메시지 맨 앞에 <b>(광고) 업체명</b>, 맨 끝에 <b>무료수신거부 080-…</b>가 자동으로 붙고, 그 분량까지 바이트·글자 수에 함께 합산됩니다.</div>
         </div>
         <div class="ctr">
-          <p class="ctr-line" id="countLine" aria-live="polite">0byte / 90byte</p>
+          <div data-t="1" class="ctr-line" id="countLine" aria-live="polite">0byte / 90byte</div>
           <div class="bar" role="progressbar" aria-labelledby="countLine"><i id="countBar"></i></div>
-          <p class="ctr-warn" id="countWarn" hidden></p>
-          <p class="note" id="limitNote"></p>
+          <div data-t="1" class="ctr-warn" id="countWarn" hidden></div>
+          <div data-t="1" class="note" id="limitNote"></div>
         </div>
       </div>
 
       <div class="field">
         <span class="lab" data-i18n="w_img_lab">③ 첨부 이미지(선택) — 규격 자동 검사 · 원클릭 자동 축소</span>
         <input type="file" id="imgFile" class="inp fileinp" accept="image/jpeg,image/png,image/gif,image/webp" multiple />
-        <p class="note" data-i18n="w_img_note">고른 사진은 이 기기에서만 규격을 검사합니다(서버로 보내지 않음). JPG·PNG·GIF·WEBP.</p>
+        <div data-t="1" class="note" data-i18n="w_img_note">고른 사진은 이 기기에서만 규격을 검사합니다(서버로 보내지 않음). JPG·PNG·GIF·WEBP.</div>
         <div id="imgList" class="imglist"></div>
-        <p class="empty" id="imgEmpty" data-i18n="w_img_empty">고른 사진이 없습니다.</p>
+        <div data-t="1" class="empty" id="imgEmpty" data-i18n="w_img_empty">고른 사진이 없습니다.</div>
         <div class="btnrow"><button class="btn sm sub" type="button" id="btnShrink" hidden data-i18n="w_btn_shrink">📐 규격에 맞게 자동 축소 (Canvas → JPG)</button></div>
-        <p class="note" id="imgCompat" hidden></p>
+        <div data-t="1" class="note" id="imgCompat" hidden></div>
       </div>
 
       <div class="field">
@@ -1082,26 +1083,26 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <div class="pv-body" id="pvBody"></div>
             <div class="pv-imgs" id="pvImgs"></div>
           </div>
-          <p class="note" id="pvEmpty" hidden data-i18n="w_pv_empty">수신자를 체크하고 본문을 적으면 여기에 미리보기가 나옵니다.</p>
+          <div data-t="1" class="note" id="pvEmpty" hidden data-i18n="w_pv_empty">수신자를 체크하고 본문을 적으면 여기에 미리보기가 나옵니다.</div>
         </div>
       </div>
     </div></div>
-  </section>
+  </div>
 
   <!-- ══ STEP 4 · 발송 실행 · 통계 · 지연 고지 · 알림 · 실패 재전송 ══ -->
-  <section class="sec" id="secSend" data-open="0">
+  <div data-t="s" class="sec" id="secSend" data-open="0">
     <button class="sec-hd" type="button" id="secSendHd" aria-expanded="false" aria-controls="secSendBd">
       <span class="sec-n" aria-hidden="true">4</span>
       <span class="sec-ht"><span class="sec-t" data-i18n="w_send_title">④ 발송 실행 · 통계 · 지연 고지 · 시간 알림 · 실패 그룹 재전송</span><span class="sec-s" data-i18n="w_send_sub">예상 소요 시간 · .ics 알림 · 성공/실패/제외/성공률/예상 비용 · 실패 사유와 수정 조언</span></span>
       <span class="tog-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="sec-bd" id="secSendBd"><div class="sec-in">
-      <p class="note" data-i18n-html="w_send_honest">이 페이지는 서버 없이 브라우저에서만 동작해요. 자동 대량 발송 대신 <b>문자 앱 열기(sms:)·메일 앱 열기(mailto:)</b>, <b>피클 요청문 복사</b>, <b>Make·솔라피 연동 CSV</b>로 실제 발송을 돕고, 결과는 직접 기록합니다.</p>
+      <div data-t="1" class="note" data-i18n-html="w_send_honest">이 페이지는 서버 없이 브라우저에서만 동작해요. 자동 대량 발송 대신 <b>문자 앱 열기(sms:)·메일 앱 열기(mailto:)</b>, <b>피클 요청문 복사</b>, <b>Make·솔라피 연동 CSV</b>로 실제 발송을 돕고, 결과는 직접 기록합니다.</div>
 
       <div class="gcard" id="etaCard">
         <div class="gcard-h"><span class="gico" aria-hidden="true">⏱️</span><b data-i18n="w_eta_h">예상 소요 시간 · 지연 고지</b></div>
-        <p class="eta-tx" id="etaText" aria-live="polite"></p>
-        <p class="warnbox" id="etaWarn" hidden></p>
+        <div data-t="1" class="eta-tx" id="etaText" aria-live="polite"></div>
+        <div data-t="1" class="warnbox" id="etaWarn" hidden></div>
       </div>
 
       <div class="nightwarn" id="nightWarnSend" hidden>
@@ -1109,7 +1110,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <span data-i18n="w_night_msg">정보통신망법상 21:00~08:00는 별도 사전 동의가 필요합니다.</span>
         <label class="chk"><input type="checkbox" id="nightConsent" /> <span data-i18n="w_night_consent">야간(21:00~08:00) 광고 수신에 별도 사전 동의를 받았습니다</span></label>
         <button class="btn sm sub" type="button" id="btnNight830" data-i18n="w_night_btn">내일 오전 8시 30분으로 알림 맞추기</button>
-        <p class="note" id="nightNote" role="status" hidden></p>
+        <div data-t="1" class="note" id="nightNote" role="status" hidden></div>
       </div>
 
       <details class="tog" id="togAlarm">
@@ -1121,23 +1122,23 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           </div>
           <div class="field"><label class="lab" for="alarmTitle" data-i18n="w_al_title">알림 제목</label><input class="inp" type="text" id="alarmTitle" autocomplete="off" placeholder="예) 토요일 영업 공지 발송" data-i18n-ph="w_al_title_ph" /></div>
           <div class="btnrow"><button class="btn sub" type="button" id="btnAlarmIcs" data-i18n="w_al_btn">📅 캘린더 알림(.ics) 받기</button></div>
-          <p class="note" data-i18n-html="w_al_note">이 웹페이지는 닫힌 뒤 알림을 보낼 수 없어요. 받은 <b>.ics</b> 파일을 열어 캘린더에 추가하면 정한 시각 <b>10분 전</b>에 기기가 알려 줍니다.</p>
+          <div data-t="1" class="note" data-i18n-html="w_al_note">이 웹페이지는 닫힌 뒤 알림을 보낼 수 없어요. 받은 <b>.ics</b> 파일을 열어 캘린더에 추가하면 정한 시각 <b>10분 전</b>에 기기가 알려 줍니다.</div>
           <div class="nightwarn" id="nightWarnAlarm" hidden>
             <b data-i18n="w_night_h">⚠️ 야간 광고 발송 주의</b>
             <span data-i18n="w_night_msg">정보통신망법상 21:00~08:00는 별도 사전 동의가 필요합니다.</span>
           </div>
-          <p class="note" id="alarmNote" role="status" hidden></p>
+          <div data-t="1" class="note" id="alarmNote" role="status" hidden></div>
         </div>
       </details>
 
       <div class="field" id="mixRow" hidden>
         <label class="lab" for="mixPickle" data-i18n="w_mix_pickle">🔀 혼합 분배 — 피클로 먼저 전달할 인원 (0원)</label>
         <div class="inrow"><input class="inp grow" id="mixPickle" type="number" inputmode="numeric" min="0" value="0" /><span class="unit" data-i18n="k0042">명</span></div>
-        <p class="note" data-i18n="w_mix_note">피클 인원을 뺀 나머지는 문자(하루 150건까지 0원) → 그래도 남으면 카톡(유료) 순서로 분배합니다.</p>
+        <div data-t="1" class="note" data-i18n="w_mix_note">피클 인원을 뺀 나머지는 문자(하루 150건까지 0원) → 그래도 남으면 카톡(유료) 순서로 분배합니다.</div>
       </div>
 
       <div class="repcard" id="statCard" aria-live="polite">
-        <p class="repcard-h" data-i18n="w_st_h">📊 발송 결과 통계</p>
+        <div data-t="1" class="repcard-h" data-i18n="w_st_h">📊 발송 결과 통계</div>
         <div class="rgrid">
           <div class="rtile ok"><b id="stOk">0</b><span data-i18n="w_st_ok">성공</span></div>
           <div class="rtile fail"><b id="stFail">0</b><span data-i18n="w_st_fail">실패</span></div>
@@ -1145,10 +1146,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <div class="rtile"><b id="stRate">0%</b><span data-i18n="w_st_rate">성공률</span></div>
           <div class="rtile"><b id="stCost">0원</b><span data-i18n="w_st_cost">예상 비용</span></div>
         </div>
-        <p class="note" id="stNote"></p>
-        <p class="safeline" data-i18n="w_sms_base">기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동으로 여러 날에 나눠 보내도록 안내·경고합니다.</p>
+        <div data-t="1" class="note" id="stNote"></div>
+        <div data-t="1" class="safeline" data-i18n="w_sms_base">기본 안전선: 텍스트(단문·장문) 하루 150건 이하 · 0원 — 150건을 넘으면 자동으로 여러 날에 나눠 보내도록 안내·경고합니다.</div>
         <div class="feewarn" id="costExBox">
-          <p class="feewarn-h" data-i18n="w_sms_ex_h">⚠️ 0원 무료 발송 예외 조건 (꼭 확인하세요)</p>
+          <div data-t="1" class="feewarn-h" data-i18n="w_sms_ex_h">⚠️ 0원 무료 발송 예외 조건 (꼭 확인하세요)</div>
           <ol class="feewarn-list">
             <li data-i18n-html="w_sms_ex_1"><b>월 수신처 2,000명 초과</b> — 매일 다른 번호로 보내 한 달 2,000회선(KT·LGU+ 기준, SKT 3,000회선)을 넘기면 상업 이용으로 제한·과금될 수 있습니다.</li>
             <li data-i18n-html="w_sms_ex_2"><b>건수 제한 요금제</b> — 알뜰폰·저가 요금제(월 50~100건 등)는 150건 이전에도 약정 건수 초과 시 바로 과금됩니다.</li>
@@ -1158,19 +1159,19 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       </div>
 
       <div class="failpanel" id="failPanel" hidden>
-        <p class="fail-h">⚠️ 발송 실패 <b id="failCount">0</b>건 — 사유와 수정 조언</p>
+        <div data-t="1" class="fail-h">⚠️ 발송 실패 <b id="failCount">0</b>건 — 사유와 수정 조언</div>
         <div id="failList"></div>
         <div class="btnrow">
           <button class="btn sub" type="button" id="btnFailGroup" data-i18n="w_fail_save">💾 실패 건만 그룹으로 저장</button>
           <button class="btn ghost" type="button" id="btnFailLoad" data-i18n="w_fail_load">↻ 실패 그룹 불러와 재전송 준비</button>
         </div>
-        <p class="note" id="failNote" role="status" hidden></p>
+        <div data-t="1" class="note" id="failNote" role="status" hidden></div>
       </div>
 
       <div class="btnrow">
         <button class="btn block" type="button" id="btnStartSend" data-i18n="w_btn_start">🚀 발송 시작 — 선택한 수신자 발송 큐 만들기</button>
       </div>
-      <p class="note" id="sendNote" role="status" hidden></p>
+      <div data-t="1" class="note" id="sendNote" role="status" hidden></div>
       <div class="btnrow" id="exportRow" hidden>
         <button class="btn sm sub" type="button" id="btnCopyReq" data-i18n="w_btn_copyreq">📋 피클 비서 요청문 복사</button>
         <button class="btn sm ghost" type="button" id="btnSendCsv" data-i18n="w_btn_sendcsv">⬆️ Make·솔라피 연동 CSV</button>
@@ -1180,10 +1181,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <div id="sendQueue" class="tlist"></div>
 
     </div></div>
-  </section>
+  </div>
 
   <!-- ══ 사용 설명서 · Q&A ══ -->
-  <section class="man" id="man" data-man="bulk-send" data-open="0">
+  <div data-t="s" class="man" id="man" data-man="bulk-send" data-open="0">
     <button class="man-head" type="button" aria-expanded="false" aria-controls="manPanel">
       <span class="man-badge" aria-hidden="true">📖</span>
       <span class="man-ht">
@@ -1193,7 +1194,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
     </button>
     <div class="man-panel" id="manPanel" hidden>
-      <p class="man-h" data-i18n="w_man_steps">4단계 간단 사용법</p>
+      <div data-t="1" class="man-h" data-i18n="w_man_steps">4단계 간단 사용법</div>
       <ol class="man-steps">
         <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n-html="w_man_s2"><b>수신자를 설정합니다.</b> 직접 입력(이름·휴대폰 필수, 직함·이메일·SNS 선택), 체크 선택, 그룹 저장·불러오기, .xlsx/.csv/.tsv/.vcf 업로드, 구글 시트 CSV 주소를 쓸 수 있습니다. 같은 번호는 자동으로 합치고, 이름·번호가 빠지거나 틀린 행은 <b>발송 불가</b>로 표시해 자동 제외합니다. 수신거부(블랙리스트)에 등록한 번호도 「수신거부 제외」로 자동 제외합니다.</span></li>
         <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n-html="w_man_s1"><b>발송 수단을 고릅니다.</b> 5장 카드(피클·문자·카톡·혼합·이메일) 중 하나를 누르고, 카드 안 토글로 요금·한도·장단점을 확인합니다. 유료 수단을 고르면 과금 안내 배지가 뜹니다.</span></li>
@@ -1208,41 +1209,41 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <li data-i18n="w_man_t3">웹은 폰 주소록에 직접 쓰거나 읽을 수 없습니다(아이폰 Safari 등). .vcf 저장·업로드와 안드로이드 Chrome의 「폰 연락처에서 고르기」를 쓰세요.</li>
           <li data-i18n="w_man_t4">명단·그룹·설정은 이 기기 브라우저(localStorage)에만 저장됩니다. 백업은 「현재 명단 CSV로 내보내기」로 하세요.</li>
         </ol>
-        <p data-i18n="w_man_t5">수신동의를 받은 분에게만 보내고, 문자·카톡 끝에 (무료수신거부) 안내를 넣으세요. 광고성 메시지는 (광고) 표기와 080 무료수신거부 번호가 필수이고, 21:00~08:00 야간 발송은 별도 사전 동의가 필요합니다.</p>
+        <div data-t="1" data-i18n="w_man_t5">수신동의를 받은 분에게만 보내고, 문자·카톡 끝에 (무료수신거부) 안내를 넣으세요. 광고성 메시지는 (광고) 표기와 080 무료수신거부 번호가 필수이고, 21:00~08:00 야간 발송은 별도 사전 동의가 필요합니다.</div>
       </div>
-      <p class="man-h" data-i18n="k0124">자주 묻는 질문</p>
+      <div data-t="1" class="man-h" data-i18n="k0124">자주 묻는 질문</div>
       <div class="man-qas">
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="k0125">넣은 명단은 어디에 저장되나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a1">서버가 아니라 이 기기 브라우저(localStorage)에만 저장됩니다. 로그인도 없고 명단이 기기 밖으로 나가지 않습니다. 기기를 바꾸거나 기록을 지우면 사라지니 「현재 명단 CSV로 내보내기」로 꼭 백업하세요.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a1">서버가 아니라 이 기기 브라우저(localStorage)에만 저장됩니다. 로그인도 없고 명단이 기기 밖으로 나가지 않습니다. 기기를 바꾸거나 기록을 지우면 사라지니 「현재 명단 CSV로 내보내기」로 꼭 백업하세요.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q2">자동으로 대량 발송되나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a2">아니요. 서버 없는 정적 페이지라 자동 대량 발송은 할 수 없습니다. 대신 문자 앱 열기(sms:)·메일 앱 열기(mailto:)·피클 비서 요청문 복사·Make·솔라피 연동 CSV로 실제 발송을 돕고, 결과를 직접 기록합니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a2">아니요. 서버 없는 정적 페이지라 자동 대량 발송은 할 수 없습니다. 대신 문자 앱 열기(sms:)·메일 앱 열기(mailto:)·피클 비서 요청문 복사·Make·솔라피 연동 CSV로 실제 발송을 돕고, 결과를 직접 기록합니다.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q3">원하는 시간에 알림은 어떻게 받나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a3">날짜와 시간을 정해 「캘린더 알림(.ics) 받기」를 누르면 정한 시각 10분 전 알림이 담긴 파일이 내려받아집니다. 파일을 열어 캘린더에 추가하면 기기가 알려 줍니다. 이 페이지를 닫은 채로는 알림을 보낼 수 없습니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a3">날짜와 시간을 정해 「캘린더 알림(.ics) 받기」를 누르면 정한 시각 10분 전 알림이 담긴 파일이 내려받아집니다. 파일을 열어 캘린더에 추가하면 기기가 알려 줍니다. 이 페이지를 닫은 채로는 알림을 보낼 수 없습니다.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q4">문자 요금과 하루 한도는 얼마인가요?</span></div>
-          <p class="man-a" data-i18n="w_man_a4">기본 제공 요금제 문자는 0원(MMS 제외 요금제 주의)이고, 과금 전환 시 SMS 22원 · LMS 33~44원 · MMS 110~220원입니다. 하루 500건이 차단 상한이고, FUP는 SKT 200건 / KT·LGU+ 150건, 월 수신처는 SKT 3,000개 / KT·LGU+ 2,000개입니다. 하루 150건 이하 분할 발송을 권장합니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a4">기본 제공 요금제 문자는 0원(MMS 제외 요금제 주의)이고, 과금 전환 시 SMS 22원 · LMS 33~44원 · MMS 110~220원입니다. 하루 500건이 차단 상한이고, FUP는 SKT 200건 / KT·LGU+ 150건, 월 수신처는 SKT 3,000개 / KT·LGU+ 2,000개입니다. 하루 150건 이하 분할 발송을 권장합니다.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q5">발송에 실패하면 어떻게 하나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a5">실패 사유(휴대폰 번호 오류·이메일 없음·MMS 용량 초과·일일 한도 초과·수신거부)와 수정 조언을 보여 줍니다. 「실패 건만 그룹으로 저장」을 누르면 실패_재전송_날짜 그룹이 만들어지고, 불러와 고친 뒤 다시 보낼 수 있습니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a5">실패 사유(휴대폰 번호 오류·이메일 없음·MMS 용량 초과·일일 한도 초과·수신거부)와 수정 조언을 보여 줍니다. 「실패 건만 그룹으로 저장」을 누르면 실패_재전송_날짜 그룹이 만들어지고, 불러와 고친 뒤 다시 보낼 수 있습니다.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q6">광고성 메시지와 야간 발송 규정은 어떻게 되나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a6">「광고성 메시지」를 체크하면 메시지 앞에 (광고) 업체명, 끝에 무료수신거부 080 번호가 자동으로 붙고 그 분량까지 바이트 계산에 합산됩니다. 정보통신망법상 21:00~08:00는 광고성 메시지에 별도 사전 동의가 필요하므로, 광고 체크 상태에서 현재 시각이나 알림 시각이 야간이면 경고 배너가 뜨고 동의 확인 전에는 발송을 시작할 수 없습니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a6">「광고성 메시지」를 체크하면 메시지 앞에 (광고) 업체명, 끝에 무료수신거부 080 번호가 자동으로 붙고 그 분량까지 바이트 계산에 합산됩니다. 정보통신망법상 21:00~08:00는 광고성 메시지에 별도 사전 동의가 필요하므로, 광고 체크 상태에서 현재 시각이나 알림 시각이 야간이면 경고 배너가 뜨고 동의 확인 전에는 발송을 시작할 수 없습니다.</div>
         </div>
         <div class="man-qa">
           <div class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="w_man_q7">같은 번호가 여러 번 들어오거나 수신거부한 번호는 어떻게 되나요?</span></div>
-          <p class="man-a" data-i18n="w_man_a7">같은 휴대폰 번호(하이픈·공백 제거 기준)는 자동으로 합쳐지고 직함·이메일 등 더 많은 정보를 보존합니다. 수신거부(블랙리스트)에 등록한 번호는 번호 추가·CSV 가져오기로 관리할 수 있고, 수신자 목록에 「수신거부 제외」 배지로 표시되며 발송 대상과 통계의 제외 건수에 자동으로 합산됩니다.</p>
+          <div data-t="1" class="man-a" data-i18n="w_man_a7">같은 휴대폰 번호(하이픈·공백 제거 기준)는 자동으로 합쳐지고 직함·이메일 등 더 많은 정보를 보존합니다. 수신거부(블랙리스트)에 등록한 번호는 번호 추가·CSV 가져오기로 관리할 수 있고, 수신자 목록에 「수신거부 제외」 배지로 표시되며 발송 대상과 통계의 제외 건수에 자동으로 합산됩니다.</div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -1273,7 +1274,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -1282,13 +1283,13 @@ footer.pf.ssf-foot{max-width:700px;margin:24px auto 0;padding:18px 14px calc(20p
 .ssf-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
 </style>
 <footer class="pf ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-      <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
     </div>
-    <p class="ssf-extra" data-i18n="k0133">고객 명단과 문구는 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.</p>
+    <div data-t="1" class="ssf-extra" data-i18n="k0133">고객 명단과 문구는 이 기기 브라우저에만 저장되며 서버로 보내지 않습니다.</div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
   </footer>
@@ -3578,7 +3579,7 @@ footer.pf.ssf-foot{max-width:700px;margin:24px auto 0;padding:18px 14px calc(20p
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 

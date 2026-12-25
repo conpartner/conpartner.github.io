@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-wide data-mode="web">
+<html lang="ko" data-wide data-mode="web" style="background:#F2F7FD">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="매장 주소와 업종, 반경만 넣으면 반경 안 경쟁 점포·배후 인구·추정 매출·경쟁력 점수와 실행 처방을 한 화면에서 진단합니다.">
 <meta name="theme-color" content="#F2F7FD">
@@ -61,7 +62,7 @@
   }
 }
 </script>
-<style>
+<style>html{color-scheme:light;background:#F2F7FD}:root{color-scheme:light}
 .related{
   margin:18px 0 0;border:1px dashed var(--line-2);border-radius:16px;
   padding:13px 14px;background:var(--card);
@@ -131,7 +132,7 @@ html:lang(th) body{word-break:normal}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(37,99,235,.3)}
 a:active{opacity:.7}
 button{font-family:inherit;color:inherit}
-h1,h2,h3,h4,p,ul,ol{margin:0}
+h1,h2,h3,h4,div:where([data-t="1"]),ul,ol{margin:0}
 ul,ol{list-style:none;padding:0}
 strong,b{color:var(--ink);font-weight:800}
 :focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:8px}
@@ -339,8 +340,8 @@ html[dir="rtl"] .card{border-left:1px solid var(--line);border-right:4px solid #
 .subtg .tg-head{padding:10px 11px;gap:7px}
 .subtg .tg-t{font-size:.82rem;font-weight:800}
 .subtg .tg-pad{padding:0 11px 12px}
-.subtg p{font-size:.78rem;line-height:1.55;color:var(--muted);margin:0 0 5px}
-.subtg p:last-child{margin-bottom:0}
+.subtg div:where([data-t="1"]){font-size:.78rem;line-height:1.55;color:var(--muted);margin:0 0 5px}
+.subtg div:where([data-t="1"]):last-child{margin-bottom:0}
 .subtg.open{background:#fff}
 .subtg .tg-body{grid-template-rows:0fr;transition:grid-template-rows .22s ease}
 .subtg.open .tg-body{grid-template-rows:1fr}
@@ -529,8 +530,8 @@ html[dir="rtl"] .runmeta .dot{order:0}
 .ck svg{width:13px;height:13px;display:block;color:#fff;opacity:0}
 .chk[aria-checked="true"] .ck{background:var(--mint);border-color:var(--mint)}
 .chk[aria-checked="true"] .ck svg{opacity:1}
-.chk p{font-size:.8rem;line-height:1.5;color:var(--body);margin:0;min-width:0}
-.chk[aria-checked="true"] p{color:var(--muted)}
+.chk div:where([data-t="1"]){font-size:.8rem;line-height:1.5;color:var(--body);margin:0;min-width:0}
+.chk[aria-checked="true"] div:where([data-t="1"]){color:var(--muted)}
 
 /* BEP */
 .bep{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
@@ -555,7 +556,7 @@ html[dir="rtl"] .runmeta .dot{order:0}
   background:#fff;border:1px solid rgba(37,99,235,.4);border-radius:5px;padding:1px 5px;margin:0 4px 2px 0;
   vertical-align:1px;
 }
-.rxt p{font-size:.8rem;line-height:1.55;color:var(--body);margin:0}
+.rxt div:where([data-t="1"]){font-size:.8rem;line-height:1.55;color:var(--body);margin:0}
 
 /* ── 후보 비교 ─────────────────────────────────────────── */
 .cmptop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 0}
@@ -707,7 +708,7 @@ html:lang(ar) .tile .tv,html[dir="rtl"] .tile .tv{text-align:right}
 .man *{box-sizing:border-box}
 .man-wrap{padding:0 16px 2px}
 .man ol,.man ul{list-style:none;margin:0;padding:0}
-.man p{margin:0}
+.man div:where([data-t="1"]){margin:0}
 .man-head{
   width:100%;display:flex;align-items:center;gap:10px;
   padding:11px 13px;margin:0;border:0;background:none;
@@ -1010,11 +1011,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <circle cx="116" cy="126" r="2.4" fill="#F59E0B"/>
       <circle cx="82" cy="140" r="2" fill="#60A5FA"/>
     </svg>
-    <p class="kicker"><i></i>RADIUS MARKET RADAR · 2026</p>
+    <div data-t="1" class="kicker"><i></i>RADIUS MARKET RADAR · 2026</div>
     <h1 class="ttl" data-i18n="appName">상권레이더</h1>
     <svg class="squig" viewBox="0 0 104 9" fill="none" aria-hidden="true"><path d="M1 6.2c9-4 17 3.2 27-.6 9-3.7 16 3.6 26 .2 10-3.3 18 3.4 26 .3 7-2.4 15 1.4 23-.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    <p class="tagline" data-i18n="tagline">매장 주소와 업종, 반경만 넣으면 반경 안 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 한 화면에서 진단합니다.</p>
-    <p class="goal"><b data-i18n="goalLab">목표</b><span data-i18n="goal">내 가게 반경 안 경쟁·인구·매출 흐름을 공공데이터로 1분 만에 점검하고, 살아남는 차별화 전략까지 바로 세우기</span></p>
+    <div data-t="1" class="tagline" data-i18n="tagline">매장 주소와 업종, 반경만 넣으면 반경 안 경쟁 점포·배후 인구·추정 매출·경쟁력 점수를 한 화면에서 진단합니다.</div>
+    <div data-t="1" class="goal"><b data-i18n="goalLab">목표</b><span data-i18n="goal">내 가게 반경 안 경쟁·인구·매출 흐름을 공공데이터로 1분 만에 점검하고, 살아남는 차별화 전략까지 바로 세우기</span></div>
 
     <div class="quick">
       <button class="qbtn" id="qLoc" type="button">
@@ -1042,7 +1043,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <main class="main">
 
     <!-- 입력 카드 -->
-    <section class="card icard" id="icard">
+    <div data-t="s" class="card icard" id="icard">
       <div class="ic-top">
         <h2 class="ic-h" data-i18n="inHead">매장·후보 입지 조건</h2>
         <span class="chip" data-i18n="dataSim">예시/시뮬레이션 데이터</span>
@@ -1093,23 +1094,23 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <button class="btn ghost" id="sampleBtn" type="button" data-i18n="sampleBtn">예시로 채우기</button>
       </div>
 
-      <p class="runmeta" id="runMeta">
+      <div data-t="1" class="runmeta" id="runMeta">
         <span id="rmAddr">구로디지털단지</span><span class="dot"></span>
         <span id="rmInd">카페·디저트</span><span class="dot"></span>
         <span id="rmRad">500m 골목상권</span><span class="dot"></span>
         <span id="rmQ">2026 Q3</span>
-      </p>
-    </section>
+      </div>
+    </div>
 
     <!-- 01 시장 분석 -->
-    <section class="card tg" data-sec="s1">
+    <div data-t="s" class="card tg" data-sec="s1">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-1">
         <span class="tg-idx">01</span>
         <span class="tg-t" data-i18n="t1Head">반경 내 시장 분석</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-1"><div class="tg-in"><div class="tg-pad">
-        <p class="lead" data-i18n="t1Intro">반경 안 총 점포·동종 경쟁·배후 인구·추정 매출을 요약하고, 언제 누가 오는지 보여 줍니다.</p>
+        <div data-t="1" class="lead" data-i18n="t1Intro">반경 안 총 점포·동종 경쟁·배후 인구·추정 매출을 요약하고, 언제 누가 오는지 보여 줍니다.</div>
 
         <div class="tiles">
           <div class="tile">
@@ -1141,7 +1142,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
         <div class="dens-track"><span class="dens-pin" id="densPin" style="left:46%"></span></div>
         <div class="dens-scale"><span data-i18n="scEasy">여유</span><span data-i18n="scMid">보통</span><span data-i18n="scHot">치열</span></div>
-        <p class="note" id="densNote">반경 500m 안 점포 1,240곳 중 동종 86곳입니다.</p>
+        <div data-t="1" class="note" id="densNote">반경 500m 안 점포 1,240곳 중 동종 86곳입니다.</div>
 
         <div class="pillrow">
           <span class="minipill" id="pillFranch">프랜차이즈 <b>18%</b></span>
@@ -1181,10 +1182,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sub-src"><div class="tg-in"><div class="tg-pad">
-            <p data-i18n="srcNow">지금은 예시/시뮬레이션 데이터입니다. 서울 주요 상권 실측 요약과 입력값으로 계산합니다.</p>
-            <p data-i18n="srcBody">표시된 매출은 카드 결제 기반 추정치이며 실제 매출과 다를 수 있습니다. 기준 분기는 화면에 표시된 분기입니다.</p>
-            <p data-i18n="srcNext">2단계에서 상가정보(15012005)·서울 추정매출(15147229)·주민등록인구(15108072)·체류외국인(15149911)을 실시간 연동할 예정입니다.</p>
-            <p data-i18n="srcOutside">서울 외 지역은 업종 표본을 축소해 추정하므로 참고용으로만 봐 주세요.</p>
+            <div data-t="1" data-i18n="srcNow">지금은 예시/시뮬레이션 데이터입니다. 서울 주요 상권 실측 요약과 입력값으로 계산합니다.</div>
+            <div data-t="1" data-i18n="srcBody">표시된 매출은 카드 결제 기반 추정치이며 실제 매출과 다를 수 있습니다. 기준 분기는 화면에 표시된 분기입니다.</div>
+            <div data-t="1" data-i18n="srcNext">2단계에서 상가정보(15012005)·서울 추정매출(15147229)·주민등록인구(15108072)·체류외국인(15149911)을 실시간 연동할 예정입니다.</div>
+            <div data-t="1" data-i18n="srcOutside">서울 외 지역은 업종 표본을 축소해 추정하므로 참고용으로만 봐 주세요.</div>
           </div></div></div>
         </div>
 
@@ -1194,7 +1195,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
           </button>
           <div class="tg-body" id="sub-surv"><div class="tg-in"><div class="tg-pad">
-            <p data-i18n="surIntro">전국 어디서든 주소·동 이름만으로 개업·폐업·생존율을 예시 데이터로 계산합니다. 반경 안 동종 점포가 20곳 미만이면 행정동·시군구 기준으로 넓혀 보여 줍니다.</p>
+            <div data-t="1" data-i18n="surIntro">전국 어디서든 주소·동 이름만으로 개업·폐업·생존율을 예시 데이터로 계산합니다. 반경 안 동종 점포가 20곳 미만이면 행정동·시군구 기준으로 넓혀 보여 줍니다.</div>
             <div class="surgrid">
               <div class="surcell"><span class="sk" data-i18n="surOpen">개업 수</span><span class="sv"><b id="surOpenV">42</b><i data-i18n="uStore">곳</i></span><span class="ss" data-i18n="surOpenSub">최근 12개월 신규</span></div>
               <div class="surcell"><span class="sk" data-i18n="surClose">폐업 수</span><span class="sv"><b id="surCloseV">33</b><i data-i18n="uStore">곳</i></span><span class="ss" data-i18n="surCloseSub">최근 12개월 폐업</span></div>
@@ -1202,31 +1203,31 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
               <div class="surcell"><span class="sk" data-i18n="surRate">3년 생존율</span><span class="sv"><b id="surRateV">61</b><i>%</i></span><span class="ss" data-i18n="surRateSub">인허가 3년 경과 후 영업</span></div>
               <div class="surcell"><span class="sk" data-i18n="surMed">영업기간 중위값</span><span class="sv"><b id="surMedV">4년 2개월</b></span><span class="ss" data-i18n="surMedSub">개업부터 폐업까지</span></div>
             </div>
-            <p class="surunit" id="surUnitLine">기준 단위: 반경 500m</p>
+            <div data-t="1" class="surunit" id="surUnitLine">기준 단위: 반경 500m</div>
             <div class="sursrc">
               <div class="srcline"><span class="srk" data-i18n="surReg">지역 데이터</span><span class="srv" id="surSrcReg">—</span></div>
             </div>
-            <p data-i18n="srcOC">개·폐업 · 행안부 15154916 + 식약처 15107371</p>
+            <div data-t="1" data-i18n="srcOC">개·폐업 · 행안부 15154916 + 식약처 15107371</div>
             <a class="s365" id="s365Link" href="https://bigdata.sbiz.or.kr/#/hotplace/gis" target="_blank" rel="noopener">
               <span data-i18n="s365Btn">소상공인365 행정동 분석 열기</span>
               <svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 9 9 3M4.6 3H9v4.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <p id="s365NoteP" data-i18n="s365Note">소상공인365에서 행정동 단위 매출·유동인구를 확인할 수 있습니다. 원천 수치는 재가공하지 않고 새 창으로 연결합니다.</p>
-            <p data-i18n="surNote">표시한 개·폐업·생존율은 예시/시뮬레이션 값이며, 2단계에서 실제 공공데이터 배치 집계로 바뀝니다.</p>
+            <div data-t="1" id="s365NoteP" data-i18n="s365Note">소상공인365에서 행정동 단위 매출·유동인구를 확인할 수 있습니다. 원천 수치는 재가공하지 않고 새 창으로 연결합니다.</div>
+            <div data-t="1" data-i18n="surNote">표시한 개·폐업·생존율은 예시/시뮬레이션 값이며, 2단계에서 실제 공공데이터 배치 집계로 바뀝니다.</div>
           </div></div></div>
         </div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- 02 경쟁력 진단 -->
-    <section class="card tg" data-sec="s2">
+    <div data-t="s" class="card tg" data-sec="s2">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-2">
         <span class="tg-idx">02</span>
         <span class="tg-t" data-i18n="t2Head">우리 가게 경쟁력 진단</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-2"><div class="tg-in"><div class="tg-pad">
-        <p class="lead" data-i18n="t2Intro">상권 데이터와 입력한 조건, 자가 체크 4문항을 교차해 100점 만점으로 진단합니다.</p>
+        <div data-t="1" class="lead" data-i18n="t2Intro">상권 데이터와 입력한 조건, 자가 체크 4문항을 교차해 100점 만점으로 진단합니다.</div>
 
         <div class="scoretop">
           <div class="scorering">
@@ -1266,7 +1267,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 
         <div class="sub-h"><h3 data-i18n="chkHead">자가 체크 4문항</h3></div>
         <div class="chks" id="chks"></div>
-        <p class="note" data-i18n="checkHint">항목을 눌러 체크하면 온라인·확장 점수에 바로 반영됩니다.</p>
+        <div data-t="1" class="note" data-i18n="checkHint">항목을 눌러 체크하면 온라인·확장 점수에 바로 반영됩니다.</div>
 
         <div class="bep">
           <div class="bepbox">
@@ -1286,39 +1287,39 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <ol class="rxlist" id="rxList"></ol>
         </div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- 03 후보 입지 비교 -->
-    <section class="card tg" data-sec="s3">
+    <div data-t="s" class="card tg" data-sec="s3">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-3">
         <span class="tg-idx">03</span>
         <span class="tg-t" data-i18n="t3Head">후보 입지 비교</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-3"><div class="tg-in"><div class="tg-pad">
-        <p class="lead" data-i18n="t3Intro">최대 3곳까지 저장해 경쟁 점포·배후 인구·종합 점수를 나란히 비교합니다.</p>
+        <div data-t="1" class="lead" data-i18n="t3Intro">최대 3곳까지 저장해 경쟁 점포·배후 인구·종합 점수를 나란히 비교합니다.</div>
         <div class="cmptop">
           <button class="btn sm" id="cmpSave" type="button" data-i18n="cmpSave">이 분석 저장</button>
           <span class="note" id="cmpCount" style="margin:0">0 / 3</span>
         </div>
         <div id="cmpBox">
           <div class="cmpwrap" id="cmpWrap" hidden></div>
-          <p class="cmpempty" id="cmpEmpty" data-i18n="cmpEmpty">저장한 후보가 없습니다. 위 조건으로 분석한 뒤 ‘이 분석 저장’을 누르세요.</p>
+          <div data-t="1" class="cmpempty" id="cmpEmpty" data-i18n="cmpEmpty">저장한 후보가 없습니다. 위 조건으로 분석한 뒤 ‘이 분석 저장’을 누르세요.</div>
         </div>
-        <p class="note" data-i18n="cmpNote">저장한 후보는 이 화면의 저장소에 남습니다. ‘불러오기’를 누르면 그 조건으로 다시 분석합니다.</p>
+        <div data-t="1" class="note" data-i18n="cmpNote">저장한 후보는 이 화면의 저장소에 남습니다. ‘불러오기’를 누르면 그 조건으로 다시 분석합니다.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- 04 맞춤 연계 -->
-    <section class="card tg" data-sec="s4">
+    <div data-t="s" class="card tg" data-sec="s4">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="sec-4">
         <span class="tg-idx">04</span>
         <span class="tg-t" data-i18n="t4Head">맞춤 연계 솔루션</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="sec-4"><div class="tg-in"><div class="tg-pad">
-        <p class="lead" data-i18n="t4Intro">진단에서 약한 항목에 맞는 상상 스튜디오 도구와 지원금을 바로 연결합니다.</p>
-        <p class="why" id="whyLine">가장 약한 항목은 가격·객단가입니다. 지출일기로 원가부터 확인하세요.</p>
+        <div data-t="1" class="lead" data-i18n="t4Intro">진단에서 약한 항목에 맞는 상상 스튜디오 도구와 지원금을 바로 연결합니다.</div>
+        <div data-t="1" class="why" id="whyLine">가장 약한 항목은 가격·객단가입니다. 지출일기로 원가부터 확인하세요.</div>
         <div class="sols">
           <a class="sol" href="https://conpartner.github.io/expense-diary.html?utm_source=market-radar" target="_blank" rel="noopener">
             <span class="sol-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
@@ -1347,11 +1348,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <span class="fac-ar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
         </a>
       </div></div></div>
-    </section>
+    </div>
 
   </main>
 
-  <section class="monetize">
+  <div data-t="s" class="monetize">
     <a class="mcard" href="https://conpartner.github.io/picks.html?utm_source=market-radar" target="_blank" rel="noopener">
       <span class="mc-ic a" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.2a4.6 4.6 0 0 0 6.5 0l1.6-1.6a4.6 4.6 0 1 0-6.5-6.5l-1 1"/><path d="M14 10.8a4.6 4.6 0 0 0-6.5 0l-1.6 1.6a4.6 4.6 0 1 0 6.5 6.5l1-1"/></svg>
@@ -1373,10 +1374,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <span class="mc-k" data-i18n="mcDiag">무료 15분 진단</span>
       <span class="mc-d" data-i18n="mcDiagD">이 리포트로 진단받기</span>
     </a>
-  </section>
+  </div>
 
 <!-- man:start radar -->
-    <section class="man" data-man="radar" data-open="0" aria-labelledby="wmanPanel-radarT">
+    <div data-t="s" class="man" data-man="radar" data-open="0" aria-labelledby="wmanPanel-radarT">
       <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-radar">
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
@@ -1386,33 +1387,33 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="man-panel" id="wmanPanel-radar" hidden>
-        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <div data-t="1" class="man-h" data-i18n="manStepH">3단계 간단 사용법</div>
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="radar_s1">매장 주소(또는 동 이름)와 업종, 반경을 넣습니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="radar_s2">「이 조건으로 분석」을 누르면 시장 분석·경쟁력 진단·후보 입지 비교가 나옵니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="radar_s3">결과가 마음에 들면 「이 분석 저장」으로 남겨 두고, 후보 입지를 바꿔 다시 비교합니다.</span></li>
         </ol>
-        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div data-t="1" class="man-h" data-i18n="manQH">자주 묻는 질문</div>
         <div class="man-qas">
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="radar_q1">어떤 자료로 분석하나요?</span></p>
-            <p class="man-a" data-i18n="radar_a1">상권·업종 정보와 인구 자료를 조합한 예시 자료입니다. 실제 매출 자료가 아니니 참고용으로 보세요.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="radar_q1">어떤 자료로 분석하나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="radar_a1">상권·업종 정보와 인구 자료를 조합한 예시 자료입니다. 실제 매출 자료가 아니니 참고용으로 보세요.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="radar_q2">저장한 분석은 어디에 남나요?</span></p>
-            <p class="man-a" data-i18n="radar_a2">이 기기 브라우저에 저장됩니다. 같은 기기에서 다시 열면 그대로 있습니다.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="radar_q2">저장한 분석은 어디에 남나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="radar_a2">이 기기 브라우저에 저장됩니다. 같은 기기에서 다시 열면 그대로 있습니다.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
-            <p class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></p>
-            <p class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 <!-- man:end radar -->
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -1443,7 +1444,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -1451,14 +1452,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .foot.ssf-foot .fnote{margin:6px 0 0;text-align:center}
 </style>
 <footer class="foot ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-      <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
     </div>
-    <p class="fnote" data-i18n="footNote">상권레이더 · 반경 상권·경쟁력 진단. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다. 표시 수치는 예시/시뮬레이션 데이터입니다.</p>
-    <p class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+    <div data-t="1" class="fnote" data-i18n="footNote">상권레이더 · 반경 상권·경쟁력 진단. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다. 표시 수치는 예시/시뮬레이션 데이터입니다.</div>
+    <div data-t="1" class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
   <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
@@ -1508,7 +1509,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   })();</script>
   <!-- vlog-2-13:end -->
   </footer>
-  <section class="related" aria-label="함께 쓰면 좋은 도구">
+  <div data-t="s" class="related" aria-label="함께 쓰면 좋은 도구">
     <span class="rel-t">함께 쓰면 좋은 상상 스튜디오 도구</span>
     <div class="rel-links">
       <a href="expense-diary.html">지출일기</a>
@@ -1517,7 +1518,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <a href="diagnosis.html">무료 15분 진단</a>
       <a href="picks.html">공동구매</a>
     </div>
-  </section>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4113,7 +4114,7 @@ function renderScore(){
   for(var c = 0; c < 4; c++){
     ch += '<button class="chk" type="button" role="checkbox" aria-checked="' + (chk[c] ? 'true' : 'false') + '" data-c="' + c + '">' +
       '<span class="ck" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.4 4.8 9l5-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
-      '<p>' + esc(t('chk' + (c+1))) + '</p></button>';
+      '<div data-t="1">' + esc(t('chk' + (c+1))) + '</div></button>';
   }
   $('chks').innerHTML = ch;
   var btns = $('chks').querySelectorAll('.chk');
@@ -4156,7 +4157,7 @@ function renderRx(){
   var html = '';
   rows.forEach(function(rw, n){
     html += '<li><span class="rxnum">' + (n + 1) + '</span><span class="rxt">' +
-      '<span class="rxk">' + esc(t(AX_LABEL[rw.i])) + '</span><p>' + esc(rw.text) + '</p></span></li>';
+      '<span class="rxk">' + esc(t(AX_LABEL[rw.i])) + '</span><div data-t="1">' + esc(rw.text) + '</div></span></li>';
   });
   $('rxList').innerHTML = html;
 }
@@ -4945,7 +4946,7 @@ else init();
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 

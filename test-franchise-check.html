@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-mode="web">
+<html lang="ko" data-mode="web" style="background:#F4F7FB">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>프랜차이즈·창업 정보공개서 팩트체크 (테스트) — 상상 스튜디오</title>
 <meta name="description" content="브랜드명·지역·매장 평수만 넣으면 가맹점·직영점 수, 지역별 연평균 매출 범위, 3.3㎡당 평균 매출과 계약 전 서면 체크리스트를 한 화면에서 확인합니다. 샘플 데이터로 동작을 확인하는 테스트 버전입니다.">
@@ -9,7 +10,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#F4F7FB">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
-<style>
+<style>html{color-scheme:light;background:#F4F7FB}:root{color-scheme:light}
 :root{
   --paper:#F4F7FB;
   --paper-2:#E8EEF7;
@@ -44,7 +45,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
-p{margin:0}
+div:where([data-t="1"]){margin:0}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,78,216,.35)}
 a:active{opacity:.7}
 table{border-collapse:collapse;width:100%}
@@ -172,7 +173,7 @@ select.inp{
 .big{font-size:1.42rem;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .big small{font-size:.72rem;font-weight:800;color:var(--muted);margin-left:3px}
 .kv{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;padding:3px 0;border-top:1px dashed var(--line)}
-.kv:first-of-type{border-top:0}
+.kv:first-of-type,.kv:not(div:not([data-t])~.kv){border-top:0}
 .kv b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
 .bar{position:relative;height:12px;border-radius:999px;background:var(--paper-2);margin:12px 0 20px}
 .bar .fill{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#BFD3FF,#3B6FE0)}
@@ -253,7 +254,7 @@ ul{list-style:none;padding-left:0}
 .tg.open .tg-body{grid-template-rows:1fr}
 .tg-in{overflow:hidden;min-height:0}
 .tg-pad{padding:2px 2px 14px;font-size:.86rem}
-.tg-pad p + p{margin-top:8px}
+.tg-pad div:where([data-t="1"]) + div:where([data-t="1"]){margin-top:8px}
 .tg-pad ul{margin:6px 0 0;padding-left:18px}
 .tg-pad li{margin:3px 0}
 .tg-pad h4{font-size:.86rem;margin:12px 0 4px}
@@ -266,7 +267,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--soft);border-radiu
 /* ── 푸터 ─────────────────────────────── */
 footer{margin:24px 0 0;padding:18px 6px 0;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 footer .fbrand{font-weight:800;color:var(--body)}
-footer p + p{margin-top:5px}
+footer div:where([data-t="1"]) + div:where([data-t="1"]){margin-top:5px}
 .toplink{
   position:fixed;right:12px;bottom:14px;z-index:90;width:42px;height:42px;border-radius:50%;
   border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:1rem;font-weight:900;
@@ -331,15 +332,15 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <header class="hero">
     <span class="kicker">FRANCHISE FACT CHECK · TEST</span>
     <h1>프랜차이즈 · 창업 정보공개서 팩트체크</h1>
-    <p class="tagline">브랜드명과 지역, 매장 평수만 넣으면 가맹점·직영점 수, 지역별 연평균 매출 범위, 면적(3.3㎡)당 평균 매출을 한 화면에서 비교합니다. 계약 전에 서면으로 받아야 할 것도 같이 점검합니다.</p>
-    <p class="goal"><b>목표</b><span>영업 말에 기대어 계약하기 전에, 숫자와 서류로 한 번 더 확인하기</span></p>
+    <div data-t="1" class="tagline">브랜드명과 지역, 매장 평수만 넣으면 가맹점·직영점 수, 지역별 연평균 매출 범위, 면적(3.3㎡)당 평균 매출을 한 화면에서 비교합니다. 계약 전에 서면으로 받아야 할 것도 같이 점검합니다.</div>
+    <div data-t="1" class="goal"><b>목표</b><span>영업 말에 기대어 계약하기 전에, 숫자와 서류로 한 번 더 확인하기</span></div>
     <div class="notice">
       <b>테스트 버전입니다.</b> 여기 보이는 브랜드는 도구 동작을 확인하기 위한 <b>샘플(가상) 8종</b>이고 매출 수치도 실제 브랜드의 값이 아닙니다. 실제 계약 전에는 공정거래위원회 가맹사업정보제공시스템(<a href="https://franchise.ftc.go.kr" target="_blank" rel="noopener">franchise.ftc.go.kr</a>)에서 해당 브랜드의 <b>정보공개서 원문</b>을 반드시 확인하세요.
     </div>
   </header>
 
   <main>
-    <section class="card" id="searchCard">
+    <div data-t="s" class="card" id="searchCard">
       <div class="card-h">
         <h2>1. 브랜드 · 지역 · 평수 넣기</h2>
         <span class="hint">입력하면 바로 계산됩니다</span>
@@ -370,41 +371,41 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <button class="btn" id="runBtn" type="button">3초 비교하기</button>
         <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
       </div>
-    </section>
+    </div>
 
-    <section class="card" id="resultCard">
+    <div data-t="s" class="card" id="resultCard">
       <div class="card-h">
         <h2>2. 비교 결과</h2>
         <span class="hint" id="resultHint">샘플 데이터 기준</span>
       </div>
       <div id="resultBody" class="result" aria-live="polite"></div>
-    </section>
+    </div>
 
-    <section class="card" id="compareCard">
+    <div data-t="s" class="card" id="compareCard">
       <div class="card-h">
         <h2>3. 같은 업종과 나란히 비교</h2>
         <span class="hint" id="compareHint">선택한 브랜드 강조</span>
       </div>
       <div id="compareBody"></div>
-    </section>
+    </div>
 
-    <section class="card" id="checkCard">
+    <div data-t="s" class="card" id="checkCard">
       <div class="card-h">
         <h2>4. 계약 전 서면 체크리스트</h2>
         <span class="hint" id="chkCount">0 / 8</span>
       </div>
-      <p class="sub">말로 들은 내용은 서면이 아닙니다. 아래 8가지를 서면으로 받아 두면 나중에 다투지 않습니다.</p>
+      <div data-t="1" class="sub">말로 들은 내용은 서면이 아닙니다. 아래 8가지를 서면으로 받아 두면 나중에 다투지 않습니다.</div>
       <div class="progress" aria-hidden="true"><i id="chkBar"></i></div>
       <div class="chk" id="chkList"></div>
-      <p class="pnote" id="chkNote"></p>
-    </section>
+      <div data-t="1" class="pnote" id="chkNote"></div>
+    </div>
 
-    <section class="card" id="dataCard">
+    <div data-t="s" class="card" id="dataCard">
       <div class="card-h">
         <h2>5. 내장 샘플 데이터 8종</h2>
         <span class="hint">전국 기준 · 만원</span>
       </div>
-      <p class="sub">아래는 화면 동작을 확인하기 위한 가상 브랜드의 샘플 값입니다. 공정위 정보공개서의 실제 값이 아닙니다.</p>
+      <div data-t="1" class="sub">아래는 화면 동작을 확인하기 위한 가상 브랜드의 샘플 값입니다. 공정위 정보공개서의 실제 값이 아닙니다.</div>
       <div class="tbl-wrap">
         <table class="data" id="dataTable">
           <thead>
@@ -416,11 +417,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <tbody id="dataBody"></tbody>
         </table>
       </div>
-      <p class="scroll-hint">표는 손가락으로 옆으로 밀면 전체 열이 보입니다.</p>
-      <p class="pnote" style="margin-top:8px">단위 만원 · 하단/상단은 같은 브랜드 가맹점의 하위·상위 구간을 뜻하는 샘플 표현입니다.</p>
-    </section>
+      <div data-t="1" class="scroll-hint">표는 손가락으로 옆으로 밀면 전체 열이 보입니다.</div>
+      <div data-t="1" class="pnote" style="margin-top:8px">단위 만원 · 하단/상단은 같은 브랜드 가맹점의 하위·상위 구간을 뜻하는 샘플 표현입니다.</div>
+    </div>
 
-    <section class="card" id="guideCard">
+    <div data-t="s" class="card" id="guideCard">
       <div class="card-h"><h2>6. 안내와 자주 묻는 질문</h2></div>
 
       <div class="tg" data-sec="g1">
@@ -429,8 +430,8 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <span class="tg-t">이 화면이 보여 주는 숫자</span>
         </button>
         <div class="tg-body" id="sec-g1"><div class="tg-in"><div class="tg-pad">
-          <p>선택한 브랜드의 규모(가맹점·직영점), 해당 지역의 연평균 매출 범위, 3.3㎡당 연매출을 한 번에 계산합니다.</p>
-          <p>지역을 바꾸면 지역 계수만큼 매출 범위가 다시 계산되고, 평수를 바꾸면 면적당 매출에 내 평수를 곱해 내 매장 기준 추정 연매출을 보여 줍니다. 추정값은 참고용이며 매출을 보장하지 않습니다.</p>
+          <div data-t="1">선택한 브랜드의 규모(가맹점·직영점), 해당 지역의 연평균 매출 범위, 3.3㎡당 연매출을 한 번에 계산합니다.</div>
+          <div data-t="1">지역을 바꾸면 지역 계수만큼 매출 범위가 다시 계산되고, 평수를 바꾸면 면적당 매출에 내 평수를 곱해 내 매장 기준 추정 연매출을 보여 줍니다. 추정값은 참고용이며 매출을 보장하지 않습니다.</div>
         </div></div></div>
       </div>
 
@@ -440,9 +441,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <span class="tg-t">숫자의 출처와 한계</span>
         </button>
         <div class="tg-body" id="sec-g2"><div class="tg-in"><div class="tg-pad">
-          <p><b>지금 보이는 수치는 샘플입니다.</b> 브랜드 8종과 매출 값은 화면과 계산 로직을 확인하기 위해 만든 가상 데이터이며, 어느 실제 가맹본부의 정보공개서 값도 아닙니다.</p>
-          <p>실제 서비스에서는 아래 두 공공데이터를 연결해 같은 화면을 그대로 씁니다. 공정위 데이터는 정보공개서를 기반으로 하므로, 브랜드명을 넣으면 등록된 가맹본부의 최근 사업연도 값이 내려옵니다. 다만 공개되는 값은 대부분 <b>범위(하단값·상단값)</b>이며, 지점별 실제 매출은 공개되지 않습니다.</p>
-          <p>따라서 이 화면의 숫자는 “계약 검토의 출발점”이고, 최종 확인은 정보공개서 원문과 인근 가맹점 현황 문서로 해야 합니다.</p>
+          <div data-t="1"><b>지금 보이는 수치는 샘플입니다.</b> 브랜드 8종과 매출 값은 화면과 계산 로직을 확인하기 위해 만든 가상 데이터이며, 어느 실제 가맹본부의 정보공개서 값도 아닙니다.</div>
+          <div data-t="1">실제 서비스에서는 아래 두 공공데이터를 연결해 같은 화면을 그대로 씁니다. 공정위 데이터는 정보공개서를 기반으로 하므로, 브랜드명을 넣으면 등록된 가맹본부의 최근 사업연도 값이 내려옵니다. 다만 공개되는 값은 대부분 <b>범위(하단값·상단값)</b>이며, 지점별 실제 매출은 공개되지 않습니다.</div>
+          <div data-t="1">따라서 이 화면의 숫자는 “계약 검토의 출발점”이고, 최종 확인은 정보공개서 원문과 인근 가맹점 현황 문서로 해야 합니다.</div>
         </div></div></div>
       </div>
 
@@ -453,7 +454,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <span class="tg-meta">3종</span>
         </button>
         <div class="tg-body" id="sec-g3"><div class="tg-in"><div class="tg-pad">
-          <p>같은 화면을 실제 데이터로 채울 때 쓰는 API와, 화면 항목이 어느 필드에서 오는지 정리했습니다.</p>
+          <div data-t="1">같은 화면을 실제 데이터로 채울 때 쓰는 API와, 화면 항목이 어느 필드에서 오는지 정리했습니다.</div>
           <h4>공정위 페어데이터 · 브랜드별 가맹점/직영점 집계 및 평균매출 (15143710)</h4>
           <table>
             <tr><th>화면 항목</th><th>API 필드</th></tr>
@@ -466,10 +467,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <tr><td>심사 상태</td><td><code>frchInfoPblcnSrvySttusNm</code></td></tr>
           </table>
           <h4>공정위 페어데이터 · 브랜드 지역별 가맹점 평균 매출액 (15143709)</h4>
-          <p>가맹점 단위 값으로, <code>가맹점지역명</code> · <code>직전사업년도매출금액5분위값</code> · <code>가맹점면적범위값</code> · <code>면적단위매출금액5분위값</code>을 받아 지역 분포와 면적 구간별 비교에 씁니다. 개별 가맹점은 가명 처리된 주소와 계약일자로만 표시됩니다.</p>
+          <div data-t="1">가맹점 단위 값으로, <code>가맹점지역명</code> · <code>직전사업년도매출금액5분위값</code> · <code>가맹점면적범위값</code> · <code>면적단위매출금액5분위값</code>을 받아 지역 분포와 면적 구간별 비교에 씁니다. 개별 가맹점은 가명 처리된 주소와 계약일자로만 표시됩니다.</div>
           <h4>소상공인시장진흥공단 · 상가(상권)정보 (15012005)</h4>
-          <p>같은 상권에 경쟁 점포가 몇 곳인지 볼 때 씁니다. <code>bizesNm</code> · <code>indsMclsNm</code> · <code>indsSclsNm</code> · <code>signguNm</code> · <code>adongNm</code> · <code>lon</code> · <code>lat</code> 필드로 업종·행정동·반경 조회가 가능합니다.</p>
-          <p>세 API 모두 공공데이터포털에서 활용신청 후 발급받은 인증키가 필요합니다. 이 테스트 화면은 키 없이 동작하도록 샘플 데이터를 내장했습니다.</p>
+          <div data-t="1">같은 상권에 경쟁 점포가 몇 곳인지 볼 때 씁니다. <code>bizesNm</code> · <code>indsMclsNm</code> · <code>indsSclsNm</code> · <code>signguNm</code> · <code>adongNm</code> · <code>lon</code> · <code>lat</code> 필드로 업종·행정동·반경 조회가 가능합니다.</div>
+          <div data-t="1">세 API 모두 공공데이터포털에서 활용신청 후 발급받은 인증키가 필요합니다. 이 테스트 화면은 키 없이 동작하도록 샘플 데이터를 내장했습니다.</div>
         </div></div></div>
       </div>
 
@@ -487,7 +488,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <tr><td>영업지역(반경·행정동)의 계약서 기재, 갱신 시 합의, 영업지역 안 추가 출점 금지</td><td>제12조의4</td></tr>
             <tr><td>가맹금은 예치기관 예치</td><td>제6조의5</td></tr>
           </table>
-          <p>이 화면은 법률 자문이 아닙니다. 계약서 검토는 가맹거래사나 변호사에게 맡기세요.</p>
+          <div data-t="1">이 화면은 법률 자문이 아닙니다. 계약서 검토는 가맹거래사나 변호사에게 맡기세요.</div>
         </div></div></div>
       </div>
 
@@ -499,18 +500,18 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </button>
         <div class="tg-body" id="sec-g5"><div class="tg-in"><div class="tg-pad">
           <h4>샘플에 없는 브랜드를 넣으면 왜 결과가 안 나오나요</h4>
-          <p>지금은 샘플 8종만 내장되어 있습니다. 실제 서비스에서는 공정위 API를 조회해 등록된 브랜드라면 결과가 나옵니다. 지금은 업종 이름으로 검색하면 같은 업종 샘플과 함께 대략의 범위를 볼 수 있습니다.</p>
+          <div data-t="1">지금은 샘플 8종만 내장되어 있습니다. 실제 서비스에서는 공정위 API를 조회해 등록된 브랜드라면 결과가 나옵니다. 지금은 업종 이름으로 검색하면 같은 업종 샘플과 함께 대략의 범위를 볼 수 있습니다.</div>
           <h4>연평균 매출이 실제 우리 가게 매출인가요</h4>
-          <p>아닙니다. 정보공개서에 공개되는 값은 가맹점들의 범위 값입니다. 같은 브랜드라도 상권과 면적에 따라 차이가 커서, 내 매장의 예상 매출로 그대로 쓸 수 없습니다.</p>
+          <div data-t="1">아닙니다. 정보공개서에 공개되는 값은 가맹점들의 범위 값입니다. 같은 브랜드라도 상권과 면적에 따라 차이가 커서, 내 매장의 예상 매출로 그대로 쓸 수 없습니다.</div>
           <h4>직영점 수는 왜 보나요</h4>
-          <p>직영점이 있으면 본부가 직접 매장을 운영해 본 것입니다. 직영점이 0이면 본부의 매장 운영 경험을 서면으로 확인하세요. 정보공개서 등록 요건에도 직영점 운영 실적이 걸려 있습니다.</p>
+          <div data-t="1">직영점이 있으면 본부가 직접 매장을 운영해 본 것입니다. 직영점이 0이면 본부의 매장 운영 경험을 서면으로 확인하세요. 정보공개서 등록 요건에도 직영점 운영 실적이 걸려 있습니다.</div>
           <h4>3.3㎡당 매출은 어떻게 쓰나요</h4>
-          <p>면적이 다른 매장끼리 비교할 때 씁니다. 내 평수를 곱하면 내 면적 기준의 대략적인 연매출 규모를 가늠할 수 있습니다.</p>
+          <div data-t="1">면적이 다른 매장끼리 비교할 때 씁니다. 내 평수를 곱하면 내 면적 기준의 대략적인 연매출 규모를 가늠할 수 있습니다.</div>
           <h4>숫자가 좋게 나오면 계약해도 되나요</h4>
-          <p>아닙니다. 이 화면은 계약 전에 물어볼 것을 정리해 주는 도구입니다. 정보공개서 원문, 인근 가맹점 현황 문서, 예상매출액 산출 근거를 받고 14일을 둔 뒤에 판단하세요.</p>
+          <div data-t="1">아닙니다. 이 화면은 계약 전에 물어볼 것을 정리해 주는 도구입니다. 정보공개서 원문, 인근 가맹점 현황 문서, 예상매출액 산출 근거를 받고 14일을 둔 뒤에 판단하세요.</div>
         </div></div></div>
       </div>
-    </section>
+    </div>
   </main>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
@@ -535,9 +536,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </a>
 <!-- picks-cta-line:end -->
   <footer>
-    <p class="fbrand">상상 스튜디오 (Sangsang Studio) · Think and imagine.</p>
-    <p>테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></p>
-    <p>이 화면의 수치는 샘플이며, 실제 정보공개서 확인을 대신하지 않습니다.</p>
+    <div data-t="1" class="fbrand">상상 스튜디오 (Sangsang Studio) · Think and imagine.</div>
+    <div data-t="1">테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></div>
+    <div data-t="1">이 화면의 수치는 샘플이며, 실제 정보공개서 확인을 대신하지 않습니다.</div>
   <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
   <style id="vlog-2-13-css">
   /* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
@@ -853,21 +854,21 @@ if (typeof module !== "undefined" && module.exports){
 
     body.innerHTML =
       '<div class="rbox lead">' +
-        '<p class="r-t">선택한 브랜드</p>' +
-        '<p class="brand-name">' + brand.brand + '</p>' +
-        '<p class="brand-sub">' + brand.hq + ' · ' + brand.cat + ' · ' + brand.review + '</p>' +
+        '<div data-t="1" class="r-t">선택한 브랜드</div>' +
+        '<div data-t="1" class="brand-name">' + brand.brand + '</div>' +
+        '<div data-t="1" class="brand-sub">' + brand.hq + ' · ' + brand.cat + ' · ' + brand.review + '</div>' +
         '<div class="stats">' +
           '<div class="stat"><b>' + fmt(d.stores.fr) + '</b><span>가맹점</span></div>' +
           '<div class="stat"><b>' + fmt(d.stores.dir) + '</b><span>직영점</span></div>' +
           '<div class="stat"><b>' + fmt(d.stores.all) + '</b><span>전체 매장</span></div>' +
         '</div>' +
-        '<p class="pnote" style="margin-top:8px">' + d.regionKey + ' 기준 · 직영 비율 ' +
-          (d.stores.all ? (d.stores.dir / d.stores.all * 100).toFixed(1) : "0.0") + '%</p>' +
+        '<div data-t="1" class="pnote" style="margin-top:8px">' + d.regionKey + ' 기준 · 직영 비율 ' +
+          (d.stores.all ? (d.stores.dir / d.stores.all * 100).toFixed(1) : "0.0") + '%</div>' +
       '</div>' +
 
       '<div class="rbox">' +
-        '<p class="r-t">' + d.regionKey + ' 연평균 매출 (만원)</p>' +
-        '<p class="big">' + fmt(d.avg[0]) + ' ~ ' + fmt(d.avg[1]) + '<small>만원</small></p>' +
+        '<div data-t="1" class="r-t">' + d.regionKey + ' 연평균 매출 (만원)</div>' +
+        '<div data-t="1" class="big">' + fmt(d.avg[0]) + ' ~ ' + fmt(d.avg[1]) + '<small>만원</small></div>' +
         '<div class="bar" role="img" aria-label="연평균 매출 범위 막대">' +
           '<span class="fill" style="left:' + pct(d.avg[0]) + '%;width:' + Math.max(2, pct(d.avg[1]) - pct(d.avg[0])) + '%"></span>' +
           '<span class="mk" style="left:' + pct(d.avg[0]) + '%"></span>' +
@@ -881,15 +882,15 @@ if (typeof module !== "undefined" && module.exports){
       '</div>' +
 
       '<div class="rbox">' +
-        '<p class="r-t">면적(3.3㎡)당 연매출 (만원)</p>' +
-        '<p class="big">' + fmt(d.area[0]) + ' ~ ' + fmt(d.area[1]) + '<small>/3.3㎡</small></p>' +
+        '<div data-t="1" class="r-t">면적(3.3㎡)당 연매출 (만원)</div>' +
+        '<div data-t="1" class="big">' + fmt(d.area[0]) + ' ~ ' + fmt(d.area[1]) + '<small>/3.3㎡</small></div>' +
         '<div class="kv"><span>내 매장 ' + (Number.isInteger(pyeong) ? pyeong : pyeong.toFixed(1)) + '평 환산</span><b>' + fmt(d.estAnnual[0]) + ' ~ ' + fmt(d.estAnnual[1]) + '만원</b></div>' +
         '<div class="kv"><span>월 환산</span><b>' + fmt(d.estMonthly[0]) + ' ~ ' + fmt(d.estMonthly[1]) + '만원</b></div>' +
-        '<p class="pnote" style="margin-top:7px">면적당 매출에 내 평수를 곱한 참고값입니다. 매출을 보장하지 않습니다.</p>' +
+        '<div data-t="1" class="pnote" style="margin-top:7px">면적당 매출에 내 평수를 곱한 참고값입니다. 매출을 보장하지 않습니다.</div>' +
       '</div>' +
 
       '<div class="rbox">' +
-        '<p class="r-t">계약 전 확인할 신호</p>' +
+        '<div data-t="1" class="r-t">계약 전 확인할 신호</div>' +
         '<ul class="risk">' +
           riskSignals(d).map(function(s){
             return '<li class="' + (s.lv === "ok" ? "ok" : "") + '"><em>' + (s.lv === "ok" ? "확인" : "주의") + '</em><span><b>' + s.t + '</b> ' + s.d + '</span></li>';
@@ -916,7 +917,7 @@ if (typeof module !== "undefined" && module.exports){
     }).join("");
     $("compareHint").textContent = d.regionKey + ' 기준 · 선택한 브랜드 강조';
     $("compareBody").innerHTML = '<div class="cmp">' + rows + '</div>' +
-      '<p class="pnote" style="margin-top:8px">단위 만원 · 연매출과 3.3㎡당 값은 샘플 데이터입니다.</p>';
+      '<div data-t="1" class="pnote" style="margin-top:8px">단위 만원 · 연매출과 3.3㎡당 값은 샘플 데이터입니다.</div>';
 
     syncChips();
   }
@@ -944,7 +945,7 @@ if (typeof module !== "undefined" && module.exports){
       '이 테스트 화면은 가상 브랜드 8종만 내장하고 있습니다. 실제 서비스에서는 공정위 가맹정보 API를 조회해 등록된 브랜드의 정보공개서 값을 그대로 보여 줍니다.<br>' +
       '지금은 <b>업종 이름</b>(커피, 치킨, 분식, 베이커리, 약차)으로 검색하면 같은 업종 샘플의 범위를 볼 수 있습니다.' +
       '</div>';
-    $("compareBody").innerHTML = '<p class="pnote">비교할 브랜드를 찾지 못했습니다.</p>';
+    $("compareBody").innerHTML = '<div data-t="1" class="pnote">비교할 브랜드를 찾지 못했습니다.</div>';
     $("resultHint").textContent = "샘플에 없는 브랜드";
   }
 

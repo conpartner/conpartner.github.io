@@ -1,9 +1,10 @@
 <!doctype html>
-<html lang="ko" data-vman-lang="ko" data-wide>
+<html lang="ko" data-vman-lang="ko" data-wide style="background:#FAF8F2">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F2">
 <title>스토리 스튜디오 | 상상 스튜디오</title>
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta property="og:image:width" content="1200" />
@@ -11,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta name="description" content="한 줄 로그라인에서 인물·회차·장면으로 소설을 쓰고, 같은 장면 데이터를 웹툰 콘티와 영화 시나리오로 바꿔 주는 스토리 스튜디오.">
-<style>
+<style>html{color-scheme:light;background:#FAF8F2}:root{color-scheme:light}
 /* ── 색·글꼴 — 미색 원고지 · 잉크 인디고 (앱별 시각 개성 표준 2-2) ───────── */
 :root{
   color-scheme: light;
@@ -47,7 +48,7 @@ img,svg{max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 input,textarea,select{font:inherit;color:var(--ink)}
 a{color:var(--accent)}
-h1,h2,p,ol,ul,dl,dd,dt{margin:0}
+h1,h2,div:where([data-t="1"]),ol,ul,dl,dd,dt{margin:0}
 
 /* ── 표준 상단바 v4 (2행) — 앱 개발 표준 2-7 ───────────────────────── */
 .top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
@@ -297,7 +298,7 @@ textarea.inp{resize:vertical;white-space:pre-line;line-height:1.62}
 .dep{margin-top:11px;border:1.5px solid var(--accent-line);border-radius:13px;background:var(--accent-soft);padding:10px 11px}
 .dep b{display:block;font-size:.8rem;color:var(--accent);font-weight:800;margin-bottom:4px}
 .dep ol{margin:0;padding-left:1.2rem;font-size:.76rem;color:var(--body);font-weight:600;line-height:1.6}
-.dep p{margin:6px 0 0;font-size:.74rem;color:var(--body);font-weight:700;line-height:1.5}
+.dep div:where([data-t="1"]){margin:6px 0 0;font-size:.74rem;color:var(--body);font-weight:700;line-height:1.5}
 .faq{margin:11px 0 0}
 .faq dt{font-size:.79rem;font-weight:800;color:var(--ink);margin-top:9px}
 .faq dd{margin:3px 0 0;font-size:.76rem;color:var(--body);font-weight:600;line-height:1.65}
@@ -375,10 +376,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <p class="kicker">✍️ SANGSANG STUDIO · STORY STUDIO</p>
+  <div data-t="s" class="hero">
+    <div data-t="1" class="kicker">✍️ SANGSANG STUDIO · STORY STUDIO</div>
     <h1 class="ttl">스토리 스튜디오</h1>
-    <p class="sub">한 줄 로그라인에서 시작해 인물·회차·장면으로 소설을 쓰고, 같은 장면 데이터를 웹툰 콘티와 영화 시나리오로 바꿔 줍니다.</p>
+    <div data-t="1" class="sub">한 줄 로그라인에서 시작해 인물·회차·장면으로 소설을 쓰고, 같은 장면 데이터를 웹툰 콘티와 영화 시나리오로 바꿔 줍니다.</div>
     <ol class="flow" aria-label="작업 순서">
       <li><button type="button" data-go="s1"><i>1</i>로그라인</button></li>
       <li class="arr" aria-hidden="true">›</li>
@@ -390,10 +391,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <li class="arr" aria-hidden="true">›</li>
       <li><button type="button" data-go="s5"><i>5</i>변환</button></li>
     </ol>
-  </section>
+  </div>
 
   <!-- ═══ 작품 선택 / 관리 ═══ -->
-  <section class="card work" aria-label="작품 선택과 관리">
+  <div data-t="s" class="card work" aria-label="작품 선택과 관리">
     <div class="work-r1">
       <label class="lab-inline" for="workSel">작품</label>
       <select id="workSel" class="sel work-sel" aria-label="작품 선택"></select>
@@ -404,20 +405,20 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <input id="workTitle" class="inp" data-nopolish="1" maxlength="60" placeholder="작품 제목" autocomplete="off">
       <button type="button" class="btn sm danger" id="delWork">삭제</button>
     </div>
-    <p class="work-state"><span id="saveState">자동 저장 준비됨</span><span class="dot">·</span><span id="workStat"></span></p>
-  </section>
+    <div data-t="1" class="work-state"><span id="saveState">자동 저장 준비됨</span><span class="dot">·</span><span id="workStat"></span></div>
+  </div>
 
   <div class="main">
 
     <!-- ═══ STEP 1 ═══ -->
-    <section class="card tg" data-sec="s1" id="sec-s1">
+    <div data-t="s" class="card tg" data-sec="s1" id="sec-s1">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s1">
         <span class="tg-idx">STEP 1</span>
         <span class="tg-sub"><span class="tg-t">한 줄 로그라인 &amp; 결말 고정</span><span class="tg-s">장르 · 빈칸 로그라인 빌더 · 결말 방향 메모</span></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s1"><div class="tg-in"><div class="tg-pad">
-        <p class="lead">장르를 고르고 네 칸만 채우면 한 줄 로그라인이 완성됩니다. 결말을 먼저 적어 두면 쓰는 동안 길을 잃지 않아요.</p>
+        <div data-t="1" class="lead">장르를 고르고 네 칸만 채우면 한 줄 로그라인이 완성됩니다. 결말을 먼저 적어 두면 쓰는 동안 길을 잃지 않아요.</div>
         <div class="lab" id="labGenre">장르</div>
         <div class="chips" id="genreChips" role="group" aria-labelledby="labGenre">
           <button type="button" class="chip" data-genre="SF" aria-pressed="false">SF</button>
@@ -436,34 +437,34 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
         <div class="llout">
           <span class="llout-k">완성된 한 줄 로그라인</span>
-          <p class="lltext empty" id="llText"></p>
+          <div data-t="1" class="lltext empty" id="llText"></div>
           <button type="button" class="btn sm" id="llCopy">복사</button>
         </div>
-        <p class="hint" id="llHint"></p>
+        <div data-t="1" class="hint" id="llHint"></div>
         <label class="lab" for="ending">결말 방향 메모</label>
         <textarea class="inp" id="ending" rows="3" data-polish="1" placeholder="마지막 장면에서 주인공이 어떤 모습이면 좋을까요?"></textarea>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ═══ STEP 2 ═══ -->
-    <section class="card tg" data-sec="s2" id="sec-s2">
+    <div data-t="s" class="card tg" data-sec="s2" id="sec-s2">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s2">
         <span class="tg-idx">STEP 2</span>
         <span class="tg-sub"><span class="tg-t">핵심 인물 3명 &amp; 회차 뼈대</span><span class="tg-s">주인공·조력자·대립자 카드 · 회차 목차(기·승·전·결)</span></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s2"><div class="tg-in"><div class="tg-pad">
-        <p class="lead">주인공·조력자·대립자를 카드로 고정해 두면 모든 회차에서 같은 얼굴과 말투로 쓸 수 있어요. 외모 특징 2가지는 웹툰 콘티의 이미지 프롬프트에 그대로 들어갑니다.</p>
+        <div data-t="1" class="lead">주인공·조력자·대립자를 카드로 고정해 두면 모든 회차에서 같은 얼굴과 말투로 쓸 수 있어요. 외모 특징 2가지는 웹툰 콘티의 이미지 프롬프트에 그대로 들어갑니다.</div>
         <div id="charList"></div>
         <div class="sub-h">회차 목차 <span class="cnt" id="outlineCount">0개</span></div>
-        <p class="hint">기 · 승 · 전 · 결 단계 태그와 한 줄 사건 요약을 적어 두면 STEP 3에서 회차를 골라 집필합니다.</p>
+        <div data-t="1" class="hint">기 · 승 · 전 · 결 단계 태그와 한 줄 사건 요약을 적어 두면 STEP 3에서 회차를 골라 집필합니다.</div>
         <div id="outlineList"></div>
         <button type="button" class="btn add" id="addEp">＋ 회차 추가</button>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ═══ STEP 3 ═══ -->
-    <section class="card tg" data-sec="s3" id="sec-s3">
+    <div data-t="s" class="card tg" data-sec="s3" id="sec-s3">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s3">
         <span class="tg-idx">STEP 3</span>
         <span class="tg-sub"><span class="tg-t">소설 집필 스튜디오 — 세부 도우미</span><span class="tg-s">장면(S#) 조립기 · 통합 원고 · 글자 수 진행률 · 원칙 자동 체크 3가지</span></span>
@@ -478,7 +479,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
 
         <div class="sub-h">장면(S#) 조립기 <span class="cnt" id="sceneCount">0개</span></div>
-        <p class="hint">장면마다 ‘보이는 행동’과 ‘짧은 대사’를 나눠 적으면 통합 원고와 웹툰 콘티·영화 시나리오가 자동으로 만들어집니다.</p>
+        <div data-t="1" class="hint">장면마다 ‘보이는 행동’과 ‘짧은 대사’를 나눠 적으면 통합 원고와 웹툰 콘티·영화 시나리오가 자동으로 만들어집니다.</div>
         <div id="sceneList"></div>
         <button type="button" class="btn add" id="addScene">＋ 장면 추가</button>
 
@@ -489,35 +490,35 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <button type="button" class="btn sm" id="msCopy">복사</button>
         </div>
         <textarea id="ms" class="inp ms" rows="9" data-polish="1" placeholder="‘장면에서 원고 만들기’를 누르면 위 장면들이 회차 원고로 합쳐집니다. 그대로 이어 쓰거나 직접 고쳐도 됩니다." spellcheck="false"></textarea>
-        <p class="hint">복사 버튼이 안 되면 원고를 길게 눌러 전체 선택해 복사하면 됩니다.</p>
+        <div data-t="1" class="hint">복사 버튼이 안 되면 원고를 길게 눌러 전체 선택해 복사하면 됩니다.</div>
 
         <div class="counter">
           <div class="cnt-row"><span id="charCount">0자</span><span class="muted" id="charNoSpace">공백 제외 0자</span><span class="cnt-goal">목표 3,000자</span></div>
           <div class="pbar" id="pbar" role="progressbar" aria-label="1화 분량 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="pfill"></i></div>
-          <p class="pmsg" id="pmsg">웹소설 1화 표준 3,000자까지 0%</p>
+          <div data-t="1" class="pmsg" id="pmsg">웹소설 1화 표준 3,000자까지 0%</div>
         </div>
 
         <div class="sub-h">원칙 자동 체크 3가지</div>
         <ul class="checks" id="ruleChecks"></ul>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ═══ STEP 4 ═══ -->
-    <section class="card tg" data-sec="s4" id="sec-s4">
+    <div data-t="s" class="card tg" data-sec="s4" id="sec-s4">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s4">
         <span class="tg-idx">STEP 4</span>
         <span class="tg-sub"><span class="tg-t">설정집(바이블) 앞뒤 검수</span><span class="tg-s">인물명·외모 특징 일관성 · 미완성 회차 · 빈 칸 자동 점검</span></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-s4"><div class="tg-in"><div class="tg-pad">
-        <p class="lead">등록한 인물 이름과 외모 특징이 이 회차 원고에 일관되게 쓰였는지, 빈 칸이나 미완성 회차가 있는지 자동으로 점검합니다. 회차를 바꾸거나 원고를 고치면 바로 다시 계산됩니다.</p>
+        <div data-t="1" class="lead">등록한 인물 이름과 외모 특징이 이 회차 원고에 일관되게 쓰였는지, 빈 칸이나 미완성 회차가 있는지 자동으로 점검합니다. 회차를 바꾸거나 원고를 고치면 바로 다시 계산됩니다.</div>
         <div class="rep-top" id="repTop"></div>
         <ul class="rep" id="repList"></ul>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ═══ 최종 변환 ═══ -->
-    <section class="card tg" data-sec="s5" id="sec-s5">
+    <div data-t="s" class="card tg" data-sec="s5" id="sec-s5">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-s5">
         <span class="tg-idx">FINAL</span>
         <span class="tg-sub"><span class="tg-t">최종 변환 · 소설 / 웹툰 콘티 / 영화 시나리오</span><span class="tg-s">📖 소설 보기 · 🎨 웹툰 콘티 · 🎬 영화 시나리오 미리보기와 복사</span></span>
@@ -528,7 +529,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <label class="lab-inline" for="cvEpSel">회차</label>
           <select id="cvEpSel" class="sel" aria-label="변환할 회차"></select>
         </div>
-        <p class="cvnote" id="cvBase"></p>
+        <div data-t="1" class="cvnote" id="cvBase"></div>
         <div class="tabs" role="tablist" aria-label="변환 형식">
           <button class="tab on" type="button" role="tab" data-tab="novel" aria-selected="true">📖 소설</button>
           <button class="tab" type="button" role="tab" data-tab="webtoon" aria-selected="false">🎨 웹툰 콘티</button>
@@ -536,19 +537,19 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </div>
         <div class="cvout" id="cvOut"></div>
         <button class="btn primary cvcopy" type="button" id="cvCopy">📋 복사하기</button>
-        <p class="hint" id="copyHint">복사 버튼이 안 되면 위 내용을 길게 눌러 선택해 복사할 수 있어요.</p>
+        <div data-t="1" class="hint" id="copyHint">복사 버튼이 안 되면 위 내용을 길게 눌러 선택해 복사할 수 있어요.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ═══ JSON 백업 · 불러오기 ═══ -->
-    <section class="card tg" data-sec="sb" id="sec-sb">
+    <div data-t="s" class="card tg" data-sec="sb" id="sec-sb">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="bd-sb">
         <span class="tg-idx">JSON</span>
         <span class="tg-sub"><span class="tg-t">백업 · 불러오기</span><span class="tg-s">전체 작품을 글로 복사해 두거나, 붙여 넣어 되살립니다</span></span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="bd-sb"><div class="tg-in"><div class="tg-pad">
-        <p class="lead">작품 전체를 한 줄의 JSON 글로 복사해 두면 다른 기기나 브라우저에서 그대로 이어 쓸 수 있어요. 불러온 작품은 지금 목록에 더해집니다.</p>
+        <div data-t="1" class="lead">작품 전체를 한 줄의 JSON 글로 복사해 두면 다른 기기나 브라우저에서 그대로 이어 쓸 수 있어요. 불러온 작품은 지금 목록에 더해집니다.</div>
         <div class="msbar">
           <button type="button" class="btn sm primary" id="bkAll">전체 작품 JSON 만들기</button>
           <button type="button" class="btn sm" id="bkCur">현재 작품만</button>
@@ -557,11 +558,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <textarea id="bkArea" class="inp mono bkarea" aria-label="백업 JSON" placeholder="여기에 JSON이 표시됩니다. 다른 기기에서 받은 JSON을 붙여 넣고 ‘붙여 넣은 JSON 불러오기’를 누르세요." spellcheck="false"></textarea>
         <button type="button" class="btn add" id="bkImport">📥 붙여 넣은 JSON 불러오기</button>
       </div></div></div>
-    </section>
+    </div>
   </div>
 
   <!-- ═══ 📖 사용 설명서 · Q&A (표준 2-3) ═══ -->
-  <section class="man" id="man" data-open="0">
+  <div data-t="s" class="man" id="man" data-open="0">
     <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
       <span class="man-badge" aria-hidden="true">📖</span>
       <span class="man-ht">
@@ -584,7 +585,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <li>대사는 한 줄에 ‘이름: 대사’로 적습니다. 이름을 빼면 앞 화자의 대사로 이어집니다.</li>
           <li>입력칸에서 손을 떼면 문장 끝 마침표·물음표와 흔한 오탈자를 자동으로 다듬어 줍니다. 이름·제목·장소 칸은 그대로 두고, 한 문장으로 이어 붙이는 로그라인 네 칸은 끝 부호 없이 오탈자만 다듬습니다.</li>
         </ol>
-        <p>외모 특징 2가지는 웹툰 콘티의 ‘이미지 생성용 인물 외모 프롬프트’에 그대로 들어갑니다.</p>
+        <div data-t="1">외모 특징 2가지는 웹툰 콘티의 ‘이미지 생성용 인물 외모 프롬프트’에 그대로 들어갑니다.</div>
       </div>
       <dl class="faq">
         <dt>적은 내용은 어디에 저장되나요?</dt>
@@ -601,7 +602,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <dd>화면마다 복사가 막히는 경우가 있습니다. 그때는 원고·콘티·로그라인 글을 길게 눌러 선택한 뒤 복사해 주세요. 글은 모두 선택해서 복사할 수 있게 되어 있습니다.</dd>
       </dl>
     </div>
-  </section>
+  </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -632,17 +633,17 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
 </style>
   <footer class="ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p>상상 스튜디오에서 만든 앱입니다.</p>
-      <p>각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1">각 기관의 공식 앱이 아닙니다.</div>
     </div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
@@ -1459,7 +1460,7 @@ function renderScenes() {
       + '<label class="fld"><span>다음 화 궁금증 훅</span><textarea class="inp" rows="2" data-sf="hook" data-polish="1" placeholder="예: 문 틈으로 노란 불빛 하나가 스며든다.">' + esc(sc.hook) + '</textarea></label>'
       + '</div>';
   });
-  $('#sceneList').innerHTML = h || '<p class="hint">아직 장면이 없어요. ‘＋ 장면 추가’로 S1을 만들어 보세요.</p>';
+  $('#sceneList').innerHTML = h || '<div data-t="1" class="hint">아직 장면이 없어요. ‘＋ 장면 추가’로 S1을 만들어 보세요.</div>';
   $('#sceneCount').textContent = ep.scenes.length + '개';
 }
 function renderStep3() {
@@ -2179,7 +2180,7 @@ window.StoryStudio = { polish: polish, joinLogline: joinLogline, state: function
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 

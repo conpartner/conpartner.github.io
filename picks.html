@@ -1,6 +1,9 @@
 <!DOCTYPE html>
+<html lang="ko" style="background:#FAF8F4">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FAF8F4">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n="k0001">🛒 상상 스튜디오 공동구매 | 공동구매 상품과 추천 장비를 한곳에서 — 상상 스튜디오</title>
 <meta name="description" content="상상 스튜디오 공동구매 페이지입니다. 소상공인 특화 4대 카테고리(매장 위생·소모품, 디지털·주문 비품, 포장·테이크아웃, 매장 탕비·음료)로 상품을 모으고, 평점 4.7 이상·리뷰 30건 이상·타 쇼핑몰 가격 비교·수수료 효율 확인·예외 승인의 5대 표준과 연계 에피소드를 함께 안내합니다. 대가성 문구와 AI 가상인물 안내를 페이지 상단에 표시합니다.">
@@ -18,7 +21,7 @@
 <meta property="og:image:height" content="630" />
 <link rel="icon" type="image/png" sizes="1024x1024" href="assets/sangsang-logo.png">
 <link rel="stylesheet" href="guide.css">
-<style>
+<style>html{color-scheme:light;background:#FAF8F4}:root{color-scheme:light}
   /* picks.html 전용 스타일 — guide.css 위에 얹습니다 */
   html { scroll-behavior: smooth; }
   .disc {
@@ -32,8 +35,8 @@
     color: var(--body);
   }
   .disc + .disc { margin-top: -10px; }
-  .disc p { margin: 0 0 10px; }
-  .disc p:last-child { margin-bottom: 0; }
+  .disc div:where([data-t="1"]) { margin: 0 0 10px; }
+  .disc div:where([data-t="1"]):last-child { margin-bottom: 0; }
   .disc .dlabel {
     display: inline-block;
     margin-bottom: 8px;
@@ -835,17 +838,17 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <li data-i18n="k0252">④ 수수료·제휴 투명 확인 — 적정 수수료 채널, 제휴 관계 공개</li>
         <li data-i18n="k0253">⑤ 실구매 혜택 확인(무료배송·쿠폰 등) — 배송비·쿠폰까지 반영</li>
       </ul>
-      <p class="trust-note" data-i18n="k0257">대표님이 직접 추천한 상품이 ①~④ 기준에 미달하면 미달 항목을 밝히고 별도 승인으로 등록합니다.</p>
+      <div data-t="1" class="trust-note" data-i18n="k0257">대표님이 직접 추천한 상품이 ①~④ 기준에 미달하면 미달 항목을 밝히고 별도 승인으로 등록합니다.</div>
       <div class="trust-h" data-i18n="k0254">자동 운영 원칙</div>
-      <p class="trust-p" data-i18n="k0255">매일 오전 6시 10분 가격 변동을 점검하고, 동일·동급 더 저렴한 최저가 상품이 확인되면 승인 대기 없이 즉시 자동으로 교체합니다. 교체 내역과 근거는 사후 보고합니다.</p>
-      <p class="trust-p trust-fine" data-i18n="k0256">링크를 통한 구매 시 일정 수수료를 지급받을 수 있으나, 상품 선정은 광고비·수수료보다 평점·가격 경쟁력을 우선합니다.</p>
+      <div data-t="1" class="trust-p" data-i18n="k0255">매일 오전 6시 10분 가격 변동을 점검하고, 동일·동급 더 저렴한 최저가 상품이 확인되면 승인 대기 없이 즉시 자동으로 교체합니다. 교체 내역과 근거는 사후 보고합니다.</div>
+      <div data-t="1" class="trust-p trust-fine" data-i18n="k0256">링크를 통한 구매 시 일정 수수료를 지급받을 수 있으나, 상품 선정은 광고비·수수료보다 평점·가격 경쟁력을 우선합니다.</div>
     </div>
   </details>
 
   <div class="shop" id="shop">
 
     <!-- ① 맨 위: 실제 구매 가능한 공동구매 · 특가 상품 -->
-    <section class="shop-sec" id="groupbuy" aria-label="공동구매 · 특가 상품" data-i18n-aria="k0028">
+    <div data-t="s" class="shop-sec" id="groupbuy" aria-label="공동구매 · 특가 상품" data-i18n-aria="k0028">
       <div class="sec-head">
         <h2 data-i18n="k0029">🛒 공동구매 · 특가 상품</h2>
         <span class="cnt" id="dealCnt"></span>
@@ -958,10 +961,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   </details>
 </div>
       </div>
-    </section>
+    </div>
 
     <!-- ② 카테고리 바로 아래: 추천 비품 · 장비가 쭉 -->
-    <section class="shop-sec" id="picks" aria-label="매장 추천 비품 · 장비" data-i18n-aria="k0058">
+    <div data-t="s" class="shop-sec" id="picks" aria-label="매장 추천 비품 · 장비" data-i18n-aria="k0058">
       <div class="sec-head">
         <h2 data-i18n="k0058">매장 추천 비품 · 장비</h2>
         <span class="cnt" id="pickCnt"></span>
@@ -1428,11 +1431,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   </div>
 </details>
       </div>
-    </section>
+    </div>
   </div>
 
   <!-- ③ 맨 아래: 선별 기준 · 매장 체크 기준 · 안내 (기본 닫힘 접이식 토글) -->
-  <section class="help-sec" aria-label="선별 기준과 안내" data-i18n-aria="k0159">
+  <div data-t="s" class="help-sec" aria-label="선별 기준과 안내" data-i18n-aria="k0159">
     <h2 class="help-h" data-i18n="k0160">선별 기준 · 매장 체크 · 안내</h2>
 <details class="tog gen" id="criteria-3">
   <summary>
@@ -1595,7 +1598,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   </div>
   </div>
 </details>
-  </section>
+  </div>
 
   <div class="tx slogan-line">THINK AND IMAGINE.</div>
 </div>

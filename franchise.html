@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#FAF7F1">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>생활약차 가맹·샵인샵 상담 | 달콤한오후 · 꽃다지맘 × 상상 스튜디오</title>
 <meta name="description" content="15년 수제 생활약차 달콤한오후 · 꽃다지맘과 상상 스튜디오의 파트너십 안내. 실제 입점 사례(카페 마농코히 Tea Club, Misty 수제차)의 메뉴판, 본점 판매가, 샵인샵 물품공급과 단독 공방·찻집 두 가지 트랙, 상담 신청서를 한 페이지에 담았습니다.">
@@ -18,7 +19,7 @@
 <meta property="og:image" content="https://conpartner.github.io/assets/life-tea/hero-store.jpg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
 <link rel="apple-touch-icon" href="assets/sangsang-logo-180.png">
-<style>
+<style>html{color-scheme:light;background:#FAF7F1}:root{color-scheme:light}
 /* ══════════════════════════════════════════════════════════════════
    생활약차 가맹·샵인샵 상담 페이지 — 상상 스튜디오 웹 표준
    · 메인 바탕(종이 톤) + 상단 컨트롤박스만 다크 잉크 #0B1220
@@ -70,7 +71,7 @@ body{
   overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h1,h2,h3,h4,div:where([data-t="1"]),ul,ol,figure{margin:0}
 strong,b{color:var(--ink);font-weight:800}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(232,93,34,.32)}
 a:active{opacity:.72}
@@ -251,7 +252,7 @@ h1{
 .track .tagline{display:inline-block;font-size:.68rem;font-weight:800;border-radius:999px;padding:3px 9px}
 .track.a .tagline{background:#fff;color:var(--leaf);border:1px solid rgba(46,107,79,.3)}
 .track.b .tagline{background:#fff;color:var(--gold);border:1px solid rgba(183,121,31,.3)}
-.track p{margin:8px 0 0;font-size:.8rem;line-height:1.66}
+.track div:where([data-t="1"]){margin:8px 0 0;font-size:.8rem;line-height:1.66}
 .track .who{margin:10px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
 .track .starter{margin:9px 0 0;padding:9px 11px;border:1px dashed rgba(46,107,79,.5);border-radius:11px;background:#fff;font-size:.79rem;font-weight:800;color:var(--leaf);line-height:1.6}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 0}
@@ -274,7 +275,7 @@ h1{
   background:var(--accent);color:#fff;font-size:.8rem;font-weight:800;line-height:28px;text-align:center;
 }
 .steps h4{margin:0 0 3px;font-size:.88rem;color:var(--ink)}
-.steps p{margin:0;font-size:.8rem;line-height:1.62;color:var(--body)}
+.steps div:where([data-t="1"]){margin:0;font-size:.8rem;line-height:1.62;color:var(--body)}
 .faq{display:grid;gap:8px;margin:12px 0 0}
 .faq details{border:1px solid var(--line);border-radius:14px;background:#FCFAF5;overflow:hidden}
 .faq details[open]{background:#fff;border-color:var(--line2)}
@@ -286,8 +287,8 @@ h1{
 .faq summary::after{content:"+";position:absolute;right:15px;top:10px;font-size:1.2rem;font-weight:700;color:var(--accent);line-height:1.4}
 .faq details[open] summary::after{content:"−"}
 .faq .a{padding:0 14px 14px;font-size:.8rem;line-height:1.7;color:var(--muted)}
-.faq .a p{margin:0 0 8px}
-.faq .a p:last-child{margin-bottom:0}
+.faq .a div:where([data-t="1"]){margin:0 0 8px}
+.faq .a div:where([data-t="1"]):last-child{margin-bottom:0}
 .faq .a b{color:var(--navy)}
 
 /* ── 상담 신청 폼 ──────────────────────────────────────────── */
@@ -333,8 +334,8 @@ textarea{min-height:112px;resize:vertical}
 /* ── 하단 ─────────────────────────────────────────────────── */
 .guide{margin:14px 0 0;padding:16px 15px;border-radius:18px;background:#F3EFE6;border:1px solid var(--line)}
 .guide h2{margin:0 0 8px;font-size:.92rem;color:var(--navy)}
-.guide p{margin:0 0 8px;font-size:.78rem;line-height:1.66;color:var(--body)}
-.guide p:last-child{margin-bottom:0}
+.guide div:where([data-t="1"]){margin:0 0 8px;font-size:.78rem;line-height:1.66;color:var(--body)}
+.guide div:where([data-t="1"]):last-child{margin-bottom:0}
 .site-foot{margin:22px 0 0;text-align:center;font-size:.72rem;line-height:1.7;color:var(--muted)}
 .site-foot .links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin:8px 0 0}
 .site-foot .links a{color:var(--navy);border-bottom:1px solid rgba(28,45,70,.24);font-weight:700}
@@ -413,10 +414,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
 
   <!-- ── 히어로 ───────────────────────────────────────────── -->
   <header class="hero">
-    <p class="kicker"><i></i><span data-i18n="hero.kicker">PARTNERSHIP · 달콤한오후 × 상상 스튜디오</span></p>
+    <div data-t="1" class="kicker"><i></i><span data-i18n="hero.kicker">PARTNERSHIP · 달콤한오후 × 상상 스튜디오</span></div>
     <h1 data-i18n="hero.h1">커피 대신 매일 마시는 건강한 한 잔</h1>
-    <p class="hero-sub" data-i18n="hero.sub">달콤한오후 · 꽃다지맘 생활약차 파트너십</p>
-    <p class="lead" data-i18n="hero.lead">15년 동안 수제로 만들어 온 생활약차를, 동네 카페와 찻집에서 함께 팔 수 있도록 정리했습니다. 실제 입점 매장의 메뉴판과 본점 판매가를 그대로 공개하고, 상담은 아래 신청서로 받습니다.</p>
+    <div data-t="1" class="hero-sub" data-i18n="hero.sub">달콤한오후 · 꽃다지맘 생활약차 파트너십</div>
+    <div data-t="1" class="lead" data-i18n="hero.lead">15년 동안 수제로 만들어 온 생활약차를, 동네 카페와 찻집에서 함께 팔 수 있도록 정리했습니다. 실제 입점 매장의 메뉴판과 본점 판매가를 그대로 공개하고, 상담은 아래 신청서로 받습니다.</div>
     <div class="chips">
       <span class="chip" data-i18n="hero.chip1">무카페인 생활약차</span>
       <span class="chip" data-i18n="hero.chip2">수제 잼·청·식초</span>
@@ -438,13 +439,13 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <div class="fact"><b data-i18n="hero.f3v">4,000~6,000원</b><span data-i18n="hero.f3">본점 생활약차 한 잔</span></div>
       <div class="fact"><b data-i18n="hero.f4v">6,000~7,000원</b><span data-i18n="hero.f4">입점 매장 수제약차 판매가</span></div>
     </div>
-    <p class="hero-note" data-i18n="hero.note">표시 가격은 2026년 12월 기준 본점과 입점 매장의 실제 판매가입니다. 이 페이지에는 예상 매출·예상 수익을 기재하지 않습니다.</p>
+    <div data-t="1" class="hero-note" data-i18n="hero.note">표시 가격은 2026년 12월 기준 본점과 입점 매장의 실제 판매가입니다. 이 페이지에는 예상 매출·예상 수익을 기재하지 않습니다.</div>
   </header>
 
   <main class="main" id="main">
 
     <!-- ── 1. 브랜드 스토리 ───────────────────────────────── -->
-    <section class="card open" id="story">
+    <div data-t="s" class="card open" id="story">
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="story-b">
         <span class="tg-idx">01</span>
         <span class="tg-t" data-i18n="s1.title">브랜드 스토리 — 15년, 매일 만들어 온 생활약차</span>
@@ -452,11 +453,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       </button>
       <div class="tg-body" id="story-b"><div class="tg-in"><div class="tg-pad">
         <h3 class="sub" data-i18n="s1.sub1">생활약차란</h3>
-        <p class="txt" data-i18n="s1.p1">건강 증진이나 치료를 목적으로 진하게 달여 마시는 전통 한방차와 달리, 생활약차는 카페인 음료나 맹물 대신 매일 편하게 마시는 건강 음료입니다. 달콤한오후 · 꽃다지맘은 2011년부터 15년 동안, 생활 속에서 쉽게 구할 수 있는 식재료로 이 차를 만들어 왔습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s1.p1">건강 증진이나 치료를 목적으로 진하게 달여 마시는 전통 한방차와 달리, 생활약차는 카페인 음료나 맹물 대신 매일 편하게 마시는 건강 음료입니다. 달콤한오후 · 꽃다지맘은 2011년부터 15년 동안, 생활 속에서 쉽게 구할 수 있는 식재료로 이 차를 만들어 왔습니다.</div>
         <h3 class="sub" data-i18n="s1.sub2">직접 만드는 것</h3>
-        <p class="txt" data-i18n="s1.p2">차, 잼, 청, 식초, 전통 다과를 모두 수제로 만듭니다. 매장에서 바로 마시는 음료와 집에 가져가는 병·봉투 제품을 같은 공방에서 만듭니다. 매장에서 쓰는 재료와 판매하는 제품이 같다는 뜻입니다.</p>
+        <div data-t="1" class="txt" data-i18n="s1.p2">차, 잼, 청, 식초, 전통 다과를 모두 수제로 만듭니다. 매장에서 바로 마시는 음료와 집에 가져가는 병·봉투 제품을 같은 공방에서 만듭니다. 매장에서 쓰는 재료와 판매하는 제품이 같다는 뜻입니다.</div>
         <h3 class="sub" data-i18n="s1.sub3">공방 클래스</h3>
-        <p class="txt" data-i18n="s1.p3">공방 전문 찻집으로 생활약차, 수제 잼, 수제 청, 수제 식초, 전통 다과 다섯 과정의 클래스를 운영하고 각 과정 단과반도 엽니다. 파트너 매장에는 이 클래스 과정을 그대로 안내할 수 있습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s1.p3">공방 전문 찻집으로 생활약차, 수제 잼, 수제 청, 수제 식초, 전통 다과 다섯 과정의 클래스를 운영하고 각 과정 단과반도 엽니다. 파트너 매장에는 이 클래스 과정을 그대로 안내할 수 있습니다.</div>
         <div class="photos">
           <figure class="crop">
             <img src="assets/life-tea/brand-drawing.jpg" width="840" height="579" alt="달콤한오후 매장을 그린 수채화" loading="lazy" decoding="async">
@@ -475,12 +476,12 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
             <figcaption data-i18n="s1.cap4">공방 클래스 — 수제청 만들기 (본점 공방)</figcaption>
           </figure>
         </div>
-        <p class="note" data-i18n="s1.note">사진은 본점(경기 부천시 원종동) 매장과 제품을 직접 촬영한 것입니다.</p>
+        <div data-t="1" class="note" data-i18n="s1.note">사진은 본점(경기 부천시 원종동) 매장과 제품을 직접 촬영한 것입니다.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ── 2. 실제 입점 사례 ──────────────────────────────── -->
-    <section class="card open" id="case">
+    <div data-t="s" class="card open" id="case">
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="case-b">
         <span class="tg-idx">02</span>
         <span class="tg-t" data-i18n="s2.title">실제 입점 사례 — 마농코히 · Misty 수제차 · 커피말고 Tea · 커피향기</span>
@@ -488,7 +489,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       </button>
       <div class="tg-body" id="case-b"><div class="tg-in"><div class="tg-pad">
         <h3 class="sub" data-i18n="s2.sub1">카페 마농코히 — 부천 까치울역 인근</h3>
-        <p class="txt" data-i18n="s2.p1">카페 마농코히는 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더했습니다. 겨울 시즌에는 수제건강약차를 6,000~7,000원, 수제청 음료를 HOT 6,500원 · ICE 7,000원에 팔고 있습니다. 메뉴판에는 원료와 그 효능을 적은 설명을 함께 붙였습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s2.p1">카페 마농코히는 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더했습니다. 겨울 시즌에는 수제건강약차를 6,000~7,000원, 수제청 음료를 HOT 6,500원 · ICE 7,000원에 팔고 있습니다. 메뉴판에는 원료와 그 효능을 적은 설명을 함께 붙였습니다.</div>
         <div class="photos">
           <figure class="wide">
             <img src="assets/life-tea/partner-winter.jpg" width="1000" height="1000" alt="카페 마농코히 겨울 시즌 한정 메뉴판" loading="lazy" decoding="async">
@@ -520,7 +521,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
           </table>
         </div>
         <h3 class="sub" data-i18n="s2.sub2">Misty 수제차 — 제휴 찻집 메뉴 구성</h3>
-        <p class="txt" data-i18n="s2.p2">제휴 찻집에서 실제로 쓰인 Misty 수제차 메뉴판입니다. 티백과 청으로 만들 수 있는 차를 4,000~6,000원대에 팔고, 원료와 효능을 메뉴 이름 옆에 적었습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s2.p2">제휴 찻집에서 실제로 쓰인 Misty 수제차 메뉴판입니다. 티백과 청으로 만들 수 있는 차를 4,000~6,000원대에 팔고, 원료와 효능을 메뉴 이름 옆에 적었습니다.</div>
         <div class="table-scroll">
           <table class="tbl">
             <caption data-i18n="s2.tbl2cap">Misty 수제차 메뉴판의 실제 판매가</caption>
@@ -540,41 +541,41 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
           </table>
         </div>
         <h3 class="sub" data-i18n="s2.sub3">샵인샵에서 통한 이유 — 다시 우려 마시는 천연 티백</h3>
-        <p class="txt" data-i18n="s2.p3">마농코히 메뉴판에는 "다 마신 차는 뜨거운 물을 부어서 다시 우려 마실 수 있는 천연 티백 포장"이라고 적혀 있습니다. 한 잔을 시켜도 두 번 우려 마시는 경험이 남고, 매장은 원료를 그대로 보여 줄 수 있습니다. 티백과 청을 같은 공방에서 만들어 보내므로, 매장에서는 데우고 따르는 일만 하면 됩니다.</p>
+        <div data-t="1" class="txt" data-i18n="s2.p3">마농코히 메뉴판에는 "다 마신 차는 뜨거운 물을 부어서 다시 우려 마실 수 있는 천연 티백 포장"이라고 적혀 있습니다. 한 잔을 시켜도 두 번 우려 마시는 경험이 남고, 매장은 원료를 그대로 보여 줄 수 있습니다. 티백과 청을 같은 공방에서 만들어 보내므로, 매장에서는 데우고 따르는 일만 하면 됩니다.</div>
         <h3 class="sub" data-i18n="s2.sub4">샵인샵 입점·제휴 파트너</h3>
-        <p class="txt" data-i18n="s2.p4">지금까지 샵인샵과 제휴로 생활약차를 함께 판매하고 있는 매장입니다.</p>
+        <div data-t="1" class="txt" data-i18n="s2.p4">지금까지 샵인샵과 제휴로 생활약차를 함께 판매하고 있는 매장입니다.</div>
         <div class="partners">
           <div class="partner"><b>카페 마농코히</b><span data-i18n="s2.pad1">부천 까치울역 인근 · Tea Club 코너 운영, 겨울 시즌 수제건강약차 6,000~7,000원</span></div>
           <div class="partner"><b>Misty 수제차</b><span data-i18n="s2.pad2">제휴 찻집에서 운영 중인 수제차 메뉴, 한 잔 4,000~6,000원대</span></div>
           <div class="partner"><b>커피말고 Tea</b><span data-i18n="s2.pad3">샵인샵 입점 제휴 매장</span></div>
           <div class="partner"><b>커피향기</b><span data-i18n="s2.pad4">샵인샵 입점 제휴 매장</span></div>
         </div>
-        <p class="note" data-i18n="s2.note2">파트너 매장의 상세 메뉴와 사진은 상담에서 더 보여 드립니다. 매장 사정에 따라 운영 메뉴는 달라질 수 있습니다.</p>
-        <p class="note" data-i18n="s2.note">사진과 표시 가격은 실제 입점 매장의 메뉴판을 촬영한 것이며, 값은 해당 매장이 정한 판매가입니다. 본점 판매가는 아래 상품 안내에서 따로 적었습니다.</p>
+        <div data-t="1" class="note" data-i18n="s2.note2">파트너 매장의 상세 메뉴와 사진은 상담에서 더 보여 드립니다. 매장 사정에 따라 운영 메뉴는 달라질 수 있습니다.</div>
+        <div data-t="1" class="note" data-i18n="s2.note">사진과 표시 가격은 실제 입점 매장의 메뉴판을 촬영한 것이며, 값은 해당 매장이 정한 판매가입니다. 본점 판매가는 아래 상품 안내에서 따로 적었습니다.</div>
       </div></div></div>
-    </section>
+    </div>
     <!-- ── 3. 두 가지 트랙 ─────────────────────────────────── -->
-    <section class="card open" id="tracks">
+    <div data-t="s" class="card open" id="tracks">
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="tracks-b">
         <span class="tg-idx">03</span>
         <span class="tg-t" data-i18n="s3.title">두 가지 파트너십 트랙 — 물품공급 샵인샵 / 단독 공방·찻집</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="tracks-b"><div class="tg-in"><div class="tg-pad">
-        <p class="txt" data-i18n="s3.lead">성격이 다른 두 가지입니다. 가맹 계약이 아닌 물품 공급 제휴와, 가맹사업법 절차를 거치는 단독 개설을 섞지 않고 따로 적었습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s3.lead">성격이 다른 두 가지입니다. 가맹 계약이 아닌 물품 공급 제휴와, 가맹사업법 절차를 거치는 단독 개설을 섞지 않고 따로 적었습니다.</div>
         <div class="tracks">
           <div class="track a">
             <span class="tagline" data-i18n="s3.a.tag">지금 바로 상담 가능</span>
             <h3 data-i18n="s3.a.h">Track A · 물품공급 샵인샵 (Tea 코너)</h3>
-            <p data-i18n="s3.a.p">기존 카페·매장의 메뉴 한 칸에 Tea 코너를 더합니다. 인테리어를 바꾸지 않고 티백, 청, 다과를 공급받아 팝니다. 가맹 계약이나 가맹비가 아니라 물품 공급과 판매 제휴이며, 상담 후 수량과 조건을 정해 바로 시작할 수 있습니다.</p>
-            <p class="starter" data-i18n="s3.a.starter">전 품목을 한꺼번에 들이지 않습니다. 잘 나가는 시그니처 3~5종 스타터 팩으로 시작하고, 판매를 보며 품목을 늘려 갑니다.</p>
-            <p class="who" data-i18n="s3.a.who">이런 매장에 맞습니다 — 커피를 이미 팔고 있고, 무카페인 음료를 찾는 손님이 있는 매장. 전기포트와 컵만 있으면 됩니다.</p>
+            <div data-t="1" data-i18n="s3.a.p">기존 카페·매장의 메뉴 한 칸에 Tea 코너를 더합니다. 인테리어를 바꾸지 않고 티백, 청, 다과를 공급받아 팝니다. 가맹 계약이나 가맹비가 아니라 물품 공급과 판매 제휴이며, 상담 후 수량과 조건을 정해 바로 시작할 수 있습니다.</div>
+            <div data-t="1" class="starter" data-i18n="s3.a.starter">전 품목을 한꺼번에 들이지 않습니다. 잘 나가는 시그니처 3~5종 스타터 팩으로 시작하고, 판매를 보며 품목을 늘려 갑니다.</div>
+            <div data-t="1" class="who" data-i18n="s3.a.who">이런 매장에 맞습니다 — 커피를 이미 팔고 있고, 무카페인 음료를 찾는 손님이 있는 매장. 전기포트와 컵만 있으면 됩니다.</div>
           </div>
           <div class="track b">
             <span class="tagline" data-i18n="s3.b.tag">절차 안내 후 개설</span>
             <h3 data-i18n="s3.b.h">Track B · 단독 생활약차 공방·찻집</h3>
-            <p data-i18n="s3.b.p">브랜드를 걸고 단독 매장을 여는 방식입니다. 음료 판매, 병·봉투 제품 판매, 공방 클래스 세 가지 접점을 함께 운영합니다. 다만 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집과 계약을 할 수 있으므로, 지금은 상담 접수와 절차 안내 단계입니다.</p>
-            <p class="who" data-i18n="s3.b.who">이런 분께 맞습니다 — 매장을 새로 열 계획이 있고, 공방 클래스까지 직접 운영하려는 분.</p>
+            <div data-t="1" data-i18n="s3.b.p">브랜드를 걸고 단독 매장을 여는 방식입니다. 음료 판매, 병·봉투 제품 판매, 공방 클래스 세 가지 접점을 함께 운영합니다. 다만 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집과 계약을 할 수 있으므로, 지금은 상담 접수와 절차 안내 단계입니다.</div>
+            <div data-t="1" class="who" data-i18n="s3.b.who">이런 분께 맞습니다 — 매장을 새로 열 계획이 있고, 공방 클래스까지 직접 운영하려는 분.</div>
           </div>
         </div>
         <div class="table-scroll">
@@ -591,19 +592,19 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
             </tbody>
           </table>
         </div>
-        <p class="note warm" data-i18n="s3.note">Track B는 가맹사업법상 정보공개서 등록 전에는 가맹금을 받거나 가맹 계약을 체결하지 않습니다. 등록이 끝나면 이 페이지에서 다시 안내드립니다.</p>
+        <div data-t="1" class="note warm" data-i18n="s3.note">Track B는 가맹사업법상 정보공개서 등록 전에는 가맹금을 받거나 가맹 계약을 체결하지 않습니다. 등록이 끝나면 이 페이지에서 다시 안내드립니다.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ── 4. 대표 상품과 가격 ─────────────────────────────── -->
-    <section class="card open" id="products">
+    <div data-t="s" class="card open" id="products">
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="products-b">
         <span class="tg-idx">04</span>
         <span class="tg-t" data-i18n="s4.title">대표 상품과 본점 판매가</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="products-b"><div class="tg-in"><div class="tg-pad">
-        <p class="txt" data-i18n="s4.lead">본점 메뉴판(2026년 10월 21일)과 제품 목록에 적힌 실제 판매가입니다. 파트너 매장은 이 제품을 공급받아 자기 매장 가격으로 팔 수 있습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s4.lead">본점 메뉴판(2026년 10월 21일)과 제품 목록에 적힌 실제 판매가입니다. 파트너 매장은 이 제품을 공급받아 자기 매장 가격으로 팔 수 있습니다.</div>
         <div class="products">
           <figure>
             <img src="assets/life-tea/product-tea.webp" width="560" height="560" alt="볶음차 봉투 제품" loading="lazy" decoding="async">
@@ -683,40 +684,40 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
             </tbody>
           </table>
         </div>
-        <p class="note" data-i18n="s4.note">표시 가격은 본점 판매가이고, 입점 매장의 판매가는 그 매장이 정합니다. 사입 조건, 최소 수량, 배송은 상담에서 안내합니다. 매장 메뉴판에는 모든 차가 선물 포장 가능하다고 적혀 있습니다.</p>
+        <div data-t="1" class="note" data-i18n="s4.note">표시 가격은 본점 판매가이고, 입점 매장의 판매가는 그 매장이 정합니다. 사입 조건, 최소 수량, 배송은 상담에서 안내합니다. 매장 메뉴판에는 모든 차가 선물 포장 가능하다고 적혀 있습니다.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ── 5. 상상 스튜디오 지원 ───────────────────────────── -->
-    <section class="card open" id="support">
+    <div data-t="s" class="card open" id="support">
       <button class="tg-head" type="button" aria-expanded="true" aria-controls="support-b">
         <span class="tg-idx">05</span>
         <span class="tg-t" data-i18n="s5.title">상상 스튜디오 AI 비서 지원 — 가맹점 도구함</span>
         <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="tg-body" id="support-b"><div class="tg-in"><div class="tg-pad">
-        <p class="txt" data-i18n="s5.p1">입점·가맹 매장에는 상상 스튜디오의 소상공인 도구함을 기본으로 열어 드립니다. 지출일기와 수입일기로 장부를 정리하고, 메뉴판·배너·홍보 문안을 말로 시켜 만드는 도구들입니다.</p>
-        <p class="txt" data-i18n="s5.p2">제품 공급은 본점이, 매장 운영 도구와 홍보는 상상 스튜디오가 맡습니다. 상담 창구가 하나라서, 매장을 열고 운영하는 데 필요한 것을 한 번에 안내받으실 수 있습니다.</p>
+        <div data-t="1" class="txt" data-i18n="s5.p1">입점·가맹 매장에는 상상 스튜디오의 소상공인 도구함을 기본으로 열어 드립니다. 지출일기와 수입일기로 장부를 정리하고, 메뉴판·배너·홍보 문안을 말로 시켜 만드는 도구들입니다.</div>
+        <div data-t="1" class="txt" data-i18n="s5.p2">제품 공급은 본점이, 매장 운영 도구와 홍보는 상상 스튜디오가 맡습니다. 상담 창구가 하나라서, 매장을 열고 운영하는 데 필요한 것을 한 번에 안내받으실 수 있습니다.</div>
         <div class="tracks">
           <div class="track a">
             <h3 data-i18n="s5.a.h">지출일기 · 수입일기</h3>
-            <p data-i18n="s5.a.p">하루 장부를 말로 정리하고, 월 합계와 고정비를 한 화면에서 봅니다. 종이 장부를 옮겨 적는 일을 줄입니다.</p>
+            <div data-t="1" data-i18n="s5.a.p">하루 장부를 말로 정리하고, 월 합계와 고정비를 한 화면에서 봅니다. 종이 장부를 옮겨 적는 일을 줄입니다.</div>
           </div>
           <div class="track a">
             <h3 data-i18n="s5.b.h">소상공인 도구함</h3>
-            <p data-i18n="s5.b.p">메뉴판, 배너, 홍보 문안, 손님 응대 문구를 만드는 도구를 모아 둔 화면입니다. 외주 없이 매장에서 바로 씁니다.</p>
+            <div data-t="1" data-i18n="s5.b.p">메뉴판, 배너, 홍보 문안, 손님 응대 문구를 만드는 도구를 모아 둔 화면입니다. 외주 없이 매장에서 바로 씁니다.</div>
           </div>
         </div>
         <div class="hero-actions">
           <a class="btn btn-ghost btn-small" href="tools.html" data-i18n="s5.cta1">도구함 열어 보기</a>
           <a class="btn btn-ghost btn-small" href="expense-diary.html" data-i18n="s5.cta2">지출일기 보기</a>
         </div>
-        <p class="note leaf" data-i18n="s5.note">도구함은 상상 스튜디오가 운영하며, 이용 조건은 도구함 화면에 적힌 그대로입니다.</p>
+        <div data-t="1" class="note leaf" data-i18n="s5.note">도구함은 상상 스튜디오가 운영하며, 이용 조건은 도구함 화면에 적힌 그대로입니다.</div>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ── 6. 진행 절차 ────────────────────────────────────── -->
-    <section class="card" id="steps">
+    <div data-t="s" class="card" id="steps">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="steps-b">
         <span class="tg-idx">06</span>
         <span class="tg-t" data-i18n="s6.title">상담 진행 절차</span>
@@ -726,26 +727,26 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
         <ol class="steps">
           <li>
             <h4 data-i18n="s6.s1h">상담 신청서 접수</h4>
-            <p data-i18n="s6.s1p">아래 신청서나 이메일, 카카오톡으로 보내 주세요. 이름, 지역, 희망 형태, 연락처만 있으면 됩니다.</p>
+            <div data-t="1" data-i18n="s6.s1p">아래 신청서나 이메일, 카카오톡으로 보내 주세요. 이름, 지역, 희망 형태, 연락처만 있으면 됩니다.</div>
           </li>
           <li>
             <h4 data-i18n="s6.s2h">상담</h4>
-            <p data-i18n="s6.s2p">트랙과 매장 상황을 확인합니다. 샵인샵은 메뉴 구성과 공급 조건을, 단독 개설은 절차와 준비 사항을 안내합니다.</p>
+            <div data-t="1" data-i18n="s6.s2p">트랙과 매장 상황을 확인합니다. 샵인샵은 메뉴 구성과 공급 조건을, 단독 개설은 절차와 준비 사항을 안내합니다.</div>
           </li>
           <li>
             <h4 data-i18n="s6.s3h">조건 확인</h4>
-            <p data-i18n="s6.s3p">수량과 납품, 가격 조건을 글로 정리해 보내 드립니다. 단독 개설은 정보공개서 등록 등 법적 절차를 먼저 확인합니다.</p>
+            <div data-t="1" data-i18n="s6.s3p">수량과 납품, 가격 조건을 글로 정리해 보내 드립니다. 단독 개설은 정보공개서 등록 등 법적 절차를 먼저 확인합니다.</div>
           </li>
           <li>
             <h4 data-i18n="s6.s4h">시작</h4>
-            <p data-i18n="s6.s4p">샵인샵은 첫 납품과 메뉴 안내로, 단독 개설은 절차가 끝난 뒤 매장 준비로 이어집니다.</p>
+            <div data-t="1" data-i18n="s6.s4p">샵인샵은 첫 납품과 메뉴 안내로, 단독 개설은 절차가 끝난 뒤 매장 준비로 이어집니다.</div>
           </li>
         </ol>
       </div></div></div>
-    </section>
+    </div>
 
     <!-- ── 7. 자주 묻는 질문 ───────────────────────────────── -->
-    <section class="card" id="faq">
+    <div data-t="s" class="card" id="faq">
       <button class="tg-head" type="button" aria-expanded="false" aria-controls="faq-b">
         <span class="tg-idx">07</span>
         <span class="tg-t" data-i18n="s7.title">자주 묻는 질문</span>
@@ -753,22 +754,22 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       </button>
       <div class="tg-body" id="faq-b"><div class="tg-in"><div class="tg-pad">
         <div class="faq">
-          <details><summary data-i18n="s7.q1">커피 머신만 있는데 차를 팔 수 있나요?</summary><div class="a"><p data-i18n="s7.a1">네. 티백과 청은 전기포트와 컵만 있으면 됩니다. 마농코히도 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더해 수제건강약차와 수제청 음료를 함께 팔고 있습니다.</p></div></details>
-          <details><summary data-i18n="s7.q2">카페인이 없는 차인가요?</summary><div class="a"><p data-i18n="s7.a2">생활약차는 카페인 음료 대신 매일 편하게 마시도록 만든 건강 음료입니다. 원료마다 성질이 달라, 제품별 카페인 유무는 상품 목록에서 확인해 안내드립니다.</p></div></details>
-          <details><summary data-i18n="s7.q3">최소 주문 수량이 있나요?</summary><div class="a"><p data-i18n="s7.a3">품목마다 다릅니다. 상담에서 매장 규모와 판매 계획을 확인한 뒤 수량과 공급 조건을 정합니다.</p></div></details>
-          <details><summary data-i18n="s7.q4">지금 바로 가맹 계약을 할 수 있나요?</summary><div class="a"><p data-i18n="s7.a4">Track A(물품 공급 샵인샵)는 상담 후 바로 시작할 수 있습니다. Track B(단독 개설)는 가맹사업법에 따른 정보공개서 등록 등 절차를 마친 뒤에 모집과 계약이 가능하며, 절차가 끝나기 전에는 가맹금을 받지 않습니다.</p></div></details>
-          <details><summary data-i18n="s7.q5">예상 매출을 알려 주시나요?</summary><div class="a"><p data-i18n="s7.a5">이 페이지와 상담에서는 예상 매출이나 예상 수익을 제시하지 않습니다. 가맹사업법 제9조는 허위·과장된 정보 제공을 금지하고 있고, 매출은 상권과 운영에 따라 달라지기 때문입니다. 대신 실제 판매가와 실제 입점 사례를 그대로 보여 드립니다.</p></div></details>
-          <details><summary data-i18n="s7.q6">본점에 방문할 수 있나요?</summary><div class="a"><p data-i18n="s7.a6">상담에서 방문 일정을 정합니다. 본점은 경기 부천시 원종동에 있고, 자세한 방문 주소는 상담 후 안내드립니다.</p></div></details>
+          <details><summary data-i18n="s7.q1">커피 머신만 있는데 차를 팔 수 있나요?</summary><div class="a"><div data-t="1" data-i18n="s7.a1">네. 티백과 청은 전기포트와 컵만 있으면 됩니다. 마농코히도 기존 커피 메뉴를 그대로 두고 Tea Club 코너를 더해 수제건강약차와 수제청 음료를 함께 팔고 있습니다.</div></div></details>
+          <details><summary data-i18n="s7.q2">카페인이 없는 차인가요?</summary><div class="a"><div data-t="1" data-i18n="s7.a2">생활약차는 카페인 음료 대신 매일 편하게 마시도록 만든 건강 음료입니다. 원료마다 성질이 달라, 제품별 카페인 유무는 상품 목록에서 확인해 안내드립니다.</div></div></details>
+          <details><summary data-i18n="s7.q3">최소 주문 수량이 있나요?</summary><div class="a"><div data-t="1" data-i18n="s7.a3">품목마다 다릅니다. 상담에서 매장 규모와 판매 계획을 확인한 뒤 수량과 공급 조건을 정합니다.</div></div></details>
+          <details><summary data-i18n="s7.q4">지금 바로 가맹 계약을 할 수 있나요?</summary><div class="a"><div data-t="1" data-i18n="s7.a4">Track A(물품 공급 샵인샵)는 상담 후 바로 시작할 수 있습니다. Track B(단독 개설)는 가맹사업법에 따른 정보공개서 등록 등 절차를 마친 뒤에 모집과 계약이 가능하며, 절차가 끝나기 전에는 가맹금을 받지 않습니다.</div></div></details>
+          <details><summary data-i18n="s7.q5">예상 매출을 알려 주시나요?</summary><div class="a"><div data-t="1" data-i18n="s7.a5">이 페이지와 상담에서는 예상 매출이나 예상 수익을 제시하지 않습니다. 가맹사업법 제9조는 허위·과장된 정보 제공을 금지하고 있고, 매출은 상권과 운영에 따라 달라지기 때문입니다. 대신 실제 판매가와 실제 입점 사례를 그대로 보여 드립니다.</div></div></details>
+          <details><summary data-i18n="s7.q6">본점에 방문할 수 있나요?</summary><div class="a"><div data-t="1" data-i18n="s7.a6">상담에서 방문 일정을 정합니다. 본점은 경기 부천시 원종동에 있고, 자세한 방문 주소는 상담 후 안내드립니다.</div></div></details>
         </div>
-        <p class="note" data-i18n="s7.note">여기에 없는 질문은 신청서 문의사항에 적어 주시면 상담에서 답해 드립니다.</p>
+        <div data-t="1" class="note" data-i18n="s7.note">여기에 없는 질문은 신청서 문의사항에 적어 주시면 상담에서 답해 드립니다.</div>
       </div></div></div>
-    </section>
+    </div>
   </main>
 
   <!-- ── 상담 신청서 ───────────────────────────────────────── -->
-  <section class="apply" id="apply" aria-labelledby="apply-h">
+  <div data-t="s" class="apply" id="apply" aria-labelledby="apply-h">
     <h2 id="apply-h" data-i18n="ap.h">가맹·샵인샵 상담 신청</h2>
-    <p class="ap-lead" data-i18n="ap.lead">아래 다섯 칸만 채워 주시면 됩니다. 보내 주신 내용은 상담에만 사용하고, 상담이 끝나면 파기합니다.</p>
+    <div data-t="1" class="ap-lead" data-i18n="ap.lead">아래 다섯 칸만 채워 주시면 됩니다. 보내 주신 내용은 상담에만 사용하고, 상담이 끝나면 파기합니다.</div>
     <form class="form" id="applyForm" novalidate>
       <div class="field">
         <label for="fName"><span data-i18n="ap.name">이름</span> <span class="req">*</span></label>
@@ -801,7 +802,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
       <div class="field">
         <label for="fContact"><span data-i18n="ap.contact">연락처</span> <span class="req">*</span></label>
         <input id="fContact" name="contact" type="text" autocomplete="tel" inputmode="tel" data-i18n-ph="ap.contactPh" placeholder="010-0000-0000 또는 이메일" required>
-        <p class="hint" data-i18n="ap.contactHint">전화를 받기 어려우시면 이메일만 적어 주셔도 됩니다.</p>
+        <div data-t="1" class="hint" data-i18n="ap.contactHint">전화를 받기 어려우시면 이메일만 적어 주셔도 됩니다.</div>
       </div>
       <div class="field">
         <label for="fMsg" data-i18n="ap.msg">문의사항</label>
@@ -811,23 +812,23 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
         <input type="checkbox" id="fAgree" name="agree">
         <label for="fAgree"><span data-i18n="ap.agree">상담을 위해 이름, 지역, 연락처, 문의 내용을 수집·이용하는 데 동의합니다. 상담이 끝나면 파기합니다.</span></label>
       </div>
-      <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      <div data-t="1" class="status" id="formStatus" role="status" aria-live="polite"></div>
       <div class="actions">
         <button class="btn btn-primary" type="submit" data-i18n="ap.submit">이메일로 상담 신청</button>
         <button class="btn btn-ghost" type="button" id="copyBtn" data-i18n="ap.copy">내용 복사</button>
         <a class="btn btn-ghost" href="https://pf.kakao.com/_hXgDX" target="_blank" rel="noopener" data-i18n="ap.kakao">카카오톡으로 상담</a>
       </div>
     </form>
-    <p class="apply-note" data-i18n="ap.note">신청서는 메일 앱을 열어 jinhonet@gmail.com 으로 보냅니다. 메일 앱이 열리지 않으면 내용 복사를 눌러 카카오톡 채널이나 이메일로 붙여 넣어 주세요.</p>
-  </section>
+    <div data-t="1" class="apply-note" data-i18n="ap.note">신청서는 메일 앱을 열어 jinhonet@gmail.com 으로 보냅니다. 메일 앱이 열리지 않으면 내용 복사를 눌러 카카오톡 채널이나 이메일로 붙여 넣어 주세요.</div>
+  </div>
 
   <!-- ── 안내 · 유의 사항 ─────────────────────────────────── -->
-  <section class="guide">
+  <div data-t="s" class="guide">
     <h2 data-i18n="gd.h">알아 두실 점</h2>
-    <p data-i18n="gd.p1">이 페이지의 가격과 사례는 2026년 12월 기준 실제 자료입니다. 예상 매출이나 예상 수익은 기재하지 않습니다.</p>
-    <p data-i18n="gd.p2">단독 공방·찻집(Track B)은 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집하며, 절차 전에는 가맹금을 받지 않습니다.</p>
-    <p data-i18n="gd.p3">상담은 상상 스튜디오가 접수하고, 달콤한오후 · 꽃다지맘 본점과 함께 안내합니다. 제품 공급은 본점이, 매장 운영 도구는 상상 스튜디오가 맡습니다.</p>
-  </section>
+    <div data-t="1" data-i18n="gd.p1">이 페이지의 가격과 사례는 2026년 12월 기준 실제 자료입니다. 예상 매출이나 예상 수익은 기재하지 않습니다.</div>
+    <div data-t="1" data-i18n="gd.p2">단독 공방·찻집(Track B)은 가맹사업법에 따른 정보공개서 등록 등 법적 절차를 마친 뒤에 모집하며, 절차 전에는 가맹금을 받지 않습니다.</div>
+    <div data-t="1" data-i18n="gd.p3">상담은 상상 스튜디오가 접수하고, 달콤한오후 · 꽃다지맘 본점과 함께 안내합니다. 제품 공급은 본점이, 매장 운영 도구는 상상 스튜디오가 맡습니다.</div>
+  </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -858,7 +859,7 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -866,14 +867,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible{ outline: 2px 
 .site-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
 </style>
 <footer class="site-foot ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-      <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
     </div>
-    <p class="ssf-extra" data-i18n="ft.copy">© 2026 상상 스튜디오 (Sangsang Studio) · 달콤한오후 · 꽃다지맘 생활약차 파트너십 안내</p>
-    <p class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+    <div data-t="1" class="ssf-extra" data-i18n="ft.copy">© 2026 상상 스튜디오 (Sangsang Studio) · 달콤한오후 · 꽃다지맘 생활약차 파트너십 안내</div>
+    <div data-t="1" class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
   <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
   <style id="vlog-2-13-css">

@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-mode="web">
+<html lang="ko" data-mode="web" style="background:#F5F6F3">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>진짜 월 인건비 계산기 + 고용지원금 매칭 (테스트) — 상상 스튜디오</title>
 <meta name="description" content="시급·근무시간·인원만 넣으면 주휴수당, 사업주 4대보험 부담분, 퇴직금 충당액까지 더한 사장님의 진짜 월 인건비를 계산하고, 두루누리·시니어 인턴십 같은 고용지원금을 조건에 맞춰 찾아 드립니다. 2026년 요율 기준 테스트 버전입니다.">
@@ -9,7 +10,7 @@
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#F5F6F3">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
-<style>
+<style>html{color-scheme:light;background:#F5F6F3}:root{color-scheme:light}
 :root{
   --paper:#F5F6F3;
   --paper-2:#E7EAE3;
@@ -44,7 +45,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,h4{margin:0;color:var(--ink);letter-spacing:-.015em;line-height:1.3}
-p{margin:0}
+div:where([data-t="1"]){margin:0}
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(31,122,61,.35)}
 a:active{opacity:.7}
 table{border-collapse:collapse;width:100%}
@@ -204,7 +205,7 @@ select.inp{
 .badge.ok{background:var(--green-bg);color:#14532D}
 .badge.no{background:var(--soft);color:var(--muted)}
 .badge.mid{background:var(--amber-bg);color:#6B4A08}
-.sup p.m{font-size:.8rem;color:var(--body);margin-top:5px}
+.sup div:where([data-t="1"]).m{font-size:.8rem;color:var(--body);margin-top:5px}
 .sup .amt{font-size:1.16rem;font-weight:900;color:#14532D;font-variant-numeric:tabular-nums;margin-top:6px}
 .sup .amt small{font-size:.7rem;font-weight:800;color:var(--muted);margin-left:3px}
 .sup ul{margin:7px 0 0;padding-left:0;list-style:none;font-size:.76rem;color:var(--body)}
@@ -235,7 +236,7 @@ select.inp{
 .tg.open .tg-body{grid-template-rows:1fr}
 .tg-in{overflow:hidden;min-height:0}
 .tg-pad{padding:2px 2px 14px;font-size:.86rem}
-.tg-pad p + p{margin-top:8px}
+.tg-pad div:where([data-t="1"]) + div:where([data-t="1"]){margin-top:8px}
 .tg-pad h4{font-size:.86rem;margin:12px 0 4px}
 .tg-pad h4:first-child{margin-top:0}
 .tg-pad table{margin-top:8px;font-size:.76rem}
@@ -246,7 +247,7 @@ code{font-family:var(--mono);font-size:.86em;background:var(--soft);border-radiu
 
 footer{margin:24px 0 0;padding:18px 6px 0;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
 footer .fbrand{font-weight:800;color:var(--body)}
-footer p + p{margin-top:5px}
+footer div:where([data-t="1"]) + div:where([data-t="1"]){margin-top:5px}
 .toplink{
   position:fixed;right:12px;bottom:14px;z-index:90;width:42px;height:42px;border-radius:50%;
   border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:1rem;font-weight:900;
@@ -311,15 +312,15 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <header class="hero">
     <span class="kicker">REAL LABOR COST · TEST</span>
     <h1>진짜 월 인건비 계산기 + 고용지원금 매칭</h1>
-    <p class="tagline">시급과 근무시간만 보고 “월급 얼마”로 계산하면 실제 지출은 훨씬 큽니다. 주휴수당과 사업주 4대보험, 퇴직금 충당액까지 더한 사장님의 진짜 월 지출과 시간당 원가를 계산하고, 조건에 맞는 고용지원금을 찾아 드립니다.</p>
-    <p class="goal"><b>목표</b><span>사람을 쓰는 비용을 정확히 알고, 받을 수 있는 지원은 빠뜨리지 않기</span></p>
+    <div data-t="1" class="tagline">시급과 근무시간만 보고 “월급 얼마”로 계산하면 실제 지출은 훨씬 큽니다. 주휴수당과 사업주 4대보험, 퇴직금 충당액까지 더한 사장님의 진짜 월 지출과 시간당 원가를 계산하고, 조건에 맞는 고용지원금을 찾아 드립니다.</div>
+    <div data-t="1" class="goal"><b>목표</b><span>사람을 쓰는 비용을 정확히 알고, 받을 수 있는 지원은 빠뜨리지 않기</span></div>
     <div class="notice">
       <b>테스트 버전입니다.</b> 2026년 최저임금(시간급 10,320원)과 2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양 건강보험료의 13.14%, 고용보험 실업급여 1.8%)을 기준으로 계산합니다. 실제 고지액은 급여 구성, 비과세 항목, 산재보험 업종 요율, 개별 사업장 조건에 따라 달라질 수 있습니다.
     </div>
   </header>
 
   <main>
-    <section class="card" id="inputCard">
+    <div data-t="s" class="card" id="inputCard">
       <div class="card-h">
         <h2>1. 근무 조건 넣기</h2>
         <span class="hint">입력하면 바로 계산됩니다</span>
@@ -366,35 +367,35 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <button class="btn ghost" id="minBtn" type="button">2026 최저시급 넣기</button>
         <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
       </div>
-    </section>
+    </div>
 
-    <section class="card" id="resultCard">
+    <div data-t="s" class="card" id="resultCard">
       <div class="card-h">
         <h2>2. 사장님의 진짜 월 지출</h2>
         <span class="hint" id="resultHint">1인 · 주 40시간</span>
       </div>
       <div id="totalBox"></div>
-    </section>
+    </div>
 
-    <section class="card" id="breakCard">
+    <div data-t="s" class="card" id="breakCard">
       <div class="card-h">
         <h2>3. 어디에 얼마가 나가나</h2>
         <span class="hint">사업주 부담 기준</span>
       </div>
       <div id="breakBody"></div>
-    </section>
+    </div>
 
-    <section class="card" id="supportCard">
+    <div data-t="s" class="card" id="supportCard">
       <div class="card-h">
         <h2>4. 조건에 맞는 고용지원금</h2>
         <span class="hint" id="supHint">조건 자동 판정</span>
       </div>
-      <p class="sub">내 조건에서 실제로 받을 수 있는 지원만 골라 금액까지 계산했습니다. 지급 여부는 각 기관 심사로 정해집니다.</p>
+      <div data-t="1" class="sub">내 조건에서 실제로 받을 수 있는 지원만 골라 금액까지 계산했습니다. 지급 여부는 각 기관 심사로 정해집니다.</div>
       <div class="supports" id="supports"></div>
       <div id="savingsBox"></div>
-    </section>
+    </div>
 
-    <section class="card" id="statCard">
+    <div data-t="s" class="card" id="statCard">
       <div class="card-h">
         <h2>5. 왜 이 계산이 필요한가</h2>
         <span class="hint">중기부 2026 폐업 실태조사</span>
@@ -411,10 +412,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <em>폐업 비용 평균 1,286만원 중 한 항목 · 점포정리 559만원 다음</em>
         </div>
       </div>
-      <p class="pnote" style="margin-top:10px;font-size:.8rem;color:var(--muted)" id="statNote"></p>
-    </section>
+      <div data-t="1" class="pnote" style="margin-top:10px;font-size:.8rem;color:var(--muted)" id="statNote"></div>
+    </div>
 
-    <section class="card" id="guideCard">
+    <div data-t="s" class="card" id="guideCard">
       <div class="card-h"><h2>6. 계산식과 자주 묻는 질문</h2></div>
 
       <div class="tg" data-sec="c1">
@@ -424,16 +425,16 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </button>
         <div class="tg-body" id="sec-c1"><div class="tg-in"><div class="tg-pad">
           <h4>기본급</h4>
-          <p>시급 × (1일 근무시간 × 주 근무일수) × 4.345주 × 인원수</p>
+          <div data-t="1">시급 × (1일 근무시간 × 주 근무일수) × 4.345주 × 인원수</div>
           <h4>주휴수당</h4>
-          <p>주 15시간 이상일 때만 발생합니다. 시급 × (주 근로시간 ÷ 40) × 8시간 × 4.345주 × 인원수. 주 40시간을 넘으면 8시간으로 자릅니다.</p>
+          <div data-t="1">주 15시간 이상일 때만 발생합니다. 시급 × (주 근로시간 ÷ 40) × 8시간 × 4.345주 × 인원수. 주 40시간을 넘으면 8시간으로 자릅니다.</div>
           <h4>사업주 4대보험</h4>
-          <p>국민연금 4.75%, 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험 1.15%(실업급여 0.9% + 고용안정·직능 0.25%), 산재는 업종 요율. 주 15시간 미만(월 60시간 미만)이면 국민연금과 건강보험은 적용 대상이 아니라 0원으로 계산합니다.</p>
+          <div data-t="1">국민연금 4.75%, 건강보험 3.595%, 장기요양은 건강보험료의 13.14%, 고용보험 1.15%(실업급여 0.9% + 고용안정·직능 0.25%), 산재는 업종 요율. 주 15시간 미만(월 60시간 미만)이면 국민연금과 건강보험은 적용 대상이 아니라 0원으로 계산합니다.</div>
           <h4>퇴직금 충당</h4>
-          <p>주 15시간 이상이고 1년 이상 계속 근무하면 퇴직금이 발생합니다. 매달 1년치의 1/12씩 쌓는다고 보고 (기본급 + 주휴수당) ÷ 12로 계산합니다.</p>
+          <div data-t="1">주 15시간 이상이고 1년 이상 계속 근무하면 퇴직금이 발생합니다. 매달 1년치의 1/12씩 쌓는다고 보고 (기본급 + 주휴수당) ÷ 12로 계산합니다.</div>
           <h4>진짜 시간당 원가</h4>
-          <p>월 총 지출 ÷ (주 근로시간 × 4.345주 × 인원수). 시급에 숨어 있던 부담이 여기서 드러납니다.</p>
-          <p>1년은 4.345주입니다. 흔히 쓰는 월 209시간 방식(주 40시간)과는 반올림 차이로 수천 원 수준의 차이가 날 수 있습니다.</p>
+          <div data-t="1">월 총 지출 ÷ (주 근로시간 × 4.345주 × 인원수). 시급에 숨어 있던 부담이 여기서 드러납니다.</div>
+          <div data-t="1">1년은 4.345주입니다. 흔히 쓰는 월 209시간 방식(주 40시간)과는 반올림 차이로 수천 원 수준의 차이가 날 수 있습니다.</div>
         </div></div></div>
       </div>
 
@@ -464,9 +465,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <span class="tg-t">주 15시간, 이 선이 왜 중요한가</span>
         </button>
         <div class="tg-body" id="sec-c3"><div class="tg-in"><div class="tg-pad">
-          <p>주 15시간(월 60시간)은 사장님 지출이 갈리는 선입니다. 이 선을 넘으면 주휴수당과 퇴직금이 붙고, 국민연금과 건강보험도 적용됩니다. 반대로 15시간 미만이면 주휴수당과 퇴직금은 없고, 국민연금과 건강보험은 가입 대상이 아니어서 고용보험과 산재보험만 남습니다.</p>
-          <p>그래서 하루 3시간씩 5일(주 15시간)과 하루 2시간 50분씩 5일(주 14시간 10분)은 시급이 같아도 월 지출이 크게 달라집니다.</p>
-          <p>다만 근로시간을 실제보다 줄여 신고하는 것은 근로기준법 위반입니다. 계산기를 조건을 낮추는 데 쓰지 마세요.</p>
+          <div data-t="1">주 15시간(월 60시간)은 사장님 지출이 갈리는 선입니다. 이 선을 넘으면 주휴수당과 퇴직금이 붙고, 국민연금과 건강보험도 적용됩니다. 반대로 15시간 미만이면 주휴수당과 퇴직금은 없고, 국민연금과 건강보험은 가입 대상이 아니어서 고용보험과 산재보험만 남습니다.</div>
+          <div data-t="1">그래서 하루 3시간씩 5일(주 15시간)과 하루 2시간 50분씩 5일(주 14시간 10분)은 시급이 같아도 월 지출이 크게 달라집니다.</div>
+          <div data-t="1">다만 근로시간을 실제보다 줄여 신고하는 것은 근로기준법 위반입니다. 계산기를 조건을 낮추는 데 쓰지 마세요.</div>
         </div></div></div>
       </div>
 
@@ -478,20 +479,20 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         </button>
         <div class="tg-body" id="sec-c4"><div class="tg-in"><div class="tg-pad">
           <h4>5인 미만 가게도 주휴수당과 퇴직금을 줘야 하나요</h4>
-          <p>네. 주휴수당(근로기준법 제55조)과 퇴직금(근로자퇴직급여보장법)은 5인 미만 사업장에도 적용됩니다. 5인 미만에서 빠지는 것은 연차휴가, 해고 제한 같은 일부 규정입니다.</p>
+          <div data-t="1">네. 주휴수당(근로기준법 제55조)과 퇴직금(근로자퇴직급여보장법)은 5인 미만 사업장에도 적용됩니다. 5인 미만에서 빠지는 것은 연차휴가, 해고 제한 같은 일부 규정입니다.</div>
           <h4>알바생이 4대보험에 가입되나요</h4>
-          <p>주 15시간 이상이고 1개월 이상 일하면 국민연금·건강보험·고용보험 대상입니다. 주 15시간 미만은 국민연금과 건강보험이 빠지고 고용보험·산재는 적용됩니다.</p>
+          <div data-t="1">주 15시간 이상이고 1개월 이상 일하면 국민연금·건강보험·고용보험 대상입니다. 주 15시간 미만은 국민연금과 건강보험이 빠지고 고용보험·산재는 적용됩니다.</div>
           <h4>퇴직금은 언제 줘야 하나</h4>
-          <p>1년 이상 계속 근무하고 퇴직할 때 30일분 이상의 평균임금을 줍니다. 매달 쌓아 두지 않으면 폐업할 때 한꺼번에 나갑니다. 2026년 조사에서 폐업 시 종업원 퇴직금으로 평균 205만원을 썼습니다.</p>
+          <div data-t="1">1년 이상 계속 근무하고 퇴직할 때 30일분 이상의 평균임금을 줍니다. 매달 쌓아 두지 않으면 폐업할 때 한꺼번에 나갑니다. 2026년 조사에서 폐업 시 종업원 퇴직금으로 평균 205만원을 썼습니다.</div>
           <h4>두루누리와 시니어 인턴십을 같이 받을 수 있나요</h4>
-          <p>두 사업은 성격이 달라 함께 신청하는 경우가 많지만, 최종 지급은 각 기관 심사로 정해집니다. 신청 전에 관할 지사에 확인하세요.</p>
+          <div data-t="1">두 사업은 성격이 달라 함께 신청하는 경우가 많지만, 최종 지급은 각 기관 심사로 정해집니다. 신청 전에 관할 지사에 확인하세요.</div>
           <h4>두루누리 지원금은 왜 상한이 있나요</h4>
-          <p>2026년 기준 1인당 월 상한은 국민연금 사업주분 87,400원, 고용보험 사업주분 21,160원입니다. 월보수가 270만원에 가까워지면 80%보다 상한이 먼저 걸립니다.</p>
+          <div data-t="1">2026년 기준 1인당 월 상한은 국민연금 사업주분 87,400원, 고용보험 사업주분 21,160원입니다. 월보수가 270만원에 가까워지면 80%보다 상한이 먼저 걸립니다.</div>
           <h4>계산 결과를 그대로 회계에 써도 되나요</h4>
-          <p>참고값입니다. 실제 고지액은 비과세 급여, 상시근로자 수, 산재 업종 요율, 개별 실적 요율로 달라집니다. 급여 담당 세무사나 4대보험 포털의 모의계산으로 확인하세요.</p>
+          <div data-t="1">참고값입니다. 실제 고지액은 비과세 급여, 상시근로자 수, 산재 업종 요율, 개별 실적 요율로 달라집니다. 급여 담당 세무사나 4대보험 포털의 모의계산으로 확인하세요.</div>
         </div></div></div>
       </div>
-    </section>
+    </div>
   </main>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 주제 맞춤 1줄 연계 (앱 개발 표준 2-11 · 2026-12-20) -->
@@ -516,9 +517,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 </a>
 <!-- picks-cta-line:end -->
   <footer>
-    <p class="fbrand">상상 스튜디오 (Sangsang Studio) · Think and imagine.</p>
-    <p>테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></p>
-    <p>계산 결과는 참고값이며 법적·세무적 자문이 아닙니다.</p>
+    <div data-t="1" class="fbrand">상상 스튜디오 (Sangsang Studio) · Think and imagine.</div>
+    <div data-t="1">테스트 웹앱 · 2026년 12월 · 문의 <a href="mailto:jinhonet@gmail.com">jinhonet@gmail.com</a></div>
+    <div data-t="1">계산 결과는 참고값이며 법적·세무적 자문이 아닙니다.</div>
   <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
   <style id="vlog-2-13-css">
   /* 2-13 푸터 버전 한 줄 + 최근 변경 내역 토글 (기본 닫힘) */
@@ -781,9 +782,9 @@ if (typeof module !== "undefined" && module.exports){
 
     $("totalBox").innerHTML =
       '<div class="total">' +
-        '<p class="t-t">사장님 진짜 월 총 지출액</p>' +
-        '<p class="t-v">' + W(c.all.total) + '<small>원</small></p>' +
-        '<p class="t-d">시급만 곱한 ' + W(c.naiveMonthly) + '원보다 <b>' + W(c.hidden) + '원 더</b> 나갑니다 (약 ' + c.hiddenRatio.toFixed(2) + '배)</p>' +
+        '<div data-t="1" class="t-t">사장님 진짜 월 총 지출액</div>' +
+        '<div data-t="1" class="t-v">' + W(c.all.total) + '<small>원</small></div>' +
+        '<div data-t="1" class="t-d">시급만 곱한 ' + W(c.naiveMonthly) + '원보다 <b>' + W(c.hidden) + '원 더</b> 나갑니다 (약 ' + c.hiddenRatio.toFixed(2) + '배)</div>' +
         '<div class="mini">' +
           '<div class="m"><b>' + W(Math.round(c.realHourly)) + '원</b><span>실제 시간당 원가</span></div>' +
           '<div class="m"><b>' + W(c.input.wage) + '원</b><span>명목 시급</span></div>' +
@@ -791,7 +792,7 @@ if (typeof module !== "undefined" && module.exports){
         '</div>' +
         (c.costRatio === null ? "" :
           '<div class="gauge"><i class="' + gcls + '" style="width:' + gwidth + '%"></i></div>') +
-        '<p style="margin-top:8px"><span class="verdict ' + vcls + '">' + c.verdict.label + '</span> <span style="font-size:.8rem">' + c.verdict.note + '</span></p>' +
+        '<div data-t="1" style="margin-top:8px"><span class="verdict ' + vcls + '">' + c.verdict.label + '</span> <span style="font-size:.8rem">' + c.verdict.note + '</span></div>' +
       '</div>';
 
     /* 항목 명세 */
@@ -813,7 +814,7 @@ if (typeof module !== "undefined" && module.exports){
       }).join("") +
       '<div class="row sum"><div class="rl"><b>월 총 지출</b><span>' + c.input.people + '명 · 기본급 + 주휴 + 4대보험 + 퇴직금 충당</span></div><div class="rv">' + W(c.all.total) + '원</div></div>' +
       '</div>' +
-      '<p class="pnote" style="margin-top:9px;font-size:.78rem;color:var(--muted)">1인 기준 월 급여 ' + W(per.pay) + '원, 사업주 4대보험 ' + W(per.insurance) + '원, 퇴직금 충당 ' + W(per.severance) + '원입니다.</p>';
+      '<div data-t="1" class="pnote" style="margin-top:9px;font-size:.78rem;color:var(--muted)">1인 기준 월 급여 ' + W(per.pay) + '원, 사업주 4대보험 ' + W(per.insurance) + '원, 퇴직금 충당 ' + W(per.severance) + '원입니다.</div>';
 
     /* 지원금 */
     var sup = matchSupports(inp, c);
@@ -821,10 +822,10 @@ if (typeof module !== "undefined" && module.exports){
       var cls = s.status === "ok" ? "on" : (s.status === "mid" ? "half" : "");
       return '<div class="sup ' + cls + '">' +
         '<div class="sup-h"><b>' + s.name + '</b><span class="badge ' + (s.status === "ok" ? "ok" : (s.status === "mid" ? "mid" : "no")) + '">' + s.statusLabel + '</span></div>' +
-        '<p class="m" style="font-size:.74rem;color:var(--muted)">' + s.org + '</p>' +
-        (s.monthly > 0 ? '<p class="amt">월 ' + W(s.monthly) + '원' + (c.input.people > 1 ? '<small>' + c.input.people + '명 합계</small>' : '<small>1인 기준</small>') + '</p>' : '') +
-        '<p class="m">' + s.desc + '</p>' +
-        '<p class="m"><b>' + s.detail + '</b></p>' +
+        '<div data-t="1" class="m" style="font-size:.74rem;color:var(--muted)">' + s.org + '</div>' +
+        (s.monthly > 0 ? '<div data-t="1" class="amt">월 ' + W(s.monthly) + '원' + (c.input.people > 1 ? '<small>' + c.input.people + '명 합계</small>' : '<small>1인 기준</small>') + '</div>' : '') +
+        '<div data-t="1" class="m">' + s.desc + '</div>' +
+        '<div data-t="1" class="m"><b>' + s.detail + '</b></div>' +
         (s.reasons.length ? '<ul>' + s.reasons.map(function(x){ return '<li>' + x + '</li>'; }).join("") + '</ul>' : '') +
         '</div>';
     }).join("");
@@ -832,9 +833,9 @@ if (typeof module !== "undefined" && module.exports){
     var totalSupport = sup.reduce(function(s, x){ return s + (x.monthly || 0); }, 0);
     var after = Math.max(0, c.all.total - totalSupport);
     $("savingsBox").innerHTML = totalSupport > 0
-      ? '<div class="savings"><p>지원금을 받으면 월 지출이 <b>' + W(c.all.total) + '원 → ' + W(after) + '원</b>으로 줄어듭니다.</p>' +
-        '<p style="font-size:.78rem;color:var(--muted);margin-top:3px">월 절감 ' + W(totalSupport) + '원 · 연 ' + W(totalSupport * 12) + '원 (조건 충족 시)</p></div>'
-      : '<div class="savings" style="border-color:var(--line);background:#fff"><p>지금 조건에서 바로 매칭되는 지원금이 없습니다. 시니어 채용 계획이 있으면 위 조건을 켜서 다시 계산해 보세요.</p></div>';
+      ? '<div class="savings"><div data-t="1">지원금을 받으면 월 지출이 <b>' + W(c.all.total) + '원 → ' + W(after) + '원</b>으로 줄어듭니다.</div>' +
+        '<div data-t="1" style="font-size:.78rem;color:var(--muted);margin-top:3px">월 절감 ' + W(totalSupport) + '원 · 연 ' + W(totalSupport * 12) + '원 (조건 충족 시)</div></div>'
+      : '<div class="savings" style="border-color:var(--line);background:#fff"><div data-t="1">지금 조건에서 바로 매칭되는 지원금이 없습니다. 시니어 채용 계획이 있으면 위 조건을 켜서 다시 계산해 보세요.</div></div>';
 
     /* 시니어 조건 체크박스 */
     renderSenior();

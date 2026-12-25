@@ -1,12 +1,14 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#FAF8F4">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FAF8F4" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
 <title>웹 방문 · 도구 클릭 통계 | 상상 스튜디오</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png" />
-<style>
+<style>html{color-scheme:light;background:#FAF8F4}:root{color-scheme:light}
   :root{--bg:#faf8f4;--surface:#fff;--ink:#171a21;--muted:#5a6270;--accent:#e85d22;--navy:#1c2d46;--line:rgba(23,26,33,.12);--ok:#1a7f4b;}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;font-size:18px;
@@ -53,20 +55,20 @@
 
 <main>
   <h1>웹 방문 · 도구 클릭 통계</h1>
-  <p class="lead">conpartner.github.io 공개 웹의 방문과 도구 클릭을 쿠키 없이 세는 화면입니다. 먼저 조회 암호를 넣어 주세요.</p>
+  <div data-t="1" class="lead">conpartner.github.io 공개 웹의 방문과 도구 클릭을 쿠키 없이 세는 화면입니다. 먼저 조회 암호를 넣어 주세요.</div>
 
-  <section class="panel">
+  <div data-t="s" class="panel">
     <h2>조회 암호</h2>
     <div class="row">
       <input type="text" id="key" inputmode="text" autocomplete="off" placeholder="조회 암호 (예: PKL......)" />
       <button class="primary" id="go" type="button">통계 보기</button>
       <button id="forget" type="button">암호 지우기</button>
     </div>
-    <p class="msg" id="msg"></p>
-  </section>
+    <div data-t="1" class="msg" id="msg"></div>
+  </div>
 
   <div id="out" class="hide">
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>기간</h2>
       <div class="row" id="range">
         <button type="button" data-days="1">오늘</button>
@@ -74,40 +76,40 @@
         <button type="button" data-days="30" class="on">최근 30일</button>
         <button type="button" data-days="90">최근 90일</button>
       </div>
-      <p class="note" id="span"></p>
-    </section>
+      <div data-t="1" class="note" id="span"></div>
+    </div>
 
-    <section class="kpis" id="kpis"></section>
+    <div data-t="s" class="kpis" id="kpis"></div>
 
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>날짜별 조회</h2>
       <div class="bars" id="days"></div>
-      <p class="note">막대 길이는 그 기간의 가장 많은 날을 100%로 그린 것입니다.</p>
-    </section>
+      <div data-t="1" class="note">막대 길이는 그 기간의 가장 많은 날을 100%로 그린 것입니다.</div>
+    </div>
 
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>페이지별 조회</h2>
       <table><thead><tr><th>페이지</th><th class="num">조회</th></tr></thead><tbody id="pages"></tbody></table>
-    </section>
+    </div>
 
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>도구 · 링크 클릭</h2>
       <table><thead><tr><th>대상</th><th class="num">클릭</th></tr></thead><tbody id="clicks"></tbody></table>
-      <p class="note">tool:은 도구함 안에서 연 도구, go:는 사이트 안에서 넘어간 페이지, out:은 바깥 사이트로 나간 링크입니다.</p>
-    </section>
+      <div data-t="1" class="note">tool:은 도구함 안에서 연 도구, go:는 사이트 안에서 넘어간 페이지, out:은 바깥 사이트로 나간 링크입니다.</div>
+    </div>
 
-    <section class="panel">
+    <div data-t="s" class="panel">
       <h2>들어온 길 (채널)</h2>
       <table><thead><tr><th>유입</th><th class="num">조회</th></tr></thead><tbody id="refs"></tbody></table>
-      <p class="note">utm:은 링크에 붙인 표시(예: utm:band, utm:kakao), 그 밖에는 직전 페이지의 사이트 주소입니다. (직접 방문)은 주소를 직접 치거나 앱에서 연 경우입니다.</p>
-    </section>
+      <div data-t="1" class="note">utm:은 링크에 붙인 표시(예: utm:band, utm:kakao), 그 밖에는 직전 페이지의 사이트 주소입니다. (직접 방문)은 주소를 직접 치거나 앱에서 연 경우입니다.</div>
+    </div>
   </div>
 
-  <p class="foot">
+  <div data-t="1" class="foot">
     이 화면은 쿠키를 만들지 않고, 방문자의 IP·브라우저 정보·기기 정보를 저장하지 않습니다.
     날짜 · 페이지 · 클릭 대상 · 유입 표시 · 언어 · 횟수만 셉니다.
     집계는 https://conpartner.github.io 공개 웹에서만 동작하고, 피클 앱 안 미니앱에서는 세지 않습니다.
-  </p>
+  </div>
 </main>
 
 <script>
@@ -168,7 +170,7 @@
     $("days").innerHTML=keys.length?keys.slice(-21).map(function(k){
       var v=byday[k];
       return '<div class="bar"><span class="t">'+k.slice(5)+'</span><span class="b"><i style="width:'+Math.round(v/max*100)+'%"></i></span><span class="n">'+v+'</span></div>';
-    }).join(""):'<p class="note">아직 기록이 없습니다.</p>';
+    }).join(""):'<div data-t="1" class="note">아직 기록이 없습니다.</div>';
 
     function table(id,d){
       var e=Object.keys(d);

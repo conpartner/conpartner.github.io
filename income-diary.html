@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" data-wide data-mode="web">
+<html lang="ko" data-wide data-mode="web" style="background:#F2FBF7">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="1인기업이나 소상공인의 매출 수입을 놓치지 않고 매일 일기처럼 수기로 입력하고 관리. 품목 선택과 새 품목 입력, 품목별 단가·단위 자동 연동, 부가세 계산, 입금 완료·미수금, 반품·취소 마이너스 매출, 체크박스 일괄 삭제, 기간별·주기별 통계와 CSV 내보내기.">
 <meta name="theme-color" content="#F2FBF7">
@@ -66,7 +67,7 @@
   }
 }
 </script>
-<style>
+<style>html{color-scheme:light;background:#F2FBF7}:root{color-scheme:light}
 .related{
   margin:18px 0 0;border:1px dashed var(--line-2);border-radius:16px;
   padding:13px 14px;background:var(--card);
@@ -135,7 +136,7 @@ body{
 a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(5,150,105,.30)}
 a:active{opacity:.72}
 button{font-family:inherit;color:inherit}
-h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+h1,h2,h3,h4,div:where([data-t="1"]),ul,ol,figure{margin:0}
 ul,ol{list-style:none;padding:0}
 strong,b{color:var(--ink);font-weight:800}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
@@ -330,7 +331,7 @@ textarea.inp{resize:vertical;min-height:62px}
 }
 .vat .vrow{display:flex;align-items:baseline;gap:8px;font-size:.76rem;color:var(--muted);line-height:1.6}
 .vat .vrow b{margin-left:auto;font-weight:700;color:var(--body);font-family:var(--mono)}
-.vat p{margin:5px 0 0;font-size:.68rem;color:var(--muted);line-height:1.45}
+.vat div:where([data-t="1"]){margin:5px 0 0;font-size:.68rem;color:var(--muted);line-height:1.45}
 
 /* 합계 줄 */
 .total-line{
@@ -681,7 +682,7 @@ input[type="checkbox"]:focus-visible,input[type="radio"]:focus-visible,input[typ
 .man *{box-sizing:border-box}
 .man-wrap{padding:0 16px 2px}
 .man ol,.man ul{list-style:none;margin:0;padding:0}
-.man p{margin:0}
+.man div:where([data-t="1"]){margin:0}
 .man-head{
   width:100%;display:flex;align-items:center;gap:10px;
   padding:11px 13px;margin:0;border:0;background:none;
@@ -947,8 +948,8 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <header class="hero">
     <h1 class="ttl" data-i18n="appName">수입일기</h1>
     <svg class="squig" viewBox="0 0 100 24" fill="none" aria-hidden="true"><rect x="4" y="15" width="12" height="8" rx="3" fill="currentColor"/><rect x="27" y="11" width="12" height="12" rx="3" fill="currentColor"/><rect x="50" y="7" width="12" height="16" rx="3" fill="currentColor"/><rect x="73" y="3" width="12" height="20" rx="3" style="fill:var(--accent-2)"/></svg>
-    <p class="tagline" data-i18n="intro">1인기업이나 소상공인의 매출 수입을 놓치지 않고 매일 일기처럼 입력하고 관리</p>
-    <p class="goal"><b data-i18n="goalLab">목표</b><span data-i18n="goal">수입 내역 작성을 잊어버리고 누락하거나 수기로 작성 시 오류 등을 줄이고 쉽게 관리</span></p>
+    <div data-t="1" class="tagline" data-i18n="intro">1인기업이나 소상공인의 매출 수입을 놓치지 않고 매일 일기처럼 입력하고 관리</div>
+    <div data-t="1" class="goal"><b data-i18n="goalLab">목표</b><span data-i18n="goal">수입 내역 작성을 잊어버리고 누락하거나 수기로 작성 시 오류 등을 줄이고 쉽게 관리</span></div>
     <div class="today">
       <div class="tcell">
         <span class="tl" data-i18n="todayLab">오늘</span>
@@ -970,7 +971,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   </header>
 
   <div class="main">
-    <section class="card entry" id="entryCard">
+    <div data-t="s" class="card entry" id="entryCard">
       <div class="perf"></div>
       <div class="card-in">
         <div class="tg" data-sec="entry">
@@ -1003,12 +1004,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                   <label class="f-l" for="fItem" data-i18n="fItemNew">새 품목 입력 (목록에 없을 때)</label>
                   <input class="inp" id="fItem" data-i18n-ph="itemPh" placeholder="예) 약과, 약과_선물세트">
                 </div>
-                <p class="note hand" data-i18n="itemNote">유사 품목은 품목명을 다르게 입력: 예) 약과, 약과_선물세트, 약과_시식용, 약과_할인</p>
+                <div data-t="1" class="note hand" data-i18n="itemNote">유사 품목은 품목명을 다르게 입력: 예) 약과, 약과_선물세트, 약과_시식용, 약과_할인</div>
                 <div class="switchline">
                   <span class="badge auto" id="itemAuto" hidden data-i18n="autoLinked">자동 연동</span>
                 </div>
-                <p class="note" id="itemHint" hidden></p>
-                <p class="note" id="itemLast" hidden></p>
+                <div data-t="1" class="note" id="itemHint" hidden></div>
+                <div data-t="1" class="note" id="itemLast" hidden></div>
               </div>
 
               <div class="f">
@@ -1022,7 +1023,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                 <div class="vat" id="vatBox">
                   <div class="vrow"><span data-i18n="vatSupply">공급가액</span><b id="vSupply">₩0</b></div>
                   <div class="vrow"><span data-i18n="vatTax">부가세 (10%)</span><b id="vTax">₩0</b></div>
-                  <p data-i18n="vatNote">단가를 부가세 포함가로 보고 공급가액과 부가세를 자동 계산합니다.</p>
+                  <div data-t="1" data-i18n="vatNote">단가를 부가세 포함가로 보고 공급가액과 부가세를 자동 계산합니다.</div>
                 </div>
               </div>
 
@@ -1091,7 +1092,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                 <div class="switchline" style="margin-top:10px">
                   <span class="note" data-i18n="linkScheduleWeb" style="display:block;margin-top:2px">일정·알림 연동은 Pickle 앱의 수입일기에서 이어집니다.</span>
                 </div>
-                <p class="note" data-i18n="cycleNote">정기 매출은 일정과 알림을 연결해 두면 정산과 납품을 놓치지 않습니다.</p>
+                <div data-t="1" class="note" data-i18n="cycleNote">정기 매출은 일정과 알림을 연결해 두면 정산과 납품을 놓치지 않습니다.</div>
               </div>
             </div></div></div>
           </div>
@@ -1124,7 +1125,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                   <button type="button" data-v="sale" aria-pressed="true" data-i18n="kindSale">정상 매출</button>
                   <button type="button" data-v="refund" aria-pressed="false" data-i18n="kindRefund">반품·취소(−)</button>
                 </div>
-                <p class="note" data-i18n="kindNote">반품·취소는 마이너스 매출로 순매출 합계에서 자동으로 빠집니다.</p>
+                <div data-t="1" class="note" data-i18n="kindNote">반품·취소는 마이너스 매출로 순매출 합계에서 자동으로 빠집니다.</div>
               </div>
             </div></div></div>
           </div>
@@ -1141,9 +1142,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
                 <label class="f-l" for="fMemo" data-i18n="fMemo">메모</label>
                 <textarea class="inp" id="fMemo" data-i18n-ph="memoPh" placeholder="예) 12월 정기 납품, 카드 끝자리 2345"></textarea>
               </div>
-              <p class="note pairline">
+              <div data-t="1" class="note pairline">
                 <a class="pair-a" id="pairNote" href="expense-diary.html">📒 <span data-i18n="pairLink">지출일기와 함께 쓰기</span></a>
-              </p>
+              </div>
             </div></div></div>
           </div>
 
@@ -1151,7 +1152,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
             <button class="btn primary" id="btnSave" type="submit" data-i18n="saveBtn">기록 저장</button>
             <button class="btn ghost" id="btnCancel" type="button" hidden data-i18n="cancelBtn">취소</button>
           </div>
-          <p class="err" id="formErr" role="status" hidden></p>
+          <div data-t="1" class="err" id="formErr" role="status" hidden></div>
         </form>
 
         <div class="recent" id="recentBox">
@@ -1161,9 +1162,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           </div></div></div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="card stats" id="statsCard">
+    <div data-t="s" class="card stats" id="statsCard">
       <div class="perf"></div>
       <div class="card-in">
         <div class="tg" data-sec="stats">
@@ -1199,7 +1200,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
               <div class="kpi"><span class="k-l" data-i18n="kDue">미수금</span><span class="k-v mono due" id="kDue">₩0</span></div>
               <div class="kpi"><span class="k-l" data-i18n="kCount">건수</span><span class="k-v mono" id="kCount">0</span></div>
             </div>
-            <p class="vatline" id="vatMeta"></p>
+            <div data-t="1" class="vatline" id="vatMeta"></div>
 
             <div class="exportrow">
               <button class="exbtn" id="csvBtn" type="button" aria-describedby="csvHint">
@@ -1268,10 +1269,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           </div></div></div>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
-  <section class="homescreen" id="homeTip" hidden aria-label="스마트폰 홈 화면 추가 안내">
+  <div data-t="s" class="homescreen" id="homeTip" hidden aria-label="스마트폰 홈 화면 추가 안내">
     <button class="hs-head" id="hsToggle" type="button" aria-expanded="false" aria-controls="hsBody">
       <span class="hs-ic" aria-hidden="true">📲</span>
       <span class="hs-t" data-i18n="homeTipBtn">스마트폰 홈 화면에 앱처럼 추가하기</span>
@@ -1283,17 +1284,17 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <li><b>Android</b><span data-i18n="homeTipAndroid">Chrome 오른쪽 위 ⋮ 메뉴 → ‘홈 화면에 추가’</span></li>
       </ol>
     </div>
-  </section>
+  </div>
 
-  <section class="pair" aria-label="함께 쓰는 장부">
+  <div data-t="s" class="pair" aria-label="함께 쓰는 장부">
     <span class="pair-t" data-i18n="pairHead">함께 쓰는 상상 스튜디오 장부</span>
     <a class="pair-big" id="pairExpense" href="expense-diary.html">
       <span class="pb-ic" aria-hidden="true">📒</span>
       <span class="pb-t" data-i18n="pairExpense">지출일기 — 매일 쓰는 지출 장부</span>
     </a>
-  </section>
+  </div>
 
-  <section class="monetize" aria-label="상상 스튜디오">
+  <div data-t="s" class="monetize" aria-label="상상 스튜디오">
     <a class="mcard" href="https://conpartner.github.io/picks.html" target="_blank" rel="noopener">
       <span class="mc-ic a" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13.2a4.6 4.6 0 0 0 6.5 0l1.6-1.6a4.6 4.6 0 1 0-6.5-6.5l-1 1"/><path d="M14 10.8a4.6 4.6 0 0 0-6.5 0l-1.6 1.6a4.6 4.6 0 1 0 6.5 6.5l1-1"/></svg>
@@ -1315,10 +1316,10 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <span class="mc-k" data-i18n="mcDiag">무료 15분 진단</span>
       <span class="mc-d" data-i18n="mcDiagD">우리 가게 AI 진단</span>
     </a>
-  </section>
+  </div>
 
 <!-- man:start income -->
-    <section class="man" data-man="income" data-open="0" aria-labelledby="wmanPanel-incomeT">
+    <div data-t="s" class="man" data-man="income" data-open="0" aria-labelledby="wmanPanel-incomeT">
       <button class="man-head" type="button" aria-expanded="false" aria-controls="wmanPanel-income">
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
@@ -1328,35 +1329,35 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <span class="man-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5 12 15.5 18 9.5"/></svg></span>
       </button>
       <div class="man-panel" id="wmanPanel-income" hidden>
-        <p class="man-h" data-i18n="manStepH">3단계 간단 사용법</p>
+        <div data-t="1" class="man-h" data-i18n="manStepH">3단계 간단 사용법</div>
         <ol class="man-steps">
           <li class="man-step"><span class="man-no" aria-hidden="true">1</span><span class="man-tx" data-i18n="income_s1">품목을 고르거나 새 품목을 입력하고 금액과 수량을 넣습니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">2</span><span class="man-tx" data-i18n="income_s2">결제수단과 입금 여부를 고르면 부가세와 미수금이 자동으로 계산되고, 반품·취소는 마이너스 매출로 넣습니다.</span></li>
           <li class="man-step"><span class="man-no" aria-hidden="true">3</span><span class="man-tx" data-i18n="income_s3">기간별 통계를 보고 CSV로 내려받습니다. 목록에서 체크해 여러 건을 한 번에 지우며, 오늘 합계는 미니 ERP에 자동으로 더해집니다.</span></li>
         </ol>
-        <p class="man-h" data-i18n="manQH">자주 묻는 질문</p>
+        <div data-t="1" class="man-h" data-i18n="manQH">자주 묻는 질문</div>
         <div class="man-qas">
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q1">새 품목은 어떻게 추가하나요?</span></p>
-            <p class="man-a" data-i18n="income_a1">새 품목 입력칸에 이름을 넣고 저장하면 품목 선택 목록에 바로 추가됩니다.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q1">새 품목은 어떻게 추가하나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="income_a1">새 품목 입력칸에 이름을 넣고 저장하면 품목 선택 목록에 바로 추가됩니다.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q2">여러 건을 한꺼번에 지우려면 어떻게 하나요?</span></p>
-            <p class="man-a" data-i18n="income_a2">매출 일기 목록에서 지울 기록을 체크하고 ‘선택 삭제’를 누르면 한 번에 지워집니다. 전체 선택도 됩니다.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="income_q2">여러 건을 한꺼번에 지우려면 어떻게 하나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="income_a2">매출 일기 목록에서 지울 기록을 체크하고 ‘선택 삭제’를 누르면 한 번에 지워집니다. 전체 선택도 됩니다.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></p>
-            <p class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="manQSave">넣은 값은 어디에 저장되나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="manASave">서버가 아니라 이 기기 브라우저에만 저장됩니다. 로그인도 없고, 밖으로 나가지 않습니다.</div>
           </div>
           <div class="man-qa">
-            <p class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></p>
-            <p class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</p>
+            <div data-t="1" class="man-q"><span class="man-qmk" aria-hidden="true">Q</span><span data-i18n="wManQBak">브라우저 기록을 지우면 입력한 값도 사라지나요?</span></div>
+            <div data-t="1" class="man-a" data-i18n="wManABak">이 화면에는 자동 백업이 없습니다. 브라우저 데이터를 지우면 입력한 값도 함께 지워지니, 중요한 기록은 화면의 내보내기(CSV)나 메모로 따로 남겨 주세요.</div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
 <!-- man:end income -->
-  <section class="related" aria-label="함께 쓰면 좋은 도구">
+  <div data-t="s" class="related" aria-label="함께 쓰면 좋은 도구">
     <span class="rel-t">함께 쓰면 좋은 상상 스튜디오 도구</span>
     <div class="rel-links">
       <a href="expense-diary.html">지출일기 — 매일 쓰는 지출 장부</a>
@@ -1366,7 +1367,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <a href="ep1.html">피클 활용법 1편</a>
       <a href="picks.html">쉐어링크</a>
     </div>
-  </section>
+  </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -1397,7 +1398,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice div:where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -1405,14 +1406,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .foot.ssf-foot .fnote{margin:6px 0 0;text-align:center}
 </style>
 <footer class="foot ssf-foot">
-    <p class="ssf-slogan">Think and imagine.</p>
-    <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+    <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+    <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
     <div class="ssf-notice">
-      <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-      <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+      <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+      <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
     </div>
-    <p class="fnote" data-i18n="footNote">수입일기 · 1인기업과 소상공인의 매일 매출 기록. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다.</p>
-    <p class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+    <div data-t="1" class="fnote" data-i18n="footNote">수입일기 · 1인기업과 소상공인의 매일 매출 기록. 입력한 값은 서버로 보내지 않고 이 화면의 저장소에만 남습니다.</div>
+    <div data-t="1" class="fnote" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
     <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
   <!-- vlog-2-13:start — 개발 표준 2-13 버전·최종 수정일 표기 및 최근 변경 내역 토글 (2026-12-21) -->
@@ -6204,7 +6205,7 @@ else init();
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 
