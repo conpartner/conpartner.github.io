@@ -40,11 +40,11 @@ a:hover { border-bottom-color: var(--accent); }
 .topbar .brand span { color: #ff8c5a; }
 .topbar .home { color: #ffd5c2; }
 .wrap { max-width: 820px; margin: 0 auto; padding: 0 20px 24px; }
-article { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 40px 32px 44px; margin-top: -1px; }
+article, :where([data-t="a"]) { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 40px 32px 44px; margin-top: -1px; }
 @media (max-width: 640px) {
   body { font-size: 16.5px; line-height: 1.82; }
   .wrap { padding: 0 13px 20px; }
-  article { padding: 26px 18px 30px; border-radius: 16px; }
+  article, :where([data-t="a"]) { padding: 26px 18px 30px; border-radius: 16px; }
 }
 .ep-head { border-bottom: 1px solid var(--line); padding-bottom: 26px; margin-bottom: 8px; }
 .ep-tag {
@@ -88,7 +88,7 @@ h2 .num {
   vertical-align: 2px;
 }
 h3 { margin: 26px 0 8px; font-size: 17.5px; color: var(--navy); letter-spacing: -0.01em; }
-p { margin: 0 0 16px; }
+p, :where([data-t="1"]) { margin: 0 0 16px; }
 ul, ol { margin: 0 0 18px; padding-left: 1.25em; }
 li { margin-bottom: 7px; }
 li::marker { color: var(--accent); }
@@ -112,7 +112,7 @@ em { font-style: normal; background: linear-gradient(transparent 62%, #ffe1d1 62
   padding: 18px 20px;
   margin: 24px 0 8px;
 }
-.toc p { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+.toc p, .toc :where([data-t="1"]) { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
 .toc ol { margin: 0; padding-left: 1.3em; font-size: 15.5px; }
 .toc li { margin-bottom: 4px; }
 .toc a { border: 0; color: var(--navy); }
@@ -125,7 +125,7 @@ em { font-style: normal; background: linear-gradient(transparent 62%, #ffe1d1 62
   margin: 22px 0;
   font-size: 15.5px;
 }
-.note p:last-child { margin-bottom: 0; }
+.note p:last-child, .note :where([data-t="1"]):last-child { margin-bottom: 0; }
 .note .note-title { display: block; margin-bottom: 6px; font-weight: 800; color: var(--navy); }
 .warn { background: #fffaf5; border: 1px solid rgba(232, 93, 34, 0.35); border-radius: 14px; padding: 18px 20px; margin: 22px 0; font-size: 15.5px; }
 .warn .note-title { display: block; margin-bottom: 6px; font-weight: 800; color: #b8460f; }
@@ -149,7 +149,7 @@ em { font-style: normal; background: linear-gradient(transparent 62%, #ffe1d1 62
   color: #ffb08a;
 }
 .prompt q { quotes: "“" "”"; color: #fff; font-weight: 700; }
-.prompt p { margin: 0; }
+.prompt p, .prompt :where([data-t="1"]) { margin: 0; }
 .table-scroll { overflow-x: auto; margin: 8px 0 20px; -webkit-overflow-scrolling: touch; }
 table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.62; }
 caption { caption-side: top; text-align: left; font-size: 13px; color: var(--muted); padding-bottom: 8px; }
@@ -182,7 +182,7 @@ ol.steps > li::before {
   text-align: center;
 }
 ol.steps h4 { margin: 0 0 4px; font-size: 16.5px; color: var(--navy); }
-ol.steps p { margin: 0 0 6px; font-size: 15.5px; }
+ol.steps p, ol.steps :where([data-t="1"]) { margin: 0 0 6px; font-size: 15.5px; }
 ol.steps .prompt { margin: 10px 0 0; }
 .faq details {
   border: 1px solid var(--line);
@@ -214,7 +214,7 @@ ol.steps .prompt { margin: 10px 0 0; }
 }
 .faq details[open] summary::after { content: "−"; }
 .faq .a { padding: 0 18px 16px; font-size: 15.5px; color: var(--muted); }
-.faq .a p:last-child { margin-bottom: 0; }
+.faq .a p:last-child, .faq .a :where([data-t="1"]):last-child { margin-bottom: 0; }
 .cta {
   margin-top: 44px;
   background: var(--navy);
@@ -228,7 +228,7 @@ ol.steps .prompt { margin: 10px 0 0; }
 }
 @media (max-width: 560px) { .cta { grid-template-columns: 1fr; padding: 24px 20px; } }
 .cta h2 { margin: 0 0 8px; color: #fff; font-size: 21px; }
-.cta p { margin: 0 0 14px; font-size: 15.5px; color: rgba(255, 255, 255, 0.82); }
+.cta p, .cta :where([data-t="1"]) { margin: 0 0 14px; font-size: 15.5px; color: rgba(255, 255, 255, 0.82); }
 .cta .links { display: flex; flex-wrap: wrap; gap: 8px; }
 .cta .links a {
   display: inline-block;

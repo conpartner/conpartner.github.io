@@ -1,7 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" style="background:#FAF8F4">
 <head>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#FAF8F4" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>EP.08 상세 해설 | 가게 지출, 매일 놓치세요? 3초 지출일기 — 품목 고르고 금액만 치면 끝, 설치·로그인 없는 무료 웹 도구 — 상상 스튜디오</title>
 <meta name="description" content="가게 지출은 쌓이는데 장부는 비어 있습니다. 3초 지출일기는 품목을 고르고 금액만 치면 기록이 끝나는 무료 웹 도구입니다. 새 품목은 그 자리에서 추가되고 다음부터 자동 등록, 사업용·개인용 구분, 기간별 통계와 엑셀(CSV) 내보내기, 체크박스 일괄 삭제까지. 설치·로그인 없이 링크만 열면 되고 입력한 값은 서버로 보내지 않습니다." />
@@ -18,6 +20,7 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <link rel="stylesheet" href="guide.css" />
+<style>html{color-scheme:light;background:#FAF8F4}:root{color-scheme:light}</style>
 <style>
   /* EP.08 전용 최소 추가 스타일 — EP.07과 같은 골격 */
   .topbar .brand { display: flex; align-items: center; gap: 8px; }
@@ -44,8 +47,8 @@
   .split .out h4 { color: #1d7a45; }
   .split ol { margin: 0; padding-left: 1.2em; font-size: 15.5px; }
   .msg { margin: 0 0 20px; }
-  .msg p { margin: 0 0 8px; }
-  .cta p strong, .cta p em { color: #fff; background: none; }
+  .msg :where([data-t="1"]) { margin: 0 0 8px; }
+  .cta :where([data-t="1"]) strong, .cta :where([data-t="1"]) em { color: #fff; background: none; }
 </style>
 <script type="application/ld+json">
 {
@@ -81,14 +84,14 @@
 </div>
 
 <div class="wrap">
-<article>
+<div data-t="a">
   <header class="ep-head">
     <div class="ep-top">
       <span class="ep-tag">EP.08 상세 해설 · 피클 AI 활용법</span>
       <img class="ep-logo" src="assets/sangsang-logo.png" alt="상상 스튜디오 (Sangsang Studio) 로고" width="142" height="139" />
     </div>
     <h1>가게 지출, 매일 놓치세요?<br />3초 지출일기</h1>
-    <p class="lead">가게를 하루 굴리면 영수증은 쌓이는데 장부는 비어 있습니다. <strong>“이따 적어야지”</strong> 한 장이 한 달이 됩니다. 그래서 기록에 드는 동작을 셋으로 줄였습니다. <strong>품목 고르고, 금액 치고, 기록.</strong> 설치도 로그인도 없이 링크만 열면 되는 무료 웹 도구 <strong>지출일기</strong>를, 이번 편에서는 쓰는 순서 그대로 풀어 보겠습니다.</p>
+    <div data-t="1" class="lead">가게를 하루 굴리면 영수증은 쌓이는데 장부는 비어 있습니다. <strong>“이따 적어야지”</strong> 한 장이 한 달이 됩니다. 그래서 기록에 드는 동작을 셋으로 줄였습니다. <strong>품목 고르고, 금액 치고, 기록.</strong> 설치도 로그인도 없이 링크만 열면 되는 무료 웹 도구 <strong>지출일기</strong>를, 이번 편에서는 쓰는 순서 그대로 풀어 보겠습니다.</div>
     <div class="meta">
       <span>쇼츠 <b>44초 · 유튜브 공개</b></span>
       <span>카테고리 <b>생활·소상공인</b></span>
@@ -117,7 +120,7 @@
   </details>
 
   <nav class="toc" aria-label="목차">
-    <p>이 글의 순서</p>
+    <div data-t="1">이 글의 순서</div>
     <ol>
       <li><a href="#why">왜 지출 기록이 안 쌓이는가</a></li>
       <li><a href="#input">3초 입력 — 품목 고르고 금액만</a></li>
@@ -133,8 +136,8 @@
   </nav>
 
   <h2 id="why"><span class="num">01</span>왜 지출 기록이 안 쌓이는가</h2>
-  <p>가게를 하루 굴리면 종이 영수증, 카드 전표, 가끔 본 문자 하나가 책상 위에 쌓입니다. 그런데 월말이 되면 <em>“이번 달에 얼마 썼지”</em>에 답할 수 없습니다. 의지가 약해서가 아니라, 기록하는 <strong>동작의 수가 많기 때문</strong>입니다. 사진을 찍고, 글자를 옮겨 적고, 품목을 찾고, 금액을 쓰고, 저장합니다. 하나가 아니라 다섯입니다.</p>
-  <p>지출일기는 이 다섯을 셋으로 줄였습니다. 목록에서 <strong>품목을 고르고</strong>, <strong>금액만 치고</strong>, <strong>기록</strong>을 누릅니다. 그 밖의 일(품목 관리, 합계, 통계, 내보내기, 삭제)은 도구가 대신합니다.</p>
+  <div data-t="1">가게를 하루 굴리면 종이 영수증, 카드 전표, 가끔 본 문자 하나가 책상 위에 쌓입니다. 그런데 월말이 되면 <em>“이번 달에 얼마 썼지”</em>에 답할 수 없습니다. 의지가 약해서가 아니라, 기록하는 <strong>동작의 수가 많기 때문</strong>입니다. 사진을 찍고, 글자를 옮겨 적고, 품목을 찾고, 금액을 쓰고, 저장합니다. 하나가 아니라 다섯입니다.</div>
+  <div data-t="1">지출일기는 이 다섯을 셋으로 줄였습니다. 목록에서 <strong>품목을 고르고</strong>, <strong>금액만 치고</strong>, <strong>기록</strong>을 누릅니다. 그 밖의 일(품목 관리, 합계, 통계, 내보내기, 삭제)은 도구가 대신합니다.</div>
   <div class="table-scroll">
     <table>
       <caption>흔히 쓰는 방식과 지출일기 (비교)</caption>
@@ -149,32 +152,32 @@
       </tbody>
     </table>
   </div>
-  <p>영상에서 피클이 먼저 한 말은 이것입니다. <em>“지출 기록, 3초면 끝나요.”</em> 3초는 빨리 적으라는 구호가 아니라, <strong>적는 동작을 셋으로 줄였다는 약속</strong>입니다.</p>
+  <div data-t="1">영상에서 피클이 먼저 한 말은 이것입니다. <em>“지출 기록, 3초면 끝나요.”</em> 3초는 빨리 적으라는 구호가 아니라, <strong>적는 동작을 셋으로 줄였다는 약속</strong>입니다.</div>
 
   <h2 id="input"><span class="num">02</span>3초 입력 — 품목 고르고 금액만</h2>
-  <p>첫 화면에서 새 지출을 남기는 순서는 간단합니다. 자주 쓰는 품목이 이미 목록에 있으므로 이름을 타이핑할 일이 없습니다.</p>
+  <div data-t="1">첫 화면에서 새 지출을 남기는 순서는 간단합니다. 자주 쓰는 품목이 이미 목록에 있으므로 이름을 타이핑할 일이 없습니다.</div>
   <ol class="steps">
     <li>
       <h4>품목 고르기</h4>
-      <p>목록에서 그 지출의 품목을 고릅니다. 목록은 자주 쓰는 품목이 자리 잡고 있어 한 번에 찾습니다.</p>
+      <div data-t="1">목록에서 그 지출의 품목을 고릅니다. 목록은 자주 쓰는 품목이 자리 잡고 있어 한 번에 찾습니다.</div>
     </li>
     <li>
       <h4>금액만 치기</h4>
-      <p>금액만 숫자로 칩니다. 날짜·메모·분류를 더 적을 필요가 없습니다.</p>
+      <div data-t="1">금액만 숫자로 칩니다. 날짜·메모·분류를 더 적을 필요가 없습니다.</div>
     </li>
     <li>
       <h4>기록 버튼</h4>
-      <p>기록을 누르면 목록에 바로 한 줄이 쌓입니다. 사진을 찍거나 글자를 옮겨 적을 일이 없습니다.</p>
+      <div data-t="1">기록을 누르면 목록에 바로 한 줄이 쌓입니다. 사진을 찍거나 글자를 옮겨 적을 일이 없습니다.</div>
     </li>
   </ol>
   <div class="say"><b>이렇게 말하면</b><q>오늘 쓴 커피 원두 54,000원, 사업용으로 기록해 줘.</q><small>품목은 ‘커피 원두’, 금액은 54,000원, 용도는 사업용 — 한 문장이면 한 줄이 남습니다. 금액은 설명을 돕기 위한 가상 예시입니다.</small></div>
   <div class="note">
     <span class="note-title">사진으로 알아보는 방식은 왜 걷어냈나</span>
-    <p>처음에는 영수증 사진을 알아보게 하는 방식을 검토했습니다. 그런데 실제로 써 보니 사진을 찍고, 결과를 확인하고, 틀린 글자를 고치는 일이 <strong>그냥 고르고 치는 것보다 번거로웠습니다.</strong> 그래서 사진·글자 붙여넣기 기능을 걷어내고, 품목 선택과 금액 입력만 남겼습니다.</p>
+    <div data-t="1">처음에는 영수증 사진을 알아보게 하는 방식을 검토했습니다. 그런데 실제로 써 보니 사진을 찍고, 결과를 확인하고, 틀린 글자를 고치는 일이 <strong>그냥 고르고 치는 것보다 번거로웠습니다.</strong> 그래서 사진·글자 붙여넣기 기능을 걷어내고, 품목 선택과 금액 입력만 남겼습니다.</div>
   </div>
 
   <h2 id="newitem"><span class="num">03</span>새 품목은 그 자리에서, 다음부터 자동 등록</h2>
-  <p>가게에서 쓰는 품목은 처음부터 다 목록에 있는 것이 아닙니다. ‘오트밀’처럼 처음 사는 품목은 기록을 멈추지 않고 <strong>‘+ 새 품목 입력’</strong>으로 그 자리에서 추가합니다. 추가한 품목은 <strong>다음 기록부터 목록에 자동으로 올라와</strong> 골라 쓰면 됩니다.</p>
+  <div data-t="1">가게에서 쓰는 품목은 처음부터 다 목록에 있는 것이 아닙니다. ‘오트밀’처럼 처음 사는 품목은 기록을 멈추지 않고 <strong>‘+ 새 품목 입력’</strong>으로 그 자리에서 추가합니다. 추가한 품목은 <strong>다음 기록부터 목록에 자동으로 올라와</strong> 골라 쓰면 됩니다.</div>
   <div class="table-scroll">
     <table>
       <caption>새 품목이 목록에 자리 잡는 순서 (예시)</caption>
@@ -186,11 +189,11 @@
       </tbody>
     </table>
   </div>
-  <p>품목 관리 화면을 따로 열어 등록할 필요가 없습니다. 기록하는 흐름 안에서 해결되니, 처음 보는 지출도 망설이지 않고 이름을 붙일 수 있습니다.</p>
+  <div data-t="1">품목 관리 화면을 따로 열어 등록할 필요가 없습니다. 기록하는 흐름 안에서 해결되니, 처음 보는 지출도 망설이지 않고 이름을 붙일 수 있습니다.</div>
 
   <h2 id="stats"><span class="num">04</span>사업용·개인용 구분, 기간별 통계·엑셀(CSV)</h2>
-  <p>기록이 쌓이면 <strong>사업용과 개인용</strong>을 나눠 볼 수 있습니다. 가게의 장부는 사업용, 집에서 쓴 지출은 개인용으로 담아 두면 나중에 장부를 다듬을 때 훨씬 수월합니다.</p>
-  <p>통계는 기간을 골라 봅니다.</p>
+  <div data-t="1">기록이 쌓이면 <strong>사업용과 개인용</strong>을 나눠 볼 수 있습니다. 가게의 장부는 사업용, 집에서 쓴 지출은 개인용으로 담아 두면 나중에 장부를 다듬을 때 훨씬 수월합니다.</div>
+  <div data-t="1">통계는 기간을 골라 봅니다.</div>
   <div class="table-scroll">
     <table>
       <caption>기간별로 보는 것</caption>
@@ -205,12 +208,12 @@
   </div>
   <div class="note">
     <span class="note-title">엑셀(CSV)로 내려받기</span>
-    <p>통계는 <strong>엑셀(CSV) 파일로 내려받을 수 있습니다.</strong> 지출일기 안에서만 보다가 끝내지 않고, 세무사에게 보내거나 부가세 준비 시트에 붙이는 등 <strong>장부·부가세 준비에 그대로</strong> 씁니다.</p>
+    <div data-t="1">통계는 <strong>엑셀(CSV) 파일로 내려받을 수 있습니다.</strong> 지출일기 안에서만 보다가 끝내지 않고, 세무사에게 보내거나 부가세 준비 시트에 붙이는 등 <strong>장부·부가세 준비에 그대로</strong> 씁니다.</div>
   </div>
-  <p>영상 속 화면의 <strong>사업용 1,284,000원 · 개인용 356,000원</strong>은 이해를 돕기 위한 <strong>가상 예시</strong>입니다. 실제 가게의 금액이 아닙니다.</p>
+  <div data-t="1">영상 속 화면의 <strong>사업용 1,284,000원 · 개인용 356,000원</strong>은 이해를 돕기 위한 <strong>가상 예시</strong>입니다. 실제 가게의 금액이 아닙니다.</div>
 
   <h2 id="delete"><span class="num">05</span>잘못 넣었으면 체크해서 한 번에 삭제</h2>
-  <p>급하게 적다 보면 금액을 잘못 넣거나 같은 지출을 두 번 넣을 수 있습니다. 이때 한 줄씩 찾아가 지울 필요가 없습니다. 목록에서 <strong>틀린 줄을 체크</strong>하고 <strong>선택 삭제</strong>를 누르면 한 번에 지워집니다. <strong>전체 선택</strong>도 있어 여러 줄을 한꺼번에 고를 수 있습니다.</p>
+  <div data-t="1">급하게 적다 보면 금액을 잘못 넣거나 같은 지출을 두 번 넣을 수 있습니다. 이때 한 줄씩 찾아가 지울 필요가 없습니다. 목록에서 <strong>틀린 줄을 체크</strong>하고 <strong>선택 삭제</strong>를 누르면 한 번에 지워집니다. <strong>전체 선택</strong>도 있어 여러 줄을 한꺼번에 고를 수 있습니다.</div>
   <div class="split">
     <div class="in">
       <h4>지울 때</h4>
@@ -228,13 +231,13 @@
       </ol>
     </div>
   </div>
-  <p>영상의 체크박스 화면에 나오는 금액(54,000원·18,500원·32,000원)도 모두 가상 예시입니다.</p>
+  <div data-t="1">영상의 체크박스 화면에 나오는 금액(54,000원·18,500원·32,000원)도 모두 가상 예시입니다.</div>
 
   <h2 id="free"><span class="num">06</span>설치·로그인 없는 무료, 데이터는 기기에만</h2>
-  <p>지출일기는 앱이 아닙니다. <strong>링크만 열면 바로</strong> 쓰는 웹 도구이고, 설치도 회원가입도 로그인도 없습니다. 그리고 <strong>무료</strong>입니다.</p>
+  <div data-t="1">지출일기는 앱이 아닙니다. <strong>링크만 열면 바로</strong> 쓰는 웹 도구이고, 설치도 회원가입도 로그인도 없습니다. 그리고 <strong>무료</strong>입니다.</div>
   <div class="note">
     <span class="note-title">입력한 값은 어디로 가나</span>
-    <p>입력한 값은 <strong>서버로 보내지 않고 그 화면의 저장소에만</strong> 남습니다. 그래서 가게의 지출 내역이 다른 곳으로 나가지 않습니다. 대신 브라우저 저장소를 지우면 기록도 함께 사라지니, 중요한 기록은 <strong>엑셀(CSV)로 내려받아</strong> 남겨 두는 편이 좋습니다.</p>
+    <div data-t="1">입력한 값은 <strong>서버로 보내지 않고 그 화면의 저장소에만</strong> 남습니다. 그래서 가게의 지출 내역이 다른 곳으로 나가지 않습니다. 대신 브라우저 저장소를 지우면 기록도 함께 사라지니, 중요한 기록은 <strong>엑셀(CSV)로 내려받아</strong> 남겨 두는 편이 좋습니다.</div>
   </div>
   <div class="table-scroll">
     <table>
@@ -251,19 +254,19 @@
   </div>
 
   <h2 id="story"><span class="num">07</span>하루 만에 만들고, 하루 만에 고쳤습니다</h2>
-  <p>지출일기는 커다란 개발 계획에서 나온 도구가 아닙니다. <strong>피클 AI에게 시켜서 하루 만에 만들었습니다.</strong> 그리고 실제로 써 본 뒤 나온 의견을 그날 바로 반영했습니다.</p>
+  <div data-t="1">지출일기는 커다란 개발 계획에서 나온 도구가 아닙니다. <strong>피클 AI에게 시켜서 하루 만에 만들었습니다.</strong> 그리고 실제로 써 본 뒤 나온 의견을 그날 바로 반영했습니다.</div>
   <ol class="steps">
     <li>
       <h4>하루 만에 만들기</h4>
-      <p>“품목 고르고 금액만 치면 3초에 기록되는 지출일기”처럼 <strong>원하는 모습을 말로 정리</strong>해 시켰습니다. 화면과 기능이 하루 안에 나왔습니다.</p>
+      <div data-t="1">“품목 고르고 금액만 치면 3초에 기록되는 지출일기”처럼 <strong>원하는 모습을 말로 정리</strong>해 시켰습니다. 화면과 기능이 하루 안에 나왔습니다.</div>
     </li>
     <li>
       <h4>사진 인식은 걷어내기</h4>
-      <p>사진을 찍어 알아보게 하는 방식은 실제로 쓰기에 번거롭다는 의견이 있어 그 부분을 걷어냈습니다. 기능을 더하는 것보다 <strong>덜어내는 결정</strong>이었습니다.</p>
+      <div data-t="1">사진을 찍어 알아보게 하는 방식은 실제로 쓰기에 번거롭다는 의견이 있어 그 부분을 걷어냈습니다. 기능을 더하는 것보다 <strong>덜어내는 결정</strong>이었습니다.</div>
     </li>
     <li>
       <h4>체크박스 일괄 삭제 더하기</h4>
-      <p>잘못 넣은 기록을 한 번에 지우는 체크박스 일괄 삭제를 더해 <strong>하루 만에 고쳤습니다.</strong> 하루 만에 만들고, 하루 만에 고친 도구입니다.</p>
+      <div data-t="1">잘못 넣은 기록을 한 번에 지우는 체크박스 일괄 삭제를 더해 <strong>하루 만에 고쳤습니다.</strong> 하루 만에 만들고, 하루 만에 고친 도구입니다.</div>
     </li>
   </ol>
   <div class="say"><b>이렇게 말하면</b><q>가게 지출을 품목 고르고 금액만 치면 3초에 기록되는 도구로 만들어 줘. 사업용·개인용 구분, 기간별 통계, 엑셀 내보내기까지.</q><small>원하는 결과의 모양을 처음부터 말하는 것이 요령입니다. 나머지는 피클이 화면과 기능으로 채웁니다.</small></div>
@@ -271,55 +274,55 @@
   <h2 id="line"><span class="num">08</span>지켜야 할 선 — 실제 금액·개인정보</h2>
   <div class="warn">
     <span class="note-title">맡겨도 되는 일과 직접 해야 하는 일</span>
-    <p><strong>지출 기록, 통계 보기, 엑셀 내려받기</strong>는 말로 맡겨도 됩니다. 다만 <strong>세금 신고와 결제</strong>는 직접 하세요. 엑셀 파일을 세무사에게 보내거나 납부를 결정하는 일은 내역을 직접 확인하고 누르는 편이 안전합니다. 이 글의 금액은 모두 <strong>가상 예시</strong>이며, 실제 가게의 지출·매출 금액을 쓰지 않습니다.</p>
+    <div data-t="1"><strong>지출 기록, 통계 보기, 엑셀 내려받기</strong>는 말로 맡겨도 됩니다. 다만 <strong>세금 신고와 결제</strong>는 직접 하세요. 엑셀 파일을 세무사에게 보내거나 납부를 결정하는 일은 내역을 직접 확인하고 누르는 편이 안전합니다. 이 글의 금액은 모두 <strong>가상 예시</strong>이며, 실제 가게의 지출·매출 금액을 쓰지 않습니다.</div>
   </div>
-  <p>또 하나, <strong>화면을 공유할 때</strong>입니다. 지출일기 화면을 캡처해 누군가에게 보낼 때는 가게 이름·계정 이름·거래처 이름이 함께 찍히지 않았는지 확인하세요. 입력한 값이 서버로 가지 않더라도, 캡처한 이미지는 내가 보내는 순간 밖으로 나갑니다.</p>
-  <p>지출일기 기록은 <strong>이 브라우저의 저장소에만</strong> 남습니다. 기기를 바꾸거나 브라우저 저장소를 지우면 기록도 사라집니다. 중요한 시점에는 <strong>엑셀(CSV)로 내려받아</strong> 보관하는 것을 습관으로 삼으세요.</p>
+  <div data-t="1">또 하나, <strong>화면을 공유할 때</strong>입니다. 지출일기 화면을 캡처해 누군가에게 보낼 때는 가게 이름·계정 이름·거래처 이름이 함께 찍히지 않았는지 확인하세요. 입력한 값이 서버로 가지 않더라도, 캡처한 이미지는 내가 보내는 순간 밖으로 나갑니다.</div>
+  <div data-t="1">지출일기 기록은 <strong>이 브라우저의 저장소에만</strong> 남습니다. 기기를 바꾸거나 브라우저 저장소를 지우면 기록도 사라집니다. 중요한 시점에는 <strong>엑셀(CSV)로 내려받아</strong> 보관하는 것을 습관으로 삼으세요.</div>
 
   <h2 id="faq"><span class="num">09</span>자주 묻는 질문</h2>
   <div class="faq">
     <details>
       <summary>지출일기는 어디서 쓰나요?</summary>
-      <div class="a"><p>상상 스튜디오 웹사이트의 지출일기 페이지(<strong>expense-diary.html</strong>)에서 바로 씁니다. 소상공인 도구함(tools.html)에도 함께 들어 있습니다.</p></div>
+      <div class="a"><div data-t="1">상상 스튜디오 웹사이트의 지출일기 페이지(<strong>expense-diary.html</strong>)에서 바로 씁니다. 소상공인 도구함(tools.html)에도 함께 들어 있습니다.</div></div>
     </details>
     <details>
       <summary>설치나 회원가입이 필요한가요?</summary>
-      <div class="a"><p>아닙니다. 링크만 열면 바로 쓰고, 설치도 회원가입도 로그인도 없습니다. 비용은 무료입니다.</p></div>
+      <div class="a"><div data-t="1">아닙니다. 링크만 열면 바로 쓰고, 설치도 회원가입도 로그인도 없습니다. 비용은 무료입니다.</div></div>
     </details>
     <details>
       <summary>입력한 내용은 서버로 보내나요?</summary>
-      <div class="a"><p>보내지 않습니다. 입력한 값은 그 화면의 저장소에만 남습니다. 대신 저장소를 지우면 기록도 사라지니, 중요한 기록은 엑셀(CSV)로 내려받아 남겨 두세요.</p></div>
+      <div class="a"><div data-t="1">보내지 않습니다. 입력한 값은 그 화면의 저장소에만 남습니다. 대신 저장소를 지우면 기록도 사라지니, 중요한 기록은 엑셀(CSV)로 내려받아 남겨 두세요.</div></div>
     </details>
     <details>
       <summary>목록에 없는 품목은 어떻게 추가하나요?</summary>
-      <div class="a"><p>기록 화면의 <strong>‘+ 새 품목 입력’</strong>에 이름을 적으면 그 자리에서 추가됩니다. 한 번 넣은 품목은 다음부터 목록에 자동으로 올라와 골라 쓰면 됩니다.</p></div>
+      <div class="a"><div data-t="1">기록 화면의 <strong>‘+ 새 품목 입력’</strong>에 이름을 적으면 그 자리에서 추가됩니다. 한 번 넣은 품목은 다음부터 목록에 자동으로 올라와 골라 쓰면 됩니다.</div></div>
     </details>
     <details>
       <summary>사업용과 개인용을 따로 볼 수 있나요?</summary>
-      <div class="a"><p>네. 기록을 사업용·개인용으로 나눠 담고, 기간별 통계에서 용도별 합계와 품목별 현황을 봅니다.</p></div>
+      <div class="a"><div data-t="1">네. 기록을 사업용·개인용으로 나눠 담고, 기간별 통계에서 용도별 합계와 품목별 현황을 봅니다.</div></div>
     </details>
     <details>
       <summary>엑셀로 받을 수 있나요?</summary>
-      <div class="a"><p>네. 통계를 <strong>엑셀(CSV)</strong>로 내려받아 장부·부가세 준비에 그대로 씁니다.</p></div>
+      <div class="a"><div data-t="1">네. 통계를 <strong>엑셀(CSV)</strong>로 내려받아 장부·부가세 준비에 그대로 씁니다.</div></div>
     </details>
     <details>
       <summary>잘못 넣은 기록은 어떻게 지우나요?</summary>
-      <div class="a"><p>목록에서 틀린 줄을 <strong>체크</strong>하고 <strong>선택 삭제</strong>를 누르면 한 번에 지워집니다. <strong>전체 선택</strong>으로 여러 줄을 고를 수도 있습니다.</p></div>
+      <div class="a"><div data-t="1">목록에서 틀린 줄을 <strong>체크</strong>하고 <strong>선택 삭제</strong>를 누르면 한 번에 지워집니다. <strong>전체 선택</strong>으로 여러 줄을 고를 수도 있습니다.</div></div>
     </details>
     <details>
       <summary>이 글과 영상의 금액은 실제인가요?</summary>
-      <div class="a"><p>아닙니다. 54,000원·1,284,000원·356,000원 등 이 글과 영상의 화면에 나오는 금액은 이해를 돕기 위한 <strong>가상 예시</strong>입니다. 실제 가게의 지출·매출이 아니며, 화면 이름은 업데이트에 따라 달라질 수 있습니다. 이 글은 <strong>2026년 12월 기준</strong>으로 정리했습니다.</p></div>
+      <div class="a"><div data-t="1">아닙니다. 54,000원·1,284,000원·356,000원 등 이 글과 영상의 화면에 나오는 금액은 이해를 돕기 위한 <strong>가상 예시</strong>입니다. 실제 가게의 지출·매출이 아니며, 화면 이름은 업데이트에 따라 달라질 수 있습니다. 이 글은 <strong>2026년 12월 기준</strong>으로 정리했습니다.</div></div>
     </details>
   </div>
 
   <h2 id="prev"><span class="num">10</span>EP.07 다시 보기</h2>
-  <p>EP.07은 “피클 한 달에 얼마예요? 월정액 없는 이유”였습니다. 월정액 없이 매일 주어지는 사용량으로 쓰는 구조, 사용량에 드는 일과 들지 않는 일, 다 썼을 때의 한도 초기화 티켓, 아끼는 법 3가지를 정리했습니다. 지출일기처럼 <strong>매일 반복되는 가게의 작은 기록</strong>은 사용량을 아끼는 방식과 함께 보면 더 오래 쓰기 좋습니다.</p>
-  <p><a href="ep7.html">→ EP.07 상세 해설 읽기 : 피클 한 달에 얼마예요? 월정액 없는 이유</a></p>
+  <div data-t="1">EP.07은 “피클 한 달에 얼마예요? 월정액 없는 이유”였습니다. 월정액 없이 매일 주어지는 사용량으로 쓰는 구조, 사용량에 드는 일과 들지 않는 일, 다 썼을 때의 한도 초기화 티켓, 아끼는 법 3가지를 정리했습니다. 지출일기처럼 <strong>매일 반복되는 가게의 작은 기록</strong>은 사용량을 아끼는 방식과 함께 보면 더 오래 쓰기 좋습니다.</div>
+  <div data-t="1"><a href="ep7.html">→ EP.07 상세 해설 읽기 : 피클 한 달에 얼마예요? 월정액 없는 이유</a></div>
 
-  <section class="cta" id="contact">
+  <div data-t="s" class="cta" id="contact">
     <div>
       <h2>오늘 지출, 3초로 끝내세요</h2>
-      <p>설치도 로그인도 없이 <strong>3초 지출일기</strong>를 지금 바로 써 보세요. 가게에 필요한 다른 무료 도구 5종도 도구함에 모아 두었습니다. 매달 반복되는 일 중 무엇을 피클에게 맡길지는 무료 15분 진단에서 같이 정리해 드립니다.</p>
+      <div data-t="1">설치도 로그인도 없이 <strong>3초 지출일기</strong>를 지금 바로 써 보세요. 가게에 필요한 다른 무료 도구 5종도 도구함에 모아 두었습니다. 매달 반복되는 일 중 무엇을 피클에게 맡길지는 무료 15분 진단에서 같이 정리해 드립니다.</div>
       <div class="links">
         <a class="primary" href="expense-diary.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep8">3초 지출일기 바로 쓰기</a>
         <a href="https://conpartner.github.io/diagnosis.html?utm_source=web&amp;utm_medium=guide&amp;utm_campaign=ep8">1단계 무료 15분 진단 신청</a>
@@ -335,17 +338,17 @@
       <img src="qr.png" alt="상상 스튜디오 웹사이트로 이동하는 QR 코드" width="148" height="189" loading="lazy" />
       <span>스마트폰 카메라로 스캔</span>
     </div>
-  </section>
+  </div>
 
-  <p style="margin:26px 0 0; font-size:15px; color:var(--muted);">지출일기에서 만든 엑셀 파일을 보내기 전에는 금액과 거래처 이름이 그대로 들어 있는지 한 번 확인하세요. 관련 도구는 <a href="tools.html">소상공인 도구함</a>에서 한눈에 볼 수 있습니다.</p>
+  <div data-t="1" style="margin:26px 0 0; font-size:15px; color:var(--muted);">지출일기에서 만든 엑셀 파일을 보내기 전에는 금액과 거래처 이름이 그대로 들어 있는지 한 번 확인하세요. 관련 도구는 <a href="tools.html">소상공인 도구함</a>에서 한눈에 볼 수 있습니다.</div>
 
   <div class="pager">
     <a href="ep7.html"><small>이전 글 · EP.07</small>피클 한 달에 얼마예요? 월정액 없는 이유</a>
     <a href="ep9.html"><small>다음 글 · EP.09</small>AI로 예약이 안되시나요? 이렇게 해보세요!!</a>
   </div>
 
-  <p class="slogan-line">THINK AND IMAGINE.</p>
-</article>
+  <div data-t="1" class="slogan-line">THINK AND IMAGINE.</div>
+</div>
 </div>
 
 <footer class="site-foot">
