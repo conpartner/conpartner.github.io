@@ -2362,10 +2362,10 @@ var T = {
     });
   }
 
-  /* ── 응답 끝 스토어 앱 8종 추천 (2026-12-25 · outputs/store-links.md 기준) ── */
+  /* ── 응답 끝 스토어 앱 추천 (2026-12-25 · outputs/store-links.md 기준) ── */
   var STORE_HUB = 'https://conpartner.github.io/store.html';
   var STORE_KAKAO = 'https://open.kakao.com/o/gPrsMO2i';
-  var STORE_LINE = '💡 상상 스튜디오 무료 앱 8종(피클 앱·웹 모두 무료)을 바로 써 보세요!';
+  var STORE_LINE = '💡 상상 스튜디오 무료 앱 모음(피클 앱·웹 모두 무료)을 바로 써 보세요!';
   var STORE_APPS = {
     receipt: { name: '🧾 영수증 지출일기', desc: '영수증 사진을 채팅에 올리면 지출을 월별, 카테고리별로 정리해 주는 무료 앱', store: 'https://pickle.com/s/6RpY_LwLTkpbALSFdPupcQ', web: 'https://conpartner.github.io/receipt-diary.html' },
     grants: { name: '🎁 지원금 찾기', desc: '개인, 사업자 조건을 골라 맞는 지원금을 한눈에 추려 보는 무료 체크리스트', store: 'https://pickle.com/s/UVkJPuHdEqj7hs1jgbJzcw', web: 'https://conpartner.github.io/grants.html' },
@@ -2419,7 +2419,7 @@ var T = {
       if (app.web) out.push('🌐 웹에서 바로 쓰기: ' + app.web);
     });
     out.push(STORE_LINE);
-    out.push('🛍️ 스토어 앱 8종 보기: ' + STORE_HUB);
+    out.push('🛍️ 스토어 앱 보기: ' + STORE_HUB);
     out.push('💬 피클 AI 활용 오픈채팅방 참여하기: ' + STORE_KAKAO);
     return out.join('\n');
   }
@@ -2427,7 +2427,7 @@ var T = {
   /* 이미 붙어 있는 스토어 안내를 떼고 원래 답변(코어)만 남깁니다 */
   function storeCore(text) {
     var s0 = String(text || '');
-    var m = s0.search(/\n\s*(?:✨ 질문과 맞는 무료 앱|💡 상상 스튜디오 무료 앱 8종)/);
+    var m = s0.search(/\n\s*(?:✨ 질문과 맞는 무료 앱|💡 상상 스튜디오 무료 앱)/);
     if (m < 0) return s0;
     return s0.slice(0, m).replace(/\s+$/, '');
   }
@@ -2484,7 +2484,7 @@ var T = {
     wrap.appendChild(line);
     var btns = document.createElement('div');
     btns.className = 'bsc-btns';
-    btns.appendChild(storeLink(STORE_HUB, '🛍️ 스토어 앱 8종 보기', 'hub'));
+    btns.appendChild(storeLink(STORE_HUB, '🛍️ 스토어 앱 보기', 'hub'));
     btns.appendChild(storeLink(STORE_KAKAO, '💬 피클 AI 활용 오픈채팅방 참여하기\u00a0›', 'kakao'));
     wrap.appendChild(btns);
     var cpRow = document.createElement('div');
