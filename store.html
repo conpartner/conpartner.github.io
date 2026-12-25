@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오</title>
-<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) — 상상 스튜디오." />
-<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, 출근길 1분 준비, Sangsang Studio, Think and imagine" />
+<title>피클 미니앱 스토어 출시 앱 8종 | 상상 스튜디오</title>
+<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 8종을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기 — 상상 스튜디오." />
+<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, 출근길 1분 준비, 영수증 지출일기, Sangsang Studio, Think and imagine" />
 <meta name="author" content="상상 스튜디오 (Sangsang Studio)" />
 <meta name="theme-color" content="#1c2d46" />
 <link rel="canonical" href="https://conpartner.github.io/store.html" />
@@ -17,16 +17,16 @@
 <meta property="og:site_name" content="상상 스튜디오 (Sangsang Studio)" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://conpartner.github.io/store.html" />
-<meta property="og:title" content="피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오" />
-<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전)" />
+<meta property="og:title" content="피클 미니앱 스토어 출시 앱 8종 | 상상 스튜디오" />
+<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 8종 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기" />
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="상상 스튜디오 — Think and imagine." />
 
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="피클 미니앱 스토어 출시 앱 7종 | 상상 스튜디오" />
-<meta name="twitter:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 7종 모음" />
+<meta name="twitter:title" content="피클 미니앱 스토어 출시 앱 8종 | 상상 스튜디오" />
+<meta name="twitter:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 8종 모음" />
 <meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta name="twitter:image:alt" content="상상 스튜디오 — Think and imagine." />
 
@@ -111,15 +111,14 @@
     line-height: 1.6;
   }
 
-  /* ── 앱 7종 카드 ── */
+  /* ── 앱 8종 카드 (데스크톱 4×2 · 태블릿 2×4 · 모바일 1열) ── */
   .apps { padding: 4px 0 6px; }
   .app-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
   }
   .app {
-    grid-column: span 2;
     display: flex;
     flex-direction: column;
     background: var(--surface);
@@ -128,8 +127,6 @@
     padding: 20px;
     box-shadow: 0 3px 12px rgba(28,45,70,0.06);
   }
-  .app-wide { grid-column: 1 / -1; }
-  .app-wide .app-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .app-head {
     display: flex;
     align-items: center;
@@ -364,12 +361,16 @@
   .jump-btn:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
   @media (min-width: 961px) {
-    .app-ico { width: 76px; height: 76px; border-radius: 20px; }
-    .app-name { font-size: 21.5px; }
+    .app { padding: 18px; }
+    .app-head { gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .app-ico { width: 56px; height: 56px; border-radius: 15px; }
+    .app-no, .app-tag { font-size: 11.5px; padding: 1px 7px; }
+    .app-name { font-size: 18px; }
+    .app-desc { font-size: 15px; }
+    .btn { font-size: 15px; padding: 12px 10px; }
   }
   @media (max-width: 960px) {
-    .app { grid-column: span 3; }
-    .app-wide { grid-column: 1 / -1; }
+    .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
@@ -378,8 +379,7 @@
     .hero-lead { font-size: 16px; }
     .apps { padding: 0 0 2px; }
     .app-grid { grid-template-columns: 1fr; gap: 14px; }
-    .app { grid-column: 1 / -1; padding: 18px; }
-    .app-wide .app-btns { display: flex; flex-direction: column; }
+    .app { padding: 18px; }
     .app-name { font-size: 20px; }
     .app-desc { font-size: 15.5px; }
     .btn { font-size: 15.5px; min-height: 50px; }
@@ -399,14 +399,14 @@
   <div class="wrap">
     <img class="hero-logo" src="assets/sangsang-logo.png" alt="상상 스튜디오 로고" width="92" height="92" />
     <p class="hero-brand">상상 스튜디오</p>
-    <h1>피클 미니앱 스토어 출시 앱 7종</h1>
+    <h1>피클 미니앱 스토어 출시 앱 8종</h1>
     <p class="hero-slogan">Think and imagine.</p>
     <p class="hero-lead">피클 앱에서 바로 열 수 있는 무료 미니앱 모음입니다.</p>
   </div>
 </header>
 
 <main>
-  <section class="apps" aria-label="출시 앱 7종">
+  <section class="apps" aria-label="출시 앱 8종">
     <div class="wrap">
       <div class="app-grid">
 
@@ -515,7 +515,7 @@
           </div>
         </article>
 
-        <article class="app app-wide" id="app-rental-helper">
+        <article class="app" id="app-rental-helper">
           <div class="app-head">
             <span class="app-ico">
               <svg viewBox="0 0 36 36" role="img" aria-label="임대주택 조건 체크 앱 아이콘" focusable="false">
@@ -535,6 +535,30 @@
           <div class="app-btns">
             <a class="btn btn-main" id="store-rental-helper" href="https://pickle.com/s/1DKstZbscjnlbm5kBjHAHA" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
             <a class="btn btn-sub" id="web-rental-helper" href="https://conpartner.github.io/rental-helper.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
+          </div>
+        </article>
+
+        <article class="app" id="app-receipt-diary">
+          <div class="app-head">
+            <span class="app-ico">
+              <svg viewBox="0 0 36 36" role="img" aria-label="영수증 지출일기 앱 아이콘" focusable="false">
+                <defs><linearGradient id="rdig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14213D" /><stop offset="1" stop-color="#8A1C2C" /></linearGradient></defs>
+                <rect width="36" height="36" rx="11" fill="url(#rdig)" />
+                <path d="M10.5 8.5h15v19l-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9-2.5-1.9-2.5 1.9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" />
+                <path d="M14 14.2h8M14 18.2h8M14 22.2h4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                <circle cx="26.6" cy="11.2" r="5" fill="#0F766E" />
+                <path d="M24.3 11.2l1.7 1.7 2.7-3" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <div class="app-titles">
+              <span class="app-no">8호</span><span class="app-tag">채팅 연동형</span>
+              <h2 class="app-name">🧾 영수증 지출일기</h2>
+            </div>
+          </div>
+          <p class="app-desc">영수증 사진을 채팅에 올리면 상호·날짜·금액을 읽어 월별·카테고리별 도넛 그래프로 정리해 주는 지출일기입니다.</p>
+          <div class="app-btns">
+            <a class="btn btn-main" id="store-receipt-diary" href="https://pickle.com/s/6RpY_LwLTkpbALSFdPupcQ" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
+            <a class="btn btn-sub" id="web-receipt-diary" href="https://conpartner.github.io/receipt-diary.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
           </div>
         </article>
 
