@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ko" dir="ltr" data-wide>
+<html lang="ko" dir="ltr" data-wide style="background:#FFFBF6">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>챗봇 만들기 | 3분 완성 · 링크·QR 배포 — 상상 스튜디오</title>
 <meta name="description" content="가게 정보 다섯 칸만 넣으면 손님용 챗봇이 3분 만에 완성됩니다. 업종 템플릿, 붙여넣기·음성 자동 정리, 손님용 링크와 QR까지 서버 없이 무료로 만드세요.">
@@ -20,13 +21,13 @@
 <meta name="twitter:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/sangsang-logo-32.png">
 <link rel="apple-touch-icon" href="assets/sangsang-logo-180.png">
-<meta name="theme-color" content="#EA580C">
+<meta name="theme-color" content="#FFFBF6">
 <script>/* 진단용: 페이지에서 난 오류를 모아 둡니다 (사용자에게 보이지 않음) */
 window.__pberr = [];
 window.addEventListener('error', function (e) { window.__pberr.push(String(e.message || 'error')); });
 window.addEventListener('unhandledrejection', function (e) { window.__pberr.push('promise: ' + String(e.reason)); });
 </script>
-<style>
+<style>html{color-scheme:light;background:#FFFBF6}
 /* ── 색·글꼴 ───────────────────────────────────────────────────────── */
 :root{
   color-scheme: light;
@@ -220,7 +221,7 @@ textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
 .qrbox{flex:0 0 auto;width:min(46vw,168px);border:1.5px solid var(--line2);border-radius:14px;background:#fff;padding:6px}
 .qrbox svg{display:block;width:100%;height:auto}
 .qrside{flex:1 1 auto;min-width:0}
-.qrside p{margin:0 0 8px;font-size:.74rem;color:var(--muted);line-height:1.5;word-break:break-all}
+.qrside :where([data-t="1"]){margin:0 0 8px;font-size:.74rem;color:var(--muted);line-height:1.5;word-break:break-all}
 
 /* CTA */
 .cta{background:linear-gradient(158deg,#FFB340 0%,#FF6A3D 60%,#E23B2E 100%);color:#fff;border:0}
@@ -277,7 +278,7 @@ textarea.inp{min-height:64px;resize:vertical;white-space:pre-line}
 /* 확인 줄 */
 .confirm{display:none;margin-top:10px;padding:11px;border:1.5px solid var(--accent-line);border-radius:13px;background:var(--accent-soft)}
 .confirm.on{display:block}
-.confirm p{margin:0 0 8px;font-size:.8rem;font-weight:800;color:var(--ink)}
+.confirm :where([data-t="1"]){margin:0 0 8px;font-size:.8rem;font-weight:800;color:var(--ink)}
 .confirm .duo{margin-top:0}
 
 /* ── 손님용 화면 ───────────────────────────────────────────────────── */
@@ -391,11 +392,11 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
   <div class="wrap">
     <div class="hero">
       <h1 class="ttl k" data-i18n="appName">챗봇 만들기</h1>
-      <p class="sub" data-i18n="tagline">가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다</p>
+      <div data-t="1" class="sub" data-i18n="tagline">가게 정보 다섯 칸이면 손님용 챗봇이 3분 만에 완성됩니다</div>
     </div>
 
     <div class="confirm" id="confirmBar">
-      <p id="confirmMsg"></p>
+      <div data-t="1" id="confirmMsg"></div>
       <div class="duo">
         <button class="bigbtn" type="button" id="confirmYes"></button>
         <button class="bigbtn ghost" type="button" id="confirmNo"></button>
@@ -403,9 +404,9 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
     </div>
 
     <!-- 1 템플릿 -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">1</span><h2 class="step-t" data-i18n="step1h">업종을 고르면 질문과 답변이 바로 채워집니다</h2></div>
-      <p class="step-s" data-i18n="step1s">우리 가게와 다른 시간·메뉴만 고치면 끝입니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step1s">우리 가게와 다른 시간·메뉴만 고치면 끝입니다.</div>
       <div class="tplrow" role="group">
         <button class="tpl" type="button" data-tpl="cafe"><em aria-hidden="true">☕</em><span data-i18n="tplCafe">카페·디저트</span></button>
         <button class="tpl" type="button" data-tpl="food"><em aria-hidden="true">🍚</em><span data-i18n="tplFood">식당·배달</span></button>
@@ -413,12 +414,12 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <button class="tpl" type="button" data-tpl="retail"><em aria-hidden="true">🏺</em><span data-i18n="tplRetail">공방·소매</span></button>
         <button class="tpl" type="button" data-tpl="tea"><em aria-hidden="true">🍵</em><span data-i18n="tplTea">생활약차</span></button>
       </div>
-    </section>
+    </div>
 
     <!-- 2 핵심 5칸 -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">2</span><h2 class="step-t" data-i18n="step2h">핵심 다섯 칸만 채우면 됩니다</h2></div>
-      <p class="step-s" data-i18n="step2s">비워 두어도 괜찮습니다. 채운 칸으로만 답변을 만듭니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step2s">비워 두어도 괜찮습니다. 채운 칸으로만 답변을 만듭니다.</div>
       <div class="field">
         <label class="lab" for="fName" data-i18n="lName">상호명</label>
         <input class="inp" id="fName" type="text" autocomplete="organization" data-i18n-ph="phName" placeholder="예) 달콤한 오후 온수점">
@@ -440,37 +441,37 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
         <label class="lab" for="fContact" data-i18n="lContact">연락처·예약 링크</label>
         <textarea class="inp" id="fContact" rows="2" inputmode="url" data-i18n-ph="phContact" placeholder="예) 02-000-0000 / https://pf.kakao.com/..."></textarea>
       </div>
-    </section>
+    </div>
 
     <!-- 3 붙여넣기 · 음성 -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">3</span><h2 class="step-t" data-i18n="step3h">이미 적어 둔 가게 글을 그대로 붙여넣으세요</h2></div>
-      <p class="step-s" data-i18n="step3s">네이버 플레이스·배민·인스타 소개글을 붙여넣고 자동 정리를 누르면 영업시간·전화·주소·메뉴를 찾아 채웁니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step3s">네이버 플레이스·배민·인스타 소개글을 붙여넣고 자동 정리를 누르면 영업시간·전화·주소·메뉴를 찾아 채웁니다.</div>
       <textarea class="inp" id="pasteArea" rows="4" data-i18n-ph="step3ph" placeholder="가게 소개글을 붙여넣으세요"></textarea>
       <div class="pasterow">
         <button class="vbtn" type="button" id="pasteVoice"><span aria-hidden="true">🎙️</span><span data-i18n="voice">말로 입력</span></button>
-        <p class="vhint" id="voiceHint" hidden data-i18n="voiceHint">키보드 마이크(받아쓰기)로 말해도 그대로 자동 정리됩니다.</p>
+        <div data-t="1" class="vhint" id="voiceHint" hidden data-i18n="voiceHint">키보드 마이크(받아쓰기)로 말해도 그대로 자동 정리됩니다.</div>
       </div>
       <button class="bigbtn" type="button" id="organizeBtn" data-i18n="organize">자동 정리</button>
-      <p class="msg" id="parseMsg" hidden></p>
-    </section>
+      <div data-t="1" class="msg" id="parseMsg" hidden></div>
+    </div>
 
     <!-- 4 Q&A -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">4</span><h2 class="step-t" data-i18n="step4h">챗봇이 답할 질문과 답변</h2></div>
-      <p class="step-s" data-i18n="step4s">자동으로 만든 답변입니다. 우리 가게 말투로 고치면 더 좋습니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step4s">자동으로 만든 답변입니다. 우리 가게 말투로 고치면 더 좋습니다.</div>
       <div id="qaList"></div>
       <button class="addrow" type="button" id="addQA" data-i18n="qaAdd">질문·답변 한 줄 더</button>
       <button class="bigbtn ghost" type="button" id="regenQA" data-i18n="qaRegen">답변 다시 만들기</button>
-    </section>
+    </div>
 
     <!-- 5 미리보기 -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">5</span><h2 class="step-t" data-i18n="prevH">손님 화면 미리보기</h2></div>
       <div class="pv">
         <div class="pvhead">
-          <p class="pvname k" id="pvName">—</p>
-          <p class="pvstate" id="pvState"></p>
+          <div data-t="1" class="pvname k" id="pvName">—</div>
+          <div data-t="1" class="pvstate" id="pvState"></div>
         </div>
         <div class="pvchat" id="pvChat"></div>
         <div class="pvquick" id="pvQuick"></div>
@@ -479,14 +480,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <button type="submit" id="pvSend" data-i18n="guestSend">보내기</button>
         </form>
       </div>
-    </section>
+    </div>
 
     <!-- 6 배포 -->
-    <section class="step">
+    <div data-t="s" class="step">
       <div class="step-h"><span class="step-n k">6</span><h2 class="step-t" data-i18n="step5h">손님용 링크와 QR을 만드세요</h2></div>
-      <p class="step-s" data-i18n="step5s">링크는 문자·인스타 프로필에, QR은 매장 카운터와 테이블에 붙이면 됩니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step5s">링크는 문자·인스타 프로필에, QR은 매장 카운터와 테이블에 붙이면 됩니다.</div>
       <button class="bigbtn" type="button" id="makeLinkBtn" data-i18n="makeLink">손님용 링크 만들기</button>
-      <p class="msg" id="linkMsg" hidden></p>
+      <div data-t="1" class="msg" id="linkMsg" hidden></div>
       <textarea class="linkout" id="linkOut" readonly rows="3" aria-label="손님용 링크"></textarea>
       <div class="duo">
         <button class="bigbtn sub" type="button" id="copyBtn" data-i18n="copyLink">링크 복사</button>
@@ -495,23 +496,23 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <div class="qrwrap">
         <div class="qrbox" id="qrBox" aria-label="QR 코드"></div>
         <div class="qrside">
-          <p data-i18n="qrHint">QR은 매장에 붙여 두면 손님이 바로 씁니다.</p>
+          <div data-t="1" data-i18n="qrHint">QR은 매장에 붙여 두면 손님이 바로 씁니다.</div>
           <button class="bigbtn ghost" type="button" id="saveQrBtn" data-i18n="saveQr">QR 이미지 저장</button>
         </div>
       </div>
-    </section>
+    </div>
 
     <!-- 7 유료 세팅 -->
-    <section class="step cta">
+    <div data-t="s" class="step cta">
       <div class="step-h"><span class="step-n k">＋</span><h2 class="step-t" data-i18n="step6h">사진으로 맡기고 싶다면</h2></div>
-      <p class="step-s" data-i18n="step6s">메뉴판 사진과 가게 정보를 보내 주시면 세팅해서 링크와 QR까지 만들어 드립니다.</p>
+      <div data-t="1" class="step-s" data-i18n="step6s">메뉴판 사진과 가게 정보를 보내 주시면 세팅해서 링크와 QR까지 만들어 드립니다.</div>
       <a class="bigbtn" href="https://pf.kakao.com/_hXgDX" target="_blank" rel="noopener" id="ctaKakao"><span>📸</span><span data-i18n="ctaKakao">카카오톡으로 보내기</span></a>
       <a class="bigbtn ghost" href="https://soomgo.com/" target="_blank" rel="noopener" id="ctaSoomgo"><span>🧾</span><span data-i18n="ctaSoomgo">숨고에서 견적 받기</span></a>
-      <p class="note" data-i18n="ctaNote">유료 세팅입니다. 금액은 상담에서 안내합니다.</p>
-    </section>
+      <div data-t="1" class="note" data-i18n="ctaNote">유료 세팅입니다. 금액은 상담에서 안내합니다.</div>
+    </div>
 
     <!-- 📖 사용 설명서 · Q&A (앱 개발 표준 2-3) -->
-    <section class="man" id="man" data-open="0">
+    <div data-t="s" class="man" id="man" data-open="0">
       <button class="manh" type="button" id="manToggle" aria-expanded="false" aria-controls="manPanel">
         <span class="man-badge" aria-hidden="true">📖</span>
         <span class="man-ht">
@@ -534,7 +535,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
           <dt data-i18n="manQ5"></dt><dd data-i18n="manA5"></dd>
         </dl>
       </div>
-    </section>
+    </div>
 
 <!-- picks-cta-line:start — 특가몰 공동구매 버튼 (앱 개발 표준 2-11 · 2026-12-22 v2.3 통일 · 📖 사용 설명서 · Q&A 바로 위) -->
 <style id="picks-cta-line-css">
@@ -565,7 +566,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-brand .brand-link{display:inline-flex;align-items:center;min-height:auto;padding:0 2px;color:var(--accent,#C2410C);font-weight:800;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px;-webkit-tap-highlight-color:transparent}
 .ssf-brand .brand-link:active{opacity:.65}
 .ssf-notice{margin-top:5px;line-height:1.5;text-align:center}
-.ssf-notice p{margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
+.ssf-notice :where([data-t="1"]){margin:0;font-size:max(12px,.75rem);font-weight:700;color:var(--body,#38495E);line-height:1.5;overflow-wrap:anywhere}
 .ssf-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin:8px 0 0}
 .ssf-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;color:var(--accent,#C2410C);font-size:.78rem;font-weight:800;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
 .ssf-links a:active{opacity:.65}
@@ -573,14 +574,14 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 .ssf-foot .ssf-extra{margin:6px auto 0;max-width:60ch;font-size:.71rem;font-weight:600;color:var(--muted,#64748B);line-height:1.6;text-align:center}
 </style>
 <footer class="foot ssf-foot">
-  <p class="ssf-slogan">Think and imagine.</p>
-  <p class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></p>
+  <div data-t="1" class="ssf-slogan">Think and imagine.</div>
+  <div data-t="1" class="ssf-brand">Created by <a class="brand-link" href="https://conpartner.github.io/" target="_blank" rel="noopener noreferrer">상상 스튜디오 (Sangsang Studio)</a></div>
   <div class="ssf-notice">
-    <p data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</p>
-    <p data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</p>
+    <div data-t="1" data-i18n="noticeMade">상상 스튜디오에서 만든 앱입니다.</div>
+    <div data-t="1" data-i18n="noticeOfficial">각 기관의 공식 앱이 아닙니다.</div>
   </div>
-  <p class="ssf-extra" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</p>
-  <p class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</p>
+  <div data-t="1" class="ssf-extra" data-i18n="saveNote">적은 내용은 이 기기 브라우저에만 저장됩니다.</div>
+  <div data-t="1" class="ssf-extra" data-i18n="statsNote">방문 수는 쿠키 없이 익명으로 집계합니다.</div>
   <nav class="ssf-links"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeBCyADawDHjey7OXvijtpwr5nbqtO4qYI2Ek1IToQClY4bdQ/viewform" target="_blank" rel="noopener" data-i18n="fbLink">💬 개선 제안 · 문의</a></nav>
 <nav class="ssf-links ssf-links-more" aria-label="다른 앱 보기"><a href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">🛍️ 개발자의 다른 앱 보기</a></nav>
 </footer>
@@ -643,8 +644,8 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
 <div class="guest" id="guest">
   <div class="ghead">
     <div class="ghead-in">
-      <p class="gname" id="gName">—</p>
-      <p class="gstate" id="gState"></p>
+      <div data-t="1" class="gname" id="gName">—</div>
+      <div data-t="1" class="gstate" id="gState"></div>
     </div>
   </div>
   <div class="gchat" id="gChat"></div>
@@ -655,7 +656,7 @@ html[dir="rtl"] .jump,html[dir="rtl"] .std-jump{right:auto!important;left:8px!im
       <button class="gsend" type="submit" id="gSend" data-i18n="guestSend">보내기</button>
     </div>
   </form>
-  <p class="gfoot" data-i18n="guestFoot">이 챗봇은 상상 스튜디오 도구로 만들었습니다.</p>
+  <div data-t="1" class="gfoot" data-i18n="guestFoot">이 챗봇은 상상 스튜디오 도구로 만들었습니다.</div>
 </div>
 
 <script>/* ── 미니 QR 인코더 (외부 CDN 없이 페이지 안에서 QR을 직접 그립니다) ───────────
@@ -2459,7 +2460,7 @@ var T = {
     wrap.className = 'bsc';
     var hits = storeMatches(qText);
     if (hits.length) {
-      var k = document.createElement('p');
+      var k = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
       k.className = 'bsc-k';
       k.textContent = '✨ 질문과 맞는 무료 앱';
       wrap.appendChild(k);
@@ -2468,8 +2469,8 @@ var T = {
         if (!app) return;
         var card = document.createElement('div');
         card.className = 'bsc-card';
-        var nm = document.createElement('p'); nm.className = 'bsc-name'; nm.textContent = app.name; card.appendChild(nm);
-        var ds = document.createElement('p'); ds.className = 'bsc-desc'; ds.textContent = app.desc; card.appendChild(ds);
+        var nm = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})(); nm.className = 'bsc-name'; nm.textContent = app.name; card.appendChild(nm);
+        var ds = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})(); ds.className = 'bsc-desc'; ds.textContent = app.desc; card.appendChild(ds);
         var lk = document.createElement('div'); lk.className = 'bsc-links';
         lk.appendChild(storeLink(app.store, '📱 피클 앱에서 바로 쓰기'));
         if (app.web) lk.appendChild(storeLink(app.web, '🌐 웹에서 바로 쓰기', 'web'));
@@ -2477,7 +2478,7 @@ var T = {
         wrap.appendChild(card);
       });
     }
-    var line = document.createElement('p');
+    var line = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
     line.className = 'bsc-line';
     line.textContent = STORE_LINE;
     wrap.appendChild(line);
@@ -2687,7 +2688,7 @@ var T = {
     $$('#qaList .qa').forEach(function (n, i) { if (n.getAttribute('data-open') === '1') openIdx[i] = 1; });
     box.innerHTML = '';
     if (!shop.qa.length) {
-      var p = document.createElement('p');
+      var p = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
       p.className = 'emptyqa'; p.textContent = L('qaEmpty');
       box.appendChild(p);
       return;
@@ -3360,7 +3361,7 @@ var T = {
         btn.setAttribute('aria-label', '🔊 ' + T().listen);
         btn.setAttribute('aria-pressed', 'false');
 
-        var note = document.createElement('p');
+        var note = (function(){var __dt=document.createElement("div");__dt.setAttribute("data-t","1");return __dt})();
         note.className = 'vman-note'; note.hidden = true; note.setAttribute('role', 'status');
         note.textContent = T().no;
 
