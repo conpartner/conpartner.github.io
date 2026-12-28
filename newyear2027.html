@@ -99,33 +99,34 @@ opacity:0; pointer-events:none; transition:opacity .6s ease; }
 .fin{ position:fixed; z-index:5; left:0; right:0; top:calc(env(safe-area-inset-top) + 16px); text-align:center; pointer-events:none; padding:0 14px;
 opacity:0; transform:translateY(-10px); transition:opacity .9s ease, transform .9s ease; }
 .fin.show{ opacity:1; transform:none; }
-.fin h1{ margin:0; font-family:var(--serif); font-weight:900; font-size:clamp(25px,7.7vw,42px); line-height:1.18; letter-spacing:-.01em; padding:0 .04em;
+.fin h1{ margin:0; font-family:var(--serif); font-weight:900; font-size:clamp(20px,6.6vw,42px); line-height:1.18; letter-spacing:-.01em; padding:0 50px;
 background:linear-gradient(180deg,#FFF7DE 0%,#FFD684 55%,#EFAE4E 100%); -webkit-background-clip:text; background-clip:text; color:transparent;
 filter:drop-shadow(0 0 16px rgba(255,170,80,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
-#blessLine{ margin:10px 0 0; font-size:clamp(16px,4.6vw,20px); line-height:1.45; color:#FFF1DC; font-weight:600; text-shadow:0 1px 10px rgba(0,0,0,.7); }
+#blessLine{ margin:14px 0 0; font-size:clamp(16px,4.6vw,20px); line-height:1.45; color:#FFF1DC; font-weight:600; text-shadow:0 1px 10px rgba(0,0,0,.7); }
 #blessFrom{ margin:8px 0 0; font-size:clamp(13px,3.7vw,15.5px); color:rgba(255,232,200,.88); text-shadow:0 1px 8px rgba(0,0,0,.65); }
 /* ── 하단 슬림 재공유 패널 ── */
 .panel{ position:fixed; z-index:20; left:50%; bottom:0; width:min(100%,540px); transform:translate(-50%,110%);
 transition:transform .65s cubic-bezier(.2,.85,.2,1);
-padding:10px 14px calc(10px + env(safe-area-inset-bottom)); border-radius:22px 22px 0 0;
+padding:8px 14px calc(8px + env(safe-area-inset-bottom)); border-radius:22px 22px 0 0;
 background:linear-gradient(180deg, rgba(20,10,34,.84), rgba(8,5,16,.96)); border-top:1px solid rgba(245,200,106,.32);
 box-shadow:0 -12px 40px rgba(0,0,0,.5); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
 .panel.show{ transform:translate(-50%,0); }
-.p-top{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 8px; }
+.p-top{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 7px; }
 .p-title{ font-size:15px; font-weight:800; color:#FFE3A6; letter-spacing:-.01em; }
 .p-more-btn{ font-family:var(--sans); font-size:12.5px; font-weight:700; color:rgba(255,232,200,.82); padding:5px 9px; border-radius:8px; border:1px solid rgba(245,200,106,.28); }
 .p-row{ display:flex; gap:8px; }
-#inName{ flex:1 1 auto; min-width:0; height:46px; border-radius:12px; border:1.5px solid rgba(255,220,150,.55); background:rgba(255,249,238,.97); color:#2a1220;
+.p-msg{ margin-top:7px; }
+#inName, #inMsg{ flex:1 1 auto; min-width:0; height:42px; border-radius:12px; border:1.5px solid rgba(255,220,150,.55); background:rgba(255,249,238,.97); color:#2a1220;
 font-family:var(--sans); font-size:16px; font-weight:700; padding:0 12px; outline:none; }
-#inName::placeholder{ color:#8d7a72; font-weight:600; }
-#inName:focus{ border-color:#FFD684; box-shadow:0 0 0 3px rgba(255,200,106,.28); }
+#inName::placeholder, #inMsg::placeholder{ color:#8d7a72; font-weight:600; }
+#inName:focus, #inMsg:focus{ border-color:#FFD684; box-shadow:0 0 0 3px rgba(255,200,106,.28); }
 #inName.bad{ border-color:#FF7A6B; animation:shake .3s; }
 @keyframes shake{ 0%,100%{ transform:translateX(0);} 30%{ transform:translateX(-5px);} 65%{ transform:translateX(4px);} }
-#btnKakao{ flex:0 0 auto; height:46px; padding:0 12px; border-radius:12px; background:#FEE500; color:#191600; font-family:var(--sans); font-weight:800; font-size:14.5px;
+#btnKakao{ flex:0 0 auto; height:42px; padding:0 12px; border-radius:12px; background:#FEE500; color:#191600; font-family:var(--sans); font-weight:800; font-size:14.5px;
 display:flex; align-items:center; gap:5px; white-space:nowrap; }
 #btnKakao svg{ width:17px; height:17px; flex:0 0 auto; }
-.p-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
-.p-grid button{ height:38px; border-radius:11px; font-family:var(--sans); font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; }
+.p-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:7px; }
+.p-grid button{ height:36px; border-radius:11px; font-family:var(--sans); font-size:13.5px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:5px; }
 #btnNaver{ background:#03C75A; color:#fff; }
 #btnLine{ background:#06C755; color:#fff; }
 #btnCopy{ background:rgba(255,238,196,.1); color:#FFE3A6; border:1px solid rgba(245,200,106,.4); }
@@ -135,7 +136,10 @@ background:rgba(255,238,196,.07); border:1px solid rgba(245,200,106,.22); border
 .linkbox span{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; word-break:normal; }
 .p-more-row{ display:flex; gap:8px; margin-top:8px; }
 .p-more-row button{ flex:1; height:34px; border-radius:9px; font-family:var(--sans); font-size:12.5px; font-weight:700; color:#FFE3A6; border:1px solid rgba(245,200,106,.3); background:rgba(255,238,196,.06); }
-#promoLink{ display:block; text-align:center; margin-top:11px; font-size:12px; color:rgba(255,232,200,.55); text-decoration:none; letter-spacing:.01em; }
+#promoLink{ display:flex; align-items:center; justify-content:center; gap:6px; margin-top:10px; height:36px; border-radius:11px; border:1px solid rgba(245,200,106,.55);
+background:rgba(255,238,196,.09); font-family:var(--sans); font-size:12px; font-weight:800; color:#FFE3A6; text-decoration:none; letter-spacing:-.01em; }
+#promoLink:active{ background:rgba(255,238,196,.18); }
+#promoLink .pa{ font-size:17px; line-height:1; margin-top:-3px; }
 .toast{ position:fixed; z-index:60; left:50%; bottom:calc(env(safe-area-inset-bottom) + 236px); transform:translate(-50%,8px); opacity:0; pointer-events:none;
 padding:9px 15px; border-radius:12px; background:rgba(14,8,24,.94); border:1px solid rgba(245,200,106,.36); color:#FFEBC9; font-family:var(--sans);
 font-size:14px; font-weight:700; text-align:center; max-width:calc(100vw - 32px); transition:opacity .25s ease, transform .25s ease; }
@@ -172,8 +176,11 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100vw - 32px)
     <button id="pMoreBtn" class="p-more-btn" type="button" aria-expanded="false" aria-controls="pMore">링크·더보기 ▾</button>
   </div>
   <div class="p-row">
-    <input id="inName" type="text" maxlength="20" placeholder="여기에 이름을 입력하세요" autocomplete="name" enterkeyhint="send" aria-label="보내는 사람 이름" />
+    <input id="inName" type="text" maxlength="20" placeholder="보내는 분 이름" autocomplete="name" enterkeyhint="next" aria-label="보내는 사람 이름" />
     <button id="btnKakao" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7 4 3 7.6 3 11.9c0 2.5 1.5 4.7 3.9 6.1L6 21l3.4-2c.8.2 1.7.3 2.6.3 5 0 9-3.5 9-7.8S17 4 12 4z"/></svg>카카오톡 큰 카드</button>
+  </div>
+  <div class="p-row p-msg">
+    <input id="inMsg" type="text" maxlength="60" placeholder="전달할 메시지를 입력하세요" enterkeyhint="send" aria-label="전달할 메시지" />
   </div>
   <div class="p-grid">
     <button id="btnNaver" type="button">네이버</button>
@@ -186,7 +193,7 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100vw - 32px)
       <button id="btnPreview" type="button">미리보기</button>
       <button id="btnRestore" type="button" hidden>원래 이름으로</button>
     </div>
-    <a id="promoLink" href="https://conpartner.github.io/store.html" target="_blank" rel="noopener">Think and imagine. · 상상 스튜디오 무료 앱 보기</a>
+    <a id="promoLink" href="https://conpartner.github.io/store.html" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span>Think and imagine. · 상상 스튜디오 무료 앱 보기<span class="pa" aria-hidden="true">›</span></a>
   </div>
 </section>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -240,7 +247,7 @@ const SHARE_BASE = 'https://conpartner.github.io/newyear2027.html';
 const KAKAO_IMAGE = 'https://conpartner.github.io/newyear2027-kakao-v1.jpg';
 const KAKAO_JS_KEY = 'd8f18564fed884e866151c36df37dc73';
 const DEFAULT_FROM = '정진호';
-const DEFAULT_MSG = '2027년, 하고 싶은 일 모두 이루세요!';
+const DEFAULT_MSG = '2027년 丁未年! 하고 싶은 일 모두 이루세요!';
 const DEFAULT_BLESS = '붉은 양의 기운처럼 따뜻한 복이 가득한 한 해 되시길 바랍니다';
 const SHARE_TITLE = '2027 정미년(丁未年) 새해 복 많이 받으세요!';
 const $ = id => document.getElementById(id);
@@ -249,7 +256,7 @@ const muteBtn = $('muteBtn'), muteIcon = $('muteIcon');
 const cdEl = $('cd'), yearEl = $('year'), hintEl = $('hint'), lhintEl = $('lhint');
 const finEl = $('fin'), blessLine = $('blessLine'), blessFrom = $('blessFrom');
 const panelEl = $('panel'), pMoreBtn = $('pMoreBtn'), pMoreEl = $('pMore');
-const inName = $('inName'), shareUrlEl = $('shareUrl');
+const inName = $('inName'), inMsg = $('inMsg'), shareUrlEl = $('shareUrl'), promoLink = $('promoLink');
 const btnKakao = $('btnKakao'), btnNaver = $('btnNaver'), btnLine = $('btnLine'), btnCopy = $('btnCopy');
 const btnPreview = $('btnPreview'), btnRestore = $('btnRestore'), toastEl = $('toast');
 const canvas = $('gl');
@@ -821,14 +828,56 @@ const sc = (halfW * wFrac) / 5.96;
 eaveL.scale.set(sc, sc, 1); eaveR.scale.set(-sc, sc, 1);
 eaveL.position.set(-halfW - 0.05, -0.42, 7.0); eaveR.position.set(halfW + 0.05, -0.42, 7.0);
 }
-/* ── 인트로: 소원 별(여의주) ── */
+/* ── 인트로: 소원 별(3D 오각 별 · 보석 세공 20면체 챔페인 금별) ── */
 const wishStar = new THREE.Group();
-const starCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.27, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(1.55, 0.82, 0.2), fog: false }));
-starCore.scale.set(1, 1.3, 1); wishStar.add(starCore);
-const starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffa64a, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-starGlow.scale.set(1.5, 1.5, 1); starGlow.material.opacity = 0.3; wishStar.add(starGlow);
-const starRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, color: 0xffd88a, transparent: true, opacity: 0.6, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-starRing.scale.set(1.4, 1.4, 1); wishStar.add(starRing);
+const STAR = { R: 0.56, r: 0.26, apex: 0.24 };
+let starBody, starBodyMat, starGlow, starAura, starRing, starTris = 0;
+(function buildWishStar() {
+const pts = [];
+for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? STAR.r : STAR.R; pts.push(Math.cos(a) * rad, Math.sin(a) * rad); }
+const v = [];
+for (let i = 0; i < 10; i++) {
+const j = (i + 1) % 10, x1 = pts[i * 2], y1 = pts[i * 2 + 1], x2 = pts[j * 2], y2 = pts[j * 2 + 1];
+v.push(0, 0, STAR.apex, x1, y1, 0, x2, y2, 0);
+v.push(0, 0, -STAR.apex, x2, y2, 0, x1, y1, 0);
+}
+const geo = new THREE.BufferGeometry();
+geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(v), 3));
+geo.computeVertexNormals();
+starTris = v.length / 9;
+starBodyMat = new THREE.ShaderMaterial({
+uniforms: { uTime: { value: 0 } },
+vertexShader: [
+'varying vec3 vN; varying vec3 vV; varying vec2 vXy;',
+'void main(){ vXy = position.xy; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }'
+].join('\n'),
+fragmentShader: [
+'uniform float uTime; varying vec3 vN; varying vec3 vV; varying vec2 vXy;',
+'void main(){',
+'  vec3 N = normalize(vN); vec3 V = normalize(vV);',
+'  vec3 L1 = normalize(vec3(-0.62, 0.5, 0.4)); vec3 L2 = normalize(vec3(0.55, -0.5, 0.5));',
+'  float d1 = max(dot(N, L1), 0.0); float d2 = max(dot(N, L2), 0.0);',
+'  float spec = pow(max(dot(N, normalize(L1 + V)), 0.0), 30.0);',
+'  float rim = pow(1.0 - max(dot(N, V), 0.0), 2.4);',
+'  float core = 1.0 - clamp(length(vXy) / 0.85, 0.0, 1.0);',
+'  vec3 deep = vec3(0.33, 0.10, 0.015); vec3 gold = vec3(0.95, 0.5, 0.07); vec3 champ = vec3(1.42, 1.02, 0.45);',
+'  vec3 col = mix(deep, gold, smoothstep(0.05, 0.85, d1));',
+'  col = mix(col, champ, clamp(spec * 0.9 + rim * 0.38 + core * core * 0.22, 0.0, 1.0));',
+'  col += gold * (0.06 + 0.04 * sin(uTime * 2.6));',
+'  col += vec3(0.85, 0.5, 0.14) * d2 * 0.2;',
+'  gl_FragColor = vec4(col, 1.0);',
+'}'
+].join('\n')
+});
+starBody = new THREE.Mesh(geo, starBodyMat);
+wishStar.add(starBody);
+starAura = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb055, transparent: true, opacity: 0.12, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+starAura.scale.set(2.5, 2.5, 1); starAura.position.z = -0.18; wishStar.add(starAura);
+starRing = new THREE.Sprite(new THREE.SpriteMaterial({ map: ringTex, color: 0xffc870, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+starRing.scale.set(1.7, 1.7, 1); starRing.position.z = -0.1; wishStar.add(starRing);
+starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffb860, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+starGlow.scale.set(1.5, 1.5, 1); starGlow.position.z = -0.14; wishStar.add(starGlow);
+})();
 wishStar.position.set(0, 2.75, 12.5); scene.add(wishStar);
 function layoutStar() {
 const t = clamp((camera.aspect - 0.8) / 0.5, 0, 1);
@@ -1045,34 +1094,68 @@ s.position.set(rnd(-30, 30), rnd(0, 38), rnd(-46, -7));
 s.userData = { sp: rnd(0.22, 0.5), ph: rnd(0, 6.28), x0: s.position.x };
 scene.add(s); farLanterns.push(s);
 }
-/* ── 하늘 네온 이름 (글자 점군 + 글로우) — 카메라 자식 ── */
+/* ── 하늘 네온 메시지 (글자 점군 + 글로우) — 카메라 자식 ── */
 const neonGroup = new THREE.Group();
-neonGroup.position.set(0, 4.6, -30); neonGroup.visible = false;
+neonGroup.position.set(0, 2.9, -30); neonGroup.visible = false;
 camera.add(neonGroup);
-let neonMat = null, neonGlowMat = null, neonText = '', neonReveal = 0;
+let neonMat = null, neonGlowMat = null, neonText = '', neonReveal = 0, neonOut = 0, neonCycle = 0, neonLines = 0, neonHalfH = 0;
+let tNeonBase = 0;
+const NEON_T0 = 2.55, NEON_CYC = 7.4, NEON_IN = 1.5, NEON_HOLD = 3.7, NEON_OUT = 1.5;
+function neonPhaseAt(el) {
+const tt = el <= 0 ? 0 : el, ci = Math.floor(tt / NEON_CYC), t = tt - ci * NEON_CYC;
+let rin = 0, out = 0;
+if (t < NEON_IN) { rin = t / NEON_IN; out = 1; }
+else if (t < NEON_IN + NEON_HOLD) { rin = 1; out = 1; }
+else if (t < NEON_IN + NEON_HOLD + NEON_OUT) { rin = 1; out = 1 - (t - NEON_IN - NEON_HOLD) / NEON_OUT; }
+return { rin: rin, out: out, ci: ci };
+}
 function buildNeon(text) {
 while (neonGroup.children.length) {
 const ch = neonGroup.children.pop();
 if (ch.geometry) ch.geometry.dispose();
 if (ch.material) { if (ch.material.map) ch.material.map.dispose(); ch.material.dispose(); }
 }
+text = String(text || DEFAULT_MSG);
 neonText = text;
-const W = 1024, H = 300, pad = 120;
+const W = 1024, pad = 96, maxW = 944;
 const fontOf = s => '900 ' + s + 'px "Noto Serif CJK KR","AppleMyungjo","Nanum Myeongjo","Batang",serif';
+/* 어절 단위 줄바꿈: 1~4줄 중 글자가 가장 커지는 배치를 고른다(긴 어절은 8자씩 분할) */
+const ws = [];
+text.split(/\s+/).forEach(w => { if (!w) return; if (w.length <= 10) ws.push(w); else for (let i = 0; i < w.length; i += 8) ws.push(w.slice(i, i + 8)); });
+if (!ws.length) ws.push(text);
+const mc = cv(8, 8).getContext('2d'); mc.font = fontOf(100);
+const wd = ws.map(w => mc.measureText(w).width), spW = mc.measureText(' ').width;
+const pre = [0]; for (let i = 0; i < wd.length; i++) pre.push(pre[i] + wd[i]);
+const lw = (i, j) => pre[j] - pre[i] + (j - i - 1) * spW;
+const CAP = [210, 156, 126, 108];
+let cuts = [ws.length], fs = 90;
+for (let L = 1; L <= Math.min(4, ws.length); L++) {
+let best = null;
+(function rec(start, left, cur, m) {
+if (left === 1) { const mm = Math.max(m, lw(start, ws.length)); if (!best || mm < best.m) best = { m: mm, c: cur.concat([ws.length]) }; return; }
+for (let j = start + 1; j <= ws.length - left + 1; j++) { const mm = Math.max(m, lw(start, j)); if (best && mm >= best.m) continue; rec(j, left - 1, cur.concat([j]), mm); }
+})(0, L, [], 0);
+if (!best) continue;
+fs = Math.max(40, Math.min(CAP[L - 1], Math.floor(100 * maxW / Math.max(1, best.m))));
+cuts = best.c;
+if (fs >= 104) break;
+}
+const lines = []; let pv = 0;
+for (const c of cuts) { lines.push(ws.slice(pv, c).join(' ')); pv = c; }
+const NL = lines.length; neonLines = NL;
+const LH = Math.round(fs * 1.2), H = Math.round(fs * 0.3 + NL * LH);
+const yOf = i => H / 2 + (i - (NL - 1) / 2) * LH + 4;
 const mask = cv(W, H), mx = mask.getContext('2d');
-let fs = 210;
-mx.font = fontOf(fs);
-let tw = mx.measureText(text).width;
-if (tw > 930) { fs = Math.max(80, Math.floor(fs * 930 / tw)); mx.font = fontOf(fs); }
-mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.fillStyle = '#fff';
-mx.fillText(text, W / 2, H / 2 + 4);
+mx.font = fontOf(fs); mx.textAlign = 'center'; mx.textBaseline = 'middle'; mx.fillStyle = '#fff';
+for (let i = 0; i < NL; i++) mx.fillText(lines[i], W / 2, yOf(i));
 const img = mx.getImageData(0, 0, W, H).data;
 const pts = [];
 for (let y = 0; y < H; y += 3) for (let x = 0; x < W; x += 3) {
 if (img[(y * W + x) * 4 + 3] > 120) pts.push((x + rnd(-1.2, 1.2)) / W - 0.5, 0.5 - (y + rnd(-1.2, 1.2)) / H);
 }
 const N = pts.length / 2, NAME_W = 12, NAME_H = NAME_W * H / W;
-const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), sz = new Float32Array(N), del = new Float32Array(N);
+neonHalfH = NAME_H / 2;
+const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), sz = new Float32Array(N), del = new Float32Array(N), rn = new Float32Array(N);
 const tints = [[1.0, 0.52, 0.10], [1.0, 0.30, 0.05], [1.0, 0.76, 0.40], [1.0, 0.16, 0.08]];
 for (let i = 0; i < N; i++) {
 const px = pts[i * 2], py = pts[i * 2 + 1];
@@ -1080,24 +1163,30 @@ pos[i * 3] = px * NAME_W; pos[i * 3 + 1] = py * NAME_H; pos[i * 3 + 2] = rnd(-0.
 const c = tints[Math.floor(Math.random() * tints.length)];
 col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
 sz[i] = rnd(0.8, 1.55);
-del[i] = Math.random() * 0.5 + (px + 0.5) * 0.35;
+del[i] = Math.random() * 0.16 + (px + 0.5) * 0.56;
+rn[i] = Math.random();
 }
 const g = new THREE.BufferGeometry();
 g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
 g.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
 g.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
 g.setAttribute('aDelay', new THREE.BufferAttribute(del, 1));
+g.setAttribute('aRnd', new THREE.BufferAttribute(rn, 1));
 const mat = new THREE.ShaderMaterial({
 transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false,
-uniforms: { uReveal: { value: 0 }, uTime: { value: 0 }, uDpr: { value: dpr } },
+uniforms: { uReveal: { value: 0 }, uOut: { value: 0 }, uTime: { value: 0 }, uDpr: { value: dpr } },
 vertexShader: [
-'attribute vec3 aColor; attribute float aSize; attribute float aDelay; uniform float uReveal, uTime, uDpr; varying vec3 vC; varying float vA;',
+'attribute vec3 aColor; attribute float aSize; attribute float aDelay; attribute float aRnd; uniform float uReveal, uOut, uTime, uDpr; varying vec3 vC; varying float vA;',
 'void main(){',
-'  float r = smoothstep(aDelay, aDelay + 0.26, uReveal);',
+'  float rin = smoothstep(aDelay, aDelay + 0.26, uReveal);',
+'  float outK = smoothstep(aRnd * 0.62, aRnd * 0.62 + 0.18, uOut);',
+'  float r = rin * outK;',
 '  vA = r * (0.74 + 0.26 * sin(uTime * 2.2 + aDelay * 30.0));',
 '  vC = aColor;',
-'  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
-'  gl_PointSize = aSize * uDpr * (1.0 + 1.05 * r) * (56.0 / max(1.0, -mv.z));',
+'  vec3 p = position; float dr = 1.0 - outK;',
+'  p.y += dr * (0.3 + aRnd * 0.5); p.x += (aRnd - 0.5) * dr * 0.8;',
+'  vec4 mv = modelViewMatrix * vec4(p, 1.0);',
+'  gl_PointSize = aSize * uDpr * (1.0 + 1.05 * rin) * (56.0 / max(1.0, -mv.z));',
 '  gl_Position = projectionMatrix * mv;',
 '}'
 ].join('\n'),
@@ -1107,10 +1196,12 @@ const cloud = new THREE.Points(g, mat); cloud.frustumCulled = false; cloud.rende
 /* 부드러운 글로우 스프라이트 */
 const gc = cv(W + pad * 2, H + pad * 2), gx = gc.getContext('2d');
 gx.font = fontOf(fs); gx.textAlign = 'center'; gx.textBaseline = 'middle';
-gx.shadowColor = 'rgba(255,150,60,.85)'; gx.shadowBlur = 34; gx.fillStyle = 'rgba(255,160,70,.30)';
-gx.fillText(text, (W + pad * 2) / 2, (H + pad * 2) / 2 + 4); gx.fillText(text, (W + pad * 2) / 2, (H + pad * 2) / 2 + 4);
-gx.shadowBlur = 12; gx.fillStyle = 'rgba(255,196,104,.30)';
-gx.fillText(text, (W + pad * 2) / 2, (H + pad * 2) / 2 + 4);
+for (let pass = 0; pass < 3; pass++) {
+gx.shadowColor = pass < 2 ? 'rgba(255,150,60,.85)' : 'rgba(255,205,120,.8)';
+gx.shadowBlur = pass < 2 ? 34 : 12;
+gx.fillStyle = pass < 2 ? 'rgba(255,160,70,.30)' : 'rgba(255,196,104,.30)';
+for (let i = 0; i < NL; i++) gx.fillText(lines[i], W / 2 + pad, H / 2 + pad + (i - (NL - 1) / 2) * LH + 4);
+}
 const gmat = new THREE.SpriteMaterial({ map: ctex(gc), transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false });
 const glow = new THREE.Sprite(gmat);
 glow.scale.set(NAME_W * (W + pad * 2) / W, NAME_H * (H + pad * 2) / H, 1);
@@ -1164,7 +1255,7 @@ later(tTap1 + 1.05, () => Audio27.bgmStart());
 }
 function secondTap() {
 if (phase !== 'lantern') return;
-phase = 'burst'; tTap2 = nowSec();
+phase = 'burst'; tTap2 = nowSec(); tNeonBase = tTap2 + NEON_T0;
 camFromP.copy(camPos); camFromL.copy(camLook);
 lhintEl.classList.remove('show');
 const lp = wishLantern.position.clone();
@@ -1187,7 +1278,7 @@ ringAt(p, 0xffd88a, 3.2);
 Audio27.whoosh(0.5); Audio27.boom(0.55 + i * 0.08);
 });
 });
-later(tTap2 + 2.55, () => { neonGroup.visible = true; });
+later(tTap2 + NEON_T0, () => { neonGroup.visible = true; });
 later(tTap2 + 3.25, () => { finEl.classList.add('show'); Audio27.sparkle(0.95); });
 }
 function tapSparkle(x, y) {
@@ -1260,17 +1351,19 @@ card = { name: name, msg: msg };
 senderName.textContent = name;
 fitName(name);
 blessLine.textContent = msg || DEFAULT_BLESS;
-blessFrom.textContent = '사랑을 담아, ' + name + ' 드림';
+blessFrom.textContent = name + ' 드림';
 document.title = name + ' 님이 보낸 2027 정미년 새해 카드';
 window.__drawTag(name);
-buildNeon(name);
+buildNeon(msg || DEFAULT_MSG);
+tNeonBase = Math.max(tTap2 + NEON_T0, nowSec());
 }
 applyCard(baseCard.name, baseCard.msg);
+inMsg.value = baseCard.msg || DEFAULT_MSG;
 function refreshLink() {
-const name = clean(inName.value, 20);
+const name = clean(inName.value, 20), msg = clean(inMsg.value, 60) || DEFAULT_MSG;
 if (!name) { lastCard = null; lastUrl = ''; shareUrlEl.textContent = '이름을 입력하면 링크가 만들어져요'; return false; }
-lastCard = { name: name, msg: DEFAULT_MSG };
-lastUrl = SHARE_BASE + '?from=' + enc(name) + '&msg=' + enc(DEFAULT_MSG);
+lastCard = { name: name, msg: msg };
+lastUrl = SHARE_BASE + '?from=' + enc(name) + '&msg=' + enc(msg);
 shareUrlEl.textContent = lastUrl;
 return true;
 }
@@ -1281,7 +1374,20 @@ inName.classList.remove('bad'); void inName.offsetWidth; inName.classList.add('b
 try { inName.focus(); } catch (e) {}
 return true;
 }
-inName.addEventListener('input', () => { if (clean(inName.value, 20)) inName.classList.remove('bad'); refreshLink(); });
+/* 입력하는 즉시 링크·공유문구가 바뀌고, 하늘 네온 메시지도 부드럽게 따라 바뀐다 */
+let liveTimer = 0;
+function liveApply() {
+clearTimeout(liveTimer);
+liveTimer = setTimeout(() => {
+const nm = clean(inName.value, 20), mg = clean(inMsg.value, 60) || DEFAULT_MSG;
+if (!nm || (card.name === nm && card.msg === mg)) return;
+applyCard(nm, mg);
+updateHistory(card);
+btnRestore.hidden = (card.name === baseCard.name && card.msg === baseCard.msg);
+}, 280);
+}
+inName.addEventListener('input', () => { if (clean(inName.value, 20)) inName.classList.remove('bad'); refreshLink(); liveApply(); });
+inMsg.addEventListener('input', () => { refreshLink(); liveApply(); });
 function legacyCopy(text) {
 const ta = document.createElement('textarea');
 ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
@@ -1316,7 +1422,7 @@ buttons: [{ title: '새해 카드 열어보기', link: { mobileWebUrl: url, webU
 };
 }
 function shareFallback() {
-const text = lastCard.name + ' 님이 보낸 2027 정미년 새해 카드';
+const text = lastCard.name + ' 님이 보낸 2027 정미년 새해 카드 · ' + lastCard.msg;
 if (navigator.share) {
 try {
 const p = navigator.share({ title: SHARE_TITLE, text: text, url: lastUrl });
@@ -1336,9 +1442,10 @@ shareFallback();
 function openWin(u) { try { const w = window.open(u, '_blank', 'noopener,noreferrer'); if (w) w.opener = null; } catch (e) { location.href = u; } }
 btnKakao.addEventListener('click', doKakao);
 btnNaver.addEventListener('click', () => { if (needName()) return; openWin('https://share.naver.com/web/shareView?url=' + encodeURIComponent(lastUrl) + '&title=' + encodeURIComponent(SHARE_TITLE)); });
-btnLine.addEventListener('click', () => { if (needName()) return; openWin('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(lastUrl) + '&text=' + encodeURIComponent(lastCard.name + ' 님이 보낸 2027 정미년 새해 카드')); });
+btnLine.addEventListener('click', () => { if (needName()) return; openWin('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(lastUrl) + '&text=' + encodeURIComponent(lastCard.name + ' 님이 보낸 2027 정미년 새해 카드 · ' + lastCard.msg)); });
 btnCopy.addEventListener('click', () => { if (needName()) return; copyLink(); });
-inName.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (!inName.value.trim()) { needName(); return; } refreshLink(); doKakao(); });
+inName.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); refreshLink(); if (!clean(inName.value, 20)) { needName(); return; } try { inMsg.focus(); } catch (err) {} });
+inMsg.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); refreshLink(); doKakao(); });
 pMoreBtn.addEventListener('click', () => {
 const open = pMoreEl.hidden;
 pMoreEl.hidden = !open;
@@ -1425,7 +1532,6 @@ return;
 }
 if (phase === 'burst') {
 const el = now - tTap2;
-neonReveal = clamp((el - 2.55) / 1.6, 0, 1);
 if (el >= PANEL_DELAY) {
 phase = 'finale'; tFinale = now; nextAutoFire = now + 0.9;
 panelEl.classList.add('show');
@@ -1489,10 +1595,16 @@ petalMat.uniforms.uTime.value = uTime;
 moonHaloMat.opacity = 0.26 + 0.05 * Math.sin(uTime * 0.7);
 if (wishStar.visible) {
 wishStar.position.y = layoutStar.y0 + Math.sin(uTime * 1.5) * 0.12;
-starCore.rotation.y += dt * 0.8; starCore.rotation.x = Math.sin(uTime * 0.7) * 0.22;
-const ps = 1.4 + Math.sin(uTime * 2.1) * 0.2;
-starRing.scale.set(ps, ps, 1); starRing.material.opacity = 0.26 + 0.24 * (0.5 + 0.5 * Math.sin(uTime * 2.1));
-starGlow.material.opacity = 0.24 + 0.13 * (0.5 + 0.5 * Math.sin(uTime * 1.5));
+starBodyMat.uniforms.uTime.value = uTime;
+starBody.rotation.y = Math.sin(uTime * 0.55) * 0.62;
+starBody.rotation.x = -0.12 + Math.sin(uTime * 0.7) * 0.06;
+starBody.rotation.z = Math.sin(uTime * 0.5) * 0.05;
+const sp = 0.5 + 0.5 * Math.sin(uTime * 2.1);
+const ss = 1 + sp * 0.06; starBody.scale.set(ss, ss, ss);
+const ps = 1.72 + sp * 0.3;
+starRing.scale.set(ps, ps, 1); starRing.material.opacity = 0.2 + 0.3 * (1 - sp);
+starGlow.material.opacity = 0.2 + 0.1 * sp;
+starAura.material.opacity = 0.09 + 0.06 * sp;
 }
 if (wishLantern.visible) {
 lanMat.uniforms.uTime.value = uTime;
@@ -1510,12 +1622,15 @@ window.__lanRing.material.opacity = phase === 'lantern' ? (0.30 + 0.4 * (0.5 + 0
 if (phase === 'lantern') { const rs = 2.9 + Math.sin(uTime * 3.0) * 0.35; window.__lanRing.scale.set(rs, rs, 1); }
 }
 if (neonGroup.visible && neonMat) {
-neonMat.uniforms.uReveal.value = neonReveal;
+const np = neonPhaseAt(now - tNeonBase);
+neonReveal = np.rin; neonOut = np.out; neonCycle = np.ci;
+neonMat.uniforms.uReveal.value = np.rin;
+neonMat.uniforms.uOut.value = np.out;
 neonMat.uniforms.uTime.value = uTime;
 neonMat.uniforms.uDpr.value = dpr;
-neonGlowMat.opacity = neonReveal * 0.22;
-const base = clamp(0.75 * camera.aspect / 0.462, 1, 1.8);
-neonGroup.scale.setScalar(base * (0.9 + 0.1 * easeOut(neonReveal)));
+neonGlowMat.opacity = 0.22 * np.rin * np.out;
+const base = clamp(0.95 * camera.aspect / 0.462, 0.95, 1.8);
+neonGroup.scale.setScalar(base * (0.94 + 0.06 * easeOut(np.rin)));
 }
 for (const c of clouds) {
 c.position.x = c.userData.x0 + Math.sin(uTime * 0.05 + c.userData.ph) * 8 + uTime * 0.05 * c.userData.sp * 10;
@@ -1550,12 +1665,19 @@ if (!navigator.webdriver && lastFps > 0 && lastFps < 26 && dpr > 1 && now - tPag
 }
 /* ════════════════ 디버그/검수 상태 (읽기 전용) ════════════════ */
 window.__nyStat = function () {
+const py = v => +(((1 - v.clone().project(camera).y) * 0.5 * window.innerHeight).toFixed(1));
+const sp0 = wishStar.position.clone(), sp1 = sp0.clone(); sp1.y += STAR.R * 1.1;
+const nT = camera.localToWorld(new THREE.Vector3(0, neonGroup.position.y + neonHalfH, -30));
+const nB = camera.localToWorld(new THREE.Vector3(0, neonGroup.position.y - neonHalfH, -30));
 return {
 booted: true, three: THREE.REVISION, phase: phase, count: curCount, countIdx: curCountIdx,
 lit: +bulbMat.uniforms.uProgress.value.toFixed(3), bulbs: N_BULBS,
 audioCreated: !!Audio27.ctx(), audioState: Audio27.state(), muted: Audio27.isMuted(), bgm: Audio27.bgmState(),
 bursts: fxStats.bursts, particles: activeCount,
 lanternVisible: wishLantern.visible, neonVisible: neonGroup.visible, neon: +neonReveal.toFixed(3), neonText: neonText,
+neonOut: +neonOut.toFixed(3), neonCycles: neonCycle, neonLines: neonLines, neonBox: [py(nT), py(nB)],
+star: { on: wishStar.visible, pts: 5, R: STAR.R, thick: +(STAR.apex * 2).toFixed(3), tris: starTris, px: +(((py(sp0) - py(sp1)) * 2).toFixed(1)) },
+towerTopPx: py(new THREE.Vector3(0, TW.y0 + TOWER_H + 1.0, 0)),
 panelShown: panelEl.classList.contains('show'), finShown: finEl.classList.contains('show'), yearShown: yearEl.classList.contains('show'),
 name: card.name, msg: card.msg, baseName: baseCard.name, lastUrl: lastUrl, lastCard: lastCard ? lastCard.name : null,
 dpr: +renderer.getPixelRatio().toFixed(2), fps: lastFps, canvas: [canvas.width, canvas.height], frames: frameNo,
