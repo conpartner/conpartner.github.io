@@ -313,7 +313,10 @@
   .store-btn:focus-visible { background: var(--accent); }
   .store-btn:active { transform: translateY(1px); }
   @media (min-width: 1000px) {
-    .store-btns { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .store-btns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 999px) {
+    .store-btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
   }
   .store-kakao {
     display: flex;
@@ -1272,6 +1275,7 @@
         <a class="store-btn" id="store-commute-ready" href="https://pickle.com/s/yD6Pt4YfVyQMcDtokC_KTA" target="_blank" rel="noopener" data-i18n="store.app6">🌤️ 출근길 1분 준비</a>
         <a class="store-btn" id="store-rental-helper" href="https://pickle.com/s/1DKstZbscjnlbm5kBjHAHA" target="_blank" rel="noopener" data-i18n="store.app7">🏠 임대주택 조건 체크 (풀버전)</a>
         <a class="store-btn" id="store-receipt-diary" href="https://pickle.com/s/6RpY_LwLTkpbALSFdPupcQ" target="_blank" rel="noopener" data-i18n="store.app8">🧾 영수증 지출일기</a>
+        <a class="store-btn" id="store-opentalk-promo" href="https://pickle.com/s/PPllM_GGTyhgMFe9DRX9xg" target="_blank" rel="noopener" data-i18n="store.app9">📣 오픈톡 홍보 치트키</a>
       </div>
     </div>
     <a class="store-kakao" id="store-kakao" href="https://open.kakao.com/o/gPrsMO2i" target="_blank" rel="noopener" data-i18n="store.kakao">💬 피클 AI 활용 오픈채팅방 참여하기</a>
@@ -1507,6 +1511,7 @@
       "store.app6": "🌤️ 출근길 1분 준비",
       "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.app8": "🧾 영수증 지출일기",
+      "store.app9": "📣 오픈톡 홍보 치트키",
       "store.kakao": "💬 피클 AI 활용 오픈채팅방 참여하기",
       "diag.title": "AI비서 무료 진단 체크리스트",
       "diag.desc": "해당하는 항목을 하나씩 골라 주세요. 다섯 문항이면 1분, 고르신 내용 그대로 상담 신청 메일이 열립니다.",
@@ -1679,6 +1684,7 @@
       "store.app6": "🌤️ 출근길 1분 준비",
       "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.app8": "🧾 영수증 지출일기",
+      "store.app9": "📣 오픈톡 홍보 치트키",
       "store.kakao": "💬 Join the Pickle Open Chat",
       "diag.title": "Free AI assistant diagnosis checklist",
       "diag.desc": "Choose one answer for each item. Five questions take a minute, and a consultation email opens with your answers already filled in.",
@@ -1851,6 +1857,7 @@
       "store.app6": "🌤️ 출근길 1분 준비",
       "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.app8": "🧾 영수증 지출일기",
+      "store.app9": "📣 오픈톡 홍보 치트키",
       "store.kakao": "💬 ピクル活用オープンチャットに参加",
       "diag.title": "AI秘書 無料診断チェックリスト",
       "diag.desc": "当てはまる項目を一つずつ選んでください。5問で1分、選んだ内容がそのまま入った相談メールが開きます。",
@@ -2023,6 +2030,7 @@
       "store.app6": "🌤️ 출근길 1분 준비",
       "store.app7": "🏠 임대주택 조건 체크 (풀버전)",
       "store.app8": "🧾 영수증 지출일기",
+      "store.app9": "📣 오픈톡 홍보 치트키",
       "store.kakao": "💬 加入 Pickle 活用开放聊天室",
       "diag.title": "AI助理免费诊断清单",
       "diag.desc": "请每项各选一个。五道题只需一分钟，所选内容会直接填入咨询邮件。",

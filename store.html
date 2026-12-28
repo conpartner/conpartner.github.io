@@ -4,8 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>피클 미니앱 스토어 · 무료 앱 모음 | 상상 스튜디오</title>
-<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기 — 상상 스튜디오." />
-<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, 출근길 1분 준비, 영수증 지출일기, Sangsang Studio, Think and imagine" />
+<meta name="description" content="피클 앱에서 바로 열 수 있는 무료 미니앱을 한곳에 모았습니다. 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기 · 📣 오픈톡 홍보 치트키 — 상상 스튜디오." />
+<meta name="keywords" content="상상 스튜디오, 피클 미니앱, 피클 미니앱 스토어, 무료 미니앱, 니가 해라, 회사 사규·서식, 명함 만들기, 지원금 찾기, 임대주택 조건 체크, 출근길 1분 준비, 영수증 지출일기, 오픈톡 홍보 치트키, Sangsang Studio, Think and imagine" />
 <meta name="author" content="상상 스튜디오 (Sangsang Studio)" />
 <meta name="color-scheme" content="light" />
 <meta name="theme-color" content="#faf8f4" />
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://conpartner.github.io/store.html" />
 <meta property="og:title" content="피클 미니앱 스토어 · 무료 앱 모음 | 상상 스튜디오" />
-<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기" />
+<meta property="og:description" content="피클 앱에서 바로 열 수 있는 무료 미니앱 모음 — 🎡 니가 해라 · 📋 회사 사규·서식 · 🪪 명함 만들기 · 🎁 지원금 찾기 · 🏠 임대주택 조건 체크 (라이트) · 🌤️ 출근길 1분 준비 · 🏠 임대주택 조건 체크 (풀버전) · 🧾 영수증 지출일기 · 📣 오픈톡 홍보 치트키" />
 <meta property="og:image" content="https://conpartner.github.io/og-sangsang-2026.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -113,11 +113,11 @@
     line-height: 1.6;
   }
 
-  /* ── 앱 카드 (데스크톱 4×2 · 태블릿 2×4 · 모바일 1열) ── */
+  /* ── 앱 카드 (데스크톱 3×3 · 태블릿 2열 4행 + 9호 전체 폭 · 모바일 1열) ── */
   .apps { padding: 4px 0 6px; }
   .app-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
   }
   .app {
@@ -373,6 +373,10 @@
   }
   @media (max-width: 960px) {
     .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .app-grid > .app:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  @media (min-width: 641px) and (max-width: 960px) {
+    .app-grid > .app:last-child:nth-child(odd) .app-btns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 0 16px; }
@@ -561,6 +565,21 @@
           <div class="app-btns">
             <a class="btn btn-main" id="store-receipt-diary" href="https://pickle.com/s/6RpY_LwLTkpbALSFdPupcQ" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
             <a class="btn btn-sub" id="web-receipt-diary" href="https://conpartner.github.io/receipt-diary.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
+          </div>
+        </div>
+
+        <div class="app" id="app-opentalk-promo">
+          <div class="app-head">
+            <span class="app-ico"><img src="data:image/webp;base64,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" alt="오픈톡 홍보 치트키 앱 아이콘" width="76" height="76" /></span>
+            <div class="app-titles">
+              <span class="app-no">9호</span>
+              <h2 class="app-name">📣 오픈톡 홍보 치트키</h2>
+            </div>
+          </div>
+          <div data-t="1" class="app-desc">강퇴·스팸 걱정 없이 홍보글 4종·방장님 허락 요청·위험 점검·내 홍보 방 관리까지 한 번에 하는 오픈채팅 홍보 도구입니다.</div>
+          <div class="app-btns">
+            <a class="btn btn-main" id="store-opentalk-promo" href="https://pickle.com/s/PPllM_GGTyhgMFe9DRX9xg" target="_blank" rel="noopener">📱 피클 앱에서 바로 쓰기 ›</a>
+            <a class="btn btn-sub" id="web-opentalk-promo" href="https://conpartner.github.io/opentalk-promo.html" target="_blank" rel="noopener">🌐 웹에서 보기</a>
           </div>
         </div>
 
