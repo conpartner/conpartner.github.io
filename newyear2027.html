@@ -140,13 +140,12 @@ background:rgba(255,238,196,.07); border:1px solid rgba(245,200,106,.22); border
 background:rgba(255,238,196,.09); font-family:var(--sans); font-size:12px; font-weight:800; color:#FFE3A6; text-decoration:none; letter-spacing:-.01em; }
 #promoLink:active{ background:rgba(255,238,196,.18); }
 #promoLink .pa{ font-size:17px; line-height:1; margin-top:-3px; }
-.toast{ position:fixed; z-index:60; left:50%; bottom:calc(env(safe-area-inset-bottom) + 236px); transform:translate(-50%,8px); opacity:0; pointer-events:none;
+.toast{ position:absolute; z-index:60; left:50%; bottom:calc(100% + 10px); width:max-content; transform:translate(-50%,8px); opacity:0; pointer-events:none;
 padding:9px 15px; border-radius:12px; background:rgba(14,8,24,.94); border:1px solid rgba(245,200,106,.36); color:#FFEBC9; font-family:var(--sans);
-font-size:14px; font-weight:700; text-align:center; max-width:calc(100vw - 32px); transition:opacity .25s ease, transform .25s ease; }
+font-size:14px; font-weight:700; text-align:center; max-width:calc(100% - 24px); transition:opacity .25s ease, transform .25s ease; }
 .toast.show{ opacity:1; transform:translate(-50%,0); }
 @media (min-width:900px){
 .hint{ font-size:17px; bottom:46px; }
-.toast{ bottom:220px; }
 }
 </style>
 </head>
@@ -195,8 +194,8 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100vw - 32px)
     </div>
     <a id="promoLink" href="https://conpartner.github.io/store.html" target="_blank" rel="noopener"><span aria-hidden="true">🛍️</span>Think and imagine. · 상상 스튜디오 무료 앱 보기<span class="pa" aria-hidden="true">›</span></a>
   </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </section>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
 <!-- ① 폴백 감지(클래식 스크립트): ?lite=1 · WebGL/importmap 미지원 · 부팅 실패 → 2D 라이트 모드 -->
 <script>
 (function () {
