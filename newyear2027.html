@@ -1399,7 +1399,8 @@ function copyText(text) {
 if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
 return Promise.resolve(legacyCopy(text));
 }
-function copyLink(msg) { if (!lastUrl) return; copyText(lastUrl).then(ok => toast(ok ? (msg || '링크를 복사했어요!') : '복사가 잘 안 됐어요. 링크를 길게 눌러 복사해 주세요.')); }
+function shareMessage() { return lastCard.name + ' 님이 보낸 2027 정미년 새해 카드\n' + lastCard.msg + '\n' + lastUrl; }
+function copyLink(msg) { if (!lastUrl || !lastCard) return; copyText(shareMessage()).then(ok => toast(ok ? (msg || '링크를 복사했어요!') : '복사가 잘 안 됐어요. 링크를 길게 눌러 복사해 주세요.')); }
 function ensureKakao() {
 try {
 const K = window.Kakao;
