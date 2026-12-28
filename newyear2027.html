@@ -1435,7 +1435,7 @@ return;
 if (phase === 'finale' && now >= nextAutoFire) {
 nextAutoFire = now + rnd(2.3, 3.1);
 const fx = rnd(-2.7, 2.7), fy = rnd(15.2, 18.8), fz = rnd(-2.5, 1.0);
-const pal = [['gold', 'ivory'], ['rose', 'gold'], ['jade', 'ivory'], ['gold', 'rose', 'ivory']][Math.floor(Math.random() * 4)];
+const pal = [['gold', 'ivory'], ['gold', 'rose'], ['gold', 'ivory'], ['rose', 'gold'], ['gold', 'rose', 'ivory']][Math.floor(Math.random() * 5)];
 fireworkAt(new THREE.Vector3(fx, fy, fz), { colors: pal, count: 80, speed: rnd(3.8, 4.8), life: 1.9, size: 0.9, gravity: 1.9 });
 if (Math.random() < 0.5) Audio27.whoosh(0.45);
 }
