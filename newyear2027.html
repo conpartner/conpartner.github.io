@@ -260,7 +260,7 @@ const inName = $('inName'), inMsg = $('inMsg'), shareUrlEl = $('shareUrl'), prom
 const btnKakao = $('btnKakao'), btnNaver = $('btnNaver'), btnLine = $('btnLine'), btnCopy = $('btnCopy');
 const btnPreview = $('btnPreview'), btnRestore = $('btnRestore'), toastEl = $('toast');
 const canvas = $('gl');
-/* 공유 링크용 가독 인코더: 한글은 그대로 두고, 주소를 깨뜨리는 문자(# & ? = % + 공백)만 안전하게 인코딩 */
+/* 공유 링크용 가독 인코더(화면 표시 전용): 한글은 그대로 두고, 주소를 깨뜨리는 문자(# & ? = % + 공백)만 안전하게 인코딩 */
 const encReadable = s => {
 let out = '';
 for (const ch of String(s)) {
@@ -271,7 +271,11 @@ out += encodeURIComponent(ch);
 }
 return out;
 };
-const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+/* clean: 깨진 바이트(\uFFFD) 제거 + 제어문자 정리 + 코드포인트(Array.from) 단위로 잘라 이모지 반쪽 잘림 방지 */
+const clean = (v, max) => {
+const s = String(v == null ? '' : v).replace(/\uFFFD/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+return Array.from(s).slice(0, max).join('');
+};
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -1350,7 +1354,7 @@ const c = Audio27.ctx(); if (!c) return;
 try { if (document.hidden) c.suspend(); else c.resume(); } catch (e) {}
 });
 /* ════════════════ 개인화 · 공유 ════════════════ */
-let lastCard = null, lastUrl = '';
+let lastCard = null, lastUrl = '', lastEncUrl = '';
 function fitName(name) {
 const base = Math.min(74, Math.max(48, window.innerWidth * 0.16));
 const size = Math.min(base, Math.floor((window.innerWidth * 0.9) / Math.max(1, name.length)));
@@ -1371,16 +1375,23 @@ applyCard(baseCard.name, baseCard.msg);
 inMsg.value = baseCard.msg || DEFAULT_MSG;
 function refreshLink() {
 const name = clean(inName.value, 20), msg = clean(inMsg.value, 60) || DEFAULT_MSG;
-if (!name) { lastCard = null; lastUrl = ''; shareUrlEl.textContent = '이름을 입력하면 링크가 만들어져요'; return false; }
+if (!name) { lastCard = null; lastUrl = ''; lastEncUrl = ''; shareUrlEl.textContent = '이름을 입력하면 링크가 만들어져요'; return false; }
 lastCard = { name: name, msg: msg };
 lastUrl = SHARE_BASE + '?' + shareQuery(lastCard);
+lastEncUrl = SHARE_BASE + '?' + shareQueryEncoded(lastCard);
 shareUrlEl.textContent = lastUrl;
 return true;
 }
-/* 기본 메시지는 링크에서 생략, 사용자 메시지는 한글이 그대로 보이는 짧은 주소로 */
+/* 기본 메시지는 링크에서 생략, 사용자 메시지는 한글이 그대로 보이는 짧은 주소로(화면 표시 전용) */
 function shareQuery(c) {
 let qs = 'from=' + encReadable(c.name);
 if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encReadable(c.msg);
+return qs;
+}
+/* 전송용 엄격 인코더: 한글·한자·이모지까지 전부 %XX — 카톡 인앱 브라우저에서 바이트 깨짐 방지 */
+function shareQueryEncoded(c) {
+let qs = 'from=' + encodeURIComponent(c.name);
+if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encodeURIComponent(c.msg);
 return qs;
 }
 function needName() {
@@ -1415,7 +1426,7 @@ function copyText(text) {
 if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
 return Promise.resolve(legacyCopy(text));
 }
-function shareMessage() { return lastCard.name + ' 님이 보낸 2027 정미년 새해 카드\n' + lastCard.msg + '\n' + lastUrl; }
+function shareMessage() { return lastCard.name + ' 님이 보낸 2027 정미년 새해 카드\n' + lastCard.msg + '\n' + lastEncUrl; }
 function copyLink(msg) { if (!lastUrl || !lastCard) return; copyText(shareMessage()).then(ok => toast(ok ? (msg || '링크를 복사했어요!') : '복사가 잘 안 됐어요. 링크를 길게 눌러 복사해 주세요.')); }
 function ensureKakao() {
 try {
@@ -1442,7 +1453,7 @@ function shareFallback() {
 const text = lastCard.name + ' 님이 보낸 2027 정미년 새해 카드 · ' + lastCard.msg;
 if (navigator.share) {
 try {
-const p = navigator.share({ title: SHARE_TITLE, text: text, url: lastUrl });
+const p = navigator.share({ title: SHARE_TITLE, text: text, url: lastEncUrl });
 if (p && p.catch) p.catch(err => { if (err && err.name === 'AbortError') return; copyLink('링크를 복사했어요. 카톡·문자에 붙여 넣어 보내 보세요!'); });
 return;
 } catch (e) {}
@@ -1452,14 +1463,14 @@ copyLink('링크를 복사했어요. 카톡·문자에 붙여 넣어 보내 보�
 function doKakao() {
 if (needName()) return;
 if (ensureKakao()) {
-try { window.Kakao.Share.sendDefault(kakaoPayload(lastCard, lastUrl)); return; } catch (e) {}
+try { window.Kakao.Share.sendDefault(kakaoPayload(lastCard, lastEncUrl)); return; } catch (e) {}
 }
 shareFallback();
 }
 function openWin(u) { try { const w = window.open(u, '_blank', 'noopener,noreferrer'); if (w) w.opener = null; } catch (e) { location.href = u; } }
 btnKakao.addEventListener('click', doKakao);
-btnNaver.addEventListener('click', () => { if (needName()) return; openWin('https://share.naver.com/web/shareView?url=' + encodeURIComponent(lastUrl) + '&title=' + encodeURIComponent(SHARE_TITLE)); });
-btnLine.addEventListener('click', () => { if (needName()) return; openWin('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(lastUrl) + '&text=' + encodeURIComponent(lastCard.name + ' 님이 보낸 2027 정미년 새해 카드 · ' + lastCard.msg)); });
+btnNaver.addEventListener('click', () => { if (needName()) return; openWin('https://share.naver.com/web/shareView?url=' + encodeURIComponent(lastEncUrl) + '&title=' + encodeURIComponent(SHARE_TITLE)); });
+btnLine.addEventListener('click', () => { if (needName()) return; openWin('https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(lastEncUrl) + '&text=' + encodeURIComponent(lastCard.name + ' 님이 보낸 2027 정미년 새해 카드 · ' + lastCard.msg)); });
 btnCopy.addEventListener('click', () => { if (needName()) return; copyLink(); });
 inName.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); refreshLink(); if (!clean(inName.value, 20)) { needName(); return; } try { inMsg.focus(); } catch (err) {} });
 inMsg.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); refreshLink(); doKakao(); });
@@ -1473,7 +1484,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pMoreEl.h
 function updateHistory(c) {
 try {
 const u = new URL(location.href);
-history.replaceState(null, '', u.origin + u.pathname + (c ? '?' + shareQuery(c) : '') + u.hash);
+history.replaceState(null, '', u.origin + u.pathname + (c ? '?' + shareQueryEncoded(c) : '') + u.hash);
 } catch (e) {}
 }
 btnPreview.addEventListener('click', () => {
@@ -1695,7 +1706,7 @@ neonOut: +neonOut.toFixed(3), neonCycles: neonCycle, neonLines: neonLines, neonB
 star: { on: wishStar.visible, pts: 5, R: STAR.R, thick: +(STAR.apex * 2).toFixed(3), tris: starTris, px: +(((py(sp0) - py(sp1)) * 2).toFixed(1)) },
 towerTopPx: py(new THREE.Vector3(0, TW.y0 + TOWER_H + 1.0, 0)),
 panelShown: panelEl.classList.contains('show'), finShown: finEl.classList.contains('show'), yearShown: yearEl.classList.contains('show'),
-name: card.name, msg: card.msg, baseName: baseCard.name, lastUrl: lastUrl, lastCard: lastCard ? lastCard.name : null,
+name: card.name, msg: card.msg, baseName: baseCard.name, lastUrl: lastUrl, lastEncUrl: lastEncUrl, lastCard: lastCard ? lastCard.name : null,
 dpr: +renderer.getPixelRatio().toFixed(2), fps: lastFps, canvas: [canvas.width, canvas.height], frames: frameNo,
 scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
 cam: [+camera.position.x.toFixed(2), +camera.position.y.toFixed(2), +camera.position.z.toFixed(2)],
