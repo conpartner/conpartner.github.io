@@ -14,14 +14,14 @@
 <meta property="og:url" content="https://conpartner.github.io/newyear2027.html" />
 <meta property="og:title" content="2027 정미년(丁未年) 새해 복 많이 받으세요!" />
 <meta property="og:description" content="소중한 마음을 담은 2027 정미년 3D 새해 카드가 도착했어요!" />
-<meta property="og:image" content="https://conpartner.github.io/newyear2027-og.jpg" />
+<meta property="og:image" content="https://conpartner.github.io/newyear2027-og-v2.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="2027 정미년 붉은 양의 해 — 새해 복 많이 받으세요!" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="2027 정미년(丁未年) 새해 복 많이 받으세요!" />
 <meta name="twitter:description" content="소중한 마음을 담은 2027 정미년 3D 새해 카드가 도착했어요!" />
-<meta name="twitter:image" content="https://conpartner.github.io/newyear2027-og.jpg" />
+<meta name="twitter:image" content="https://conpartner.github.io/newyear2027-og-v2.jpg" />
 <meta name="twitter:image:alt" content="2027 정미년 붉은 양의 해 — 새해 복 많이 받으세요!" />
 <!--
   🎆 2027 정미년(丁未年) 3D 새해 연하장 v4
@@ -260,7 +260,17 @@ const inName = $('inName'), inMsg = $('inMsg'), shareUrlEl = $('shareUrl'), prom
 const btnKakao = $('btnKakao'), btnNaver = $('btnNaver'), btnLine = $('btnLine'), btnCopy = $('btnCopy');
 const btnPreview = $('btnPreview'), btnRestore = $('btnRestore'), toastEl = $('toast');
 const canvas = $('gl');
-const enc = s => encodeURIComponent(s).replace(/%20/g, '+');
+/* 공유 링크용 가독 인코더: 한글은 그대로 두고, 주소를 깨뜨리는 문자(# & ? = % + 공백)만 안전하게 인코딩 */
+const encReadable = s => {
+let out = '';
+for (const ch of String(s)) {
+if (ch === ' ') { out += '+'; continue; }
+if (/[A-Za-z0-9\-._~]/.test(ch)) { out += ch; continue; }
+if (ch.codePointAt(0) >= 0xA0 && !/\s/.test(ch)) { out += ch; continue; }
+out += encodeURIComponent(ch);
+}
+return out;
+};
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -1363,9 +1373,15 @@ function refreshLink() {
 const name = clean(inName.value, 20), msg = clean(inMsg.value, 60) || DEFAULT_MSG;
 if (!name) { lastCard = null; lastUrl = ''; shareUrlEl.textContent = '이름을 입력하면 링크가 만들어져요'; return false; }
 lastCard = { name: name, msg: msg };
-lastUrl = SHARE_BASE + '?from=' + enc(name) + '&msg=' + enc(msg);
+lastUrl = SHARE_BASE + '?' + shareQuery(lastCard);
 shareUrlEl.textContent = lastUrl;
 return true;
+}
+/* 기본 메시지는 링크에서 생략, 사용자 메시지는 한글이 그대로 보이는 짧은 주소로 */
+function shareQuery(c) {
+let qs = 'from=' + encReadable(c.name);
+if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encReadable(c.msg);
+return qs;
 }
 function needName() {
 if (lastUrl) return false;
@@ -1456,9 +1472,8 @@ pMoreBtn.textContent = open ? '링크·더보기 ▴' : '링크·더보기 ▾';
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pMoreEl.hidden) { pMoreEl.hidden = true; pMoreBtn.setAttribute('aria-expanded', 'false'); pMoreBtn.textContent = '링크·더보기 ▾'; } });
 function updateHistory(c) {
 try {
-const u = new URL(location.href); u.search = '';
-if (c) { u.searchParams.set('from', c.name); if (c.msg) u.searchParams.set('msg', c.msg); }
-history.replaceState(null, '', u.toString());
+const u = new URL(location.href);
+history.replaceState(null, '', u.origin + u.pathname + (c ? '?' + shareQuery(c) : '') + u.hash);
 } catch (e) {}
 }
 btnPreview.addEventListener('click', () => {
