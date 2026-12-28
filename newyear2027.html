@@ -52,7 +52,6 @@ background:
 radial-gradient(118% 86% at 50% 44%, rgba(0,0,0,0) 50%, rgba(3,2,10,.58) 100%),
 linear-gradient(180deg, rgba(4,3,16,.42) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 70%, rgba(3,2,10,.55) 100%);
 }
-/* ── 인트로: 보낸 사람 이름(주인공) ── */
 .hdr{ position:fixed; z-index:5; left:0; right:0; top:calc(env(safe-area-inset-top) + 16px); text-align:center; pointer-events:none; padding:0 12px;
 transition:opacity .8s ease, transform .8s ease; }
 .hdr.hide{ opacity:0; transform:translateY(-16px) scale(.97); }
@@ -61,7 +60,6 @@ background:linear-gradient(180deg,#FFF8DC 0%,#FFD885 44%,#EAA646 78%,#FFE5A6 100
 filter:drop-shadow(0 0 18px rgba(255,168,84,.66)) drop-shadow(0 3px 3px rgba(0,0,0,.55)); }
 #senderSub{ margin-top:5px; font-size:clamp(16px,4.7vw,21px); font-weight:700; color:#FFEAD0; letter-spacing:-.01em;
 text-shadow:0 1px 10px rgba(0,0,0,.65), 0 0 18px rgba(255,170,90,.35); }
-/* ── 우상단 사운드 토글 ── */
 .mute{ position:fixed; z-index:50; top:calc(env(safe-area-inset-top) + 14px); right:calc(env(safe-area-inset-right) + 14px);
 width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FFDF9E;
 background:rgba(14,8,28,.58); border:1px solid rgba(245,200,106,.5);
@@ -87,7 +85,6 @@ filter:drop-shadow(0 0 22px rgba(255,170,80,.68)) drop-shadow(0 3px 3px rgba(0,0
 #year.show{ animation:yearPop 1s cubic-bezier(.18,.9,.26,1) both; }
 #year.dim{ animation:none; opacity:0; transform:translate(-50%,-66%) scale(.92); transition:opacity .8s ease, transform .8s ease; }
 @keyframes yearPop{ 0%{ opacity:0; transform:translate(-50%,-50%) scale(.5);} 55%{ opacity:1; transform:translate(-50%,-50%) scale(1.09);} 100%{ opacity:1; transform:translate(-50%,-50%) scale(1);} }
-/* ── 안내 알약 (인트로 / 풍등) ── */
 .hint{ position:fixed; z-index:6; left:50%; bottom:calc(env(safe-area-inset-bottom) + 42px); transform:translateX(-50%); padding:11px 20px; border-radius:999px;
 font-size:16px; font-weight:700; color:#FFEFD2; white-space:nowrap; letter-spacing:-.01em;
 background:rgba(12,7,26,.52); border:1px solid rgba(245,200,106,.5);
@@ -104,7 +101,6 @@ background:linear-gradient(180deg,#FFF7DE 0%,#FFD684 55%,#EFAE4E 100%); -webkit-
 filter:drop-shadow(0 0 16px rgba(255,170,80,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
 #blessLine{ margin:14px 0 0; font-size:clamp(16px,4.6vw,20px); line-height:1.45; color:#FFF1DC; font-weight:600; text-shadow:0 1px 10px rgba(0,0,0,.7); }
 #blessFrom{ margin:8px 0 0; font-size:clamp(13px,3.7vw,15.5px); color:rgba(255,232,200,.88); text-shadow:0 1px 8px rgba(0,0,0,.65); }
-/* ── 하단 슬림 재공유 패널 ── */
 .panel{ position:fixed; z-index:20; left:50%; bottom:0; width:min(100%,540px); transform:translate(-50%,110%);
 transition:transform .65s cubic-bezier(.2,.85,.2,1);
 padding:8px 14px calc(8px + env(safe-area-inset-bottom)); border-radius:22px 22px 0 0;
@@ -113,6 +109,7 @@ box-shadow:0 -12px 40px rgba(0,0,0,.5); -webkit-backdrop-filter:blur(14px); back
 .panel.show{ transform:translate(-50%,0); }
 .p-top{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 7px; }
 .p-title{ font-size:15px; font-weight:800; color:#FFE3A6; letter-spacing:-.01em; }
+#nameReq{margin:0 auto 0 6px;padding:1px 6px;border:1px solid #764;border-radius:99px;background:rgba(245,200,106,.14);color:#FD9;font:700 11px var(--sans);white-space:nowrap}
 .p-more-btn{ font-family:var(--sans); font-size:12.5px; font-weight:700; color:rgba(255,232,200,.82); padding:5px 9px; border-radius:8px; border:1px solid rgba(245,200,106,.28); }
 .p-row{ display:flex; gap:8px; }
 .p-msg{ margin-top:7px; }
@@ -171,7 +168,7 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100% - 24px);
 </section>
 <section id="panel" class="panel" aria-label="내 이름으로 보내기">
   <div class="p-top">
-    <span class="p-title">내 이름으로 보내기</span>
+    <span class="p-title">내 이름으로 보내기</span><span id="nameReq">이름 필수</span>
     <button id="pMoreBtn" class="p-more-btn" type="button" aria-expanded="false" aria-controls="pMore">링크·더보기 ▾</button>
   </div>
   <div class="p-row">
@@ -254,7 +251,7 @@ const hdrEl = $('hdr'), senderName = $('senderName'), senderSub = $('senderSub')
 const muteBtn = $('muteBtn'), muteIcon = $('muteIcon');
 const cdEl = $('cd'), yearEl = $('year'), hintEl = $('hint'), lhintEl = $('lhint');
 const finEl = $('fin'), blessLine = $('blessLine'), blessFrom = $('blessFrom');
-const panelEl = $('panel'), pMoreBtn = $('pMoreBtn'), pMoreEl = $('pMore');
+const panelEl = $('panel'), pMoreBtn = $('pMoreBtn'), pMoreEl = $('pMore'), nameReq = $('nameReq');
 const inName = $('inName'), inMsg = $('inMsg'), shareUrlEl = $('shareUrl'), promoLink = $('promoLink');
 const btnKakao = $('btnKakao'), btnNaver = $('btnNaver'), btnLine = $('btnLine'), btnCopy = $('btnCopy');
 const btnPreview = $('btnPreview'), btnRestore = $('btnRestore'), toastEl = $('toast');
@@ -1418,7 +1415,7 @@ if (nm) updateHistory(card);
 btnRestore.hidden = (card.name === baseCard.name && card.msg === baseCard.msg);
 }, 280);
 }
-inName.addEventListener('input', () => { if (clean(inName.value, 20)) { inName.classList.remove('bad'); clearTimeout(nameBadTimer); } nameHinted = false; refreshLink(); liveApply(); });
+inName.addEventListener('input', () => { nameReq.hidden = !!clean(inName.value, 20); if (clean(inName.value, 20)) { inName.classList.remove('bad'); clearTimeout(nameBadTimer); } nameHinted = false; refreshLink(); liveApply(); });
 inMsg.addEventListener('input', () => { refreshLink(); liveApply(); });
 /* 이름 비움 상태에서 #inMsg 포커스 → 한 번만 안내 */
 inMsg.addEventListener('focus', () => { if (nameHinted || clean(inName.value, 20)) return; nameHinted = true; flashName(); toast('보내는 분 이름도 입력해 주세요'); });
@@ -1484,6 +1481,7 @@ inMsg.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preven
 pMoreBtn.addEventListener('click', () => {
 const open = pMoreEl.hidden;
 pMoreEl.hidden = !open;
+if (open) try { inName.blur(); inMsg.blur(); } catch (e) {}
 pMoreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
 pMoreBtn.textContent = open ? '링크·더보기 ▴' : '링크·더보기 ▾';
 });
