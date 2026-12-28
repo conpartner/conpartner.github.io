@@ -1006,12 +1006,14 @@
   linkBox.addEventListener('click', function () { copyLink('링크를 복사했어요!'); });
   btnCopy.addEventListener('click', function () { copyLink(); });
 
-  /* 카카오톡 공유: SDK 가 준비되면 큰 카드(feed)로 보낸다 */
+  /* 카카오톡 공유: SDK 가 준비되면 큰 카드(feed)로 보낸다
+     (주의: 카카오 SDK 2.7.2 는 Kakao.init() 을 부른 뒤에야 Kakao.Share 가 붙는다) */
   function ensureKakao() {
     try {
       var K = window.Kakao;
-      if (!K || !K.Share || typeof K.Share.sendDefault !== 'function') return false;
+      if (!K || typeof K.init !== 'function') return false;
       if (K.isInitialized && !K.isInitialized()) K.init(KAKAO_JS_KEY);
+      if (!K.Share || typeof K.Share.sendDefault !== 'function') return false;
       return true;
     } catch (err) { return false; }
   }
