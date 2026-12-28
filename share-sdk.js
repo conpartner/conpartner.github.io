@@ -11,8 +11,8 @@ var tT;
 function toast(m){var t=d.getElementById("sss-to")||d.body.appendChild(Object.assign(d.createElement("div"),{id:"sss-to",className:"ss-x",role:"status"}));t.textContent=m;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2800)}
 function cp(t,m){var c=navigator.clipboard,F=()=>toast("복사가 안 됐어요."),ok=()=>toast(m);c&&c.writeText?c.writeText(t).then(ok,F):F()}
 var kP;
-function lk(cb){var k=w.Kakao;if(k&&k.Share&&k.isInitialized&&k.isInitialized())return cb(1);if(kP===0)return cb(0);
-if(!kP){kP=new Promise(r=>{var s=d.createElement("script");s.src=KS;s.async=1;s.onload=()=>{try{if(w.Kakao&&w.Kakao.Share){if(!w.Kakao.isInitialized||!w.Kakao.isInitialized())w.Kakao.init(K());r(1)}else{r(0);kP=0}}catch(e){r(0);kP=0}};s.onerror=()=>{r(0);kP=0};d.head.appendChild(s);setTimeout(()=>{r(0);kP=0},7000)})}
+function lk(cb){var k=w.Kakao;if(k&&k.Share)return cb(1);if(kP===0)return cb(0);
+if(!kP){kP=new Promise(r=>{var s=d.createElement("script");s.src=KS;s.async=1;s.onload=()=>{try{var k=w.Kakao;if(k&&!k.isInitialized())k.init(K());if(k&&k.Share)return r(1)}catch(e){}r(0);kP=0};s.onerror=()=>{r(0);kP=0};d.head.appendChild(s);setTimeout(()=>{r(0);kP=0},7000)})}
 kP.then(ok=>cb(ok))}
 function fk(o){var m="링크를 복사했어요. 카카오톡에 붙여넣어 보내 주세요.";try{if(navigator.share)return navigator.share({title:o.t,text:o.x,url:o.u}).then(()=>{},e=>{if(!e||e.name!="AbortError")cp(o.u,m)})}catch(e){}cp(o.u,m)}
 function sk(o){if(!K())return fk(o);lk(ok=>{if(!ok)return fk(o);try{w.Kakao.Share.sendDefault({objectType:"feed",content:{title:o.t,description:o.d,imageUrl:o.i,link:{mobileWebUrl:o.u,webUrl:o.u}},buttons:[{title:o.b,link:{mobileWebUrl:o.u,webUrl:o.u}}]})}catch(e){fk(o)}})}
