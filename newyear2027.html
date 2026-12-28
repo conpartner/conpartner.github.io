@@ -1394,27 +1394,35 @@ let qs = 'from=' + encodeURIComponent(c.name);
 if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encodeURIComponent(c.msg);
 return qs;
 }
+let nameBadTimer = 0;
+function flashName() {
+inName.classList.remove('bad'); void inName.offsetWidth; inName.classList.add('bad');
+clearTimeout(nameBadTimer); nameBadTimer = setTimeout(() => inName.classList.remove('bad'), 1800);
+}
 function needName() {
 if (lastUrl) return false;
 toast('이름을 먼저 입력해 주세요');
-inName.classList.remove('bad'); void inName.offsetWidth; inName.classList.add('bad');
+flashName();
 try { inName.focus(); } catch (e) {}
 return true;
 }
-/* 입력하는 즉시 링크·공유문구가 바뀌고, 하늘 네온 메시지도 부드럽게 따라 바뀐다 */
-let liveTimer = 0;
+/* 입력 즉시 링크·네온 반영 — 이름이 비어도 메시지는 미리보기 */
+let liveTimer = 0, nameHinted = false;
 function liveApply() {
 clearTimeout(liveTimer);
 liveTimer = setTimeout(() => {
 const nm = clean(inName.value, 20), mg = clean(inMsg.value, 60) || DEFAULT_MSG;
-if (!nm || (card.name === nm && card.msg === mg)) return;
-applyCard(nm, mg);
-updateHistory(card);
+const to = nm || card.name;
+if (card.name === to && card.msg === mg) return;
+applyCard(to, mg);
+if (nm) updateHistory(card);
 btnRestore.hidden = (card.name === baseCard.name && card.msg === baseCard.msg);
 }, 280);
 }
-inName.addEventListener('input', () => { if (clean(inName.value, 20)) inName.classList.remove('bad'); refreshLink(); liveApply(); });
+inName.addEventListener('input', () => { if (clean(inName.value, 20)) { inName.classList.remove('bad'); clearTimeout(nameBadTimer); } nameHinted = false; refreshLink(); liveApply(); });
 inMsg.addEventListener('input', () => { refreshLink(); liveApply(); });
+/* 이름 비움 상태에서 #inMsg 포커스 → 한 번만 안내 */
+inMsg.addEventListener('focus', () => { if (nameHinted || clean(inName.value, 20)) return; nameHinted = true; flashName(); toast('보내는 분 이름도 입력해 주세요'); });
 function legacyCopy(text) {
 const ta = document.createElement('textarea');
 ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
