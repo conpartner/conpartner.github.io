@@ -24,12 +24,8 @@
 <meta name="twitter:image" content="https://conpartner.github.io/newyear2027-og-v2.jpg" />
 <meta name="twitter:image:alt" content="2027 정미년 붉은 양의 해 — 새해 복 많이 받으세요!" />
 <!--
-  🎆 2027 정미년(丁未年) 3D 새해 연하장 v4
-  · Three.js(r169, CDN ES module) WebGL 무대 + 15초 시네마틱 서사(터치 2번) + 오르골 BGM + 하늘 네온 이름
-  · ?from=이름&msg=한줄덕담  → 개인화   ·  ?lite=1  → 2D 라이트 모드(newyear2027-lite.html)
-  · WebGL 미지원·컨텍스트 손실·CDN 실패 시 자동으로 2D 라이트 모드로 폴백합니다.
-  · 자동 진행 없음 — 첫 터치 전에는 절대 열리지 않습니다.
-  · 외부로 보내는 개인정보 0건. 오디오·3D 오브젝트는 전부 코드로 합성/생성합니다(음원·이미지 파일 0).
+  🎆 2027 정미년(丁未年) 3D 새해 연하장 v4 — Three.js WebGL · 첫 터치 전 자동 진행 없음 · 외부 전송 개인정보 0건
+  · ?c=<Base64url> 공유 코드(옛 ?from=&msg= 도 호환)   ·  ?lite=1 → 2D 라이트 모드
 -->
 <style>
 :root{
@@ -193,14 +189,28 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100% - 24px);
   </div>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </section>
-<!-- ① 폴백 감지(클래식 스크립트): ?lite=1 · WebGL/importmap 미지원 · 부팅 실패 → 2D 라이트 모드 -->
 <script>
 (function () {
 var q = new URLSearchParams(location.search || '');
 var going = false;
+/* 라이트 폴백도 공유 링크를 이해하도록 ?c= → ?from=&msg= 로 풀어서 넘긴다 */
+function liteQuery() {
+try {
+var s = location.search || '', c = q.get('c');
+if (!c) return s;
+var b = c.replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '=';
+var bin = atob(b), u = new Uint8Array(bin.length), i, t;
+for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+t = new TextDecoder('utf-8', { fatal: false }).decode(u).replace(/\uFFFD/g, '').split('\n');
+var o = '?from=' + encodeURIComponent(t[0] || '');
+if (t[1]) o += '&msg=' + encodeURIComponent(t.slice(1).join('\n'));
+var sk = q.get('skip'); if (sk === '1' || sk === 'true') o += '&skip=1';
+return o;
+} catch (e) { return location.search || ''; }
+}
 window.__nyLiteGo = function () {
 if (going) return; going = true;
-try { location.replace('newyear2027-lite.html' + (location.search || '')); } catch (e) {}
+try { location.replace('newyear2027-lite.html' + liteQuery()); } catch (e) {}
 };
 if (q.get('lite') === '1') { window.__nyLiteGo(); return; }
 var haveGL = false, haveImport = !!(HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')) && ('noModule' in HTMLScriptElement.prototype);
@@ -217,7 +227,6 @@ window.__nyBootTimer = setTimeout(function () { if (!window.__ny3dBoot) window._
 }
 }
 </script>
-<!-- 카카오톡 공유 SDK (async: 느려도 무대는 먼저 뜬다. 실패해도 Web Share/링크 복사 폴백) -->
 <script async src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" crossorigin="anonymous"></script>
 <script type="module">
 (async function () {
@@ -256,17 +265,23 @@ const inName = $('inName'), inMsg = $('inMsg'), shareUrlEl = $('shareUrl'), prom
 const btnKakao = $('btnKakao'), btnNaver = $('btnNaver'), btnLine = $('btnLine'), btnCopy = $('btnCopy');
 const btnPreview = $('btnPreview'), btnRestore = $('btnRestore'), toastEl = $('toast');
 const canvas = $('gl');
-/* 공유 링크용 가독 인코더(화면 표시 전용): 한글은 그대로 두고, 주소를 깨뜨리는 문자(# & ? = % + 공백)만 안전하게 인코딩 */
-const encReadable = s => {
-let out = '';
-for (const ch of String(s)) {
-if (ch === ' ') { out += '+'; continue; }
-if (/[A-Za-z0-9\-._~]/.test(ch)) { out += ch; continue; }
-if (ch.codePointAt(0) >= 0xA0 && !/\s/.test(ch)) { out += ch; continue; }
-out += encodeURIComponent(ch);
-}
-return out;
+/* ?c= Base64url(UTF-8) 공유 코드: 영문·숫자·- _ 만 사용(% 0 · 한글·한자·이모지 안전) */
+const b64uEnc = s => {
+const b = new TextEncoder().encode(s);
+let bin = '';
+for (let i = 0; i < b.length; i++) bin += String.fromCharCode(b[i]);
+return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 };
+const b64uDec = code => {
+try {
+let s = String(code || '').replace(/-/g, '+').replace(/_/g, '/');
+while (s.length % 4) s += '=';
+const bin = atob(s), u = new Uint8Array(bin.length);
+for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+return new TextDecoder('utf-8', { fatal: false }).decode(u);
+} catch (e) { return null; }
+};
+const cardPayload = c => (c.msg && c.msg !== DEFAULT_MSG) ? c.name + '\n' + c.msg : c.name;
 /* clean: 깨진 바이트(\uFFFD) 제거 + 제어문자 정리 + 코드포인트(Array.from) 단위로 잘라 이모지 반쪽 잘림 방지 */
 const clean = (v, max) => {
 const s = String(v == null ? '' : v).replace(/\uFFFD/g, '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -277,7 +292,19 @@ const rnd = (a, b) => a + Math.random() * (b - a);
 const easeInOut = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOut = t => 1 - Math.pow(1 - t, 3);
 const q = new URLSearchParams(location.search || '');
-const baseCard = { name: clean(q.get('from'), 20) || DEFAULT_FROM, msg: clean(q.get('msg'), 60) };
+/* ?c= 우선(없거나 깨지면 옛 ?from=&msg= 링크로 폴백) */
+const readCard = q => {
+const cr = q.get('c');
+if (cr) {
+const t = b64uDec(cr);
+if (t != null) {
+const i = t.indexOf('\n'), nm = clean(i < 0 ? t : t.slice(0, i), 20);
+if (nm) return { name: nm, msg: clean(i < 0 ? '' : t.slice(i + 1), 60) };
+}
+}
+return { name: clean(q.get('from'), 20) || DEFAULT_FROM, msg: clean(q.get('msg'), 60) };
+};
+const baseCard = readCard(q);
 let card = { name: baseCard.name, msg: baseCard.msg };
 let toastTimer = 0;
 function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600); }
@@ -453,7 +480,6 @@ if (step % 8 === 4) pad(N[BASS[(step / 8) | 0]] * 2, t, 1.2, 0.018, bgmBus);
 if (m && step % 2 === 0) bell(N[m] * 2, t + 0.015, 0.4, 0.022, bgmBus, 1.0);
 }
 })();
-/* ════════════════ Three.js 무대 ════════════════ */
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 0.92;
@@ -1234,7 +1260,6 @@ const az = Math.sin(tt * 0.16) * 0.07;
 pos.set(Math.sin(az) * dist, 4.4 + Math.sin(tt * 0.21) * 0.32, Math.cos(az) * dist);
 look.set(0, 5.45, 0);
 }
-/* ════════════════ 상태 · 타임라인 ════════════════ */
 let phase = 'intro';
 let tTap1 = 0, tReveal = 0, tMoveLantern = 0, tLanternReady = 0, tTap2 = 0, tFinale = 0, nextAutoFire = 0;
 const CD_DELAY = 0.25, CD_LEN = 5.0, REVEAL_HOLD = 1.4, MOVE_LANTERN = 2.4, CAM_RISE = 3.6, PANEL_DELAY = 5.5;
@@ -1373,22 +1398,9 @@ function refreshLink() {
 const name = clean(inName.value, 20), msg = clean(inMsg.value, 60) || DEFAULT_MSG;
 if (!name) { lastCard = null; lastUrl = ''; lastEncUrl = ''; shareUrlEl.textContent = '이름을 입력하면 링크가 만들어져요'; return false; }
 lastCard = { name: name, msg: msg };
-lastUrl = SHARE_BASE + '?' + shareQuery(lastCard);
-lastEncUrl = SHARE_BASE + '?' + shareQueryEncoded(lastCard);
+lastUrl = lastEncUrl = SHARE_BASE + '?c=' + b64uEnc(cardPayload(lastCard));
 shareUrlEl.textContent = lastUrl;
 return true;
-}
-/* 기본 메시지는 링크에서 생략, 사용자 메시지는 한글이 그대로 보이는 짧은 주소로(화면 표시 전용) */
-function shareQuery(c) {
-let qs = 'from=' + encReadable(c.name);
-if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encReadable(c.msg);
-return qs;
-}
-/* 전송용 엄격 인코더: 한글·한자·이모지까지 전부 %XX — 카톡 인앱 브라우저에서 바이트 깨짐 방지 */
-function shareQueryEncoded(c) {
-let qs = 'from=' + encodeURIComponent(c.name);
-if (c.msg && c.msg !== DEFAULT_MSG) qs += '&msg=' + encodeURIComponent(c.msg);
-return qs;
 }
 let nameBadTimer = 0;
 function flashName() {
@@ -1489,7 +1501,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pMoreEl.h
 function updateHistory(c) {
 try {
 const u = new URL(location.href);
-history.replaceState(null, '', u.origin + u.pathname + (c ? '?' + shareQueryEncoded(c) : '') + u.hash);
+history.replaceState(null, '', u.origin + u.pathname + (c ? '?c=' + b64uEnc(cardPayload(c)) : '') + u.hash);
 } catch (e) {}
 }
 btnPreview.addEventListener('click', () => {
@@ -1525,7 +1537,6 @@ fitName(card.name);
 }
 window.addEventListener('resize', onResize);
 onResize();
-/* ════════════════ 매 프레임 갱신 ════════════════ */
 function updatePhase(now) {
 if (phase === 'countdown') {
 const el = now - (tTap1 + CD_DELAY);
@@ -1695,7 +1706,6 @@ lastFps = Math.round(fc / fa); fc = 0; fa = 0;
 if (!navigator.webdriver && lastFps > 0 && lastFps < 26 && dpr > 1 && now - tPage > 3) { dpr = 1; onResize(); }
 }
 }
-/* ════════════════ 디버그/검수 상태 (읽기 전용) ════════════════ */
 window.__nyStat = function () {
 const py = v => +(((1 - v.clone().project(camera).y) * 0.5 * window.innerHeight).toFixed(1));
 const sp0 = wishStar.position.clone(), sp1 = sp0.clone(); sp1.y += STAR.R * 1.1;
