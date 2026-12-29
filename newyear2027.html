@@ -97,7 +97,8 @@ background:linear-gradient(180deg, rgba(20,10,34,.84), rgba(8,5,16,.96)); border
 box-shadow:0 -12px 40px rgba(0,0,0,.5); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }
 .panel.show{ transform:translate(-50%,0); }
 .p-top{ display:flex; align-items:center; justify-content:space-between; margin:0 2px 7px; }
-.p-title{ font-size:15px; font-weight:800; color:#FFE3A6; letter-spacing:-.01em; }
+.p-title{ font-size:15px; font-weight:800; color:#FFE3A6; letter-spacing:-.01em; white-space:nowrap; }
+.p-note{ margin:-1px 2px 7px; font-size:11px; line-height:1.45; color:rgba(255,226,170,.76); letter-spacing:-.01em; word-break:keep-all; }
 #nameReq{margin:0 auto 0 6px;padding:1px 6px;border:1px solid #764;border-radius:99px;background:rgba(245,200,106,.14);color:#FD9;font:700 11px var(--sans);white-space:nowrap}
 .p-more-btn{ font-family:var(--sans); font-size:12.5px; font-weight:700; color:rgba(255,232,200,.82); padding:5px 9px; border-radius:8px; border:1px solid rgba(245,200,106,.28); }
 .p-row{ display:flex; gap:8px; }
@@ -155,11 +156,12 @@ font-size:14px; font-weight:700; text-align:center; max-width:calc(100% - 24px);
   <p id="blessLine"></p>
   <p id="blessFrom"></p>
 </section>
-<section id="panel" class="panel" aria-label="내 이름으로 보내기">
+<section id="panel" class="panel" aria-label="나도 이 카드로 보내기">
   <div class="p-top">
-    <span class="p-title">내 이름으로 보내기</span><span id="nameReq">이름 필수</span>
+    <span class="p-title">나도 이 카드로 보내기</span><span id="nameReq">이름 필수</span>
     <button id="pMoreBtn" class="p-more-btn" type="button" aria-expanded="false" aria-controls="pMore">링크·더보기 ▾</button>
   </div>
+  <p class="p-note" id="reuseNote">내 이름·문구만 바꾸면 무료로 그대로 다시 보낼 수 있어요</p>
   <div class="p-row">
     <input id="inName" type="text" maxlength="20" placeholder="보내는 분 이름" autocomplete="name" enterkeyhint="next" aria-label="보내는 사람 이름" />
     <button id="btnKakao" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7 4 3 7.6 3 11.9c0 2.5 1.5 4.7 3.9 6.1L6 21l3.4-2c.8.2 1.7.3 2.6.3 5 0 9-3.5 9-7.8S17 4 12 4z"/></svg>카카오톡 큰 카드</button>
@@ -259,6 +261,7 @@ const DEFAULT_FROM = '정진호';
 const DEFAULT_MSG = '2027년 丁未年! 하고 싶은 일 모두 이루세요!';
 const DEFAULT_BLESS = '붉은 양의 기운처럼 따뜻한 복이 가득한 한 해 되시길 바랍니다';
 const SHARE_TITLE = '2027 정미년(丁未年) 새해 복 많이 받으세요!';
+const REUSE_NOTE = '내 이름으로 무료 재전송 가능';
 const SB = 'https://qpuegxgtpbndymozphpz.supabase.co/rest/v1/';
 const SB_KEY = 'sb_publishable_oHe0FAYnxgMlXKnX1C3Kag_h0fGVcsl';
 const SB_H = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
@@ -1467,7 +1470,7 @@ function copyText(text) {
 if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(() => true, () => legacyCopy(text));
 return Promise.resolve(legacyCopy(text));
 }
-function shareMessage() { return lastCard.name + ' 님이 보낸 2027 정미년 새해 카드\n' + lastCard.msg + '\n' + lastEncUrl; }
+function shareMessage() { return lastCard.name + ' 님이 보낸 2027 정미년 새해 카드\n' + lastCard.msg + '\n(' + REUSE_NOTE + ')\n' + lastEncUrl; }
 function copyLink(msg) { if (!lastUrl || !lastCard) return; copyText(shareMessage()).then(ok => toast(ok ? (msg || '링크를 복사했어요!') : '복사가 잘 안 됐어요. 링크를 길게 눌러 복사해 주세요.')); }
 function ensureKakao() {
 try {
@@ -1483,7 +1486,7 @@ return {
 objectType: 'feed',
 content: {
 title: SHARE_TITLE,
-description: c.name + ' 님이 보낸 새해 카드 · ' + c.msg,
+description: c.name + ' 님이 보낸 새해 카드 · ' + c.msg + ' · ' + REUSE_NOTE,
 imageUrl: KAKAO_IMAGE, imageWidth: 800, imageHeight: 800,
 link: { mobileWebUrl: url, webUrl: url }
 },
