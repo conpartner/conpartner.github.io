@@ -13,14 +13,14 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://conpartner.github.io/newyear2027-sunrise.html" />
 <meta property="og:title" content="2027 정미년(丁未年) 새해 첫 해돋이 카드" />
-<meta property="og:description" content="떠오르는 해처럼 힘찬 한 해 되세요! 해오름 별을 눌러 새해 해돋이를 열어 보세요." />
+<meta property="og:description" content="2027년 떠오르는 해처럼 빛나세요! 해오름 별을 눌러 새해 해돋이를 열어 보세요." />
 <meta property="og:image" content="https://conpartner.github.io/newyear2027-sunrise-og.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="2027 정미년 동해 첫 해돋이 — 새해 복 많이 받으세요!" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="2027 정미년(丁未年) 새해 첫 해돋이 카드" />
-<meta name="twitter:description" content="떠오르는 해처럼 힘찬 한 해 되세요! 해오름 별을 눌러 새해 해돋이를 열어 보세요." />
+<meta name="twitter:description" content="2027년 떠오르는 해처럼 빛나세요! 해오름 별을 눌러 새해 해돋이를 열어 보세요." />
 <meta name="twitter:image" content="https://conpartner.github.io/newyear2027-sunrise-og.jpg" />
 <meta name="twitter:image:alt" content="2027 정미년 동해 첫 해돋이 — 새해 복 많이 받으세요!" />
 <style>
@@ -248,7 +248,7 @@ const SHARE_BASE = 'https://conpartner.github.io/newyear2027-sunrise.html';
 const KAKAO_IMAGE = 'https://conpartner.github.io/newyear2027-sunrise-kakao.jpg';
 const KAKAO_JS_KEY = 'd8f18564fed884e866151c36df37dc73';
 const DEFAULT_FROM = '정진호';
-const DEFAULT_MSG = '2027년 새해, 떠오르는 해처럼 힘찬 한 해 되세요!';
+const DEFAULT_MSG = '2027년 떠오르는 해처럼 빛나세요!';
 const SHARE_TITLE = '2027 정미년(丁未年) 새해 첫 해돋이 카드';
 const REUSE_NOTE = '내 이름으로 무료 재전송 가능';
 const SB = 'https://qpuegxgtpbndymozphpz.supabase.co/rest/v1/';
@@ -335,29 +335,44 @@ let toastTimer = 0;
 function toast(m) { toastEl.textContent = m; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600); }
 const Audio27 = (function () {
 const AC = window.AudioContext || window.webkitAudioContext;
-let ctx = null, master = null, comp = null, mix = null, conv = null, wet = null, bgmBus = null, fxBus = null, noiseBuf = null;
+let ctx = null, master = null, comp = null, mix = null, conv = null, wet = null, bgmBus = null, fxBus = null, padBus = null, padFilter = null, leadBus = null, delay = null, fb = null, dlyOut = null, ambBus = null, seaGain = null, anl = null, anlBuf = null, noiseBuf = null;
 let muted = false;
 try { muted = localStorage.getItem('ny27s_muted') === '1'; } catch (e) {}
-const bgm = { playing: false, timer: 0, next: 0, step: 0, notes: 0 };
-const N = { E2: 82.41, F2: 87.31, G2: 98.0, A2: 110.0, C3: 130.81, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, A6: 1760.0, C7: 2093.0 };
-const MELODY = [
-'C5', 'E5', 'G5', 'C6', 'G5', 'E5', 'D5', null,
-'D5', 'F5', 'A5', 'D6', 'A5', 'F5', 'E5', null,
-'E5', 'G5', 'B5', 'E6', 'B5', 'G5', 'F5', null,
-'F5', 'A5', 'C6', 'A5', 'F5', 'G5', 'A5', null,
-'G5', 'C6', 'E6', 'C6', 'G5', 'A5', 'G5', null,
-'A5', 'F5', 'C6', 'F5', 'A5', 'G5', 'F5', null,
-'G5', 'B5', 'D6', 'B5', 'G5', 'E5', 'D5', null,
-'C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'E6', 'C6'
+const MST = 0.9;
+const bgm = { playing: false, timer: 0, next: 0, bar: 0, step: 0, notes: 0 };
+const N = { C2: 65.41, D2: 73.42, E2: 82.41, F2: 87.31, G2: 98.0, A2: 110.0, B2: 123.47, C3: 130.81, D3: 146.83, E3: 164.81, F3: 174.61, G3: 196.0, A3: 220.0, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.0, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, F6: 1396.91, G6: 1567.98, A6: 1760.0, B6: 1975.53, C7: 2093.0 };
+const BEAT = 0.75, EIGHTH = 0.375, BAR = 3.0;
+const CHORDS = [
+{ pad: ['F3', 'A3', 'C4', 'E4'], bass: 'F2', arp: ['F4', 'A4', 'C5', 'E5'] },
+{ pad: ['G3', 'B3', 'D4', 'E4'], bass: 'G2', arp: ['G4', 'B4', 'D5', 'E5'] },
+{ pad: ['E3', 'G3', 'B3', 'D4'], bass: 'E2', arp: ['E4', 'G4', 'B4', 'D5'] },
+{ pad: ['A3', 'C4', 'E4', 'G4'], bass: 'A2', arp: ['A4', 'C5', 'E5', 'G5'] },
+{ pad: ['D3', 'F3', 'A3', 'C4'], bass: 'D2', arp: ['D4', 'F4', 'A4', 'C5'] },
+{ pad: ['G3', 'B3', 'D4', 'F4'], bass: 'G2', arp: ['G4', 'B4', 'D5', 'F5'] },
+{ pad: ['C3', 'E3', 'G3', 'B3', 'D4'], bass: 'C2', arp: ['C4', 'E4', 'G4', 'B4'] },
+{ pad: ['G3', 'C4', 'F4', 'G4'], bass: 'G2', arp: ['G4', 'C5', 'F5', 'G5'] }
 ];
-const BASS = ['C3', 'F2', 'E2', 'F2', 'C3', 'F2', 'G2', 'C3'];
+const MELODY = [
+['C6', null, 'A5', null, 'C6', 'E6', 'D6', 'C6'],
+['B5', null, 'D6', null, 'G6', 'E6', 'D6', 'B5'],
+['G5', null, 'B5', null, 'E6', 'D6', 'B5', 'D6'],
+['C6', null, 'E6', null, 'G6', 'E6', 'C6', 'E6'],
+['A5', null, 'D6', null, 'F6', 'E6', 'D6', 'C6'],
+['B5', null, 'D6', null, 'G6', 'F6', 'E6', 'D6'],
+['E6', null, 'G6', null, 'E6', null, 'D6', 'B5'],
+['C6', null, 'F6', null, 'G6', 'F6', 'E6', 'C6']
+];
+const ARP_PAT = [0, 1, 2, 3, 2, 3, 2, 1];
 function makeIR(sec) {
 const rate = ctx.sampleRate, len = Math.max(1, Math.floor(rate * sec)), buf = ctx.createBuffer(2, len, rate);
 for (let ch = 0; ch < 2; ch++) {
 const d = buf.getChannelData(ch);
+let lp = 0;
 for (let i = 0; i < len; i++) {
-const t = i / len;
-d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.7) * (i < rate * 0.012 ? i / (rate * 0.012) : 1);
+const tt = i / len, n = Math.random() * 2 - 1;
+lp = lp * 0.55 + n * 0.45;
+const pre = i < rate * 0.018 ? i / (rate * 0.018) : 1;
+d[i] = lp * Math.pow(1 - tt, 2.8) * pre;
 }
 }
 return buf;
@@ -367,50 +382,120 @@ if (ctx) { if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } 
 if (!AC) return null;
 try {
 ctx = new AC();
-master = ctx.createGain(); master.gain.value = muted ? 0 : 0.9;
-comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.knee.value = 18; comp.ratio.value = 6; comp.attack.value = 0.01; comp.release.value = 0.25;
+master = ctx.createGain(); master.gain.value = muted ? 0 : MST;
+comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.knee.value = 20; comp.ratio.value = 4; comp.attack.value = 0.012; comp.release.value = 0.3;
 mix = ctx.createGain(); mix.gain.value = 1.0;
-conv = ctx.createConvolver(); conv.buffer = makeIR(2.4);
-wet = ctx.createGain(); wet.gain.value = 0.34;
+conv = ctx.createConvolver(); conv.buffer = makeIR(3.0);
+wet = ctx.createGain(); wet.gain.value = 0.36;
 mix.connect(comp); mix.connect(conv); conv.connect(wet); wet.connect(comp);
-comp.connect(master); master.connect(ctx.destination);
+anl = ctx.createAnalyser(); anl.fftSize = 2048; anlBuf = new Float32Array(anl.fftSize);
+comp.connect(master); master.connect(anl); anl.connect(ctx.destination);
+padFilter = ctx.createBiquadFilter(); padFilter.type = 'lowpass'; padFilter.frequency.value = 1350; padFilter.Q.value = 0.6;
+padBus = ctx.createGain(); padBus.gain.value = 1.0; padBus.connect(padFilter); padFilter.connect(mix);
+const lfo = ctx.createOscillator(), lfoG = ctx.createGain(); lfo.type = 'sine'; lfo.frequency.value = 0.11; lfoG.gain.value = 380;
+lfo.connect(lfoG); lfoG.connect(padFilter.frequency); lfo.start();
+leadBus = ctx.createGain(); leadBus.gain.value = 1.0; leadBus.connect(mix);
+delay = ctx.createDelay(1.0); delay.delayTime.value = EIGHTH * 1.5;
+fb = ctx.createGain(); fb.gain.value = 0.26;
+const dlyLp = ctx.createBiquadFilter(); dlyLp.type = 'lowpass'; dlyLp.frequency.value = 3200;
+dlyOut = ctx.createGain(); dlyOut.gain.value = 0.26;
+leadBus.connect(delay); delay.connect(dlyLp); dlyLp.connect(fb); fb.connect(delay); dlyLp.connect(dlyOut); dlyOut.connect(mix);
 bgmBus = ctx.createGain(); bgmBus.gain.value = 0.0001; bgmBus.connect(mix);
 fxBus = ctx.createGain(); fxBus.gain.value = 0.9; fxBus.connect(mix);
-noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 1.2), ctx.sampleRate);
+ambBus = ctx.createGain(); ambBus.gain.value = 0.0001; ambBus.connect(mix);
+noiseBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 3.0), ctx.sampleRate);
 const nd = noiseBuf.getChannelData(0);
-for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+let b0 = 0, b1 = 0;
+for (let i = 0; i < nd.length; i++) {
+const w = Math.random() * 2 - 1;
+b0 = 0.985 * b0 + 0.06 * w; b1 = 0.94 * b1 + 0.12 * w;
+nd[i] = (b0 + b1 + w * 0.12) * 0.9;
+}
+const sea = ctx.createBufferSource(); sea.buffer = noiseBuf; sea.loop = true;
+const seaLp = ctx.createBiquadFilter(); seaLp.type = 'lowpass'; seaLp.frequency.value = 780; seaLp.Q.value = 0.4;
+const seaHp = ctx.createBiquadFilter(); seaHp.type = 'highpass'; seaHp.frequency.value = 110;
+seaGain = ctx.createGain(); seaGain.gain.value = 0.20;
+const waveLfo = ctx.createOscillator(), waveLfoG = ctx.createGain();
+waveLfo.type = 'sine'; waveLfo.frequency.value = 0.13; waveLfoG.gain.value = 0.13;
+waveLfo.connect(waveLfoG); waveLfoG.connect(seaGain.gain); waveLfo.start();
+sea.connect(seaLp); seaLp.connect(seaHp); seaHp.connect(seaGain); seaGain.connect(ambBus); sea.start();
 } catch (e) { ctx = null; }
 return ctx;
 }
-function bell(freq, t, dur, gain, bus, bright) {
+function outTo(bus, pan) {
+const out = ctx.createGain(); out.gain.value = 1;
+if (pan && ctx.createStereoPanner) { const pn = ctx.createStereoPanner(); pn.pan.value = pan; out.connect(pn); pn.connect(bus); }
+else out.connect(bus);
+return out;
+}
+function strings(freq, t, dur, gain) {
+if (!ctx) return;
+try {
+const g = ctx.createGain(), atk = 0.55, rel = 1.1;
+g.gain.setValueAtTime(0.0001, t);
+g.gain.linearRampToValueAtTime(gain, t + atk);
+g.gain.setValueAtTime(gain, t + Math.max(atk + 0.05, dur - rel));
+g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+const spec = [[-7, 0.55, 'sawtooth'], [7, 0.55, 'sawtooth'], [0, 0.9, 'triangle']];
+for (let i = 0; i < spec.length; i++) {
+const o = ctx.createOscillator(), og = ctx.createGain();
+o.type = spec[i][2]; o.frequency.setValueAtTime(freq, t);
+if (o.detune) o.detune.setValueAtTime(spec[i][0], t);
+og.gain.value = spec[i][1];
+o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05);
+}
+g.connect(padBus);
+} catch (e) {}
+}
+function bassTone(freq, t, dur, gain) {
+if (!ctx) return;
+try {
+const g = ctx.createGain();
+g.gain.setValueAtTime(0.0001, t);
+g.gain.linearRampToValueAtTime(gain, t + 0.12);
+g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
+const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, t);
+const g2 = ctx.createGain(); g2.gain.value = 0.22;
+o.connect(g); o2.connect(g2); g2.connect(g); g.connect(padBus);
+o.start(t); o.stop(t + dur + 0.05); o2.start(t); o2.stop(t + dur + 0.05);
+} catch (e) {}
+}
+function harp(freq, t, dur, gain, pan, bus, bright) {
 if (!ctx) return;
 bright = bright == null ? 1 : bright;
-const b = bus || fxBus;
 try {
-const o = ctx.createOscillator(), g = ctx.createGain();
-o.type = 'sine'; o.frequency.setValueAtTime(freq, t);
-g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-o.connect(g); g.connect(b); o.start(t); o.stop(t + dur + 0.05);
-const parts = [[2.0, 0.30, 0.50], [3.0, 0.11, 0.36], [5.4, 0.05, 0.22]];
+const out = outTo(bus || leadBus, pan);
+const parts = [[1.0, 1.0, 1.0], [2.0, 0.34 * bright, 0.62], [3.0, 0.11 * bright, 0.42], [2.76, 0.08 * bright, 0.38]];
 for (let i = 0; i < parts.length; i++) {
-const m = parts[i][0], am = parts[i][1], dm = parts[i][2];
-const oo = ctx.createOscillator(), og = ctx.createGain();
-oo.type = 'sine'; oo.frequency.setValueAtTime(freq * m, t);
-og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(gain * am * bright, t + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, t + dur * dm);
-oo.connect(og); og.connect(b); oo.start(t); oo.stop(t + dur * dm + 0.05);
+const p = parts[i], o = ctx.createOscillator(), g = ctx.createGain();
+o.type = 'sine'; o.frequency.setValueAtTime(freq * p[0], t);
+const pk = gain * p[1], dc = dur * p[2];
+g.gain.setValueAtTime(0.0001, t);
+g.gain.linearRampToValueAtTime(pk, t + 0.006);
+g.gain.exponentialRampToValueAtTime(pk * 0.45, t + 0.12);
+g.gain.exponentialRampToValueAtTime(0.0001, t + dc);
+o.connect(g); g.connect(out); o.start(t); o.stop(t + dc + 0.05);
 }
 } catch (e) {}
 }
-function pad(freq, t, dur, gain, bus) {
+function glock(freq, t, dur, gain, pan, bus) {
 if (!ctx) return;
 try {
-const o = ctx.createOscillator(), g = ctx.createGain();
-o.type = 'triangle'; o.frequency.setValueAtTime(freq, t);
-g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-o.connect(g); g.connect(bus || fxBus); o.start(t); o.stop(t + dur + 0.05);
+const out = outTo(bus || leadBus, pan);
+const parts = [[1.0, 1.0, 1.0], [2.0, 0.20, 0.60], [2.76, 0.18, 0.46], [5.4, 0.06, 0.26]];
+for (let i = 0; i < parts.length; i++) {
+const p = parts[i], o = ctx.createOscillator(), g = ctx.createGain();
+o.type = 'sine'; o.frequency.setValueAtTime(freq * p[0], t);
+const pk = gain * p[1], dc = dur * p[2];
+g.gain.setValueAtTime(0.0001, t);
+g.gain.linearRampToValueAtTime(pk, t + 0.005);
+g.gain.exponentialRampToValueAtTime(0.0001, t + dc);
+o.connect(g); g.connect(out); o.start(t); o.stop(t + dc + 0.05);
+}
 } catch (e) {}
 }
-function noise(t, dur, gain, f0, f1, qv, type) {
+function noise(t, dur, gain, f0, f1, qv, type, bus) {
 if (!ctx) return;
 try {
 const src = ctx.createBufferSource(); src.buffer = noiseBuf; src.loop = true;
@@ -418,71 +503,96 @@ const flt = ctx.createBiquadFilter(); flt.type = type || 'bandpass'; flt.Q.value
 flt.frequency.setValueAtTime(Math.max(20, f0), t);
 if (f1 && f1 !== f0) flt.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
 const g = ctx.createGain();
-g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + Math.min(0.03, dur * 0.25)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-src.connect(flt); flt.connect(g); g.connect(fxBus);
+g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(gain, t + Math.min(0.08, dur * 0.3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+src.connect(flt); flt.connect(g); g.connect(bus || fxBus);
 src.start(t); src.stop(t + dur + 0.05);
 } catch (e) {}
+}
+function scheduleBar(bar, t0) {
+const ch = CHORDS[bar], mel = MELODY[bar];
+bgm.notes++; bgm.step = bar * 8;
+for (let i = 0; i < ch.pad.length; i++) strings(N[ch.pad[i]], t0, BAR + 1.15, i === 0 ? 0.036 : 0.028);
+bassTone(N[ch.bass], t0, BAR * 0.95 + 0.6, 0.14);
+for (let i = 0; i < 8; i++) {
+const f = N[ch.arp[ARP_PAT[i]]];
+harp(f, t0 + i * EIGHTH, 1.5, 0.040 + (i === 0 ? 0.012 : 0), i % 2 ? 0.26 : -0.26, leadBus, 1.0);
+}
+for (let i = 0; i < 8; i++) {
+const m = mel[i]; if (!m) continue;
+harp(N[m], t0 + i * EIGHTH, 1.75, 0.105, 0.06, leadBus, 1.2);
+glock(N[m], t0 + i * EIGHTH + 0.004, 1.15, 0.048, -0.06, leadBus);
+}
+}
+function bgmTick() {
+if (!ctx || !bgm.playing) return;
+while (bgm.next < ctx.currentTime + 1.6) {
+if (!muted) scheduleBar(bgm.bar, bgm.next);
+bgm.bar = (bgm.bar + 1) % 8;
+bgm.next += BAR;
+}
 }
 return {
 init,
 ctx: () => ctx,
 state: () => (ctx ? ctx.state : 'none'),
 isMuted: () => muted,
-bgmState: () => ({ playing: bgm.playing, notes: bgm.notes, step: bgm.step }),
+bgmState: () => ({ playing: bgm.playing, notes: bgm.notes, step: bgm.step, bar: bgm.bar }),
+level() {
+if (!anl || !anlBuf) return { peak: 0, rms: 0 };
+anl.getFloatTimeDomainData(anlBuf);
+let p = 0, s = 0;
+for (let i = 0; i < anlBuf.length; i++) { const v = anlBuf[i], a = v < 0 ? -v : v; if (a > p) p = a; s += v * v; }
+return { peak: +p.toFixed(4), rms: +Math.sqrt(s / anlBuf.length).toFixed(4) };
+},
 setMuted(m) {
 muted = !!m;
 try { localStorage.setItem('ny27s_muted', muted ? '1' : '0'); } catch (e) {}
 if (ctx && master) {
-try { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(muted ? 0 : 0.9, ctx.currentTime, 0.02); }
-catch (e) { try { master.gain.value = muted ? 0 : 0.9; } catch (e2) {} }
+try { master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(muted ? 0 : MST, ctx.currentTime, 0.02); }
+catch (e) { try { master.gain.value = muted ? 0 : MST; } catch (e2) {} }
 }
+},
+dawnSea() {
+if (!ctx || !ambBus) return;
+const t = ctx.currentTime;
+try { ambBus.gain.cancelScheduledValues(t); ambBus.gain.setValueAtTime(0.0001, t); ambBus.gain.linearRampToValueAtTime(0.85, t + 1.8); } catch (e) {}
 },
 introChime() {
 if (!ctx) return; const t = ctx.currentTime + 0.02;
-const notes = [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6, N.E6, N.C6, N.E5, N.G5, N.C6];
-notes.forEach((f, i) => bell(f, t + i * 0.078, 1.6, 0.10 - i * 0.003, fxBus, 1.12));
-pad(N.C3, t, 2.8, 0.065); pad(N.G2, t + 0.1, 2.6, 0.045);
-noise(t + 0.02, 0.55, 0.05, 3000, 6500, 1.2, 'bandpass');
+const seq = ['C5', 'E5', 'G5', 'C6', 'E6', 'G6', 'E6', 'G6', 'C7'];
+seq.forEach((n, i) => {
+const k = i / (seq.length - 1), tt = t + i * 0.085 + k * k * 0.22;
+harp(N[n], tt, 2.0, 0.050 + 0.048 * k, i % 2 ? 0.22 : -0.22, fxBus, 1.25);
+glock(N[n], tt + 0.003, 1.5, 0.032 + 0.028 * k, i % 2 ? -0.15 : 0.15, fxBus);
+});
+strings(N.C3, t, 3.4, 0.050); strings(N.G3, t + 0.12, 3.3, 0.042); strings(N.E4, t + 0.25, 3.1, 0.036); strings(N.G4, t + 0.38, 3.0, 0.030);
+noise(t + 0.1, 1.6, 0.045, 500, 4200, 0.5, 'bandpass', fxBus);
+this.dawnSea();
 },
 sunriseChord() {
 if (!ctx) return; const t = ctx.currentTime + 0.01;
-[N.C5, N.E5, N.G5, N.C6, N.E6, N.G6].forEach((f, i) => bell(f, t + i * 0.06, 2.1, 0.15, fxBus, 1.2));
-noise(t, 0.8, 0.09, 480, 1500, 0.8, 'bandpass');
-noise(t + 0.05, 1.0, 0.11, 150, 60, 0.9, 'lowpass');
-pad(N.C3, t, 2.8, 0.075); pad(N.G2, t, 2.8, 0.05);
+['C5', 'E5', 'G5', 'B5', 'D6', 'E6', 'G6'].forEach((n, i) => {
+harp(N[n], t + i * 0.07, 2.6, 0.095, i % 2 ? 0.2 : -0.2, fxBus, 1.3);
+glock(N[n], t + i * 0.07, 1.7, 0.045, 0, fxBus);
+});
+strings(N.C3, t, 3.6, 0.065); strings(N.G3, t + 0.05, 3.5, 0.052); strings(N.E4, t + 0.1, 3.4, 0.046); strings(N.B4, t + 0.15, 3.3, 0.032);
+noise(t, 0.9, 0.07, 420, 1600, 0.7, 'bandpass', fxBus);
+noise(t + 0.05, 1.1, 0.09, 150, 55, 0.8, 'lowpass', fxBus);
 },
-whoosh(dur) { if (!ctx) return; const t = ctx.currentTime + 0.01; noise(t, dur || 0.55, 0.11, 420, 1500, 0.9, 'bandpass'); },
+whoosh(dur) { if (!ctx) return; const t = ctx.currentTime + 0.01; noise(t, dur || 0.55, 0.10, 420, 1500, 0.9, 'bandpass', fxBus); },
 sparkle(g) {
 if (!ctx) return; const t = ctx.currentTime + 0.01; const k = g == null ? 0.85 : g;
-const pool = [N.C6, N.D6, N.E6, N.G6, N.A6, N.C7];
-for (let i = 0; i < 4; i++) { const f = pool[Math.floor(Math.random() * pool.length)]; bell(f, t + i * 0.055, 0.7, 0.085 * k, fxBus, 1.2); }
-noise(t, 0.2, 0.03, 5200, 7200, 1.0, 'bandpass');
+const pool = ['C6', 'D6', 'E6', 'G6', 'A6', 'C7'];
+for (let i = 0; i < 4; i++) { const f = N[pool[Math.floor(Math.random() * pool.length)]]; glock(f, t + i * 0.055, 0.8, 0.075 * k, i % 2 ? 0.25 : -0.25, fxBus); }
+noise(t, 0.2, 0.025, 5200, 7200, 1.0, 'bandpass', fxBus);
 },
 bgmStart() {
 if (!ctx || bgm.playing) return;
-bgm.playing = true; bgm.step = 0; bgm.next = ctx.currentTime + 0.08;
-try { bgmBus.gain.cancelScheduledValues(ctx.currentTime); bgmBus.gain.setValueAtTime(0.0001, ctx.currentTime); bgmBus.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 1.2); } catch (e) {}
-bgm.timer = setInterval(bgmTick, 110);
+bgm.playing = true; bgm.bar = 0; bgm.step = 0; bgm.next = ctx.currentTime + 0.10;
+try { bgmBus.gain.cancelScheduledValues(ctx.currentTime); bgmBus.gain.setValueAtTime(0.0001, ctx.currentTime); bgmBus.gain.linearRampToValueAtTime(0.9, ctx.currentTime + 2.0); } catch (e) {}
+bgm.timer = setInterval(bgmTick, 120);
 }
 };
-function bgmTick() {
-if (!ctx || !bgm.playing) return;
-while (bgm.next < ctx.currentTime + 0.55) {
-if (!muted) playStep(bgm.step, bgm.next);
-bgm.notes++;
-bgm.next += 0.3; bgm.step = (bgm.step + 1) % 64;
-}
-}
-function playStep(step, t) {
-const m = MELODY[step];
-if (m) bell(N[m], t, 1.05, 0.085, bgmBus, 1.05);
-if (step % 8 === 0) {
-const b = N[BASS[(step / 8) | 0]];
-pad(b, t, 2.25, 0.05, bgmBus); pad(b * 1.5, t + 0.02, 2.0, 0.02, bgmBus);
-}
-if (step % 8 === 4) pad(N[BASS[(step / 8) | 0]] * 2, t, 1.2, 0.018, bgmBus);
-if (m && step % 2 === 0) bell(N[m] * 2, t + 0.015, 0.4, 0.022, bgmBus, 1.0);
-}
 })();
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -648,29 +758,69 @@ const p = new THREE.Points(g, starSkyMat); p.frustumCulled = false; p.renderOrde
 const seaMat = new THREE.ShaderMaterial({
 fog: false,
 uniforms: {
-uTime: { value: 0 }, uDawn: { value: 0 },
-aDark: { value: new THREE.Color(0x0b1036) }, aMid: { value: new THREE.Color(0x232160) }, aWarm: { value: new THREE.Color(0xff8a5e) }, aGold: { value: new THREE.Color(0xffd68a) }
+uTime: { value: 0 }, uDawn: { value: 0 }, uSunY: { value: -26 }, uCam: { value: new THREE.Vector3(0, 4, 19) },
+aDark: { value: new THREE.Color(0x031a2b) }, aDeep: { value: new THREE.Color(0x062d45) }, aMid: { value: new THREE.Color(0x0c6378) },
+aTeal: { value: new THREE.Color(0x169a8e) }, aWarm: { value: new THREE.Color(0xffb26e) }, aGold: { value: new THREE.Color(0xffc766) }, aWhite: { value: new THREE.Color(0xfff8ea) }
 },
 vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }',
 fragmentShader: [
-'varying vec3 vW; uniform float uTime, uDawn; uniform vec3 aDark, aMid, aWarm, aGold;',
+'varying vec3 vW; uniform float uTime, uDawn, uSunY; uniform vec3 uCam, aDark, aDeep, aMid, aTeal, aWarm, aGold, aWhite;',
+'vec3 wv(vec2 p, vec2 d, float k, float amp, float spd, float ph, float t, float st){',
+'  float a = dot(d, p) * k + t * spd + ph;',
+'  float s = sin(a) + st * sin(2.0 * a + 0.6);',
+'  float ds = cos(a) + 2.0 * st * cos(2.0 * a + 0.6);',
+'  return vec3(amp * s, d * (amp * k * ds));',
+'}',
 'void main(){',
-'  float x = vW.x, z = vW.z;',
-'  float dist = clamp(-z / 520.0, 0.0, 1.0);',
-'  vec3 base = mix(aDark, aMid, smoothstep(0.0, 0.5, dist));',
-'  base = mix(base, mix(aMid, aWarm, 0.24), smoothstep(0.55, 1.0, dist));',
-'  float w1 = sin(x * 0.55 + uTime * 0.9 + z * 0.12);',
-'  float w2 = sin(z * 1.15 - uTime * 1.7 + x * 0.28);',
-'  float w3 = sin(x * 2.3 + z * 0.72 + uTime * 2.4);',
-'  float wv = w1 * 0.45 + w2 * 0.35 + w3 * 0.2;',
-'  float bandW = 2.0 + (-z) * 0.072;',
-'  float band = exp(-pow((x - 0.2) / bandW, 2.0));',
-'  float sp = sin(z * 2.5 - uTime * 2.1 + sin(x * 1.9 + uTime * 1.3) * 2.0 + wv * 2.4);',
-'  float glit = smoothstep(0.42, 0.98, sp) * (0.55 + 0.45 * wv);',
-'  float lit = 0.06 + 0.94 * uDawn;',
-'  vec3 col = base + aWarm * (0.03 + 0.17 * glit * band) * lit;',
-'  col += aGold * glit * band * (0.42 + 0.46 * uDawn) * lit;',
-'  col += mix(aWarm, aGold, 0.55) * smoothstep(0.90, 1.0, dist) * (0.05 + 0.20 * uDawn);',
+'  vec2 p = vW.xz; float t = uTime;',
+'  vec2 tc = uCam.xz - p; float cd = length(tc);',
+'  float nearF = 1.0 - smoothstep(16.0, 85.0, cd);',
+'  float midF = 1.0 - smoothstep(60.0, 240.0, cd);',
+'  vec3 w; float h = 0.0; vec2 g = vec2(0.0);',
+'  w = wv(p, vec2( 0.86, 0.50), 0.30, 0.62, 0.80, 0.0, t, 0.32); h += w.x; g += w.yz;',
+'  w = wv(p, vec2(-0.58, 0.81), 0.46, 0.36, 1.05, 1.7, t, 0.26); h += w.x; g += w.yz;',
+'  w = wv(p, vec2( 0.97,-0.24), 0.78, 0.17, 1.55, 0.4, t, 0.22); h += w.x; g += w.yz * (0.35 + 0.65 * midF);',
+'  w = wv(p, vec2(-0.34, 0.94), 1.25, 0.095, 2.0, 2.1, t, 0.18); h += w.x; g += w.yz * midF;',
+'  w = wv(p, vec2( 0.66, 0.75), 2.10, 0.055, 2.6, 1.1, t, 0.12); h += w.x; g += w.yz * midF;',
+'  w = wv(p, vec2(-0.82, 0.57), 3.30, 0.030, 3.3, 0.2, t, 0.10); h += w.x; g += w.yz * midF;',
+'  w = wv(p, vec2( 0.28,-0.96), 5.20, 0.016, 4.1, 2.7, t, 0.08); h += w.x; g += w.yz * (0.25 + 0.75 * midF);',
+'  vec3 N = normalize(vec3(-g.x * 0.62, 1.0, -g.y * 0.62));',
+'  vec3 V = normalize(uCam - vW);',
+'  float ndv = max(dot(N, V), 0.0);',
+'  vec3 R = reflect(-V, N); R.y = max(R.y, 0.0); R = normalize(R);',
+'  vec3 hzN = mix(vec3(0.24, 0.085, 0.15), vec3(0.92, 0.46, 0.16), uDawn);',
+'  vec3 mdN = mix(vec3(0.008, 0.020, 0.065), vec3(0.035, 0.11, 0.24), uDawn);',
+'  vec3 tpN = mix(vec3(0.002, 0.004, 0.020), vec3(0.008, 0.025, 0.10), uDawn);',
+'  float nearHz = 1.0 - smoothstep(0.0, 0.075, R.y);',
+'  float warmR = nearHz * smoothstep(100.0, 320.0, cd);',
+'  vec3 hzR = mix(mdN, hzN, clamp(warmR, 0.0, 1.0));',
+'  vec3 skyRef = mix(hzR, mdN, smoothstep(0.0, 0.10, R.y));',
+'  skyRef = mix(skyRef, tpN, smoothstep(0.08, 0.40, R.y));',
+'  float farMix = smoothstep(12.0, 160.0, cd);',
+'  vec3 body = mix(mix(aDark, aDeep, 0.30 + 0.55 * farMix), mix(aDeep, aMid, 0.30 + 0.70 * farMix), smoothstep(0.0, 0.85, uDawn));',
+'  body *= 0.80 + 0.34 * max(dot(N, normalize(vec3(0.0, 0.75, -0.66))), 0.0);',
+'  float crest = smoothstep(0.10, 1.35, h);',
+'  body += aTeal * (0.40 + 0.60 * crest) * (0.10 + 0.46 * uDawn) * (0.30 + 0.70 * nearF);',
+'  float fres = 0.02 + 0.98 * pow(1.0 - ndv, 5.0);',
+'  vec3 col = mix(body, skyRef, clamp(fres, 0.0, 0.88) * (0.09 + 0.40 * uDawn));',
+'  float sunUp = smoothstep(-9.0, 5.0, uSunY);',
+'  vec3 L = normalize(vec3(0.0, max(uSunY, 0.0), -150.0) - vW);',
+'  float srd = max(dot(R, L), 0.0);',
+'  float bx = (vW.x + g.x * 3.6) / (1.0 + cd * 0.05);',
+'  float bd = exp(-bx * bx);',
+'  float sp1 = sin(p.y * 2.6 + t * 2.2 + sin(p.x * 1.7 + t * 1.1) * 2.2 + g.y * 3.0);',
+'  float sp2 = sin(p.y * 6.1 - t * 3.1 + p.x * 2.9 + sin(p.x * 0.9 - t * 0.8) * 1.8);',
+'  float fleck = smoothstep(0.52, 0.95, sp1 * (0.55 + 0.45 * sp2)) * smoothstep(0.10, 0.85, 0.5 + 0.5 * sin(h * 2.4 + 1.0));',
+'  float glit = bd * (fleck * 1.05 + pow(srd, 260.0) * 1.1 + pow(srd, 64.0) * 0.18 + pow(srd, 12.0) * 0.05);',
+'  vec3 specCol = mix(aGold, aWhite, clamp(fleck * 0.36 + pow(srd, 260.0) * 0.45, 0.0, 1.0));',
+'  col += aGold * bd * 0.12 * (0.15 + 0.85 * uDawn) * sunUp;',
+'  col += specCol * glit * (0.20 + 0.95 * uDawn) * sunUp;',
+'  float fn = sin(p.y * 0.62 + t * 0.42 + sin(p.x * 0.21 + t * 0.15) * 1.4);',
+'  float fn2 = sin(p.x * 1.1 - p.y * 0.35 + t * 0.6 + sin(p.y * 0.3) * 1.2);',
+'  float foam = smoothstep(0.80, 0.99, fn) * smoothstep(0.15, 0.75, fn2) * smoothstep(0.25, 1.05, h) * (1.0 - smoothstep(22.0, 64.0, cd));',
+'  col += mix(aTeal, aWhite, 0.55) * (foam * 0.70 + smoothstep(0.55, 1.25, h) * nearF * 0.26) * (0.18 + 0.68 * uDawn);',
+'  float hz = smoothstep(240.0, 460.0, cd);',
+'  col = mix(col, hzN * (0.55 + 0.45 * uDawn), hz * 0.62);',
 '  gl_FragColor = vec4(col, 1.0);',
 '}'
 ].join('\n')
@@ -1282,7 +1432,7 @@ skyMat.uniforms.uDawn.value = dawnK;
 skyMat.uniforms.uGlow.value = (0.10 + 0.22 * dawnK) * (1 + 0.50 * pulse);
 skyMat.uniforms.uSunDir.value.set(0, (sunY - camPos.y) / 150, -1).normalize();
 starSkyMat.uniforms.uTime.value = uTime; starSkyMat.uniforms.uDawn.value = dawnK;
-seaMat.uniforms.uTime.value = uTime; seaMat.uniforms.uDawn.value = dawnK;
+seaMat.uniforms.uTime.value = uTime; seaMat.uniforms.uDawn.value = dawnK; seaMat.uniforms.uSunY.value = sunY; seaMat.uniforms.uCam.value.copy(camera.position);
 sunDisc.position.y = sunY; sunHalo.position.y = sunY; rayPlane.position.y = sunY;
 sunDisc.scale.setScalar(SUN_S * (1 + 0.05 * pulse + 0.012 * Math.sin(uTime * 1.7)));
 sunHalo.material.opacity = 0.10 + 0.22 * dawnK + 0.18 * pulse;
@@ -1349,7 +1499,7 @@ const nB = camera.localToWorld(new THREE.Vector3(0, neonGroup.position.y - neonH
 return {
 booted: true, three: THREE.REVISION, phase: phase, dawn: +dawnK.toFixed(3), sunY: +sunY.toFixed(2),
 sunPx: py(new THREE.Vector3(0, sunY, SUN_Z)), starOn: starGroup.visible, starPx: py(new THREE.Vector3(0, 4.2, SUN_Z + 1)),
-audioCreated: !!Audio27.ctx(), audioState: Audio27.state(), muted: Audio27.isMuted(), bgm: Audio27.bgmState(),
+audioCreated: !!Audio27.ctx(), audioState: Audio27.state(), muted: Audio27.isMuted(), bgm: Audio27.bgmState(), audioLevel: Audio27.level(),
 bursts: fxStats.bursts, particles: activeCount,
 neonVisible: neonGroup.visible, neon: +neonReveal.toFixed(3), neonText: neonText, neonOut: +neonOut.toFixed(3), neonCycles: neonCycle, neonLines: neonLines, neonBox: [py(nT), py(nB)],
 panelShown: panelEl.classList.contains('show'), yearShown: yearEl.classList.contains('show'), yearDim: yearEl.classList.contains('dim'),
