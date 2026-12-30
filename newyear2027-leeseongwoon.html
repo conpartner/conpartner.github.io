@@ -108,9 +108,9 @@ background:radial-gradient(118% 100% at 50% 50%, rgba(0,0,0,0) 56%, rgba(18,5,8,
 background:linear-gradient(180deg, rgba(24,8,14,.64) 0%, rgba(26,9,12,.5) 11%, rgba(28,10,12,.26) 22%, rgba(28,10,12,.08) 32%, rgba(28,10,12,0) 44%)}
 .scrim-b{position:absolute;left:0;right:0;bottom:0;height:24%;z-index:3;pointer-events:none;
 background:linear-gradient(0deg, rgba(12,4,8,.66) 0%, rgba(12,4,8,.34) 34%, rgba(12,4,8,0) 100%)}
-/* 일출 후 바다 하단에 은은하게 깔리는 가독성 스크림 (태양·하늘은 밝게 유지) */
-.scrim-bless{position:absolute;left:0;right:0;bottom:0;height:47%;z-index:3;pointer-events:none;opacity:0;
-background:linear-gradient(180deg, rgba(10,3,7,0) 0%, rgba(10,3,7,.10) 7%, rgba(9,3,7,.52) 21%, rgba(8,3,6,.79) 45%, rgba(7,2,5,.93) 100%);
+/* 일출 후 바다(수평선 아래)에 확실하게 깔리는 가독성 스크림 — 태양·하늘은 밝게, 글씨 구간은 진하고 균일하게 */
+.scrim-bless{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:3;pointer-events:none;opacity:0;
+background:linear-gradient(180deg, rgba(8,2,5,0) 0%, rgba(8,2,5,.02) 8%, rgba(8,2,5,.06) 11%, rgba(7,2,4,.55) 13.5%, rgba(7,2,4,.75) 16%, rgba(6,2,4,.83) 21%, rgba(6,2,4,.87) 30%, rgba(6,1,3,.90) 60%, rgba(5,1,3,.94) 100%);
 transition:opacity 1.5s ease}
 .front.blessed .scrim-bless{opacity:1}
 .frame{position:absolute;inset:calc(var(--u)*3.4);z-index:4;pointer-events:none;border:1px solid rgba(255,224,160,.36);border-radius:calc(var(--u)*2)}
@@ -151,26 +151,25 @@ transition:opacity .6s ease, transform .6s ease, background .25s ease}
 .front.lit #sunBtn{opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none}
 @keyframes sunRing{0%{transform:scale(.7);opacity:.85}75%{transform:scale(1.18);opacity:0}100%{transform:scale(1.18);opacity:0}}
 
-/* ── 덕담 (일출 후 아래에서 위로 떠오름) ── */
-.bless{position:absolute;left:0;right:0;bottom:calc(var(--u)*5.2);z-index:5;padding:0 calc(var(--u)*4);text-align:center;pointer-events:none}
-.bless-msg{margin:0;font-family:var(--batang);font-weight:400;font-size:calc(var(--u)*4.5);line-height:1.56;letter-spacing:.005em;color:#FFF5E2;white-space:nowrap;
-text-shadow:0 calc(var(--u)*.2) calc(var(--u)*1.3) rgba(0,0,0,.9), 0 0 calc(var(--u)*3.6) rgba(10,3,6,.78)}
-.bless-msg .ln{display:inline-block;opacity:0;transform:translateY(calc(var(--u)*7));transition:opacity 1.05s ease, transform 1.2s cubic-bezier(.2,.72,.2,1);will-change:opacity,transform}
-.bless-sign{margin-top:calc(var(--u)*1.7);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.35);opacity:0;transform:translateY(calc(var(--u)*4.2));transition:opacity 1.05s ease, transform 1.2s cubic-bezier(.2,.72,.2,1)}
+/* ── 덕담 (영화 엔딩 크레딧처럼 바다 아래→위로 천천히 스크롤 상승) ──
+   바다 영역(약 49%~96%)을 overflow:hidden 마스크 창으로 두고, 안의 .bless-track(6줄+구분선+서명)이
+   바깥 아래(translateY(112%))에서 한 덩어리로 위로 쭉~ 올라온다. 상단 페더는 좁게(약 4%p). */
+.bless{position:absolute;left:0;right:0;top:49%;bottom:calc(var(--u)*4.8);z-index:5;overflow:hidden;pointer-events:none;
+-webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 4.5%, #000 9%, #000 100%);
+mask-image:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.5) 4.5%, #000 9%, #000 100%)}
+.bless-track{position:absolute;left:0;right:0;bottom:calc(var(--u)*0.4);padding:0 calc(var(--u)*3);text-align:center;
+opacity:1;transform:translateY(112%);transition:transform 7s cubic-bezier(.35,.2,.55,.9);will-change:transform}
+.front.blessed .bless-track{transform:translateY(0)}
+.bless-msg{margin:0;font-family:var(--batang);font-weight:700;font-size:calc(var(--u)*5.35);line-height:1.42;letter-spacing:-.012em;color:#FFF9EA;white-space:nowrap;
+text-shadow:0 calc(var(--u)*.28) calc(var(--u)*1.4) rgba(0,0,0,.82), 0 0 calc(var(--u)*.45) rgba(0,0,0,.95), 0 0 calc(var(--u)*4) rgba(6,1,3,.5)}
+.bless-msg .ln{display:inline-block}
+.bless-sign{margin-top:calc(var(--u)*1.4);display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*1.0)}
 .bless-orn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.5);height:calc(var(--u)*1.3)}
 .bless-orn i{display:block;width:calc(var(--u)*9);height:1px;background:linear-gradient(90deg,rgba(255,220,150,0),rgba(255,220,150,.82))}
 .bless-orn i:last-child{transform:scaleX(-1)}
 .bless-orn b{display:block;width:calc(var(--u)*1.02);height:calc(var(--u)*1.02);transform:rotate(45deg);background:#FFD98A;box-shadow:0 0 calc(var(--u)*1.1) rgba(255,200,110,.8)}
-.bless-sign-t{font-family:var(--batang);font-weight:700;font-size:calc(var(--u)*4.7);line-height:1.2;letter-spacing:.14em;padding-left:.14em;
-color:#FFE9B6;text-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.6) rgba(20,4,4,.82), 0 0 calc(var(--u)*3) rgba(255,160,80,.32)}
-.front.blessed .bless-msg .ln{opacity:1;transform:none}
-.front.blessed .bless-msg .ln:nth-of-type(1){transition-delay:.06s}
-.front.blessed .bless-msg .ln:nth-of-type(2){transition-delay:.22s}
-.front.blessed .bless-msg .ln:nth-of-type(3){transition-delay:.38s}
-.front.blessed .bless-msg .ln:nth-of-type(4){transition-delay:.54s}
-.front.blessed .bless-msg .ln:nth-of-type(5){transition-delay:.70s}
-.front.blessed .bless-msg .ln:nth-of-type(6){transition-delay:.86s}
-.front.blessed .bless-sign{opacity:1;transform:none;transition-delay:1.02s}
+.bless-sign-t{font-family:var(--batang);font-weight:700;font-size:calc(var(--u)*5.15);line-height:1.2;letter-spacing:.14em;padding-left:.14em;
+color:#FFE6A8;text-shadow:0 calc(var(--u)*.28) calc(var(--u)*1.4) rgba(0,0,0,.82), 0 0 calc(var(--u)*.45) rgba(0,0,0,.95), 0 0 calc(var(--u)*3.4) rgba(110,45,0,.4)}
 
 /* 다시 보기: 새벽 상태로 빠르게 되돌리기 */
 .front.resetting .photo{transition-duration:.55s !important}
@@ -178,7 +177,7 @@ color:#FFE9B6;text-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.6) rgba(20,4,4,.82
 .front.resetting .bloom,.front.resetting .corona{transition-duration:.42s !important;transition-delay:0s !important}
 .front.resetting .rays,.front.resetting .shim{transition-duration:.42s !important;transition-delay:0s !important;animation:none !important}
 .front.resetting .scrim-bless{transition-duration:.4s !important}
-.front.resetting .bless-msg .ln,.front.resetting .bless-sign{transition-duration:.3s !important;transition-delay:0s !important}
+.front.resetting .bless-track{transition-duration:.45s !important;transition-delay:0s !important}
 .front.resetting #sunBtn{transition-duration:.4s !important}
 .front.resetting .f-hint{transition-duration:.35s !important}
 
@@ -200,12 +199,24 @@ font-family:var(--sans);font-size:13px;font-weight:600;line-height:1.4;color:#FF
 padding:10px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s ease, transform .3s ease}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ── 우상단 소리 켜기/끄기 (44px 터지 영역) ── */
+.mute{position:fixed;z-index:45;top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px);
+width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+font-size:20px;line-height:1;color:#FFE6B8;background:rgba(26,9,10,.62);border:1px solid rgba(245,200,106,.46);
+box-shadow:0 4px 14px rgba(0,0,0,.35);transition:background .2s ease, transform .15s ease, opacity .25s ease}
+.mute:hover{background:rgba(44,18,14,.8)}
+.mute:active{transform:scale(.93)}
+.mute:focus-visible{outline:2px solid #FFE7A8;outline-offset:2px}
+.mute .ic-off{display:none}
+.mute.off .ic-on{display:none}
+.mute.off .ic-off{display:inline}
+.mute.off{border-color:rgba(245,200,106,.26)}
+
 @media (prefers-reduced-motion: reduce){
 .tilt,.f-label,.f-head,.f-hint{animation:none !important}
 .card,.photo,.cool,.dawn,.bloom,.rays,.corona,.shim,#sunBtn,.f-hint,.sheen,.pill,.scrim-bless{transition-duration:.01s !important}
 .front.lit .bloom,.front.lit .rays,.front.lit .corona,.front.lit .shim,#sunBtn::before,#sunBtn::after{animation:none !important}
-.bless-msg .ln,.bless-sign{transition-duration:.01s !important;transition-delay:0s !important}
-.front.blessed .bless-msg .ln,.front.blessed .bless-sign{transition-duration:.01s !important;transition-delay:0s !important}
+.bless-track{transition:none !important}
 }
 </style>
 </head>
@@ -235,10 +246,12 @@ padding:10px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-event
         </div>
         <p class="f-hint show" id="hint">☀️ 태양을 톡 건드려 보세요</p>
         <div class="bless" id="bless">
-          <p class="bless-msg" id="blessMsg"><span class="ln">올 한 해 동안 수고많으셨습니다.</span><br><span class="ln">2027년에는 계획하고 소망하시는</span><br><span class="ln">모든 일들이 결실로 맺어지는</span><br><span class="ln">행복한 한 해가 되시기를 기원합니다.</span><br><span class="ln">항상 건강하시고</span><br><span class="ln">새해 복많이 받으세요!</span></p>
-          <div class="bless-sign">
-            <span class="bless-orn" aria-hidden="true"><i></i><b></b><i></i></span>
-            <span class="bless-sign-t">이성운 드림</span>
+          <div class="bless-track" id="blessTrack">
+            <p class="bless-msg" id="blessMsg"><span class="ln">올 한 해 동안 수고많으셨습니다.</span><br><span class="ln">2027년에는 계획하고 소망하시는</span><br><span class="ln">모든 일들이 결실로 맺어지는</span><br><span class="ln">행복한 한 해가 되시기를 기원합니다.</span><br><span class="ln">항상 건강하시고</span><br><span class="ln">새해 복많이 받으세요!</span></p>
+            <div class="bless-sign">
+              <span class="bless-orn" aria-hidden="true"><i></i><b></b><i></i></span>
+              <span class="bless-sign-t">이성운 드림</span>
+            </div>
           </div>
         </div>
         <button id="sunBtn" type="button" aria-label="태양을 톡 건드려 새해 첫 해돋이를 맞이해 보세요"></button>
@@ -261,6 +274,7 @@ padding:10px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-event
   </div>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="mute" id="muteBtn" type="button" aria-label="소리 끄기" aria-pressed="false"><span class="ic-on" aria-hidden="true">🔊</span><span class="ic-off" aria-hidden="true">🔇</span></button>
 
 <script>
 (function(){
@@ -268,10 +282,10 @@ padding:10px 16px;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-event
 var $=function(id){ return document.getElementById(id); };
 var card=$('card'), front=$('front'), stage=$('stage'), tilt=$('tilt');
 var sunBtn=$('sunBtn'), resetBtn=$('resetBtn'), saveBtn=$('saveBtn');
-var hintEl=$('hint'), toastEl=$('toast'), photo=$('photo'), blessMsg=$('blessMsg');
+var hintEl=$('hint'), toastEl=$('toast'), photo=$('photo'), blessMsg=$('blessMsg'), muteBtn=$('muteBtn');
 var lit=false, blessed=false, saving=false, toastTimer=0, blessTimer=0, resetTimer=0;
 var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-var BLESS_AT=1280;   /* 태양 탭 후 1.28초 뒤부터 스크림·덕담 상승 시작 (~3.5초 완성) */
+var BLESS_AT=1300;   /* 태양 탭 +1.3초: 스크림 페이드인 + 엔딩크레딧 스크롤 시작 → 7.0초 뒤(+8.3초) 안착 */
 var RESET_MS=reduce?60:640;
 
 /* ── 카드 폭 기준 단위(--u) 갱신 ── */
@@ -298,6 +312,7 @@ function reveal(){
   lit=true;
   front.classList.add('lit');
   document.body.classList.add('lit');
+  Snd.play();   /* 태양 탭 제스처 안에서 AudioContext 생성·재생 (iOS 자동재생 차단 통과) */
   if(reduce){ blessNow(); return; }
   clearTimeout(blessTimer);
   blessTimer=setTimeout(blessNow, BLESS_AT);
@@ -307,6 +322,7 @@ function reveal(){
 function resetCard(){
   if(!lit && !blessed && !front.classList.contains('resetting')) return;
   clearTimeout(blessTimer);
+  Snd.stop(0.35);   /* 재생 중인 멜로디 페이드아웃·정지 */
   lit=false; blessed=false;
   front.classList.add('resetting');
   front.classList.remove('lit','blessed');
@@ -492,6 +508,195 @@ function saveShare(){
 }
 saveBtn.addEventListener('click', saveShare);
 
+/* ── 새해 일출 멜로디 (Web Audio 합성 · 외부 음원 0 · C 메이저 8초 + 여운) ── */
+var Snd=(function(){
+  var AC=window.AudioContext||window.webkitAudioContext;
+  var ctx=null, master=null, comp=null, anl=null, anlBuf=null;
+  var bus=null, timer=0, muted=false, playing=false, notes=0, lastErr='';
+  var MLVL=0.9;
+  var N={F2:87.31,G2:98,A2:110,B2:123.47,C3:130.81,D3:146.83,E3:164.81,F3:174.61,G3:196,A3:220,B3:246.94,C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,A5:880,B5:987.77,C6:1046.5,D6:1174.66,E6:1318.51,F6:1396.91,G6:1567.98};
+  var EIGHTH=0.25, BAR=EIGHTH*8;          /* 2.0초 × 4마디 = 8.0초, +C 메이저 종소리 여운 */
+  var FADE_AT=BAR*4+0.9, END=BAR*4+2.4;   /* 8.9초부터 페이드아웃 → 10.4초에 잦아듦 */
+  var CH=[
+    {pad:['C4','E4','G4'], bass:'C3', arp:['C5','E5','G5','C6']},
+    {pad:['B3','D4','G4'], bass:'G2', arp:['B4','D5','G5','B5']},
+    {pad:['A3','C4','E4'], bass:'A2', arp:['A4','C5','E5','A5']},
+    {pad:['A3','C4','F4'], bass:'F2', arp:['F4','A4','C5','F5']}
+  ];
+  var MEL=[
+    ['E5',null,'G5','C6','E6','D6','C6',null],
+    ['D6',null,'B5','D6','G6','E6','D6',null],
+    ['A5','C6','E6','D6','E6','C6','A5',null],
+    ['A5','C6','F6','E6','D6','C6','D6',null]
+  ];
+  var ARP=[0,1,2,3,2,1,2,3];
+
+  function ensure(){
+    if(ctx) return true;
+    if(!AC) return false;
+    try{
+      ctx=new AC();
+      master=ctx.createGain(); master.gain.value=muted?0:MLVL;
+      comp=ctx.createDynamicsCompressor();
+      try{ comp.threshold.value=-16; comp.knee.value=18; comp.ratio.value=4; comp.attack.value=0.01; comp.release.value=0.25; }catch(e){}
+      anl=ctx.createAnalyser(); anl.fftSize=1024; anlBuf=new Float32Array(anl.fftSize);
+      comp.connect(master); master.connect(anl); anl.connect(ctx.destination);
+    }catch(e){ ctx=null; master=null; return false; }
+    return true;
+  }
+  function panTo(dst,pan){
+    var g=ctx.createGain(); g.gain.value=1;
+    if(pan && ctx.createStereoPanner){ var p=ctx.createStereoPanner(); p.pan.value=pan; g.connect(p); p.connect(dst); }
+    else g.connect(dst);
+    return g;
+  }
+  function harp(dst,f,t,dur,gain,pan,bright){
+    bright=bright==null?1:bright;
+    var o=panTo(dst,pan);
+    var parts=[[1,1,1],[2,0.30*bright,0.62],[3,0.09*bright,0.42]];
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i], os=ctx.createOscillator(), g=ctx.createGain();
+      os.type='sine'; os.frequency.setValueAtTime(f*p[0],t);
+      var pk=Math.max(0.0002,gain*p[1]), dc=Math.max(0.25,dur*p[2]);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(pk,t+0.006);
+      g.gain.exponentialRampToValueAtTime(pk*0.42,t+0.12);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dc);
+      os.connect(g); g.connect(o); os.start(t); os.stop(t+dc+0.05);
+    }
+    notes++;
+  }
+  function glock(dst,f,t,dur,gain,pan){
+    var o=panTo(dst,pan);
+    var parts=[[1,1,1],[2.76,0.20,0.5],[5.4,0.06,0.28]];
+    for(var i=0;i<parts.length;i++){
+      var p=parts[i], os=ctx.createOscillator(), g=ctx.createGain();
+      os.type='sine'; os.frequency.setValueAtTime(f*p[0],t);
+      var pk=Math.max(0.0002,gain*p[1]), dc=Math.max(0.2,dur*p[2]);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.linearRampToValueAtTime(pk,t+0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+dc);
+      os.connect(g); g.connect(o); os.start(t); os.stop(t+dc+0.05);
+    }
+    notes++;
+  }
+  function pad(dst,f,t,dur,gain){
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(gain,t+0.5);
+    g.gain.setValueAtTime(gain,t+Math.max(0.55,dur-0.9));
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(1250,t); lp.Q.value=0.5;
+    var sp=[[0,'triangle',0.9],[-6,'sawtooth',0.3],[6,'sawtooth',0.3]];
+    for(var i=0;i<sp.length;i++){
+      var os=ctx.createOscillator(), og=ctx.createGain();
+      os.type=sp[i][1]; os.frequency.setValueAtTime(f,t);
+      if(os.detune) os.detune.setValueAtTime(sp[i][0],t);
+      og.gain.value=sp[i][2]; os.connect(og); og.connect(g); os.start(t); os.stop(t+dur+0.05);
+    }
+    g.connect(lp); lp.connect(dst);
+  }
+  function bassTone(dst,f,t,dur,gain){
+    var g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.linearRampToValueAtTime(gain,t+0.1);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    var o=ctx.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(f,t);
+    var o2=ctx.createOscillator(); o2.type='triangle'; o2.frequency.setValueAtTime(f*2,t);
+    var g2=ctx.createGain(); g2.gain.value=0.2;
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(dst);
+    o.start(t); o.stop(t+dur+0.05); o2.start(t); o2.stop(t+dur+0.05);
+  }
+  function schedule(t0,b,lead){
+    for(var bar=0;bar<4;bar++){
+      var ch=CH[bar], mel=MEL[bar], tb=t0+bar*BAR;
+      for(var i=0;i<ch.pad.length;i++) pad(b, N[ch.pad[i]], tb, BAR+1.0, i===0?0.034:0.025);
+      bassTone(b, N[ch.bass], tb, BAR*0.9+0.5, 0.13);
+      for(var i=0;i<8;i++) harp(lead, N[ch.arp[ARP[i]]], tb+i*EIGHTH, 1.25, 0.042+(i===0?0.013:0), (i%2?0.24:-0.24), 1.0);
+      for(var i=0;i<8;i++){
+        var m=mel[i]; if(!m) continue;
+        harp(lead, N[m], tb+i*EIGHTH, 1.55, 0.115, 0.05, 1.2);
+        glock(lead, N[m], tb+i*EIGHTH+0.004, 1.05, 0.048, -0.05);
+      }
+    }
+    /* 마무리: 해가 다 오른 뒤 C 메이저 종소리로 사뿐히 안착 */
+    var tf=t0+BAR*4;
+    glock(lead, N.C6, tf, 2.1, 0.075, 0);
+    glock(lead, N.E6, tf+0.09, 1.9, 0.055, 0.15);
+    glock(lead, N.G6, tf+0.18, 1.9, 0.05, -0.15);
+    harp(lead, N.C5, tf, 2.3, 0.085, 0, 1.2);
+    harp(lead, N.G5, tf+0.09, 2.1, 0.07, 0.1, 1.2);
+    harp(lead, N.C6, tf+0.18, 2.3, 0.085, -0.1, 1.2);
+    pad(b, N.C4, tf, 2.1, 0.03); pad(b, N.E4, tf, 2.1, 0.028); pad(b, N.G4, tf, 2.1, 0.028);
+    bassTone(b, N.C3, tf, 1.9, 0.12);
+  }
+  function stop(fade){
+    if(!bus) return;
+    clearTimeout(timer); timer=0;
+    var b=bus; bus=null; playing=false;
+    try{
+      var f=fade==null?0.3:fade, now=ctx.currentTime;
+      b.gain.cancelScheduledValues(now);
+      b.gain.setValueAtTime(b.gain.value, now);
+      b.gain.linearRampToValueAtTime(0, now+f);
+      setTimeout(function(){ try{ b.disconnect(); }catch(e){} }, (f+0.1)*1000);
+    }catch(e){}
+  }
+  function play(){
+    if(!ensure()) return false;
+    try{ if(ctx.state==='suspended' && ctx.resume) ctx.resume(); }catch(e){}
+    stop(0.04);
+    try{
+      var t0=ctx.currentTime+0.03;
+      notes=0;
+      bus=ctx.createGain(); bus.gain.setValueAtTime(1,t0); bus.connect(comp);
+      var lead=ctx.createGain(); lead.gain.value=1; lead.connect(bus);
+      var dly=ctx.createDelay(1.0); dly.delayTime.value=EIGHTH*1.5;
+      var fb=ctx.createGain(); fb.gain.value=0.24;
+      var lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3000;
+      var wet=ctx.createGain(); wet.gain.value=0.22;
+      lead.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(wet); wet.connect(bus);
+      schedule(t0,bus,lead);
+      bus.gain.setValueAtTime(1,t0+FADE_AT);
+      bus.gain.linearRampToValueAtTime(0,t0+END);
+      playing=true;
+      var bb=bus;
+      timer=setTimeout(function(){ try{ bb.disconnect(); }catch(e){} if(bus===bb){ bus=null; playing=false; } }, (END+0.35)*1000);
+      return true;
+    }catch(e){ lastErr=String(e && e.message || e); return false; }
+  }
+  return {
+    play:play, stop:stop,
+    isMuted:function(){ return muted; },
+    setMuted:function(m){
+      muted=!!m;
+      if(ctx && master){ try{ master.gain.cancelScheduledValues(ctx.currentTime); master.gain.setTargetAtTime(muted?0:MLVL,ctx.currentTime,0.03); }catch(e){ try{ master.gain.value=muted?0:MLVL; }catch(e2){} } }
+    },
+    state:function(){ return ctx?ctx.state:'none'; },
+    isPlaying:function(){ return playing; },
+    info:function(){ return {state:ctx?ctx.state:'none', playing:playing, muted:muted, notes:notes, err:lastErr}; },
+    level:function(){
+      if(!anl||!anlBuf) return {peak:0,rms:0};
+      anl.getFloatTimeDomainData(anlBuf);
+      var p=0,s=0;
+      for(var i=0;i<anlBuf.length;i++){ var v=anlBuf[i], a=v<0?-v:v; if(a>p) p=a; s+=v*v; }
+      return {peak:+p.toFixed(4), rms:+Math.sqrt(s/anlBuf.length).toFixed(4)};
+    }
+  };
+})();
+function syncMute(){
+  var m=Snd.isMuted();
+  muteBtn.classList.toggle('off',m);
+  muteBtn.setAttribute('aria-pressed', m?'true':'false');
+  muteBtn.setAttribute('aria-label', m?'소리 켜기':'소리 끄기');
+}
+muteBtn.addEventListener('click', function(e){
+  e.stopPropagation();
+  Snd.setMuted(!Snd.isMuted());
+  syncMute();
+});
+syncMute();
+
 window.__lsw={
   stat:function(){
     var r=card.getBoundingClientRect();
@@ -499,6 +704,9 @@ window.__lsw={
       reduce:reduce, w:r.width, h:r.height, u:r.width/100,
       hintOpacity:parseFloat(getComputedStyle(hintEl).opacity)};
   },
+  audio:function(){ return Snd.info(); },
+  audioLevel:function(){ return Snd.level(); },
+  snd:Snd,
   reveal:reveal,
   reset:resetCard,
   shareDataURL:shareDataURL,
